@@ -1,8 +1,8 @@
 import {requireNativeViewManager, requireOptionalNativeModule} from 'expo-modules-core';
 import React, {useRef, useState} from 'react';
-import type {ViewProps} from 'react-native';
+import {View,type ViewProps} from 'react-native';
 import {copyText} from '../platform/i18n';
-import {Button} from './components';
+import {Button,LoadingSpinner,colors} from './components';
 import type {GoogleLoginProps} from './GoogleLogin';
 
 const native = requireOptionalNativeModule<{
@@ -19,7 +19,7 @@ export default function GoogleLogin({clientId, onNativeLogin, onBrowserLogin}: G
   if (!GoogleButton || !native) {
     return <Button secondary onPress={onBrowserLogin}>{copyText('Continue with a verified login in your browser')}</Button>;
   }
-  return <GoogleButton style={{height: 48}} enabled={!busy} onPress={async () => {
+  return <View style={{flexDirection:'row',alignItems:'center',gap:12}}><GoogleButton style={{height:48,flex:1}} enabled={!busy} onPress={async () => {
     if (pending.current) return;
     pending.current = true;
     setBusy(true);
@@ -31,5 +31,5 @@ export default function GoogleLogin({clientId, onNativeLogin, onBrowserLogin}: G
       pending.current = false;
       setBusy(false);
     }
-  }}/>;
+  }}/>{busy&&<LoadingSpinner color={colors.accent}/>}</View>;
 }

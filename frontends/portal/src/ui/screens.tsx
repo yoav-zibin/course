@@ -6,7 +6,7 @@ import {FlatList, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDi
 import * as Clipboard from 'expo-clipboard';
 import {categoryKey, CAROUSEL_PAGE_SIZE} from '../core';
 import type {Game, GameCarousel, Match} from '../core/types';
-import {Button, Card, Choices, Copy, Dialog, Empty, Field, Notice, Row, Title, colors} from './components';
+import {Button, Card, Choices, Copy, Dialog, Empty, Field, LoadingSpinner, Notice, Row, Title, colors, usePendingAction} from './components';
 import {text, useApp} from './context';
 import {MatchOutcome} from './MatchOutcome';
 import {GameInstructions} from './GameInstructions';
@@ -124,8 +124,7 @@ export function GameDetail() {
   const [selectedPlayers,setSelectedPlayers]=useState<number|null>(null);
   const [onlineSetup,setOnlineSetup]=useState(false);
   const [setupError,setSetupError]=useState('');
-  const [starting,setStarting]=useState(false);
-  const [matching,setMatching]=useState(false);
+  const [starting,setStarting]=useState<PlayMode|null>(null);
   const [ratingBracket,setRatingBracket]=useState<{scope:string;lower:number;upper:number}>();
   const [rulesExpanded,setRulesExpanded]=useState(false);
   const bracketScope=JSON.stringify([p.baseUrl,p.account?.id,game?.id]);
@@ -171,8 +170,8 @@ export function GameDetail() {
     if(creating.current||(solo&&mode!=='pass'))return;
     const online=mode==='online',computer=mode==='computer';
     creating.current=true;
-    if(online){setStarting(true);setSetupError('');}
-    if(mode==='random')setMatching(true);
+    setStarting(mode);
+    if(online)setSetupError('');
     try {
       const match=mode==='random'
         ? await p.actions.matchRandomOpponent(game.id,players)
@@ -184,7 +183,7 @@ export function GameDetail() {
     } catch(error) {
       if(!online)throw error;
       setSetupError(visibleErrorMessage(error)??'');
-    } finally {creating.current=false;if(online)setStarting(false);if(mode==='random')setMatching(false);}
+    } finally {creating.current=false;setStarting(null);}
   };
   const chooseMode=(mode:PlayMode)=>{
     if(!p.account){openAccount();return;}
@@ -192,7 +191,7 @@ export function GameDetail() {
     if(mode==='online'){
       setSetupError('');
       setOnlineSetup(true);
-    }else void run(()=>start(mode));
+    }else return run(()=>start(mode));
   };
   return <>
     <Card style={{borderTopWidth:3,borderTopColor:colors.purple}}>
@@ -211,17 +210,17 @@ export function GameDetail() {
     <View style={wide?s.columns:s.modeStack}>
       {!solo&&<Card testID="play-computer" style={modeCard}><Title small>{computerTitle}</Title><Copy muted style={modeDescription}>{copyText('A private match against computers, saved to your account. Your seat is chosen randomly.')}</Copy>
         {!p.network&&!game.server_code&&<Copy small muted>{copyText('Connect once to download this game before playing offline.')}</Copy>}
-        <Button onPress={()=>chooseMode('computer')}>{computerTitle}</Button>
+        <Button disabled={Boolean(starting)} onPress={()=>chooseMode('computer')}>{computerTitle}</Button>
       </Card>}
       <Card testID="play-online" style={modeCard}><Title small>{multiplayerTitle}</Title><Copy muted style={modeDescription}>{copyText('Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.')}</Copy>
-        <Button disabled={solo} onPress={()=>chooseMode('online')}>{inviteLabel}</Button>
+        <Button disabled={solo||Boolean(starting)} onPress={()=>chooseMode('online')}>{inviteLabel}</Button>
       </Card>
       <Card testID="play-pass" style={modeCard}><Title small>{solo?copyText('Single player'):passTitle}</Title><Copy muted style={modeDescription}>{solo?copyText('A private game saved to your account.'):copyText('Take turns with friends on one device. Only your account sees this match.')}</Copy>
         {!p.network&&!game.server_code&&<Copy small muted>{copyText("Connect once to download this game before playing offline.")}</Copy>}
-        <Button onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button>
+        <Button disabled={Boolean(starting)} onPress={()=>chooseMode('pass')}>{solo?copyText('Start game'):passTitle}</Button>
       </Card>
       {!solo&&<Card testID="play-random" style={modeCard}><Title small>{randomLabel}</Title><Copy muted style={modeDescription}>{randomHint}</Copy>
-        <Button disabled={matching||!p.network} onPress={()=>chooseMode('random')}>{matching?copyText('Finding a match…'):randomLabel}</Button>
+        <Button disabled={Boolean(starting)||!p.network} onPress={()=>chooseMode('random')}>{starting==='random'?copyText('Finding a match…'):randomLabel}</Button>
       </Card>}
     </View>
     {onlineSetup&&!solo&&<Dialog visible title={multiplayerTitle} onClose={()=>{if(!creating.current)setOnlineSetup(false);}}>
@@ -229,7 +228,7 @@ export function GameDetail() {
       <Choices label={t('ui.speed.clock','Time per move')} value={speed} options={[{value:0,label:t('ui.speed.none','No clock')},...[60,180,300,600].map(value=>({value,label:`${value/60} min`}))]} onChange={setSpeed}/>
       {stake>0&&<Copy small muted>{copyText("Paid matches use your existing wallet and human players. Tokens are collected when the match starts.")}</Copy>}
       {setupError&&<Notice error>{setupError}</Notice>}
-      <Button disabled={starting} onPress={()=>void start('online')}>{inviteLabel}</Button>
+      <Button disabled={Boolean(starting)} onPress={()=>start('online')}>{inviteLabel}</Button>
     </Dialog>}
   </>;
 }
@@ -248,6 +247,8 @@ const MatchSelectionContext = createContext<MatchSelection | null>(null);
 function MatchCard({match,local=false,carousel=false}: {match: Match;local?: boolean;carousel?: boolean}) {
   const {p,run,openMatch}=useApp(),t=useText();
   const selection=useContext(MatchSelectionContext);
+  const {pending:opening,perform:performOpen}=usePendingAction();
+  const open=()=>performOpen(()=>run(()=>openMatch(match.id)));
   const name=matchGameName(match,p,copyText('Tic-tac-toe'))||t('ui.game.name_unavailable','Game name unavailable');
   const identity=(local?p.account?.id:p.profile?.id||p.account?.canonical_user_id||p.account?.id)||'visitor';
   const seat=match.players.find(player=>player.user_id===identity), turn=seat?.active!==false&&seat&&match.turn_of_player_indices?.includes(seat.player_index);
@@ -285,7 +286,7 @@ function MatchCard({match,local=false,carousel=false}: {match: Match;local?: boo
   const close=()=>{intent.current++;setConfirmation(null);setPreview(null);setError('');};
   const pending=Boolean(match.cloud_pending||match.pending||match.conflict),ended=match.status==='over',canLeave=local||Boolean(seat&&seat.active!==false);
   const bulkEligible=matchBulkEligible(match,local,identity),bulkChecked=Boolean(selection?.selected.has(match.id));
-  return <Card testID={`match-card-${match.id}`} style={{padding:16,...(carousel?{width:300,flexShrink:0}:{})}}><Pressable accessibilityRole="link" onPress={()=>{if(selection?.selecting){if(bulkEligible)selection.toggle(match.id);}else run(()=>openMatch(match.id));}} style={{gap:7}}><Row><Title small>{title}</Title><View style={{flex:1}}/><Copy small style={{color:turn?colors.accent:colors.blue}}>{turn?copyText("Your turn"):ended?copyText("Finished"):seat?.active===false?copyText('Left'):match.status==='waiting_for_players'?copyText("Waiting for players"):copyText("Ongoing")}</Copy></Row><Copy small muted>{matchKind(match)==='computer'?copyText('Against computers'):matchKind(match)==='pass_and_play'?copyText('Pass and play'):copyText('Multiplayer')}{' · '}{match.players.length} {copyText("players ·")} {match.move_count} {copyText("moves")}{match.turn_seconds?copyText(" · {v0} min per move",{v0:match.turn_seconds/60}):''}</Copy>{local&&<Copy small muted>{match.saving_on_device?copyText('Saving on this device…'):match.cloud_pending?copyText('Saved locally · waiting to sync'):copyText('Saved in the cloud')}{' · '}{copyText('Private to your account')}</Copy>}<MatchOutcome match={match}/></Pressable><Row>{selection&&<View style={{width:30,alignItems:'center'}}>{selection.selecting&&bulkEligible&&<Pressable accessibilityRole="checkbox" accessibilityState={{checked:bulkChecked}} accessibilityLabel={copyText('Select match')} onPress={()=>selection.toggle(match.id)} style={{width:24,height:24,borderRadius:6,borderWidth:2,borderColor:bulkChecked?colors.accent:colors.border,backgroundColor:bulkChecked?colors.accent:'transparent',alignItems:'center',justifyContent:'center'}}>{bulkChecked&&<Copy small style={{color:colors.ink,fontWeight:'800',lineHeight:15}}>✓</Copy>}</Pressable>}</View>}<Button secondary compact onPress={()=>run(()=>openMatch(match.id))}>{t('ui.action.open','Open match')}</Button>{(ended||canLeave)&&(!local||!pending)&&<Button secondary compact disabled={pending||!p.network} onPress={begin}>{local||ended?t('ui.action.delete','Delete'):t('ui.action.leave','Leave')}</Button>}{local&&<RemoveSavedMatch match={match}/>}</Row>{pending&&!local&&<Copy small muted>{copyText('Sync or resolve pending actions before leaving or deleting this match.')}</Copy>}
+  return <Card testID={`match-card-${match.id}`} style={{padding:16,...(carousel?{width:300,flexShrink:0}:{})}}><Pressable accessibilityRole="link" accessibilityState={{busy:opening,disabled:opening}} disabled={opening} onPress={()=>{if(selection?.selecting){if(bulkEligible)selection.toggle(match.id);}else return open();}} style={{gap:7}}><Row><Title small>{title}</Title><View style={{flex:1}}/>{opening&&<LoadingSpinner decorative color={colors.accent}/>}<Copy small style={{color:turn?colors.accent:colors.blue}}>{turn?copyText("Your turn"):ended?copyText("Finished"):seat?.active===false?copyText('Left'):match.status==='waiting_for_players'?copyText("Waiting for players"):copyText("Ongoing")}</Copy></Row><Copy small muted>{matchKind(match)==='computer'?copyText('Against computers'):matchKind(match)==='pass_and_play'?copyText('Pass and play'):copyText('Multiplayer')}{' · '}{match.players.length} {copyText("players ·")} {match.move_count} {copyText("moves")}{match.turn_seconds?copyText(" · {v0} min per move",{v0:match.turn_seconds/60}):''}</Copy>{local&&<Copy small muted>{match.saving_on_device?copyText('Saving on this device…'):match.cloud_pending?copyText('Saved locally · waiting to sync'):copyText('Saved in the cloud')}{' · '}{copyText('Private to your account')}</Copy>}<MatchOutcome match={match}/></Pressable><Row>{selection&&<View style={{width:30,alignItems:'center'}}>{selection.selecting&&bulkEligible&&<Pressable accessibilityRole="checkbox" accessibilityState={{checked:bulkChecked}} accessibilityLabel={copyText('Select match')} onPress={()=>selection.toggle(match.id)} style={{width:24,height:24,borderRadius:6,borderWidth:2,borderColor:bulkChecked?colors.accent:colors.border,backgroundColor:bulkChecked?colors.accent:'transparent',alignItems:'center',justifyContent:'center'}}>{bulkChecked&&<Copy small style={{color:colors.ink,fontWeight:'800',lineHeight:15}}>✓</Copy>}</Pressable>}</View>}<Button secondary compact busy={opening} onPress={open}>{t('ui.action.open','Open match')}</Button>{(ended||canLeave)&&(!local||!pending)&&<Button secondary compact disabled={pending||!p.network} onPress={begin}>{local||ended?t('ui.action.delete','Delete'):t('ui.action.leave','Leave')}</Button>}{local&&<RemoveSavedMatch match={match}/>}</Row>{pending&&!local&&<Copy small muted>{copyText('Sync or resolve pending actions before leaving or deleting this match.')}</Copy>}
     {confirmation&&<Dialog visible title={local||confirmation.status==='over'?copyText('Delete this match?'):copyText('Leave this match?')} onClose={close}>
       <Copy>{local?copyText('This deletes your private match from your account and this device.'):confirmation.status==='over'?copyText('This removes the match from your list. Other players can still see it.'):confirmation.status==='waiting_for_players'&&confirmation.owner_user_id===identity?copyText('Leaving closes this lobby for everyone and refunds any tokens.'):copyText('Your seat will leave the match. The server calculates any token settlement.')}</Copy>
       {preview&&<Copy>{copyText('Your payout:')} {preview.pending_leave_payout??0} {copyText('tokens')}</Copy>}

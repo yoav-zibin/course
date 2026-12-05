@@ -2,7 +2,7 @@ import {requireOptionalNativeModule} from 'expo-modules-core';
 import React, {useRef, useState} from 'react';
 import {Image, Pressable} from 'react-native';
 import {copyText} from '../platform/i18n';
-import {Button} from './components';
+import {Button,LoadingSpinner,colors} from './components';
 import type {GoogleLoginProps} from './GoogleLogin';
 
 const native = requireOptionalNativeModule<{
@@ -36,13 +36,14 @@ export default function GoogleLogin({clientId, onNativeLogin, onBrowserLogin}: G
       accessibilityState={{disabled: busy, busy}}
       disabled={busy}
       onPress={signIn}
-      style={({pressed}) => ({minHeight: 48, alignSelf: 'flex-start', justifyContent: 'center', opacity: busy || pressed ? 0.65 : 1})}
+      style={({pressed}) => ({minHeight: 48, alignSelf: 'flex-start', justifyContent: 'center', alignItems:'center', flexDirection:'row', gap:12, opacity: busy || pressed ? 0.65 : 1})}
     >
       <Image
         source={require('../../assets/google-sign-in-android.png')}
         style={{width: 180, height: 40}}
         accessible={false}
       />
+      {busy&&<LoadingSpinner decorative color={colors.accent}/>}
     </Pressable>}
     {showBrowser && <Button secondary disabled={busy} onPress={onBrowserLogin}>
       {copyText('Continue with Google in your browser')}

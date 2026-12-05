@@ -3,8 +3,11 @@ import {registerNativeDialog,useNativeBugReport} from './bugModal';
 import {recordDiagnosticLog,recordDiagnosticEvent} from '../core/diagnostics';
 import {BugButton} from './BugButton';
 import {copyText,playerText} from '../platform/i18n';
-import React, { ReactNode, useEffect, useRef, useState } from 'react';
-import { ActivityIndicator, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
+import React, { ReactNode, useCallback, useEffect, useRef, useState } from 'react';
+import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, TextInputProps, View, ViewStyle } from 'react-native';
+
+import {LoadingSpinner} from './LoadingSpinner';
+export {LoadingSpinner} from './LoadingSpinner';
 
 export const colors = {
   background: '#10141f', surface: '#171c2a', raised: '#222a3d', border: '#3b4760',
@@ -24,15 +27,38 @@ export function Title({children, small = false}: {children: ReactNode; small?: b
   return <Text accessibilityRole="header" style={[styles.title, small && {fontSize: 21}]}>{playerCopy(children)}</Text>;
 }
 
+export function usePendingAction() {
+  const active = useRef(false);
+  const [pending, setPending] = useState(false);
+  const perform = useCallback(async (action: () => void | Promise<unknown>) => {
+    if (active.current) return;
+    active.current = true;
+    try {
+      const result = action();
+      if (result) {
+        setPending(true);
+        await result;
+      }
+    } finally {
+      active.current = false;
+      setPending(false);
+    }
+  }, []);
+  return {pending, perform};
+}
+
 export function Button({children, onPress, secondary, danger, disabled, busy, label, testID, compact, selected, expanded}: {
   children: ReactNode; onPress?: () => void | Promise<unknown>; secondary?: boolean; danger?: boolean; disabled?: boolean; busy?: boolean; label?: string; testID?: string; compact?: boolean; selected?: boolean; expanded?: boolean;
 }) {
-  const [working, setWorking] = useState(false);
+  const {pending:working, perform} = usePendingAction();
   const pending = busy || working;
-  return <Pressable android_ripple={{color:secondary?'#596583':'#4692ad'}} accessibilityRole="button" accessibilityLabel={label===undefined?undefined:playerText(label)} accessibilityState={{disabled: Boolean(disabled || pending), selected, expanded}} {...(Platform.OS==='web'?{'aria-pressed':selected,'aria-expanded':expanded}:{})} testID={testID}
-    disabled={disabled || pending} onPress={async () => {if (!onPress || working) return; recordDiagnosticEvent('press',{label:label||textContent(children)}); setWorking(true); try { await onPress(); } finally { setWorking(false); }}}
+  return <Pressable android_ripple={{color:secondary?'#596583':'#4692ad'}} accessibilityRole="button" accessibilityLabel={label===undefined?undefined:playerText(label)} accessibilityState={{disabled: Boolean(disabled || pending), busy: Boolean(pending), selected, expanded}} {...(Platform.OS==='web'?{'aria-pressed':selected,'aria-expanded':expanded}:{})} testID={testID}
+    disabled={disabled || pending} onPress={() => {
+      if (!onPress || disabled || pending) return;
+      return perform(() => {recordDiagnosticEvent('press',{label:label||textContent(children)}); return onPress();});
+    }}
     style={({pressed, focused}: any) => [styles.button, secondary && styles.secondary, danger && styles.danger, selected && styles.selected, compact && {paddingVertical: 8, paddingHorizontal: 12, minHeight: 40}, (disabled || pending) && {opacity: 0.5}, pressed && {opacity: 0.8}, focused && {outlineColor: colors.blue, outlineStyle: 'solid', outlineWidth: 2}]}>
-    {pending && <ActivityIndicator color={secondary ? colors.accent : colors.ink} size="small" />}
+    {pending && <LoadingSpinner decorative color={secondary || danger ? colors.accent : colors.ink} />}
     <Text style={[styles.buttonText, secondary && {color: colors.text}, danger && {color: colors.error}, selected && {color: colors.accent}]}>{playerCopy(children)}</Text>
   </Pressable>;
 }
@@ -57,10 +83,10 @@ export function Card({children, style, testID}: {children: ReactNode; style?: Vi
 }
 
 function textContent(value:ReactNode):string {return React.Children.toArray(value).map(child=>typeof child==='string'||typeof child==='number'?String(child):React.isValidElement<{children?:ReactNode}>(child)?textContent(child.props.children):'').join(' ').slice(0,1000);}
-export function Notice({children, error, onDismiss}: {children: ReactNode; error?: boolean; onDismiss?: () => void}) {
+export function Notice({children, error, onDismiss, busy}: {children: ReactNode; error?: boolean; onDismiss?: () => void; busy?:boolean}) {
   const message=textContent(children);
   useEffect(()=>{if(error)recordDiagnosticLog('error','visible_error',message);},[error,message]);
-  return <View accessibilityRole="alert" style={[styles.notice, error && {borderColor: colors.error}]}><Copy style={[{flex: 1}, error && {color: colors.error}]}>{children}</Copy>{onDismiss && <Button secondary compact label={copyText("Dismiss message")} onPress={onDismiss}>×</Button>}</View>;
+  return <View accessibilityRole="alert" style={[styles.notice, error && {borderColor: colors.error}]}>{busy&&<LoadingSpinner decorative color={colors.accent}/>}<Copy style={[{flex: 1}, error && {color: colors.error}]}>{children}</Copy>{onDismiss && <Button secondary compact label={copyText("Dismiss message")} onPress={onDismiss}>×</Button>}</View>;
 }
 
 export function DialogContent({title,children,onClose,wide,avoidKeyboard,bottomClearance}: {title:string;children:ReactNode;onClose:()=>void;wide?:boolean;avoidKeyboard?:boolean;bottomClearance?:number}) {

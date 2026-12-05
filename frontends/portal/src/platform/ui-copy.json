@@ -2276,6 +2276,15 @@
     "hi": "मैच की समीक्षा",
     "ar": "مراجعة المباراة"
   },
+  "Saving match…": {
+    "es": "Guardando partida…",
+    "fr": "Enregistrement de la partie…",
+    "de": "Partie wird gespeichert…",
+    "pt": "Salvando partida…",
+    "zh": "正在保存对局…",
+    "hi": "मैच सहेजा जा रहा है…",
+    "ar": "جارٍ حفظ المباراة…"
+  },
   "Sending move…": {
     "es": "Enviando jugada…",
     "fr": "Envoi du coup…",

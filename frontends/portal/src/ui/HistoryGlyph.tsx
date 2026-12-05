@@ -12,7 +12,7 @@ export function historyButtons(history:MatchHistoryControls){
     {kind:history.playing?'pause' as const:'play' as const,id:'history-play',label:history.playing?copyText('Pause history'):copyText('Play history'),disabled:history.disabled||!history.playing&&history.total===0,onPress:history.onPlayPause},
     {kind:'next' as const,id:'history-next',label:copyText('Next move'),disabled:history.disabled||history.atEnd,onPress:history.onNext},
     {kind:'end' as const,id:'history-end',label:copyText('Go to end'),disabled:history.endDisabled,onPress:history.onEnd},
-  ];
+  ].map(control=>({...control,busy:control.id===`history-${history.pendingAction}`}));
 }
 
 export function HistoryGlyph({kind}:{kind:HistoryIcon}){

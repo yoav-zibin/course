@@ -1,3 +1,4 @@
+import {LoadingSpinner} from './LoadingSpinner';
 import React,{useEffect,useLayoutEffect,useMemo,useRef,useState} from 'react';
 import {createPortal} from 'react-dom';
 import {useSafeAreaInsets} from 'react-native-safe-area-context';
@@ -126,8 +127,8 @@ export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=fal
     {onToggleFocus&&<button type="button" data-testid="match-focus-button" aria-label={focusButtonLabel(focused)} title={focusButtonLabel(focused)} {...pointerHandlers(()=>toggleFocusFromButton(focused,onToggleFocus))} style={buttonStyle}><FocusGlyph focused={focused}/></button>}
     {docked&&onMenuPress&&<button type="button" data-testid="match-menu-button" aria-label={copyText('Match menu')} title={copyText('Match menu')} aria-expanded={menuExpanded} {...pointerHandlers(onMenuPress)} style={buttonStyle}><MenuGlyph/></button>}
     {docked&&onBack&&<button type="button" data-testid="match-back-button" aria-label={copyText('Back to matches')} title={copyText('Back to matches')} disabled={modalOpen} {...pointerHandlers(onBack,modalOpen)} style={buttonStyle}><span aria-hidden="true" style={{fontSize:22,color:'#d7e0ed'}}>‹</span></button>}
-    {buttons.map(control=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} disabled={control.disabled}
-      {...pointerHandlers(()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();},control.disabled)} style={{...buttonStyle,opacity:control.disabled?.35:1,cursor:control.disabled?'default':'grab'}}><HistoryGlyph kind={control.kind}/></button>)}
+    {buttons.map(control=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} aria-busy={control.busy} disabled={control.disabled}
+      {...pointerHandlers(()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();},control.disabled)} style={{...buttonStyle,opacity:control.disabled?.35:1,cursor:control.disabled?'default':'grab'}}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</button>)}
     {docked&&(matchStatus||matchClock)&&<div style={{flex:1,alignSelf:'center',minWidth:0,marginInline:6,textAlign:'right'}}>
       {matchStatus&&<span data-testid="history-status" aria-live="polite" title={matchStatus} dir="auto" style={{fontSize:13,lineHeight:'16px',color:'#d7e0ed',display:'-webkit-box',WebkitLineClamp:matchClock?1:2,WebkitBoxOrient:'vertical',overflow:'hidden',overflowWrap:'anywhere'}}>{matchStatus}</span>}
       {matchClock}

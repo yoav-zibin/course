@@ -31,7 +31,7 @@ import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCa
 export * from './types';
 export { t } from '../platform/i18n';
 
-const initial = (): PortalState => ({ sendingMoveIds: [], matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, archived: [], network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
+const initial = (): PortalState => ({ sendingMoveIds: [], creatingMatchIds: [], matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, archived: [], network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
 const listPaths: Record<ListKind, string> = { games: '/games', myMatches: '/matches', savedGames: '/users/me/saved-games' };
 const legacyCarouselPaths = {
   popularGames: '/games/popular',
@@ -1335,13 +1335,20 @@ export class PortalStore {
     const account = this.state.account; const guard = this.capture();
     const confirmed: {before: Match; after: Match}[] = [];
     const finishSending = new Map<string, () => void>();
+    const creating = new Set<string>();
     if (matchId && finishFreshMove) finishSending.set(matchId, finishFreshMove);
-    const finishMoves = () => {
+    const finishSyncFeedback = () => {
       for (const finish of finishSending.values()) finish();
       finishSending.clear();
+      if (creating.size) {
+        creating.clear();
+        try {guard();} catch {return;}
+        this.patch({creatingMatchIds: []});
+      }
     };
     const pending = syncAccount(this.api, this.repository, account, {
       paginated: this.paginated, guard, freshRequestId, matchId,
+      onCreating: id => {creating.add(id);this.patch({creatingMatchIds: [...creating]});},
       onSending: id => { if (!this.sendingMoves.has(id)) finishSending.set(id, this.startSendingMove(id)); },
       onConfirmed: (before, after) => confirmed.push({before, after}),
     }).then(async data => {
@@ -1350,7 +1357,7 @@ export class PortalStore {
       this.syncCompatibilityRetryAfter=0;
       this.patch({network: isOnline()});
       this.publishData(data);
-      finishMoves();
+      finishSyncFeedback();
       const selected = this.state.selectedMatch;
       if (selected && selected.move_count !== previous?.move_count) {
         await this.recoverPresentation(selected, previous || undefined).catch(() => {});
@@ -1373,7 +1380,7 @@ export class PortalStore {
       throw error;
     }).finally(() => {
       if (this.syncPromise === pending) this.syncPromise = null;
-      finishMoves();
+      finishSyncFeedback();
     });
     this.syncPromise = pending;
     return pending;

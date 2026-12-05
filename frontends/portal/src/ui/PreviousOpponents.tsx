@@ -18,17 +18,17 @@ export function PreviousOpponents({match}: {match: Match}) {
   const [opponents, setOpponents] = useState<Opponent[]>([]);
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
+  const [retrying, setRetrying] = useState(false);
   const [sending, setSending] = useState(false);
   const actions = p.actions;
   const matchId = match.id;
   useEffect(() => {
-    if (!p.network) return;
+    if (!p.network) {setRetrying(false);return;}
     let active = true;
-    setFailed(false);
     void actions.listPreviousOpponents(matchId).then(
-      items => {if (active) setOpponents(items);},
+      items => {if (active) {setOpponents(items);setFailed(false);}},
       () => {if (active) setFailed(true);},
-    );
+    ).finally(()=>{if (active) setRetrying(false);});
     return () => {active = false;};
   }, [actions, matchId, p.network, attempt]);
 
@@ -47,7 +47,7 @@ export function PreviousOpponents({match}: {match: Match}) {
 
   if (failed) return <Row>
     <Notice error>{copyText('Could not load previous opponents.')}</Notice>
-    <Button compact secondary onPress={() => setAttempt(attempt => attempt + 1)}>{copyText('Retry')}</Button>
+    <Button compact secondary busy={retrying} disabled={!p.network} onPress={() => {setRetrying(true);setAttempt(attempt => attempt + 1);}}>{copyText('Retry')}</Button>
   </Row>;
   if (!available.length) return null;
   return <View style={{gap: 8}}>

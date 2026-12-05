@@ -4,7 +4,7 @@ import type {Account, Match} from './types';
 import {isUnsupportedCreationFields, RetryableSyncCompatibilityError} from './sync-compatibility';
 
 export async function syncMatchCreations(api:PortalApi,repository:AccountRepository,account:Account,
-  options:{guard():void;matchId?:string}):Promise<void> {
+  options:{guard():void;matchId?:string;onSending?(id:string):void}):Promise<void> {
   const data=await repository.read(account.id);options.guard();
   for(const [id,creation] of Object.entries(data.creations || {})) {
     if(options.matchId && options.matchId!==id)continue;
@@ -23,6 +23,8 @@ export async function syncMatchCreations(api:PortalApi,repository:AccountReposit
       if(!recovered)continue;
     }
     try {
+      options.guard();
+      options.onSending?.(id);
       const match=await api.request<Match>('POST','/matches',creation.body,account,creation.requestId);options.guard();
       if(match?.id!==id || match.match_kind!=='multiplayer')throw new Error('Invalid cloud lobby response; the saved creation was kept.');
       await repository.mutate(account.id,current=>{

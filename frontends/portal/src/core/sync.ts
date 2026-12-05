@@ -10,13 +10,14 @@ export interface SyncOptions {
   freshRequestId?: string;
   matchId?: string;
   onSending?(id: string): void;
+  onCreating?(id: string): void;
   onConfirmed?(before: Match, after: Match): void;
 }
 
 /** The persisted request key survives process death and a lost response.
  * Serialize move sync across tabs without locking navigation and history reads. */
 export async function syncAccount(api: PortalApi, repository: AccountRepository, account: Account, options: SyncOptions): Promise<AccountData> {
-  await syncMatchCreations(api, repository, account, options);
+  await syncMatchCreations(api, repository, account, {...options,onSending: options.onCreating});
   await syncSinglePlayerMatches(api, repository, account, options);
   return repository.lockMoveSync(account.id, async () => {
     let data = await repository.read(account.id);

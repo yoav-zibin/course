@@ -1,3 +1,4 @@
+import {LoadingSpinner} from './LoadingSpinner';
 import React,{useCallback,useEffect,useLayoutEffect,useMemo,useRef} from 'react';
 import {findNodeHandle,Platform,Pressable,StyleSheet,Text,View,useWindowDimensions} from 'react-native';
 import {Gesture,GestureDetector} from 'react-native-gesture-handler';
@@ -142,8 +143,8 @@ export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=fal
     {docked&&onBack&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={copyText('Back to matches')} onPress={onBack} style={buttonStyle} testID="match-back-button">
       <Text accessible={false} style={{fontSize:22,color:'#d7e0ed'}}>‹</Text>
     </Pressable>}
-    {buttons.map(control=><Pressable android_ripple={{color:'#465572'}} key={control.id} accessibilityRole="button" accessibilityLabel={control.label} accessibilityState={{disabled:control.disabled}} disabled={control.disabled}
-      onPress={()=>{if(!control.disabled){recordDiagnosticEvent('press',{label:control.label});control.onPress();}}} style={state=>[buttonStyle(state),control.disabled&&styles.disabled]} testID={control.id}><HistoryGlyph kind={control.kind}/></Pressable>)}
+    {buttons.map(control=><Pressable android_ripple={{color:'#465572'}} key={control.id} accessibilityRole="button" accessibilityLabel={control.label} accessibilityState={{disabled:control.disabled,busy:control.busy}} disabled={control.disabled}
+      onPress={()=>{if(!control.disabled){recordDiagnosticEvent('press',{label:control.label});control.onPress();}}} style={state=>[buttonStyle(state),control.disabled&&styles.disabled]} testID={control.id}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</Pressable>)}
     {docked&&(matchStatus||matchClock)&&<View pointerEvents="none" style={styles.historySummary}>
       {matchStatus&&<Text testID="history-status" accessibilityLiveRegion="polite" numberOfLines={matchClock?1:2} style={styles.historyStatus}>{matchStatus}</Text>}
       {matchClock}

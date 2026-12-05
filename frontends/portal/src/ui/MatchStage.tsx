@@ -54,6 +54,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
   },[game,fittedBoard]);
   const singlePlayer=isSinglePlayerMatch(match),randomOpponent=Boolean(match.random_opponent);
   const sendingMove=!singlePlayer&&p.sendingMoveIds.includes(match.id);
+  const creatingMatch=p.creatingMatchIds.includes(match.id);
   const boardInput=useCallback((view:React.ComponentRef<typeof View>|null)=>{
     if(Platform.OS==='web'&&view) (view as unknown as HTMLElement).inert=sendingMove;
   },[sendingMove]);
@@ -145,7 +146,11 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
   };
   const details=<View testID="match-details" style={{gap:22}}>
     <View style={{gap:8}}><Row><Title>{gameTitle}</Title><View style={{flex:1}}/>{over?<MatchOutcome match={match}/>:<Copy style={{color:yourTurn?colors.accent:colors.blue,fontWeight:'700'}}>{waiting?singlePlayer?privateReady:copyText("Waiting for players"):yourTurn?copyText("Your turn"):copyText("Game in progress")}</Copy>}</Row><Copy small muted>{match.move_count} {copyText("moves ·")} {match.players.length} {copyText("players")}{' · '}{matchKind(match)==='computer'?copyText('Against computers'):matchKind(match)==='pass_and_play'?copyText('Pass and play'):randomOpponent?copyText('Random opponent'):copyText('Multiplayer')}<TurnClock deadline={match.turn_deadline} serverTime={match.server_time}/></Copy></View>
-    {!singlePlayer&&match.cloud_pending&&<Notice>{copyText('Match saved locally. Connect to save it in the cloud and get an invite link.')}</Notice>}
+    {!singlePlayer&&match.cloud_pending&&<Notice busy={creatingMatch}>
+      {creatingMatch
+        ?copyText('Saving match…')
+        :copyText('Match saved locally. Connect to save it in the cloud and get an invite link.')}
+    </Notice>}
     {singlePlayer&&<Copy small muted>{match.saving_on_device?copyText('Saving on this device…'):match.cloud_pending?copyText('Saved locally · waiting to sync'):copyText('Saved in the cloud')}</Copy>}
     {(singlePlayer||(!participant&&!canLeave))&&<Button secondary onPress={()=>navigate('matches')}>{t('ui.match.leave','Leave match')}</Button>}
     {local&&matchKind(match)==='computer'&&!over&&!waiting&&<Button danger onPress={()=>setConfirm('resign')}>{copyText('Resign')}</Button>}
