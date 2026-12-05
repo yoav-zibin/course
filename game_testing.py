@@ -37,6 +37,7 @@ from game_platform.game_logic import (
     InvalidMoveError,
 )
 from game_platform.models import GameRules
+from game_platform.public_game_state import uses_public_rules_state
 
 # Malformed moves thrown at applyMove: none of them is a move in any
 # reasonable game format, so a correct game rejects each one with
@@ -158,6 +159,11 @@ def test_server_code(
             game_id=game_id,
             isolate_calls=False,
         )
+    public_rules_state = (
+        uses_public_rules_state(True, server_code)
+        and game_schemas.get("state") == game_schemas.get("view")
+        and (not contract or contract["state_schema"] == contract["view_schema"])
+    )
     master = random.Random(run_seed)
     started = time.monotonic()
     deadline = started + budget_seconds
@@ -187,6 +193,7 @@ def test_server_code(
             # total budget, so fast imports do not spend this extra time.
             deadline=first_walk_deadline if walks_completed == 0 else deadline,
             sample_observer=sample_observer,
+            public_rules_state=public_rules_state,
         )
         if walk.run(max_moves_per_walk):
             walks_completed += 1
@@ -297,12 +304,14 @@ class _Walk:
         seed: int,
         deadline: float,
         sample_observer: Callable[[str, tuple[Any, ...], Any], None] | None = None,
+        public_rules_state: bool = False,
     ) -> None:
         self._logic = logic
         self._rules = rules
         self._seed = seed
         self._deadline = deadline
         self._sample_observer = sample_observer
+        self._public_rules_state = public_rules_state
         self._rng = random.Random(seed)
         self.failures: list[TestFailure] = []
         self.move_count = 0
@@ -422,7 +431,9 @@ class _Walk:
             return False, None
 
     def _check_views(self, state: JsonValue) -> bool:
-        """viewFor must answer for every player and for a spectator."""
+        """Check each private projection. Public state was validated as rules output."""
+        if self._public_rules_state:
+            return True
         for player_id in [*(p["id"] for p in self._players), None]:
             ok, result = self._call_or_fail(
                 "viewFor", state, player_id, state=state, player_id=player_id
