@@ -12457,3 +12457,11 @@ markers and race feedback show how to move and who finished. BuildPlay keeps
 one three-lap race for two to six drivers, its own track and race order, a
 discard on a blocked turn, and its lap-one-or-two salute.
 [English Ave Caesar rulebook](https://goblins.net/files/downloads/AveCaesar_rulesENG.PDF#page=2)
+
+### Go 19×19 v3
+
+Export the presentation code from
+[pinned v2](https://buildplay.fun/games/6b62ede2-20dd-4ffc-a44f-da9dd2fbfa4c/versions/2)
+as `ui.js` and apply [the action-row repair](go-19-19-v2-stable-controls.patch)
+with `patch -p1 --fuzz=0`. The playing and scoring action rows keep their
+space while a player is waiting, with all actions disabled until legal.
