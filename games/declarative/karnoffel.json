@@ -9,7 +9,7 @@
   "allows_join_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
+  "rules": "Play one deal with four players in two partnerships. Opposite seats are partners. Each player gets five cards from a deck without aces. The lowest of the four exposed cards sets the chosen suit. In a tie, use the first one dealt.\n\nThe first seat leads, then play goes clockwise. You may play any suit. The highest card of the led suit wins unless a chosen card beats it. The trick winner leads next. The first team to win three tricks wins the deal and match.\n\nIn the chosen suit, J, 6 and 2 are full trumps, in that order. Against another suit, the chosen 3 can beat up to Q, the 4 up to J, and the 5 up to 10. If the chosen suit is led, the order is J, 6, 2, K, 3, Q, 4, 5, 10, 9, 8. The chosen 7 beats everything except the chosen J when it leads, and otherwise loses. You cannot lead it to the first trick.",
   "ui_instructions": "Tap a highlighted card to play it.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.</p>",
@@ -1015,7 +1015,28 @@
           "winners": [
             0,
             2
-          ]
+          ],
+          "last_trick": {
+            "cards": [
+              {
+                "card": 5,
+                "seat": 1
+              },
+              {
+                "card": 13,
+                "seat": 2
+              },
+              {
+                "card": 9,
+                "seat": 3
+              },
+              {
+                "seat": 0,
+                "card": 40
+              }
+            ],
+            "winner": 0
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -1051,10 +1072,29 @@
           "hand": [
             47
           ],
-          "legal": [
-            47
-          ],
-          "options": []
+          "legal": [],
+          "options": [],
+          "last_trick": {
+            "cards": [
+              {
+                "card": 5,
+                "seat": 1
+              },
+              {
+                "card": 13,
+                "seat": 2
+              },
+              {
+                "card": 9,
+                "seat": 3
+              },
+              {
+                "seat": 0,
+                "card": 40
+              }
+            ],
+            "winner": 0
+          }
         },
         "expected_view_of_other": {
           "phase": 1,
@@ -1090,7 +1130,28 @@
             48
           ],
           "legal": [],
-          "options": []
+          "options": [],
+          "last_trick": {
+            "cards": [
+              {
+                "card": 5,
+                "seat": 1
+              },
+              {
+                "card": 13,
+                "seat": 2
+              },
+              {
+                "card": 9,
+                "seat": 3
+              },
+              {
+                "seat": 0,
+                "card": 40
+              }
+            ],
+            "winner": 0
+          }
         },
         "images": [
           {
@@ -1316,36 +1377,18 @@
       }
     ],
     "move_schema": {
-      "anyOf": [
-        {
-          "additionalProperties": false,
-          "properties": {
-            "card": {
-              "maximum": 51,
-              "minimum": 0,
-              "type": "integer"
-            }
-          },
-          "required": [
-            "card"
-          ],
-          "type": "object"
-        },
-        {
-          "additionalProperties": false,
-          "properties": {
-            "discard": {
-              "maximum": 51,
-              "minimum": 0,
-              "type": "integer"
-            }
-          },
-          "required": [
-            "discard"
-          ],
-          "type": "object"
+      "additionalProperties": false,
+      "properties": {
+        "card": {
+          "maximum": 51,
+          "minimum": 0,
+          "type": "integer"
         }
-      ]
+      },
+      "required": [
+        "card"
+      ],
+      "type": "object"
     },
     "state_schema": {
       "additionalProperties": false,
@@ -1455,6 +1498,46 @@
           },
           "maxItems": 6,
           "type": "array"
+        },
+        "last_trick": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cards",
+            "winner"
+          ],
+          "properties": {
+            "cards": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              }
+            },
+            "winner": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          }
         }
       },
       "required": [
@@ -1612,6 +1695,46 @@
             ]
           },
           "maxItems": 40
+        },
+        "last_trick": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "cards",
+            "winner"
+          ],
+          "properties": {
+            "cards": {
+              "type": "array",
+              "minItems": 4,
+              "maxItems": 4,
+              "items": {
+                "additionalProperties": false,
+                "properties": {
+                  "card": {
+                    "maximum": 51,
+                    "minimum": 0,
+                    "type": "integer"
+                  },
+                  "seat": {
+                    "maximum": 5,
+                    "minimum": 0,
+                    "type": "integer"
+                  }
+                },
+                "required": [
+                  "seat",
+                  "card"
+                ],
+                "type": "object"
+              }
+            },
+            "winner": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            }
+          }
         }
       },
       "required": [
@@ -1631,13 +1754,13 @@
       "type": "object"
     }
   },
-  "server_code": "const mode=\"karnoeffel\";\nconst ranks=c=>c%13+2, suit=c=>Math.floor(c/13);\nconst karn=mode===\"karnoeffel\", knuff=mode===\"knueffeln\", bete=mode===\"bete\", rev=mode===\"reversis\";\nconst size=karn||bete?5:knuff?9:rev?11:12;\nconst points=c=>rev?({11:1,12:2,13:3,14:4})[ranks(c)]??0:ranks(c)===14?3:[2,3,11,12,13].includes(ranks(c))?1:0;\nfunction power(s,c,trick,index){\n const r=ranks(c),color=suit(c),lead=suit(trick[0].card),chosen=s.trumps.includes(color);\n if(karn){\n  if(chosen&&r===7)return index===0?106:0;\n  if(chosen){\n   const special={11:107,6:105,2:104,3:103,4:102,5:101}[r];\n   if(special&&!(r>=3&&r<=5&&trick.some(p=>ranks(p.card)>=16-r)))return special;\n  }\n  return color===lead?r:0;\n }\n if(knuff){\n  if(chosen&&r===7&&index===0)return 120;\n  const top=[26,2,45,33,20].indexOf(c);\n  if(top>=0)return 115-top;\n  if(chosen&&[14,11,6,2,3,4].includes(r)){\n   const strength={14:109,11:108,6:107,2:106,3:105,4:104}[r];\n   return strength;\n  }\n  if(index===0){\n   if(chosen&&[8,9].includes(r))return 107.5;\n   if(r===14)return 106.5;\n   if(r===13)return 105.5;\n   if(r===12)return 104.5;\n   if(!chosen&&r===11)return 103.5;\n   return 2;\n  }\n  return !chosen&&r===14&&color===lead?106.5:0;\n }\n const ordinary=mode===\"calabresella\"?({3:17,2:16,14:15})[r]??r:bete&&r===14?1:r;\n return ordinary+(chosen?40:color===lead?20:0);\n}\nfunction legal(s){\n const hand=s.hands[s.seat];\n if(s.phase!==1)return [];\n if(karn&&!s.trick.length&&s.played===0)return hand.filter(c=>!(s.trumps.includes(suit(c))&&ranks(c)===7));\n if(karn||knuff||!s.trick.length)return hand;\n const follow=hand.filter(c=>suit(c)===suit(s.trick[0].card));\n return follow.length?follow:hand;\n}\nfunction finish(s,ctx){\n const score=s.scores;\n let winner=s.seat;\n if(karn||knuff)s.winners=[winner%2,winner%2+2];\n else if(mode===\"calabresella\"){\n  const others=score.reduce((a,b)=>a+b,0)-score[0];\n  s.winners=score[0]>others?[0]:score[0]<others?[1,2]:[0,1,2];\n }else if(rev){\n  const sweep=s.tricks.indexOf(size);\n  const best=Math.min(...score);\n  s.winners=sweep>=0?[sweep]:score.flatMap((n,i)=>n===best?[i]:[]);\n }else{\n  const best=Math.max(...score);\n  s.winners=score.flatMap((n,i)=>n===best?[i]:[]);\n }\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n const winners=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p)));\n const paid=winners.length?winners:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nconst game={\n newMatch(ctx){\n  const n=ctx.players.length;\n  const deck=Array.from({length:52},(_,i)=>i).filter(c=>karn?ranks(c)!==14:knuff?ranks(c)!==5:bete?ranks(c)>=7:rev?ranks(c)!==10:![8,9,10].includes(ranks(c)));\n  for(let i=deck.length-1;i>0;i--){\n   const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];\n  }\n  const hands=ctx.players.map((_,i)=>deck.slice(i*size,(i+1)*size));\n  const stock=deck.slice(n*size);\n  const shown=karn?hands.map(h=>h[0]):knuff?stock.slice(0,2):bete?[stock[0]]:[];\n  const trumps=karn?[suit(shown.reduce((a,b)=>ranks(b)<ranks(a)?b:a))]:knuff?[...new Set(shown.map(suit))]:bete?[suit(shown[0])]:[];\n  if(knuff&&trumps.length===1)trumps.push(suit(stock.find(c=>suit(c)!==trumps[0])));\n  if(rev||mode===\"calabresella\")hands[0].push(...stock);\n  const state={hands,stock:rev||mode===\"calabresella\"?[]:stock,shown,trumps,seat:0,\n   phase:rev||mode===\"calabresella\"?0:1,played:0,trick:[],tricks:Array(n).fill(0),scores:Array(n).fill(0),winners:[]};\n  return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n  const fail=()=>{throw new InvalidMove(\"Choose a legal move on your turn.\");};\n  const i=s.seat,n=s.hands.length;\n  if(!m||Object.keys(m).length!==1||s.winners.length||ctx.players[i].id!==id)fail();\n  const state={...s,hands:s.hands.map(h=>[...h]),stock:[...s.stock],trick:[...s.trick],scores:[...s.scores],tricks:[...s.tricks]};\n  if(s.phase===0){\n   if(!s.hands[i].includes(m.discard))fail();\n   state.hands[i]=s.hands[i].filter(c=>c!==m.discard);\n   state.stock.push(m.discard);\n   if(state.stock.length===4)state.phase=1;\n  }else{\n   if(!legal(s).includes(m.card))fail();\n   state.hands[i]=s.hands[i].filter(c=>c!==m.card);\n   state.trick.push({seat:i,card:m.card});\n   state.seat=(i+1)%n;\n   if(state.trick.length===n){\n    const table=state.trick;\n    state.seat=table.reduce((best,p,index)=>power(s,p.card,table,index)>power(s,table[best].card,table,best)?index:best,0);\n    state.seat=table[state.seat].seat;\n    const w=state.seat;\n    state.tricks[w]++;state.played++;\n    state.scores[w]+=(rev||mode===\"calabresella\")?table.reduce((sum,p)=>sum+points(p.card),0):1;\n    state.trick=[];\n    if((karn||knuff)&&state.tricks[w]+state.tricks[(w+2)%4]>size/2)return finish(state,ctx);\n    if(state.played===size){\n     if(mode===\"calabresella\")state.scores[w]+=3+state.stock.reduce((sum,c)=>sum+points(c),0);\n     return finish(state,ctx);\n    }\n   }\n  }\n  return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){\n  const {hands,stock,...visible}=s;\n  const i=ctx.players.findIndex(p=>p.id===id);\n  return {...visible,hand:hands[i]??[],legal:i===s.seat?legal(s):[]};\n },\n computerMove(s){return s.phase===0?{discard:s.hands[0][0]}:{card:legal(s)[0]};},\n randomMove(s,id,ctx){\n  if(s.phase===0)return this.computerMove(s);\n  const options=legal(s);return {card:options[Math.floor(ctx.random()*options.length)]};\n }\n};\n\n{\n  const project = game.viewFor;\n  game.viewFor = function (state, id, ctx) {\n    const view = project.call(this, state, id, ctx);\n    const active = id === ctx.players[state.seat].id && !state.winners.length;\n    if (!active) return {...view, options: []};\n    let options = view.legal.map(card => ({card}));\n    return {...view, options};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    return state.winners.length === roster.length ? {kind: 'draw'} : win(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const rank = card => card % 13 + 2;\nconst suit = card => Math.floor(card / 13);\nconst TRUMP_POWER = {11: 107, 6: 105, 2: 104, 3: 103, 4: 102, 5: 101};\n\nfunction trickWinner(cards, chosen) {\n  const lead = suit(cards[0].card);\n  const bestLedRank = Math.max(...cards.filter(play => suit(play.card) === lead).map(play => rank(play.card)));\n  function power(card, index) {\n    const value = rank(card);\n    const color = suit(card);\n    if (color === chosen) {\n      if (value === 7) return index === 0 ? 106 : 0;\n      // An off-suit discard cannot stop a partial trump.\n      const blocked = value >= 3 && value <= 5 && bestLedRank >= 16 - value;\n      if (TRUMP_POWER[value] && !blocked) return TRUMP_POWER[value];\n    }\n    return color === lead ? value : 0;\n  }\n  const strongest = cards.reduce((best, play, i) =>\n    power(play.card, i) > power(cards[best].card, best) ? i : best, 0);\n  return cards[strongest].seat;\n}\n\nfunction legal(state) {\n  if (state.winners.length) return [];\n  const hand = state.hands[state.seat];\n  if (state.played || state.trick.length) return hand;\n  return hand.filter(card => suit(card) !== state.trumps[0] || rank(card) !== 7);\n}\n\nfunction finish(state, ctx) {\n  const team = state.seat % 2;\n  state.winners = [team, team + 2];\n  const winner_ids = state.winners.map(seat => ctx.players[seat].id);\n  const humans = ctx.players.filter(player => player.kind === 'human' && player.active !== false);\n  const winningHumans = humans.filter(player => winner_ids.includes(player.id));\n  const paid = winningHumans.length ? winningHumans : humans;\n  const payouts = Object.fromEntries(paid.map((player, i) => [\n    player.id, Math.floor(ctx.pot / paid.length) + Number(i < ctx.pot % paid.length),\n  ]));\n  return {state, turn: null, payouts, outcome: {kind: 'win', winner_ids}};\n}\n\nconst game = {\n  newMatch(ctx) {\n    const deck = Array.from({length: 52}, (_, i) => i).filter(card => rank(card) !== 14);\n    for (let i = deck.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      [deck[i], deck[j]] = [deck[j], deck[i]];\n    }\n    const hands = ctx.players.map((_, i) => deck.slice(i * 5, (i + 1) * 5));\n    const shown = hands.map(hand => hand[0]);\n    const lowest = shown.reduce((a, b) => rank(b) < rank(a) ? b : a);\n    const stock = deck.slice(hands.length * 5);\n    const state = {\n      hands, stock, shown, trumps: [suit(lowest)], seat: 0, phase: 1, played: 0,\n      trick: [], tricks: Array(4).fill(0), scores: Array(4).fill(0), winners: [],\n    };\n    return {state, turn: [ctx.players[0].id]};\n  },\n\n  applyMove(state, id, move, ctx) {\n    const seat = state.seat;\n    if (!move || Object.keys(move).length !== 1 || ctx.players[seat].id !== id || !legal(state).includes(move.card)) {\n      throw new InvalidMove('Choose a legal move on your turn.');\n    }\n\n    const hands = state.hands.map((hand, i) => i === seat ? hand.filter(card => card !== move.card) : hand);\n    const trick = [...state.trick, {seat, card: move.card}];\n    const next = {...state, hands, trick, seat: (seat + 1) % 4};\n    if (trick.length === 4) {\n      const winner = trickWinner(trick, state.trumps[0]);\n      const tricks = state.tricks.map((count, i) => count + Number(i === winner));\n      Object.assign(next, {\n        seat: winner, played: state.played + 1, tricks, scores: [...tricks], trick: [],\n        last_trick: {cards: trick, winner},\n      });\n      if (tricks[winner] + tricks[(winner + 2) % 4] === 3) return finish(next, ctx);\n    }\n    return {state: next, turn: [ctx.players[next.seat].id]};\n  },\n\n  viewFor(state, id, ctx) {\n    const {hands, stock, ...visible} = state;\n    const seat = ctx.players.findIndex(player => player.id === id);\n    const playable = seat === state.seat ? legal(state) : [];\n    return {...visible, hand: hands[seat] ?? [], legal: playable, options: playable.map(card => ({card}))};\n  },\n\n  computerMove(state) {\n    return {card: legal(state)[0]};\n  },\n\n  randomMove(state, id, ctx) {\n    const options = legal(state);\n    return {card: options[Math.floor(ctx.random() * options.length)]};\n  },\n};\n",
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 590
+      "width": 560,
+      "height": 474
     },
     "boards": [
       {
@@ -1645,66 +1768,72 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 590,
+        "width": 560,
+        "height": 474,
         "color": "#162f2e",
         "line_color": "#162f2e"
       },
       {
         "id": "felt",
         "kind": "zone",
-        "x": 18,
-        "y": 208,
-        "width": 584,
-        "height": 124,
+        "x": 12,
+        "y": 177,
+        "width": 536,
+        "height": 165,
         "color": "#29473d",
-        "line_color": "#8d7650"
+        "line_color": "#779889"
       }
     ],
     "piece_types": {
       "red_card": {
         "shape": "card",
-        "width": 68,
-        "height": 83,
+        "width": 90,
+        "height": 86,
         "font_size": 25,
         "color": "#fff5df",
         "text_color": "#902934"
       },
       "black_card": {
         "shape": "card",
-        "width": 68,
-        "height": 83,
+        "width": 90,
+        "height": 86,
         "font_size": 25,
         "color": "#fff5df",
         "text_color": "#233137"
       },
-      "halo": {
+      "slot": {
         "shape": "rect",
-        "width": 76,
-        "height": 91,
-        "color": "#c9a962"
+        "width": 90,
+        "height": 86,
+        "color": "#1e3933"
+      },
+      "winner": {
+        "shape": "rect",
+        "width": 100,
+        "height": 96,
+        "color": "#ffdb89"
       }
     },
     "strings": {
-      "server_illegal": "Choose a legal move on your turn.",
       "title": "Karnöffel",
-      "board_turn": "Your move",
+      "server_illegal": "Choose a legal move on your turn.",
       "board_wait": "Waiting for {name}",
-      "board_wins": "{name} wins",
-      "board_draw": "Draw",
       "board_finished": "Game over",
       "table_player": "Player {n}",
       "table_play": "Play {card}",
       "table_hand": "Your hand",
-      "table_trump": "Trump {suit}",
       "table_trick": "Trick {n}",
-      "table_bid": "Bid {n}",
-      "table_accept": "Accept trump",
-      "table_pass": "Pass"
+      "play_turn": "{name}, play a card",
+      "team_score": "Team {n} · {score}/3",
+      "team_wins": "Team {n} wins",
+      "chosen_suit": "Chosen suit {suit}",
+      "exposed_cards": "Exposed cards",
+      "trick_won": "Trick {n} won by {name}",
+      "first_lead": "7{suit} sits out the opening lead"
     },
-    "ui_code": "const TABLE = {\"suits\": \"CDHS\", \"deck\": [[0, 2], [0, 3], [0, 4], [0, 5], [0, 6], [0, 7], [0, 8], [0, 9], [0, 10], [0, 11], [0, 12], [0, 13], [0, 14], [1, 2], [1, 3], [1, 4], [1, 5], [1, 6], [1, 7], [1, 8], [1, 9], [1, 10], [1, 11], [1, 12], [1, 13], [1, 14], [2, 2], [2, 3], [2, 4], [2, 5], [2, 6], [2, 7], [2, 8], [2, 9], [2, 10], [2, 11], [2, 12], [2, 13], [2, 14], [3, 2], [3, 3], [3, 4], [3, 5], [3, 6], [3, 7], [3, 8], [3, 9], [3, 10], [3, 11], [3, 12], [3, 13], [3, 14]], \"team\": false, \"shared_outcome\": true};\nconst WORDS = {\"server_illegal\": \"Choose a legal move on your turn.\", \"title\": \"Karnöffel\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trump\": \"Trump {suit}\", \"table_trick\": \"Trick {n}\", \"table_bid\": \"Bid {n}\", \"table_accept\": \"Accept trump\", \"table_pass\": \"Pass\"};\n\n// The reducer only sees the viewer's hand and server-authorized actions.\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const seat = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay &&\n      state.turn_of_player_indices?.includes(seat);\n    const options = active ? (view.options || view.playable?.map(card => ({card})) ||\n      view.legal?.map(card => ({card})) || []) : [];\n    const cards = view.hand || view.your_hand || [];\n    const strings = {...WORDS, ...state.strings};\n    const selecting = active && TABLE.multi_discard && view.phase < 3;\n    const key = state.move_count + ':' + seat + ':' + view.phase;\n    let picked = selecting && previous?.key === key ? previous.picked : [];\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const glyphs = {S: '♠', H: '♥', D: '♦', C: '♣', T: '◆', J: '★'};\n    const suit = value => glyphs[typeof value === 'number' ? TABLE.suits[value] : value?.toUpperCase()];\n    const cardFace = card => {\n      if (typeof card === 'string') {\n        return [card.slice(0, -1).toUpperCase(), suit(card.slice(-1))];\n      }\n      const [symbol, rank] = TABLE.deck[card] || [];\n      return [({11: 'J', 12: 'Q', 13: 'K', 14: 'A'})[rank] || rank, suit(symbol)];\n    };\n    const shortName = seat => {\n      const value = state.players?.[seat]?.name || text('table_player', {n: seat + 1});\n      return Array.from(value).length > 16 ? Array.from(value).slice(0, 15).join('') + '…' : value;\n    };\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const label = (id, content, x, y, font_size = 20, color = '#f5eedc') =>\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    const permitted = new Map(options.filter(move => move.card !== undefined || move.discard !== undefined)\n      .map(move => [move.card ?? move.discard, move]));\n    const playable = new Map();\n    const card = (id, value, position, selectable = false) => {\n      const [rank, symbol] = cardFace(value);\n      if (!symbol || rank === undefined) return;\n      const face = `${rank}${symbol}`;\n      const type = symbol === '♥' || symbol === '♦' ? 'red_card' : 'black_card';\n      scene.pieces.push({id: 'card_' + id, board: 'table', type, position, text: face});\n      if (selectable) {\n        const target = 'play_' + id;\n        scene.targets.push({id: target, board: 'table', position,\n          hit_area: {x: -38, y: -45.5, width: 76, height: 91}, color: '#00000000',\n          aria_label: text(selecting || permitted.get(value).discard !== undefined ? 'table_discard' : 'table_play', {card: face})});\n        playable.set(target, selecting ? {select: value} : permitted.get(value));\n      }\n    };\n    const control = (id, content, move) => {\n      scene.controls.push({id, label: content, kind: 'button'});\n      playable.set(id, move);\n    };\n\n    label('title', text('title'), 23, 16, 31);\n    const acting = state.turn_of_player_indices?.[0];\n    const winners = view.winners || (view.winner >= 0 && view.winner !== null ? [view.winner] : []);\n    if (state.status === 'over') {\n      const winning = TABLE.team ? [] : winners;\n      const tied = TABLE.shared_outcome || TABLE.auction ? winners.length === state.players.length : winners.length > 1;\n      const outcome = winning.length === 1 ? text('board_wins', {name: shortName(winning[0])})\n        : view.draw || view.winner === -1 || tied ? text('board_draw') : text('board_finished');\n      label('status', outcome, 24, 55);\n    } else if (active || Number.isInteger(acting)) {\n      label('status', active ? text('board_turn') : text('board_wait', {name: shortName(acting)}), 24, 55);\n    }\n\n    const score = TABLE.auction && !TABLE.uses_points ? view.tricks :\n      view.scores || view.points || view.tricks || view.deal_points || [];\n    (state.players || []).forEach((_, i) => {\n      if (typeof score[i] === 'number') label(`score_${i}`, `${shortName(i)} · ${score[i]}`,\n        24 + (i % 3) * 202, 92 + Math.floor(i / 3) * 25, 16);\n    });\n    const currentTrump = suit(view.trump ?? view.trump_suit ??\n      (Array.isArray(view.trumps) ? view.trumps[0] : view.trumps));\n    const trumpCard = view.trump_card ?? view.upcard ?? view.up;\n    if (currentTrump) label('trump', text('table_trump', {suit: currentTrump}), 24, 146, 19, '#f3d183');\n    if (trumpCard != null && trumpCard !== -1) card('trump', trumpCard, {x: 555, y: 173});\n    if (view.bid > 0) label('bid', text('table_bid', {n: view.bid}), 244, 146, 18, '#f3d183');\n    if (Number.isInteger(view.trick_number)) label('trick', text('table_trick', {n: view.trick_number + 1}),\n      24, 190, 18);\n    if (Array.isArray(view.shown)) view.shown.forEach((value, index) => {\n      const [rank, symbol] = cardFace(value);\n      label('shown_' + index, String(rank) + symbol, 336 + index * 64, 146, 21, '#f3d183');\n    });\n\n    const current = Array.isArray(view.trick) ? view.trick : view.trick?.cards || view.table || [];\n    const lastTrick = view.last_trick || view.lastTrick || [];\n    const trick = current.length ? current : (lastTrick.cards || lastTrick);\n    if (Array.isArray(trick)) trick.forEach((entry, i) => {\n      const position = {x: 310 + (i - (trick.length - 1) / 2) * 90, y: 263};\n      card('trick_' + i, entry.card ?? entry.c, position);\n      const player = entry.player ?? entry.seat ?? entry.p;\n      if (Number.isInteger(player)) label(`played_${i}`, shortName(player), position.x - 34, 314, 14);\n    });\n    if (cards.length) label('hand', text('table_hand'), 24, 351, 20, '#c7e3d6');\n    const selectionId = selecting && message.event?.type === 'tap' ? /^play_hand_(\\d+)$/.exec(message.event.id) : null;\n    if (selectionId) {\n      const value = cards[Number(selectionId[1])];\n      if (value !== undefined) picked = picked.includes(value) ? picked.filter(card => card !== value) : [...picked, value];\n    }\n    cards.forEach((value, i) => {\n      const row = Math.floor(i / 7);\n      const count = Math.min(7, cards.length - row * 7);\n      const position = {x: 310 + ((i % 7) - (count - 1) / 2) * 84, y: 422 + row * 100};\n      if (permitted.has(value) || picked.includes(value)) scene.pieces.push({id: 'halo_' + i, board: 'table', type: 'halo', position});\n      card('hand_' + i, value, position, selecting || permitted.has(value));\n    });\n    if (selecting) control('discard_selection', text('table_discard_selection', {n: picked.length}),\n      {discard: cards.filter(value => picked.includes(value))});\n    for (const [index, move] of options.entries()) {\n      if (move.card !== undefined || move.discard !== undefined) continue;\n      const label = move.trump !== undefined ? move.trump === 4 && TABLE.auction ? text('table_no_trump') :\n        text('table_trump', {suit: suit(move.trump)}) :\n        move.accept === true ? text('table_accept') : move.dark ? text('table_dark') :\n        move.bid > 0 ? text('table_bid', {n: move.bid}) : text('table_pass');\n      control('option_' + index, label, move);\n    }\n    const move = active && message.event?.type === 'tap' ? playable.get(message.event.id) : null;\n    return {scene, ...(TABLE.multi_discard ? {local_state: {key, picked}} : {}),\n      ...(move && move.select === undefined ? {make_move: move} : {})};\n  }\n};\n",
+    "ui_code": "const WORDS = {\"title\": \"Karnöffel\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_wait\": \"Waiting for {name}\", \"board_finished\": \"Game over\", \"table_player\": \"Player {n}\", \"table_play\": \"Play {card}\", \"table_hand\": \"Your hand\", \"table_trick\": \"Trick {n}\", \"play_turn\": \"{name}, play a card\", \"team_score\": \"Team {n} · {score}/3\", \"team_wins\": \"Team {n} wins\", \"chosen_suit\": \"Chosen suit {suit}\", \"exposed_cards\": \"Exposed cards\", \"trick_won\": \"Trick {n} won by {name}\", \"first_lead\": \"7{suit} sits out the opening lead\"};\n\nconst SUITS = ['♣', '♦', '♥', '♠'];\nconst BOARD_WIDTH = 560;\nconst HAND_Y = 411;\nconst TABLE_Y = 270;\nconst rank = card => card % 13 + 2;\nconst suit = card => Math.floor(card / 13);\nconst face = card => (({11: 'J', 12: 'Q', 13: 'K'})[rank(card)] || rank(card)) + SUITS[suit(card)];\nconst cardId = card => 'card_' + card;\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view || state.state || {};\n    const acting = state.turn_of_player_indices?.[0];\n    const winners = view.winners || [];\n    const active = state.status === 'ongoing' && !state.replay && acting != null &&\n      state.acting_for_player_index === acting && winners.length === 0;\n    const options = new Map((active ? view.options || [] : []).map(move => [cardId(move.card), move]));\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (token, name) => args[name] ?? token);\n    const scene = {pieces: [], targets: [], controls: [], labels: []};\n    const white = '#fff5df';\n    const muted = '#c3ded5';\n    const gold = '#ffdb89';\n    const teams = ['#ffdb89', '#bde4fe'];\n    const label = (id, content, x, y, font_size, color = white) => {\n      scene.labels.push({id, text: content, x, y, font_size, color});\n    };\n    const name = seat => {\n      const letters = Array.from(state.players?.[seat]?.name || text('table_player', {n: seat + 1}));\n      return letters.length > 11 ? letters.slice(0, 10).join('') + '…' : letters.join('');\n    };\n    const nameSize = seat => Math.min(21, 110 / Array.from(name(seat)).reduce(\n      (width, char) => width + (char.codePointAt(0) >= 0x2e80 ? 1 : 0.7), 0));\n    const marker = (id, type, x, y) => scene.pieces.push({\n      id, type, board: 'table', position: {x, y}, actions: [],\n    });\n    const addCard = (card, x, y, playable = false) => {\n      const id = cardId(card);\n      const value = face(card);\n      scene.pieces.push({\n        id, board: 'table', position: {x, y}, text: value,\n        type: [1, 2].includes(suit(card)) ? 'red_card' : 'black_card',\n        actions: playable ? ['tap'] : [],\n        aria_label: playable ? text('table_play', {card: value}) : value,\n      });\n    };\n\n    if (winners.length) {\n      label('status', text('team_wins', {n: winners[0] % 2 + 1}), 18, 12, 30, teams[winners[0] % 2]);\n    } else if (state.status === 'over') {\n      label('status', text('board_finished'), 18, 12, 30);\n    } else if (Number.isInteger(acting)) {\n      label('status', text(active ? 'play_turn' : 'board_wait', {name: name(acting)}), 18, 12, 30);\n    }\n\n    for (const team of [0, 1]) {\n      const x = 18 + 273 * team;\n      const tricks = (view.tricks?.[team] || 0) + (view.tricks?.[team + 2] || 0);\n      label('score_' + team, text('team_score', {n: team + 1, score: tricks}), x, 61, 24, teams[team]);\n      label('partner_a_' + team, name(team), x, 91, nameSize(team));\n      label('partner_b_' + team, name(team + 2), x + 132, 91, nameSize(team + 2));\n    }\n\n    const chosen = view.trumps?.[0];\n    if (Number.isInteger(chosen)) {\n      label('chosen', text('chosen_suit', {suit: SUITS[chosen]}), 18, 131, 24, gold);\n    }\n    if (view.shown?.length) {\n      const low = view.shown.reduce((a, b) => rank(b) < rank(a) ? b : a);\n      label('deal', text('exposed_cards'), 305, 122, 17, muted);\n      view.shown.forEach((card, index) => {\n        label('exposed_' + index, face(card), 309 + 60 * index, 145, 23, card === low ? gold : white);\n      });\n    }\n\n    const current = view.trick || [];\n    const previous = view.last_trick;\n    const complete = !current.length && previous;\n    const trick = complete ? previous.cards : current;\n    if (complete) {\n      label('trick', text('trick_won', {n: view.played, name: name(previous.winner)}), 18, 185, 24, gold);\n    } else if (Number.isInteger(view.played)) {\n      label('trick', text('table_trick', {n: view.played + 1}), 18, 185, 24);\n    }\n\n    const firstSeat = trick[0]?.seat ?? acting ?? 0;\n    for (let index = 0; index < 4; index++) {\n      const x = 74 + 137 * index;\n      const seat = (firstSeat + index) % 4;\n      const entry = trick[index];\n      if (!entry) marker('slot_' + index, 'slot', x, TABLE_Y);\n      if (entry && complete && entry.seat === previous.winner) {\n        marker('winner_card', 'winner', x, TABLE_Y);\n      }\n      if (entry) addCard(entry.card, x, TABLE_Y);\n      label('seat_' + seat, name(seat), x - 49, 320, nameSize(seat), teams[seat % 2]);\n    }\n\n    const hand = view.hand || [];\n    const restricted = active && view.played === 0 && current.length === 0 &&\n      hand.some(card => suit(card) === chosen && rank(card) === 7);\n    if (hand.length && !winners.length) {\n      label('hand', text(restricted ? 'first_lead' : 'table_hand', {suit: SUITS[chosen]}), 18, 346, 24, muted);\n      hand.forEach((card, index) => {\n        const x = BOARD_WIDTH / 2 + (index - (hand.length - 1) / 2) * 108;\n        addCard(card, x, HAND_Y, options.has(cardId(card)));\n      });\n    }\n\n    const move = message.event?.type === 'tap' ? options.get(message.event.id) : undefined;\n    return move ? {scene, make_move: move} : {scene};\n  },\n\n  getLastMoveAnimations(view, scene) {\n    const trick = view.trick?.length ? view.trick : view.last_trick?.cards;\n    if (!trick?.length) return [];\n    const last = trick[trick.length - 1];\n    const piece = scene.pieces.find(item => item.id === cardId(last.card));\n    if (!piece) return [];\n    return [{\n      piece_id: piece.id,\n      path: [\n        {board: 'table', position: {x: piece.position.x, y: TABLE_Y - 42}},\n        {board: 'table', position: piece.position},\n      ],\n    }];\n  },\n};\n",
     "motion": {
-      "move_ms": 260,
+      "move_ms": 800,
       "turn_pause_ms": 0
     }
   },
@@ -1712,183 +1841,183 @@
     "ar": {
       "display_name": "Karnöffel",
       "short_description": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-      "game_logic_rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
+      "game_logic_rules": "يلعب أربعة أشخاص توزيعة واحدة في فريقين، ويجلس الشريكان متقابلين. يحصل كل لاعب على خمس أوراق من مجموعة بلا آسات. تحدد أدنى ورقة مكشوفة الفئة المختارة. عند التعادل تُعتمد الورقة التي وُزّعت أولًا.\n\nيبدأ صاحب المقعد الأول، ثم يستمر اللعب مع عقارب الساعة. يمكنك لعب أي فئة. تفوز أعلى ورقة من فئة البدء ما لم تتغلب عليها ورقة من الفئة المختارة. يبدأ الفائز بالأكلة التالية. يفوز الفريق الذي يحرز ثلاث أكلات أولًا.\n\nأوراق J و6 و2 من الفئة المختارة هي أقوى أوراق الحكم بهذا الترتيب. أمام فئة أخرى، تتغلب 3 المختارة على الأوراق حتى Q، و4 حتى J، و5 حتى 10. إذا بدأت الأكلة بالفئة المختارة فالترتيب هو J ثم 6 ثم 2 ثم K ثم 3 ثم Q ثم 4 ثم 5 ثم 10 ثم 9 ثم 8. تهزم 7 المختارة كل الأوراق عدا J من فئتها إذا بدأت الأكلة، وتخسر إذا لُعبت لاحقًا. لا يجوز أن تبدأ بها الأكلة الأولى.",
       "game_ui_rules": "اضغط على ورقة مميزة للعبها.",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
       },
       "client_strings": {
-        "server_illegal": "اختر حركة قانونية في دورك.",
         "title": "Karnöffel",
-        "board_turn": "دورك",
+        "server_illegal": "اختر حركة قانونية في دورك.",
         "board_wait": "في انتظار {name}",
-        "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
         "board_finished": "انتهت اللعبة",
         "table_player": "اللاعب {n}",
         "table_play": "العب {card}",
         "table_hand": "أوراقك",
-        "table_trump": "الحكم {suit}",
         "table_trick": "الأكلة {n}",
-        "table_bid": "زايد بـ {n}",
-        "table_accept": "اقبل الحكم",
-        "table_pass": "مرّر"
+        "play_turn": "{name}، العب ورقة",
+        "team_score": "الفريق {n} · {score}/3",
+        "team_wins": "فاز الفريق {n}",
+        "chosen_suit": "الفئة المختارة {suit}",
+        "exposed_cards": "الأوراق المكشوفة",
+        "trick_won": "فاز {name} بالأكلة {n}",
+        "first_lead": "لا تبدأ الأكلة الأولى بورقة 7{suit}"
       }
     },
     "de": {
       "display_name": "Karnöffel",
       "short_description": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-      "game_logic_rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
+      "game_logic_rules": "Vier Personen spielen eine Runde in zwei Teams. Gegenüber sitzende Personen sind Partner. Alle erhalten fünf Karten aus einem Blatt ohne Asse. Die niedrigste offene Karte bestimmt die gewählte Farbe. Bei Gleichstand zählt die zuerst ausgeteilte Karte.\n\nPlatz eins spielt zuerst aus, danach geht es im Uhrzeigersinn weiter. Du darfst jede Farbe spielen. Die höchste Karte der ausgespielten Farbe sticht, sofern keine wirksame Karte der gewählten Farbe sie schlägt. Wer sticht, spielt als Nächstes aus. Das erste Team mit drei Stichen gewinnt.\n\nBube, 6 und 2 der gewählten Farbe sind in dieser Reihenfolge volle Trümpfe. Gegen eine andere Farbe sticht die gewählte 3 bis zur Dame, die 4 bis zum Buben und die 5 bis zur 10. Wird die gewählte Farbe ausgespielt, gilt Bube, 6, 2, König, 3, Dame, 4, 5, 10, 9, 8. Die gewählte 7 sticht beim Ausspiel alles außer dem gewählten Buben und verliert sonst. Sie darf den ersten Stich nicht eröffnen.",
       "game_ui_rules": "Tippe auf eine markierte Karte, um sie zu spielen.",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
       },
       "client_strings": {
-        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
         "title": "Karnöffel",
-        "board_turn": "Du bist am Zug",
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
         "board_wait": "{name} ist am Zug",
-        "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
         "board_finished": "Spiel beendet",
         "table_player": "Spieler {n}",
         "table_play": "{card} spielen",
         "table_hand": "Deine Hand",
-        "table_trump": "Trumpf {suit}",
         "table_trick": "Stich {n}",
-        "table_bid": "{n} bieten",
-        "table_accept": "Trumpf annehmen",
-        "table_pass": "Passen"
+        "play_turn": "{name}, spiele eine Karte",
+        "team_score": "Team {n} · {score}/3",
+        "team_wins": "Team {n} gewinnt",
+        "chosen_suit": "Gewählte Farbe {suit}",
+        "exposed_cards": "Offene Karten",
+        "trick_won": "{name} gewinnt Stich {n}",
+        "first_lead": "7{suit} darf den ersten Stich nicht eröffnen"
       }
     },
     "es": {
       "display_name": "Karnöffel",
       "short_description": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-      "game_logic_rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
+      "game_logic_rules": "Cuatro personas juegan una mano en dos parejas. Los compañeros se sientan enfrente. Cada persona recibe cinco cartas de una baraja sin ases. La carta descubierta más baja fija el palo elegido. En caso de empate, cuenta la primera que se repartió.\n\nSale el primer asiento y se juega en sentido horario. Puedes jugar cualquier palo. Gana la carta más alta del palo de salida salvo que la supere una carta del palo elegido. Quien gana la baza sale en la siguiente. La primera pareja que gana tres bazas gana la partida.\n\nLa J, el 6 y el 2 del palo elegido son triunfos plenos, en ese orden. Frente a otro palo, el 3 elegido vence hasta la Q, el 4 hasta la J y el 5 hasta el 10. Si se abre con el palo elegido, el orden es J, 6, 2, K, 3, Q, 4, 5, 10, 9, 8. El 7 elegido solo gana si abre la baza y no se juega la J elegida. No puede abrir la primera baza.",
       "game_ui_rules": "Toca una carta resaltada para jugarla.",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
       },
       "client_strings": {
-        "server_illegal": "Elige una jugada válida en tu turno.",
         "title": "Karnöffel",
-        "board_turn": "Tu turno",
+        "server_illegal": "Elige una jugada válida en tu turno.",
         "board_wait": "Esperando a {name}",
-        "board_wins": "Gana {name}",
-        "board_draw": "Empate",
         "board_finished": "Partida terminada",
         "table_player": "Jugador {n}",
         "table_play": "Jugar {card}",
         "table_hand": "Tu mano",
-        "table_trump": "Triunfo {suit}",
         "table_trick": "Baza {n}",
-        "table_bid": "Pujar {n}",
-        "table_accept": "Aceptar triunfo",
-        "table_pass": "Pasar"
+        "play_turn": "{name}, juega una carta",
+        "team_score": "Equipo {n} · {score}/3",
+        "team_wins": "Gana el equipo {n}",
+        "chosen_suit": "Palo elegido {suit}",
+        "exposed_cards": "Cartas descubiertas",
+        "trick_won": "{name} gana la baza {n}",
+        "first_lead": "El 7{suit} no abre la primera baza"
       }
     },
     "fr": {
       "display_name": "Karnöffel",
       "short_description": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-      "game_logic_rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
+      "game_logic_rules": "Quatre personnes jouent une donne en deux équipes. Les partenaires sont face à face. Chacun reçoit cinq cartes d’un jeu sans as. La carte dévoilée la plus basse fixe la couleur choisie. En cas d’égalité, la première distribuée compte.\n\nLa première place entame, puis on joue dans le sens horaire. Vous pouvez jouer n’importe quelle couleur. La plus forte carte de la couleur demandée remporte le pli, sauf si une carte de la couleur choisie la bat. Le gagnant du pli entame le suivant. La première équipe à gagner trois plis remporte la partie.\n\nLe valet, le 6 et le 2 de la couleur choisie sont les atouts pleins, dans cet ordre. Contre une autre couleur, le 3 choisi bat jusqu’à la dame, le 4 jusqu’au valet et le 5 jusqu’au 10. Si la couleur choisie est entamée, l’ordre est valet, 6, 2, roi, 3, dame, 4, 5, 10, 9, 8. Le 7 choisi bat tout sauf le valet choisi quand il entame un pli. Sinon, il perd. Il ne peut pas entamer le premier pli.",
       "game_ui_rules": "Touchez une carte en surbrillance pour la jouer.",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
       },
       "client_strings": {
-        "server_illegal": "Choisissez un coup légal à votre tour.",
         "title": "Karnöffel",
-        "board_turn": "À vous de jouer",
+        "server_illegal": "Choisissez un coup légal à votre tour.",
         "board_wait": "En attente de {name}",
-        "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
         "board_finished": "Partie terminée",
         "table_player": "Joueur {n}",
         "table_play": "Jouer {card}",
         "table_hand": "Votre main",
-        "table_trump": "Atout {suit}",
         "table_trick": "Pli {n}",
-        "table_bid": "Enchère {n}",
-        "table_accept": "Accepter l’atout",
-        "table_pass": "Passer"
+        "play_turn": "{name}, jouez une carte",
+        "team_score": "Équipe {n} · {score}/3",
+        "team_wins": "L’équipe {n} gagne",
+        "chosen_suit": "Couleur choisie {suit}",
+        "exposed_cards": "Cartes dévoilées",
+        "trick_won": "{name} remporte le pli {n}",
+        "first_lead": "Le 7{suit} ne peut pas ouvrir le premier pli"
       }
     },
     "hi": {
       "display_name": "Karnöffel",
       "short_description": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-      "game_logic_rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
+      "game_logic_rules": "चार खिलाड़ी दो साझेदारियों में एक बाज़ी खेलते हैं। आमने-सामने बैठे खिलाड़ी साझेदार हैं। इक्कों के बिना गड्डी से हर खिलाड़ी को पाँच पत्ते मिलते हैं। सबसे छोटा खुला पत्ता सूट तय करता है। बराबरी पर पहले बाँटा गया पत्ता गिना जाता है।\n\nपहली सीट से शुरुआत होती है और खेल घड़ी की दिशा में चलता है। आप किसी भी सूट का पत्ता खेल सकते हैं। जिस सूट से चाल शुरू हुई उसका सबसे बड़ा पत्ता जीतता है, जब तक चुने हुए सूट का कोई पत्ता उसे हरा न दे। चाल का विजेता अगली चाल शुरू करता है। तीन चालें जीतने वाली पहली टीम बाज़ी जीतती है।\n\nचुने हुए सूट के J, 6 और 2 इसी क्रम में पूरे तुरुप हैं। दूसरे सूट के विरुद्ध चुना हुआ 3, Q तक के पत्तों को, 4, J तक के पत्तों को, और 5, 10 तक के पत्तों को हराता है। चुने हुए सूट से शुरुआत पर क्रम J, 6, 2, K, 3, Q, 4, 5, 10, 9, 8 है। चुना हुआ 7 चाल शुरू करे तो केवल उसी सूट के J से हारता है। बाकी जगह से खेलने पर वह हारता है और पहली चाल उससे शुरू नहीं हो सकती।",
       "game_ui_rules": "पत्ता खेलने के लिए चमकते पत्ते पर टैप करें।",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
       },
       "client_strings": {
-        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
         "title": "Karnöffel",
-        "board_turn": "आपकी बारी",
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
         "board_wait": "{name} की प्रतीक्षा",
-        "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
         "board_finished": "खेल समाप्त",
         "table_player": "खिलाड़ी {n}",
         "table_play": "{card} खेलें",
         "table_hand": "आपके पत्ते",
-        "table_trump": "तुरुप {suit}",
         "table_trick": "चाल {n}",
-        "table_bid": "{n} की बोली",
-        "table_accept": "तुरुप स्वीकारें",
-        "table_pass": "पास"
+        "play_turn": "{name}, एक पत्ता खेलें",
+        "team_score": "टीम {n} · {score}/3",
+        "team_wins": "टीम {n} जीती",
+        "chosen_suit": "चुना हुआ सूट {suit}",
+        "exposed_cards": "खुले पत्ते",
+        "trick_won": "{name} ने चाल {n} जीती",
+        "first_lead": "पहली चाल 7{suit} से शुरू नहीं हो सकती"
       }
     },
     "pt": {
       "display_name": "Karnöffel",
       "short_description": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
-      "game_logic_rules": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.",
+      "game_logic_rules": "Quatro pessoas jogam uma mão em duas duplas. Os parceiros se sentam frente a frente. Cada pessoa recebe cinco cartas de um baralho sem ases. A menor carta revelada define o naipe escolhido. Em caso de empate, vale a primeira distribuída.\n\nA primeira posição abre a rodada e o jogo segue no sentido horário. Você pode jogar qualquer naipe. A carta mais alta do naipe de saída vence, a menos que uma carta do naipe escolhido a supere. Quem vence uma vaza abre a seguinte. A primeira dupla a ganhar três vazas vence a partida.\n\nO valete, o 6 e o 2 do naipe escolhido são trunfos plenos, nessa ordem. Contra outro naipe, o 3 escolhido vence até a dama, o 4 até o valete e o 5 até o 10. Se o naipe escolhido abrir a vaza, a ordem é valete, 6, 2, rei, 3, dama, 4, 5, 10, 9, 8. O 7 escolhido vence todas as cartas exceto o valete escolhido quando abre a vaza, e perde nas demais posições. Ele não pode abrir a primeira vaza.",
       "game_ui_rules": "Toque numa carta destacada para jogá-la.",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins."
       },
       "client_strings": {
-        "server_illegal": "Escolhe uma jogada válida na tua vez.",
         "title": "Karnöffel",
-        "board_turn": "Sua vez",
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
         "board_wait": "Aguardando {name}",
-        "board_wins": "{name} venceu",
-        "board_draw": "Empate",
         "board_finished": "Fim da partida",
         "table_player": "Jogador {n}",
         "table_play": "Jogar {card}",
         "table_hand": "Sua mão",
-        "table_trump": "Trunfo {suit}",
         "table_trick": "Vaza {n}",
-        "table_bid": "Licitar {n}",
-        "table_accept": "Aceitar trunfo",
-        "table_pass": "Passar"
+        "play_turn": "{name}, jogue uma carta",
+        "team_score": "Equipe {n} · {score}/3",
+        "team_wins": "A equipe {n} vence",
+        "chosen_suit": "Naipe escolhido {suit}",
+        "exposed_cards": "Cartas reveladas",
+        "trick_won": "{name} vence a vaza {n}",
+        "first_lead": "O 7{suit} não pode abrir a primeira vaza"
       }
     },
     "zh": {
       "display_name": "Karnöffel",
       "short_description": "对座搭档。最低明牌决定特选花色。该花色的 J 最大，7 仅领出时有效且不能首墩领出。可以不跟花色。先赢三墩获胜。",
-      "game_logic_rules": "对座搭档。最低明牌决定特选花色。该花色的 J 最大，7 仅领出时有效且不能首墩领出。可以不跟花色。先赢三墩获胜。",
+      "game_logic_rules": "四人分成两队，坐在对面的两人为搭档。只打一局。使用去掉 A 的牌，每人五张。四张亮牌中点数最低的一张决定选定花色。同点数时，以最先发出的牌为准。\n\n第一座位领出，之后按顺时针方向出牌。可以出任意花色。领出花色中最大的牌赢墩，但可能被有王牌效力的选定花色牌压过。赢墩者领出下一墩，先赢三墩的队伍获胜。\n\n选定花色的 J、6、2 都是王牌，按此顺序由强到弱。对其他花色，选定花色的 3 可压过 Q 及以下的牌，4 可压过 J 及以下的牌，5 可压过 10 及以下的牌。若领出选定花色，牌序为 J、6、2、K、3、Q、4、5、10、9、8。选定花色的 7 领出时只会输给同花色的 J，跟出时必输，且不能领出首墩。",
       "game_ui_rules": "点击高亮的手牌出牌。",
       "tutorial_strings": {
         "Partners sit opposite. The lowest exposed card chooses the special suit. The chosen jack is highest. The chosen seven works only when led and cannot open the first trick. Follow suit is optional. First team to three tricks wins.": "对座搭档。最低明牌决定特选花色。该花色的 J 最大，7 仅领出时有效且不能首墩领出。可以不跟花色。先赢三墩获胜。"
       },
       "client_strings": {
-        "server_illegal": "请在自己的回合选择合法走法。",
         "title": "Karnöffel",
-        "board_turn": "轮到你了",
+        "server_illegal": "请在自己的回合选择合法走法。",
         "board_wait": "等待 {name}",
-        "board_wins": "{name} 获胜",
-        "board_draw": "平局",
         "board_finished": "游戏结束",
         "table_player": "玩家 {n}",
         "table_play": "打出 {card}",
         "table_hand": "你的手牌",
-        "table_trump": "主牌 {suit}",
         "table_trick": "第 {n} 墩",
-        "table_bid": "叫牌 {n}",
-        "table_accept": "接受主牌",
-        "table_pass": "跳过"
+        "play_turn": "{name}，请出牌",
+        "team_score": "队伍 {n} · {score}/3",
+        "team_wins": "队伍 {n} 获胜",
+        "chosen_suit": "选定花色 {suit}",
+        "exposed_cards": "亮出的牌",
+        "trick_won": "{name} 赢得第 {n} 墩",
+        "first_lead": "首墩不能用 7{suit} 领出"
       }
     }
   },
