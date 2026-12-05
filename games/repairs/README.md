@@ -13323,3 +13323,24 @@ paddle, canoe, destination, and any cargo option directly. The board
 shows the latest public action, current, cargo, banked gems and winners.
 Players who lost both canoes must spend a banked gem on a replacement
 if they have one. [Zoch Verlag rulebook](https://www.zoch-verlag.com/zoch_en/categories/family-games/niagara-601124900-en.html#downloads)
+
+### Mall Madness v2
+
+Export [pinned v1](https://buildplay.fun/games/ce513239-33eb-4e95-a164-2d12e622e4be/versions/1)
+as `server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`
+and `presentation.json` from the remaining presentation fields. Export the
+seven submitted locales as `translations.json` and `game_ui_rules` as
+`ui-instructions.txt`. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/15434c11/games/declarative/mall_madness.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](mall-madness-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the bundled reducer with
+`python3 tools/build_archived_path_games.py mall_madness`.
+
+The 2–4-player BuildPlay variant keeps its three-item lists, 16-space loop,
+automatic purchases and 300-turn scoring. Completing a list after passing
+the entrance requires another return. Completing it at the entrance itself
+can still win. The compact board shows shopping progress, who rolls next,
+the last roll and purchase, and how the game ended.
+[Hasbro's 2020 instructions](https://instructions.hasbro.com/en-us/instruction/Mall-Madness-Electronic-Shopping-Spree-Board-Game-for-Kids-Ages-9-and-Up)
+describe the tabletop game's six-item shopping race and return to parking.
