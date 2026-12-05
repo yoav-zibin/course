@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import tempfile
 import time
@@ -38,6 +39,21 @@ def current_metadata(game_id, token):
                     headers={'Authorization': 'Bearer ' + token})
     with urlopen(query, timeout=45) as response:
         return json.loads(json.load(response)['fields']['json']['stringValue'])
+
+
+def compact_chess_diagrams(contract):
+    """Inherit the uniform font in the illustrated Los Alamos Chess boards."""
+    root = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 420">'
+    font = ' font-family="sans-serif"'
+    for case in contract['cases']:
+        for image in case['images']:
+            svg = image['svg']
+            if not svg.startswith(root):
+                continue
+            tags = re.findall(r'<text\s[^>]*>', svg)
+            if tags and all(font in tag for tag in tags):
+                svg = re.sub(r'<text\s[^>]*>', lambda tag: tag.group().replace(font, ''), svg)
+                image['svg'] = root[:-1] + font + '>' + svg[len(root):]
 
 
 def build_payload(game, metadata, credential):
@@ -70,6 +86,8 @@ def build_payload(game, metadata, credential):
         subprocess.run(['node', str(ROOT / 'tools/migrate_public_views.mjs'), str(file)], check=True,
                        stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
         fields = json.loads(file.read_text())
+    if fields['name'] == 'Los Alamos Chess':
+        compact_chess_diagrams(fields['unit_tests'])
     fields['game_addition_request_id_and_secret'] = credential
     return GameImport.model_validate(fields)
 
