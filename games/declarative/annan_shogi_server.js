@@ -3,10 +3,12 @@ const back=[6,9,2,3,1,3,2,9,6];
 const promotions={2:14,5:8,6:15,9:16,4:11,7:12};
 const demotions=Object.fromEntries(Object.entries(promotions).map(([base,promoted])=>[promoted,Number(base)]));
 const owner=p=>p>0?0:1;
-const positionKey=(board,hands,seat)=>[seat,board.join(","),...hands.map(h=>[...h].sort().join(","))].join("/");
+// One character per signed piece is an exact encoding of all 81 squares.
+const positionKey=(board,hands,seat)=>
+  seat+String.fromCharCode(...board.map(p=>65+p))+"/"+hands.map(h=>[...h].sort().join("")).join("/");
 function reaches(board,from,to){
   const p=board[from],forward=-Math.sign(p),behind=board[from-forward*W];
-  const k=Math.abs(behind&&owner(behind)===owner(p)?behind:p);
+  const k=Math.abs(behind*p>0?behind:p);
   const dx=to%W-from%W,dy=Math.floor(to/W)-Math.floor(from/W);
   const x=Math.abs(dx),y=Math.abs(dy);
   if(!x&&!y)return false;
@@ -16,7 +18,7 @@ function reaches(board,from,to){
   if(k===5)return !x&&dy===forward;
   if(k===9)return x===1&&dy===2*forward;
   if(k===11&&x+y===1||k===12&&x===1&&y===1)return true;
-  if(k===6&&(x||dy*forward<=0)||[4,11].includes(k)&&x!==y||[7,12].includes(k)&&x&&y)return false;
+  if(k===6&&(x||dy*forward<=0)||(k===4||k===11)&&x!==y||(k===7||k===12)&&x&&y)return false;
   const step=Math.sign(dx)+W*Math.sign(dy);
   for(let i=from+step;i!==to;i+=step)if(board[i])return false;
   return true;
@@ -32,27 +34,33 @@ function checked(board,seat){
   const king=board.indexOf(seat===0?1:-1);
   return board.some((p,i)=>p&&owner(p)!==seat&&reaches(board,i,king));
 }
-function* legalMoves(board,seat,hand,otherHand){
+function* legalMoves(board,seat,hand,otherHand,requested){
   const enemy=1-seat;
   const last=seat===0?0:H-1;
   const zone=row=>Math.abs(row-last)<3;
-  for(let from=0;from<S;from++){
+  const firstFrom=requested?.from??0, endFrom=requested?requested.from+1:S;
+  const firstTo=requested?.to??0, endTo=requested?requested.to+1:S;
+  for(let from=Math.max(0,firstFrom);from<endFrom;from++){
     const p=board[from],k=Math.abs(p);
     if(!p||owner(p)!==seat)continue;
     const row=Math.floor(from/W);
-    for(let to=0;to<S;to++){
+    for(let to=firstTo;to<endTo;to++){
       const dst=board[to];
       if(dst&&(owner(dst)!==enemy||Math.abs(dst)===1)||!reaches(board,from,to))continue;
       const dest=Math.floor(to/W);
       const possible=promotions[k]&&(zone(row)||zone(dest));
-      for(const promote of possible?[false,true]:[false]){
-        const m={from,to,promote,drop:0};
-        if(!checked(changed(board,m),seat))yield m;
-      }
+      const m={from,to,promote:false,drop:0};
+      // Promotion changes the mover's type, but neither occupancy nor any
+      // enemy piece's movement, so both forms have the same king safety.
+      if(checked(changed(board,m),seat))continue;
+      if(!requested?.promote)yield m;
+      if(possible&&requested?.promote!==false)yield {...m,promote:true};
     }
   }
+  if(requested&&requested.from!==-1)return;
   const sign=seat===0?1:-1;
-  for(const k of new Set(hand))for(let to=0;to<S;to++){
+  const kinds=requested?hand.filter(k=>requested.drop===k*sign):hand;
+  for(const k of new Set(kinds))for(let to=firstTo;to<endTo;to++){
     if(board[to])continue;
     const file=to%W;
     if(k===5&&board.some((p,i)=>p===5*sign&&i%W===file))continue;
@@ -89,7 +97,10 @@ const game={
   },
   applyMove(s,id,m,ctx){
     if(!m||Object.keys(m).length!==4||s.over||ctx.players[s.seat].id!==id||
-      !moves(s.board,s.seat,s.hands[s.seat],s.hands[1-s.seat]).some(o=>o.from===m.from&&o.to===m.to&&o.promote===m.promote&&o.drop===m.drop))
+      !Number.isInteger(m.from)||m.from<-1||m.from>=S||
+      !Number.isInteger(m.to)||m.to<0||m.to>=S||
+      typeof m.promote!=="boolean"||(m.from===-1?m.promote:m.drop!==0)||
+      legalMoves(s.board,s.seat,s.hands[s.seat],s.hands[1-s.seat],m).next().done)
       throw new InvalidMove("Choose a legal move on your turn.");
     const board=changed(s.board,m),seat=1-s.seat;
     const hands=s.hands.map(h=>[...h]);
