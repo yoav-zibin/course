@@ -222,7 +222,60 @@ def rebuild_fox_and_geese_orthogonal(package):
                        f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer)
 
 
+def rebuild_yote(package):
+    locales = json.loads((PACKAGES / "locales/yote.json").read_text(encoding="utf-8"))
+    ui = package["declarative_ui"]
+    original_strings = ui["strings"]
+    retained = {
+        "title", "board_wins", "board_draw", "board_finished", "chess_origin",
+        "chess_destination", "chess_reset", "place_at", "remove_at", "remove_prompt",
+    }
+    for locale, words in locales.items():
+        translation = package["translations"].get(locale)
+        previous = original_strings if locale == "en" else translation["client_strings"]
+        strings = {key: value for key, value in previous.items() if key in retained or key.startswith("server_")}
+        strings.update({key: value for key, value in words.items() if key != "game_ui_rules"})
+        if locale == "en":
+            ui["strings"] = strings
+            package["ui_instructions"] = words["game_ui_rules"]
+        else:
+            translation.update(client_strings=strings, game_ui_rules=words["game_ui_rules"])
+
+    ui["viewport"] = {"width": 420, "height": 460, "camera_enabled": False}
+    background, board = ui["boards"]
+    background.update(width=420, height=460, color="#172d2b", line_color="#172d2b")
+    board.update(x=18, y=98, width=384, height=320, color="#b49971",
+                 alternate_color="#746950", line_color="#443e32")
+    ui["piece_types"] = {
+        "light_man": piece("circle", 47, "#f7dba2"),
+        "dark_man": piece("circle", 47, "#2c3041"),
+        "source": piece("circle", 58, "#8ae6d4"),
+        "selected": piece("circle", 60, "#ffdb83"),
+        "place": piece("circle", 12, "#f9edcd"),
+        "step": piece("circle", 32, "#8ae6d4"),
+        "jump": piece("circle", 40, "#ffdb83"),
+        "remove": piece("circle", 38, "#ffad91"),
+        "last": piece("rect", 61, "#5a9285"),
+        "captured": piece("circle", 29, "#ffc5a8"),
+    }
+    ui["piece_types"]["dark_man"].update(text_color="#f4dbab", font_size=23)
+    ui["piece_types"]["jump"].update(font_size=23)
+    ui["piece_types"]["remove"].update(font_size=24)
+    ui["ui_code"] = "const WORDS = " + json.dumps(ui["strings"], ensure_ascii=False) + ";\n\n" + (
+        PACKAGES / "yote_ui.js").read_text(encoding="utf-8")
+    package["server_code"] = (PACKAGES / "yote_server.js").read_text(encoding="utf-8")
+    tests = package["unit_tests"]
+    for schema in ("state_schema", "view_schema"):
+        tests[schema]["properties"]["last_move"] = tests["move_schema"]
+    for case in tests["cases"]:
+        for field in ("expected_state", "expected_view_of_mover", "expected_view_of_other"):
+            case[field]["last_move"] = case["move"]
+
+
 def rebuild(kind, package, source, assets):
+    if kind == "yote":
+        rebuild_yote(package)
+        return
     if kind == "fox_and_geese_orthogonal":
         rebuild_fox_and_geese_orthogonal(package)
         return

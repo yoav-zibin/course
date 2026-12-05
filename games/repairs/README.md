@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Yote v2
+
+Export [pinned v1](https://buildplay.fun/games/f7955bff-d213-4a08-a3a7-ae2b558adda7/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and
+`ui-instructions.txt` from `game_ui_rules`. Take `unit-tests.json` from
+the [v1 authoring package](https://github.com/yoav-zibin/course/blob/b7ab9c0ba4e34dced96bb28e229c7d5f7e4cf1e8/games/declarative/yote.json).
+Use sorted two-space UTF-8 JSON and end each file with one LF. Apply
+[the repair](yote-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+[authoring package](../declarative/yote.json) with
+`python3 tools/build_archived_chess_family.py yote`.
+
+The board exposes reserve placements and movable stones together, guides
+the required second capture, and records the last move for board feedback
+and replay. BuildPlay keeps its five rows, six columns, twelve stones each,
+one jump per turn, loss when blocked, and 300-turn draw.
+[UC Berkeley GamesCrafters](https://gamescrafters.berkeley.edu/games.php?game=yote) ·
+[LuduScience rulebook](https://www.luduscience.com/regras/yote.pdf)
+
 ### Tak v5
 
 Export the [pinned v4 package](https://buildplay.fun/games/11eadbfd-1a96-4881-b31a-4a684860dd32/versions/4).
