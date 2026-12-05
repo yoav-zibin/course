@@ -2005,6 +2005,13 @@ choices and the last accepted move.
 [Dominion Second Edition rules](https://www.riograndegames.com/wp-content/uploads/2016/09/Dominion2E.pdf) ·
 [Guilds expansion rules](https://www.riograndegames.com/wp-content/uploads/2015/03/Cornguilds.pdf)
 
+### Dominion: Guilds v3
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/76653407-718d-4303-995f-0ab8ef16a67b/versions/2)
+as `server.js` and apply [the shuffle repair](dominion-guilds-v2-shuffle.patch)
+with `patch -p1 --fuzz=0`. Opening decks and discard reshuffles use the
+match random stream.
+
 ### Dominion: Dark Ages v2
 
 Export [version 1](https://buildplay.fun/games/2dbee60c-cf14-4d97-a5d7-b475455ee65f/versions/1)
