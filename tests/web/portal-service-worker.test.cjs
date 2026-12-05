@@ -23,8 +23,8 @@ test('the web artifact carries capture code and revises its cache when any repor
     let manifest=prepare();
     assert.equal(readFileSync(path.join(output,'site-bug-capture.js'),'utf8'),'capture-v1');
     assert.ok(manifest.versionedAssets.includes('/static/app/site-bug-capture.js?v=1'));
-    assert.ok(manifest.versionedAssets.includes('/static/site-bug-report.js?v=6'));
-    assert.ok(manifest.versionedAssets.includes('/static/site-bug-report.css?v=6'));
+    assert.ok(manifest.versionedAssets.includes('/static/site-bug-report.js?v=7'));
+    assert.ok(manifest.versionedAssets.includes('/static/site-bug-report.css?v=7'));
     assert.ok(manifest.versionedAssets.includes('/static/shared/device-storage.js?v=1'));
     assert.ok(manifest.versionedAssets.includes('/static/shared/bug-report-outbox.js?v=3'));
     assert.ok(manifest.assets.includes('/static/app/index-abcd1234.js'));
@@ -40,7 +40,7 @@ test('offline reporter assets match exact versions while admin documents and API
   const {renderPortalServiceWorker}=await import('../../tools/portal-web-assets.mjs');
   const listeners={},saved=new Map(),precache=[];
   const assets=['/static/app/index.html','/static/app/_expo/static/js/web/index-abcd1234.js'];
-  const versionedAssets=['/static/shared/device-storage.js?v=1','/static/shared/bug-report-outbox.js?v=3','/static/site-bug-report.js?v=6','/static/site-bug-report.css?v=6','/static/app/site-bug-capture.js?v=1'];
+  const versionedAssets=['/static/shared/device-storage.js?v=1','/static/shared/bug-report-outbox.js?v=3','/static/site-bug-report.js?v=7','/static/site-bug-report.css?v=7','/static/app/site-bug-capture.js?v=1'];
   const cache={async addAll(urls){for(const url of urls){precache.push(url);saved.set(url,{body:`cached:${url}`});}},async match(key){return saved.get(key);}};
   vm.runInNewContext(renderPortalServiceWorker({cache:'buildplay-shared-fixture',assets,versionedAssets}),{
     URL,location:{origin:'https://buildplay.test'},caches:{async open(){return cache;}},
@@ -66,5 +66,41 @@ test('offline reporter assets match exact versions while admin documents and API
   for(const url of ['/admin','/admin/students','/static/admin.html','/admin/students/data','/admin/bug-reports','/auth/admin-session'])
     assert.equal(await request(url,{mode:'navigate'}),null,url);
   assert.equal(await request('/bug-reports',{method:'POST'}),null);
-  assert.equal(await request('https://other.test/static/site-bug-report.js?v=6'),null);
+  assert.equal(await request('https://other.test/static/site-bug-report.js?v=7'),null);
+});
+
+test('the worker forwards HTTP errors for script requests to the initiating client',async()=>{
+  const {renderPortalServiceWorker}=await import('../../tools/portal-web-assets.mjs');
+  const origin='https://buildplay.test',listeners={},messages=[];
+  let next;
+  vm.runInNewContext(renderPortalServiceWorker({cache:'buildplay-shared-test',assets:[],versionedAssets:[]}),{
+    URL,location:{origin},
+    fetch:async()=>{if(next instanceof Error)throw next;return next;},
+    self:{addEventListener(name,listener){listeners[name]=listener;},
+      clients:{async get(id){assert.equal(id,'source');return {postMessage:message=>messages.push({...message})};}}},
+  });
+  async function dispatch(path,status,options={}){
+    next=status instanceof Error?status:{status};
+    let response,background;
+    listeners.fetch({
+      request:{url:new URL(path,origin).href,method:'GET',mode:'cors',destination:'',...options},
+      clientId:'source',respondWith(value){response=value;},waitUntil(value){background=value;},
+    });
+    await background;
+    return response;
+  }
+  assert.equal((await dispatch('/missing?private=value#secret',404)).status,404);
+  assert.equal((await dispatch('/invites/private-invite/accept',503,{method:'POST'})).status,503);
+  assert.equal((await dispatch('/ok',204)).status,204);
+  assert.equal((await dispatch('/conditional',304)).status,304);
+  await assert.rejects(dispatch('/offline',new Error('offline')),/offline/);
+  for(const [url,options] of [
+    ['/typed-invalid-url',{mode:'navigate',destination:'document'}],
+    ['/missing-image',{destination:'image'}],
+    ['/bug-reports',{method:'POST'}],['/client-errors',{method:'POST'}],
+  ])assert.equal(await dispatch(url,500,options),undefined);
+  assert.deepEqual(messages,[
+    {type:'buildplay-http-error',method:'GET',path:'/missing',status:404},
+    {type:'buildplay-http-error',method:'POST',path:'/invites/[redacted]',status:503},
+  ]);
 });

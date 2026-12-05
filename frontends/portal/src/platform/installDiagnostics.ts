@@ -1,5 +1,6 @@
 import {Platform} from 'react-native';
 import {recordDiagnosticEvent,recordDiagnosticLog} from '../core/diagnostics';
+import {installNativeHttpDiagnostics} from './http-diagnostics';
 
 // Installed before App mounts, so startup failures are included in a report.
 for(const level of ['debug','log','info','warn','error'] as const) {
@@ -20,6 +21,7 @@ if(Platform.OS==='web') {
     recordDiagnosticEvent('press',{label:label.slice(0,120)});
   },true);
 } else {
+  installNativeHttpDiagnostics();
   const errors=(globalThis as any).ErrorUtils, previous=errors?.getGlobalHandler?.();
   if(previous)errors.setGlobalHandler((error:Error,fatal:boolean)=>{recordDiagnosticLog('error',error);previous(error,fatal);});
 }

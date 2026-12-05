@@ -7,8 +7,8 @@ import path from 'node:path';
 const reportingAssets=[
   '/static/shared/device-storage.js?v=1',
   '/static/shared/bug-report-outbox.js?v=3',
-  '/static/site-bug-report.js?v=6',
-  '/static/site-bug-report.css?v=6',
+  '/static/site-bug-report.js?v=7',
+  '/static/site-bug-report.css?v=7',
   '/static/app/site-bug-capture.js?v=1',
 ];
 const filesIn=directory=>readdirSync(directory,{withFileTypes:true}).flatMap(item=>item.isDirectory()
@@ -36,7 +36,41 @@ const CACHE=${JSON.stringify(cache)},ASSETS=${JSON.stringify(assets)},VERSIONED_
 const VERSIONED_PATHS=new Set(VERSIONED_ASSETS.map(value=>value.split('?')[0]));
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll([...ASSETS,...VERSIONED_ASSETS]);await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if((key.startsWith('buildplay-shared-')||key.startsWith('playroom-portal-shell-'))&&key!==CACHE)await caches.delete(key);await self.clients.claim();})()));
-self.addEventListener('fetch',event=>{if(event.request.method!=='GET')return;const url=new URL(event.request.url);if(url.origin!==location.origin)return;const page=event.request.mode==='navigate'&&(['/','/portal','/static/portal.html','/static/welcome.html','/static/app/','/static/app/index.html'].includes(url.pathname)||new RegExp('^/invite/(?:[a-z]{4}|match-[A-Za-z0-9_-]{1,128})/?$').test(url.pathname));if(page){event.respondWith(fetch(event.request,{cache:'no-cache'}).catch(()=>caches.open(CACHE).then(cache=>cache.match('/static/app/index.html'))));return;}let key;if(VERSIONED_PATHS.has(url.pathname)){key=url.pathname+url.search;if(!VERSIONED_ASSETS.includes(key))return;}else{key=url.pathname;if(!ASSETS.includes(key))return;}event.respondWith(caches.open(CACHE).then(async cache=>{const saved=await cache.match(key);return saved||fetch(event.request);}));});
+self.addEventListener('fetch',event=>{
+  const {request}=event;
+  const url=new URL(request.url);
+  if(url.origin!==location.origin)return;
+
+  const navigation=request.mode==='navigate';
+  const page=navigation&&(['/','/portal','/static/portal.html','/static/welcome.html','/static/app/','/static/app/index.html'].includes(url.pathname)||new RegExp('^/invite/(?:[a-z]{4}|match-[A-Za-z0-9_-]{1,128})/?$').test(url.pathname));
+  if(page&&request.method==='GET'){
+    event.respondWith(fetch(request,{cache:'no-cache'}).catch(()=>caches.open(CACHE).then(cache=>cache.match('/static/app/index.html'))));
+    return;
+  }
+
+  // Fetch/XHR use an empty destination. Navigations and browser-loaded
+  // subresources follow the existing caching rules.
+  const observe=!navigation&&request.destination===''&&event.clientId&&
+    !/^\\/(?:bug-reports|client-errors)\\/?$/.test(url.pathname);
+  const key=VERSIONED_PATHS.has(url.pathname)?url.pathname+url.search:url.pathname;
+  let cacheHit=false,response;
+  if(request.method==='GET'&&(VERSIONED_ASSETS.includes(key)||ASSETS.includes(key))){
+    response=caches.open(CACHE).then(async cache=>{
+      const saved=await cache.match(key);
+      if(saved){cacheHit=true;return saved;}
+      return fetch(request);
+    });
+  }else if(observe)response=fetch(request);
+  else return;
+
+  event.respondWith(response);
+  if(observe)event.waitUntil(response.then(async result=>{
+    if(cacheHit||result.status<400||result.status>=600)return;
+    const client=await self.clients.get(event.clientId);
+    const path=url.pathname.replace(/(\\/(?:invites|app-sessions)\\/)\\S+/g,'$1[redacted]');
+    client?.postMessage({type:'buildplay-http-error',method:request.method,path,status:result.status});
+  }).catch(()=>{}));
+});
 self.addEventListener('push',event=>{if(!event.data)return;let data;try{data=event.data.json();}catch{return;}event.waitUntil((async()=>{await self.registration.showNotification(data.title||'BuildPlay',{body:data.body||'',tag:data.tag,icon:'/static/portal-icon-192.png',data:{url:data.url||'/portal',user_id:data.user_id,notification_id:data.notification_id}});for(const client of await self.clients.matchAll({type:'window',includeUncontrolled:true}))client.postMessage({type:'buildplay-notification',...data});})());});
 self.addEventListener('notificationclick',event=>{event.notification.close();let target;try{target=new URL(event.notification.data?.url||'/portal',location.origin);if(target.origin!==location.origin)target=new URL('/portal',location.origin);}catch{target=new URL('/portal',location.origin);}event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(clients=>{const client=clients.find(item=>new URL(item.url).origin===location.origin);return client?client.focus().then(()=>client.navigate(target.href)):self.clients.openWindow(target.href);}));});
 `;

@@ -23,7 +23,7 @@ import {installWebApp,updatePortalAnalytics} from './ui/webApp';
 import {BACKGAMMON_GAME_ID} from './game/backgammonMatchPresentation';
 import {fillsMatchLandscape} from './game/matchBoardLayout';
 import {getDirection} from './platform/i18n';
-import {configureReporter,createReporter,reportClientIssue} from './core/reporting';
+import {configureReporter,createReporter,reportClientIssue,reportHttpError} from './core/reporting';
 import {portalBugReports} from './core/bug-report-outbox';
 import {ErrorBoundary} from './ui/ErrorBoundary';
 import {readLocalUiTest} from './platform/legacy';
@@ -297,7 +297,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
       context:()=>reportingContext.current,
     }));
     if(Platform.OS==='web'){
-      (window as any).SiteBugReporter?.claimPortal?.();
+      (window as any).SiteBugReporter?.claimPortal?.(reportHttpError);
       document.documentElement.lang=p.locale;document.documentElement.dir=getDirection();
       const error=(event:ErrorEvent)=>reportClientIssue('script_error',event.error||`${event.message} (${diagnosticPath(event.filename||'')}:${event.lineno||0}:${event.colno||0})`);
       const rejection=(event:PromiseRejectionEvent)=>reportClientIssue('unhandled_rejection',event.reason);

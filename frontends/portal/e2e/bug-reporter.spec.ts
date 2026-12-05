@@ -5,6 +5,41 @@ import {verifiedSignInFixtures,logoutAndSignIn} from './auth-fixtures';
 test.beforeEach(async({baseURL})=>{if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Bug reporter tests require a disposable loopback server.');});
 const label='Report a bug or request a feature';
 
+test('the active service worker reports script HTTP errors but skips offline requests and navigation',async({page,context})=>{
+  const sent:any[]=[];
+  await page.route('**/bug-reports',route=>{
+    sent.push(route.request().postDataJSON());
+    return route.fulfill({status:201,json:{id:'automatic-http-fixture',status:'open'}});
+  });
+  await page.goto('/portal');
+  await expect(page.locator('#site-bug-button')).toHaveCount(0);
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+  const missing='/missing-automatic-http-fixture';
+  const result=await page.evaluate(async path=>{
+    const response=await fetch(path+'?private=fixture-query-value');
+    const xhrStatus=await new Promise<number>((resolve,reject)=>{
+      const xhr=new XMLHttpRequest();
+      xhr.open('POST',path);
+      xhr.onload=()=>resolve(xhr.status);
+      xhr.onerror=()=>reject(new Error('Fixture XHR did not return an HTTP response'));
+      xhr.send();
+    });
+    return [response.status,xhrStatus];
+  },missing);
+  expect(result).toEqual([404,404]);
+  await expect.poll(()=>sent.filter(body=>body.diagnostics.automatic_error.kind==='http_error').map(body=>body.text).sort()).toEqual([
+    `Automatic client error (http_error): HTTP 404 GET ${missing}`,
+    `Automatic client error (http_error): HTTP 404 POST ${missing}`,
+  ]);
+  expect(JSON.stringify(sent)).not.toContain('fixture-query-value');
+
+  await context.setOffline(true);
+  expect(await page.evaluate(()=>fetch('/offline-automatic-http-fixture').then(()=>false,()=>true))).toBe(true);
+  await context.setOffline(false);
+  expect((await page.goto('/navigation-automatic-http-fixture'))?.status()).toBe(404);
+  expect(sent.some(body=>/offline-automatic-http-fixture|navigation-automatic-http-fixture/.test(body.text))).toBe(false);
+});
+
 test('Portal unexpected errors silently upload automatic diagnostics with the active account',async({page,request})=>{
   const user=await createUser(request,uniqueName('Automatic report account'));
   await loginAs(page,user);

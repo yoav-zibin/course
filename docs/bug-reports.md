@@ -70,7 +70,14 @@ timing. The history lasts only for the current page or app diagnostic session;
 it is not stored in browser local storage. A manual report uploads a snapshot
 when the user selects Send. Unexpected client errors, including uncaught errors
 and unhandled promise rejections, automatically submit recent diagnostics and
-the authenticated account identity when available. Automatic reports never
+the authenticated account identity when available. Native Fetch and
+XMLHttpRequest also report HTTP 4xx and 5xx responses. The web service worker
+reports same-origin Fetch and XMLHttpRequest failures from controlled pages.
+The page recorder covers requests made before the worker takes control and
+cross-origin responses whose status is accessible to JavaScript. These HTTP
+reports include the method, sanitized URL path and status. Browser navigations,
+opaque responses and connection failures without an HTTP status are excluded.
+Automatic reports never
 capture a screenshot, open a dialog or require an action from the user.
 The client suppresses repeated errors and caps automatic submissions at five
 distinct errors per page load or diagnostic session. Reporting failures stay

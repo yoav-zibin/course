@@ -5,7 +5,7 @@ type AutomaticContext={
   submit:(body:BugReportBody)=>Promise<unknown>;
   context?:()=>Record<string,unknown>;
 };
-const unexpectedKinds=new Set(['script_error','unhandled_rejection','render_error','game_error','resource_error','unexpected_error']);
+const unexpectedKinds=new Set(['script_error','unhandled_rejection','render_error','game_error','resource_error','unexpected_error','http_error']);
 export function createReporter(base:string,passwords:()=>Iterable<string>,transport:Transport=fetch,automatic?:AutomaticContext){
   const sent=new Set<string>();
   return (kind:string,error:unknown)=>{
@@ -28,6 +28,21 @@ export function createReporter(base:string,passwords:()=>Iterable<string>,transp
     }catch{/* Error reporting must never interfere with gameplay. */}
   };
 }
-let report:(kind:string,error:unknown)=>void=()=>{};
-export function configureReporter(next:typeof report){report=next;}
-export function reportClientIssue(kind:string,error:unknown){recordDiagnosticLog('error',kind,error);report(kind,error);}
+type Reporter=(kind:string,error:unknown)=>void;
+let report:Reporter|undefined;
+const startupHttpErrors=new Set<string>();
+export function configureReporter(next:Reporter){
+  report=next;
+  for(const message of startupHttpErrors)report('http_error',message);
+  startupHttpErrors.clear();
+}
+export function reportClientIssue(kind:string,error:unknown){recordDiagnosticLog('error',kind,error);report?.(kind,error);}
+
+export function reportHttpError(method:string,url:string,status:number) {
+  if(!Number.isInteger(status)||status<400||status>=600)return;
+  const path=diagnosticPath(url);
+  if(/^\/(?:bug-reports|client-errors)\/?$/.test(path))return;
+  const message=`HTTP ${status} ${method.toUpperCase()} ${path}`;
+  if(!report&&startupHttpErrors.size<5)startupHttpErrors.add(redactDiagnostic(message));
+  reportClientIssue('http_error',message);
+}

@@ -12,7 +12,7 @@
   let nextEntry = 0;
   const MAX_DIAGNOSTIC_BYTES = 100_000;
   const secrets = new Set(), automaticSent = new Set(), telemetrySent = new Set(), drafts = new Map();
-  let scope = null, sessionId = "", claimed = false, capture = null, capturePromise = null;
+  let scope = null, sessionId = "", claimed = false, capture = null, capturePromise = null, portalHttpError;
   let overlay = null, control = null, dialog = null, captureBusy = false, opened = 0;
   let position = {x: 1, y: 1};
   const topLevel = window.parent === window;
@@ -167,7 +167,26 @@
     }));
     void outbox.flush(reportScope => senders.get(reportScope), immediate, () => !claimed && scope === activeScope).catch(() => {});
   }
-  function ownEndpoint(url) {return ["/bug-reports", "/client-errors"].includes(path(url));}
+  function ownEndpoint(url) {return /^\/(?:bug-reports|client-errors)\/?$/.test(path(url));}
+  function reportHttpError(method, url, status) {
+    if (!Number.isInteger(status) || status < 400 || status >= 600 || ownEndpoint(url)) return;
+    const safePath = path(url);
+    if (claimed) portalHttpError?.(method, safePath, status);
+    else reportIssue("http_error", {message: `HTTP ${status} ${method} ${safePath}`, url: safePath});
+  }
+  let serviceWorker;
+  try {serviceWorker = navigator.serviceWorker;} catch { /* Unavailable in restricted frames. */ }
+  function usesPortalWorker(url) {
+    try {return /\/(?:portal-worker|portal-sw)\.js$/.test(serviceWorker?.controller?.scriptURL || "") &&
+      new URL(url, location.href).origin === location.origin;}
+    catch {return false;}
+  }
+  serviceWorker?.addEventListener?.("message", event => {
+    const data = event.data;
+    if (event.source !== serviceWorker.controller || data?.type !== "buildplay-http-error" ||
+        typeof data.method !== "string" || typeof data.path !== "string") return;
+    reportHttpError(data.method, data.path, data.status);
+  });
   function telemetry(kind, message, source) {
     if (!nativeFetch) return;
     const key = `${kind}:${message}`;
@@ -201,7 +220,7 @@
   // takes over its own control and automatic reports after it mounts.
   window.SiteBugReporter = {active: true, recordLog, recordEvent, snapshot, reportIssue,
     rememberSecrets(values) {try {for (const value of values) if (typeof value === "string" && value) secrets.add(value);} catch { /* Redaction remains best effort. */ }},
-    claimPortal() {claimed = true; if (overlay) overlay.remove(); if (dialog) closeDialog();},
+    claimPortal(httpError) {claimed = true; portalHttpError = httpError; if (overlay) overlay.remove(); if (dialog) closeDialog();},
     registerCapture(next) {capture = next;}, open: openReport};
 
   for (const level of ["debug", "log", "info", "warn", "error"]) {
@@ -214,22 +233,30 @@
     if (ownEndpoint(url)) return nativeFetch(input, options);
     syncScope();
     const entry = {at: stamp(), method: String(options?.method || input?.method || "GET").toUpperCase(), path: path(url), state: "pending"};
+    const observedByWorker = usesPortalWorker(url);
     append(apiCalls, entry, 70); const start = Date.now();
     return nativeFetch(input, options).then(response => {
-      Object.assign(entry, {status: response.status, durationMs: Date.now() - start, state: "complete"}); return response;
+      Object.assign(entry, {status: response.status, durationMs: Date.now() - start, state: "complete"});
+      if (!observedByWorker) reportHttpError(entry.method, entry.path, response.status);
+      return response;
     }, error => {Object.assign(entry, {status: null, durationMs: Date.now() - start, state: "failed"}); recordLog("error", error); throw error;});
   };
   if (window.XMLHttpRequest) {
     const originalOpen = XMLHttpRequest.prototype.open, originalSend = XMLHttpRequest.prototype.send, pending = new WeakMap();
     XMLHttpRequest.prototype.open = function (method, url, ...args) {
-      pending.set(this, ownEndpoint(url) ? null : {method: String(method).toUpperCase(), path: path(url)});
+      pending.set(this, ownEndpoint(url) ? null : {method: String(method).toUpperCase(), path: path(url), url});
       return originalOpen.call(this, method, url, ...args);
     };
     XMLHttpRequest.prototype.send = function (...args) {
-      const entry = pending.get(this);
-      if (entry) {
+      const request = pending.get(this);
+      if (request) {
+        const {method, path} = request, entry = {method, path};
+        const observedByWorker = usesPortalWorker(request.url);
         syncScope(); entry.at = stamp(); entry.state = "pending"; const start = Date.now(); append(apiCalls, entry, 70);
-        this.addEventListener("loadend", () => Object.assign(entry, {status: this.status || null, durationMs: Date.now() - start, state: this.status ? "complete" : "failed"}), {once: true});
+        this.addEventListener("loadend", () => {
+          Object.assign(entry, {status: this.status || null, durationMs: Date.now() - start, state: this.status ? "complete" : "failed"});
+          if (!observedByWorker) reportHttpError(method, path, this.status);
+        }, {once: true});
       }
       return originalSend.apply(this, args);
     };

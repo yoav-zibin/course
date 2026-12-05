@@ -1,7 +1,8 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createReporter} from '../src/core/reporting';
+import {configureReporter,createReporter} from '../src/core/reporting';
 import type {BugReportBody} from '../src/core/bug-report-outbox';
+import {observeHttpResponses} from '../src/platform/http-diagnostics';
 test('diagnostic reports redact remembered credentials and URL secrets and carry no auth headers',async()=>{
   const requests:any[]=[];const report=createReporter('https://example.test',()=>['old-password','current-password'],async(...args)=>{requests.push(args);});
   report('script_error',new Error('old-password current-password token=provider-token https://example.test/path?code=proof#password=hidden'));
@@ -43,4 +44,28 @@ test('automatic queue failures are swallowed without opening a user flow',async(
   for(let index=0;index<10;index++)report('unhandled_rejection',`failure ${index}`);
   await new Promise(resolve=>setImmediate(resolve));
   assert.equal(calls,10,'at most five telemetry events and five automatic reports');
+});
+
+test('native fetch reports HTTP failures without consuming the response or reporting offline failures',async()=>{
+  const reports:BugReportBody[]=[];
+  configureReporter(createReporter('',()=>[],async()=>{},{
+    submit:async body=>{reports.push(body);},
+  }));
+  try{
+    const failure=new Response('server detail',{status:503});
+    const observed=observeHttpResponses(async input=>{
+      const url=String(input);
+      if(url.endsWith('/offline'))throw new Error('offline');
+      if(url.endsWith('/ok'))return new Response(null,{status:204});
+      return failure;
+    });
+    assert.equal(await observed('https://example.test/missing?private=value',{method:'POST'}),failure);
+    assert.equal(await failure.text(),'server detail');
+    await observed('https://example.test/missing?private=different',{method:'POST'});
+    await observed('https://example.test/bug-reports',{method:'POST'});
+    await observed('https://example.test/client-errors',{method:'POST'});
+    await observed('https://example.test/ok');
+    await assert.rejects(observed('https://example.test/offline'),/offline/);
+    assert.deepEqual(reports.map(body=>body.text),['Automatic client error (http_error): HTTP 503 POST /missing']);
+  }finally{configureReporter(()=>{});}
 });
