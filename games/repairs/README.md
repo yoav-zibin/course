@@ -12024,6 +12024,13 @@ as for v3. Apply [the repair](authors-v3.patch) with `patch -p1 --fuzz=0`.
 Miss feedback describes the unfilled request. The turn heading or the end
 screen describes what follows.
 
+### Authors v5
+
+Export `ui.js` from [pinned v4](https://buildplay.fun/games/8a1e2afa-5445-4aea-a99d-ece1e5d35cde/versions/4)
+with a final LF. Apply [the repair](authors-v4.patch) with `patch -p1 --fuzz=0`.
+Card and button artwork is passive so the overlapping request targets receive
+pointer and touch input.
+
 ### Blackjack v10
 
 Export [pinned v9](https://buildplay.fun/games/a51c6c5b-30f4-46b4-b061-0621ff598588/versions/9)

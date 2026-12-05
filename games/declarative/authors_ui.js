@@ -34,8 +34,8 @@ const gameUI = {
       scene.labels.push({id, text: value, x, y, color,
         font_size: Math.min(size, maxWidth / Math.max(1, units))});
     };
-    const tile = (id, type, x, y, value, chosen = false) =>
-      scene.pieces.push({id, type, board: 'table', position: {x, y}, text: value, selected: chosen});
+    const tile = (id, type, x, y, value) =>
+      scene.pieces.push({id, type, board: 'table', position: {x, y}, text: value, actions: []});
     const target = (id, x, y, width, height, aria_label) =>
       scene.targets.push({id, board: 'table', position: {x, y}, aria_label,
         color: '#ffffff00', hit_area: {x: -width / 2, y: -height / 2, width, height}});
