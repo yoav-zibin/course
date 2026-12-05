@@ -11608,3 +11608,21 @@ as `ui.js`, preserving line endings. Apply
 [the repair](tzaar-v2-target-repair.patch) with `patch -p1 --fuzz=0` and
 restore `ui.js` to `declarative_ui.ui_code`. The highlighted destinations
 have a polygonal hit area with measurable browser bounds.
+
+### Categories (Elimination) v2
+
+Export [pinned v1](https://buildplay.fun/games/be3b907f-fe30-453b-a0c8-78ddafdca3cf/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `all-state-public.json`
+with its visibility flag, and `ui-instructions.txt` from `game_ui_rules`.
+Take `unit-tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/0cc8b83/games/declarative/categories_elimination.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](categories-elimination-v1.patch) with `patch -p1 --fuzz=0` and
+restore `ui.js` to `declarative_ui.ui_code`. Bundle the standalone reducer
+again with `python3 tools/build_archived_word_games.py categories_elimination`.
+
+The board shows all unused choices, identifies the acting seat and players
+still in, and records who played or passed. Public-state pass-and-play skips
+the device handoff. The rules retain the roster-selected letter and category,
+the curated English word list, and untimed elimination by passing.
+[Western DuPage Special Recreation Association rules](https://www.wdsra.com/pdfs/Pages/Games%20and%20Activities%20Manual%202017.pdf#page=168).
