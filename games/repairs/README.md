@@ -2525,6 +2525,24 @@ patch with `patch -p1` in its own export directory.
 [texas-42-v8-spacing]: https://buildplay.fun/games/7b3a7298-e909-4dde-af22-6a57551ab9b9/versions/8
 [amazons-v1-input]: https://buildplay.fun/games/5251f8a9-0461-40aa-b263-f389cbd9af63/versions/1
 
+### Game of the Amazons v3
+
+Export [pinned v2](https://buildplay.fun/games/5251f8a9-0461-40aa-b263-f389cbd9af63/versions/2)
+as `ui.js`, `presentation.json` without `ui_code`, `ui-instructions.txt`
+from `game_ui_rules`, and `translations.json` without synthesized English.
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[amazons-v2-turn-guide.patch](amazons-v2-turn-guide.patch) with
+`patch -p1 --fuzz=0`. Regenerate the package from the
+[authored reducer](../declarative/game_of_the_amazons_ui.js) with
+`python3 tools/build_archived_chess_family.py game_of_the_amazons`.
+
+The board guides selection, landing and shooting with distinct marks.
+Players can change the landing before committing the turn with an arrow.
+The board also shows the active color, the newly blocked square when the
+preceding position is available, and the winner when a side runs out of moves.
+BuildPlay uses the standard 10×10 starting arrangement and queen-line moves.
+[International Computer Games Association rules](https://wiki.icga.org/index.php?title=Amazons)
+
 ### Turkish Draughts v2
 
 Export [pinned v1][turkish-draughts-v1] as `server.js`, `ui.js`,
