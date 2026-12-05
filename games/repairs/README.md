@@ -12534,3 +12534,22 @@ Era Weavers keeps its two- to four-player competitive format. Correct placements
 earn two points, and the highest score wins at nine events or 14 turns.
 The catalog identifies [Ben Robbins’s Microscope](https://lamemage.itch.io/microscope)
 as the inspiration for inventing and placing events across a shared history.
+
+### Axis & Allies: Europe v2
+
+Export [pinned v1](https://buildplay.fun/games/34ecc38e-7a41-4611-a29d-9f11692c4cdf/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`. Export
+`game_logic_rules` as `rules.txt`, `game_ui_rules` as `ui_instructions.txt`,
+and the seven submitted locales as `translations.json`. Use the v1
+authoring contract for `unit_tests.json`. Use sorted two-space UTF-8 JSON, LF
+endings, and a final newline. Apply
+[the repair](axis-allies-europe-v1.patch) with `patch -p1 --fuzz=0` and restore
+`ui.js` to `declarative_ui.ui_code`.
+
+The board highlights legal purchase sites, origins and destinations. It
+shows attack forecasts, the last accepted action, capital counts and the
+reason the match ended. Wins and draws are recorded in the Portal outcome.
+BuildPlay uses an individual two-capital victory, strength by unit count,
+and an eight-round or 200-action limit on its simplified 12-territory map.
+[Hasbro instructions](https://instructions.hasbro.com/en-us/instruction/axis-and-allies-europe) ·
+[Avalon Hill 1999 rulebook](https://www.axisandallies.org/wp-content/uploads/2011/12/Axis-Allies-Europe-1999.pdf).
