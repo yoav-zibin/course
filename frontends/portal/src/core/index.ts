@@ -769,13 +769,14 @@ export class PortalStore {
     await this.flushDeviceTurns();
     const selected = this.state.selectedMatch; if (!selected) return;
     const guard = this.capture(); const token = this.selection;
+    const stillSelected = () => token === this.selection && this.state.selectedMatch?.id === selected.id;
     const usesSharedSave = !!selected.localMode && !this.repository.deviceTurns(this.identity());
     if (usesSharedSave) {
       // A browser tab can see a newer device turn even while a cloud request is pending.
-      await this.reloadData(); guard(); if (token !== this.selection) return;
+      await this.reloadData(); guard(); if (!stillSelected()) return;
     }
     this.startOfflineDownloads();
-    await this.claimDailyLogin().catch(() => {}); guard(); if (token !== this.selection) return;
+    await this.claimDailyLogin().catch(() => {}); guard(); if (!stillSelected()) return;
     if(this.data.creations?.[selected.id]) {
       await this.sync(undefined,selected.id).catch(()=>{});guard();
       await this.reloadData();guard();
@@ -803,7 +804,7 @@ export class PortalStore {
         match = await this.read(`/matches/${encodeURIComponent(selected.id)}`);
       } catch (error) {
         guard();
-        if (token === this.selection && selected.random_opponent && selected.status === 'waiting_for_players'
+        if (stillSelected() && selected.random_opponent && selected.status === 'waiting_for_players'
             && error instanceof ApiError && error.status === 404) {
           ++this.matchIndexRevision;
           await this.archiveMatch(selected.id, {deleted:true, hidePermanently:false});
@@ -811,12 +812,12 @@ export class PortalStore {
         throw error;
       }
     }
-    await this.reloadData();guard(); if (token !== this.selection || removedSavedMatch(this.data,selected.id)) return;
+    await this.reloadData();guard(); if (!stillSelected() || removedSavedMatch(this.data,selected.id)) return;
     this.patch({ selectedMatch: this.decorate(match) });
     const game = await this.loadSelectedGame(token,match.game_id,match.game_version,match.localMode?undefined:match.id);
     if (!game) return;
-    await this.reloadData();guard(); if (token !== this.selection || removedSavedMatch(this.data,selected.id)) return;
-    this.patch({ game, selectedGameId: game.id }); await this.loadProfiles().catch(() => {}); guard(); if (token !== this.selection) return;
+    await this.reloadData();guard(); if (!stillSelected() || removedSavedMatch(this.data,selected.id)) return;
+    this.patch({ game, selectedGameId: game.id }); await this.loadProfiles().catch(() => {}); guard(); if (!stillSelected()) return;
     await this.recoverPresentation(match, selected).catch(() => {});
     if (match.status !== selected.status || match.token_pot !== selected.token_pot || !equal(match.token_payouts, selected.token_payouts)) await this.refreshProfile().catch(() => {});
   }
@@ -844,7 +845,7 @@ export class PortalStore {
     } catch (error) {
       if (!(error instanceof ApiError) || error.status !== 404) throw error;
       guard();
-      if (token === this.selection) {
+      if (token === this.selection && (!matchId || this.state.selectedMatch?.id === matchId)) {
         this.clearGame();
         this.patch({error:copyText('This game is unavailable. Open it again to retry, or choose another game.')});
       }

@@ -17,8 +17,13 @@ export interface SyncOptions {
 /** The persisted request key survives process death and a lost response.
  * Serialize move sync across tabs without locking navigation and history reads. */
 export async function syncAccount(api: PortalApi, repository: AccountRepository, account: Account, options: SyncOptions): Promise<AccountData> {
-  await syncMatchCreations(api, repository, account, {...options,onSending: options.onCreating});
-  await syncSinglePlayerMatches(api, repository, account, options);
+  // A just-queued turn belongs to an existing online match. The move lock
+  // re-reads its durable queue before sending. General recovery still syncs
+  // unsent lobbies and single-player games before replaying older moves.
+  if (!options.matchId || !options.freshRequestId) {
+    await syncMatchCreations(api, repository, account, {...options,onSending: options.onCreating});
+    await syncSinglePlayerMatches(api, repository, account, options);
+  }
   return repository.lockMoveSync(account.id, async () => {
     let data = await repository.read(account.id);
     for (const id of options.matchId ? [options.matchId] : Object.keys(data.queues)) {

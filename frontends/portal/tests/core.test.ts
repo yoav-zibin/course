@@ -108,9 +108,12 @@ test('a browser upgrade keeps its own custom-origin legacy saves without importi
   }finally{if(previous)Object.defineProperty(globalThis,'location',previous);else delete(globalThis as any).location;}
 });
 test('fresh action posts once using the original key and captured account headers', async () => {
-  const { repository } = await fixture(); const calls: string[] = [];
-  const api = apiWith((method, path, init) => { calls.push(`${method} ${path}`); const headers = init.headers as Record<string,string>; assert.equal(headers['Idempotency-Key'], 'original-intent-key'); assert.equal(headers['X-User-Id'], 'alice'); assert.equal(headers['X-User-Password'], account.password); assert.deepEqual(JSON.parse(init.body as string), { move: { cell: 4 }, expected_move_count: 0 }); return { ...match, move_count: 1, state: { board: [4] } }; });
-  await syncAccount(api, repository, account, { paginated: true, guard() {}, freshRequestId: 'original-intent-key' });
+  const { storage, repository } = await fixture(); const calls: string[] = [];
+  let snapshotReads=0;
+  const get=storage.getItem.bind(storage);
+  storage.getItem=async key=>{if(key===repository.key(account.id))snapshotReads++;return get(key);};
+  const api = apiWith((method, path, init) => { assert.equal(snapshotReads,1); calls.push(`${method} ${path}`); const headers = init.headers as Record<string,string>; assert.equal(headers['Idempotency-Key'], 'original-intent-key'); assert.equal(headers['X-User-Id'], 'alice'); assert.equal(headers['X-User-Password'], account.password); assert.deepEqual(JSON.parse(init.body as string), { move: { cell: 4 }, expected_move_count: 0 }); return { ...match, move_count: 1, state: { board: [4] } }; });
+  await syncAccount(api, repository, account, { paginated: true, guard() {}, matchId:match.id, freshRequestId: 'original-intent-key' });
   assert.deepEqual(calls, ['POST /matches/m/moves']); assert.deepEqual((await repository.read('alice')).queues, {});
 });
 test('lost acknowledgement survives restart, history reconciles it without duplicate POST', async () => {
