@@ -288,7 +288,7 @@ def rebuild(kind, package, source, assets):
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
         return
-    if kind == "canadian_checkers":
+    if kind in {"canadian_checkers", "czech_draughts"}:
         spec = package["declarative_ui"]
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
         spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer

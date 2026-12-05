@@ -11478,6 +11478,27 @@ as `ui.js` with a final LF. Apply [the repair](czech-draughts-v1-centered-target
 
 Legal tap targets are centered on the pieces and destination squares. Decorative artwork passes taps through to the legal target.
 
+### Czech Draughts v3
+
+Export [pinned v2](https://buildplay.fun/games/99656b6e-f623-4da9-88e6-26f2b3d1bf9f/versions/2)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export `game_logic_rules` as `rules.txt`, `game_ui_rules` as
+`ui_instructions.txt`, and the seven submitted locales as `translations.json`.
+Take `unit_tests.json` from the v2 authoring package at `5c8ac557`.
+Use sorted two-space UTF-8 JSON, LF endings, and a final newline. Apply
+[the repair](czech-draughts-v2.patch) using `patch -p1 --fuzz=0` and
+restore `ui.js` to `declarative_ui.ui_code`. The
+[authoring package](../declarative/czech_draughts.json) contains the complete
+candidate. Rebuild its presentation with
+`python3 tools/build_archived_chess_family.py czech_draughts`.
+
+Men capture forward. King captures take priority, and players may choose any
+eligible capture route and must finish it. BuildPlay keeps its 200-turn draw.
+The board marks the side to move and eligible pieces, previews jump chains, and
+shows the last move, promotion, and the reason for a win or draw.
+[Czech Draughts Federation rules via IDF](https://idf64.org/2013/czech-draughts-one-of-draughts-64/)
+· [Full Czech rules, articles 3–7](https://new.deskovehry.cz/index.php?title=%C4%8Cesk%C3%A1_d%C3%A1ma).
+
 ### Italian Draughts v2
 
 Export [pinned v1](https://buildplay.fun/games/e6f41d60-2813-44d4-aa7b-3d8526b5a1cb/versions/1)
