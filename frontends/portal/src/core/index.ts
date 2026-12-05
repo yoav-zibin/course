@@ -1637,24 +1637,54 @@ export class PortalStore {
       else await saved;
       return;
     }
-    await repository.lock(owner,async()=>{
-      const acquired=performance.now(),data=await repository.read(owner),read=performance.now();
+    const refreshChangedBoard = (data: AccountData) => {
+      this.publishData(data);
+      if (!data.local[selected.id] && this.state.selectedMatch?.id === selected.id) this.clearMatch();
+      recordDiagnosticEvent('local_move_board_updated');
+    };
+    const initial = await repository.read(owner), read = performance.now();
+    guard();
+    if (selection !== this.selection || this.state.replayIndex !== null) return;
+    if (boardChanged(initial)) {
+      refreshChangedBoard(initial);
+      return;
+    }
+    const {next,original,packageToSave,human,computer,turnTrace,feedback} = await apply(initial);
+    const addedMoves = next.moves.slice(original.moves?.length ?? 0);
+    const queued = performance.now();
+    await repository.lock(owner, async () => {
+      const acquired = performance.now(), data = await repository.read(owner), reread = performance.now();
       guard();
-      if(selection!==this.selection||this.state.replayIndex!==null)return;
-      if(boardChanged(data)){
-        this.publishData(data);
-        if(!data.local[selected.id]&&this.state.selectedMatch?.id===selected.id)this.clearMatch();
-        recordDiagnosticEvent('local_move_board_updated');
+      if (selection !== this.selection || this.state.replayIndex !== null) return;
+      const current = data.local[next.id];
+      if (boardChanged(data) || localRevision(current) !== localRevision(original) ||
+          current.localMode !== original.localMode || current.practiceSeed !== original.practiceSeed ||
+          current.created_at !== original.created_at || !equal(current.players, original.players) ||
+          !equal(current.turn_of_player_indices, original.turn_of_player_indices) ||
+          !equal(current.logicState, original.logicState)) {
+        refreshChangedBoard(data);
         return;
       }
-      const {next,packageToSave,human,computer,turnTrace,feedback}=await apply(data);
-      if(packageToSave)data.responses[packagePath]=packageToSave;
-      data.local[next.id]=next;await repository.write(owner,data);guard();
+      // A sync acknowledgement or cache update may have arrived while the rules ran.
+      if (packageToSave && !isValidDownloadedGame(data.responses[packagePath], gameId, version)) {
+        data.responses[packagePath] = packageToSave;
+      }
+      const committed: LocalMatch = {
+        ...current, state: next.state, logicState: next.logicState, status: next.status,
+        outcome: next.outcome, end_reason: next.end_reason, awaitingHandoff: next.awaitingHandoff,
+        turn_of_player_indices: next.turn_of_player_indices, last_move_player_index: next.last_move_player_index,
+        move_count: next.move_count, moves: [...(current.moves ?? []), ...addedMoves],
+        local_revision: next.local_revision, cloud_pending: true,
+      };
+      data.local[next.id] = committed;
+      const saving = performance.now();
+      await repository.write(owner, data);
+      guard();
       const saved=performance.now();
-      this.keepLocalTurnFeedback(next, selection, feedback);
-      this.observePracticeTurn(next);this.publishData(data);
-      recordDiagnosticEvent('local_move_timing',{...turnTrace,wait_for_store_ms:Math.round(acquired-started),read_ms:Math.round(read-acquired),
-        human_rules_and_view_ms:Math.round(human-read),computer_ms:Math.round(computer-human),save_ms:Math.round(saved-computer),
+      this.keepLocalTurnFeedback(committed, selection, feedback);
+      this.observePracticeTurn(committed);this.publishData(data);
+      recordDiagnosticEvent('local_move_timing',{...turnTrace,wait_for_store_ms:Math.round(acquired-queued),read_ms:Math.round(read-started+reread-acquired),
+        human_rules_and_view_ms:Math.round(human-read),computer_ms:Math.round(computer-human),save_ms:Math.round(saved-saving),
         publish_ms:Math.round(performance.now()-saved)});
     });
     if(!this.localOnly&&this.state.account&&isOnline())void this.sync().catch(()=>{});

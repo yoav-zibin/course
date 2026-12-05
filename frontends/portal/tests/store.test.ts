@@ -92,6 +92,45 @@ test('an explicit local-only native test launch plays and resumes without an acc
   } finally {restore();}
 });
 
+test('web local rules allow an overlapping save and commit only against the same board', {timeout: 5000}, async () => {
+  browserStorage();
+  const restore = mockedFetch();
+  const base = 'https://local.test';
+  const repository = new AccountRepository(base);
+  const execute = testRuntime();
+  let updateDuringMove: () => Promise<void>;
+  try {
+    const store = new PortalStore(async (...args) => {
+      if (args[1] === 'applyMove') await updateDuringMove();
+      return execute(...args);
+    });
+    await store.bootstrap(base, true);
+    const match = await store.actions.startPractice('bundled-tictactoe', {humans: 2, computers: 0});
+    updateDuringMove = () => repository.mutate('visitor', data => {
+      data.local[match.id].cloud_revision = 2;
+      data.local[match.id].synced_local_revision = 1;
+      data.local[match.id].cloud_pending = false;
+    });
+    await store.actions.practiceMove({cell: 0});
+    const played = (await repository.read('visitor')).local[match.id];
+    assert.equal(played.move_count, 1);
+    assert.equal(played.cloud_revision, 2);
+    assert.equal(played.synced_local_revision, 1);
+    assert.equal(played.cloud_pending, true);
+
+    updateDuringMove = () => repository.mutate('visitor', data => {
+      const current = data.local[match.id];
+      data.local[match.id] = {...current, status: 'over', turn_of_player_indices: null,
+        local_revision: 3, outcome: {kind: 'loss'}};
+    });
+    await store.actions.practiceMove({cell: 1});
+    const saved = (await repository.read('visitor')).local[match.id];
+    assert.equal(saved.status, 'over');
+    assert.equal(saved.move_count, 1);
+    assert.equal(store.getSnapshot().selectedMatch!.status, 'over');
+  } finally { restore(); }
+});
+
 test('a local board recovers its saved match before a move and stops polling if that save disappears',async()=>{
   browserStorage(true);
   const repo=new AccountRepository('https://local.test');
