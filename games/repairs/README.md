@@ -12826,3 +12826,23 @@ reaches four game points. BuildPlay retains three-card play for two or four
 players, counterclockwise draws, and partnership scoring for four.
 [Pagat's Bisca rules](https://www.pagat.com/aceten/bisca.html) ·
 [Suecaria's Bisca rules](https://suecaria.com/bisca)
+
+### Plakoto v3
+
+Export [pinned v2](https://buildplay.fun/games/24aa11f7-a666-43aa-a5eb-390e8a3f8498/versions/2)
+as `server.js`, `ui.js`, `presentation.json` (declarative UI without `ui_code`),
+`rules.txt`, `ui_instructions.txt`, and `translations.json` without synthesized
+English. Export the v2 authoring examples and schemas as `unit_tests.json`.
+Use sorted two-space UTF-8 JSON and LF endings with one trailing newline.
+Apply [the repair](plakoto-v2.patch) with `patch -p1 --fuzz=0`. The complete
+[authoring package](../declarative/plakoto.json) embeds the
+[rules engine](../declarative/plakoto_server.js) and [reducer](../declarative/plakoto_ui.js).
+
+BuildPlay retains single-game play with an automatic roll, Ivory first, and
+opposite routes. Legal moves use the maximum playable dice, including on
+doubles. A pinned checker still counts for oversized bear-off. A mother
+pin wins once the pinning player clears their own starting point, and
+two pinned mothers draw. The board shows legal sources and destinations,
+remaining dice, pin and release feedback, the last move, and the end reason.
+[Backgammon Galore](https://www.bkgm.com/variants/Plakoto.html) ·
+[Three Mountain Games](https://threemountaingames.com/backgammon-variant-plakoto/)
