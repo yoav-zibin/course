@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Dots and Boxes (3×3) v2
+
+Export [pinned v1](https://buildplay.fun/games/fe1b356a-fc75-4064-b29d-0c9f5519f07e/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui-instructions.txt`
+from `game_ui_rules`. Get `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/108b126/games/declarative/dots_boxes_3x3.json).
+Use sorted two-space UTF-8 JSON, LF endings and a final newline.
+Apply [the repair](dots-and-boxes-3x3-v1.patch) with `patch -p1 --fuzz=0`
+and restore `ui.js` to `declarative_ui.ui_code`. Run
+`python3 tools/build_archived_dots.py` to bundle the
+[reducer source](../declarative/dots_boxes_3x3_ui.js) in the authoring package.
+
+The compact board highlights open sides, names the active seat, and shows
+individual scores, box owners and the winner. The outlined latest line
+and extra-turn message explain the result of a move. This two-seat variant
+uses four by four dots and nine boxes. One line can claim both adjacent
+boxes, and a scoring player goes again while edges remain.
+[ThinkFun rules](https://legacy.thinkfun.com/wp-content/uploads/2015/10/GameNightMats-EDU0001-DotsandBoxesChallenges.pdf#page=1)
+and [Buzzard and Ciere’s account of standard play](https://math.colgate.edu/~integers/og8/og8.pdf#page=1).
+
 ### Put v2
 
 Export [pinned v1](https://buildplay.fun/games/b58e8007-dd7c-4b51-893d-46b84fa1f4ef/versions/1)
