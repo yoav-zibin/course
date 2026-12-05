@@ -124,7 +124,7 @@ HIDDEN_FIXTURES.update({
     "lantern_labyrinth", "relay_nine", "signal_lexicon", "straight_face_studio",
     "thread_and_tale", "trouble_ledger",
     # These games expose a player's hand or reserve only in that player's view.
-    "auction_bridge", "bauernskat", "cego", "clabber",
+    "auction_bridge", "bauernskat", "cego", "clabber", "dominion_cornucopia",
     "ganjifa", "madiao", "minchiate", "tarokk", "tien_gow",
 })
 
