@@ -12703,3 +12703,25 @@ the [Eagle-Gryphon rulebook](https://www.gameplace.link/tabletop/multi/For_Sale/
 and the [IELLO rulebook](https://iellogames.com/wp-content/uploads/2020/07/For-Sale_Rulebook_EN_V2.pdf).
 BuildPlay retains the Eagle-Gryphon setup for 3–6 players, public running
 balances, and private sale choices submitted in seat order.
+
+### Black Peter v2
+
+Export [pinned v1](https://buildplay.fun/games/fe3b5df9-2d01-452f-b30a-7d07ed708994/versions/1)
+as `ui.js`, `server.js`, and `presentation.json` without `ui_code`.
+Save its English rules and instructions as `rules.txt` and
+`ui-instructions.txt` and its seven non-English translations as
+`translations.json`. Export `unit_tests` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/d92176f/games/declarative/black_peter.json)
+as `unit-tests.json`. Use sorted two-space UTF-8 JSON, LF endings, and one
+final newline per file. Apply [the repair](black-peter-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the checked-in presentation with
+`python3 tools/build_archived_matching_games.py black_peter`.
+
+The board puts the offered hand first, highlights legal face-down cards, and
+shows whose turn it is, whether the last draw made a pair, and how the game
+ended. The rules report a draw if the 160-draw limit is reached with more
+than one hand still in play. BuildPlay uses a 51-card deck without the queen
+of clubs, discards pairs by rank, and makes the final queen holder the sole
+loser. The blind-draw and matching rules follow the same pattern as
+[ASS Altenburger](https://www.spielkarten.com/spielregeln/schwarzer-peter/)
+and [Ravensburger](https://www.ravensburger.de/spielanleitungen/ecm/Spielanleitungen/27180%20anl%201325394.pdf#page=12).

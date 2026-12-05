@@ -54,6 +54,46 @@ def rebuild(package, mode, source):
     }
 
 
+def rebuild_black_peter(package):
+    localized = json.loads((PACKAGES / "locales/black_peter.json").read_text(encoding="utf-8"))
+    keep = ("title", "cards", "your_cards", "loser", "tie", "server_illegal")
+    for i, locale in enumerate(LOCALES):
+        bundle = package["declarative_ui"] if i == 0 else package["translations"][locale]
+        field = "strings" if i == 0 else "client_strings"
+        bundle[field] = {key: bundle[field][key] for key in keep}
+        bundle[field].update({key: values[i] for key, values in localized.items()
+                              if key not in ("rules_suffix", "instructions")})
+        if i == 0:
+            rules, rules_key, instructions_key = package, "rules", "ui_instructions"
+        else:
+            rules, rules_key, instructions_key = bundle, "game_logic_rules", "game_ui_rules"
+        suffix = localized["rules_suffix"][i]
+        if not rules[rules_key].endswith(suffix):
+            rules[rules_key] += " " + suffix
+        rules[instructions_key] = localized["instructions"][i]
+
+    english = package["declarative_ui"]["strings"]
+    reducer = (PACKAGES / "black_peter_ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": 414, "height": 528},
+        "boards": [
+            {"id": "table", "kind": "free", "x": 0, "y": 0, "width": 414, "height": 528,
+             "color": "#193a37", "line_color": "#42665f"},
+            {"id": "scoreboard", "kind": "zone", "x": 8, "y": 84, "width": 398,
+             "height": 98, "color": "#264c44", "line_color": "#446f61"},
+        ],
+        "piece_types": {
+            tag: {**piece("rect", 48, color, ink), "height": 52, "font_size": 20}
+            for tag, color, ink in (
+                ("face", "#f6e7cd", "#253e3c"), ("red", "#f6e7cd", "#9b3548"),
+                ("back", "#375955", "#d0e3dc"), ("available", "#e0b66d", "#263d35"),
+            )
+        },
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + reducer,
+    }
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=list(GAMES))
@@ -66,6 +106,8 @@ if __name__ == "__main__":
         package = json.loads(path.read_text(encoding="utf-8"))
         if kind == "beggar_my_neighbour":
             rebuild_beggar_my_neighbour(package)
+        elif kind == "black_peter":
+            rebuild_black_peter(package)
         else:
             rebuild(package, GAMES[kind], source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
