@@ -136,3 +136,33 @@ test('app login confirms the selected account and leaves a direct return link', 
   expect(exchanged.ok()).toBe(true);
   expect((await exchanged.json()).user_id).toBe(user.id);
 });
+
+test('linking Google survives reload when translation downloads fill browser storage',async({page,request})=>{
+  const guest=await createUser(request,'Browser quota guest');
+  await seedAccounts(page,[guest]);
+  await verifiedSignInFixtures(page,[guest]);
+  await page.goto('/portal');
+  await page.getByRole('button',{name:'Account menu',exact:true}).click();
+  await page.getByRole('button',{name:'Link a verified login',exact:true}).click();
+  await page.getByRole('button',{name:'Confirm link',exact:true}).click();
+  await page.evaluate(id=>{
+    const cache='game-platform.i18n-bundle.v1:de';
+    localStorage.setItem(cache,JSON.stringify({download:'x'.repeat(4096)}));
+    const write=Storage.prototype.setItem;
+    Storage.prototype.setItem=function(key,value){
+      if(this===localStorage&&key==='game-platform.accounts.v1'&&localStorage.getItem(cache)&&value.length>(this.getItem(key)?.length??0)){
+        throw new DOMException('Storage quota exceeded','QuotaExceededError');
+      }
+      write.call(this,key,value);
+    };
+    (window as any).__testGoogle.token=id;
+  },guest.id);
+  await page.getByRole('button',{name:'Test Google sign-in',exact:true}).click();
+  await expect.poll(()=>page.evaluate(()=>{
+    const accounts=JSON.parse(localStorage.getItem('game-platform.accounts.v1')!);
+    return accounts.some((account:any)=>account.linked?.some((login:any)=>login.kind==='google'));
+  })).toBe(true);
+  await page.reload();
+  await page.getByRole('button',{name:'Account menu',exact:true}).click();
+  await expect(page.getByText(/Verified account ·/)).toBeVisible();
+});

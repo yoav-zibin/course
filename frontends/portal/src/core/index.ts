@@ -22,7 +22,7 @@ import {hiddenMatchIds, hydrateSinglePlayer, localRevision, needsCloudSave, REMO
 import {handsTurnToOpponent, pendingNotifications} from './notifications';
 import {redactedArchive} from './redaction';
 import * as storage from '../platform/storage';
-import { loadAccounts, saveAccounts, loadCurrentAccount, currentAccountKey } from '../platform/credentials';
+import { loadAccounts, saveAccounts, loadCurrentAccount, saveCurrentAccount } from '../platform/credentials';
 import { isOnline, watchConnectivity } from '../platform/connectivity';
 import { configureI18n, setLocale, getLocale, getDirection, gameTexts, localizeGame, subscribeI18n, t, copyText } from '../platform/i18n';
 import bundledV1 from './bundled-tictactoe.json';
@@ -102,7 +102,7 @@ function isMatchNotFound(error: unknown): boolean {
 }
 
 export class PortalStore {
-  constructor(private rulesExecutor: (game: { server_code: string; game_schemas?: unknown }, name: string, args: unknown[], ctx: unknown, seed: number | string, now: number) => Promise<any> = async (...args) => (await import('../game/runtime')).executeGame(...args), private loginBrowser: (baseUrl: string) => Promise<any> = browserLogin, private writeCurrentAccount: (id: string, base?: string) => Promise<void> = (id, base) => storage.setItem(currentAccountKey(base), id)) {}
+  constructor(private rulesExecutor: (game: { server_code: string; game_schemas?: unknown }, name: string, args: unknown[], ctx: unknown, seed: number | string, now: number) => Promise<any> = async (...args) => (await import('../game/runtime')).executeGame(...args), private loginBrowser: (baseUrl: string) => Promise<any> = browserLogin, private writeCurrentAccount: (id: string, base?: string) => Promise<void> = saveCurrentAccount) {}
   private state = initial();
   private listeners = new Set<() => void>();
   private data = emptyAccountData();
