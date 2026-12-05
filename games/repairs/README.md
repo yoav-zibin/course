@@ -12954,3 +12954,22 @@ redirect ships to 8, a rival on the final landing square goes back to Start,
 a 6 earns another turn, and reaching or passing 14 wins. The
 [Days of Wonder rulebook](https://cdn.svc.asmodee.net/production-daysofwonder/uploads/2024/07/pc_rules_en.pdf)
 describes the 12-month fame game of the same name.
+
+### The Princes of Florence v2
+
+Export [pinned v1](https://buildplay.fun/games/a0f64b9f-4a1f-4043-a488-075da32fcb0c/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui-instructions.txt`.
+Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/cad8985/games/declarative/princes_of_florence.json).
+Use sorted two-space UTF-8 JSON and LF endings with one final newline.
+Apply [the repair](princes-of-florence-v1.patch) with `patch -p1 --fuzz=0`.
+The [authoring package](../declarative/princes_of_florence.json) embeds the
+[auction rules](../declarative/princes_of_florence_server.js) and
+[board reducer](../declarative/princes_of_florence_ui.js).
+
+BuildPlay uses a two-to-four-player, seven-round variant with one lot per
+round. Its estates score matching types and leftover florins. The board
+shows lot values, current bids, previous actions and auction settlements.
+The [Rio Grande rulebook](https://www.riograndegames.com/wp-content/uploads/2013/02/The-Princes-of-Florence-Rules.pdf)
+describes the tabletop edition with an auction phase and an action phase.

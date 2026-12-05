@@ -12,7 +12,6 @@ GAMES = {
     "railway_1830": ("#333e4c", "#4c5c64", "city_", "boston newyork philadelphia baltimore washington pittsburgh buffalo albany"),
     "imperial": ("#363e4b", "#536471", "region_", "vienna paris berlin london belgium spain italy balkans"),
     "pandemic_legacy": ("#30464a", "#536264", "city_", "atlanta chicago london paris madrid lagos cairo mumbai"),
-    "princes_of_florence": ("#413845", "#685368", "", ""),
 }
 COORDS = [(105, 283), (273, 277), (465, 230), (562, 377), (550, 554), (356, 510), (136, 516), (277, 392)]
 
