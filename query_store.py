@@ -302,8 +302,7 @@ class QueryStore:
             return
         tx = self.client.transaction()
         tx._begin(retry_id=retry_id)
-        uow = {"tx": tx, "reads": {}, "writes": {}, "creates": set(),
-               "new_match_events": set(), "after": []}
+        uow = {"tx": tx, "reads": {}, "writes": {}, "creates": set(), "after": []}
         self._local.uow = uow
         try:
             yield
@@ -369,8 +368,7 @@ class QueryStore:
                 if previous != data:
                     raise ValueError("funnel events are insert-only" if kind == "funnel_events" else "token ledger is insert-only")
                 return
-            if ref.path not in self._local.uow["new_match_events"]:
-                self._local.uow["creates"].add(ref.path)
+            self._local.uow["creates"].add(ref.path)
         if data is not None:
             if "/referral_nodes/" in ref.path:
                 self.assert_account_write_allowed([data.get("id"), data.get("parent_id")])
@@ -481,27 +479,6 @@ class QueryStore:
                 return True
         row = self.raw_get(self.ref("matches", match_id))
         return bool(row and row.get("tombstone"))
-
-    def prepare_initial_invite_analytics(self, match_id, owner_id):
-        """Use the checked new match ID to reserve its first invite's analytics keys."""
-        if not getattr(self.client, "ram_first", False):
-            return None
-        from game_platform.conversion_funnel import match_total_ids
-
-        uow = self._local.uow
-        match_path = self.ref("matches", match_id).path
-        if match_path not in uow["reads"] or uow["reads"][match_path] is not None:
-            return None
-        allocation = "initial-match:" + key(match_id)
-        event = self.ref("funnel_events", "invite:" + allocation)
-        # These keys belong to this match alone. Creation already read its
-        # match key and put_invite checks the permanent deletion marker.
-        uow["reads"].setdefault(self.ref("invite_history", allocation).path, None)
-        uow["reads"].setdefault(event.path, None)
-        uow["new_match_events"].add(event.path)
-        for identity in match_total_ids(owner_id, match_id):
-            uow["reads"].setdefault(self.ref("funnel_totals", identity).path, None)
-        return allocation
 
     def get_analytics(self, kind, identity):
         analytics_query(kind)
@@ -1303,10 +1280,12 @@ class QueryStore:
                     raise conflict("cannot truncate persisted history")
                 new_moves = match.moves[previous:]
             for index, move in enumerate(new_moves, previous):
-                self.raw_put(
-                    ref.collection("moves").document(f"{index:012}"),
-                    {"json": MOVE_ADAPTER.dump_json(move).decode()},
-                )
+                move_ref = ref.collection("moves").document(f"{index:012}")
+                if getattr(self.client, "ram_first", False):
+                    # The match header was read in this operation. Its move
+                    # count owns the next slot and fences concurrent appends.
+                    self._local.uow["reads"].setdefault(move_ref.path, None)
+                self.raw_put(move_ref, {"json": MOVE_ADAPTER.dump_json(move).decode()})
             participants = (sorted({match.owner_user_id, *match.human_user_ids})
                             if match.effective_match_kind == "multiplayer" else [match.owner_user_id])
             self._put(

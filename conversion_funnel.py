@@ -73,10 +73,6 @@ def _scope_id(owner_user_id=None, match_id=None):
     return "scope:" + hashlib.sha256(source.encode()).hexdigest()
 
 
-def match_total_ids(owner_id, match_id):
-    return _scope_id(None, match_id), _scope_id(owner_id, match_id)
-
-
 def _count_event(store, event):
     """Small transactional counters and distinct markers; no reporting scans."""
     owner, match = event.get("owner_user_id"), event.get("match_id")

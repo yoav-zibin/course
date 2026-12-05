@@ -55,6 +55,8 @@ class WriteBackFirestore:
         self._dirty = {}
         self._complete_keys = {}
         self._complete_documents = {}
+        self._push_queries = OrderedDict()
+        self._push_collections = set()
         self._pending_bytes = 0
         self._active = set()
         self._transactions = threading.local()
@@ -76,11 +78,16 @@ class WriteBackFirestore:
         counters = f"{namespace}_counters"
         if counters in self._complete_documents:
             return
-        for kind in ("invites", "invite_expirations", "account_deletion_fences",
-                     "match_deletion_fences"):
+        for kind in (
+            "invites", "invite_expirations", "matches", "account_deletion_fences",
+            "match_deletion_fences", "requests", "jobs", "outbox", "token_ledger_pending",
+            "invite_history", "funnel_events", "funnel_totals", "push_subscriptions",
+            "game_popularity", "matchmaking",
+        ):
             fields = ["tombstone"] if kind == "invites" else ["__name__"]
             self._load_keys(f"{namespace}_{kind}", fields)
         self._load_keys(retired_matches_path, ["__name__"])
+        self._push_collections.add(f"{namespace}_push_subscriptions")
         self._complete_documents[counters] = {
             row.id: row.to_dict()
             for row in self.native.collection(counters).stream(**self._rpc)
@@ -237,13 +244,15 @@ class WriteBackFirestore:
                 if value is None:
                     keys.pop(name, None)
                 else:
-                    keys[name] = not value.get("tombstone")
+                    keys[name] = not (collection.endswith("_invites") and value.get("tombstone"))
             if collection in self._complete_documents:
                 documents = self._complete_documents[collection]
                 if value is None:
                     documents.pop(name, None)
                 else:
                     documents[name] = value
+        if collections & self._push_collections:
+            self._push_queries.clear()
         self._flush_queue.put(item)
 
     def _wait_for(self, pending):
@@ -262,6 +271,22 @@ class WriteBackFirestore:
         collection_path = query.collection_path
         if transaction is not None:
             transaction.queries.add(collection_path)
+        filters = query.spec.filters
+        if (collection_path in self._push_collections and len(filters) == 1
+                and filters[0].field_path == "user_id" and _operator(filters[0]) == "=="
+                and isinstance(filters[0].value, str)):
+            spec = query.spec
+            key = (collection_path, filters[0].value, spec.orders, spec.limit, spec.after)
+            if key not in self._push_queries:
+                self._push_queries[key] = self._query_remote(query)
+                if len(self._push_queries) > 4096:
+                    self._push_queries.popitem(last=False)
+            self._push_queries.move_to_end(key)
+            return self._push_queries[key]
+        return self._query_remote(query)
+
+    def _query_remote(self, query):
+        collection_path = query.collection_path
         pending = {path: batch.writes[path] for path, batch in self._dirty.items()
                    if path.rsplit("/", 1)[0] == collection_path}
         native, spec = query.native, query.spec

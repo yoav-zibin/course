@@ -186,7 +186,7 @@ def test_invite_registry_tracks_persisted_and_pending_claims_without_reads():
         cache.close()
 
 
-def test_create_match_reads_only_unseen_match_when_creator_and_game_are_warm():
+def test_create_match_uses_no_point_reads_with_warm_dependencies():
     from game_platform.conversion_funnel import summary
     from game_platform.tests.helpers import Api
 
@@ -214,7 +214,7 @@ def test_create_match_reads_only_unseen_match_when_creator_and_game_are_warm():
         assert second.status_code == 201, second.text
         assert second.json()["invite_code"] == "bbbb"
         match_ref = store.ref("matches", "second-match")
-        assert remote.read_paths == [match_ref.path]
+        assert remote.read_paths == []
         assert summary(store, match_id="second-match")["events"] == {"invite_created": 1}
         assert summary(store, owner_user_id=owner)["events"] == {"invite_created": 2}
 
@@ -234,3 +234,27 @@ def test_create_match_reads_only_unseen_match_when_creator_and_game_are_warm():
     finally:
         store.close()
         cache.close()
+
+
+def test_repeated_push_subscription_lookup_uses_ram_and_sees_pending_writes(ram_store):
+    store, _, remote = ram_store
+    collection = store.collection("push_subscriptions")
+    query = collection.where(filter=FieldFilter("user_id", "==", "alice")).limit(10)
+    ref = collection.document("alice-device")
+
+    assert list(query.stream()) == []
+    queries = remote.queries
+    with store.atomic():
+        assert list(query.stream()) == []
+    assert remote.queries == queries
+
+    store.raw_put(ref, {"user_id": "alice"})
+    assert remote.entered_commit.wait(timeout=5)
+    assert [row.id for row in query.stream()] == [ref.id]
+    queries = remote.queries
+    with store.atomic():
+        assert [row.id for row in query.stream()] == [ref.id]
+    assert remote.queries == queries
+
+    store.raw_put(ref, None)
+    assert list(query.stream()) == []

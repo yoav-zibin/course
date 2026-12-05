@@ -2905,7 +2905,7 @@ class GamePlatform:
         )
         if game.server_code and bet_per_player:
             self._check_can_stake(caller_id, bet_per_player)
-        match = self._assign_match_invite(match, new_client_match=client_match_id is not None)
+        match = self._assign_match_invite(match)
         if game.server_code and bet_per_player:
             # A v2 match takes each human's stake as they join — the
             # creator now, everyone else in _join — so the pot is real
@@ -4817,7 +4817,7 @@ class GamePlatform:
     # Each multiplayer match has a short URL code.
 
     def _assign_match_invite(self, match: Match, *, at: dt.datetime | None = None,
-                             required: bool = True, new_client_match: bool = False) -> Match:
+                             required: bool = True) -> Match:
         """Reserve an unused code inside the match transaction.
 
         QueryStore includes the absent code document in its read set, so two
@@ -4836,13 +4836,8 @@ class GamePlatform:
                 raise InvalidRequestError("invite codes must be four lowercase letters")
             if claimed(code):
                 continue
-            allocation = None
-            if new_client_match and self._new_invite_allocation_id is _new_id:
-                prepare = getattr(self._store, "prepare_initial_invite_analytics", None)
-                if prepare is not None:
-                    allocation = prepare(match.id, match.owner_user_id)
             invite = Invite(
-                token=code, allocation_id=allocation or self._new_invite_allocation_id(),
+                token=code, allocation_id=self._new_invite_allocation_id(),
                 match_id=match.id,
                 created_by_user_id=match.owner_user_id,
                 created_at=at,
