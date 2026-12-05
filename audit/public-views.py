@@ -66,15 +66,25 @@ def generate_sessions(body):
     sessions = []
     for i, (mode, count, seat) in enumerate(publication_configurations(body)):
         observation = None
+        failure = None
         for attempt in range(6):
-            trace, observations = play_trace(body, seed=903 + i + 1009 * attempt, mode=mode,
-                                             human_seat=seat, num_players=count, stop_after_human_move=seat is not None)
+            try:
+                trace, observations = play_trace(
+                    body, seed=903 + i + 1009 * attempt, mode=mode, human_seat=seat,
+                    num_players=count, stop_after_human_move=seat is not None,
+                    move_function='computerMove' if attempt == 0 else 'randomMove',
+                )
+            except ValueError as exc:
+                failure = exc
+                continue
             if seat is None:
                 break
             observation = next((item for item in observations if item['player_index'] == seat), None)
             if observation is not None:
                 break
         else:
+            if failure:
+                raise failure
             raise ValueError(f'no move for seat {seat} in a {count}-seat trace')
         sessions.append({
             'mode': mode, 'trace': trace, 'observation': observation,

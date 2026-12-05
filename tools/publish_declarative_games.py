@@ -327,7 +327,8 @@ def _capture_cards_event(ui, message, frame, move):
 def _segment_event(ui, message, frame, move):
     """Follow the endpoints of the indicated segment."""
     segment = move.get("segment")
-    match = next((entry for entry in message["view"]["legal"] if entry[0] == segment), None)
+    view = ui.presentation_view(message)
+    match = next((entry for entry in view.get("legal", []) if entry[0] == segment), None)
     if match is None:
         return None
     _, start, end, _ = match
@@ -1066,7 +1067,7 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
 
 
 def play_trace(body, *, seed, mode, human_seat=None, num_players=None, find_event=scene_event,
-               stop_after_human_move=False):
+               stop_after_human_move=False, move_function="computerMove"):
     """Record a game through offered UI events and authoritative rules.
 
     A computer-play seat check can stop as soon as that seat makes a move.
@@ -1094,7 +1095,7 @@ def play_trace(body, *, seed, mode, human_seat=None, num_players=None, find_even
         message = ui_message(logic, result, ctx, seat, seed + index, body.declarative_ui["strings"],
                              public_rules_state=public_rules_state)
         frame = ui.reduce(message, local[seat])
-        move = logic.call("computerMove", result["state"], players[seat]["id"], ctx=ctx, seed=seed + index)
+        move = logic.call(move_function, result["state"], players[seat]["id"], ctx=ctx, seed=seed + index)
         emitted = find_event(ui, message, frame, move)
         local[seat] = emitted.get("local_state")
         observations.append({"state": result["state"], "view": message["view"], "move": move,

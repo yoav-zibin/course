@@ -379,14 +379,44 @@ class DeclarativeLogic:
         # Detach caller mutations so validation and execution use the same source.
         self.spec = json.loads(_encoded(spec, MAX_SPEC_BYTES, "Declarative package"))
 
-    def reduce(self, message, local_state=None):
-        message_json = _encoded(message, MAX_MESSAGE_BYTES, "Reducer message")
-        _validate(_MESSAGE_VALIDATOR, message, "Reducer message")
-        local_json = _encoded(local_state, MAX_RESULT_BYTES, "Local state")
+    @staticmethod
+    def _context():
         context = quickjs.Context()
         context.set_memory_limit(MEMORY_LIMIT_BYTES)
         context.set_time_limit(TIME_LIMIT_SECONDS)
         context.set_max_stack_size(256 * 1024)
+        return context
+
+    def presentation_view(self, message):
+        """Inspect derived public presentation data in the bounded authoring VM."""
+        source = self.spec["ui_code"]
+        state = message.get("view", message.get("state"))
+        if "gameUI.presentView" not in source:
+            return state
+        players = [
+            {"id": player["player_id"], "display_name": player.get("name", ""),
+             "kind": player["kind"], "picture_url": player.get("picture_url", ""), "active": True}
+            for player in message.get("players", [])
+        ]
+        seat = message.get("my_player_index")
+        viewer = players[seat]["id"] if seat is not None else None
+        args = [state, viewer, {"players": players, "move_count": message.get("move_count", 0),
+                               "pot": message.get("token_pot", 0)}]
+        context = self._context()
+        try:
+            context.eval("Math.random = function(){throw new Error('randomness is unavailable in presentation')}; Date = undefined;")
+            context.eval(source)
+            result = context.eval("JSON.stringify(gameUI.presentView(..." +
+                                  _encoded(args, MAX_MESSAGE_BYTES, "Presentation arguments") + "))")
+            return json.loads(result)
+        except (quickjs.JSException, TypeError, ValueError) as exc:
+            raise DeclarativeUIError("Public presentation view could not be inspected") from exc
+
+    def reduce(self, message, local_state=None):
+        message_json = _encoded(message, MAX_MESSAGE_BYTES, "Reducer message")
+        _validate(_MESSAGE_VALIDATOR, message, "Reducer message")
+        local_json = _encoded(local_state, MAX_RESULT_BYTES, "Local state")
+        context = self._context()
         try:
             context.eval("Math.random = function(){throw new Error('randomness is unavailable in presentation')}; Date = undefined;")
             context.eval(self.spec["ui_code"])
