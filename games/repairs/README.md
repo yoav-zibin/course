@@ -13410,3 +13410,22 @@ The published BuildPlay variant keeps the Champion's single square diagonal
 step, two-square pawn openings, no castling or en passant, and the 160
 half-move cap. See the [Omega Chess rules](https://www.omegachess.com/rules)
 for the 104-square standard variant.
+
+### Auf Achse v2
+
+Export [pinned v1](https://buildplay.fun/games/ebd5eecd-6291-40b1-89f3-d30a104019f0/versions/1)
+as `server.js` from `server_code`, `ui.js` from `declarative_ui.ui_code`,
+`presentation.json` from the rest of `declarative_ui`, `translations.json`
+without synthesized English, `rules.txt` from `game_logic_rules`, and
+`ui-instructions.txt` from `game_ui_rules`. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/6cb92793/games/declarative/auf_achse.json).
+Use sorted two-space UTF-8 JSON, normalize line endings to LF, and add one
+final LF to each file. Apply [the repair](auf-achse-v1.patch) with
+`patch -p1 --fuzz=0`. The [v2 authoring package](../declarative/auf_achse.json)
+embeds [the reducer](../declarative/auf_achse_ui.js).
+
+The BuildPlay variant keeps its 2–4-player dice race to space 16, with
+shortcuts, a delay, bumps back to start, and extra rolls on six. The board
+highlights the actual destination after road effects and shows the last
+roll and drive, current player, and winner.
+[Schmidt Spiele rulebook](https://www.schmidtspiele.de/files/Produkte/4/49090%20-%20Auf%20Achse/Auf_Achse49090D.pdf)
