@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Gift Trap v1
+
+Export [pinned v1](https://buildplay.fun/games/b949a0af-bdc3-4f6c-91de-e4383a9abc80/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, `ui-instructions.txt` from
+`game_ui_rules`, and `translations.json` without synthesized English. Use sorted
+two-space UTF-8 JSON and LF endings with a final newline. Apply
+[the repair](gift-trap-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+checked-in package with `python3 tools/build_archived_party_games.py gift_trap`.
+
+The table identifies the chooser and guessers, shows both choices during
+waiting turns, and displays the revealed answer and points from the last round.
+The BuildPlay variant rotates the chooser through three or four seats twice
+and awards one point for each correct guess or each miss by another player.
+The boxed game's rulebook describes separate giving and receiving score tracks.
+[GiftTRAP rulebook](https://www.world-of-board-games.com.sg/docs/GiftTrap.pdf#page=3) ·
+[Spiel des Jahres](https://www.spiel-des-jahres.de/en/games/gift-trap/)
+
 ### Vändtia v1
 
 Export [pinned v1](https://buildplay.fun/games/a1a96d4e-f0e2-45e5-bf3a-9d80ec24e5a6/versions/1)
