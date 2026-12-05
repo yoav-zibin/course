@@ -76,7 +76,7 @@ def test_invalid_move_from_view_for_never_exposes_its_diagnostic(api):
     api.ok("POST", f"/matches/{match_id}/moves", as_user=alice, json={"move": {"add": 1}})
     logic = api.platform._logic_for(api.platform._store.get_game(game_id))
     # Reuse the identical match object to exercise repeated viewFor calls.
-    with api.platform._store.atomic():
+    with api.platform._lock:
         match = api.platform._store.get_match(match_id)
         with patch.object(logic, "call", wraps=logic.call) as execute:
             first = api.platform.view_state(match, None)
