@@ -12195,3 +12195,25 @@ shows legal units and destinations, the active player, each army's remaining
 strength, the latest exchange, and why the match ended. The
 [Academy Games rulebooks](https://www.academygames.com/pages/conflict-of-heroes-resources)
 describe the publisher's scenario-based hex game.
+
+### Russian Draughts v2
+
+Export [pinned v1](https://buildplay.fun/games/73b50fa7-4dfa-4da1-9871-d45dd68722ce/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export `game_ui_rules` as `ui-instructions.txt` and the seven submitted
+locales as `translations.json`. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac55/games/declarative/russian_draughts.json).
+Use sorted two-space UTF-8 JSON, LF endings, and a final newline.
+Apply [the repair](russian-draughts-v1.patch) with `patch -p1 --fuzz=0`.
+Rebuild the [authoring package](../declarative/russian_draughts.json) with
+`python3 tools/build_archived_chess_family.py russian_draughts`.
+
+The board marks playable checkers, centers tap and drag targets, previews
+forced jumps and crowning, and shows the last move and reason the match
+ended. Stable checker IDs let the renderer animate the accepted route.
+Russian Draughts uses twelve checkers per side on an 8×8 board, compulsory
+captures in both directions, a choice of complete capture routes, deferred
+removal, and immediate promotion during a capture. BuildPlay uses its
+published 200-move draw limit.
+[International Draughts Federation rules](https://idf64.org/rules-of-the-game/) ·
+[Estonian Draughts Federation code](https://www.kabeliit.ee/uploads/info/EKL64_2016.pdf)

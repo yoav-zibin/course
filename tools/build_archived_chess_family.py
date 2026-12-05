@@ -229,7 +229,7 @@ def rebuild(kind, package, source, assets):
     if kind == "extinction_chess":
         rebuild_extinction_chess(package)
         return
-    if kind in {"chess960", "capablanca_chess", "chancellor_chess", "malaysian_checkers", "marseillais_chess"}:
+    if kind in {"chess960", "capablanca_chess", "chancellor_chess", "malaysian_checkers", "marseillais_chess", "russian_draughts"}:
         spec = package["declarative_ui"]
         package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
         reducer = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
