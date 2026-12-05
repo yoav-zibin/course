@@ -11522,3 +11522,22 @@ with `patch -p1 --fuzz=0`, then restore `ui.js` to
 `declarative_ui.ui_code`. Empty slots and dice that cannot be rerolled are
 passive, including the locked hands. Regenerate the package with
 `python3 tools/build_archived_dice_games.py poker_dice`.
+
+### TZAAR v2
+
+Export [pinned v1](https://buildplay.fun/games/bd55df1e-694c-42f1-a7af-50e1c60bbf53/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Save `game_ui_rules` as `ui-instructions.txt`.
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](tzaar-v1-player-repair.patch) with `patch -p1 --fuzz=0` and restore
+`ui.js` to `declarative_ui.ui_code`. The
+[reducer source](../declarative/tzaar_ui.js) and board geometry in the
+[authoring package](../declarative/tzaar.json) can be bundled again with
+`python3 tools/build_archived_hex_stacks.py tzaar`.
+
+The board distinguishes captures from friendly stacking, correctly counts
+the three visible types, and shows why a match ended. The rules use the random
+start with White's single opening capture. BuildPlay also explicitly ends the
+game if a player covers their own last visible piece of a type.
+[GIPF Project rules](https://www.gipf.com/tzaar/rules/rules.html) ·
+[Rio Grande Games](https://www.riograndegames.com/games/tzaar/).

@@ -54,17 +54,23 @@ def rebuild_gipf(package, coordinates, neighbors, source):
 
 
 def rebuild(package, mode, source):
+    if mode == "tzaar":
+        presentation = package["declarative_ui"]
+        board = next(board for board in presentation["boards"] if board["id"] == "main")
+        words = json.dumps(presentation["strings"], ensure_ascii=False, separators=(",", ":"))
+        points = json.dumps([[cell["x"], cell["y"]] for cell in board["cells"]], separators=(",", ":"))
+        presentation["ui_code"] = f"const WORDS = {words};\nconst POINTS = {points};\n\n{source}"
+        return
+
     if mode == "zertz":
         presentation = package["declarative_ui"]
         words = json.dumps(presentation["strings"], ensure_ascii=False)
         presentation["ui_code"] = f"const WORDS = {words};\n\n{source}"
         return
 
-    radius = 4 if mode in {"gipf", "tzaar"} else 3
+    radius = 4 if mode == "gipf" else 3
     coordinates = [(q, r) for r in range(-radius, radius+1) for q in range(-radius, radius+1)
                    if abs(q+r) <= radius]
-    if mode == "tzaar":
-        coordinates = sorted(qr for qr in coordinates if qr != (0, 0))
     positions = {(q, r): i for i, (q, r) in enumerate(coordinates)}
     points = [{"x": 309 + 58*(q+r/2), "y": 42 + (radius+r)*50} for q, r in coordinates]
     neighbors = [[positions.get((q+dq,r+dr),-1) for dq,dr in ((1,0),(-1,0),(0,1),(0,-1),(1,-1),(-1,1))]
@@ -78,7 +84,7 @@ def rebuild(package, mode, source):
          max(abs(q),abs(r),abs(q+r)) == radius else "#31534f"}
         for i, ((q,r),point) in enumerate(zip(coordinates,points,strict=True))
     ]
-    height = 120+2*radius*50+84+(65 if mode in {"zertz","tzaar"} else 8)
+    height = 120+2*radius*50+84+8
     settings = {"mode":mode, "height":height, "points":points, "neighbors":neighbors}
     types = {
         "stone_0": piece("circle", 42, "#edca8c", "#283b34"),
@@ -119,7 +125,7 @@ if __name__ == "__main__":
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        source_path = PACKAGES / (f"{kind}_ui.js" if kind in {"gipf", "zertz"} else "archived_hex_stacks_ui.js")
+        source_path = PACKAGES / (f"{kind}_ui.js" if kind in {"gipf", "tzaar", "zertz"} else "archived_hex_stacks_ui.js")
         source = source_path.read_text(encoding="utf-8")
         rebuild(package, GAMES[kind], source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
