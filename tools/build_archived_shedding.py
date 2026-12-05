@@ -13,9 +13,9 @@ def card_type(width, height, color, **text):
 
 
 def rebuild(package, kind, source):
-    height = 611 if kind in {"vandtia", "daifugo", "tien_len"} else 528
+    height = 611 if kind == "daifugo" else 528
     field_y = 148
-    field_height = 263 if kind == "vandtia" else 155
+    field_height = 155
     if kind == "president_rounds":
         height = 622
         field_y = 289
@@ -57,7 +57,7 @@ if __name__ == "__main__":
             parser.error(f"Unknown game: {kind}")
         path = PACKAGES / f"{kind}.json"
         package = json.loads(path.read_text(encoding="utf-8"))
-        if kind in {"paskahousu", "tien_len"}:
+        if kind in {"paskahousu", "tien_len", "vandtia"}:
             ui = package["declarative_ui"]
             strings = json.dumps(ui["strings"], ensure_ascii=False)
             source = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")

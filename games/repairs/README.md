@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Vändtia v1
+
+Export [pinned v1](https://buildplay.fun/games/a1a96d4e-f0e2-45e5-bf3a-9d80ec24e5a6/versions/1)
+as `ui.js`, `server.js`, `presentation.json` without `ui_code`,
+`ui-instructions.txt` from `game_ui_rules`, and `translations.json` without
+synthesized English. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/52136fd/games/declarative/vandtia.json).
+Use sorted two-space UTF-8 JSON and LF endings with a final newline. Apply
+[the repair](vandtia-v1-player-repair.patch) with `patch -p1 --fuzz=0`.
+Regenerate the checked-in reducer with `python3 tools/build_archived_shedding.py vandtia`.
+
+The compact table highlights legal cards and displays setup instructions, the
+last action, stock and pile counts, cards remaining, and the outcome. The
+computer can play a subset of a pair or larger set when the full set would
+violate the final-card restriction. This retains BuildPlay's two-seat variant
+with optional setup swaps, immediate row reveals, 2s and 10s, four-of-a-kind
+clears, and a 600-move limit.
+[Pagat's account from Dan Glimne](https://www.pagat.com/beating/vandtia.html) ·
+[Swedish Bridge Federation variant](https://www.svenskbridge.se/sites/default/files/group_page/field_sb_upload/vandtia.pdf)
+
 ### Chancellor Chess v2
 
 Export [pinned v1](https://buildplay.fun/games/4d76a1fa-3630-4a07-8f0f-2c86cc64e252/versions/1)
