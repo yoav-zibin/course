@@ -2,10 +2,10 @@ name: Browser game repair validation
 on: workflow_dispatch
 permissions:
   contents: read
+  actions: read
 jobs:
-  diagnostic:
+  confirm:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -13,20 +13,21 @@ jobs:
           persist-credentials: false
       - uses: actions/setup-python@v5
         with:
-          python-version: '3.12'
+          python-version: '3.14'
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - working-directory: game_platform
-        run: |
-          npm ci
-          npx playwright install --with-deps chromium
-          node audit/inspect-labels.cjs
-      - working-directory: game_platform
-        run: |
-          pip install -r requirements.txt
-          PYTHONPATH=.. python audit/trace-candidate.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/download-artifact@v4
         with:
-          name: diagnostic-results
-          path: game_platform/diagnostic-results
+          github-token: ${{ github.token }}
+          repository: yoav-zibin/course
+          run-id: '47538184690'
+          name: BuildPlay-web
+          path: game_platform
+      - working-directory: game_platform
+        run: |
+          tar -xzf portal-web.tar.gz -C static
+          pip install -r requirements.txt
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+          npx playwright test -c frontends/portal/playwright.config.ts notifications.spec.ts --project mobile --grep "first confirmed turn handoff" --retries 0

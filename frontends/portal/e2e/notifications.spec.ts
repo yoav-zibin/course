@@ -222,7 +222,7 @@ test('first confirmed turn handoff asks once and profile controls register and d
     expect(response.ok(),await response.text()).toBeTruthy();
   };
   await playCell('Cell 1');
-  await ensureMatchMenuOpen(page);
+  await expect(page.getByRole('dialog',{name:'Match menu',exact:true})).toHaveCount(0);
   await expect(page.getByRole('heading',{name:'Know when it’s your turn',exact:true})).toBeVisible();
   expect(await page.evaluate(()=>(window as any).__notificationPrompts)).toBe(0);
   await page.getByRole('button',{name:'Not now',exact:true}).click();
