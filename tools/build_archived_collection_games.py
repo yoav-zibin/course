@@ -72,9 +72,66 @@ def rebuild_cherry_o(package):
     }
 
 
+PRINCESS_WORDS = {
+    "collection_last": ("Last spin · {name}", "Último giro · {name}", "Dernier résultat · {name}", "Letzter Dreh · {name}", "Último giro · {name}", "上次转盘 · {name}", "पिछला नतीजा · {name}", "آخر دورة · {name}"),
+    "princess_turn": ("{name}’s turn", "Turno de {name}", "Au tour de {name}", "{name} ist am Zug", "Vez de {name}", "轮到 {name}", "{name} की बारी", "دور {name}"),
+    "princess_ended": ("Match ended", "Partida terminada", "Partie terminée", "Partie beendet", "Partida encerrada", "对局结束", "मैच समाप्त", "انتهت المباراة"),
+    "princess_goal": ("Collect all 6 pieces to win", "Reúne las 6 piezas para ganar", "Réunis les 6 bijoux pour gagner", "Sammle alle 6 Schmuckstücke", "Junte as 6 peças para vencer", "集齐 6 件饰品即可获胜", "जीतने के लिए सभी 6 गहने जुटाएँ", "اجمع قطع الحلي الست لتفوز"),
+    "princess_penalty": ("The black ring blocks a win", "El anillo negro impide ganar", "La bague noire empêche de gagner", "Der schwarze Ring verhindert den Sieg", "O anel preto impede a vitória", "戴着黑戒指时无法获胜", "काली अंगूठी जीतने नहीं देती", "الخاتم الأسود يمنع الفوز"),
+    "princess_earring": ("Earring", "Pendiente", "Boucle d’oreille", "Ohrring", "Brinco", "耳环", "बाली", "قرط"),
+    "princess_return": ("Black ring return", "Devolución del anillo negro", "Retour de la bague noire", "Schwarzen Ring zurückgeben", "Devolução do anel preto", "归还黑戒指", "काली अंगूठी की वापसी", "إرجاع الخاتم الأسود"),
+    "princess_sparkle": ("Sparkle · next missing piece", "Brillo · siguiente pieza que falte", "Éclat · prochain bijou manquant", "Glitzer · nächstes fehlendes Stück", "Brilho · próxima peça que faltar", "闪耀 · 下一件缺少的饰品", "चमक · अगला बाकी गहना", "بريق · قطعة الحلي الناقصة التالية"),
+}
+
+PRINCESS_INSTRUCTIONS = (
+    "Select Spin on your turn. The result is applied automatically. Each card shows the pieces collected out of six. "
+    "A black-ring label means that player cannot win yet.",
+    "Selecciona Girar en tu turno. El resultado se aplica automáticamente. Cada tarjeta muestra cuántas de las seis piezas ha reunido el jugador. Si aparece el anillo negro, ese jugador aún no puede ganar.",
+    "Sélectionne Tourner à ton tour. Le résultat est appliqué automatiquement. Chaque fiche indique combien de bijoux sur six ont été réunis. La mention Bague noire signale que le joueur ne peut pas encore gagner.",
+    "Wähle Drehen, wenn du am Zug bist. Das Ergebnis wird automatisch angewendet. Jede Karte zeigt, wie viele der sechs Schmuckstücke gesammelt wurden. Wer den schwarzen Ring trägt, kann noch nicht gewinnen.",
+    "Selecione Girar na sua vez. O resultado é aplicado automaticamente. Cada cartão mostra quantas das seis peças foram reunidas. Quem estiver com o anel preto ainda não pode vencer.",
+    "轮到你时选择“转盘”。结果会自动生效。每张卡片显示已收集的饰品数，总共六件。标有黑戒指的玩家暂时无法获胜。",
+    "अपनी बारी पर घुमाएँ चुनें। नतीजा अपने आप लागू होता है। हर कार्ड बताता है कि छह में से कितने गहने जुटाए गए हैं। काली अंगूठी वाला खिलाड़ी अभी जीत नहीं सकता।",
+    "اختر «أدِر» في دورك. تُطبَّق النتيجة تلقائيًا. تعرض كل بطاقة عدد قطع الحلي التي جُمعت من أصل ست. من يرتدي الخاتم الأسود لا يمكنه الفوز بعد.",
+)
+
+
+def rebuild_princess(package):
+    english = package["declarative_ui"]["strings"]
+    for i, locale in enumerate(LOCALES):
+        strings = english if locale == "en" else package["translations"][locale]["client_strings"]
+        for obsolete in ("pos_label", "your_move", "waiting_for"):
+            strings.pop(obsolete, None)
+        strings.update({key: versions[i] for key, versions in PRINCESS_WORDS.items()})
+        if locale != "en":
+            package["translations"][locale]["game_ui_rules"] = PRINCESS_INSTRUCTIONS[i]
+    package["ui_instructions"] = PRINCESS_INSTRUCTIONS[0]
+    source = (PACKAGES / "pretty_pretty_princess_ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": 384, "height": 418},
+        "boards": [
+            {"id": "table", "kind": "free", "x": 0, "y": 0, "width": 384, "height": 418,
+             "color": "#292238", "line_color": "#292238"},
+        ],
+        "piece_types": {
+            "card": {**piece("rect", 360, "#382c48"), "height": 72, "border_color": "#776888"},
+            "active_card": {**piece("rect", 360, "#4b3558"), "height": 72, "border_color": "#ffe0a6"},
+            "blank": {**piece("rect", 32, "#2c2338", "#e0cbec"), "height": 21, "font_size": 14},
+            "partial": {**piece("rect", 32, "#cba5ed", "#2c2338"), "height": 21, "font_size": 14},
+            "filled": {**piece("rect", 32, "#ffe0a6", "#2c2338"), "height": 21, "font_size": 14},
+        },
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def rebuild(kind, package, source):
     if kind == "hi_ho_cherry_o":
         rebuild_cherry_o(package)
+        return
+    if kind == "pretty_pretty_princess":
+        rebuild_princess(package)
         return
     mode, caps = GAMES[kind]
     settings = {"kind": mode, "caps": caps}

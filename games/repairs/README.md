@@ -11310,6 +11310,24 @@ its two-seat, 40-point variant with one duo per turn, ordinary mermaid scoring,
 draws on equal totals and a 40-round cap.
 [Bombyx rulebook](https://studiobombyx.com/assets/SSAP_rulebook_EN-3.pdf).
 
+### Pretty Pretty Princess v2
+
+Export [pinned v1](https://buildplay.fun/games/1cfa39a7-10a9-4b78-a423-873c77f580b1/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Export `game_ui_rules` as
+`ui-instructions.txt`. Use sorted two-space UTF-8 JSON, LF endings, and one
+final LF per file. Apply [the repair](pretty-pretty-princess-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+Regenerate the [authoring package](../declarative/pretty_pretty_princess.json)
+with `python3 tools/build_archived_collection_games.py pretty_pretty_princess`.
+
+The stacked player cards show the active seat, six-piece progress, and black
+ring. The table names the most recent spinner result and shows the outcome.
+BuildPlay uses a 2–4-player direct-spinner variant with per-player crowns and
+black rings, automatic sparkle awards, a black-ring-only return, and a
+400-spin draw. See [Hasbro's classic rules](https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/eb82d848-c6cf-4125-9f7c-18aca1fdbfd2/E98260000_INST_PRETTY_PRETTY_PRINCESS_S21.pdf)
+and [Winning Moves' board-game rules](https://winning-moves.com/images/PPP_Rules_2023.pdf).
+
 ### Labyrinth v2
 
 Export [pinned v1](https://buildplay.fun/games/dc2e55be-db64-437f-aadc-b1a16e3efe4d/versions/1)
