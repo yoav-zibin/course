@@ -3,6 +3,30 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Marseillais Chess v2
+
+Export [pinned v1](https://buildplay.fun/games/857ae766-2e09-4ba5-86b9-2960adc43940/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Take `unit_tests.json`
+and `text.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/5c8ac5574b67ed43e013dc2f1f6e22cf2b7dacda/games/declarative/marseillais_chess.json).
+The text fields are `description`, `rules`, `tutorial`, and
+`ui_instructions`. Use sorted two-space UTF-8 JSON with a final LF and
+preserve JavaScript line endings. Apply
+[the repair](marseillais-chess-v1-player-repair.patch) with
+`patch -p1 --fuzz=0`. Rebuild the embedded JavaScript from the authored
+sources with `python3 tools/build_archived_chess_family.py marseillais_chess`.
+
+The board shows the active color and moves remaining, legal pieces and
+destinations, check, the last move and the result. The balanced opening
+gives White one move. Subsequent turns have two moves, and giving check
+hands off immediately. The engine requires king safety after each move
+and allows a first-move en passant capture against a pawn that advanced
+two squares on either move of the previous turn. BuildPlay retains its
+bare-kings and 400-move draws.
+[John Beasley's endgame analysis](https://www.jsbeasley.co.uk/besn/s8.pdf#page=4) ·
+[Mats Winther's rules](https://mats-winther.github.io/bg/marseillaischess.htm).
+
 ### Briscan v2
 
 Export [pinned v1](https://buildplay.fun/games/257a6ef6-3158-44a8-87d9-c15af3dcd5c2/versions/1)
