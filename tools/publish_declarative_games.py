@@ -38,14 +38,15 @@ def ui_message(logic, result, ctx, seat, seed, strings=None, *, public_rules_sta
     return {
         "type": "state_changed", "state": view, "view": view,
         "status": "over" if result["turn"] is None else "ongoing",
-        "move_count": ctx["move_count"], "my_player_index": seat,
+        "move_count": ctx["move_count"], "my_player_index": seat, "token_pot": ctx.get("pot", 0),
         "acting_for_player_index": seat if player_id in (result["turn"] or []) else None,
         "turn_of_player_indices": None if result["turn"] is None else [
             next(i for i, p in enumerate(ctx["players"]) if p["id"] == pid)
             for pid in result["turn"]
         ],
         "players": [{"player_index": i, "player_id": p["id"],
-                     "kind": p["kind"], "name": p["display_name"]}
+                     "kind": p["kind"], "name": p["display_name"],
+                     "active": p.get("active", True), "picture_url": p.get("picture_url", "")}
                     for i, p in enumerate(ctx["players"])],
         "locale": "en", "direction": "ltr", "strings": strings or {},
     }

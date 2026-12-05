@@ -43,6 +43,7 @@
     const ctx = first.ctx;
     const players = ctx.players.map((player, i) => ({
       player_id: player.id, player_index: i, kind: player.kind, name: player.display_name || '',
+      picture_url: player.picture_url || '', active: player.active !== false,
     }));
     const mover = players.find(player => player.player_id === first.player_id)?.player_index ?? null;
     const turn = (first.turn || [first.player_id]).map(id => players.find(player => player.player_id === id)?.player_index);

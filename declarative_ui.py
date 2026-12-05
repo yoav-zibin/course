@@ -395,7 +395,8 @@ class DeclarativeLogic:
             return state
         players = [
             {"id": player["player_id"], "display_name": player.get("name", ""),
-             "kind": player["kind"], "picture_url": player.get("picture_url", ""), "active": True}
+             "kind": player["kind"], "picture_url": player.get("picture_url", ""),
+             "active": player.get("active", True)}
             for player in message.get("players", [])
         ]
         seat = message.get("my_player_index")
@@ -543,7 +544,12 @@ def verify_example_presentations(spec, cases):
     logic = DeclarativeLogic(spec)
     for case in cases:
         roster = case["ctx"]["players"]
-        players = [{"player_index": i, "player_id": player["id"], "kind": player["kind"], "name": player.get("display_name", "")} for i, player in enumerate(roster)]
+        players = [
+            {"player_index": i, "player_id": player["id"], "kind": player["kind"],
+             "name": player.get("display_name", ""), "active": player.get("active", True),
+             "picture_url": player.get("picture_url", "")}
+            for i, player in enumerate(roster)
+        ]
         for after in (False, True):
             prefix = "expected_" if after else ""
             turn = case.get("expected_turn") if after else [case["player_id"]]

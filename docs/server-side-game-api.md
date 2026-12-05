@@ -82,7 +82,8 @@ through directly. Older pinned versions keep their original wire format.
 
 Compute legal highlights, orientation, viewer labels and other derived display
 data in the declarative reducer. Use the supplied `my_player_index`, the player
-roster and the current frame’s move count. Treat replay and spectator messages
+roster (including each seat’s `active` status) and the current frame’s move
+count. Treat replay and spectator messages
 as read-only. The server still applies and validates every submitted move.
 
 Hidden-information games project state on the server for each viewer, including
