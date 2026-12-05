@@ -9,6 +9,9 @@
    "details",
    "summary"
   ],
+  "site-bug-report.js": [
+   "HTTP {} {} {}"
+  ],
   "portal.js": [
    "Join an open match of any game",
    "Couldn't redraw after a language change:",
