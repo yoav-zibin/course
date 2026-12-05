@@ -25,7 +25,7 @@
     "version": 1,
     "viewport": {
       "width": 812,
-      "height": 934,
+      "height": 974,
       "camera_controls": true
     },
     "boards": [
@@ -50,7 +50,7 @@
         "shape": "rect",
         "width": 48,
         "height": 48,
-        "color": "#ebc16c88"
+        "color": "#fbc570c0"
       },
       "selected": {
         "shape": "rect",
@@ -67,15 +67,15 @@
       },
       "quiet": {
         "shape": "circle",
-        "width": 16,
-        "height": 16,
+        "width": 24,
+        "height": 24,
         "color": "#163e4a",
         "border_color": "#d4fae2"
       },
       "deploy": {
         "shape": "circle",
-        "width": 19,
-        "height": 19,
+        "width": 28,
+        "height": 28,
         "color": "#d3f9d0",
         "border_color": "#1e664f"
       },
@@ -83,6 +83,13 @@
         "shape": "image",
         "width": 44,
         "height": 44
+      },
+      "ready": {
+        "shape": "rect",
+        "width": 47,
+        "height": 47,
+        "color": "#d3f9d045",
+        "border_color": "#d3f9d0"
       }
     },
     "strings": {
@@ -96,8 +103,8 @@
       "rook": "rook",
       "queen": "queen",
       "king": "king",
-      "setup": "Deploy the {piece} in the {side} fortress",
-      "setup_count": "Reserve {n} of 3",
+      "setup": "{side} · Place the {piece}",
+      "setup_count": "Reserve {n}/3 · Tap a marked square",
       "turn": "{side} to move",
       "your_turn": "Your turn · {side}",
       "ally": "Ally · {side}",
@@ -116,10 +123,17 @@
       "mate": "Both opposing armies checkmated",
       "stalemate": "No army can move",
       "repetition": "Threefold repetition",
-      "quiet": "120 quiet turns",
+      "quiet": "120 moves without a capture or pawn move",
       "limit": "Session move limit",
       "server_Not_your_turn": "Not your turn",
-      "server_Illegal_move": "Illegal move"
+      "server_Illegal_move": "Illegal move",
+      "pick_piece": "{side} · Select a piece",
+      "pick_square": "Choose a marked square",
+      "watch_setup": "{side} is deploying reserves",
+      "last_move": "Last move: {from} → {to}",
+      "last_deploy": "Reserve placed on {square}",
+      "match_ended": "Match ended",
+      "team_pair": "{a} & {b}"
     },
     "assets": {
       "army_1": {
@@ -279,7 +293,7 @@
         "height": 48
       }
     },
-    "ui_code": "const WORDS = {\"ivory\":\"Ivory\",\"azure\":\"Azure\",\"vermilion\":\"Vermilion\",\"violet\":\"Violet\",\"pawn\":\"pawn\",\"knight\":\"knight\",\"bishop\":\"bishop\",\"rook\":\"rook\",\"queen\":\"queen\",\"king\":\"king\",\"setup\":\"Deploy the {piece} in the {side} fortress\",\"setup_count\":\"Reserve {n} of 3\",\"turn\":\"{side} to move\",\"your_turn\":\"Your turn · {side}\",\"ally\":\"Ally · {side}\",\"spectate\":\"Opposite armies are allies\",\"aim\":\"Checkmate both opposing armies\",\"check\":\"{side} in check\",\"removed\":\"{side} eliminated\",\"clear\":\"Clear selection\",\"promotion\":\"Promote your pawn\",\"on_square\":\"{side} {piece} on {square}\",\"move_to\":\"Move to {square}\",\"capture\":\"Capture on {square}\",\"place\":\"Deploy on {square}\",\"wins\":\"{a} and {b} win\",\"draw\":\"Draw\",\"mate\":\"Both opposing armies checkmated\",\"stalemate\":\"No army can move\",\"repetition\":\"Threefold repetition\",\"quiet\":\"120 quiet turns\",\"limit\":\"Session move limit\",\"server_Not_your_turn\":\"Not your turn\",\"server_Illegal_move\":\"Illegal move\"};\nconst SIZE = 16;\nconst DIRECTIONS = [[0, -1], [1, 0], [0, 1], [-1, 0], [1, -1], [1, 1], [-1, 1], [-1, -1]];\nconst square = (x, y) => x + y * SIZE;\nconst file = cell => cell % SIZE;\nconst rank = cell => cell >> 4;\nconst seatOf = piece => Math.floor((piece - 1) / 6);\nconst kindOf = piece => (piece - 1) % 6 + 1;\nconst model = (seat, type) => seat * 6 + type;\nconst allied = (a, b) => (a & 1) === (b & 1);\nconst valid = (x, y) => x >= 0 && x < 16 && y >= 0 && y < 16 &&\n  (x >= 2 && x < 14 && y >= 2 && y < 14 || (x < 4 || x >= 12) && (y < 4 || y >= 12));\nconst cells = Array.from({ length: 256 }, (_, i) => i).filter(i => valid(file(i), rank(i)));\nfunction rotate(x, y, degrees, extent = 15) {\n  for (let step = 0; step < degrees; step++) [x, y] = [extent - y, x];\n  return [x, y];\n}\nconst seats = [0, 1, 2, 3];\nconst walls = seats.flatMap(seat => [\n  [[12, 12], [16, 12]],\n  [[12, 14], [12, 16]],\n].map(wall => wall.map(([x, y]) => rotate(x, y, seat, 16))));\nconst backRanks = seats.map(seat => Array.from({ length: 8 }, (_, i) => square(...rotate(4 + i, 13, seat))));\nconst pawnRanks = seats.map(seat => Array.from({ length: 8 }, (_, i) => square(...rotate(4 + i, 12, seat))));\nconst fortresses = seats.map(seat => Array.from({ length: 16 }, (_, i) => square(...rotate(12 + i % 4, 12 + (i >> 2), seat))));\nconst promotesAt = seats.map(seat => new Set(backRanks.flatMap((cells, i) => i === seat ? [] : cells)));\nconst advance = [0, 1, 2, 3];\nconst pawnDiagonals = [[4, 7], [4, 5], [5, 6], [6, 7]];\n\n\nconst SIDES = [\"ivory\", \"azure\", \"vermilion\", \"violet\"];\nconst TYPES = [\"\", \"pawn\", \"knight\", \"bishop\", \"rook\", \"queen\", \"king\"];\nconst COLOR = [\"#ffda85\", \"#80e0eb\", \"#fa8e7d\", \"#c3a8ff\"];\nconst at = cell => ({ x: file(cell) * 48 + 24, y: rank(cell) * 48 + 24 });\nconst named = cell => \"abcdefghijklmnop\"[file(cell)] + (16 - rank(cell));\nconst gameUI = {\n  reduce(message, local) {\n    const m = message.state_changed || message;\n    const s = m.view;\n    const active = m.status === \"ongoing\" && !m.replay && m.acting_for_player_index === s.actor && s.winner === null;\n    const words = { ...WORDS, ...m.strings };\n    const t = (id, data = {}) => words[id].replace(/\\{(\\w+)\\}/g, (match, key) => data[key] ?? match);\n    const name = i => t(SIDES[i]);\n    const board = \"board\";\n    const moves = active ? s.legalMoves : [];\n    const available = new Set(moves.map(move => move.from));\n    const keep = active && local?.count === m.move_count && local?.seat === s.actor;\n    let selected = keep ? local.selected : null;\n    let promotion = keep ? local.promotion : null;\n    let chosen;\n    function select(from, to) {\n      const list = moves.filter(move => move.from === from && move.to === to);\n      if (list.length === 1) chosen = list[0];\n      else if (list.length > 1) promotion = to;\n    }\n    const event = active ? message.event : undefined;\n    if (event?.type === \"tap\") {\n      const source = /^unit_(\\d+)$/.exec(event.id);\n      const target = /^cell_(\\d+)$/.exec(event.id);\n      const promo = /^promote_(\\d+)$/.exec(event.id);\n      if (event.id === \"clear\") { selected = null; promotion = null; }\n      else if (promo && promotion !== null) chosen = moves.find(move => move.from === selected && move.to === promotion && move.piece === Number(promo[1]));\n      else if (target && promotion === null) select(s.stage === \"setup\" ? -1 : selected, Number(target[1]));\n      else if (source && promotion === null && available.has(Number(source[1]))) {\n        const index = Number(source[1]);\n        selected = selected === index ? null : index;\n      }\n    } else if (event?.type === \"drop\" && promotion === null && selected !== null) {\n      const source = /^unit_(\\d+)$/.exec(event.piece_id);\n      const target = /^cell_(\\d+)$/.exec(event.target_id);\n      if (source && target && Number(source[1]) === selected) select(selected, Number(target[1]));\n    }\n    if (chosen) { selected = null; promotion = null; }\n    const scene = { labels: [], pieces: [], controls: [], targets: [], paths: [] };\n    function label(id, value, x, y, size, color = \"#e8f0ed\", allowed = 790 - x) {\n      const units = Array.from(value).reduce((sum, c) => sum + (/\\p{Mark}/u.test(c) ? 0 : /[\\u2e80-\\uffef]/u.test(c) ? 1 : .64), 0);\n      scene.labels.push({ id, text: value, x, y, font_size: Math.min(size, allowed / Math.max(1, units)), color });\n    }\n    function piece(id, type, cell, z, options = {}) {\n      scene.pieces.push({ id, type, board, position: at(cell), z, actions: [], ...options });\n    }\n    const heading = s.winner === -1 ? t(\"draw\") : s.winner !== null ? t(\"wins\", { a: name(s.winner), b: name(s.winner + 2) })\n      : s.stage === \"setup\" ? t(\"setup\", { piece: t(TYPES[[4, 3, 2][s.placed % 3]]), side: name(s.actor) })\n      : promotion !== null ? t(\"promotion\") : t(active ? \"your_turn\" : \"turn\", { side: name(s.actor) });\n    label(\"heading\", heading, 23, 13, 43, s.winner < 0 ? \"#e8f0ed\" : COLOR[s.winner ?? s.actor]);\n    const status = s.winner !== null ? t(s.reason) : s.stage === \"setup\" ? t(\"setup_count\", { n: s.placed % 3 + 1 })\n      : s.checks.includes(s.actor) ? t(\"check\", { side: name(s.actor) }) : t(\"aim\");\n    label(\"status\", status, 25, 64, 28, \"#eef8ee\", 510);\n    const mySeat = Number.isInteger(m.my_player_index) ? m.my_player_index : s.seat;\n    label(\"team\", mySeat >= 0 ? t(\"ally\", { side: name((mySeat + 2) % 4) }) : t(\"spectate\"), 535, 66, 26, \"#bde9df\", 255);\n    const targets = new Set(chosen || promotion !== null ? [] : moves.filter(a => a.from === (s.stage === \"setup\" ? -1 : selected)).map(a => a.to));\n    for (const cell of cells) {\n      const value = s.bd[cell];\n      if (s.last && (s.last.from === cell || s.last.to === cell)) piece(\"last_\" + cell, \"last\", cell, 0);\n      if (selected === cell || promotion === cell) piece(\"focus_\" + cell, \"selected\", cell, 1);\n      if (value && kindOf(value) === 6 && s.checks.includes(seatOf(value))) piece(\"check_\" + cell, \"check\", cell, 2);\n      if (value) {\n        const enabled = promotion === null && available.has(cell);\n        const dragging = enabled && selected === cell && targets.size > 0;\n        piece(\"unit_\" + cell, \"token\", cell, 3, {\n          asset: \"army_\" + value,\n          aria_label: t(\"on_square\", { side: name(seatOf(value)), piece: t(TYPES[kindOf(value)]), square: named(cell) }),\n          actions: dragging ? [\"tap\", \"move\"] : enabled ? [\"tap\"] : [],\n          ...(dragging ? { selected: true, move_targets: Array.from(targets, i => \"cell_\" + i) } : {}),\n        });\n      }\n      if (targets.has(cell)) {\n        const key = s.stage === \"setup\" ? \"place\" : value ? \"capture\" : \"move_to\";\n        const marker = s.stage === \"setup\" ? \"deploy\" : value ? \"capture\" : \"quiet\";\n        piece(\"offer_\" + cell, marker, cell, 4, value ? { asset: \"capture\" } : {});\n        scene.targets.push({ id: \"cell_\" + cell, board, position: at(cell), color: \"#00000000\",\n          aria_label: t(key, { square: named(cell) }), hit_area: { x: -24, y: -24, width: 48, height: 48 } });\n      }\n    }\n    if (promotion !== null) {\n      moves.filter(a => a.from === selected && a.to === promotion).forEach(a => {\n        scene.controls.push({ id: \"promote_\" + a.piece, kind: \"button\", label: t(TYPES[a.piece]) });\n      });\n    }\n    if (selected !== null) scene.controls.push({ id: \"clear\", kind: \"button\", label: t(\"clear\") });\n    seats.forEach(i => {\n      const value = s.eliminated.includes(i) ? t(\"removed\", { side: name(i) }) : name(i);\n      label(\"army_\" + i, value, 26 + 192 * i, 891, 27, s.eliminated.includes(i) ? \"#899c9f\" : COLOR[i], 182);\n    });\n    const layout = { scene, local_state: { count: m.move_count, seat: s.actor, selected, promotion } };\n    if (chosen) layout.make_move = chosen;\n    return layout;\n  },\n};\n"
+    "ui_code": "const WORDS = {\"ivory\":\"Ivory\",\"azure\":\"Azure\",\"vermilion\":\"Vermilion\",\"violet\":\"Violet\",\"pawn\":\"pawn\",\"knight\":\"knight\",\"bishop\":\"bishop\",\"rook\":\"rook\",\"queen\":\"queen\",\"king\":\"king\",\"setup\":\"{side} · Place the {piece}\",\"setup_count\":\"Reserve {n}/3 · Tap a marked square\",\"turn\":\"{side} to move\",\"your_turn\":\"Your turn · {side}\",\"ally\":\"Ally · {side}\",\"spectate\":\"Opposite armies are allies\",\"aim\":\"Checkmate both opposing armies\",\"check\":\"{side} in check\",\"removed\":\"{side} eliminated\",\"clear\":\"Clear selection\",\"promotion\":\"Promote your pawn\",\"on_square\":\"{side} {piece} on {square}\",\"move_to\":\"Move to {square}\",\"capture\":\"Capture on {square}\",\"place\":\"Deploy on {square}\",\"wins\":\"{a} and {b} win\",\"draw\":\"Draw\",\"mate\":\"Both opposing armies checkmated\",\"stalemate\":\"No army can move\",\"repetition\":\"Threefold repetition\",\"quiet\":\"120 moves without a capture or pawn move\",\"limit\":\"Session move limit\",\"server_Not_your_turn\":\"Not your turn\",\"server_Illegal_move\":\"Illegal move\",\"pick_piece\":\"{side} · Select a piece\",\"pick_square\":\"Choose a marked square\",\"watch_setup\":\"{side} is deploying reserves\",\"last_move\":\"Last move: {from} → {to}\",\"last_deploy\":\"Reserve placed on {square}\",\"match_ended\":\"Match ended\",\"team_pair\":\"{a} & {b}\"};\nconst SIZE = 16;\nconst file = cell => cell % SIZE;\nconst rank = cell => cell >> 4;\nconst seatOf = piece => Math.floor((piece - 1) / 6);\nconst kindOf = piece => (piece - 1) % 6 + 1;\nconst valid = (x, y) => x >= 0 && x < 16 && y >= 0 && y < 16 &&\n  (x >= 2 && x < 14 && y >= 2 && y < 14 || (x < 4 || x >= 12) && (y < 4 || y >= 12));\nconst cells = Array.from({ length: 256 }, (_, i) => i).filter(i => valid(file(i), rank(i)));\nconst seats = [0, 1, 2, 3];\n\nconst SIDES = [\"ivory\", \"azure\", \"vermilion\", \"violet\"];\nconst TYPES = [\"\", \"pawn\", \"knight\", \"bishop\", \"rook\", \"queen\", \"king\"];\nconst COLOR = [\"#ffda85\", \"#80e0eb\", \"#fa8e7d\", \"#c3a8ff\"];\nconst at = cell => ({ x: file(cell) * 48 + 24, y: rank(cell) * 48 + 24 });\nconst named = cell => \"abcdefghijklmnop\"[file(cell)] + (16 - rank(cell));\nconst gameUI = {\n  reduce(message, local) {\n    const m = message.state_changed || message;\n    const s = m.view;\n    const active = m.status === \"ongoing\" && !m.replay && m.acting_for_player_index === s.actor && s.winner === null;\n    const words = { ...WORDS, ...m.strings };\n    const t = (id, data = {}) => words[id].replace(/\\{(\\w+)\\}/g, (match, key) => data[key] ?? match);\n    const name = i => t(SIDES[i]);\n    const board = \"board\";\n    const moves = active ? s.legalMoves : [];\n    const available = new Set(moves.map(move => move.from));\n    const keep = active && local?.count === m.move_count && local?.seat === s.actor;\n    let selected = keep ? local.selected : null;\n    let promotion = keep ? local.promotion : null;\n    let chosen;\n    function select(from, to) {\n      const list = moves.filter(move => move.from === from && move.to === to);\n      if (list.length === 1) chosen = list[0];\n      else if (list.length > 1) promotion = to;\n    }\n    const event = active ? message.event : undefined;\n    if (event?.type === \"tap\") {\n      const source = /^unit_(\\d+)$/.exec(event.id);\n      const target = /^cell_(\\d+)$/.exec(event.id);\n      const promo = /^promote_(\\d+)$/.exec(event.id);\n      if (event.id === \"clear\") { selected = null; promotion = null; }\n      else if (promo && promotion !== null) chosen = moves.find(move => move.from === selected && move.to === promotion && move.piece === Number(promo[1]));\n      else if (target && promotion === null) select(s.stage === \"setup\" ? -1 : selected, Number(target[1]));\n      else if (source && promotion === null && available.has(Number(source[1]))) {\n        const index = Number(source[1]);\n        selected = selected === index ? null : index;\n      }\n    } else if (event?.type === \"drop\" && promotion === null && selected !== null) {\n      const source = /^unit_(\\d+)$/.exec(event.piece_id);\n      const target = /^cell_(\\d+)$/.exec(event.target_id);\n      if (source && target && Number(source[1]) === selected) select(selected, Number(target[1]));\n    }\n    if (chosen) { selected = null; promotion = null; }\n    const scene = { labels: [], pieces: [], controls: [], targets: [], paths: [] };\n    function label(id, value, x, y, size, color = \"#e8f0ed\", allowed = 790 - x) {\n      const units = Array.from(value).reduce((sum, c) => sum + (/\\p{Mark}/u.test(c) ? 0 : /[\\u2e80-\\uffef]/u.test(c) ? 1 : .64), 0);\n      scene.labels.push({ id, text: value, x, y, font_size: Math.min(size, allowed / Math.max(1, units)), color });\n    }\n    function piece(id, type, cell, z, options = {}) {\n      scene.pieces.push({ id, type, board, position: at(cell), z, actions: [], ...options });\n    }\n    const setup = s.stage === \"setup\";\n    const ended = m.status === \"over\";\n    const heading = s.winner === -1 ? t(\"draw\")\n      : s.winner !== null ? t(\"wins\", { a: name(s.winner), b: name(s.winner + 2) })\n      : ended ? t(\"match_ended\")\n      : setup && !active ? t(\"watch_setup\", { side: name(s.actor) })\n      : setup ? t(\"setup\", { side: name(s.actor), piece: t(TYPES[[4, 3, 2][s.placed % 3]]) })\n      : promotion !== null ? t(\"promotion\")\n      : active && selected === null && !s.checks.includes(s.actor) ? t(\"pick_piece\", { side: name(s.actor) })\n      : t(active ? \"your_turn\" : \"turn\", { side: name(s.actor) });\n    label(\"heading\", heading, 23, 12, 44, s.winner === -1 || ended && s.winner === null\n      ? \"#e8f0ed\" : COLOR[s.winner ?? s.actor]);\n    const status = s.winner !== null ? t(s.reason)\n      : ended ? \"\"\n      : setup && active ? t(\"setup_count\", { n: s.placed % 3 + 1 })\n      : setup ? t(\"spectate\")\n      : s.checks.includes(s.actor) ? t(\"check\", { side: name(s.actor) })\n      : active && selected !== null && promotion === null ? t(\"pick_square\")\n      : t(\"aim\");\n    if (status) label(\"status\", status, 24, 62, 32);\n    const targets = new Set(chosen || promotion !== null ? [] : moves.filter(a => a.from === (s.stage === \"setup\" ? -1 : selected)).map(a => a.to));\n    for (const cell of cells) {\n      const value = s.bd[cell];\n      if (s.last && (s.last.from === cell || s.last.to === cell)) {\n        piece(\"last_\" + cell, \"last\", cell, 0);\n      }\n      if (promotion === null && selected === null && available.has(cell)) {\n        piece(\"ready_\" + cell, \"ready\", cell, 1);\n      }\n      if (selected === cell || promotion === cell) piece(\"focus_\" + cell, \"selected\", cell, 1);\n      if (value && kindOf(value) === 6 && s.checks.includes(seatOf(value))) piece(\"check_\" + cell, \"check\", cell, 2);\n      if (value) {\n        const enabled = promotion === null && available.has(cell);\n        const dragging = enabled && selected === cell && targets.size > 0;\n        piece(\"unit_\" + cell, \"token\", cell, 3, {\n          asset: \"army_\" + value,\n          aria_label: t(\"on_square\", { side: name(seatOf(value)), piece: t(TYPES[kindOf(value)]), square: named(cell) }),\n          actions: dragging ? [\"tap\", \"move\"] : enabled ? [\"tap\"] : [],\n          ...(dragging ? { selected: true, move_targets: Array.from(targets, i => \"cell_\" + i) } : {}),\n        });\n      }\n      if (targets.has(cell)) {\n        const key = s.stage === \"setup\" ? \"place\" : value ? \"capture\" : \"move_to\";\n        const marker = s.stage === \"setup\" ? \"deploy\" : value ? \"capture\" : \"quiet\";\n        piece(\"offer_\" + cell, marker, cell, 4, value ? { asset: \"capture\" } : {});\n        scene.targets.push({ id: \"cell_\" + cell, board, position: at(cell), color: \"#00000000\",\n          aria_label: t(key, { square: named(cell) }), hit_area: { x: -24, y: -24, width: 48, height: 48 } });\n      }\n    }\n    if (promotion !== null) {\n      moves.filter(a => a.from === selected && a.to === promotion).forEach(a => {\n        scene.controls.push({ id: \"promote_\" + a.piece, kind: \"button\", label: t(TYPES[a.piece]) });\n      });\n    }\n    if (selected !== null) scene.controls.push({ id: \"clear\", kind: \"button\", label: t(\"clear\") });\n    if (s.last) {\n      const last = s.last.type === \"place\"\n        ? t(\"last_deploy\", { square: named(s.last.to) })\n        : t(\"last_move\", { from: named(s.last.from), to: named(s.last.to) });\n      label(\"last_action\", last, 24, 885, 32);\n    }\n    for (const team of [0, 1]) {\n      const army = i => s.eliminated.includes(i) ? t(\"removed\", { side: name(i) }) : name(i);\n      label(\"team_\" + team, t(\"team_pair\", { a: army(team), b: army(team + 2) }),\n        24 + 398 * team, 926, 32, COLOR[team], 366);\n    }\n    const layout = { scene, local_state: { count: m.move_count, seat: s.actor, selected, promotion } };\n    if (chosen) layout.make_move = chosen;\n    return layout;\n  },\n};\n"
   },
   "images": [
     {
@@ -319,8 +333,8 @@
         "rook": "torre",
         "queen": "dama",
         "king": "rey",
-        "setup": "Coloca {piece} en la fortaleza de {side}",
-        "setup_count": "Reserva {n} de 3",
+        "setup": "{side} · Coloca esta pieza: {piece}",
+        "setup_count": "Reserva {n}/3 · Toca una casilla marcada",
         "turn": "Turno de {side}",
         "your_turn": "Tu turno · {side}",
         "ally": "Aliado · {side}",
@@ -339,10 +353,17 @@
         "mate": "Ambos rivales en mate",
         "stalemate": "Ningún ejército puede mover",
         "repetition": "Triple repetición",
-        "quiet": "120 turnos sin avance",
+        "quiet": "120 jugadas sin captura ni avance de peón",
         "limit": "Límite de movimientos",
         "server_Not_your_turn": "No es tu turno",
-        "server_Illegal_move": "Movimiento ilegal"
+        "server_Illegal_move": "Movimiento ilegal",
+        "pick_piece": "{side} · Elige una pieza",
+        "pick_square": "Elige una casilla marcada",
+        "watch_setup": "{side} está desplegando sus reservas",
+        "last_move": "Último movimiento: {from} → {to}",
+        "last_deploy": "Reserva colocada en {square}",
+        "match_ended": "Partida finalizada",
+        "team_pair": "{a} y {b}"
       }
     },
     "fr": {
@@ -364,8 +385,8 @@
         "rook": "tour",
         "queen": "dame",
         "king": "roi",
-        "setup": "Placez le {piece} dans la forteresse {side}",
-        "setup_count": "Réserve {n} sur 3",
+        "setup": "{side} · Placez la pièce : {piece}",
+        "setup_count": "Réserve {n}/3 · Touchez une case marquée",
         "turn": "À {side} de jouer",
         "your_turn": "À vous · {side}",
         "ally": "Allié · {side}",
@@ -384,10 +405,17 @@
         "mate": "Les deux adversaires sont mats",
         "stalemate": "Aucune armée ne peut jouer",
         "repetition": "Triple répétition",
-        "quiet": "120 coups sans progrès",
+        "quiet": "120 coups sans prise ni mouvement de pion",
         "limit": "Limite de coups",
         "server_Not_your_turn": "Ce n’est pas votre tour",
-        "server_Illegal_move": "Coup illégal"
+        "server_Illegal_move": "Coup illégal",
+        "pick_piece": "{side} · Choisissez une pièce",
+        "pick_square": "Choisissez une case marquée",
+        "watch_setup": "{side} déploie ses réserves",
+        "last_move": "Dernier coup : {from} → {to}",
+        "last_deploy": "Réserve placée en {square}",
+        "match_ended": "Partie terminée",
+        "team_pair": "{a} et {b}"
       }
     },
     "de": {
@@ -409,8 +437,8 @@
         "rook": "Turm",
         "queen": "Dame",
         "king": "König",
-        "setup": "Setze {piece} in die Festung von {side}",
-        "setup_count": "Reserve {n} von 3",
+        "setup": "{side} · Setze die Figur: {piece}",
+        "setup_count": "Reserve {n}/3 · Tippe auf ein markiertes Feld",
         "turn": "{side} ist am Zug",
         "your_turn": "Du bist dran · {side}",
         "ally": "Partner · {side}",
@@ -429,10 +457,17 @@
         "mate": "Beide Gegner matt",
         "stalemate": "Keine Armee kann ziehen",
         "repetition": "Dreifache Wiederholung",
-        "quiet": "120 Züge ohne Fortschritt",
+        "quiet": "120 Züge ohne Schlag oder Bauernzug",
         "limit": "Zuglimit erreicht",
         "server_Not_your_turn": "Du bist nicht dran",
-        "server_Illegal_move": "Unzulässiger Zug"
+        "server_Illegal_move": "Unzulässiger Zug",
+        "pick_piece": "{side} · Wähle eine Figur",
+        "pick_square": "Wähle ein markiertes Feld",
+        "watch_setup": "{side} setzt die Reservefiguren",
+        "last_move": "Letzter Zug: {from} → {to}",
+        "last_deploy": "Reservefigur auf {square} gesetzt",
+        "match_ended": "Partie beendet",
+        "team_pair": "{a} und {b}"
       }
     },
     "pt": {
@@ -454,8 +489,8 @@
         "rook": "torre",
         "queen": "dama",
         "king": "rei",
-        "setup": "Coloque {piece} na fortaleza de {side}",
-        "setup_count": "Reserva {n} de 3",
+        "setup": "{side} · Coloque a peça: {piece}",
+        "setup_count": "Reserva {n}/3 · Toque numa casa marcada",
         "turn": "Vez de {side}",
         "your_turn": "Sua vez · {side}",
         "ally": "Aliado · {side}",
@@ -474,10 +509,17 @@
         "mate": "Mate nos dois adversários",
         "stalemate": "Nenhum exército pode jogar",
         "repetition": "Tripla repetição",
-        "quiet": "120 jogadas sem progresso",
+        "quiet": "120 jogadas sem captura ou movimento de peão",
         "limit": "Limite de jogadas",
         "server_Not_your_turn": "Não é sua vez",
-        "server_Illegal_move": "Jogada ilegal"
+        "server_Illegal_move": "Jogada ilegal",
+        "pick_piece": "{side} · Escolha uma peça",
+        "pick_square": "Escolha uma casa marcada",
+        "watch_setup": "{side} está a posicionar as reservas",
+        "last_move": "Última jogada: {from} → {to}",
+        "last_deploy": "Reserva colocada em {square}",
+        "match_ended": "Partida encerrada",
+        "team_pair": "{a} e {b}"
       }
     },
     "zh": {
@@ -499,8 +541,8 @@
         "rook": "车",
         "queen": "后",
         "king": "王",
-        "setup": "在{side}要塞部署{piece}",
-        "setup_count": "第 {n} / 3 枚预备棋子",
+        "setup": "{side} · 部署{piece}",
+        "setup_count": "预备棋子 {n}/3 · 点击标记格",
         "turn": "轮到{side}",
         "your_turn": "轮到你 · {side}",
         "ally": "盟友 · {side}",
@@ -519,10 +561,17 @@
         "mate": "两支敌军均被将死",
         "stalemate": "所有军队都无法走棋",
         "repetition": "三次重复",
-        "quiet": "120 着无进展",
+        "quiet": "连续120手未吃子或移动兵",
         "limit": "达到步数上限",
         "server_Not_your_turn": "还没轮到你",
-        "server_Illegal_move": "不合法的走法"
+        "server_Illegal_move": "不合法的走法",
+        "pick_piece": "{side} · 选择棋子",
+        "pick_square": "选择标记格",
+        "watch_setup": "{side}正在部署预备棋子",
+        "last_move": "上一手：{from} → {to}",
+        "last_deploy": "预备棋子已部署在 {square}",
+        "match_ended": "对局结束",
+        "team_pair": "{a}与{b}"
       }
     },
     "hi": {
@@ -544,8 +593,8 @@
         "rook": "हाथी",
         "queen": "रानी",
         "king": "राजा",
-        "setup": "{side} के किले में {piece} रखें",
-        "setup_count": "आरक्षित मोहरा {n} / 3",
+        "setup": "{side} · {piece} रखें",
+        "setup_count": "आरक्षित मोहरा {n}/3 · चिह्नित खाने पर टैप करें",
         "turn": "{side} की बारी",
         "your_turn": "आपकी बारी · {side}",
         "ally": "साथी · {side}",
@@ -564,10 +613,17 @@
         "mate": "दोनों विरोधियों को मात",
         "stalemate": "कोई सेना नहीं चल सकती",
         "repetition": "तीन बार दोहराव",
-        "quiet": "120 चालों तक प्रगति नहीं",
+        "quiet": "120 चालों से कोई मोहरा नहीं मारा गया और कोई प्यादा नहीं चला",
         "limit": "चाल सीमा पूरी",
         "server_Not_your_turn": "आपकी बारी नहीं",
-        "server_Illegal_move": "अमान्य चाल"
+        "server_Illegal_move": "अमान्य चाल",
+        "pick_piece": "{side} · मोहरा चुनें",
+        "pick_square": "चिह्नित खाना चुनें",
+        "watch_setup": "{side} आरक्षित मोहरे रख रहा है",
+        "last_move": "पिछली चाल: {from} → {to}",
+        "last_deploy": "आरक्षित मोहरा {square} पर रखा गया",
+        "match_ended": "मैच समाप्त",
+        "team_pair": "{a} और {b}"
       }
     },
     "ar": {
@@ -589,8 +645,8 @@
         "rook": "رخ",
         "queen": "وزير",
         "king": "ملك",
-        "setup": "ضع {piece} في قلعة {side}",
-        "setup_count": "احتياطي {n} من 3",
+        "setup": "{side} · ضع قطعة الاحتياط: {piece}",
+        "setup_count": "الاحتياط {n}/3 · المس مربعًا مميزًا",
         "turn": "دور {side}",
         "your_turn": "دورك · {side}",
         "ally": "الحليف · {side}",
@@ -609,10 +665,17 @@
         "mate": "مات ملكا الخصمين",
         "stalemate": "لا جيش يستطيع التحرك",
         "repetition": "التكرار ثلاث مرات",
-        "quiet": "120 نقلة دون تقدم",
+        "quiet": "120 نقلة دون أسر قطعة أو تحريك بيدق",
         "limit": "بلوغ حد النقلات",
         "server_Not_your_turn": "ليس دورك",
-        "server_Illegal_move": "نقلة غير صالحة"
+        "server_Illegal_move": "نقلة غير صالحة",
+        "pick_piece": "{side} · اختر قطعة",
+        "pick_square": "اختر مربعًا مميزًا",
+        "watch_setup": "{side} ينشر قطع الاحتياط",
+        "last_move": "النقلة الأخيرة من {from} إلى {to}",
+        "last_deploy": "وُضعت قطعة الاحتياط على {square}",
+        "match_ended": "انتهت المباراة",
+        "team_pair": "{a} و{b}"
       }
     }
   },

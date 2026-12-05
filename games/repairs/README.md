@@ -13055,3 +13055,20 @@ For v3, export `ui.js` from
 [pinned v2](https://buildplay.fun/games/61ad178e-ded1-4435-b04b-fc789a15cb75/versions/2)
 and apply [tablanet-v2.patch](tablanet-v2.patch) with `patch -p1`. The board
 routes taps through the card targets and fits the full table into read-only views.
+
+## Russian Fortress Chess
+
+Export `declarative_ui.ui_code` from
+[pinned v1](https://buildplay.fun/games/62379433-e59a-4e1b-b3b8-19e8179a1d81/versions/1)
+as `ui.js` and apply [the presentation patch](russian-fortress-chess-v1.patch)
+with `patch -p1`. The full declarative source in
+[`russian_fortress_chess.json`](../declarative/russian_fortress_chess.json)
+also carries the marker geometry and translated prompts. V2 identifies the
+active army and reserve, highlights selectable pieces and larger destination
+markers, displays the last action and the paired armies, and replaces a stale
+turn prompt when the match ends outside the game rules.
+
+The rules retain the Russian partnership game with permanent elimination on
+checkmate. BuildPlay's reconstruction keeps its documented wall, promotion
+and draw conventions. See [Ludii’s board and reconstruction](https://ludii.games/details.php?keyword=Russian+Fortress+Chess)
+and [Georgi Markov’s comparison with Petrov’s historical rules](https://www.academia.edu/82329604/The_role_of_the_dice_in_board_games_history).
