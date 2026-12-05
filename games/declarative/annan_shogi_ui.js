@@ -69,6 +69,7 @@ const gameUI = {
     const actor = (id, type, boardId, pos, value, aria_label) => {
       const legal = bySource.get(id);
       const piece = {id, type, board: boardId, position: pos, text: value, aria_label, actions: []};
+      if (source === id) piece.selected = true;
       if (legal) {
         piece.actions = destination === null ? ['tap', 'move'] : ['tap'];
         if (destination === null) piece.move_targets = [...new Set(legal.map(move => targetId(move.to)))];

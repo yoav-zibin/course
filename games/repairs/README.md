@@ -13748,6 +13748,10 @@ JavaScript line endings. Apply [the repair](annan-shogi-v1.patch) with
 `patch -p1 --fuzz=0`. Rebuild the embedded sources with
 `python3 tools/build_archived_shogi_games.py annan_shogi`.
 
+For v3, export `ui.js` from the [pinned v2 presentation](https://buildplay.fun/games/f7fba4e2-5a2b-444d-af93-85de49f40400/versions/2)
+and apply [the v2 repair](annan-shogi-v2.patch). The board reports the selected
+piece to the host, so clearing the selection also clears the host's pending action.
+
 The game advances the rook- and bishop-file pawns at setup, borrows the
 adjacent friendly piece's own movement, allows far-rank drops and optional
 promotion, and applies the same-file pawn restriction only to drops. Pawn
