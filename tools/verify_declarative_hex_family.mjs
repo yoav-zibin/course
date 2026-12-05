@@ -28,13 +28,13 @@ function messageFor(test, view, seat, active) {
     my_player_index:seat, acting_for_player_index:active?seat:null, status:'ongoing',
     move_count:test.ctx.move_count, strings:{}};
 }
-function simulate(kind, game, playersCount, initialSeed) {
+function simulate(kind, game, presentView, playersCount, initialSeed) {
   let seed = initialSeed >>> 0;
   const ctx = {players:Array.from({length:playersCount},(_,i)=>({id:`sim-${i}`,kind:'human',display_name:`Sim ${i+1}`,active:true})),pot:0,
     random:()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296;}};
   let result = game.newMatch(ctx);
   for (let step=0;result.turn && step<120;step++) {
-    const playerID=result.turn[0], before=canonical(result.state), view=game.viewFor(result.state,playerID,ctx);
+    const playerID=result.turn[0], before=canonical(result.state), view=presentView(result.state,playerID,ctx);
     if (!view.legal.length) fail(`${kind}: simulation stalled without a legal move at step ${step}`);
     const move=game.computerMove(result.state,playerID,ctx);
     if (!move || !view.legal.some(candidate=>canonical(candidate)===canonical(move))) fail(`${kind}: computer chose an illegal move`);
@@ -55,6 +55,7 @@ for (const kind of kinds) {
   const pkg = load(kind);
   const source = vmObject(pkg.server_code, 'this.game=game;this.hexCells=HEX_CELLS;this.hexIndex=HEX_INDEX;this.camps=HEX_CAMP_IDS;this.geometry=CATAN_GEOMETRY;');
   const ui = reducerFor(pkg);
+  const presentView = ui.reducer.presentView;
   const cells = pkg.declarative_ui.boards[0].cells;
   if (new Set(cells.map(cell => cell.id)).size !== cells.length) fail(`${kind}: duplicate board cells`);
   if (!pkg.unit_tests || pkg.unit_tests.cases.length !== 3) fail(`${kind}: missing example traces`);
@@ -83,7 +84,7 @@ for (const kind of kinds) {
     state.board.fill(-1);
     const [from, over1, land1, over2, land2] = [[0,0],[1,0],[2,0],[3,0],[4,0]].map(([q,r])=>source.hexIndex[`${q},${r}`]);
     state.board[from]=0; state.board[over1]=1; state.board[over2]=1;
-    const legal = source.game.viewFor(state, 'p0', {players:pkg.unit_tests.cases[0].ctx.players}).legal;
+    const legal = presentView(state, 'p0', {players:pkg.unit_tests.cases[0].ctx.players}).legal;
     if (!legal.some(move => move.from===from && move.to===land2)) fail('Chinese Checkers chained hop was not offered');
     const fivePlayers = Array.from({length:5},(_,i)=>({id:`five-${i}`,kind:'human',display_name:`P${i+1}`}));
     const fiveState=source.game.newMatch({players:fivePlayers,pot:0,random:()=>0.5}).state;
@@ -95,7 +96,7 @@ for (const kind of kinds) {
     const [a,b,c] = [[2,0],[3,0],[4,0]].map(([q,r])=>source.hexIndex[`${q},${r}`]);
     state.board[a]=state.board[b]=0; state.board[c]=1;
     const move = {from:[a,b],to:[b,c],dir:0};
-    if (!source.game.viewFor(state,'p0',{players:pkg.unit_tests.cases[0].ctx.players}).legal.some(candidate=>canonical(candidate)===canonical(move))) fail('Abalone edge push was not offered');
+    if (!presentView(state,'p0',{players:pkg.unit_tests.cases[0].ctx.players}).legal.some(candidate=>canonical(candidate)===canonical(move))) fail('Abalone edge push was not offered');
     const result = source.game.applyMove(state,'p0',move,{players:pkg.unit_tests.cases[0].ctx.players,pot:0,random:()=>0.5});
     if (result.state.ejected[0]!==1 || result.state.board[c]!==0) fail('Abalone failed to eject the pushed marble');
   }
@@ -109,8 +110,8 @@ for (const kind of kinds) {
   }
 
   const simulationPlayers=kind==='chinese_checkers'?5:kind==='catan'?3:2;
-  const firstRun=simulate(kind,source.game,simulationPlayers,0x5eed1234);
-  const repeatRun=simulate(kind,source.game,simulationPlayers,0x5eed1234);
+  const firstRun=simulate(kind,source.game,presentView,simulationPlayers,0x5eed1234);
+  const repeatRun=simulate(kind,source.game,presentView,simulationPlayers,0x5eed1234);
   if(firstRun!==repeatRun) fail(`${kind}: same seed produced different match results`);
   console.log(`${kind}: ${cells.length} spaces; rule and presentation examples passed`);
 }

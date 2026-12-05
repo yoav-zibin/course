@@ -1066,8 +1066,21 @@ def scene_event(ui, message, frame, move, *, budget=4000, depth=8):
     raise ValueError(f"no offered UI action emits {move!r}")
 
 
+def _direct_ui_move(ui, message, frame, *, end_turn_only=False):
+    """Try a direct choice shown by the renderer when exploring another playthrough."""
+    for event in offered_events(frame["scene"]):
+        if end_turn_only and not event["id"].startswith(("end", "pass")):
+            continue
+        response = ui.reduce({"type": "ui_event", "event": event, "state_changed": message},
+                             frame.get("local_state"))
+        move = response.get("make_move")
+        if move is not None and (not end_turn_only or move.get("type") == "end"):
+            return response
+    return None
+
+
 def play_trace(body, *, seed, mode, human_seat=None, num_players=None, find_event=scene_event,
-               stop_after_human_move=False, move_function="computerMove"):
+               stop_after_human_move=False, move_function="computerMove", alternate_ui_moves=False):
     """Record a game through offered UI events and authoritative rules.
 
     A computer-play seat check can stop as soon as that seat makes a move.
@@ -1096,7 +1109,18 @@ def play_trace(body, *, seed, mode, human_seat=None, num_players=None, find_even
                              public_rules_state=public_rules_state)
         frame = ui.reduce(message, local[seat])
         move = logic.call(move_function, result["state"], players[seat]["id"], ctx=ctx, seed=seed + index)
-        emitted = find_event(ui, message, frame, move)
+        emitted = None
+        if alternate_ui_moves and human_seat is not None and seat != human_seat:
+            emitted = _direct_ui_move(ui, message, frame, end_turn_only=True)
+        if emitted is None:
+            try:
+                emitted = find_event(ui, message, frame, move)
+            except ValueError:
+                if alternate_ui_moves:
+                    emitted = _direct_ui_move(ui, message, frame)
+                if emitted is None:
+                    raise
+        move = emitted["make_move"]
         local[seat] = emitted.get("local_state")
         observations.append({"state": result["state"], "view": message["view"], "move": move,
                              "move_number": index, "player_index": seat})

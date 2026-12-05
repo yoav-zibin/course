@@ -73,6 +73,7 @@ def generate_sessions(body):
                     body, seed=903 + i + 1009 * attempt, mode=mode, human_seat=seat,
                     num_players=count, stop_after_human_move=seat is not None,
                     move_function='computerMove' if attempt == 0 else 'randomMove',
+                    alternate_ui_moves=attempt > 0,
                 )
             except ValueError as exc:
                 failure = exc
