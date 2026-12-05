@@ -176,8 +176,10 @@ def test_the_real_app_blocking_its_loop_is_caught_end_to_end(caplog: pytest.LogC
     """An `async def` route that sleeps blocks the app's own loop, as _choose_locale did."""
     monitor = Monitor(MonitoringConfig(event_loop_blocked_ms=150, metrics_interval_seconds=0), memory=lambda: None)
     app = create_app(GamePlatform(), monitor=monitor)
+    route_started = threading.Event()
 
     async def slow_database_read() -> dict[str, bool]:
+        route_started.set()
         time.sleep(0.8)
         return {"ok": True}
 
@@ -186,9 +188,11 @@ def test_the_real_app_blocking_its_loop_is_caught_end_to_end(caplog: pytest.LogC
         client.get("/health")  # binds the loop
         worker = threading.Thread(target=lambda: client.get("/__block"))
         worker.start()
-        time.sleep(0.3)  # the route is now sleeping on the loop
-        monitor.tick()
-        worker.join()
+        try:
+            assert route_started.wait(5), "The request never entered the blocking route"
+            monitor.tick()
+        finally:
+            worker.join()
     (alert,) = events(caplog, "event_loop_blocked")
     assert alert["blocking_frame"].endswith("slow_database_read")
 
