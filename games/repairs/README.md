@@ -2121,6 +2121,27 @@ patch with `patch -p1` in its own export directory.
 Use sorted two-space UTF-8 JSON and one trailing newline per file. Apply each
 patch with `patch -p1` in its own export directory.
 
+### Blokus v3
+
+Export the assigned game's [pinned v2](https://buildplay.fun/games/8f653dbc-f7db-4780-9336-326666101847/versions/2).
+Write its server and reducer to `server.js` and `ui.js`. Export the rest of
+`declarative_ui` to `presentation.json`, the stored fixtures to
+`unit_tests.json`, the tutorial to `tutorial.json`, and the seven authored
+translations to `translations.json`. Export the description, rules and UI
+instructions to `description.txt`, `rules.txt`, and `ui_instructions.txt`.
+Use sorted two-space UTF-8 JSON and a final LF. Apply
+[the repair](blokus-v2-player-repair.patch) with `patch -p1 --fuzz=0`
+and restore those fields to the import package.
+
+The shape tray lights up playable pieces and opens a legal orientation.
+Marked corners and placement targets guide the opening and later turns.
+The board shows the active player, the latest placement or pass, each
+player's score and the final result. Blokus retains the advanced scoring
+from [Mattel's rules](https://service.mattel.com/instruction_sheets/X3128-ENG.pdf)
+and the BuildPlay two-player option to play either owned color each turn.
+A pass must contain only the pass flag and is legal only when both owned
+colors are blocked in two-player play.
+
 ### Three-card Monte v4
 
 Export [version 3](https://buildplay.fun/games/f135e20e-5a32-4eb7-91a6-a7e2e3a55801/versions/3)
