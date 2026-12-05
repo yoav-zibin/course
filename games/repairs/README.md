@@ -7685,6 +7685,14 @@ Aurora Stations v10 keeps the signal die visible and makes it the legal roll
 control. Apply [aurora-stations-v9-die.patch](aurora-stations-v9-die.patch) to
 the published v9 `ui.js` export.
 
+### Aurora Stations v12 exchange
+
+Export the reducer from [pinned v11](https://buildplay.fun/games/ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f/versions/11)
+as `ui.js` and apply [the exchange repair](aurora-stations-v11-exchange.patch)
+with `patch -p1 --fuzz=0`. The exchange shows one option for each distinct
+resource, uses the board's resource colors and leaves slot numbers out of the
+picker and the market row.
+
 ### Escoba v2
 
 Export the [pinned v1 package][escoba-v1] reducer as `ui.js` and the remaining
