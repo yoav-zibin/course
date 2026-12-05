@@ -3,6 +3,27 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Chancellor Chess v2
+
+Export [pinned v1](https://buildplay.fun/games/4d76a1fa-3630-4a07-8f0f-2c86cc64e252/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and
+`ui-instructions.txt` from `game_ui_rules`. Get `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/108b126/games/declarative/chancellor_chess.json).
+Use sorted two-space UTF-8 JSON, LF endings and a final newline. Apply
+[the repair](chancellor-chess-v1-player-repair.patch) with `patch -p1 --fuzz=0`
+and restore `ui.js` to `declarative_ui.ui_code`. Regenerate the checked-in
+bundle with `python3 tools/build_archived_chess_family.py chancellor_chess`.
+
+The 9×9 opening follows Foster's piece order, with the chancellor on the
+f-file and bishops on opposite colors. An en passant square distinguishes
+a repeated position only when the capture is legal. BuildPlay uses symmetrical
+two-square castling and retains its automatic draws, including the 160-ply
+limit. The board shows legal pieces and destinations, the active color,
+check, the last move, named promotion choices, and the result.
+[Foster's original rules](https://upload.wikimedia.org/wikipedia/commons/6/63/Chancellor_chess%3B_%28IA_chancellorchess00fost%29.pdf#page=17) ·
+[FIDE Laws, article 9.2.3](https://handbook.fide.com/chapter/E012023).
+
 ### Five Hundred v2
 
 Export [pinned v1](https://buildplay.fun/games/d6ed7753-a0a0-4e7e-8953-5bf26c556096/versions/1)
