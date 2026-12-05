@@ -144,5 +144,8 @@ test('game details offer a back control beside the Games and Matches tabs',async
     await expect(page.getByRole('textbox',{name:'Open a match or invite link',exact:true})).toHaveCount(0);
     await expect(page.getByTestId('header-matches')).toHaveAttribute('aria-current','page');
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await header.getByTestId('header-games-logo').click();
+    await expect(page).toHaveURL(/#games$/);
+    await expect(page.getByRole('combobox',{name:'Search games',exact:true})).toBeVisible();
   }
 });

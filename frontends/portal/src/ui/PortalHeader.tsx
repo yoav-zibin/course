@@ -48,8 +48,9 @@ export function PortalHeader({width,locale,baseUrl,account,balance,unread,ready,
       {key:'games',label:gamesLabel,onPress:onGames},{key:'matches',label:matchesLabel,onPress:onMatches},
     ].map(link=><Pressable key={link.key} testID={`header-${link.key}`} accessibilityRole="button" accessibilityLabel={link.label} accessibilityState={{selected:selected===link.key}} {...(Platform.OS==='web'&&selected===link.key?{'aria-current':'page' as const}:{})}
       onPress={()=>{recordDiagnosticEvent('press',{label:link.label});link.onPress();}}
-      style={({pressed,focused}:any)=>[s.navButton,narrow&&s.smallNavButton,selected===link.key&&s.selected,pressed&&{opacity:.8},focused&&{outlineColor:colors.blue,outlineStyle:'solid',outlineWidth:2}]}>
+      style={({pressed,focused}:any)=>[s.navButton,link.key==='games'&&s.homeButton,narrow&&s.smallNavButton,selected===link.key&&s.selected,pressed&&{opacity:.8},focused&&{outlineColor:colors.blue,outlineStyle:'solid',outlineWidth:2}]}>
       <Text numberOfLines={1} style={[s.navText,narrow&&s.smallNavText,selected===link.key&&{color:colors.accent}]}>{link.label}</Text>
+      {link.key==='games'&&<Image testID="header-games-logo" source={require('../../assets/icon.png')} style={s.homeLogo} accessible={false} aria-hidden/>}
     </Pressable>)}</View>
     <View style={s.spacer}/>
     {account&&<Text testID="header-token-balance" accessibilityLabel={`${exactBalance} ${copyText('tokens')}`} numberOfLines={1} style={[s.balance,narrow&&s.smallBalance]}>{visibleBalance} ✦</Text>}
@@ -66,6 +67,8 @@ const s=StyleSheet.create({
   header:{minHeight:64,paddingLeft:50,paddingRight:12,paddingVertical:10,borderBottomWidth:1,borderColor:colors.border,backgroundColor:colors.surface,flexDirection:'row',alignItems:'center',gap:4,flexWrap:'nowrap'},
   narrow:{gap:3,paddingRight:8},
   navigation:{flexDirection:'row',alignItems:'center',gap:4,flexShrink:1,minWidth:0},navButton:{minHeight:40,paddingHorizontal:8,borderWidth:1,borderColor:colors.border,borderRadius:8,alignItems:'center',justifyContent:'center',flexShrink:1,minWidth:0},smallNavButton:{paddingHorizontal:4},
+  homeButton:{flexDirection:'row-reverse',gap:4},
+  homeLogo:{width:16,height:16,borderRadius:4,flexShrink:0},
   navText:{fontSize:14,fontWeight:'700',color:colors.text},smallNavText:{fontSize:12},selected:{borderColor:colors.accent,backgroundColor:'#26321c'},
   spacer:{flex:1,minWidth:0},balance:{color:colors.accent,fontSize:13,flexShrink:1,direction:'ltr'},smallBalance:{fontSize:11,maxWidth:38},
   button:{width:40,height:40,flexShrink:0,borderRadius:8,borderWidth:1,borderColor:colors.border,backgroundColor:colors.surface,alignItems:'center',justifyContent:'center'},
