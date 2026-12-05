@@ -112,9 +112,12 @@ def publish(entry, proof, credential, token, state, state_file, *, submit_only=F
     common = {'secret': credential, 'submission_id': progress['submission_id']}
     if not progress.get('server_checked'):
         result = request(BASE, '/game-test/server-check', common)
+        if not result.get('passed') and not result.get('checks'):
+            time.sleep(3)
+            result = request(BASE, '/game-test/server-check', common)
         if not result.get('passed'):
             failed = ', '.join(key for key, check in (result.get('checks') or {}).items() if not check['passed'])
-            raise ValueError(f'server checks failed ({failed})')
+            raise ValueError(result.get('error') or f'server checks failed ({failed})')
         progress['server_checked'] = True
         save_private(state_file, state)
     for index, session in enumerate(proof['sessions']):

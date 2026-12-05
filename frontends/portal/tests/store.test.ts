@@ -654,13 +654,18 @@ test('offline cached reads update recency and a recovered cache write publishes 
 test('public bundled rules support continuous pass-and-play, win, restart and replay', async () => {
   browserStorage(true); const restore = mockedFetch();
   try {
-    const store = new PortalStore(testRuntime()); await store.bootstrap('https://local.test');
+    const runRules = testRuntime();
+    const runPublicRules: typeof runRules = async (...args) => {
+      assert.notEqual(args[1], 'viewFor');
+      return runRules(...args);
+    };
+    const store = new PortalStore(runPublicRules); await store.bootstrap('https://local.test');
     await store.actions.startPractice('bundled-tictactoe', { humans: 2, computers: 0, names: ['Alex', 'Sam'] });
     const id = store.getSnapshot().selectedMatch!.id;
     await store.actions.submitMove({ cell: 0 }); assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, false);
     assert.deepEqual(store.actions.presentationMessage().presentation_history, []);
     assert.equal(store.actions.presentationMessage().acting_for_player_index, 1);
-    const restarted = new PortalStore(testRuntime()); await restarted.bootstrap('https://local.test');
+    const restarted = new PortalStore(runPublicRules); await restarted.bootstrap('https://local.test');
     assert.equal(restarted.getSnapshot().selectedMatch!.id, id); assert.equal(restarted.getSnapshot().selectedMatch!.awaitingHandoff, false); assert.equal(restarted.getSnapshot().selectedMatch!.players[1].name, 'Sam');
     assert.equal(restarted.actions.presentationMessage().acting_for_player_index, 1);
     await restarted.actions.replay(1); assert.equal(restarted.getSnapshot().replayIndex, 1); await restarted.actions.replay(null);
