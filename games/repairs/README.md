@@ -2187,6 +2187,28 @@ The board keeps each hit area over its peg, marks eligible sources and
 destinations, and shows selection, restart confirmation, and the solved
 result alongside the move count and theoretical minimum.
 
+### Tower of Hanoi (Declarative) v2
+
+Export [pinned v1](https://buildplay.fun/games/f56168dc-b87a-49fd-99f4-1250c3f0d80f/versions/1)
+as `server.js` from `server_code` and `ui.js` from
+`declarative_ui.ui_code`. Preserve JavaScript line endings. Export
+`presentation.json` from the remaining `declarative_ui` fields and
+`translations.json` without synthesized English. Use sorted, two-space
+UTF-8 JSON and one final LF. Export `ui-instructions.txt` from
+`game_ui_rules` with one final LF. Apply
+[the repair](tower-of-hanoi-declarative-v1.patch) with `patch -p1 --fuzz=0`.
+Use the generated `unit-tests.json` as the replacement authoring artifact.
+It keeps the published schemas and includes the zero-stake win example.
+
+Select a highlighted peg to pick up its top disk, then select a highlighted
+legal destination. The board names the goal, marks the selected disk, and
+reports the move count, minimum, and solved result. Restart requires
+confirmation. Completing the tower on the right peg records a win and
+closes the puzzle. BuildPlay offers three, four, or five disks in its
+solo version of the classic three-peg puzzle.
+[NIST rules](https://xlinux.nist.gov/dads/HTML/towersOfHanoi.html) ·
+[Cambridge NRICH](https://nrich.maths.org/problems/tower-hanoi)
+
 ### Cluedo v2
 
 Export [pinned v1](https://buildplay.fun/games/6621df9a-21f8-4861-975d-d28d88cdf1a4/versions/1)
