@@ -3,6 +3,29 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Five Hundred v2
+
+Export [pinned v1](https://buildplay.fun/games/d6ed7753-a0a0-4e7e-8953-5bf26c556096/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+and `translations.json` without synthesized English. Save `game_ui_rules`
+as `ui-instructions.txt`. Get `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/108b126/games/declarative/five_hundred.json).
+Use sorted two-space UTF-8 JSON, LF endings and a final newline.
+Apply [the repair](five-hundred-v1.patch) with `patch -p1 --fuzz=0`
+and restore `ui.js` to `declarative_ui.ui_code`. Run
+`python3 tools/build_archived_trick_games.py five_hundred` to bundle the
+authored [rules](../declarative/five_hundred_server.js) and
+[reducer](../declarative/five_hundred_ui.js).
+
+The table shows partners and their trick totals, the high bid and passing
+player, the remaining kitty discards, and the last completed trick. The
+winner and contract result stay on the board beside the closing trick.
+BuildPlay plays one deal with one bid or pass per seat, a six-trick fallback
+when all pass, and one of the four trump suits. Its 43-card deck, three-card
+kitty, joker and bowers, and follow-suit rules follow Australian partnership
+play. [Pagat](https://www.pagat.com/euchre/500.html) and
+[Australian Card Games](https://australiancardgames.com.au/500-game/).
+
 ### Dots and Boxes (3×3) v2
 
 Export [pinned v1](https://buildplay.fun/games/fe1b356a-fc75-4064-b29d-0c9f5519f07e/versions/1)

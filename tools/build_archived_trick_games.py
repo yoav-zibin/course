@@ -91,8 +91,8 @@ def rebuild(kind, package, source):
         ui["ui_code"] = f"const WORDS = {words};\n\n" + authored_ui
         return
 
-    if kind in {"bester_bube", "brisca", "brusquembille", "calabresella", "coinche", "jass", "sedma", "zwikken"}:
-        if kind in {"bester_bube", "brusquembille", "coinche", "jass", "sedma", "zwikken"}:
+    if kind in {"five_hundred", "bester_bube", "brisca", "brusquembille", "calabresella", "coinche", "jass", "sedma", "zwikken"}:
+        if kind in {"five_hundred", "bester_bube", "brusquembille", "coinche", "jass", "sedma", "zwikken"}:
             package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
         ui = package["declarative_ui"]
         words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=kind not in {"calabresella", "sedma"})
@@ -134,13 +134,10 @@ def rebuild(kind, package, source):
         deck = [(suit, rank) for suit in range(4) for rank in ("9", "J", "Q", "K", "10", "A")]
     elif kind in STANDARD_INDEX | AUCTION_GAMES | CONTRACT_GAMES | CHOICE_GAMES | EXCHANGE_GAMES:
         deck = [(suit, rank) for suit in range(4) for rank in range(2, 15)]
-    if kind == "five_hundred":
-        suits += "J"
-        deck.append((4, ""))
     if kind == "rook":
         suits += "J"
         deck.append((4, ""))
-    height = 690 if kind in {"black_maria", "preference", "five_hundred", "reversis", "calabresella"} | TAROT_GAMES else 590
+    height = 690 if kind in {"black_maria", "preference", "reversis", "calabresella"} | TAROT_GAMES else 590
     settings = {"suits": suits, "deck": deck, "team": kind in TEAM_GAMES}
     if kind in CHOICE_GAMES:
         settings["choice_table"] = True
