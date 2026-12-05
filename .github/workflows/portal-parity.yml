@@ -18,7 +18,7 @@ on:
           - remaining-games
 
 concurrency:
-  group: workflow-portal-parity
+  group: workflow-phone-accessibility-retry
   cancel-in-progress: false
 
 permissions:
@@ -60,25 +60,25 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Exercise the game-detail buttons on iPad
+      - name: Exercise the game-detail buttons on iPhone
         run: |
           set -euo pipefail
           mkdir results
           ditto -x -k input/BuildPlay-simulator.zip model
           bundle=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' model/BuildPlay.app/Info.plist)
           runtime=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[]|select(.isAvailable and (.identifier|contains(".iOS-")))]|last.identifier')
-          device=$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[]|select(.name|contains("iPad Air 11-inch"))]|last.identifier')
+          device=$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[]|select(.name|. == "iPhone 17")]|last.identifier')
           udid=$(xcrun simctl create BuildPlay-Tablet "$device" "$runtime")
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
-          for rev in baseline candidate; do
+          for rev in candidate; do
             if [[ "$rev" == candidate ]]; then
-              git fetch origin 84279da9168ace18fa9eb6b155e1da6056868cc5
-              git worktree add --detach "$RUNNER_TEMP/source" FETCH_HEAD
+              git fetch origin --depth=1 cc8b0371af4d08c4fe7b9a37669b8a9db2b81ebf
+              git worktree add --detach "$RUNNER_TEMP/source" cc8b0371
               (cd "$RUNNER_TEMP/source/frontends/portal" && npm ci && npx --no-install expo export --platform ios --output-dir "$RUNNER_TEMP/js")
               cp "$RUNNER_TEMP/js"/_expo/static/js/ios/*.hbc model/BuildPlay.app/main.jsbundle
               codesign --force --sign - --preserve-metadata=identifier,entitlements model/BuildPlay.app
-              xcrun simctl uninstall "$udid" "$bundle"
+              true
             fi
             xcrun simctl install "$udid" model/BuildPlay.app
             xcrun simctl launch "$udid" "$bundle"
@@ -96,5 +96,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: ipad-scroll-results
+          name: iphone-scroll-results
           path: results
