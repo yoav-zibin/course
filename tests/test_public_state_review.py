@@ -63,7 +63,7 @@ HIDDEN_FIXTURES.update({
     "heroquest", "laurel_chariots", "niagara", "smugglers_tide",
     "buraco", "indian_rummy", "tong_its",
     "age_of_steam", "brass_lancashire", "frontier_rails", "imperial", "pandemic_legacy",
-    "princes_of_florence", "railway_1830", "through_the_ages",
+    "princes_of_florence", "through_the_ages",
     "back_to_the_future_back_in_time", "burgle_bros", "commands_and_colors_ancients", "domaine",
     "fresco", "lewis_and_clark", "wallenstein",
     "a_few_acres_of_snow", "dragon_castle", "oath",

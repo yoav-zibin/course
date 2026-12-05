@@ -22,6 +22,41 @@ def array(code, name):
     return json.loads(re.sub(r",\s*]", "]", clean))
 
 
+def railway_board(strings, edges, link_cost, nodes):
+    data = {
+        "nodes": nodes,
+        "edges": edges,
+        "linkCost": link_cost,
+        "colors": COLORS[:4],
+        "companies": ["company_" + word for word in ("bo", "nyc", "prr", "co")],
+        "coords": [(386, 178), (342, 252), (300, 316), (347, 366),
+                   (268, 405), (120, 349), (61, 239), (225, 215)],
+        "cityLabels": [(333, 153), (354, 244), (313, 306), (358, 357),
+                       (282, 406), (47, 368), (23, 211), (178, 188)],
+    }
+    width, height = 440, 709
+    background, map_color = "#263539", "#31454A"
+    source = (PACKAGES / "railway_1830_ui.js").read_text(encoding="utf-8")
+    return {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height, "camera_controls": True},
+        "boards": [
+            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": width,
+             "height": height, "color": background, "line_color": background},
+            {"id": "field", "kind": "zone", "x": 12, "y": 151, "width": 416,
+             "height": 278, "color": map_color, "line_color": "#839590"},
+        ],
+        "piece_types": {
+            "station": tile(14, 14, "#FFF4DF", 12, "circle"),
+            "build": tile(45, 45, "#F7D382", 27, "circle"),
+            **{f"rail_{i}": tile(42, 21, color, 13) for i, color in enumerate(COLORS[:4])},
+        },
+        "strings": strings,
+        "ui_code": f"const BOARD = {json.dumps(data)};\n"
+                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def rebuild(package, kind, source):
     if kind == "pandemic_legacy":
         return pandemic_board(package)
@@ -44,7 +79,8 @@ def rebuild(package, kind, source):
         data["incomeCap"] = int(re.search(r"\bINCOME_CAP = (\d+);", code)[1])
         source = (PACKAGES / "brass_lancashire_ui.js").read_text(encoding="utf-8")
     if kind == "railway_1830":
-        data["companies"] = ["company_" + word for word in ("bo", "nyc", "prr", "co")]
+        cost = int(re.search(r"\bLINK_COST = (\d+);", code)[1])
+        return railway_board(strings, data["edges"], cost, data["nodes"])
     if kind == "imperial":
         data["companies"] = ["power_" + word for word in ("austria", "france", "germany", "britain")]
         data["bonds"] = array(code, "BOND_VALUES")

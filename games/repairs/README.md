@@ -3,6 +3,23 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### 1830 v2
+
+Export [pinned v1](https://buildplay.fun/games/6b586dd4-724c-418f-a5e4-051fda8c010a/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `all-state-public.json`,
+and `ui-instructions.txt` from `game_ui_rules`. Take `unit-tests.json`
+from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/2ba4bdfd9e0a717cfda2f460ad25f5fbce864af7/games/declarative/railway_1830.json).
+Use sorted, two-space UTF-8 JSON and end each file with one LF.
+Apply [the repair](railway-1830-v1.patch) with `patch -p1 --fuzz=0`.
+
+The BuildPlay variant keeps four stock and operating rounds, four companies
+with fixed share prices, and eight cities. The board names the operating
+company, shows purchase prices, marks legal tracks, and reports the latest
+move, dividend and final wealth. Every viewer receives the public board and
+legal options, and only the active seat can act.
+[Lookout Games rules for the revised board game](https://www.lookout-spiele.de/upload/en_1830re.html_Rules_1830-RE_EN.pdf)
+
 ### Fallout: The Board Game v2
 
 Export [pinned v1](https://buildplay.fun/games/e42f17cd-38c6-4322-bcf3-b6eccefa8c5b/versions/1)
