@@ -12725,3 +12725,19 @@ of clubs, discards pairs by rank, and makes the final queen holder the sole
 loser. The blind-draw and matching rules follow the same pattern as
 [ASS Altenburger](https://www.spielkarten.com/spielregeln/schwarzer-peter/)
 and [Ravensburger](https://www.ravensburger.de/spielanleitungen/ecm/Spielanleitungen/27180%20anl%201325394.pdf#page=12).
+
+### Psychiatrist v2
+
+Export [pinned v1](https://buildplay.fun/games/43de8707-65f5-4f75-bdba-bfaaebf51912/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Use sorted two-space UTF-8 JSON and a final LF.
+Apply [the repair](psychiatrist-v1.patch) with `patch -p1 --fuzz=0` and put
+`ui.js` back in `declarative_ui.ui_code`. Regenerate the authoring package
+with `python3 tools/build_archived_party_games.py psychiatrist`.
+
+The board names the voting and guessing turns, shows secret-vote progress
+and the viewer's own recorded vote, and reveals the guess, tally and points
+after each round. BuildPlay uses a two-option majority guess, two rounds per
+player, and two points for a correct guess or a tied vote. The
+[University of Northern Iowa activity guide](https://union.uni.edu/involvement/student-leadership-team-building-activities)
+describes the traditional hidden-pattern party game.

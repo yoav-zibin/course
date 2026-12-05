@@ -4,7 +4,7 @@ import json
 
 from build_archived_abstract_games import LOCALES, PACKAGES, piece
 
-GAMES = ("rock_paper_scissors", "tombola", "gift_trap")
+GAMES = ("rock_paper_scissors", "tombola", "gift_trap", "psychiatrist")
 TEXT = {
     "board_turn": ("Your turn to draw", "Te toca sacar un número", "À vous de tirer", "Du ziehst die nächste Zahl",
                    "Sua vez de sortear", "轮到你抽号", "नंबर निकालने की आपकी बारी", "دورك لسحب رقم"),
@@ -118,7 +118,37 @@ def rebuild_gift_trap(package, source):
     }
 
 
+def rebuild_psychiatrist(package, source):
+    vocabulary = json.loads((PACKAGES / "locales" / "psychiatrist.json").read_text(encoding="utf-8"))
+    english = package["declarative_ui"]["strings"]
+    for index, locale in enumerate(LOCALES):
+        strings = english if locale == "en" else package["translations"][locale]["client_strings"]
+        strings.update({key: values[index] for key, values in vocabulary.items()})
+
+    width, height = 400, 510
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "table", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": "#322436", "line_color": "#322436"},
+        ],
+        "piece_types": {
+            "choice_play": {"shape": "rect", "width": 368, "height": 50, "color": "#ffdea1"},
+            "choice_locked": {"shape": "rect", "width": 368, "height": 50, "color": "#b8ecd6"},
+            "choice_wait": {"shape": "rect", "width": 368, "height": 50, "color": "#eee1e7"},
+            "score": {"shape": "rect", "width": 180, "height": 31, "color": "#49384f"},
+            "score_focus": {"shape": "rect", "width": 180, "height": 31, "color": "#695170"},
+        },
+        "strings": english,
+        "ui_code": f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + source,
+    }
+
+
 def rebuild(kind, package, source):
+    if kind == "psychiatrist":
+        rebuild_psychiatrist(package, source)
+        return
     if kind == "gift_trap":
         rebuild_gift_trap(package, source)
         return
