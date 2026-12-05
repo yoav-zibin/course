@@ -1,12 +1,9 @@
 """On-demand Firestore storage, schema 1, in an explicitly isolated namespace.
 
-No startup scans and no background snapshot writer. Service operations run in a
-unit of work: reads acquire Firestore transaction versions, writes are buffered
-until the operation succeeds, then committed atomically. A conflicting operation
-returns a conflict; it is never replayed with uncontrolled external side effects.
-Reads outside a unit of work are served by the stale-while-revalidate cache in
-read_cache.py (background refresh at most once a second, LRU-evicted at half
-the machine's RAM); transactional reads never touch it.
+Service operations run in a unit of work with atomic writes. Normal Firestore
+transactions use versioned reads. The RAM-first adapter loads authoritative keys
+at startup and acknowledges writes before its background worker flushes them.
+Nontransactional reads also use the stale-while-revalidate cache in read_cache.py.
 """
 
 import contextlib
@@ -339,19 +336,25 @@ class QueryStore:
         for callback in uow["after"]:
             callback()
 
+    def _time_firestore(self):
+        if getattr(self.client, "ram_first", False):
+            # The adapter measures native RPCs after checking its RAM caches.
+            return contextlib.nullcontext()
+        return timed_external("firestore")
+
     def raw_get(self, ref):
         uow = getattr(self._local, "uow", None)
         if uow:
             if ref.path in uow["writes"]:
                 return uow["writes"][ref.path][1]
             if ref.path not in uow["reads"]:
-                with timed_external("firestore"):
+                with self._time_firestore():
                     uow["reads"][ref.path] = ref.get(transaction=uow["tx"]).to_dict()
             return uow["reads"][ref.path]
         return self._cache.get_or_fetch(("doc", ref.path), lambda: self._read_doc(ref))
 
     def _read_doc(self, ref):
-        with timed_external("firestore"):
+        with self._time_firestore():
             return ref.get().to_dict()
 
     def raw_put(self, ref, data):
@@ -555,7 +558,7 @@ class QueryStore:
             query = self.collection("game_popularity").order_by(
                 "score", direction="DESCENDING"
             ).limit(limit)
-            with timed_external("firestore"):
+            with self._time_firestore():
                 rows = list(query.stream())
             return [
                 (data["game_id"], data["score"])
@@ -583,7 +586,7 @@ class QueryStore:
             if after is not None:
                 score, document_id = after
                 query = query.start_after({"score": score, "__name__": collection.document(document_id)})
-            with timed_external("firestore"):
+            with self._time_firestore():
                 return [(data["game_id"], data["score"], row.id)
                         for row in query.limit(limit).stream() if (data := row.to_dict())]
 
@@ -689,7 +692,7 @@ class QueryStore:
             if ref.path not in uow["writes"] and ref.path not in uow["reads"]
         }
         if missing:
-            with timed_external("firestore"):
+            with self._time_firestore():
                 for snapshot in self.client.get_all(
                     list(missing.values()), transaction=uow["tx"]
                 ):
@@ -814,7 +817,7 @@ class QueryStore:
             .order_by("problem", direction="DESCENDING")
             .limit(limit)
         )
-        with timed_external("firestore"):
+        with self._time_firestore():
             return [doc.to_dict() for doc in query.stream()]
 
     def flush(self):
@@ -858,7 +861,7 @@ class QueryStore:
             query = query.start_after(
                 {"__name__": self.collection(kind).document(after)}
             )
-        with timed_external("firestore"):
+        with self._time_firestore():
             return list(query.limit(limit).stream(transaction=transaction))
 
     def page(self, kind, *, filters=(), limit=50, cursor=None, scope=None):
@@ -1653,7 +1656,7 @@ class QueryStore:
         def fetch(keys):
             found = {}
             for offset in range(0, len(keys), 100):
-                with timed_external("firestore"):
+                with self._time_firestore():
                     for snapshot in self.client.get_all(
                         [refs_by_key[key] for key in keys[offset:offset + 100]]
                     ):

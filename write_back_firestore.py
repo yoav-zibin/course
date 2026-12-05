@@ -8,6 +8,7 @@ adapter.
 """
 
 import copy
+from contextvars import copy_context
 import datetime as dt
 import logging
 import math
@@ -24,6 +25,7 @@ from google.api_core.exceptions import Aborted, AlreadyExists, ServiceUnavailabl
 from google.cloud import firestore
 from google.cloud.firestore_v1.field_path import get_nested_value
 
+from game_platform.observability import timed_external
 from game_platform.read_cache import estimate_size
 
 logger = logging.getLogger(__name__)
@@ -68,7 +70,7 @@ class WriteBackFirestore:
         self._writer.start()
 
     def _run(self, operation, *args):
-        return self._owner.submit(operation, *args).result()
+        return self._owner.submit(copy_context().run, operation, *args).result()
 
     def warm_namespace(self, namespace, retired_matches_path):
         """Load authoritative membership and small counters before accepting writes."""
@@ -193,7 +195,8 @@ class WriteBackFirestore:
         self._reap()
         value = self._cached(ref.path)
         if value is _MISS:
-            value = ref.get(**{**self._rpc, **kwargs}).to_dict()
+            with timed_external("firestore"):
+                value = ref.get(**{**self._rpc, **kwargs}).to_dict()
             self._remember(ref.path, value)
         return value
 
@@ -213,8 +216,9 @@ class WriteBackFirestore:
             values.update({path: data for path, (_, data) in transaction.writes.items() if path in values})
         missing = {ref.path: ref.native for ref in refs if values[ref.path] is _MISS}
         if missing:
-            fetched = {row.reference.path: row.to_dict()
-                       for row in self.native.get_all(list(missing.values()), **self._rpc)}
+            with timed_external("firestore"):
+                fetched = {row.reference.path: row.to_dict()
+                           for row in self.native.get_all(list(missing.values()), **self._rpc)}
             for path in missing:
                 values[path] = fetched.get(path)
                 self._remember(path, values[path])
@@ -294,8 +298,9 @@ class WriteBackFirestore:
             # Each pending document can displace one remote result. Fetch that
             # many extras so deletes and filter changes cannot underfill a page.
             native = native.limit(spec.limit + len(pending))
-        rows = [_Snapshot(_Document(self, row.reference), row.to_dict())
-                for row in native.stream(**self._rpc) if row.reference.path not in pending]
+        with timed_external("firestore"):
+            rows = [_Snapshot(_Document(self, row.reference), row.to_dict())
+                    for row in native.stream(**self._rpc) if row.reference.path not in pending]
         if not pending:
             return rows
         for ref, value in pending.values():
