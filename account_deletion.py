@@ -324,7 +324,7 @@ def _query_step(platform, ref):
                 store.raw_put(store.ref("verification_limits", scope), None)
                 store.raw_put(ref, {**job, "identity_index": identity_index + 1})
                 return True
-            if store.prune_user_match_index(account_id):
+            if store.prune_user_entity_indexes(account_id):
                 return True
             platform._record_token_movement(user, -user.token_balance, reason="account_deleted")
             store.delete_user(account_id)

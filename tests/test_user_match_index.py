@@ -3,13 +3,13 @@
 from dataclasses import replace
 from unittest.mock import patch
 
-from game_platform import user_match_index
+from game_platform import user_entity_index
 from game_platform.tests.fake_firestore import query_store
 from game_platform.tests.helpers import Api
 
 
 def test_index_pages_and_updates_match_visibility_without_collection_queries(monkeypatch):
-    monkeypatch.setattr(user_match_index, "LEAF_SIZE", 2)
+    monkeypatch.setattr(user_entity_index, "LEAF_SIZE", 2)
     store = query_store("indexed_matches")
     api = Api(store=store)
     try:
@@ -40,7 +40,7 @@ def test_index_pages_and_updates_match_visibility_without_collection_queries(mon
 
 
 def test_existing_users_backfill_without_switching_to_a_partial_index(monkeypatch):
-    monkeypatch.setattr(user_match_index, "BACKFILL_PAGE", 2)
+    monkeypatch.setattr(user_entity_index, "BACKFILL_PAGE", 2)
     store = query_store("match_index_backfill")
     api = Api(store=store)
     try:
@@ -61,5 +61,31 @@ def test_existing_users_backfill_without_switching_to_a_partial_index(monkeypatc
         with patch.object(store, "_query", side_effect=AssertionError("collection query")):
             filtered = store.page("matches", filters=filters + [("game_id", "==", game)], scope=user)
             assert {match.id for match in filtered.items} == expected
+    finally:
+        store.close()
+
+
+def test_saved_games_created_invites_and_referred_users_use_point_reads():
+    from game_platform.scaling_library import LibraryEntry, identity
+
+    store = query_store("indexed_user_collections")
+    api = Api(store=store)
+    try:
+        owner, referred = api.new_user("Owner"), api.new_user("Referred")
+        game = api.new_game(owner=owner)
+        match_id = api.new_match(owner=owner, game_id=game)
+        store.put_user(replace(store.get_user(referred), invited_by_user_id=owner))
+        library_id = identity(owner, game)
+        store._put("libraries", library_id,
+                   LibraryEntry(user_id=owner, game_id=game, saved_at=api.platform._clock()))
+        with patch.object(store, "_query", side_effect=AssertionError("collection query")):
+            assert [x.game_id for x in store.list_user_entities("libraries", owner)] == [game]
+            assert [x.match_id for x in store.list_invites(created_by_user_id=owner)] == [match_id]
+            filters = [("invited_by_user_id", "==", owner), ("replaced_by_user_id", "==", None)]
+            assert [x.id for x in store.page("users", filters=filters, scope=owner).items] == [referred]
+            store._delete("libraries", library_id)
+            assert store.list_user_entities("libraries", owner) == []
+            store.put_user(replace(store.get_user(referred), replaced_by_user_id=owner))
+            assert store.page("users", filters=filters, scope=owner).items == []
     finally:
         store.close()

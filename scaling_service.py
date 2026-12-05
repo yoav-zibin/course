@@ -125,13 +125,7 @@ class ScalablePlatform(GamePlatform):
         with self._store.atomic():
             return (
                 self._store.list_invites(created_by_user_id=caller_id),
-                self._store._list_all(
-                    "users",
-                    [
-                        ("invited_by_user_id", "==", caller_id),
-                        ("replaced_by_user_id", "==", None),
-                    ],
-                ),
+                self._store.list_user_entities("users", caller_id),
             )
 
     def _normalize_library(self, user):
@@ -187,7 +181,7 @@ class ScalablePlatform(GamePlatform):
         user = self._normalize_library(user)
         games = [
             self._store.get_game(entry.game_id)
-            for entry in self._store._list_all("libraries", [("user_id", "==", user.id)])
+            for entry in self._store.list_user_entities("libraries", user.id)
         ]
         return [
             game

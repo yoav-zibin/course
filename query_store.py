@@ -51,7 +51,7 @@ from game_platform.scaling_library import LibraryEntry
 from game_platform.paging import Page, decode_cursor, encode_cursor, page_size
 from game_platform.read_cache import REFRESH_SECONDS, ReadCache
 from game_platform.translation_bundle import TranslationMemory
-from game_platform import user_match_index
+from game_platform import user_entity_index
 
 TYPES = {
     "translations": Translation,
@@ -377,8 +377,8 @@ class QueryStore:
                 self.assert_account_write_allowed([data.get("reporter_user_id")])
         previous = self.raw_get(ref)  # Includes absent documents in the transaction read set.
         self._local.uow["writes"][ref.path] = (ref, data)
-        if kind == "matches" and ref.path.count("/") == 1:
-            user_match_index.update_match(self, ref.id, previous, data)
+        if kind in user_entity_index.INDEXES and ref.path.count("/") == 1:
+            user_entity_index.update(self, kind, ref.id, previous, data)
         if kind == "invites" and ref.path.count("/") == 1:
             old_key = (previous or {}).get("expiry_index")
             new_key = (data or {}).get("expiry_index")
@@ -863,12 +863,16 @@ class QueryStore:
                 else None,
             )
         docs = None
-        if (kind == "matches" and filters and
-                tuple(filters[0]) == ("visible_to", "array_contains", scope)):
-            by_field = {field: value for field, op, value in filters[1:]
-                        if op == "==" and field in ("status", "game_id")}
-            if len(by_field) == len(filters) - 1:
-                docs = self._indexed_matches(scope, limit=limit + 1, after=after, **by_field)
+        index = user_entity_index.INDEXES.get(kind)
+        if index is not None and isinstance(scope, str):
+            expected = index.user_filters(scope)
+            if list(filters) == expected:
+                docs = self._user_indexed_docs(kind, scope, limit=limit + 1, after=after)
+            elif kind == "matches" and filters and list(filters[:1]) == expected:
+                by_field = {field: value for field, op, value in filters[1:]
+                            if op == "==" and field in ("status", "game_id")}
+                if len(by_field) == len(filters) - 1:
+                    docs = self._user_indexed_docs(kind, scope, limit=limit + 1, after=after, **by_field)
         if docs is None:
             docs = self._query(kind, filters, limit=limit + 1, after=after)
         items = [
@@ -1083,10 +1087,11 @@ class QueryStore:
                 description_tokens = sorted(prefixes(record.description) - name_tokens)[:1000]
                 data["search_tokens"] = sorted(name_tokens.union(description_tokens))
             if kind == "users":
-                if not old or old.get("tombstone"):
-                    data[user_match_index.FIELD] = user_match_index.new_index()
-                elif user_match_index.FIELD in old:
-                    data[user_match_index.FIELD] = old[user_match_index.FIELD]
+                for index in user_entity_index.INDEXES.values():
+                    if not old or old.get("tombstone"):
+                        data[index.field] = user_entity_index.new_index()
+                    elif index.field in old:
+                        data[index.field] = old[index.field]
             self._update_counts(kind, identity, old, data)
             self.raw_put(ref, data)
 
@@ -1135,9 +1140,10 @@ class QueryStore:
             self._update_counts(kind, identity, previous, None)
             tombstone = {"tombstone": True}
             if kind == "users" and previous:
-                index = previous.get(user_match_index.FIELD, {})
-                if index.get("children"):
-                    tombstone[user_match_index.FIELD] = {"children": index["children"]}
+                for index in user_entity_index.INDEXES.values():
+                    children = previous.get(index.field, {}).get("children")
+                    if children:
+                        tombstone[index.field] = {"children": children}
             if kind == "matches":
                 # The body is erased now; retain only associations needed to
                 # discover and remove its remaining move children later. The
@@ -1310,17 +1316,18 @@ class QueryStore:
     def list_matches_involving(self, user_id):
         return self._list_all("matches", [("participants", "array_contains", user_id)])
 
-    def _indexed_matches(self, user_id, *, limit=None, after=None, status=None, game_id=None):
-        user, root = user_match_index.load(self, user_id)
+    def _user_indexed_docs(self, kind, user_id, *, limit=None, after=None, status=None, game_id=None):
+        index = user_entity_index.INDEXES[kind]
+        user, root = user_entity_index.load(self, kind, user_id)
         if root is None:
             return None
-        matches = self.collection("matches")
-        keys = iter(user_match_index.entries(self, user, root, after=after,
-                                             status=status, game_id=game_id))
+        collection = self.collection(kind)
+        keys = user_entity_index.entries(self, user, index, root, after=after,
+                                        status=status, game_id=game_id)
         docs = []
         while limit is None or len(docs) < limit:
             size = min(100, limit - len(docs)) if limit is not None else 100
-            refs = [matches.document(key) for key in islice(keys, size)]
+            refs = [collection.document(key) for key in islice(keys, size)]
             if not refs:
                 break
             if getattr(self._local, "uow", None) is not None:
@@ -1330,17 +1337,22 @@ class QueryStore:
                 rows = [fetched.get(("doc", ref.path)) for ref in refs]
             docs.extend(
                 _CachedSnapshot(ref, row) for ref, row in zip(refs, rows)
-                if row and not row.get("tombstone") and user_id in row.get("visible_to", ())
+                if user_id in user_entity_index.owners(index, row)
                 and (status is None or row.get("status") == status)
                 and (game_id is None or row.get("game_id") == game_id)
             )
         return docs
 
     def list_visible_matches_involving(self, user_id):
-        docs = self._indexed_matches(user_id)
+        docs = self._user_indexed_docs("matches", user_id)
         if docs is None:
             return self.list_matches_involving(user_id)
         return self._collect("matches", [("visible_to", "array_contains", user_id)], docs)
+
+    def list_user_entities(self, kind, user_id):
+        filters = user_entity_index.INDEXES[kind].user_filters(user_id)
+        docs = self._user_indexed_docs(kind, user_id)
+        return self._list_all(kind, filters) if docs is None else self._collect(kind, filters, docs)
 
     def iter_student_match_summaries(self, user_ids):
         """Bounded analytics reads; never hydrate compressed saves or moves.
@@ -1566,8 +1578,8 @@ class QueryStore:
             mark_deleted(self, user_id, at=dt.datetime.now(dt.UTC))
             self._delete("users", user_id)
 
-    def prune_user_match_index(self, user_id):
-        return user_match_index.prune_one_branch(self, user_id)
+    def prune_user_entity_indexes(self, user_id):
+        return user_entity_index.prune_one_branch(self, user_id)
 
     def add_game_version(self, game):
         with self.atomic():
@@ -1795,6 +1807,8 @@ class QueryStore:
             self._delete("invites", token)
 
     def list_invites(self, *, created_by_user_id=None, match_id=None):
+        if created_by_user_id is not None and match_id is None:
+            return self.list_user_entities("invites", created_by_user_id)
         return self._list_all(
             "invites",
             [
