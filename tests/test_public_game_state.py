@@ -101,7 +101,9 @@ def test_public_match_and_history_bypass_projection_for_each_viewer(api, classif
     api.platform._store.put_game_version(public)
     alice, bob = api.new_user("Alice"), api.new_user("Bob")
     match_id = api.new_match(owner=alice, game_id=public.id, joiners=[bob])
-    result = api.move(match_id, as_user=alice, next_turn=1, state={"board": ["X", None]})
+    match = api.platform._store.get_match(match_id)
+    actor = match.seats[next(iter(match.turn_of_player_indices))].user_id
+    result = api.move(match_id, as_user=actor, next_turn=1, state={"board": ["X", None]})
     assert result.status_code == 200, result.text
     match = api.platform._store.get_match(match_id)
 

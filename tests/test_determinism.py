@@ -18,7 +18,8 @@ def play(kind):
     owner = platform.create_user(display_name="owner")
     game = platform.create_game( name=body.name, description=body.description,
         rules=body.game_rules(), code=body.client_code, server_code=body.server_code,
-        game_schemas=body.game_schemas(), import_package={"declarative_ui":body.declarative_ui})
+        game_schemas=body.game_schemas(), all_state_public=body.all_state_public,
+        import_package={"declarative_ui":body.declarative_ui})
     match = platform.create_match(caller_id=owner.id, game_id=game.id)
     match = legacy_computer_match(platform, match, 1)
     platform.start_match(caller_id=owner.id, match_id=match.id)
@@ -27,8 +28,13 @@ def play(kind):
         current=platform._store.get_match(match.id)
         snapshots.append((len(current.moves), current.state))
         if current.status == "over": return snapshots
-        view=platform.view_state(current,owner.id)
-        platform.make_move(caller_id=owner.id,match_id=match.id,expected_move_count=None,move=choices.choice(view['legal']))
+        with platform._lock:
+            seat = current.seat_of(owner.id)
+            move = platform._logic_for(game).call(
+                'randomMove', current.state, current.player_id_of(seat),
+                ctx=platform._game_ctx(current), seed=choices.getrandbits(32),
+            )
+        platform.make_move(caller_id=owner.id, match_id=match.id, expected_move_count=None, move=move)
     raise AssertionError("match did not finish")
 
 
