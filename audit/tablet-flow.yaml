@@ -1,0 +1,16 @@
+appId: APP_ID
+---
+- extendedWaitUntil:
+    visible: "Play against the computer"
+    timeout: 60000
+- scrollUntilVisible:
+    element:
+      text: "Random opponent"
+      index: 1
+    direction: DOWN
+    visibilityPercentage: 95
+    timeout: 25000
+- tapOn:
+    text: "Random opponent"
+    index: 1
+- assertVisible: ".*(Log in|Continue with.*|Account).*"
