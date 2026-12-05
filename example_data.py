@@ -113,6 +113,7 @@ def _apply(
             alternative_names=tuple(body.alternative_names),
             hidden_alternative_names=tuple(body.hidden_alternative_names),
             all_state_public=body.all_state_public,
+            pass_and_play_handoff=body.pass_and_play_handoff,
             rules=body.game_rules(), code=body.client_code,
             server_code=body.server_code, game_schemas=body.game_schemas(),
             import_package={"declarative_ui": body.declarative_ui,

@@ -221,9 +221,9 @@ class Game:
     alternative_names: tuple[str, ...] = ()
     hidden_alternative_names: tuple[str, ...] = ()
     category: str | None = None
-    # True only when every player's game state is public. Older games keep the
-    # private-state handoff until their author explicitly classifies them.
     all_state_public: bool = False
+    # None uses the existing default for this version's state visibility.
+    pass_and_play_handoff: bool | None = None
     # The game's client code (the innerHTML of its sandboxed iframe). The server never
     # executes it.
     code: str

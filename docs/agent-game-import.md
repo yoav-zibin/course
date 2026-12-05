@@ -95,8 +95,12 @@ Optional: `language` (default `en`), `allows_join_mid_match` and
 `all_state_public` is a Boolean, default false. Set it to true only when every
 player can see all game state, as in chess or backgammon. Games with private
 hands, boards or identities must keep it false. Public-state games skip the
-device handoff between turns in local pass-and-play. The flag is versioned and
-included in catalog summaries and game details. New public-state packages use
+device handoff between turns in local pass-and-play. Hidden-state games can set
+`pass_and_play_handoff: false` when everyone can see the same board and the
+rules conceal information from every seat. Set it to true for private hands,
+boards or choices. Omitting it defaults to showing the handoff for hidden-state
+games. Omit it for public-state games. Both flags are versioned and exposed in
+catalog summaries and game details. New public-state packages use
 the [identity view and shared state contract](server-side-game-api.md#public-rules-state-and-private-projections).
 `game_addition_request_id_and_secret` (required, 16–200 characters) is a long
 random secret the agent picks when creating the game. Keep it for future PATCH
@@ -125,7 +129,8 @@ A master-password update preserves the game's original secret.
 Every content field accepted by the complete import is optional in PATCH:
 `name`, `description`, `alternative_names`, `hidden_alternative_names`, `category`,
 `allowed_player_counts`, `allows_leave_mid_match`,
-`allows_join_mid_match`, `all_state_public`, `declarative_ui`, `client_code`, `server_code`,
+`allows_join_mid_match`, `all_state_public`, `pass_and_play_handoff`,
+`declarative_ui`, `client_code`, `server_code`,
 `language`, `rules`, `ui_instructions`, `tutorial`, `images`, `unit_tests`,
 and `translations`. Omitted fields retain their current values. Supplied
 objects and lists replace that field, so send a complete replacement object
@@ -145,7 +150,7 @@ actual values, and validates the fields and dependencies that changed:
 | `server_code`, `unit_tests`, allowed player counts or join/leave behavior | Validate test artifacts, schemas and rosters; run approved examples, settlement and move checks, and random walks against the resulting server logic. A fresh recorded presentation test flow is not required when the presentation is unchanged. |
 | `declarative_ui` or its generated `client_code` | Validate the resulting presentation and localization, including its examples, and require the complete recorded `/game-test/*` flow for the resulting full payload. Review the changed scenes and interactions in the scene playground. |
 | Name, description, textual `rules`, `ui_instructions`, tutorial, images, language or translations | Validate the relevant text, translation, tutorial or image contracts and size limits. Do not run random walks or require a recorded presentation test flow for these edits alone. |
-| `all_state_public` | Validate the Boolean and size limits; no server-logic checks or recorded presentation test flow are required for this metadata edit. |
+| `all_state_public` or `pass_and_play_handoff` | Validate the flags and size limits. These metadata edits need no server-logic checks or recorded presentation flow. Setting `all_state_public: true` clears the stored handoff flag. |
 | Supplied values equal the current values | No new game version or heavy validation. |
 
 Changing textual `rules` documents the game; changing `allowed_player_counts`

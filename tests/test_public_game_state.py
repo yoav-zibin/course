@@ -83,6 +83,45 @@ def test_public_state_metadata_patch_preserves_pinned_versions_and_omitted_value
     assert api.ok("GET", path + "/versions/2")["all_state_public"] is True
 
 
+@pytest.mark.parametrize("handoff", [True, False])
+def test_explicit_handoff_requires_hidden_rules_state(api, classified_game, handoff):
+    body = payload()
+    body.update(all_state_public=True, pass_and_play_handoff=handoff)
+    with pytest.raises(ValidationError, match="only for games with hidden state"):
+        GameImport.model_validate(body)
+    body["all_state_public"] = False
+    assert GameImport.model_validate(body).pass_and_play_handoff is handoff
+
+    path = f"/games/{classified_game.id}"
+    secret = {"game_addition_request_id_and_secret": TEST_GAME_SECRET}
+    assert "pass_and_play_handoff" not in api.ok("GET", path)
+    hidden = api.ok("PATCH", path, json={**secret, "pass_and_play_handoff": handoff})
+    assert hidden["version"] == 2 and hidden["pass_and_play_handoff"] is handoff
+    assert hidden["all_state_public"] is False
+    assert hidden["server_code"] == classified_game.server_code
+    assert "pass_and_play_handoff" not in api.ok("GET", path + "/versions/1")
+    assert api.ok("GET", path + "/versions/2")["pass_and_play_handoff"] is handoff
+    item = next(item for item in api.ok("GET", "/games") if item["id"] == classified_game.id)
+    assert item["pass_and_play_handoff"] is handoff
+    assert api.ok("PATCH", path, json={**secret, "name": "Renamed board"})["pass_and_play_handoff"] is handoff
+    public = api.ok("PATCH", path, json={**secret, "all_state_public": True})
+    assert public["version"] == 3 and "pass_and_play_handoff" not in public
+    rejected = api.client.patch(path, json={**secret, "pass_and_play_handoff": handoff})
+    assert rejected.status_code == 422
+    assert api.ok("GET", path + "/versions/2")["pass_and_play_handoff"] is handoff
+
+
+@pytest.mark.parametrize("value", [None, "false", 0])
+def test_handoff_requires_a_boolean_when_supplied(value):
+    body = payload()
+    body["pass_and_play_handoff"] = value
+    with pytest.raises(ValidationError):
+        GameImport.model_validate(body)
+    with pytest.raises(ValidationError):
+        GameUpdate.model_validate({"game_addition_request_id_and_secret": TEST_GAME_SECRET,
+                                   "pass_and_play_handoff": value})
+
+
 def test_public_state_roundtrips_storage_and_old_records_default_false(api, classified_game, tmp_path):
     public = replace(classified_game, all_state_public=True)
     api.platform._store.put_game_version(public)

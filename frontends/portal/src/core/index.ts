@@ -1,4 +1,4 @@
-import {usesPublicRulesState} from './public-game-state';
+import {requiresPassAndPlayHandoff, usesPublicRulesState} from './public-game-state';
 import {matchPlayerLabel} from './player-label';
 import {AccountScopeChangedError,visibleErrorMessage} from './account-scope';
 import {deviceTurn} from './device-turns';
@@ -204,8 +204,9 @@ export class PortalStore {
   }
   private awaitingLocalHandoff(match: LocalMatch | undefined, data = this.data): boolean {
     if (!match?.awaitingHandoff) return false;
-    const game = bundledPackage(match.game_id, match.game_version) ?? data.responses[`/games/${match.game_id}/versions/${match.game_version}`];
-    return game?.all_state_public !== true;
+    const game = bundledPackage(match.game_id, match.game_version) ??
+      this.exactPackage(match.game_id, match.game_version, data);
+    return requiresPassAndPlayHandoff(game);
   }
   private decorate(match: Match | null): Match | null {
     if (!match) return null;
@@ -286,8 +287,8 @@ export class PortalStore {
     guard();this.data.responses[path]=value;return value;
   }
   private async cached(path: string): Promise<any> {const value=this.data.responses[path],guard=this.capture();await this.repository.touch(this.identity(),path);guard();return this.data.responses[path]??value;}
-  private exactPackage(id:string,version:number):Game|undefined {
-    const game=this.data.responses[`/games/${id}/versions/${version}`]||this.data.responses[`/games/${encodeURIComponent(id)}/versions/${version}`]||bundledPackage(id,version);
+  private exactPackage(id:string,version:number,data=this.data):Game|undefined {
+    const game=data.responses[`/games/${id}/versions/${version}`]||data.responses[`/games/${encodeURIComponent(id)}/versions/${version}`]||bundledPackage(id,version);
     return game?.id===id&&game.version===version?game:undefined;
   }
   async request(method: string, path: string, body?: any,linkOpen?:boolean): Promise<any> { if (this.localOnly) throw new Error('This test launch runs entirely on this device.'); const guard = this.capture(); try { const result = await this.api.request(method, path, body, this.state.account,undefined,linkOpen); guard(); return result; } catch (error) { guard(); throw error; } }
@@ -1497,7 +1498,7 @@ export class PortalStore {
     }), status: 'ongoing', state: null, logicState: null, turn_of_player_indices: [0], move_count: 0, created_at: new Date().toISOString(), match_kind: computers ? 'computer' : 'pass_and_play', localMode: computers ? 'computer' : 'pass', practiceSeed: Math.floor(Math.random() * 4294967296), moves: [], initialState: null, initialTurn: [0], token_pot: 0, bet_per_player: 0, local_revision:1, synced_local_revision:0, cloud_revision:0, cloud_pending:true } as LocalMatch;
     await this.practiceResult(game, match, await this.callGame(game, 'newMatch', [], match), false); match.initialState = match.state; match.initialTurn = match.turn_of_player_indices; await this.practiceComputers(game, match); guard();
     // The first hand is private just like any later handoff between people.
-    match.awaitingHandoff=match.localMode==='pass'&&humans>1&&game.all_state_public!==true&&match.status==='ongoing';
+    match.awaitingHandoff=match.localMode==='pass'&&humans>1&&requiresPassAndPlayHandoff(game)&&match.status==='ongoing';
     const gamePackage=this.exactPackage(game.id,game.version);if(!gamePackage)throw new Error('Exact downloaded game rules are unavailable for offline play.');
     const committed=await this.repository.mutate(owner, data => {
       data.local[id]=match;data.responses[`/games/${game.id}/versions/${game.version}`]=gamePackage;data.selectedId=id;
@@ -1547,7 +1548,7 @@ export class PortalStore {
     const human=performance.now();
     await this.practiceComputers(game,next);
     const computer=performance.now();
-    next.awaitingHandoff=game.all_state_public!==true&&next.localMode==='pass'&&next.status==='ongoing'&&next.turn_of_player_indices?.[0]!==actor;
+    next.awaitingHandoff=requiresPassAndPlayHandoff(game)&&next.localMode==='pass'&&next.status==='ongoing'&&next.turn_of_player_indices?.[0]!==actor;
     next.local_revision=localRevision(original)+1;next.cloud_pending=true;
     const turnTrace={
       move_number:original.move_count+1,actor,

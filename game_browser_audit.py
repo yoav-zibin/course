@@ -101,6 +101,7 @@ def candidate(store, job):
             "renderer_type": "declarative", "code": body["client_code"],
             "server_code": body["server_code"], "declarative_ui": body["declarative_ui"],
             "all_state_public": body["all_state_public"], "allowed_player_counts": body["allowed_player_counts"],
+            **({"pass_and_play_handoff": body["pass_and_play_handoff"]} if "pass_and_play_handoff" in body else {}),
             "allows_join_mid_match": body["allows_join_mid_match"],
             "allows_leave_mid_match": body["allows_leave_mid_match"],
             "game_schemas": job["runtime_schemas"] if "runtime_schemas" in job else {

@@ -72,6 +72,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 description=game["description"], code=game["code"],
                 server_code=game.get("server_code"), game_schemas=game.get("game_schemas"),
                 all_state_public=game["all_state_public"],
+                pass_and_play_handoff=game.get("pass_and_play_handoff"),
                 alternative_names=tuple(game.get("alternative_names", ())),
                 hidden_alternative_names=tuple(game.get("hidden_alternative_names", ())),
                 rules=GameRules(

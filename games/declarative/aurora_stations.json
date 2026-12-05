@@ -1,6 +1,7 @@
 {
   "name": "Aurora Stations",
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "hidden_alternative_names": [
     "Catan Junior"

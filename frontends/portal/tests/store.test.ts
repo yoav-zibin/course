@@ -858,14 +858,28 @@ test('the outgoing seat can read its own turn feedback before showing the pass s
   } finally { restore(); }
 });
 
-for (const gameId of ['bundled-tictactoe', 'downloaded-public']) test(`${gameId} matches with a saved pending handoff immediately allow play and history after restart`, async () => {
+for (const [gameId, visibility] of [
+  ['bundled-tictactoe', {all_state_public: true}],
+  ['downloaded-public', {all_state_public: true}],
+  ['shared-board-hidden-rules', {all_state_public: false, pass_and_play_handoff: false}],
+] as const) test(`${gameId} matches skip handoff at opening, on turns and after restart`, async () => {
   browserStorage(true);
-  const fixture = { ...JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json', import.meta.url), 'utf8')), id: gameId, all_state_public: true };
-  const restore = mockedFetch(url => url.pathname.startsWith('/games/downloaded-public') ? fixture : undefined);
+  const fixture = { ...JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json', import.meta.url), 'utf8')), id: gameId, ...visibility };
+  const restore = mockedFetch(url => url.pathname.startsWith(`/games/${gameId}`) ? fixture : undefined);
   try {
-    const store = new PortalStore(testRuntime()); await store.bootstrap('https://local.test');
+    const runtime = testRuntime();
+    const calls: string[] = [];
+    const store = new PortalStore((...args) => {
+      calls.push(args[1]);
+      return runtime(...args);
+    });
+    await store.bootstrap('https://local.test');
     await store.actions.startPractice(gameId, { humans: 2, computers: 0 });
+    assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, false);
+    assert.equal(store.actions.presentationMessage().acting_for_player_index, 0);
     await store.actions.submitMove({ cell: 0 }); const id = store.getSnapshot().selectedMatch!.id;
+    assert.equal(store.getSnapshot().selectedMatch!.awaitingHandoff, false);
+    if (!visibility.all_state_public) assert.ok(calls.includes('viewFor'));
     const repository = new AccountRepository('https://local.test');
     await repository.mutate('visitor', data => { data.local[id].awaitingHandoff = true; });
     const restarted = new PortalStore(testRuntime()); await restarted.bootstrap('https://local.test');

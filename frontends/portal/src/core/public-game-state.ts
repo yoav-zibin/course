@@ -5,3 +5,7 @@ const identityView = "\nObject.defineProperty(game, 'viewFor', {value: function 
 export function usesPublicRulesState(game: {all_state_public?: boolean; server_code?: string}): boolean {
   return game.all_state_public === true && game.server_code?.endsWith(identityView) === true;
 }
+
+export function requiresPassAndPlayHandoff(game?: {all_state_public?: boolean; pass_and_play_handoff?: boolean}): boolean {
+  return game?.all_state_public !== true && game?.pass_and_play_handoff !== false;
+}

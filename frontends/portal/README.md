@@ -58,9 +58,9 @@ builds and CI artifacts. Generated `android/`, `ios/` and web bundles are ignore
   downloaded pinned rules; reconnect/boot retries preserve match IDs and revisions.
   Multiplayer contains human accounts only and uses invites and notifications.
   See [the shared contract](../../docs/match-kinds.md). Bundled Tic-tac-toe is available
-  on a fresh installation. Games declaring `all_state_public: true` keep the board
-  visible between turns. Other games hide the next player's board until a handoff
-  is confirmed, including older games without this declaration.
+  on a fresh installation. Public-state games and hidden-state games declaring
+  `pass_and_play_handoff: false` keep the board visible between turns. The
+  handoff defaults to on for hidden-state games and older unclassified packages.
   Game details let computer practice use any supported player count and human
   seat. The selected seat keeps its own view and controls after restart, history
   review and Play again; saved matches retain their original player positions.

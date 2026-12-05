@@ -497,6 +497,7 @@ class GameSummaryOut(BaseModel):
     allows_leave_mid_match: bool
     allows_join_mid_match: bool
     all_state_public: bool = False
+    pass_and_play_handoff: bool | None = Field(default=None, exclude_if=lambda value: value is None)
     game_schemas: GameSchemas | None = Field(
         default=None, exclude_if=lambda value: value is None
     )
@@ -524,6 +525,7 @@ class GameSummaryOut(BaseModel):
             allows_leave_mid_match=game.rules.allows_leave_mid_match,
             allows_join_mid_match=game.rules.allows_join_mid_match,
             all_state_public=game.all_state_public,
+            pass_and_play_handoff=game.pass_and_play_handoff,
             game_schemas=game.game_schemas if include_schemas else None,
             created_at=game.created_at,
             updated_at=game.updated_at,

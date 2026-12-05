@@ -1860,12 +1860,15 @@ class GamePlatform:
         hidden_alternative_names: tuple[str, ...] = (),
         category: str | None = None,
         all_state_public: bool = False,
+        pass_and_play_handoff: bool | None = None,
         code: str,
         server_code: str | None = None,
         game_schemas: dict[str, JsonValue] | None = None,
         import_package: dict[str, JsonValue] | None = None,
         _check_strings: bool = True,
     ) -> Game:
+        if all_state_public and pass_and_play_handoff is not None:
+            raise InvalidRequestError("pass_and_play_handoff is only for games with hidden state")
         if not isinstance((import_package or {}).get("declarative_ui"), dict):
             raise InvalidRequestError("HTML games are read-only; submit a declarative_ui package")
         server_code = server_code or None
@@ -1891,6 +1894,7 @@ class GamePlatform:
                 category=category,
                 rules=rules,
                 all_state_public=all_state_public,
+                pass_and_play_handoff=pass_and_play_handoff,
                 code=code,
                 server_code=server_code,
                 import_package=import_package,
@@ -1911,6 +1915,7 @@ class GamePlatform:
         hidden_alternative_names: tuple[str, ...] | None = None,
         category: str | None = None,
         all_state_public: bool = False,
+        pass_and_play_handoff: bool | None | object = UNSET,
         code: str,
         server_code: str | None = None,
         game_schemas: dict[str, JsonValue] | None = None,
@@ -1970,6 +1975,7 @@ class GamePlatform:
                     allows_leave_mid_match=rules.allows_leave_mid_match,
                     allows_join_mid_match=rules.allows_join_mid_match,
                     all_state_public=all_state_public,
+                    pass_and_play_handoff=pass_and_play_handoff,
                     code=code,
                     server_code=server_code,
                     game_schemas=game_schemas,
@@ -1988,6 +1994,7 @@ class GamePlatform:
                     category=category,
                     rules=rules,
                     all_state_public=all_state_public,
+                    pass_and_play_handoff=None if pass_and_play_handoff is UNSET else pass_and_play_handoff,
                     code=code,
                     server_code=server_code,
                     game_schemas=game_schemas,
@@ -2631,6 +2638,7 @@ class GamePlatform:
         allows_leave_mid_match: bool | None = None,
         allows_join_mid_match: bool | None = None,
         all_state_public: bool | None = None,
+        pass_and_play_handoff: bool | None | object = UNSET,
         code: str | None = None,
         server_code: str | None | object = UNSET,
         game_schemas: dict[str, JsonValue] | None | object = UNSET,
@@ -2658,6 +2666,12 @@ class GamePlatform:
                 )
             game_schemas_value = game.game_schemas if game_schemas is UNSET else game_schemas
             rules = game.rules
+            public_state = game.all_state_public if all_state_public is None else all_state_public
+            handoff = pass_and_play_handoff
+            if handoff is UNSET:
+                handoff = None if public_state else game.pass_and_play_handoff
+            if public_state and handoff is not None:
+                raise InvalidRequestError("pass_and_play_handoff is only for games with hidden state")
             updated = replace(
                 game,
                 name=name if name is not None else game.name,
@@ -2668,9 +2682,8 @@ class GamePlatform:
                 description=description
                 if description is not None
                 else game.description,
-                all_state_public=all_state_public
-                if all_state_public is not None
-                else game.all_state_public,
+                all_state_public=public_state,
+                pass_and_play_handoff=handoff,
                 rules=GameRules(
                     allowed_player_counts=allowed_player_counts
                     if allowed_player_counts is not None
@@ -2738,6 +2751,7 @@ class GamePlatform:
                 server_contract_changed
                 or client_code_changed
                 or updated.all_state_public != game.all_state_public
+                or updated.pass_and_play_handoff != game.pass_and_play_handoff
                 or (updated.import_package or {}).get("declarative_ui")
                 != (game.import_package or {}).get("declarative_ui")
             )
