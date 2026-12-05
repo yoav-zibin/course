@@ -11578,3 +11578,11 @@ start with White's single opening capture. BuildPlay also explicitly ends the
 game if a player covers their own last visible piece of a type.
 [GIPF Project rules](https://www.gipf.com/tzaar/rules/rules.html) ·
 [Rio Grande Games](https://www.riograndegames.com/games/tzaar/).
+
+### TZAAR v3
+
+Export `declarative_ui.ui_code` from [pinned v2](https://buildplay.fun/games/bd55df1e-694c-42f1-a7af-50e1c60bbf53/versions/2)
+as `ui.js`, preserving line endings. Apply
+[the repair](tzaar-v2-target-repair.patch) with `patch -p1 --fuzz=0` and
+restore `ui.js` to `declarative_ui.ui_code`. The highlighted destinations
+have a polygonal hit area with measurable browser bounds.

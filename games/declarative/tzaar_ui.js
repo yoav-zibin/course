@@ -2,6 +2,11 @@ const KINDS = ['name_tott', 'name_tzarra', 'name_tzaar'];
 const MARKS = ['', '○', '◎'];
 const COLORS = ['#f8ecd5', '#91bddd'];
 const BOARD_OFFSET = 90;
+const DESTINATION_SHAPE = {
+  kind: 'polygon',
+  points: [[-10, -24], [10, -24], [24, -10], [24, 10], [10, 24], [-10, 24],
+    [-24, 10], [-24, -10]].map(([x, y]) => ({x, y})),
+};
 const cell = index => ({cell: String(index)});
 const top = stack => stack[stack.length - 1];
 
@@ -105,9 +110,7 @@ const gameUI = {
         aria_label: t(capture ? 'capture_move' : 'stack_move',
           {from: from + 1, to: to + 1, height: view.board[from].length + stack.length}),
         color: capture ? '#ff8a7b65' : '#77e5bd65',
-        hit_shape: {
-          kind: 'line', from: {x: 0, y: -1}, to: {x: 0, y: 1}, width: 46,
-        },
+        hit_shape: DESTINATION_SHAPE,
       });
       piece('action_' + to, capture ? 'capture' : 'combine', {x: 0, y: -16}, {
         parent: 'stack_' + to, text: capture ? '×' : '+', z: 2,
