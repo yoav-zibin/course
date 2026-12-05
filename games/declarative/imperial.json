@@ -9,10 +9,10 @@
   ],
   "allows_join_mid_match": false,
   "allows_leave_mid_match": false,
-  "all_state_public": false,
+  "all_state_public": true,
   "alternative_names": [],
-  "rules": "Imperial is played with 2 to 4 players on a map of 8 regions: Vienna, Paris, Berlin and London are the home regions of Austria-Hungary, France, Germany and Britain; Belgium, Spain, Italy and the Balkans are neutral. Each power starts with a treasury of $10 and one army in its home region. Each player starts with $12. Each power issues four bonds worth $2, $4, $6 and $9; each bond exists once. On your turn take exactly one action: buy an available bond by paying its value into that power's treasury, or act with a power you control by moving one army to an adjacent empty or friendly region, building one army in the power's home region for $3 from its treasury, or taxing $2 per region the power occupies into its treasury. You control a power when you hold more bond value in it than any other player; ties go to the earliest seat. A power with no bonds has no controller. At the end of each round every bond pays interest from the bank: $1 for a $2 bond, $2 for a $4 bond, $3 for a $6 bond and $4 for a $9 bond. The game ends after 4 rounds. The richest player wins: cash plus bond values. Money left in a power's treasury does not count.",
-  "ui_instructions": "A map of 8 regions with links between them. Tap a region holding one of your controlled power's armies, then tap an adjacent region to move it. Buttons buy bonds, build armies and tax with the powers you control. Each power shows its treasury, controller and occupied regions. The scoreboard shows every player's cash, bonds and wealth.",
+  "rules": "Imperial is played with 2 to 4 players on a map of 8 regions: Vienna, Paris, Berlin and London are the home regions of Austria-Hungary, France, Germany and Britain; Belgium, Spain, Italy and the Balkans are neutral. Each power starts with a treasury of $10 and one army in its home region. Each player starts with $12. Each power issues four bonds worth $2, $4, $6 and $9; each bond exists once. On your turn take exactly one action: buy an available bond by paying its value into that power's treasury, or act with a power you control by moving one army to an adjacent empty or friendly region, building one army in the power's home region for $3 from its treasury, or taxing $2 per region the power occupies into its treasury. You control a power when you hold more bond value in it than any other player; ties go to the earliest seat. A power with no bonds has no controller. At the end of each round every bond pays interest from the bank: $1 for a $2 bond, $2 for a $4 bond, $3 for a $6 bond and $4 for a $9 bond. The game ends after 4 rounds. The richest player wins: cash plus bond values. Money left in a power's treasury does not count. Passing is also allowed. Equal highest wealth is a tie.",
+  "ui_instructions": "Select a power to see its bonds, treasury and controller. Each bond lists its price and interest per round. Highlighted buttons are available. To move an army, tap a highlighted region and then a green destination. The total beside each player includes cash and bond value.",
   "unit_tests": {
     "cases": [
       {
@@ -126,7 +126,15 @@
             10,
             10
           ],
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "buy",
+              "bond": 0,
+              "power": 0
+            }
+          }
         },
         "expected_turn": [
           "u2"
@@ -230,7 +238,15 @@
             -1,
             -1
           ],
-          "board_options": []
+          "board_options": [],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "buy",
+              "bond": 0,
+              "power": 0
+            }
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -410,7 +426,15 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "buy",
+              "bond": 0,
+              "power": 0
+            }
+          }
         },
         "images": [
           {
@@ -995,7 +1019,15 @@
             10,
             19
           ],
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "buy",
+              "bond": 3,
+              "power": 3
+            }
+          }
         },
         "expected_turn": [
           "u2"
@@ -1155,7 +1187,15 @@
             -1,
             0
           ],
-          "board_options": []
+          "board_options": [],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "buy",
+              "bond": 3,
+              "power": 3
+            }
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -1391,7 +1431,15 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "buy",
+              "bond": 3,
+              "power": 3
+            }
+          }
         },
         "images": [
           {
@@ -2074,7 +2122,14 @@
             10,
             10
           ],
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "tax",
+              "power": 0
+            }
+          }
         },
         "expected_turn": [
           "u2"
@@ -2178,7 +2233,14 @@
             -1,
             -1
           ],
-          "board_options": []
+          "board_options": [],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "tax",
+              "power": 0
+            }
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -2333,7 +2395,14 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "tax",
+              "power": 0
+            }
+          }
         },
         "images": [
           {
@@ -2824,7 +2893,16 @@
             10,
             10
           ],
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "move",
+              "from": 0,
+              "power": 0,
+              "to": 6
+            }
+          }
         },
         "expected_turn": [
           "u2"
@@ -2928,7 +3006,16 @@
             -1,
             -1
           ],
-          "board_options": []
+          "board_options": [],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "move",
+              "from": 0,
+              "power": 0,
+              "to": 6
+            }
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -3108,7 +3195,16 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "move",
+              "from": 0,
+              "power": 0,
+              "to": 6
+            }
+          }
         },
         "images": [
           {
@@ -3586,7 +3682,14 @@
             7,
             10
           ],
-          "winners": []
+          "winners": [],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "build",
+              "power": 2
+            }
+          }
         },
         "expected_turn": [
           "u2"
@@ -3690,7 +3793,14 @@
             0,
             -1
           ],
-          "board_options": []
+          "board_options": [],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "build",
+              "power": 2
+            }
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -3870,7 +3980,14 @@
             {
               "action": "pass"
             }
-          ]
+          ],
+          "last_move": {
+            "seat": 0,
+            "move": {
+              "action": "build",
+              "power": 2
+            }
+          }
         },
         "images": [
           {
@@ -5002,7 +5119,13 @@
           ],
           "winners": [
             1
-          ]
+          ],
+          "last_move": {
+            "seat": 1,
+            "move": {
+              "action": "pass"
+            }
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -5106,7 +5229,13 @@
             1,
             -1
           ],
-          "board_options": []
+          "board_options": [],
+          "last_move": {
+            "seat": 1,
+            "move": {
+              "action": "pass"
+            }
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -5209,7 +5338,13 @@
             1,
             -1
           ],
-          "board_options": []
+          "board_options": [],
+          "last_move": {
+            "seat": 1,
+            "move": {
+              "action": "pass"
+            }
+          }
         },
         "images": [
           {
@@ -5762,7 +5897,13 @@
           "winners": [
             0,
             1
-          ]
+          ],
+          "last_move": {
+            "seat": 1,
+            "move": {
+              "action": "pass"
+            }
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -5867,7 +6008,13 @@
             -1,
             -1
           ],
-          "board_options": []
+          "board_options": [],
+          "last_move": {
+            "seat": 1,
+            "move": {
+              "action": "pass"
+            }
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -5971,7 +6118,13 @@
             -1,
             -1
           ],
-          "board_options": []
+          "board_options": [],
+          "last_move": {
+            "seat": 1,
+            "move": {
+              "action": "pass"
+            }
+          }
         },
         "images": [
           {
@@ -6509,6 +6662,60 @@
             "type": "integer"
           },
           "type": "array"
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "move"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "move": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "buy",
+                    "move",
+                    "build",
+                    "tax",
+                    "pass"
+                  ],
+                  "type": "string"
+                },
+                "bond": {
+                  "maximum": 3,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "from": {
+                  "maximum": 7,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "power": {
+                  "maximum": 3,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "to": {
+                  "maximum": 7,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "type": "object"
+            }
+          }
         }
       },
       "required": [
@@ -6667,6 +6874,60 @@
             ],
             "type": "object"
           }
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "seat",
+            "move"
+          ],
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "move": {
+              "additionalProperties": false,
+              "properties": {
+                "action": {
+                  "enum": [
+                    "buy",
+                    "move",
+                    "build",
+                    "tax",
+                    "pass"
+                  ],
+                  "type": "string"
+                },
+                "bond": {
+                  "maximum": 3,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "from": {
+                  "maximum": 7,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "power": {
+                  "maximum": 3,
+                  "minimum": 0,
+                  "type": "integer"
+                },
+                "to": {
+                  "maximum": 7,
+                  "minimum": 0,
+                  "type": "integer"
+                }
+              },
+              "required": [
+                "action"
+              ],
+              "type": "object"
+            }
+          }
         }
       },
       "required": [
@@ -6707,13 +6968,13 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f7f3e8\"/><line x1=\"290\" y1=\"240\" x2=\"235\" y2=\"135\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"290\" y1=\"240\" x2=\"300\" y2=\"305\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"290\" y1=\"240\" x2=\"335\" y2=\"170\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"110\" y1=\"230\" x2=\"235\" y2=\"135\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"110\" y1=\"230\" x2=\"165\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"110\" y1=\"230\" x2=\"95\" y2=\"305\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"110\" y1=\"230\" x2=\"75\" y2=\"105\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"235\" y1=\"135\" x2=\"165\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"235\" y1=\"135\" x2=\"335\" y2=\"170\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"75\" y1=\"105\" x2=\"165\" y2=\"165\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"165\" y1=\"165\" x2=\"95\" y2=\"305\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"95\" y1=\"305\" x2=\"300\" y2=\"305\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><line x1=\"300\" y1=\"305\" x2=\"335\" y2=\"170\" stroke=\"#b9b2a0\" stroke-width=\"3\"/><circle cx=\"290\" cy=\"240\" r=\"16\" fill=\"#dc2626\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"284.4\" cy=\"234.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"295.6\" cy=\"234.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"110\" cy=\"230\" r=\"16\" fill=\"#2563eb\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"104.4\" cy=\"224.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"235\" cy=\"135\" r=\"16\" fill=\"#374151\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"229.4\" cy=\"129.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"240.6\" cy=\"129.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"75\" cy=\"105\" r=\"16\" fill=\"#059669\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"69.4\" cy=\"99.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"165\" cy=\"165\" r=\"16\" fill=\"#dc2626\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"159.4\" cy=\"159.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"95\" cy=\"305\" r=\"16\" fill=\"#2563eb\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"89.4\" cy=\"299.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"300\" cy=\"305\" r=\"16\" fill=\"#374151\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"294.4\" cy=\"299.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"335\" cy=\"170\" r=\"16\" fill=\"#dc2626\" stroke=\"#1c1a15\" stroke-width=\"2\"/><circle cx=\"329.4\" cy=\"164.4\" r=\"2.56\" fill=\"#fffdf6\"/><circle cx=\"340.6\" cy=\"164.4\" r=\"2.56\" fill=\"#fffdf6\"/></svg>"
     }
   ],
-  "server_code": "\"use strict\";\n\n// Imperial for BuildPlay, 2-4 players. A heavily simplified investment\n// game after the classic Imperial board game (Mac Gerdts).\n//\n// Map: 8 regions.\n//   regions: 0 Vienna (Austria-Hungary home), 1 Paris (France home),\n//            2 Berlin (Germany home), 3 London (Britain home),\n//            4 Belgium, 5 Spain, 6 Italy, 7 Balkans (neutral).\n//   links:  0-2, 0-6, 0-7, 1-2, 1-4, 1-5, 1-3, 2-4, 2-7, 3-4, 4-5, 5-6, 6-7.\n// Powers (fixed): 0 Austria-Hungary, 1 France, 2 Germany, 3 Britain.\n// Each power starts with a treasury of $10 and one army in its home\n// region. Each player starts with $12 cash.\n// Bonds: each power issues four bonds worth $2, $4, $6 and $9; each\n// bond exists once. Buying a bond pays its value into that power's\n// treasury. A player controls a power when they hold more bond value\n// in it than any other player; ties go to the earliest seat. A power\n// with no bonds has no controller.\n//\n// Play: 4 rounds. In each round every player in seat order takes\n// exactly ONE action:\n//   buy  - buy an available bond of a power (pay its value from cash\n//          into that power's treasury).\n//   move - with a power you control, move one army to an adjacent\n//          region that is empty or holds your own armies.\n//   build - with a power you control, pay $3 from its treasury to\n//          place one army in its home region (only if the home region\n//          is empty or holds that power's armies).\n//   tax  - with a power you control, add $2 per region it occupies\n//          to its treasury.\n//   pass - take no action.\n// At the end of each round every bond pays interest from the bank:\n// $1 for a $2 bond, $2 for a $4 bond, $3 for a $6 bond, $4 for a $9\n// bond. The game ends after the 4th round. Richest player wins:\n// cash + bond values. Money left in a power's treasury does not\n// count. A tie splits the pot. All information is public; there are\n// no hidden hands.\n//\n// State: { cash: [n], bonds: [[[4] x 4] per seat] (0/1),\n//          treasury: [4], owner: [8] (-1 empty, else power),\n//          count: [8] (armies in the region), round: 1..4,\n//          seat: seat to move, over: bool, winners: [seats] }.\n\nvar REGIONS = 8;\nvar POWERS = 4;\nvar BOND_VALUES = [2, 4, 6, 9];\nvar BOND_INTEREST = [1, 2, 3, 4];\nvar HOME = [0, 1, 2, 3];\nvar ADJ = [\n  [2, 6, 7],\n  [2, 4, 5, 3],\n  [0, 1, 4, 7],\n  [1, 4],\n  [1, 2, 3, 5],\n  [1, 4, 6],\n  [0, 5, 7],\n  [0, 2, 6]\n];\nvar START_CASH = 12;\nvar START_TREASURY = 10;\nvar BUILD_COST = 3;\nvar TAX_PER_REGION = 2;\nvar ROUNDS = 4;\n\nfunction cloneState(state) {\n  return {\n    cash: state.cash.slice(),\n    bonds: state.bonds.map(function (row) {\n      return row.map(function (r) { return r.slice(); });\n    }),\n    treasury: state.treasury.slice(),\n    owner: state.owner.slice(),\n    count: state.count.slice(),\n    round: state.round,\n    seat: state.seat,\n    over: state.over,\n    winners: state.winners.slice()\n  };\n}\n\n// Total bond value a seat holds in a power.\nfunction bondValueOf(state, seat, power) {\n  var total = 0;\n  for (var b = 0; b < 4; b++) {\n    if (state.bonds[seat][power][b]) total += BOND_VALUES[b];\n  }\n  return total;\n}\n\n// Seat holding a bond certificate, or -1 when it is unowned.\nfunction bondOwner(state, power, bond) {\n  for (var s = 0; s < state.cash.length; s++) {\n    if (state.bonds[s][power][bond]) return s;\n  }\n  return -1;\n}\n\n// Seat controlling a power: most bond value, ties to the earliest\n// seat. -1 when nobody holds any bond in the power.\nfunction controllerOf(state, power) {\n  var best = 0;\n  var seat = -1;\n  for (var s = 0; s < state.cash.length; s++) {\n    var value = bondValueOf(state, s, power);\n    if (value > best) {\n      best = value;\n      seat = s;\n    }\n  }\n  return seat;\n}\n\nfunction controllersOf(state) {\n  var out = [];\n  for (var p = 0; p < POWERS; p++) out.push(controllerOf(state, p));\n  return out;\n}\n\n// Regions occupied by a power (at least one army there).\nfunction regionsOf(state, power) {\n  var n = 0;\n  for (var r = 0; r < REGIONS; r++) {\n    if (state.owner[r] === power) n++;\n  }\n  return n;\n}\n\n// Interest one seat earns from all their bonds in one round.\nfunction interestOf(bondsRow) {\n  var total = 0;\n  for (var p = 0; p < POWERS; p++) {\n    for (var b = 0; b < 4; b++) {\n      if (bondsRow[p][b]) total += BOND_INTEREST[b];\n    }\n  }\n  return total;\n}\n\nfunction wealthOf(state) {\n  var wealth = [];\n  for (var s = 0; s < state.cash.length; s++) {\n    var w = state.cash[s];\n    for (var p = 0; p < POWERS; p++) w += bondValueOf(state, s, p);\n    wealth.push(w);\n  }\n  return wealth;\n}\n\nfunction winnersOf(state) {\n  var wealth = wealthOf(state);\n  var best = -Infinity;\n  for (var i = 0; i < wealth.length; i++) {\n    if (wealth[i] > best) best = wealth[i];\n  }\n  var w = [];\n  for (var j = 0; j < wealth.length; j++) {\n    if (wealth[j] === best) w.push(j);\n  }\n  return w;\n}\n\nfunction endPayouts(state, ctx) {\n  var humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  var winners = winnersOf(state);\n  var humanWinners = [];\n  for (var i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  var recipients = humanWinners.length > 0 ? humanWinners : humans;\n  var payouts = {};\n  for (var h = 0; h < humans.length; h++) payouts[humans[h].id] = 0;\n  var share = Math.floor(ctx.pot / recipients.length);\n  for (var r = 0; r < recipients.length; r++) {\n    payouts[recipients[r].id] =\n      share + (r < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\n// Advance after the acting player's move: next seat in the round, or\n// pay interest and start the next round, or end the game after round 4.\nfunction advance(state, ctx) {\n  var n = ctx.players.length;\n  if (state.seat + 1 < n) {\n    var next = cloneState(state);\n    next.seat = state.seat + 1;\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  }\n  var cash = state.cash.slice();\n  for (var s = 0; s < n; s++) cash[s] += interestOf(state.bonds[s]);\n  if (state.round >= ROUNDS) {\n    var end = cloneState(state);\n    end.cash = cash;\n    end.over = true;\n    end.winners = winnersOf(end);\n    return { state: end, turn: null, payouts: endPayouts(end, ctx) };\n  }\n  var nextRound = cloneState(state);\n  nextRound.cash = cash;\n  nextRound.round = state.round + 1;\n  nextRound.seat = 0;\n  return { state: nextRound, turn: [ctx.players[0].id] };\n}\n\nfunction hasExtraKeys(move, allowed) {\n  for (var key in move) {\n    if (allowed.indexOf(key) === -1) return true;\n  }\n  return false;\n}\n\nfunction isIntIn(value, lo, hi) {\n  return Number.isInteger(value) && value >= lo && value <= hi;\n}\n\n// Every legal move for a seat (pass is always available).\nfunction legalMoves(state, seat) {\n  var moves = [];\n  var cash = state.cash[seat];\n  for (var p = 0; p < POWERS; p++) {\n    for (var b = 0; b < 4; b++) {\n      if (bondOwner(state, p, b) === -1 && cash >= BOND_VALUES[b]) {\n        moves.push({ action: \"buy\", power: p, bond: b });\n      }\n    }\n  }\n  for (var q = 0; q < POWERS; q++) {\n    if (controllerOf(state, q) !== seat) continue;\n    for (var f = 0; f < REGIONS; f++) {\n      if (state.owner[f] !== q || state.count[f] <= 0) continue;\n      for (var k = 0; k < ADJ[f].length; k++) {\n        var to = ADJ[f][k];\n        if (state.owner[to] === -1 || state.owner[to] === q) {\n          moves.push({ action: \"move\", power: q, from: f, to: to });\n        }\n      }\n    }\n    var home = HOME[q];\n    if (state.treasury[q] >= BUILD_COST &&\n        (state.owner[home] === -1 || state.owner[home] === q)) {\n      moves.push({ action: \"build\", power: q });\n    }\n    moves.push({ action: \"tax\", power: q });\n  }\n  moves.push({ action: \"pass\" });\n  return moves;\n}\n\nconst game = {\n  newMatch(ctx) {\n    var n = ctx.players.length;\n    var cash = [];\n    var bonds = [];\n    for (var s = 0; s < n; s++) {\n      cash.push(START_CASH);\n      bonds.push([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]);\n    }\n    return {\n      state: {\n        cash: cash,\n        bonds: bonds,\n        treasury: [START_TREASURY, START_TREASURY, START_TREASURY, START_TREASURY],\n        owner: [0, 1, 2, 3, -1, -1, -1, -1],\n        count: [1, 1, 1, 1, 0, 0, 0, 0],\n        round: 1,\n        seat: 0,\n        over: false,\n        winners: []\n      },\n      turn: [ctx.players[0].id]\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || typeof move.action !== \"string\") {\n      throw new InvalidMove(\"send a valid move\");\n    }\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.seat) throw new InvalidMove(\"that move is not allowed\");\n\n    if (move.action === \"buy\") {\n      if (hasExtraKeys(move, [\"action\", \"power\", \"bond\"]) ||\n          !isIntIn(move.power, 0, POWERS - 1) || !isIntIn(move.bond, 0, 3)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (bondOwner(state, move.power, move.bond) !== -1) {\n        throw new InvalidMove(\"that bond is not available\");\n      }\n      var price = BOND_VALUES[move.bond];\n      if (state.cash[seat] < price) throw new InvalidMove(\"you cannot afford that bond\");\n      var bought = cloneState(state);\n      bought.cash[seat] -= price;\n      bought.bonds[seat][move.power][move.bond] = 1;\n      bought.treasury[move.power] += price;\n      return advance(bought, ctx);\n    }\n\n    if (move.action === \"move\") {\n      if (hasExtraKeys(move, [\"action\", \"power\", \"from\", \"to\"]) ||\n          !isIntIn(move.power, 0, POWERS - 1) ||\n          !isIntIn(move.from, 0, REGIONS - 1) || !isIntIn(move.to, 0, REGIONS - 1)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (controllerOf(state, move.power) !== seat) {\n        throw new InvalidMove(\"you do not control that power\");\n      }\n      if (state.owner[move.from] !== move.power || state.count[move.from] <= 0) {\n        throw new InvalidMove(\"there is no army of that power there\");\n      }\n      if (ADJ[move.from].indexOf(move.to) === -1) {\n        throw new InvalidMove(\"those regions are not adjacent\");\n      }\n      if (state.owner[move.to] !== -1 && state.owner[move.to] !== move.power) {\n        throw new InvalidMove(\"that region is occupied by another power\");\n      }\n      var moved = cloneState(state);\n      moved.count[move.from] -= 1;\n      if (moved.count[move.from] === 0) moved.owner[move.from] = -1;\n      if (moved.owner[move.to] === -1) {\n        moved.owner[move.to] = move.power;\n        moved.count[move.to] = 1;\n      } else {\n        moved.count[move.to] += 1;\n      }\n      return advance(moved, ctx);\n    }\n\n    if (move.action === \"build\") {\n      if (hasExtraKeys(move, [\"action\", \"power\"]) || !isIntIn(move.power, 0, POWERS - 1)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (controllerOf(state, move.power) !== seat) {\n        throw new InvalidMove(\"you do not control that power\");\n      }\n      var home = HOME[move.power];\n      if (state.owner[home] !== -1 && state.owner[home] !== move.power) {\n        throw new InvalidMove(\"your home region is occupied by another power\");\n      }\n      if (state.treasury[move.power] < BUILD_COST) {\n        throw new InvalidMove(\"your power cannot afford an army\");\n      }\n      var built = cloneState(state);\n      built.treasury[move.power] -= BUILD_COST;\n      if (built.owner[home] === -1) {\n        built.owner[home] = move.power;\n        built.count[home] = 1;\n      } else {\n        built.count[home] += 1;\n      }\n      return advance(built, ctx);\n    }\n\n    if (move.action === \"tax\") {\n      if (hasExtraKeys(move, [\"action\", \"power\"]) || !isIntIn(move.power, 0, POWERS - 1)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (controllerOf(state, move.power) !== seat) {\n        throw new InvalidMove(\"you do not control that power\");\n      }\n      var taxed = cloneState(state);\n      taxed.treasury[move.power] += TAX_PER_REGION * regionsOf(state, move.power);\n      return advance(taxed, ctx);\n    }\n\n    if (move.action === \"pass\") {\n      if (hasExtraKeys(move, [\"action\"])) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      return advance(cloneState(state), ctx);\n    }\n\n    throw new InvalidMove(\"send a valid move\");\n  },\n\n  computerMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    var controlled = [];\n    for (var p = 0; p < POWERS; p++) {\n      if (controllerOf(state, p) === seat) controlled.push(p);\n    }\n    if (controlled.length > 0) {\n      var power = controlled[0];\n      // Tax when the power already holds at least two regions.\n      if (regionsOf(state, power) >= 2) return { action: \"tax\", power: power };\n      var home = HOME[power];\n      if (state.treasury[power] >= BUILD_COST &&\n          (state.owner[home] === -1 || state.owner[home] === power)) {\n        return { action: \"build\", power: power };\n      }\n      for (var f = 0; f < REGIONS; f++) {\n        if (state.owner[f] !== power || state.count[f] <= 0) continue;\n        for (var k = 0; k < ADJ[f].length; k++) {\n          var to = ADJ[f][k];\n          if (state.owner[to] === -1 || state.owner[to] === power) {\n            return { action: \"move\", power: power, from: f, to: to };\n          }\n        }\n      }\n      return { action: \"tax\", power: power };\n    }\n    // No controlled power: buy the cheapest bond of the power holding\n    // the most regions that the player can afford; else pass.\n    var best = null;\n    var bestRegions = -1;\n    var bestPrice = Infinity;\n    for (var q = 0; q < POWERS; q++) {\n      var regs = regionsOf(state, q);\n      for (var b = 0; b < 4; b++) {\n        if (bondOwner(state, q, b) !== -1) continue;\n        var price = BOND_VALUES[b];\n        if (state.cash[seat] < price) continue;\n        if (regs > bestRegions || (regs === bestRegions && price < bestPrice)) {\n          best = { action: \"buy\", power: q, bond: b };\n          bestRegions = regs;\n          bestPrice = price;\n        }\n      }\n    }\n    if (best !== null) return best;\n    return { action: \"pass\" };\n  },\n\n  randomMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    var options = legalMoves(state, seat);\n    return options[Math.floor(ctx.random() * options.length)];\n  },\n\n  // No hidden information in Imperial: every viewer sees the same view.\n  viewFor(state, playerId, ctx) {\n    return {\n      cash: state.cash.slice(),\n      bonds: state.bonds.map(function (row) {\n        return row.map(function (r) { return r.slice(); });\n      }),\n      treasury: state.treasury.slice(),\n      owner: state.owner.slice(),\n      count: state.count.slice(),\n      round: state.round,\n      seat: state.seat,\n      over: state.over,\n      winners: state.winners.slice(),\n      wealth: wealthOf(state),\n      controllers: controllersOf(state)\n    };\n  }\n};\n\n{\n  function available(state,seat){return legalMoves(state,seat);}\n  const viewFor=game.viewFor;\n  game.viewFor=function(state,id,ctx){\n    const view=viewFor.call(this,state,id,ctx);\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {...view,board_options:seat>=0&&(!state.over && seat===state.seat)?available(state,seat):[]};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\"use strict\";\n\n// Imperial for BuildPlay, 2-4 players. A heavily simplified investment\n// game after the classic Imperial board game (Mac Gerdts).\n//\n// Map: 8 regions.\n//   regions: 0 Vienna (Austria-Hungary home), 1 Paris (France home),\n//            2 Berlin (Germany home), 3 London (Britain home),\n//            4 Belgium, 5 Spain, 6 Italy, 7 Balkans (neutral).\n//   links:  0-2, 0-6, 0-7, 1-2, 1-4, 1-5, 1-3, 2-4, 2-7, 3-4, 4-5, 5-6, 6-7.\n// Powers (fixed): 0 Austria-Hungary, 1 France, 2 Germany, 3 Britain.\n// Each power starts with a treasury of $10 and one army in its home\n// region. Each player starts with $12 cash.\n// Bonds: each power issues four bonds worth $2, $4, $6 and $9; each\n// bond exists once. Buying a bond pays its value into that power's\n// treasury. A player controls a power when they hold more bond value\n// in it than any other player; ties go to the earliest seat. A power\n// with no bonds has no controller.\n//\n// Play: 4 rounds. In each round every player in seat order takes\n// exactly ONE action:\n//   buy  - buy an available bond of a power (pay its value from cash\n//          into that power's treasury).\n//   move - with a power you control, move one army to an adjacent\n//          region that is empty or holds your own armies.\n//   build - with a power you control, pay $3 from its treasury to\n//          place one army in its home region (only if the home region\n//          is empty or holds that power's armies).\n//   tax  - with a power you control, add $2 per region it occupies\n//          to its treasury.\n//   pass - take no action.\n// At the end of each round every bond pays interest from the bank:\n// $1 for a $2 bond, $2 for a $4 bond, $3 for a $6 bond, $4 for a $9\n// bond. The game ends after the 4th round. Richest player wins:\n// cash + bond values. Money left in a power's treasury does not\n// count. A tie splits the pot. All information is public; there are\n// no hidden hands.\n//\n// State: { cash: [n], bonds: [[[4] x 4] per seat] (0/1),\n//          treasury: [4], owner: [8] (-1 empty, else power),\n//          count: [8] (armies in the region), round: 1..4,\n//          seat: seat to move, over: bool, winners: [seats] }.\n\nvar REGIONS = 8;\nvar POWERS = 4;\nvar BOND_VALUES = [2, 4, 6, 9];\nvar BOND_INTEREST = [1, 2, 3, 4];\nvar HOME = [0, 1, 2, 3];\nvar ADJ = [\n  [2, 6, 7],\n  [2, 4, 5, 3],\n  [0, 1, 4, 7],\n  [1, 4],\n  [1, 2, 3, 5],\n  [1, 4, 6],\n  [0, 5, 7],\n  [0, 2, 6]\n];\nvar START_CASH = 12;\nvar START_TREASURY = 10;\nvar BUILD_COST = 3;\nvar TAX_PER_REGION = 2;\nvar ROUNDS = 4;\n\nfunction cloneState(state) {\n  return {\n    cash: state.cash.slice(),\n    bonds: state.bonds.map(function (row) {\n      return row.map(function (r) { return r.slice(); });\n    }),\n    treasury: state.treasury.slice(),\n    owner: state.owner.slice(),\n    count: state.count.slice(),\n    round: state.round,\n    seat: state.seat,\n    over: state.over,\n    winners: state.winners.slice()\n  };\n}\n\n// Total bond value a seat holds in a power.\nfunction bondValueOf(state, seat, power) {\n  var total = 0;\n  for (var b = 0; b < 4; b++) {\n    if (state.bonds[seat][power][b]) total += BOND_VALUES[b];\n  }\n  return total;\n}\n\n// Seat holding a bond certificate, or -1 when it is unowned.\nfunction bondOwner(state, power, bond) {\n  for (var s = 0; s < state.cash.length; s++) {\n    if (state.bonds[s][power][bond]) return s;\n  }\n  return -1;\n}\n\n// Seat controlling a power: most bond value, ties to the earliest\n// seat. -1 when nobody holds any bond in the power.\nfunction controllerOf(state, power) {\n  var best = 0;\n  var seat = -1;\n  for (var s = 0; s < state.cash.length; s++) {\n    var value = bondValueOf(state, s, power);\n    if (value > best) {\n      best = value;\n      seat = s;\n    }\n  }\n  return seat;\n}\n\nfunction controllersOf(state) {\n  var out = [];\n  for (var p = 0; p < POWERS; p++) out.push(controllerOf(state, p));\n  return out;\n}\n\n// Regions occupied by a power (at least one army there).\nfunction regionsOf(state, power) {\n  var n = 0;\n  for (var r = 0; r < REGIONS; r++) {\n    if (state.owner[r] === power) n++;\n  }\n  return n;\n}\n\n// Interest one seat earns from all their bonds in one round.\nfunction interestOf(bondsRow) {\n  var total = 0;\n  for (var p = 0; p < POWERS; p++) {\n    for (var b = 0; b < 4; b++) {\n      if (bondsRow[p][b]) total += BOND_INTEREST[b];\n    }\n  }\n  return total;\n}\n\nfunction wealthOf(state) {\n  var wealth = [];\n  for (var s = 0; s < state.cash.length; s++) {\n    var w = state.cash[s];\n    for (var p = 0; p < POWERS; p++) w += bondValueOf(state, s, p);\n    wealth.push(w);\n  }\n  return wealth;\n}\n\nfunction winnersOf(state) {\n  var wealth = wealthOf(state);\n  var best = -Infinity;\n  for (var i = 0; i < wealth.length; i++) {\n    if (wealth[i] > best) best = wealth[i];\n  }\n  var w = [];\n  for (var j = 0; j < wealth.length; j++) {\n    if (wealth[j] === best) w.push(j);\n  }\n  return w;\n}\n\nfunction endPayouts(state, ctx) {\n  var humans = ctx.players.filter(function (p) { return p.kind === \"human\"; });\n  if (humans.length === 0) return {};\n  var winners = winnersOf(state);\n  var humanWinners = [];\n  for (var i = 0; i < winners.length; i++) {\n    if (ctx.players[winners[i]] && ctx.players[winners[i]].kind === \"human\") {\n      humanWinners.push(ctx.players[winners[i]]);\n    }\n  }\n  var recipients = humanWinners.length > 0 ? humanWinners : humans;\n  var payouts = {};\n  for (var h = 0; h < humans.length; h++) payouts[humans[h].id] = 0;\n  var share = Math.floor(ctx.pot / recipients.length);\n  for (var r = 0; r < recipients.length; r++) {\n    payouts[recipients[r].id] =\n      share + (r < ctx.pot - share * recipients.length ? 1 : 0);\n  }\n  return payouts;\n}\n\n// Advance after the acting player's move: next seat in the round, or\n// pay interest and start the next round, or end the game after round 4.\nfunction advance(state, ctx) {\n  var n = ctx.players.length;\n  if (state.seat + 1 < n) {\n    var next = cloneState(state);\n    next.seat = state.seat + 1;\n    return { state: next, turn: [ctx.players[next.seat].id] };\n  }\n  var cash = state.cash.slice();\n  for (var s = 0; s < n; s++) cash[s] += interestOf(state.bonds[s]);\n  if (state.round >= ROUNDS) {\n    var end = cloneState(state);\n    end.cash = cash;\n    end.over = true;\n    end.winners = winnersOf(end);\n    return { state: end, turn: null, payouts: endPayouts(end, ctx) };\n  }\n  var nextRound = cloneState(state);\n  nextRound.cash = cash;\n  nextRound.round = state.round + 1;\n  nextRound.seat = 0;\n  return { state: nextRound, turn: [ctx.players[0].id] };\n}\n\nfunction hasExtraKeys(move, allowed) {\n  for (var key in move) {\n    if (allowed.indexOf(key) === -1) return true;\n  }\n  return false;\n}\n\nfunction isIntIn(value, lo, hi) {\n  return Number.isInteger(value) && value >= lo && value <= hi;\n}\n\n// Every legal move for a seat (pass is always available).\nfunction legalMoves(state, seat) {\n  var moves = [];\n  var cash = state.cash[seat];\n  for (var p = 0; p < POWERS; p++) {\n    for (var b = 0; b < 4; b++) {\n      if (bondOwner(state, p, b) === -1 && cash >= BOND_VALUES[b]) {\n        moves.push({ action: \"buy\", power: p, bond: b });\n      }\n    }\n  }\n  for (var q = 0; q < POWERS; q++) {\n    if (controllerOf(state, q) !== seat) continue;\n    for (var f = 0; f < REGIONS; f++) {\n      if (state.owner[f] !== q || state.count[f] <= 0) continue;\n      for (var k = 0; k < ADJ[f].length; k++) {\n        var to = ADJ[f][k];\n        if (state.owner[to] === -1 || state.owner[to] === q) {\n          moves.push({ action: \"move\", power: q, from: f, to: to });\n        }\n      }\n    }\n    var home = HOME[q];\n    if (state.treasury[q] >= BUILD_COST &&\n        (state.owner[home] === -1 || state.owner[home] === q)) {\n      moves.push({ action: \"build\", power: q });\n    }\n    moves.push({ action: \"tax\", power: q });\n  }\n  moves.push({ action: \"pass\" });\n  return moves;\n}\n\nconst game = {\n  newMatch(ctx) {\n    var n = ctx.players.length;\n    var cash = [];\n    var bonds = [];\n    for (var s = 0; s < n; s++) {\n      cash.push(START_CASH);\n      bonds.push([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]]);\n    }\n    return {\n      state: {\n        cash: cash,\n        bonds: bonds,\n        treasury: [START_TREASURY, START_TREASURY, START_TREASURY, START_TREASURY],\n        owner: [0, 1, 2, 3, -1, -1, -1, -1],\n        count: [1, 1, 1, 1, 0, 0, 0, 0],\n        round: 1,\n        seat: 0,\n        over: false,\n        winners: []\n      },\n      turn: [ctx.players[0].id]\n    };\n  },\n\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    if (!move || typeof move !== \"object\" || typeof move.action !== \"string\") {\n      throw new InvalidMove(\"send a valid move\");\n    }\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    if (seat === -1) throw new InvalidMove(\"you are not in this match\");\n    if (seat !== state.seat) throw new InvalidMove(\"that move is not allowed\");\n\n    if (move.action === \"buy\") {\n      if (hasExtraKeys(move, [\"action\", \"power\", \"bond\"]) ||\n          !isIntIn(move.power, 0, POWERS - 1) || !isIntIn(move.bond, 0, 3)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (bondOwner(state, move.power, move.bond) !== -1) {\n        throw new InvalidMove(\"that bond is not available\");\n      }\n      var price = BOND_VALUES[move.bond];\n      if (state.cash[seat] < price) throw new InvalidMove(\"you cannot afford that bond\");\n      var bought = cloneState(state);\n      bought.cash[seat] -= price;\n      bought.bonds[seat][move.power][move.bond] = 1;\n      bought.treasury[move.power] += price;\n      return advance(bought, ctx);\n    }\n\n    if (move.action === \"move\") {\n      if (hasExtraKeys(move, [\"action\", \"power\", \"from\", \"to\"]) ||\n          !isIntIn(move.power, 0, POWERS - 1) ||\n          !isIntIn(move.from, 0, REGIONS - 1) || !isIntIn(move.to, 0, REGIONS - 1)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (controllerOf(state, move.power) !== seat) {\n        throw new InvalidMove(\"you do not control that power\");\n      }\n      if (state.owner[move.from] !== move.power || state.count[move.from] <= 0) {\n        throw new InvalidMove(\"there is no army of that power there\");\n      }\n      if (ADJ[move.from].indexOf(move.to) === -1) {\n        throw new InvalidMove(\"those regions are not adjacent\");\n      }\n      if (state.owner[move.to] !== -1 && state.owner[move.to] !== move.power) {\n        throw new InvalidMove(\"that region is occupied by another power\");\n      }\n      var moved = cloneState(state);\n      moved.count[move.from] -= 1;\n      if (moved.count[move.from] === 0) moved.owner[move.from] = -1;\n      if (moved.owner[move.to] === -1) {\n        moved.owner[move.to] = move.power;\n        moved.count[move.to] = 1;\n      } else {\n        moved.count[move.to] += 1;\n      }\n      return advance(moved, ctx);\n    }\n\n    if (move.action === \"build\") {\n      if (hasExtraKeys(move, [\"action\", \"power\"]) || !isIntIn(move.power, 0, POWERS - 1)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (controllerOf(state, move.power) !== seat) {\n        throw new InvalidMove(\"you do not control that power\");\n      }\n      var home = HOME[move.power];\n      if (state.owner[home] !== -1 && state.owner[home] !== move.power) {\n        throw new InvalidMove(\"your home region is occupied by another power\");\n      }\n      if (state.treasury[move.power] < BUILD_COST) {\n        throw new InvalidMove(\"your power cannot afford an army\");\n      }\n      var built = cloneState(state);\n      built.treasury[move.power] -= BUILD_COST;\n      if (built.owner[home] === -1) {\n        built.owner[home] = move.power;\n        built.count[home] = 1;\n      } else {\n        built.count[home] += 1;\n      }\n      return advance(built, ctx);\n    }\n\n    if (move.action === \"tax\") {\n      if (hasExtraKeys(move, [\"action\", \"power\"]) || !isIntIn(move.power, 0, POWERS - 1)) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      if (controllerOf(state, move.power) !== seat) {\n        throw new InvalidMove(\"you do not control that power\");\n      }\n      var taxed = cloneState(state);\n      taxed.treasury[move.power] += TAX_PER_REGION * regionsOf(state, move.power);\n      return advance(taxed, ctx);\n    }\n\n    if (move.action === \"pass\") {\n      if (hasExtraKeys(move, [\"action\"])) {\n        throw new InvalidMove(\"send a valid move\");\n      }\n      return advance(cloneState(state), ctx);\n    }\n\n    throw new InvalidMove(\"send a valid move\");\n  },\n\n  computerMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    // Bonds earn interest and keep their face value in the final score.\n    // Military actions change only board positions or national treasuries.\n    var best = { action: \"pass\" };\n    for (var move of legalMoves(state, seat)) {\n      if (move.action === \"buy\" && (best.action === \"pass\" ||\n          BOND_INTEREST[move.bond] > BOND_INTEREST[best.bond])) {\n        best = move;\n      }\n    }\n    return best;\n  },\n\n  randomMove(state, playerId, ctx) {\n    var seat = ctx.players.findIndex(function (p) { return p.id === playerId; });\n    var options = legalMoves(state, seat);\n    return options[Math.floor(ctx.random() * options.length)];\n  },\n\n  // No hidden information in Imperial: every viewer sees the same view.\n  viewFor(state, playerId, ctx) {\n    return {\n      cash: state.cash.slice(),\n      bonds: state.bonds.map(function (row) {\n        return row.map(function (r) { return r.slice(); });\n      }),\n      treasury: state.treasury.slice(),\n      owner: state.owner.slice(),\n      count: state.count.slice(),\n      round: state.round,\n      seat: state.seat,\n      over: state.over,\n      winners: state.winners.slice(),\n      ...(state.last_move ? { last_move: state.last_move } : {}),\n      wealth: wealthOf(state),\n      controllers: controllersOf(state)\n    };\n  }\n};\n\n{\n  function available(state,seat){return legalMoves(state,seat);}\n  const viewFor=game.viewFor;\n  game.viewFor=function(state,id,ctx){\n    const view=viewFor.call(this,state,id,ctx);\n    const seat=ctx.players.findIndex(p=>p.id===id);\n    return {...view,board_options:seat>=0&&(!state.over && seat===state.seat)?available(state,seat):[]};\n  };\n}\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(winnersOf(state));\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    result.state.last_move = { seat: state.seat, move: { ...move } };\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "إمبريال",
       "short_description": "استثمر في القوى الأوروبية، وسيطر على حكوماتها، وابنِ الجيوش وحصّل الضرائب لتكسب الأكثر من سنداتك.",
-      "game_logic_rules": "تُلعب إمبريال مع لاعبين إلى 4 لاعبين على خريطة من 8 مناطق: فيينا وباريس وبرلين ولندن هي المناطق الأم للنمسا-المجر وفرنسا وألمانيا وبريطانيا؛ وبلجيكا وإسبانيا وإيطاليا والبلقان محايدة. تبدأ كل قوة بخزينة قدرها 10 دولارات وجيش واحد في منطقتها الأم. يبدأ كل لاعب بـ 12 دولارًا. تصدر كل قوة أربعة سندات بقيم 2 و4 و6 و9 دولارات؛ ويوجد كل سند مرة واحدة فقط. في دورك نفّذ إجراءً واحدًا بالضبط: اشترِ سندًا متاحًا بدفع قيمته إلى خزينة تلك القوة، أو تصرّف مع قوة تسيطر عليها بنقل جيش إلى منطقة مجاورة فارغة أو صديقة، أو تجنيد جيش في المنطقة الأم للقوة مقابل 3 دولارات من خزينتها، أو تحصيل دولارين عن كل منطقة تحتلها القوة لخزينتها. تسيطر على قوة عندما تملك قيمة سندات فيها أكثر من أي لاعب آخر؛ ويُحسم التعادل لصالح المقعد الأقدم. القوة التي لا سندات لها ليس لها مسيطر. في نهاية كل جولة يدفع كل سند فائدة من البنك: دولار واحد لسند دولارين، ودولاران لسند 4 دولارات، و3 دولارات لسند 6 دولارات، و4 دولارات لسند 9 دولارات. تنتهي اللعبة بعد 4 جولات. يفوز أغنى لاعب: النقد زائد قيمة السندات. المال المتبقي في خزينة قوة لا يُحتسب.",
-      "game_ui_rules": "خريطة من 8 مناطق مع روابط بينها. المس منطقة فيها أحد جيوش قوة تسيطر عليها، ثم المس منطقة مجاورة لنقله. الأزرار تشتري السندات وتجنّد الجيوش وتحصّل الضرائب مع القوى التي تسيطر عليها. تُظهر كل قوة خزينتها ومسيطرها والمناطق التي تحتلها. تُظهر لوحة النتائج نقد كل لاعب وسنداته وثروته.",
+      "game_logic_rules": "تُلعب إمبريال مع لاعبين إلى 4 لاعبين على خريطة من 8 مناطق: فيينا وباريس وبرلين ولندن هي المناطق الأم للنمسا-المجر وفرنسا وألمانيا وبريطانيا؛ وبلجيكا وإسبانيا وإيطاليا والبلقان محايدة. تبدأ كل قوة بخزينة قدرها 10 دولارات وجيش واحد في منطقتها الأم. يبدأ كل لاعب بـ 12 دولارًا. تصدر كل قوة أربعة سندات بقيم 2 و4 و6 و9 دولارات؛ ويوجد كل سند مرة واحدة فقط. في دورك نفّذ إجراءً واحدًا بالضبط: اشترِ سندًا متاحًا بدفع قيمته إلى خزينة تلك القوة، أو تصرّف مع قوة تسيطر عليها بنقل جيش إلى منطقة مجاورة فارغة أو صديقة، أو تجنيد جيش في المنطقة الأم للقوة مقابل 3 دولارات من خزينتها، أو تحصيل دولارين عن كل منطقة تحتلها القوة لخزينتها. تسيطر على قوة عندما تملك قيمة سندات فيها أكثر من أي لاعب آخر؛ ويُحسم التعادل لصالح المقعد الأقدم. القوة التي لا سندات لها ليس لها مسيطر. في نهاية كل جولة يدفع كل سند فائدة من البنك: دولار واحد لسند دولارين، ودولاران لسند 4 دولارات، و3 دولارات لسند 6 دولارات، و4 دولارات لسند 9 دولارات. تنتهي اللعبة بعد 4 جولات. يفوز أغنى لاعب: النقد زائد قيمة السندات. المال المتبقي في خزينة قوة لا يُحتسب. يجوز أيضًا تمرير الدور. يتعادل أصحاب أعلى ثروة إذا تساووا.",
+      "game_ui_rules": "اختر قوة لرؤية سنداتها وخزينتها ومن يتحكم بها. يظهر بجانب كل سند سعره وفائدته لكل جولة. الأزرار المميزة متاحة. لتحريك جيش، المس منطقة مميزة ثم وجهة خضراء. يشمل إجمالي كل لاعب النقد وقيمة السندات.",
       "tutorial_strings": {
         "At the end of each round every bond pays interest. After 4 rounds the richest player wins.": "في نهاية كل جولة يدفع كل سند فائدة. بعد 4 جولات يفوز أغنى لاعب.",
         "Buy bonds in the four European powers. The player with the most bond value in a power controls it.": "اشترِ سندات القوى الأوروبية الأربع. اللاعب الذي يملك أكبر قيمة سندات في قوة ما يسيطر عليها.",
@@ -6773,14 +7034,31 @@
         "waiting_platform": "في انتظار المنصة…",
         "wealth_line": "{name}: {cash} دولارًا نقدًا، الثروة {wealth}",
         "wins": "{name} يفوز!",
-        "your_move": "دورك، {name}."
+        "your_move": "دورك، {name}.",
+        "account": "النقد {cash} · الإجمالي {wealth}",
+        "opening_hint": "اختر قوة ثم اشترِ سندًا.",
+        "source_hint": "اختر جيشًا مميزًا لتحريكه.",
+        "destination_hint": "{region}: اختر وجهة خضراء.",
+        "source_label": "اختر الجيش في {region}",
+        "destination_label": "انقل الجيش إلى {region}",
+        "market_heading": "{power} · السندات / الفائدة",
+        "uncontrolled": "بلا حاكم",
+        "market_open": "غير مباع",
+        "build_short": "بناء −$3",
+        "tax_short": "ضريبة +${value}",
+        "last_buy": "{name} اشترى سندًا بقيمة ${value} · {power}",
+        "last_move": "{name} نقل جيشًا · {from} ← {to}",
+        "last_build": "{name} بنى جيشًا · {power}",
+        "last_tax": "{name} جمع الضرائب · {power}",
+        "last_pass": "{name} مرّر دوره.",
+        "time_expired": "انتهى الوقت."
       }
     },
     "de": {
       "display_name": "Imperial",
       "short_description": "Investiert in die europäischen Mächte, kontrolliert ihre Regierungen, baut Armeen auf und erhebt Steuern, um mit euren Anleihen am meisten zu verdienen.",
-      "game_logic_rules": "Imperial wird mit 2 bis 4 Spielern auf einer Karte mit 8 Regionen gespielt: Wien, Paris, Berlin und London sind die Heimatregionen von Österreich-Ungarn, Frankreich, Deutschland und Großbritannien; Belgien, Spanien, Italien und der Balkan sind neutral. Jede Macht beginnt mit einer Schatzkammer von 10 $ und einer Armee in ihrer Heimatregion. Jeder Spieler beginnt mit 12 $. Jede Macht gibt vier Anleihen im Wert von 2 $, 4 $, 6 $ und 9 $ aus; jede Anleihe existiert nur einmal. In deinem Zug führst du genau eine Aktion aus: kaufe eine verfügbare Anleihe, indem du ihren Wert an die Schatzkammer dieser Macht zahlst, oder handle mit einer Macht, die du kontrollierst, indem du eine Armee in eine angrenzende leere oder verbündete Region bewegst, eine Armee in der Heimatregion der Macht für 3 $ aus ihrer Schatzkammer aufstellst oder 2 $ pro Region, die die Macht besetzt, für ihre Schatzkammer erhebst. Du kontrollierst eine Macht, wenn du mehr Anleihenwert in ihr hältst als jeder andere Spieler; bei Gleichstand gewinnt der früheste Sitz. Eine Macht ohne Anleihen hat keinen Kontrolleur. Am Ende jeder Runde zahlt jede Anleihe Zinsen von der Bank: 1 $ für eine 2-$-Anleihe, 2 $ für eine 4-$-Anleihe, 3 $ für eine 6-$-Anleihe und 4 $ für eine 9-$-Anleihe. Das Spiel endet nach 4 Runden. Der reichste Spieler gewinnt: Bargeld plus Anleihenwert. Geld, das in der Schatzkammer einer Macht bleibt, zählt nicht.",
-      "game_ui_rules": "Eine Karte mit 8 Regionen und Verbindungen zwischen ihnen. Tippe auf eine Region mit einer deiner Armeen einer Macht, die du kontrollierst, und dann auf eine angrenzende Region, um sie zu bewegen. Die Knöpfe kaufen Anleihen, stellen Armeen auf und erheben Steuern mit den Mächten, die du kontrollierst. Jede Macht zeigt ihre Schatzkammer, ihren Kontrolleur und ihre besetzten Regionen. Die Punktetafel zeigt Bargeld, Anleihen und Vermögen jedes Spielers.",
+      "game_logic_rules": "Imperial wird mit 2 bis 4 Spielern auf einer Karte mit 8 Regionen gespielt: Wien, Paris, Berlin und London sind die Heimatregionen von Österreich-Ungarn, Frankreich, Deutschland und Großbritannien; Belgien, Spanien, Italien und der Balkan sind neutral. Jede Macht beginnt mit einer Schatzkammer von 10 $ und einer Armee in ihrer Heimatregion. Jeder Spieler beginnt mit 12 $. Jede Macht gibt vier Anleihen im Wert von 2 $, 4 $, 6 $ und 9 $ aus; jede Anleihe existiert nur einmal. In deinem Zug führst du genau eine Aktion aus: kaufe eine verfügbare Anleihe, indem du ihren Wert an die Schatzkammer dieser Macht zahlst, oder handle mit einer Macht, die du kontrollierst, indem du eine Armee in eine angrenzende leere oder verbündete Region bewegst, eine Armee in der Heimatregion der Macht für 3 $ aus ihrer Schatzkammer aufstellst oder 2 $ pro Region, die die Macht besetzt, für ihre Schatzkammer erhebst. Du kontrollierst eine Macht, wenn du mehr Anleihenwert in ihr hältst als jeder andere Spieler; bei Gleichstand gewinnt der früheste Sitz. Eine Macht ohne Anleihen hat keinen Kontrolleur. Am Ende jeder Runde zahlt jede Anleihe Zinsen von der Bank: 1 $ für eine 2-$-Anleihe, 2 $ für eine 4-$-Anleihe, 3 $ für eine 6-$-Anleihe und 4 $ für eine 9-$-Anleihe. Das Spiel endet nach 4 Runden. Der reichste Spieler gewinnt: Bargeld plus Anleihenwert. Geld, das in der Schatzkammer einer Macht bleibt, zählt nicht. Passen ist ebenfalls erlaubt. Bei gleichem Höchstvermögen endet die Partie unentschieden.",
+      "game_ui_rules": "Wähle eine Macht, um ihre Anleihen, Staatskasse und Regierung zu sehen. Jede Anleihe zeigt Preis und Zinsen pro Runde. Markierte Schaltflächen sind verfügbar. Tippe zum Ziehen auf eine markierte Region und dann auf ein grünes Ziel. Das Gesamtvermögen enthält Bargeld und Anleihewerte.",
       "tutorial_strings": {
         "At the end of each round every bond pays interest. After 4 rounds the richest player wins.": "Am Ende jeder Runde zahlt jede Anleihe Zinsen. Nach 4 Runden gewinnt der reichste Spieler.",
         "Buy bonds in the four European powers. The player with the most bond value in a power controls it.": "Kauft Anleihen der vier europäischen Mächte. Der Spieler mit dem höchsten Anleihenwert einer Macht kontrolliert sie.",
@@ -6840,14 +7118,31 @@
         "waiting_platform": "Warten auf die Plattform…",
         "wealth_line": "{name}: {cash} $ Bargeld, Vermögen {wealth}",
         "wins": "{name} gewinnt!",
-        "your_move": "Du bist am Zug, {name}."
+        "your_move": "Du bist am Zug, {name}.",
+        "account": "Bar {cash} · Gesamt {wealth}",
+        "opening_hint": "Wähle eine Macht und kaufe eine Anleihe.",
+        "source_hint": "Wähle eine markierte Armee zum Ziehen.",
+        "destination_hint": "{region}: Wähle ein grünes Ziel.",
+        "source_label": "Armee in {region} wählen",
+        "destination_label": "Armee nach {region} ziehen",
+        "market_heading": "{power} · Anleihen / Zinsen",
+        "uncontrolled": "Keine Regierung",
+        "market_open": "Ungenutzt",
+        "build_short": "Bauen −$3",
+        "tax_short": "Steuer +${value}",
+        "last_buy": "{name} kaufte Anleihe ${value} · {power}",
+        "last_move": "{name} zog eine Armee · {from} → {to}",
+        "last_build": "{name} baute eine Armee · {power}",
+        "last_tax": "{name} erhob Steuern · {power}",
+        "last_pass": "{name} hat gepasst.",
+        "time_expired": "Zeit abgelaufen."
       }
     },
     "es": {
       "display_name": "Imperial",
       "short_description": "Invierte en las potencias europeas, controla sus gobiernos, construye ejércitos y cobra impuestos para ganar más con tus bonos.",
-      "game_logic_rules": "Imperial se juega con 2 a 4 jugadores en un mapa de 8 regiones: Viena, París, Berlín y Londres son las regiones natales de Austria-Hungría, Francia, Alemania y Gran Bretaña; Bélgica, España, Italia y los Balcanes son neutrales. Cada potencia empieza con una tesorería de $10 y un ejército en su región natal. Cada jugador empieza con $12. Cada potencia emite cuatro bonos de $2, $4, $6 y $9; cada bono existe una sola vez. En tu turno realiza exactamente una acción: compra un bono disponible pagando su valor a la tesorería de esa potencia, o actúa con una potencia que controles moviendo un ejército a una región adyacente vacía o aliada, reclutando un ejército en la región natal de la potencia por $3 de su tesorería, o recaudando $2 por cada región que ocupe la potencia para su tesorería. Controlas una potencia cuando tienes más valor en bonos de ella que cualquier otro jugador; los empates se resuelven a favor del asiento más temprano. Una potencia sin bonos no tiene controlador. Al final de cada ronda cada bono paga intereses del banco: $1 por un bono de $2, $2 por un bono de $4, $3 por un bono de $6 y $4 por un bono de $9. El juego termina después de 4 rondas. Gana el jugador más rico: efectivo más el valor de los bonos. El dinero que queda en la tesorería de una potencia no cuenta.",
-      "game_ui_rules": "Un mapa de 8 regiones con enlaces entre ellas. Toca una región con uno de los ejércitos de una potencia que controles y luego toca una región adyacente para moverlo. Los botones compran bonos, reclutan ejércitos y recaudan impuestos con las potencias que controlas. Cada potencia muestra su tesorería, su controlador y sus regiones ocupadas. El marcador muestra el efectivo, los bonos y la riqueza de cada jugador.",
+      "game_logic_rules": "Imperial se juega con 2 a 4 jugadores en un mapa de 8 regiones: Viena, París, Berlín y Londres son las regiones natales de Austria-Hungría, Francia, Alemania y Gran Bretaña; Bélgica, España, Italia y los Balcanes son neutrales. Cada potencia empieza con una tesorería de $10 y un ejército en su región natal. Cada jugador empieza con $12. Cada potencia emite cuatro bonos de $2, $4, $6 y $9; cada bono existe una sola vez. En tu turno realiza exactamente una acción: compra un bono disponible pagando su valor a la tesorería de esa potencia, o actúa con una potencia que controles moviendo un ejército a una región adyacente vacía o aliada, reclutando un ejército en la región natal de la potencia por $3 de su tesorería, o recaudando $2 por cada región que ocupe la potencia para su tesorería. Controlas una potencia cuando tienes más valor en bonos de ella que cualquier otro jugador; los empates se resuelven a favor del asiento más temprano. Una potencia sin bonos no tiene controlador. Al final de cada ronda cada bono paga intereses del banco: $1 por un bono de $2, $2 por un bono de $4, $3 por un bono de $6 y $4 por un bono de $9. El juego termina después de 4 rondas. Gana el jugador más rico: efectivo más el valor de los bonos. El dinero que queda en la tesorería de una potencia no cuenta. También se puede pasar. Si varios jugadores igualan la mayor riqueza, hay empate.",
+      "game_ui_rules": "Elige una potencia para ver sus bonos, tesorería y quién la controla. Cada bono muestra su precio e interés por ronda. Los botones resaltados están disponibles. Para mover un ejército, toca una región resaltada y luego un destino verde. El total incluye efectivo y valor de los bonos.",
       "tutorial_strings": {
         "At the end of each round every bond pays interest. After 4 rounds the richest player wins.": "Al final de cada ronda cada bono paga intereses. Después de 4 rondas gana el jugador más rico.",
         "Buy bonds in the four European powers. The player with the most bond value in a power controls it.": "Compra bonos en las cuatro potencias europeas. El jugador con más valor en bonos de una potencia la controla.",
@@ -6907,14 +7202,31 @@
         "waiting_platform": "Esperando a la plataforma…",
         "wealth_line": "{name}: ${cash} en efectivo, riqueza ${wealth}",
         "wins": "¡{name} gana!",
-        "your_move": "Tu turno, {name}."
+        "your_move": "Tu turno, {name}.",
+        "account": "Efectivo {cash} · Total {wealth}",
+        "opening_hint": "Elige una potencia y compra un bono.",
+        "source_hint": "Elige un ejército resaltado para moverlo.",
+        "destination_hint": "{region}: elige un destino verde.",
+        "source_label": "Seleccionar ejército en {region}",
+        "destination_label": "Mover ejército a {region}",
+        "market_heading": "{power} · Bonos e interés",
+        "uncontrolled": "Sin gobierno",
+        "market_open": "Sin vender",
+        "build_short": "Crear −$3",
+        "tax_short": "Impuesto +${value}",
+        "last_buy": "{name} compró bono de ${value} · {power}",
+        "last_move": "{name} movió un ejército · {from} → {to}",
+        "last_build": "{name} creó un ejército · {power}",
+        "last_tax": "{name} cobró impuestos · {power}",
+        "last_pass": "{name} pasó.",
+        "time_expired": "Tiempo agotado."
       }
     },
     "fr": {
       "display_name": "Imperial",
       "short_description": "Investissez dans les puissances européennes, contrôlez leurs gouvernements, construisez des armées et levez des impôts pour gagner le plus avec vos obligations.",
-      "game_logic_rules": "Imperial se joue avec 2 à 4 joueurs sur une carte de 8 régions : Vienne, Paris, Berlin et Londres sont les régions d'origine de l'Autriche-Hongrie, de la France, de l'Allemagne et de la Grande-Bretagne ; la Belgique, l'Espagne, l'Italie et les Balkans sont neutres. Chaque puissance commence avec une trésorerie de 10 $ et une armée dans sa région d'origine. Chaque joueur commence avec 12 $. Chaque puissance émet quatre obligations de 2 $, 4 $, 6 $ et 9 $ ; chaque obligation existe en un seul exemplaire. À votre tour, effectuez exactement une action : achetez une obligation disponible en payant sa valeur à la trésorerie de cette puissance, ou agissez avec une puissance que vous contrôlez en déplaçant une armée vers une région adjacente vide ou alliée, en recrutant une armée dans la région d'origine de la puissance pour 3 $ de sa trésorerie, ou en levant 2 $ par région occupée par la puissance pour sa trésorerie. Vous contrôlez une puissance lorsque vous détenez plus de valeur d'obligations qu'aucun autre joueur ; les égalités reviennent au siège le plus ancien. Une puissance sans obligations n'a pas de contrôleur. À la fin de chaque tour, chaque obligation rapporte des intérêts de la banque : 1 $ pour une obligation de 2 $, 2 $ pour une obligation de 4 $, 3 $ pour une obligation de 6 $ et 4 $ pour une obligation de 9 $. La partie se termine après 4 tours. Le joueur le plus riche gagne : espèces plus valeur des obligations. L'argent restant dans la trésorerie d'une puissance ne compte pas.",
-      "game_ui_rules": "Une carte de 8 régions reliées entre elles. Touchez une région contenant une de vos armées d'une puissance que vous contrôlez, puis touchez une région adjacente pour la déplacer. Les boutons achètent des obligations, recrutent des armées et lèvent des impôts avec les puissances que vous contrôlez. Chaque puissance montre sa trésorerie, son contrôleur et ses régions occupées. Le tableau des scores montre les espèces, les obligations et la richesse de chaque joueur.",
+      "game_logic_rules": "Imperial se joue avec 2 à 4 joueurs sur une carte de 8 régions : Vienne, Paris, Berlin et Londres sont les régions d'origine de l'Autriche-Hongrie, de la France, de l'Allemagne et de la Grande-Bretagne ; la Belgique, l'Espagne, l'Italie et les Balkans sont neutres. Chaque puissance commence avec une trésorerie de 10 $ et une armée dans sa région d'origine. Chaque joueur commence avec 12 $. Chaque puissance émet quatre obligations de 2 $, 4 $, 6 $ et 9 $ ; chaque obligation existe en un seul exemplaire. À votre tour, effectuez exactement une action : achetez une obligation disponible en payant sa valeur à la trésorerie de cette puissance, ou agissez avec une puissance que vous contrôlez en déplaçant une armée vers une région adjacente vide ou alliée, en recrutant une armée dans la région d'origine de la puissance pour 3 $ de sa trésorerie, ou en levant 2 $ par région occupée par la puissance pour sa trésorerie. Vous contrôlez une puissance lorsque vous détenez plus de valeur d'obligations qu'aucun autre joueur ; les égalités reviennent au siège le plus ancien. Une puissance sans obligations n'a pas de contrôleur. À la fin de chaque tour, chaque obligation rapporte des intérêts de la banque : 1 $ pour une obligation de 2 $, 2 $ pour une obligation de 4 $, 3 $ pour une obligation de 6 $ et 4 $ pour une obligation de 9 $. La partie se termine après 4 tours. Le joueur le plus riche gagne : espèces plus valeur des obligations. L'argent restant dans la trésorerie d'une puissance ne compte pas. Il est aussi possible de passer. La partie est nulle si plusieurs joueurs partagent la plus grande fortune.",
+      "game_ui_rules": "Sélectionnez une puissance pour voir ses titres, son trésor et qui la contrôle. Chaque titre indique son prix et les intérêts par manche. Les boutons en surbrillance sont disponibles. Pour déplacer une armée, touchez une région en surbrillance, puis une destination verte. Le total inclut les liquidités et la valeur des titres.",
       "tutorial_strings": {
         "At the end of each round every bond pays interest. After 4 rounds the richest player wins.": "À la fin de chaque tour, chaque obligation rapporte des intérêts. Après 4 tours, le joueur le plus riche gagne.",
         "Buy bonds in the four European powers. The player with the most bond value in a power controls it.": "Achetez des obligations des quatre puissances européennes. Le joueur qui détient le plus de valeur d'obligations d'une puissance la contrôle.",
@@ -6974,14 +7286,31 @@
         "waiting_platform": "En attente de la plateforme…",
         "wealth_line": "{name} : {cash} $ en espèces, richesse {wealth}",
         "wins": "{name} gagne !",
-        "your_move": "À vous de jouer, {name}."
+        "your_move": "À vous de jouer, {name}.",
+        "account": "Liquidités {cash} · Total {wealth}",
+        "opening_hint": "Choisissez une puissance, puis achetez un titre.",
+        "source_hint": "Sélectionnez une armée en surbrillance.",
+        "destination_hint": "{region} : choisissez une destination verte.",
+        "source_label": "Sélectionner l’armée à {region}",
+        "destination_label": "Déplacer l’armée vers {region}",
+        "market_heading": "{power} · Titres et intérêts",
+        "uncontrolled": "Sans gouvernement",
+        "market_open": "Invendu",
+        "build_short": "Recruter −$3",
+        "tax_short": "Impôt +${value}",
+        "last_buy": "{name} a acheté un titre à ${value} · {power}",
+        "last_move": "{name} a déplacé une armée · {from} → {to}",
+        "last_build": "{name} a recruté une armée · {power}",
+        "last_tax": "{name} a perçu des impôts · {power}",
+        "last_pass": "{name} a passé.",
+        "time_expired": "Temps écoulé."
       }
     },
     "hi": {
       "display_name": "इंपीरियल",
       "short_description": "यूरोपीय शक्तियों में निवेश करें, उनकी सरकारों को नियंत्रित करें, सेनाएँ बनाएँ और कर वसूलकर अपने बॉन्ड से सबसे ज़्यादा कमाएँ।",
-      "game_logic_rules": "इंपीरियल 8 क्षेत्रों वाले मानचित्र पर 2 से 4 खिलाड़ियों के साथ खेला जाता है: वियना, पेरिस, बर्लिन और लंदन क्रमशः ऑस्ट्रिया-हंगरी, फ़्रांस, जर्मनी और ब्रिटेन के गृह क्षेत्र हैं; बेल्जियम, स्पेन, इटली और बाल्कन तटस्थ हैं। प्रत्येक शक्ति $10 के खज़ाने और अपने गृह क्षेत्र में एक सेना के साथ शुरू करती है। प्रत्येक खिलाड़ी $12 के साथ शुरू करता है। प्रत्येक शक्ति $2, $4, $6 और $9 के चार बॉन्ड जारी करती है; प्रत्येक बॉन्ड केवल एक ही होता है। अपनी बारी में ठीक एक क्रिया करें: उपलब्ध बॉन्ड खरीदें और उसका मूल्य उस शक्ति के खज़ाने में भुगतान करें, या अपने नियंत्रण वाली शक्ति से कार्य करें — किसी सेना को किसी आसन्न खाली या मित्र क्षेत्र में ले जाएँ, शक्ति के खज़ाने से $3 देकर उसके गृह क्षेत्र में एक सेना बनाएँ, या शक्ति द्वारा कब्ज़ा किए गए प्रत्येक क्षेत्र पर $2 कर उसके खज़ाने में वसूलें। जब आपके पास किसी शक्ति में किसी भी अन्य खिलाड़ी से ज़्यादा बॉन्ड मूल्य हो, तो आप उसे नियंत्रित करते हैं; बराबरी पर सबसे पहले वाली सीट जीतती है। जिस शक्ति के कोई बॉन्ड नहीं हैं, उसका कोई नियंत्रक नहीं होता। हर राउंड के अंत में हर बॉन्ड पर बैंक से ब्याज मिलता है: $2 के बॉन्ड पर $1, $4 के बॉन्ड पर $2, $6 के बॉन्ड पर $3 और $9 के बॉन्ड पर $4। खेल 4 राउंड के बाद समाप्त होता है। सबसे अमीर खिलाड़ी जीतता है: नकद और बॉन्ड का मूल्य। शक्ति के खज़ाने में बचा पैसा नहीं गिना जाता।",
-      "game_ui_rules": "8 क्षेत्रों का मानचित्र, जिनके बीच संपर्क हैं। अपने नियंत्रण वाली शक्ति की किसी सेना वाले क्षेत्र पर टैप करें, फिर उसे ले जाने के लिए किसी आसन्न क्षेत्र पर टैप करें। बटन बॉन्ड खरीदते हैं, सेनाएँ बनाते हैं और आपके नियंत्रण वाली शक्तियों से कर वसूलते हैं। प्रत्येक शक्ति अपना खज़ाना, नियंत्रक और कब्ज़ा किए गए क्षेत्र दिखाती है। स्कोरबोर्ड हर खिलाड़ी का नकद, बॉन्ड और संपत्ति दिखाता है।",
+      "game_logic_rules": "इंपीरियल 8 क्षेत्रों वाले मानचित्र पर 2 से 4 खिलाड़ियों के साथ खेला जाता है: वियना, पेरिस, बर्लिन और लंदन क्रमशः ऑस्ट्रिया-हंगरी, फ़्रांस, जर्मनी और ब्रिटेन के गृह क्षेत्र हैं; बेल्जियम, स्पेन, इटली और बाल्कन तटस्थ हैं। प्रत्येक शक्ति $10 के खज़ाने और अपने गृह क्षेत्र में एक सेना के साथ शुरू करती है। प्रत्येक खिलाड़ी $12 के साथ शुरू करता है। प्रत्येक शक्ति $2, $4, $6 और $9 के चार बॉन्ड जारी करती है; प्रत्येक बॉन्ड केवल एक ही होता है। अपनी बारी में ठीक एक क्रिया करें: उपलब्ध बॉन्ड खरीदें और उसका मूल्य उस शक्ति के खज़ाने में भुगतान करें, या अपने नियंत्रण वाली शक्ति से कार्य करें — किसी सेना को किसी आसन्न खाली या मित्र क्षेत्र में ले जाएँ, शक्ति के खज़ाने से $3 देकर उसके गृह क्षेत्र में एक सेना बनाएँ, या शक्ति द्वारा कब्ज़ा किए गए प्रत्येक क्षेत्र पर $2 कर उसके खज़ाने में वसूलें। जब आपके पास किसी शक्ति में किसी भी अन्य खिलाड़ी से ज़्यादा बॉन्ड मूल्य हो, तो आप उसे नियंत्रित करते हैं; बराबरी पर सबसे पहले वाली सीट जीतती है। जिस शक्ति के कोई बॉन्ड नहीं हैं, उसका कोई नियंत्रक नहीं होता। हर राउंड के अंत में हर बॉन्ड पर बैंक से ब्याज मिलता है: $2 के बॉन्ड पर $1, $4 के बॉन्ड पर $2, $6 के बॉन्ड पर $3 और $9 के बॉन्ड पर $4। खेल 4 राउंड के बाद समाप्त होता है। सबसे अमीर खिलाड़ी जीतता है: नकद और बॉन्ड का मूल्य। शक्ति के खज़ाने में बचा पैसा नहीं गिना जाता। आप बारी छोड़ भी सकते हैं। सबसे अधिक संपत्ति बराबर होने पर खेल बराबरी पर समाप्त होता है।",
+      "game_ui_rules": "किसी शक्ति के बॉन्ड, खजाने और नियंत्रक को देखने के लिए उसे चुनें। हर बॉन्ड पर उसकी कीमत और प्रति दौर का ब्याज लिखा है। चिह्नित बटन उपलब्ध हैं। सेना चलाने के लिए चिह्नित क्षेत्र और फिर हरा गंतव्य चुनें। हर खिलाड़ी के कुल में नकद और बॉन्ड का मूल्य शामिल है।",
       "tutorial_strings": {
         "At the end of each round every bond pays interest. After 4 rounds the richest player wins.": "हर राउंड के अंत में हर बॉन्ड पर ब्याज मिलता है। 4 राउंड के बाद सबसे अमीर खिलाड़ी जीतता है।",
         "Buy bonds in the four European powers. The player with the most bond value in a power controls it.": "चार यूरोपीय शक्तियों में बॉन्ड खरीदें। किसी शक्ति में सबसे ज़्यादा बॉन्ड मूल्य रखने वाला खिलाड़ी उसे नियंत्रित करता है।",
@@ -7041,14 +7370,31 @@
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा हो रही है…",
         "wealth_line": "{name}: {cash} डॉलर नकद, संपत्ति {wealth}",
         "wins": "{name} जीत गया!",
-        "your_move": "आपकी बारी है, {name}।"
+        "your_move": "आपकी बारी है, {name}।",
+        "account": "नकद {cash} · कुल {wealth}",
+        "opening_hint": "एक शक्ति चुनें, फिर बॉन्ड खरीदें।",
+        "source_hint": "चलाने के लिए चिह्नित सेना चुनें।",
+        "destination_hint": "{region}: हरा गंतव्य चुनें।",
+        "source_label": "{region} की सेना चुनें",
+        "destination_label": "सेना को {region} भेजें",
+        "market_heading": "{power} · बॉन्ड और ब्याज",
+        "uncontrolled": "कोई नियंत्रक नहीं",
+        "market_open": "बिक्री शेष",
+        "build_short": "बनाएँ −$3",
+        "tax_short": "कर +${value}",
+        "last_buy": "{name} ने ${value} का बॉन्ड लिया · {power}",
+        "last_move": "{name} ने सेना चलाई · {from} → {to}",
+        "last_build": "{name} ने सेना बनाई · {power}",
+        "last_tax": "{name} ने कर वसूला · {power}",
+        "last_pass": "{name} ने बारी छोड़ी।",
+        "time_expired": "समय समाप्त।"
       }
     },
     "pt": {
       "display_name": "Imperial",
       "short_description": "Invista nas potências europeias, controle seus governos, construa exércitos e cobre impostos para ganhar mais com seus títulos.",
-      "game_logic_rules": "Imperial é jogado com 2 a 4 jogadores em um mapa de 8 regiões: Viena, Paris, Berlim e Londres são as regiões natais da Áustria-Hungria, França, Alemanha e Grã-Bretanha; Bélgica, Espanha, Itália e os Bálcãs são neutros. Cada potência começa com um tesouro de $10 e um exército em sua região natal. Cada jogador começa com $12. Cada potência emite quatro títulos de $2, $4, $6 e $9; cada título existe uma única vez. No seu turno, realize exatamente uma ação: compre um título disponível pagando seu valor ao tesouro dessa potência, ou aja com uma potência que você controla movendo um exército para uma região adjacente vazia ou aliada, recrutando um exército na região natal da potência por $3 do seu tesouro, ou cobrando $2 por cada região que a potência ocupa para o seu tesouro. Você controla uma potência quando detém mais valor em títulos dela do que qualquer outro jogador; empates vão para o assento mais antigo. Uma potência sem títulos não tem controlador. Ao final de cada rodada, cada título paga juros do banco: $1 por um título de $2, $2 por um título de $4, $3 por um título de $6 e $4 por um título de $9. O jogo termina após 4 rodadas. Vence o jogador mais rico: dinheiro mais o valor dos títulos. O dinheiro que fica no tesouro de uma potência não conta.",
-      "game_ui_rules": "Um mapa de 8 regiões com ligações entre elas. Toque em uma região com um dos seus exércitos de uma potência que você controla e depois toque em uma região adjacente para movê-lo. Os botões compram títulos, recrutam exércitos e cobram impostos com as potências que você controla. Cada potência mostra seu tesouro, seu controlador e suas regiões ocupadas. O placar mostra o dinheiro, os títulos e a riqueza de cada jogador.",
+      "game_logic_rules": "Imperial é jogado com 2 a 4 jogadores em um mapa de 8 regiões: Viena, Paris, Berlim e Londres são as regiões natais da Áustria-Hungria, França, Alemanha e Grã-Bretanha; Bélgica, Espanha, Itália e os Bálcãs são neutros. Cada potência começa com um tesouro de $10 e um exército em sua região natal. Cada jogador começa com $12. Cada potência emite quatro títulos de $2, $4, $6 e $9; cada título existe uma única vez. No seu turno, realize exatamente uma ação: compre um título disponível pagando seu valor ao tesouro dessa potência, ou aja com uma potência que você controla movendo um exército para uma região adjacente vazia ou aliada, recrutando um exército na região natal da potência por $3 do seu tesouro, ou cobrando $2 por cada região que a potência ocupa para o seu tesouro. Você controla uma potência quando detém mais valor em títulos dela do que qualquer outro jogador; empates vão para o assento mais antigo. Uma potência sem títulos não tem controlador. Ao final de cada rodada, cada título paga juros do banco: $1 por um título de $2, $2 por um título de $4, $3 por um título de $6 e $4 por um título de $9. O jogo termina após 4 rodadas. Vence o jogador mais rico: dinheiro mais o valor dos títulos. O dinheiro que fica no tesouro de uma potência não conta. Também é possível passar. Se dois ou mais jogadores tiverem a maior riqueza, há empate.",
+      "game_ui_rules": "Selecione uma potência para ver títulos, tesouro e quem a controla. Cada título mostra preço e juros por rodada. Os botões realçados estão disponíveis. Para mover um exército, toque em uma região realçada e depois em um destino verde. O total inclui dinheiro e valor dos títulos.",
       "tutorial_strings": {
         "At the end of each round every bond pays interest. After 4 rounds the richest player wins.": "Ao final de cada rodada, cada título paga juros. Após 4 rodadas, vence o jogador mais rico.",
         "Buy bonds in the four European powers. The player with the most bond value in a power controls it.": "Compre títulos das quatro potências europeias. O jogador com mais valor em títulos de uma potência a controla.",
@@ -7108,14 +7454,31 @@
         "waiting_platform": "Aguardando a plataforma…",
         "wealth_line": "{name}: ${cash} em dinheiro, riqueza ${wealth}",
         "wins": "{name} vence!",
-        "your_move": "Sua vez, {name}."
+        "your_move": "Sua vez, {name}.",
+        "account": "Dinheiro {cash} · Total {wealth}",
+        "opening_hint": "Escolha uma potência e compre um título.",
+        "source_hint": "Selecione um exército realçado para movê-lo.",
+        "destination_hint": "{region}: escolha um destino verde.",
+        "source_label": "Selecionar exército em {region}",
+        "destination_label": "Mover exército para {region}",
+        "market_heading": "{power} · Títulos e juros",
+        "uncontrolled": "Sem governo",
+        "market_open": "À venda",
+        "build_short": "Criar −$3",
+        "tax_short": "Imposto +${value}",
+        "last_buy": "{name} comprou título de ${value} · {power}",
+        "last_move": "{name} moveu um exército · {from} → {to}",
+        "last_build": "{name} criou um exército · {power}",
+        "last_tax": "{name} cobrou impostos · {power}",
+        "last_pass": "{name} passou.",
+        "time_expired": "Tempo esgotado."
       }
     },
     "zh": {
       "display_name": "帝国",
       "short_description": "投资欧洲强国，控制其政府，组建军队并征税，凭借债券赚取最多财富。",
-      "game_logic_rules": "帝国在 8 个区域的地图上进行，2 至 4 名玩家参加：维也纳、巴黎、柏林和伦敦分别是奥匈帝国、法国、德国和英国的本土区域；比利时、西班牙、意大利和巴尔干为中立区域。每个强国开始时拥有 10 美元国库和一支位于本土区域的军队。每名玩家开始时拥有 12 美元。每个强国发行四支债券，面值分别为 2、4、6 和 9 美元；每支债券仅存在一支。轮到你时，恰好执行一个行动：购买一支可用的债券，将其面值支付给该强国的国库；或使用你控制的强国行动：将一支军队移动到相邻的空区域或友方区域、花费该强国国库的 3 美元在其本土区域组建一支军队，或按该强国占领的每个区域征收 2 美元进入其国库。当你持有某一强国的债券价值超过任何其他玩家时，你控制该强国；平局时由座位较早者控制。没有任何债券的强国没有控制者。每轮结束时，每支债券由银行支付利息：2 美元债券支付 1 美元，4 美元债券支付 2 美元，6 美元债券支付 3 美元，9 美元债券支付 4 美元。游戏在 4 轮后结束。最富有的玩家获胜：现金加债券价值。留在强国国库中的钱不计入。",
-      "game_ui_rules": "一张 8 个区域的地图，区域之间有连线。点击你控制的强国军队所在的区域，再点击相邻区域进行移动。按钮用于购买债券、组建军队和用你控制的强国征税。每个强国显示其国库、控制者和占领区域。记分板显示每位玩家的现金、债券和财富。",
+      "game_logic_rules": "帝国在 8 个区域的地图上进行，2 至 4 名玩家参加：维也纳、巴黎、柏林和伦敦分别是奥匈帝国、法国、德国和英国的本土区域；比利时、西班牙、意大利和巴尔干为中立区域。每个强国开始时拥有 10 美元国库和一支位于本土区域的军队。每名玩家开始时拥有 12 美元。每个强国发行四支债券，面值分别为 2、4、6 和 9 美元；每支债券仅存在一支。轮到你时，恰好执行一个行动：购买一支可用的债券，将其面值支付给该强国的国库；或使用你控制的强国行动：将一支军队移动到相邻的空区域或友方区域、花费该强国国库的 3 美元在其本土区域组建一支军队，或按该强国占领的每个区域征收 2 美元进入其国库。当你持有某一强国的债券价值超过任何其他玩家时，你控制该强国；平局时由座位较早者控制。没有任何债券的强国没有控制者。每轮结束时，每支债券由银行支付利息：2 美元债券支付 1 美元，4 美元债券支付 2 美元，6 美元债券支付 3 美元，9 美元债券支付 4 美元。游戏在 4 轮后结束。最富有的玩家获胜：现金加债券价值。留在强国国库中的钱不计入。 你也可以跳过回合。最高总资产相同则平局。",
+      "game_ui_rules": "选择强国即可查看其债券、国库和控制者。每张债券都显示价格和每轮利息。高亮按钮可用。移动军队时，先轻触高亮地区，再选择绿色目的地。总资产包括现金和债券价值。",
       "tutorial_strings": {
         "At the end of each round every bond pays interest. After 4 rounds the richest player wins.": "每轮结束时，每支债券支付利息。4 轮后，最富有的玩家获胜。",
         "Buy bonds in the four European powers. The player with the most bond value in a power controls it.": "购买四个欧洲强国的债券。在某一强国持有债券价值最多的玩家控制该强国。",
@@ -7175,7 +7538,24 @@
         "waiting_platform": "正在等待平台…",
         "wealth_line": "{name}：现金 {cash} 美元，财富 {wealth}",
         "wins": "{name}获胜！",
-        "your_move": "轮到你了，{name}。"
+        "your_move": "轮到你了，{name}。",
+        "account": "现金 {cash} · 总资产 {wealth}",
+        "opening_hint": "选择一个强国，再购买债券。",
+        "source_hint": "选择高亮的军队以移动。",
+        "destination_hint": "{region}：选择绿色目的地。",
+        "source_label": "选择{region}的军队",
+        "destination_label": "将军队移至{region}",
+        "market_heading": "{power} · 债券与利息",
+        "uncontrolled": "无人控制",
+        "market_open": "未售",
+        "build_short": "建军 −$3",
+        "tax_short": "征税 +${value}",
+        "last_buy": "{name} 购入 ${value} 债券 · {power}",
+        "last_move": "{name} 移动了军队 · {from} → {to}",
+        "last_build": "{name} 建造了军队 · {power}",
+        "last_tax": "{name} 征收了税款 · {power}",
+        "last_pass": "{name} 跳过了回合。",
+        "time_expired": "时间已到。"
       }
     }
   },
@@ -7184,8 +7564,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 680,
-      "height": 761
+      "width": 400,
+      "height": 637,
+      "camera_controls": true
     },
     "boards": [
       {
@@ -7193,262 +7574,134 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 680,
-        "height": 761,
-        "color": "#363e4b",
-        "line_color": "#363e4b"
+        "width": 400,
+        "height": 637,
+        "color": "#202e34",
+        "line_color": "#202e34"
       },
       {
         "id": "field",
         "kind": "zone",
-        "x": 13,
-        "y": 185,
-        "width": 654,
-        "height": 450,
-        "color": "#536471",
-        "line_color": "#a09079"
+        "x": 8,
+        "y": 178,
+        "width": 384,
+        "height": 188,
+        "color": "#303f43",
+        "line_color": "#80968e"
       }
     ],
     "piece_types": {
-      "town": {
+      "region": {
         "shape": "rect",
-        "width": 74,
-        "height": 57,
-        "color": "#b1a18a",
-        "font_size": 18,
-        "text_color": "#2c3544"
+        "width": 90,
+        "height": 38,
+        "color": "#465b5d",
+        "text_color": "#f6efdf",
+        "font_size": 15
       },
-      "town_hot": {
+      "source": {
         "shape": "rect",
-        "width": 76,
-        "height": 60,
-        "color": "#a6d3b8",
-        "font_size": 20,
-        "text_color": "#2c3544"
+        "width": 90,
+        "height": 38,
+        "color": "#efcc84",
+        "text_color": "#292515",
+        "font_size": 15
       },
-      "town_selected": {
+      "chosen": {
         "shape": "rect",
-        "width": 76,
-        "height": 60,
-        "color": "#e8c67d",
-        "font_size": 20,
-        "text_color": "#2c3544"
+        "width": 90,
+        "height": 38,
+        "color": "#ffe4a6",
+        "text_color": "#292515",
+        "font_size": 15
       },
-      "edge_hot": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#dfcb94",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "grass_light": {
-        "shape": "hex",
-        "width": 36,
-        "height": 36,
-        "color": "#9ba97a",
-        "font_size": 17,
-        "text_color": "#2c3544"
-      },
-      "grass_dark": {
-        "shape": "hex",
-        "width": 36,
-        "height": 36,
-        "color": "#83946e",
-        "font_size": 17,
-        "text_color": "#2c3544"
-      },
-      "ridge": {
-        "shape": "hex",
-        "width": 36,
-        "height": 36,
-        "color": "#c3a48c",
-        "font_size": 17,
-        "text_color": "#2c3544"
-      },
-      "stream": {
-        "shape": "hex",
-        "width": 36,
-        "height": 36,
-        "color": "#8eafc3",
-        "font_size": 17,
-        "text_color": "#2c3544"
-      },
-      "rail_open": {
+      "destination": {
         "shape": "rect",
-        "width": 42,
-        "height": 4,
-        "color": "#dbe8b2",
-        "font_size": 15,
-        "text_color": "#2c3544"
+        "width": 90,
+        "height": 38,
+        "color": "#8ee2b7",
+        "text_color": "#132821",
+        "font_size": 15
       },
-      "auction": {
+      "army_0": {
         "shape": "rect",
-        "width": 322,
-        "height": 227,
-        "color": "#ddd0b0",
-        "font_size": 64,
-        "text_color": "#2c3544"
+        "width": 39,
+        "height": 21,
+        "color": "#a8c5e8",
+        "text_color": "#202e34",
+        "font_size": 15
       },
-      "civic": {
+      "army_1": {
+        "shape": "rect",
+        "width": 39,
+        "height": 21,
+        "color": "#e7a9a1",
+        "text_color": "#202e34",
+        "font_size": 15
+      },
+      "army_2": {
+        "shape": "rect",
+        "width": 39,
+        "height": 21,
+        "color": "#edce88",
+        "text_color": "#202e34",
+        "font_size": 15
+      },
+      "army_3": {
+        "shape": "rect",
+        "width": 39,
+        "height": 21,
+        "color": "#a4ccb2",
+        "text_color": "#202e34",
+        "font_size": 15
+      },
+      "power_card": {
+        "shape": "rect",
+        "width": 182,
+        "height": 49,
+        "color": "#35494f",
+        "text_color": "#f6efdf",
+        "font_size": 15
+      },
+      "power_chosen": {
+        "shape": "rect",
+        "width": 182,
+        "height": 49,
+        "color": "#4e646a",
+        "text_color": "#f6efdf",
+        "font_size": 15
+      },
+      "bond": {
+        "shape": "rect",
+        "width": 88,
+        "height": 42,
+        "color": "#8ee2b7",
+        "text_color": "#f6efdf",
+        "font_size": 15
+      },
+      "bond_off": {
+        "shape": "rect",
+        "width": 88,
+        "height": 42,
+        "color": "#384b50",
+        "text_color": "#f6efdf",
+        "font_size": 15
+      },
+      "button": {
         "shape": "rect",
         "width": 116,
-        "height": 133,
-        "color": "#d7c9b6",
-        "font_size": 30,
-        "text_color": "#2c3544"
+        "height": 42,
+        "color": "#8ee2b7",
+        "text_color": "#132821",
+        "font_size": 15
       },
-      "civic_hot": {
+      "button_off": {
         "shape": "rect",
         "width": 116,
-        "height": 133,
-        "color": "#a6c8af",
-        "font_size": 30,
-        "text_color": "#2c3544"
-      },
-      "player_0": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#a8c5e8",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "player_1": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#e7a9a1",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "player_2": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#edce88",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "player_3": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#a4ccb2",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "player_4": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#c9acdd",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "player_5": {
-        "shape": "circle",
-        "width": 26,
-        "height": 26,
-        "color": "#e5b08d",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_0": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#a8c5e8",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_1": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#e7a9a1",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_2": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#edce88",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_3": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#a4ccb2",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_4": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#c9acdd",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "rail_5": {
-        "shape": "rect",
-        "width": 42,
-        "height": 5,
-        "color": "#e5b08d",
-        "font_size": 15,
-        "text_color": "#2c3544"
-      },
-      "cargo_0": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#a8c5e8",
-        "font_size": 13,
-        "text_color": "#2c3544"
-      },
-      "cargo_1": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#e7a9a1",
-        "font_size": 13,
-        "text_color": "#2c3544"
-      },
-      "cargo_2": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#edce88",
-        "font_size": 13,
-        "text_color": "#2c3544"
-      },
-      "cargo_3": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#a4ccb2",
-        "font_size": 13,
-        "text_color": "#2c3544"
-      },
-      "cargo_4": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#c9acdd",
-        "font_size": 13,
-        "text_color": "#2c3544"
-      },
-      "cargo_5": {
-        "shape": "rect",
-        "width": 22,
-        "height": 22,
-        "color": "#e5b08d",
-        "font_size": 13,
-        "text_color": "#2c3544"
+        "height": 42,
+        "color": "#384b50",
+        "text_color": "#c6cfca",
+        "font_size": 15
       }
     },
     "strings": {
@@ -7503,8 +7756,25 @@
       "server_there_is_no_army_of_that_power_there": "there is no army of that power there",
       "server_that_region_is_occupied_by_another_power": "that region is occupied by another power",
       "server_your_power_cannot_afford_an_army": "your power cannot afford an army",
-      "server_your_home_region_is_occupied_by_another_power": "your home region is occupied by another power"
+      "server_your_home_region_is_occupied_by_another_power": "your home region is occupied by another power",
+      "account": "Cash {cash} · Total {wealth}",
+      "opening_hint": "Choose a power, then buy a bond.",
+      "source_hint": "Select a highlighted army to move.",
+      "destination_hint": "{region}: choose a green destination.",
+      "source_label": "Select army in {region}",
+      "destination_label": "Move army to {region}",
+      "market_heading": "{power} · Bonds / interest",
+      "uncontrolled": "No controller",
+      "market_open": "Unsold",
+      "build_short": "Build −$3",
+      "tax_short": "Tax +${value}",
+      "last_buy": "{name} bought a ${value} bond · {power}",
+      "last_move": "{name} moved an army · {from} → {to}",
+      "last_build": "{name} built an army · {power}",
+      "last_tax": "{name} collected taxes · {power}",
+      "last_pass": "{name} passed.",
+      "time_expired": "Time expired."
     },
-    "ui_code": "const BOARD = {\"kind\": \"imperial\", \"colors\": [\"#a8c5e8\", \"#e7a9a1\", \"#edce88\", \"#a4ccb2\", \"#c9acdd\", \"#e5b08d\"], \"nodes\": [\"region_vienna\", \"region_paris\", \"region_berlin\", \"region_london\", \"region_belgium\", \"region_spain\", \"region_italy\", \"region_balkans\"], \"coords\": [[105, 283], [273, 277], [465, 230], [562, 377], [550, 554], [356, 510], [136, 516], [277, 392]], \"edges\": [[0, 2], [0, 6], [0, 7], [1, 2], [1, 3], [1, 4], [1, 5], [2, 4], [2, 7], [3, 4], [4, 5], [5, 6], [6, 7]], \"companies\": [\"power_austria\", \"power_france\", \"power_germany\", \"power_britain\"], \"bonds\": [2, 4, 6, 9]};\nconst WORDS = {\"title\": \"Imperial\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"wins\": \"{name} wins!\", \"tie\": \"It's a tie.\", \"over\": \"The match is over.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"Player {seat}\", \"phase_line\": \"Round {round} of 4.\", \"buy_button\": \"Buy {power} ${value} bond\", \"build_button\": \"Build an army for {power} ($3)\", \"tax_button\": \"Tax with {power}\", \"pass_button\": \"Pass\", \"move_hint\": \"Tap one of your armies, then tap an adjacent region to move it.\", \"no_control_hint\": \"Buy bonds to control a power, then you can move its armies, build and tax.\", \"move_from\": \"Moving an army from {region}. Tap an adjacent region.\", \"power_line\": \"{power}: treasury ${treasury}, controlled by {controller}, {regions} regions\", \"power_uncontrolled\": \"{power}: treasury ${treasury}, no controller yet, {regions} regions\", \"bond_owned_by\": \"{power} ${value} bond: owned by {name}\", \"region_empty\": \"{region}: empty\", \"region_armies\": \"{region}: {count} {power} armies\", \"map_label\": \"Map of Europe\", \"powers_label\": \"Powers\", \"players_label\": \"Players\", \"wealth_line\": \"{name}: ${cash} cash, wealth ${wealth}\", \"bonds_part\": \"{power} {value}\", \"no_bonds\": \"no bonds\", \"region_vienna\": \"Vienna\", \"region_paris\": \"Paris\", \"region_berlin\": \"Berlin\", \"region_london\": \"London\", \"region_belgium\": \"Belgium\", \"region_spain\": \"Spain\", \"region_italy\": \"Italy\", \"region_balkans\": \"Balkans\", \"power_austria\": \"Austria-Hungary\", \"power_france\": \"France\", \"power_germany\": \"Germany\", \"power_britain\": \"Britain\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_valid_move\": \"send a valid move\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_you_cannot_afford_that_bond\": \"you cannot afford that bond\", \"server_that_bond_is_not_available\": \"that bond is not available\", \"server_you_do_not_control_that_power\": \"you do not control that power\", \"server_those_regions_are_not_adjacent\": \"those regions are not adjacent\", \"server_there_is_no_army_of_that_power_there\": \"there is no army of that power there\", \"server_that_region_is_occupied_by_another_power\": \"that region is occupied by another power\", \"server_your_power_cannot_afford_an_army\": \"your power cannot afford an army\", \"server_your_home_region_is_occupied_by_another_power\": \"your home region is occupied by another power\"};\n\nconst MARK=['◆','●','▲','■','✦','✚'];\nconst MAT=['⛏','⚒','▧','⚓'];\nconst CURES=['red','blue','yellow','black'];\n\nfunction atlas(ctx) {\n  const {kind,v,t,names,actor,active,tap,local,label,piece,hit,button,scene}=ctx;\n  const coords=BOARD.coords,nodes=BOARD.nodes.map(key=>t(key));\n  const options=active?v.board_options:[];\n  const steam=kind==='age_of_steam',brass=kind==='brass_lancashire',railway=kind==='railway_1830';\n  const empire=kind==='imperial',health=kind==='pandemic_legacy';\n  const selecting=/^market_select_(\\d+)$/.exec(tap);\n  if(active&&selecting)local.slot=local.slot===+selecting[1]?null:+selecting[1];\n  if(tap==='market_reset')local.slot=null;\n  const links=v.links??[];\n  const title=steam||railway?t('phase_'+v.phase):brass?t('moves_info',{moves:v.moves,total:v.movesTotal}):\n    empire?t('phase_line',{round:v.round}):t('actions_left',{count:4-v.actions});\n  label('market_phase',title,23,102,20);\n  for(const [i,name] of names.entries()){\n    const n=steam?v.finalScore[i]:brass?v.points[i]:health?v.positions[i]+1:v.wealth[i];\n    const money=health?'':(v.cash??v.coins)[i];\n    label('account_'+i,MARK[i]+' '+name+' · '+n+(money===''?'':'  /  '+money),\n      23+i%2*327,137+Math.floor(i/2)*27,15);\n  }\n  const linksMoves=options.filter(m=>m.action==='link'||m.action==='lay'||steam&&m.action==='build');\n  const stock=options.filter(m=>m.action==='deliver');\n  const destinations=options.filter(m=>m.action==='move');\n  const starts=new Set(destinations.map(m=>m.from));\n  for(const [i,[a,b]] of BOARD.edges.entries()){\n    const [x1,y1]=coords[a],[x2,y2]=coords[b],x=(x1+x2)/2,y=(y1+y2)/2;\n    const controlled=links[i]>=0;\n    const move=linksMoves.find(m=>(m.edge??m.link)===i);\n    const transit=stock.find(m=>m.good===local.slot&&m.link===i);\n    const hot=Boolean(move||transit);\n    scene.paths.push({id:'route_'+i,points:[{x:x1,y:y1},{x:x2,y:y2}],\n      color:controlled?BOARD.colors[links[i]]:hot?'#d8e6b1':'#829c97',width:controlled?8:hot?5:3});\n    if(hot){\n      piece('rail_button_'+i,'edge_hot',x,y,transit?'⇢':'+');\n      hit(transit?'ship_'+i:'route_'+(move.action==='link'?'edge':move.action)+'_'+i,x,y,39,38,nodes[a]+' · '+nodes[b],transit??move);\n    }\n  }\n  for(const [i,[x,y]] of coords.entries()){\n    const m=health?destinations.find(m=>m.to===i):empire?destinations.find(m=>m.from===local.slot&&m.to===i):null;\n    const selectable=brass&&options.some(m=>m.action==='build'&&m.town===i)||empire&&starts.has(i);\n    piece('city_'+i,m||selectable?'town_hot':local.slot===i?'town_selected':'town',x,y);\n    label('name_'+i,Array.from(nodes[i]).slice(0,20).join(''),x-44,y+38,14);\n    if(m)hit('to_'+i,x,y,74,61,nodes[i],m);\n    else if(selectable)hit('market_select_'+i,x,y,74,61,nodes[i]);\n    if(steam){\n      const goods=v.goodCity.flatMap((at,g)=>at===i&&!v.goodDelivered[g]?[g]:[]);\n      goods.forEach((g,j)=>{\n        const px=x+(j-(goods.length-1)/2)*22;\n        piece('good_'+g,'cargo_'+v.goodColour[g],px,y,String(g+1));\n      });\n    }\n    if(brass)for(let j=0;j<2;j++){\n      const index=i*2+j;\n      if(v.slotOwner[index]>=0)piece('industry_'+index,'player_'+v.slotOwner[index],x-14+j*28,y,MAT[v.slotKind[index]]);\n    }\n    if(empire&&v.owner[i]>=0)piece('army_'+i,'player_'+v.owner[i],x,y,String(v.count[i]));\n    if(health){\n      const occupants=v.positions.flatMap((at,seat)=>at===i?[seat]:[]);\n      occupants.forEach((seat,j)=>piece('worker_'+seat,'player_'+seat,x+(j-(occupants.length-1)/2)*17,y+14,String(seat+1)));\n      piece('infection_'+i,'cargo_'+BOARD.diseases[i],x,y-11,String(v.cubes[i]));\n    }\n  }\n  if(steam){\n    for(const [g,dest] of v.goodDest.entries()){\n      if(v.goodDelivered[g])continue;\n      const description=(g+1)+' · '+nodes[v.goodCity[g]]+' ⇢ '+nodes[dest];\n      label('good_line_'+g,description,24+(g%2)*327,645+Math.floor(g/2)*23,15);\n      if(stock.some(m=>m.good===g))button('market_select_'+g,t('deliver_button',{good:g+1,link:description})+' · '+description);\n    }\n  }\n  if(railway)BOARD.companies.forEach((key,i)=>{\n    const short=t(key);\n    label('corporation_'+i,short+' · '+v.prices[i]+'  /  '+(v.treasury[i]<0?'—':v.treasury[i]),24+i*164,655,16);\n    label('shares_'+i,names.map((_,seat)=>String(v.shares[seat][i])).join(' · '),24+i*164,682,15);\n  });\n  if(empire)BOARD.companies.forEach((key,i)=>{\n    label('corporation_'+i,t(key)+' · '+v.treasury[i],24+(i%2)*327,644+Math.floor(i/2)*43,17);\n    if(v.controllers[i]>=0)label('chief_'+i,names[v.controllers[i]],24+(i%2)*327,665+Math.floor(i/2)*43,14);\n  });\n  if(brass)BOARD.industry.forEach((key,i)=>label('stock_'+i,MAT[i]+' '+t(key)+' · '+v.supply[i],24+i*164,654,15));\n  if(health){\n    label('outbreaks',t('outbreaks',{count:v.outbreaks}),24,645,18);\n    label('cards_left',t('draw_left',{count:v.drawLeft})+' · '+t('inf_left',{count:v.infLeft}),324,645,15);\n    CURES.forEach((name,i)=>label('cure_'+i,t('disease_'+name)+' '+(v.cured[i]?'✓':'–'),24+i*165,683,16));\n    label('hand',t('hand_label')+' · '+v.hand.slice(0,8).map(c=>nodes[c]).join(' / '),24,724,16);\n  }\n  if(!active)return;\n  if(local.slot!=null)button('market_reset','×');\n  for(const m of options){\n    if(linksMoves.includes(m)||m.action==='deliver'||m.action==='move')continue;\n    if(m.action==='build'&&brass){\n      if(m.town!==local.slot)continue;\n      const name=t(BOARD.industry[m.industry])+' · '+(m.slot+1);\n      button('build_'+m.town+'_'+m.slot+'_'+m.industry,name,m);\n    }else if(m.action==='buy'&&railway)button('buy_'+m.company,t('buy_button',{company:t(BOARD.companies[m.company])}),m);\n    else if(m.action==='buy'&&empire)button('buy_'+m.power+'_'+m.bond,\n      t('buy_button',{power:t(BOARD.companies[m.power]),value:BOARD.bonds[m.bond],cost:BOARD.bonds[m.bond]}),m);\n    else if(empire&&m.power!=null)button(m.action+'_'+m.power,\n      t(m.action+'_button',{power:t(BOARD.companies[m.power])}),m);\n    else if(health&&m.action==='cure')button('cure_'+m.disease,t('cure_label',{disease:t('disease_'+CURES[m.disease])}),m);\n    else if(m.action!=='bid')button(m.action,t(m.action+'_button'),m);\n  }\n}\n\nfunction frontier({v,t,names,active,label,piece,hit,button}){\n  const xy=i=>[43+(i%15)*42,228+Math.floor(i/15)*42];\n  const cities=BOARD.cities.flat();\n  const playable=new Set(active?v.legal:[]);\n  label('round',t('meta',{round:v.round,points:v.points_left,track:v.track_left,threshold:v.threshold}),24,104,19);\n  names.forEach((name,i)=>label('standing_'+i,MARK[i]+' '+name+' · '+v.scores[i],\n    24+i%3*216,146+Math.floor(i/3)*24,16));\n  BOARD.rows.forEach((row,r)=>[...row].forEach((terrain,c)=>{\n    if(terrain===' ')return;\n    const i=r*15+c,[x,y]=xy(i),mine=v.my_cities.some(id=>cities[id]===i);\n    const type=terrain==='^'?'ridge':terrain==='~'?'stream':r%2?'grass_light':'grass_dark';\n    piece('site_'+i,mine?'town_hot':type,x,y,mine?'◆':terrain==='^'?'∧':terrain==='~'?'≋':undefined);\n    if(active&&v.phase==='start')hit('start_'+i,x,y,36,36,String(r+1)+' / '+String(c+1),{start:i});\n  }));\n  const built=new Map(v.track);\n  BOARD.edges.forEach(([a,b,cost],i)=>{\n    if(!built.has(i)&&!playable.has(i))return;\n    const [x,y]=xy(a),[u,w]=xy(b),cx=(x+u)/2,cy=(y+w)/2;\n    piece('track_'+i,built.has(i)?'rail_'+built.get(i):'rail_open',cx,cy,undefined,Math.atan2(w-y,u-x)*180/Math.PI,\n      Math.hypot(u-x,w-y)/42);\n    if(playable.has(i)){\n      piece('track_point_'+i,'edge_hot',cx,cy,String(cost));\n      hit('edge_'+i,cx,cy,25,25,t('build',{cost,from:a,to:b}),{edge:i});\n    }\n  });\n  v.starts.forEach((n,i)=>{\n    if(n==null)return;\n    const [x,y]=xy(n);\n    piece('start_marker_'+i,'player_'+i,x+(i-2)*6,y-8,String(i+1));\n  });\n  if(v.my_cities.length)label('objectives',t('your_cities')+' · '+v.my_cities.map(n=>{\n    const region='YROBG'[Math.floor(n/7)];\n    return t('region_'+region)+' '+(n%7+1)+(v.connected.includes(n)?' ✓':'');\n  }).join(' / '),24,697,16);\n  if(active&&v.phase==='build'&&(v.built>0||!v.legal.length))button('end',t('end_turn'),{end:true});\n}\n\nfunction civics({kind,v,t,names,active,label,piece,hit,button}){\n  const florence=kind==='princes_of_florence';\n  if(florence){\n    label('round',t('round_label',{round:v.round,total:8,n:v.round}),24,101,20);\n    piece('auction','auction',338,303,'◆');\n    label('item',t('item_'+v.item),237,193,23,'#283940');\n    label('high_bid',v.bidder<0?t('no_bid'):t('current_bid',{bid:v.bid,amount:v.bid})+' · '+names[v.bidder],24,438,21);\n    for(const [i,name] of names.entries()){\n      const x=24+i%2*325,y=488+Math.floor(i/2)*72;\n      label('estate_'+i,MARK[i]+' '+name+' · '+v.florins[i]+'  /  '+v.points[i],x,y,17,v.passed[i]?'#b4aca6':'#fce3b7');\n      label('items_'+i,v.estates[i].slice(-4).map(key=>t('item_'+key)).join(' / ')||t('estate_empty'),x,y+28,14);\n    }\n    if(active)button('pass',t('pass_button'),{action:'pass',amount:0});\n    return;\n  }\n  label('age',t('age_line',{age:v.age,turn:v.turnsInAge,turns:v.turnsInAge}),24,102,22);\n  const income=v.food.map((f,i)=>[f,v.stone[i],v.scores[i]]);\n  for(const [i,[food,stone,score]] of income.entries()){\n    label('culture_'+i,MARK[i]+' '+names[i]+' ·  ◒ '+food+'   ◆ '+stone+'   ★ '+score,\n      24+i%2*327,144+Math.floor(i/2)*31,17);\n  }\n  const face=v.row;\n  const legal=active?v.board_options:[];\n  face.forEach((id,i)=>{\n    const x=83+i%5*129,y=307+Math.floor(i/5)*162;\n    const move=legal.find(m=>m.action==='take'&&m.card===id);\n    piece('civic_'+id,move?'civic_hot':'civic',x,y,MAT[id%4]);\n    label('civic_name_'+id,t(BOARD.cards[id]),x-52,y-49,15,'#273b43');\n    label('civic_cost_'+id,'◒ '+BOARD.food[id]+'   ◆ '+BOARD.stone[id],x-42,y+25,17,'#273b43');\n    label('civic_vp_'+id,'★ '+BOARD.points[id],x-25,y+47,17,'#273b43');\n    if(move)hit('take_'+id,x,y,118,126,t(BOARD.cards[id]),move);\n  });\n  label('tableau',t('row_label'),24,217,18);\n  names.forEach((name,i)=>{\n    const cards=v.taken[i].slice(-5).map(id=>t(BOARD.cards[id]));\n    if(cards.length)label('history_'+i,name+' · '+cards.join(' / '),24,650+i*22,14);\n  });\n  legal.filter(m=>m.action!=='take').forEach(m=>button(m.action,t(m.action+'_button'),m));\n}\n\nconst gameUI={\n  reduce(message,previous){\n    const event=message.type==='ui_event'?message.event:null;\n    const state=event?message.state_changed:message;\n    const v=state.view,actor=state.acting_for_player_index,turn=state.turn_of_player_indices?.[0];\n    const active=state.status==='ongoing'&&!state.replay&&actor!=null&&actor===turn;\n    const tap=event?.type==='tap'?event.id:'';\n    const names=state.players.map(p=>Array.from(p.name).slice(0,13).join(''));\n    const strings={...WORDS,...state.strings};\n    const t=(key,args={})=>(strings[key]??key).replace(/\\{(\\w+)\\}/g,(_,arg)=>args[arg]??'');\n    const key=state.move_count+':'+actor;\n    const local=previous?.key===key?{...previous}:{key,slot:null,amount:null};\n    const scene={pieces:[],targets:[],controls:[],labels:[],paths:[]},moves=new Map();\n    const label=(id,text,x,y,font_size=18,color='#f7ead4')=>scene.labels.push({id,text,x,y,font_size,color});\n    const piece=(id,type,x,y,text,rotation,scale)=>scene.pieces.push({id,type,text,position:{x,y},board:'main',actions:[],rotation,scale});\n    const hit=(id,x,y,width,height,aria_label,move)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#00000000',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      if(move)moves.set(id,move);\n    };\n    const button=(id,label,move)=>{\n      scene.controls.push({id,label,kind:'button'});\n      if(move)moves.set(id,move);\n    };\n    const kind=BOARD.kind;\n    const health=kind==='pandemic_legacy',florence=kind==='princes_of_florence',front=kind==='frontier_rails';\n    const winners=v.winners;\n    const status=state.status==='over'?health?t(v.won?'team_wins':'team_loses'):\n      winners.length===1?t(front?'player_wins':'wins',{name:names[winners[0]]}):\n      front?t('players_win',{names:winners.map(i=>names[i]).join(' · ')}):t('tie'):\n      active?t(front?v.phase==='start'?'start_hint':'build_hint':'your_move',{name:names[turn]}):\n      t(front?v.phase==='start'?'waiting_start':'waiting_build':'waiting_for',{name:names[turn],names:names[turn]});\n    label('title',t('title'),24,14,35);\n    label('status',status,24,64,19,'#f1d396');\n    const context={kind,v,state,t,names,actor,active,tap,local,label,piece,hit,button,scene};\n    if(front)frontier(context);\n    else if(florence||kind==='through_the_ages')civics(context);\n    else atlas(context);\n    if(active&&(florence||kind==='age_of_steam'&&v.phase==='bid')){\n      const wallet=(v.florins??v.cash)[actor],step=florence?10:1,min=florence?v.bid+10:0;\n      const max=Math.floor(Math.min(wallet,florence?1000:99)/step)*step;\n      if(max>=min){\n        if(event?.type==='change'&&event.id==='amount'&&Number.isFinite(event.value)){\n          local.amount=Math.max(min,Math.min(max,Math.floor(event.value/step)*step));\n        }\n        const amount=local.amount??min;\n        scene.controls.push({id:'amount',kind:'number',label:t('bid_amount'),value:amount,min,max,step});\n        button('bid',t('bid_button',{amount,bid:amount})+' · '+amount,{action:'bid',amount});\n      }\n    }\n    const move=active?moves.get(tap):null;\n    return {scene,local_state:local,...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const EDGES = [[0, 2], [0, 6], [0, 7], [1, 2], [1, 4], [1, 5], [1, 3], [2, 4], [2, 7], [3, 4], [4, 5], [5, 6], [6, 7]];\nconst BONDS = [2, 4, 6, 9];\nconst INTEREST = [1, 2, 3, 4];\nconst WORDS = {\"title\": \"Imperial\", \"waiting_platform\": \"Waiting for the platform…\", \"replay\": \"Viewing move {index} of {total} · read only\", \"wins\": \"{name} wins!\", \"tie\": \"It's a tie.\", \"over\": \"The match is over.\", \"your_move\": \"Your move, {name}.\", \"waiting_for\": \"Waiting for {names}.\", \"player_label\": \"Player {seat}\", \"phase_line\": \"Round {round} of 4.\", \"buy_button\": \"Buy {power} ${value} bond\", \"build_button\": \"Build an army for {power} ($3)\", \"tax_button\": \"Tax with {power}\", \"pass_button\": \"Pass\", \"move_hint\": \"Tap one of your armies, then tap an adjacent region to move it.\", \"no_control_hint\": \"Buy bonds to control a power, then you can move its armies, build and tax.\", \"move_from\": \"Moving an army from {region}. Tap an adjacent region.\", \"power_line\": \"{power}: treasury ${treasury}, controlled by {controller}, {regions} regions\", \"power_uncontrolled\": \"{power}: treasury ${treasury}, no controller yet, {regions} regions\", \"bond_owned_by\": \"{power} ${value} bond: owned by {name}\", \"region_empty\": \"{region}: empty\", \"region_armies\": \"{region}: {count} {power} armies\", \"map_label\": \"Map of Europe\", \"powers_label\": \"Powers\", \"players_label\": \"Players\", \"wealth_line\": \"{name}: ${cash} cash, wealth ${wealth}\", \"bonds_part\": \"{power} {value}\", \"no_bonds\": \"no bonds\", \"region_vienna\": \"Vienna\", \"region_paris\": \"Paris\", \"region_berlin\": \"Berlin\", \"region_london\": \"London\", \"region_belgium\": \"Belgium\", \"region_spain\": \"Spain\", \"region_italy\": \"Italy\", \"region_balkans\": \"Balkans\", \"power_austria\": \"Austria-Hungary\", \"power_france\": \"France\", \"power_germany\": \"Germany\", \"power_britain\": \"Britain\", \"server_the_game_is_over\": \"the game is over\", \"server_send_a_valid_move\": \"send a valid move\", \"server_you_are_not_in_this_match\": \"you are not in this match\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"server_you_cannot_afford_that_bond\": \"you cannot afford that bond\", \"server_that_bond_is_not_available\": \"that bond is not available\", \"server_you_do_not_control_that_power\": \"you do not control that power\", \"server_those_regions_are_not_adjacent\": \"those regions are not adjacent\", \"server_there_is_no_army_of_that_power_there\": \"there is no army of that power there\", \"server_that_region_is_occupied_by_another_power\": \"that region is occupied by another power\", \"server_your_power_cannot_afford_an_army\": \"your power cannot afford an army\", \"server_your_home_region_is_occupied_by_another_power\": \"your home region is occupied by another power\", \"account\": \"Cash {cash} · Total {wealth}\", \"opening_hint\": \"Choose a power, then buy a bond.\", \"source_hint\": \"Select a highlighted army to move.\", \"destination_hint\": \"{region}: choose a green destination.\", \"source_label\": \"Select army in {region}\", \"destination_label\": \"Move army to {region}\", \"market_heading\": \"{power} · Bonds / interest\", \"uncontrolled\": \"No controller\", \"market_open\": \"Unsold\", \"build_short\": \"Build −$3\", \"tax_short\": \"Tax +${value}\", \"last_buy\": \"{name} bought a ${value} bond · {power}\", \"last_move\": \"{name} moved an army · {from} → {to}\", \"last_build\": \"{name} built an army · {power}\", \"last_tax\": \"{name} collected taxes · {power}\", \"last_pass\": \"{name} passed.\", \"time_expired\": \"Time expired.\"};\n\nconst POWERS = ['power_austria', 'power_france', 'power_germany', 'power_britain'];\nconst REGIONS = [\n  'region_vienna', 'region_paris', 'region_berlin', 'region_london',\n  'region_belgium', 'region_spain', 'region_italy', 'region_balkans',\n];\nconst POSITIONS = [\n  [281, 270], [96, 269], [283, 210], [55, 210],\n  [172, 209], [57, 334], [199, 334], [339, 334],\n];\nconst MARKS = ['◆', '●', '▲', '■'];\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const turn = state.turn_of_player_indices?.[0] ?? view.seat;\n    const actor = state.acting_for_player_index;\n    const active = state.status === 'ongoing' && !state.replay && actor === turn;\n    const options = active ? view.board_options : [];\n    const key = state.move_count + ':' + actor;\n    const local = {key, power: previous?.power ?? 0, from: previous?.key === key ? previous.from : null};\n    const scene = {labels: [], paths: [], pieces: [], targets: []};\n    const tap = event?.type === 'tap' ? event.id : '';\n    const strings = {...WORDS, ...state.strings};\n    const t = (id, values = {}) => strings[id].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const name = seat => Array.from(state.players[seat]?.name || t('player_label', {seat: seat + 1}))\n      .slice(0, 13).join('');\n    const power = index => t(POWERS[index]);\n    const region = index => t(REGIONS[index]);\n    const dollars = value => '$' + value;\n    const moves = options.filter(move => move.action === 'move');\n    const starts = new Set(moves.map(move => move.from));\n    const powerPick = /^power_([0-3])$/.exec(tap);\n    const sourcePick = /^from_([0-7])$/.exec(tap);\n    if (powerPick) {\n      local.power = Number(powerPick[1]);\n      local.from = null;\n    }\n    if (sourcePick && starts.has(Number(sourcePick[1]))) {\n      const source = Number(sourcePick[1]);\n      local.from = local.from === source ? null : source;\n      local.power = view.owner[source];\n    }\n    if (!starts.has(local.from)) local.from = null;\n    const destinations = new Map(moves.filter(move => move.from === local.from).map(move => [move.to, move]));\n    const pending = new Map();\n\n    function label(id, text, x, y, font_size = 16, color = '#f6efdf') {\n      scene.labels.push({id, text, x, y, font_size, color});\n    }\n    function piece(id, type, x, y, text) {\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text});\n    }\n    function target(id, x, y, width, height, aria_label, move) {\n      scene.targets.push({id, board: 'main', position: {x, y}, aria_label, color: '#00000000',\n        hit_area: {x: -width / 2, y: -height / 2, width, height}});\n      if (move) pending.set(id, move);\n    }\n    function button(id, x, y, width, text, move) {\n      piece(id + '_face', move ? 'button' : 'button_off', x, y, text);\n      if (move) target(id, x, y, width, 42, text, move);\n    }\n\n    let status;\n    if (view.over) {\n      status = view.winners.length === 1 ? t('wins', {name: name(view.winners[0])}) : t('tie');\n    } else if (state.status === 'over') {\n      status = t(state.end_reason === 'timed_out' ? 'time_expired' : 'over');\n    } else {\n      status = t(active ? 'your_move' : 'waiting_for', {name: name(turn), names: name(turn)});\n    }\n    label('status', status, 14, 10, 21, '#ffda91');\n    label('round', t('phase_line', {round: view.round}), 14, 38);\n    if (view.last_move) {\n      const {seat, move} = view.last_move;\n      const details = {name: name(seat)};\n      if (move.power != null) details.power = power(move.power);\n      if (move.action === 'buy') details.value = BONDS[move.bond];\n      if (move.action === 'move') {\n        details.from = region(move.from);\n        details.to = region(move.to);\n      }\n      label('last_action', t('last_' + move.action, details), 14, 62, 15);\n    } else if (active) {\n      label('start', t('opening_hint'), 14, 62, 15);\n    }\n    view.wealth.forEach((wealth, seat) => {\n      const x = 14 + (seat % 2) * 194;\n      const y = 91 + Math.floor(seat / 2) * 41;\n      const color = view.over ? view.winners.includes(seat) : state.status === 'ongoing' && seat === turn;\n      label('seat_' + seat, (color ? '▸ ' : '') + name(seat), x, y, 16, color ? '#ffda91' : '#f6efdf');\n      label('wealth_' + seat, t('account', {cash: dollars(view.cash[seat]), wealth: dollars(wealth)}), x, y + 19, 14);\n    });\n\n    for (const [a, b] of EDGES) {\n      const highlight = a === local.from && destinations.has(b) || b === local.from && destinations.has(a);\n      scene.paths.push({id: 'route_' + a + '_' + b,\n        points: [a, b].map(i => ({x: POSITIONS[i][0], y: POSITIONS[i][1]})),\n        width: highlight ? 5 : 2, color: highlight ? '#8ee2b7' : '#80968e'});\n    }\n    for (const [index, [x, y]] of POSITIONS.entries()) {\n      const owner = view.owner[index];\n      const move = destinations.get(index);\n      const source = starts.has(index);\n      const type = index === local.from ? 'chosen' : move ? 'destination' : source ? 'source' : 'region';\n      piece('city_' + index, type, x, y, region(index));\n      if (owner >= 0) piece('army_' + index, 'army_' + owner, x, y + 25, MARKS[owner] + ' ' + view.count[index]);\n      if (move) {\n        target('to_' + index, x, y, 90, 42, t('destination_label', {region: region(index)}), move);\n      } else if (source) {\n        target('from_' + index, x, y, 90, 42, t('source_label', {region: region(index)}));\n      }\n    }\n    if (active && local.from != null) {\n      label('map_hint', t('destination_hint', {region: region(local.from)}), 14, 374, 15);\n    } else if (active && starts.size) {\n      label('map_hint', t('source_hint'), 14, 374, 15);\n    }\n\n    for (const [index, translation] of POWERS.entries()) {\n      const x = 103 + (index % 2) * 194;\n      const y = 422 + Math.floor(index / 2) * 55;\n      const controller = view.controllers[index];\n      const heading = MARKS[index] + ' ' + t(translation);\n      piece('power_card_' + index, local.power === index ? 'power_chosen' : 'power_card', x, y);\n      label('power_title_' + index, heading, x - 83, y - 19, 15);\n      label('power_details_' + index, dollars(view.treasury[index]) + ' · ' +\n        (controller >= 0 ? name(controller) : t('uncontrolled')), x - 83, y + 2, 14);\n      target('power_' + index, x, y, 182, 49, heading);\n    }\n    const selected = local.power;\n    label('market', t('market_heading', {power: power(selected)}), 14, 508, 17);\n    for (const [bond, price] of BONDS.entries()) {\n      const move = options.find(option => option.action === 'buy' && option.power === selected && option.bond === bond);\n      const owner = view.bonds.findIndex(holdings => holdings[selected][bond]);\n      const x = 55 + bond * 96;\n      piece('bond_' + bond, move ? 'bond' : 'bond_off', x, 552);\n      label('bond_value_' + bond, dollars(price) + ' · +' + dollars(INTEREST[bond]), x - 38, 535, 15,\n        move ? '#132821' : '#f6efdf');\n      label('bond_owner_' + bond, owner >= 0 ? name(owner) : t('market_open'),\n        x - 38, 554, 12, move ? '#132821' : '#f6efdf');\n      if (move) target('buy_' + selected + '_' + bond, x, 552, 88, 42,\n        t('buy_button', {power: power(selected), value: price}), move);\n    }\n    if (active) {\n      const build = options.find(move => move.action === 'build' && move.power === selected);\n      const tax = options.find(move => move.action === 'tax' && move.power === selected);\n      const taxValue = view.owner.filter(owner => owner === selected).length * 2;\n      button('build_' + selected, 69, 609, 116, t('build_short'), build);\n      button('tax_' + selected, 200, 609, 116, t('tax_short', {value: taxValue}), tax);\n      button('pass', 331, 609, 116, t('pass_button'), options.find(move => move.action === 'pass'));\n    }\n    const move = pending.get(tap);\n    return {scene, local_state: local, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   }
 }

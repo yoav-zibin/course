@@ -13656,3 +13656,17 @@ next player, shows the last die roll and cash effect, and distinguishes normal
 results from interruptions. All balances, positions and completed rolls are
 public, so local play can advance directly to the next seat.
 [Winning Moves Classic Edition rules](https://winning-moves.com/images/PAYDAYRULES-SQ-2014.pdf)
+
+### Imperial v1
+
+Apply [the repair](imperial-v1.patch) to the archived v1 scripts with
+`patch -p1 --fuzz=0`. The [authoring package](../declarative/imperial.json)
+also contains the board geometry, translations, public-state setting and updated
+test contract. Regenerate the embedded scripts with
+`python3 tools/build_archived_economy_atlas.py imperial`.
+
+BuildPlay's 2–4-player variant uses four powers, eight regions and four rounds.
+Players earn bank interest and score cash plus bond value. The new market shows
+bond ownership and interest. The map highlights legal moves and the board states
+the last action and the final scores. Computer players prioritize scoring bonds.
+[Rio Grande Games rules](https://www.riograndegames.com/wp-content/uploads/2013/02/Imperial-Rules.pdf)
