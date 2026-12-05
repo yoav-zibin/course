@@ -1,11 +1,14 @@
 """Paginated responses keep their JSON contract on the native serialization path."""
 
 import datetime as dt
+import json
 from dataclasses import replace
 from unittest.mock import patch
 
 import pytest
 from fastapi.encoders import jsonable_encoder
+from starlette.requests import Request
+from starlette.responses import Response
 
 from game_platform.scaling_service import ScalablePlatform
 from game_platform.tests.fake_firestore import query_store
@@ -72,9 +75,10 @@ def test_pages_keep_encoder_json_without_python_response_traversal(paginated_api
         arguments["caller_id"] = owner
     if path == "/v2/matches":
         arguments.update(status=None, game_id=None)
-    # This is the previous untyped route's serialization, including nested
-    # models, timestamps, optional fields and schema-defined JSON values.
-    expected = jsonable_encoder(route.endpoint(**arguments))
+    if path in ("/v2/games", "/v2/builder/games"):
+        arguments["request"] = Request({"type": "http", "method": "GET", "path": path, "headers": []})
+    result = route.endpoint(**arguments)
+    expected = json.loads(result.body) if isinstance(result, Response) else jsonable_encoder(result)
     assert expected["items"]
     with patch(
         "fastapi.routing.jsonable_encoder",

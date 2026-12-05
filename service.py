@@ -2453,13 +2453,15 @@ class GamePlatform:
         read = getattr(self._store, "list_games_without_code", self._store.list_games)
         return GameCatalog.build(self._plain_read(read))
 
-    def page_game_category(self, category: str, *, limit: int, cursor: str | None) -> Page[Game]:
+    def page_game_category(self, category: str, *, limit: int, cursor: str | None,
+                           catalog: GameCatalog | None = None) -> Page[Game]:
         page_size(limit)
         scope = ["game-category", category]
         start = int(decode_cursor(scope, cursor) or 0)
         if start < 0:
             raise ValueError("invalid game category cursor")
-        catalog = self.game_catalog()
+        if catalog is None:
+            catalog = self.game_catalog()
         if category not in catalog.rows:
             raise NotFoundError("game category not found")
         ids = catalog.category_ids(category, now=self._clock())

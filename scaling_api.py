@@ -72,15 +72,22 @@ def install(app, *, debug_tools):
     @app.get("/v2/games/carousels/{category}", response_model=game_page_out)
     def category_games(request: Request, platform: Platform, category: str,
                        limit: int = Query(20, ge=1, le=100), cursor: str | None = None):
+        catalog = platform.game_catalog()
+        try:
+            result = platform.page_game_category(category, limit=limit, cursor=cursor, catalog=catalog)
+        except ValueError as exc:
+            raise HTTPException(400, str(exc)) from exc
+
         def render():
-            try:
-                result = platform.page_game_category(category, limit=limit, cursor=cursor)
-            except ValueError as exc:
-                raise HTTPException(400, str(exc)) from exc
             payload = game_page_out(items=[GameSummaryOut.of(game, include_schemas=False)
                                            for game in result.items], next_cursor=result.next_cursor)
             return PublicPayload.build(payload.model_dump_json().encode())
-        return cached_public_payload(platform, ("catalog-category", category, limit, cursor), render).response(request)
+
+        # The snapshot refresh and the rolling new-games window are evaluated
+        # before serving a cached wire representation.
+        key = ("catalog-category", catalog.response_revision, category,
+               tuple(game.id for game in result.items), result.next_cursor)
+        return cached_public_payload(platform, key, render).response(request)
 
     @app.get("/v2/users/me/recent-games", response_model=CursorPageOut[GameSummaryOut])
     def recent_games(platform: Platform, caller_id: CallerId,

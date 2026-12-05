@@ -1,7 +1,7 @@
 """Public catalog shared by the Portal's curated and recently played rows."""
 
 import json
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timedelta
 from functools import cached_property, lru_cache
 from pathlib import Path
@@ -33,6 +33,7 @@ def game_categories() -> tuple[GameCategory, ...]:
 class GameCatalog:
     games: dict[str, Game]
     rows: dict[str, tuple[str, ...]]
+    response_revision: object = field(default_factory=object, init=False, compare=False, repr=False)
 
     def without_game(self, game_id: str) -> "GameCatalog":
         """Remove a hidden/deleted game from every row without a storage read."""
