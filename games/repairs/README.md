@@ -11993,3 +11993,21 @@ the reveal and explains point awards beside the named results. The final board
 shows the winner or shared win with final scores and the last round's results.
 The existing six-round, 3–4-player majority-scoring variant follows the
 private voting and majority scoring seen in [Spin Master's published variant](https://www.youtube.com/watch?v=cY8y_CoYSOE).
+
+### Chicken Cha Cha Cha v2
+
+Export [pinned v1](https://buildplay.fun/games/ffb18e5f-01ee-44f4-9390-fa586ebebfb3/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without the synthesized English bundle, and `ui-instructions.txt`.
+Export `unit-tests.json` from the v1 authoring package at `5c8ac55`.
+Use sorted two-space UTF-8 JSON, trim trailing whitespace and use LF endings
+with a final newline. Apply [the repair](chicken-cha-cha-cha-v1.patch) with
+`patch -p1 --fuzz=0`. The [authoring package](../declarative/chicken_cha_cha_cha.json)
+contains the complete result.
+
+BuildPlay's 2–4-player dice race uses two chickens per player and a 12-space
+track. Passing 12 counts as finishing. Landing on an intermediate square sends
+every rival there back to start. The repair aligns the legal action with the
+numbered chicken, previews the destination and shows each roll, bump and finish
+on one board. The [Rio Grande Games rulebook](https://www.riograndegames.com/wp-content/uploads/2013/02/Chicken-Cha-Cha-Cha.pdf)
+documents the tabletop memory and feather-stealing game.
