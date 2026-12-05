@@ -7538,6 +7538,16 @@ describes the standard seven-by-seven race and return-home finish. The
 updated variant shows the slide preview, usable entrances, reachable
 destinations, each pawn on shared squares, and the result.
 
+### The Amazing Labyrinth v5
+
+Export the [pinned v4](https://buildplay.fun/games/9e9703ec-c229-4eaf-9516-ff98254a1dde/versions/4)
+reducer as `ui.js`. Apply
+[the slide-motion repair](the-amazing-labyrinth-v4-slide-motion.patch) with
+`patch -p1 --fuzz=0` and restore the result to `declarative_ui.ui_code`.
+The preview slides the affected tiles together. Consecutive accepted
+moves use the public tile and pawn positions to animate a uniquely
+identifiable slide followed by the player's move.
+
 ### Courier Chess v2
 
 Export [pinned v1](https://buildplay.fun/games/06213cd5-06bd-4603-b407-fc22ec78e2c5/versions/1)
