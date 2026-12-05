@@ -3,7 +3,7 @@ import {Image,Platform,Pressable,StyleSheet,Text,View} from 'react-native';
 import Svg,{Circle,Path} from 'react-native-svg';
 import type {Account} from '../core/types';
 import {recordDiagnosticEvent} from '../core/diagnostics';
-import {copyText,playerText} from '../platform/i18n';
+import {copyText,getDirection,playerText} from '../platform/i18n';
 import {colors} from './components';
 
 function HeaderGlyph({kind}:{kind:'bell'|'account'}){
@@ -30,9 +30,9 @@ function amount(value:number,locale:string,compact=false){
   catch{return String(value);}
 }
 
-export function PortalHeader({width,locale,baseUrl,account,balance,unread,ready,gamesLabel,matchesLabel,selected,onGames,onMatches,onAccount,onNotifications,insideDialog=false}:{
+export function PortalHeader({width,locale,baseUrl,account,balance,unread,ready,gamesLabel,matchesLabel,selected,onGames,onMatches,onAccount,onNotifications,insideDialog=false,gameDetails=false}:{
   width:number;locale:string;baseUrl:string;account:Account|null;balance:number;unread:number;ready:boolean;gamesLabel:string;matchesLabel:string;selected:'games'|'matches';
-  onGames:()=>void;onMatches:()=>void;onAccount:()=>void;onNotifications:()=>void;insideDialog?:boolean;
+  onGames:()=>void;onMatches:()=>void;onAccount:()=>void;onNotifications:()=>void;insideDialog?:boolean;gameDetails?:boolean;
 }){
   const narrow=width<380,compact=width<600&&Math.abs(balance)>=1000,exactBalance=amount(balance,locale);
   // Short K/M/B/T units keep balances readable in locales whose compact
@@ -41,6 +41,9 @@ export function PortalHeader({width,locale,baseUrl,account,balance,unread,ready,
   let avatar:string|undefined;
   try{if(account?.picture_url)avatar=new URL(account.picture_url,baseUrl).href;}catch{/* A malformed or unavailable picture uses the profile icon. */}
   return <View testID="portal-header" style={[s.header,narrow&&s.narrow,insideDialog&&{paddingLeft:0,paddingRight:0,flexWrap:'wrap'}]}>
+    {gameDetails&&<HeaderButton narrow={narrow} label={copyText('Back to games')} testID="header-back-to-games" onPress={onGames}>
+      <Text accessible={false} style={s.backGlyph}>{getDirection()==='rtl'?'›':'‹'}</Text>
+    </HeaderButton>}
     <View style={[s.navigation,narrow&&{gap:3}]}>{[
       {key:'games',label:gamesLabel,onPress:onGames},{key:'matches',label:matchesLabel,onPress:onMatches},
     ].map(link=><Pressable key={link.key} testID={`header-${link.key}`} accessibilityRole="button" accessibilityLabel={link.label} accessibilityState={{selected:selected===link.key}} {...(Platform.OS==='web'&&selected===link.key?{'aria-current':'page' as const}:{})}
@@ -59,6 +62,7 @@ export function PortalHeader({width,locale,baseUrl,account,balance,unread,ready,
 }
 
 const s=StyleSheet.create({
+  backGlyph:{fontSize:24,color:colors.text,lineHeight:28},
   header:{minHeight:64,paddingLeft:50,paddingRight:12,paddingVertical:10,borderBottomWidth:1,borderColor:colors.border,backgroundColor:colors.surface,flexDirection:'row',alignItems:'center',gap:4,flexWrap:'nowrap'},
   narrow:{gap:3,paddingRight:8},
   navigation:{flexDirection:'row',alignItems:'center',gap:4,flexShrink:1,minWidth:0},navButton:{minHeight:40,paddingHorizontal:8,borderWidth:1,borderColor:colors.border,borderRadius:8,alignItems:'center',justifyContent:'center',flexShrink:1,minWidth:0},smallNavButton:{paddingHorizontal:4},

@@ -1502,6 +1502,15 @@
     "hi": "कोई खेल खोजें…",
     "ar": "ابحث عن لعبة…"
   },
+  "Back to games": {
+    "es": "Volver a los juegos",
+    "fr": "Retour aux jeux",
+    "de": "Zurück zu den Spielen",
+    "pt": "Voltar aos jogos",
+    "zh": "返回游戏列表",
+    "hi": "खेलों पर वापस जाएँ",
+    "ar": "العودة إلى الألعاب"
+  },
   "All games": {
     "es": "← Todos los juegos",
     "fr": "← Tous les jeux",

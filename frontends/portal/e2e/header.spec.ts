@@ -1,6 +1,6 @@
 import {test,expect,type Page} from '@playwright/test';
 import copy from '../src/platform/ui-copy.json';
-import {createGame,createUser,uniqueName} from './helpers';
+import {createGame,createUser,loginAs,uniqueName} from './helpers';
 
 const hugeBalance=9_876_543_210_123;
 function notificationPage(count:number){
@@ -113,22 +113,30 @@ test('header icons open inbox, account and the bug form from the match menu with
   await page.screenshot({path:info.outputPath('header-avatar-actions.png')});
 });
 
-test('Games and Matches share one header row and replace the redundant game return control',async({page,request})=>{
+test('game details offer a back control beside the Games and Matches tabs',async({page,request})=>{
   const name=uniqueName('Compact navigation game'),id=await createGame(request,name);
+  await loginAs(page,await createUser(request,uniqueName('Game navigation player')));
   for(const width of [320,390,1440]){
     await page.setViewportSize({width,height:844});await page.goto(`/portal#game=${id}`);
     await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
     const header=page.getByTestId('portal-header');
     await expect(header.getByRole('button',{name:'Games',exact:true})).toHaveCount(1);
     await expect(header.getByRole('button',{name:'Matches',exact:true})).toHaveCount(1);
+    const back=header.getByRole('button',{name:'Back to games',exact:true});
+    await expect(back).toBeVisible();
     await expect(header.getByRole('button',{name:'Invites',exact:true})).toHaveCount(0);
     await expect(page.getByRole('link',{name:'BuildPlay home',exact:true})).toHaveCount(0);
     await expect(page.getByRole('button',{name:/←.*(?:All games|Games)/})).toHaveCount(0);
     const games=(await page.getByTestId('header-games').boundingBox())!,matches=(await page.getByTestId('header-matches').boundingBox())!;
+    const backBox=(await back.boundingBox())!;
+    expect(backBox.x+backBox.width).toBeLessThanOrEqual(games.x);
+    expect(Math.abs(backBox.y-games.y)).toBeLessThan(1);
     expect(Math.abs(games.y-matches.y)).toBeLessThan(1);
     expect((await header.boundingBox())!.height).toBeLessThanOrEqual(65);
-    await page.getByTestId('header-games').click();
+    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
+    await back.click();
     await expect(page).toHaveURL(/#games$/);await expect(page.getByRole('combobox',{name:'Search games',exact:true})).toBeVisible();
+    await expect(back).toHaveCount(0);
     await page.goBack();await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
     await page.getByTestId('header-matches').click();
     await expect(page).toHaveURL(/#matches$/);await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
