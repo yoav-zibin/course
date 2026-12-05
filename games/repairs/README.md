@@ -13105,3 +13105,22 @@ and its settlement remain visible through the next deal until the new lead.
 The four-hand BuildPlay variant keeps Gee Joon, final-singleton forfeits, banker
 doubling, and its existing bonuses. See [Pagat's Tien Gow rules](https://www.pagat.com/domino/trick/tiengow.html)
 and the [Online Domino Games rules](https://www.onlinedominogames.com/tien-gow).
+
+### Axis & Allies: Pacific v2
+
+Export [pinned v1](https://buildplay.fun/games/6def41d5-f3f7-416e-bbfe-18be4e70ab33/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`. Export
+`game_logic_rules` as `rules.txt`, `game_ui_rules` as `ui_instructions.txt`,
+the seven submitted locales as `translations.json`, and the v1 authoring
+contract as `unit_tests.json`. Use sorted two-space UTF-8 JSON, LF endings,
+and a final newline. Apply [the repair](axis-allies-pacific-v1.patch) with
+`patch -p1 --fuzz=0` and restore `ui.js` to `declarative_ui.ui_code`.
+
+BuildPlay uses a simplified 12-territory map for two to four players, with
+combat decided by unit count, an immediate individual victory for controlling
+two capitals, and scoring after eight rounds or 200 actions. The board
+highlights purchase sites and movement destinations, previews combat, records
+the latest action, and shows capital counts and why the match ended. The game
+reports wins and draws to the Portal.
+[Hasbro instructions](https://instructions.hasbro.com/en-us/instruction/axis-and-allies-pacific) ·
+[Avalon Hill 2001 rulebook](https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/7ac13a0b-6513-4675-ba51-49d464e0f1ff/9b4612b9be4c44eef4a06b02844ca8d9.pdf#page=9).
