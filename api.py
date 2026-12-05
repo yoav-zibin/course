@@ -489,7 +489,7 @@ def _match_out(
     include_ratings: bool = True,
 ) -> MatchOut:
     """A match for the API, stamped with the platform's time (for speed-match
-    countdowns). Multiplayer returns the caller's viewFor projection. Private
+    countdowns). Multiplayer returns public rules state or a private projection. Private
     single-player matches also return the owner's complete portable save so
     that account can resume its local rules runner on another device."""
     snapshot = (platform.single_player_snapshot(match)

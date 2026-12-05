@@ -309,7 +309,7 @@ function actingUser(select, users) {
 }
 
 /** The state_changed message for a viewer; see README.md for each field.
- * For a server game, [view] is the viewer's viewFor view of the match; the
+ * For a server game, [view] is the public rules state or the viewer's filtered state; the
  * client renders it instead of [state] (which then carries the same view
  * for portal matches). A player only ever acts for
  * themselves: whether it is their turn is [my_player_index] being in

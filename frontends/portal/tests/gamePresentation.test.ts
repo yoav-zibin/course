@@ -109,9 +109,9 @@ test('exact modern Backgammon opening repair preserves saved rules and package p
 });
 
 test('retained Backgammon boards with malformed grain paths receive the corrected artwork',async()=>{
-  const pkg=read('games/declarative/backgammon.json');
+  const savedPresentation=read('tests/fixtures/declarative/backgammon-v12-ui.json');
   const oldBoard=read('tests/fixtures/declarative/backgammon-v7-ui.json').assets.board_art;
-  for(const corrected of [replacement,pkg.declarative_ui]){
+  for(const corrected of [replacement,savedPresentation]){
     const saved=structuredClone(corrected);
     saved.assets.board_art=oldBoard;
     const input={...game(),version:10,server_code:savedBackgammonRules,declarative_ui:saved};

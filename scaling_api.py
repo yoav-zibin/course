@@ -261,9 +261,8 @@ def install(app, *, debug_tools):
         stop = min(start + limit, len(match.moves))
         moves = match.moves[start:stop]
         saved_views = (match.single_player_state or {}).get("moves")
-        # Apply per-player views to history as well as current state. Each
-        # view is computed with the move prefix it was recorded at, so its
-        # viewFor gets the same isolated view seed as in GamePlatform.view_history.
+        # Use the same visibility policy for history and current state. Private
+        # projections receive their original move count and isolated view seed.
         items = [
             MoveOut.of(
                 replace(
