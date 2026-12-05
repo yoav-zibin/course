@@ -9,10 +9,10 @@
   ],
   "allows_join_mid_match": false,
   "allows_leave_mid_match": false,
-  "all_state_public": false,
+  "all_state_public": true,
   "alternative_names": [],
   "rules": "The board is one month: days 0 to 31, and day 31 is Pay Day. Everyone starts on day 0 with $12. On your turn, roll and move that many days forward. The day you land on decides what happens, by the pattern printed into the calendar: some days bring a bill of $2 to $5 that you must pay; some bring a windfall of $2 to $6; deal days let you turn $4 into $9 — a $5 profit — if you have the $4 to stake; the rest are quiet. Reach or pass day 31 and the month ends for you: collect a $15 salary and wait at Pay Day while the others finish. When everyone has reached Pay Day, the fullest wallet wins, and a tie is drawn. Cash may go below nothing during the month; only the final count matters. If 200 turns pass, the wallets are counted where they stand.",
-  "ui_instructions": "One line shows each player's cash, the next their space. A single button rolls.",
+  "ui_instructions": "Select Roll on your turn. The board shows the last roll and its cash effect, and each numbered player’s cash and day.",
   "unit_tests": {
     "cases": [
       {
@@ -56,7 +56,13 @@
           "winner": null,
           "over": false,
           "draw": false,
-          "plies": 1
+          "plies": 1,
+          "last_move": {
+            "seat": 0,
+            "roll": 4,
+            "cash_delta": -2,
+            "from": 0
+          }
         },
         "expected_turn": [
           "u2"
@@ -81,7 +87,13 @@
           "over": false,
           "draw": false,
           "plies_left": 199,
-          "options": []
+          "options": [],
+          "last_move": {
+            "seat": 0,
+            "roll": 4,
+            "cash_delta": -2,
+            "from": 0
+          }
         },
         "expected_view_of_other": {
           "pos": [
@@ -107,7 +119,13 @@
             {
               "go": true
             }
-          ]
+          ],
+          "last_move": {
+            "seat": 0,
+            "roll": 4,
+            "cash_delta": -2,
+            "from": 0
+          }
         },
         "images": [
           {
@@ -243,7 +261,13 @@
             9
           ],
           "seat": 1,
-          "winner": null
+          "winner": null,
+          "last_move": {
+            "seat": 0,
+            "roll": 2,
+            "cash_delta": 2,
+            "from": 18
+          }
         },
         "expected_turn": [
           "u2"
@@ -268,7 +292,13 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "seat": 0,
+            "roll": 2,
+            "cash_delta": 2,
+            "from": 18
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -294,7 +324,13 @@
           "seat": 1,
           "winner": null,
           "winner_name": null,
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "seat": 0,
+            "roll": 2,
+            "cash_delta": 2,
+            "from": 18
+          }
         },
         "images": [
           {
@@ -433,7 +469,13 @@
             31
           ],
           "seat": 1,
-          "winner": 1
+          "winner": 1,
+          "last_move": {
+            "seat": 1,
+            "roll": 4,
+            "cash_delta": 15,
+            "from": 27
+          }
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -456,7 +498,13 @@
           "seat": 1,
           "winner": 1,
           "winner_name": "Bob",
-          "your_seat": 1
+          "your_seat": 1,
+          "last_move": {
+            "seat": 1,
+            "roll": 4,
+            "cash_delta": 15,
+            "from": 27
+          }
         },
         "expected_view_of_other": {
           "cash": [
@@ -478,7 +526,13 @@
           "seat": 1,
           "winner": 1,
           "winner_name": "Bob",
-          "your_seat": 0
+          "your_seat": 0,
+          "last_move": {
+            "seat": 1,
+            "roll": 4,
+            "cash_delta": 15,
+            "from": 27
+          }
         },
         "images": [
           {
@@ -649,6 +703,38 @@
         },
         "random_dice": {
           "type": "boolean"
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "roll": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "cash_delta": {
+              "type": "integer",
+              "minimum": -5,
+              "maximum": 15
+            }
+          },
+          "required": [
+            "seat",
+            "from",
+            "roll",
+            "cash_delta"
+          ]
         }
       },
       "required": [
@@ -744,6 +830,38 @@
           "maximum": 3,
           "minimum": -1,
           "type": "integer"
+        },
+        "last_move": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 30
+            },
+            "roll": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 6
+            },
+            "cash_delta": {
+              "type": "integer",
+              "minimum": -5,
+              "maximum": 15
+            }
+          },
+          "required": [
+            "seat",
+            "from",
+            "roll",
+            "cash_delta"
+          ]
         }
       },
       "required": [
@@ -784,195 +902,321 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#f6f1e7\"/><circle cx=\"200\" cy=\"130\" r=\"58\"/><circle cx=\"30\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"250\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"30\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"282\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"318\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"354\" cy=\"284\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"30\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"66\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"102\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"138\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"174\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"210\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/><circle cx=\"246\" cy=\"318\" r=\"11\" fill=\"#3f7a4e\"/></svg>"
     }
   ],
-  "server_code": "\nconst BUDGET = 200;\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spin(state, ctx, salt, n) {\n  if (state.random_dice) return Math.floor(ctx.random()*n);\n  const text = ctx.players.map((p) => p.id).join(\"|\") + \"|\" + state.plies + \"|\" + state.seat + salt;\n  return hashStr(text) % n;\n}\nfunction eventOf(day) {\n  const kind = (day * 7) % 6;\n  if (kind === 0 || kind === 5) return [0, 0];\n  if (kind === 1 || kind === 4) return [1, (day % 4) + 2];\n  if (kind === 2) return [2, (day % 5) + 2];\n  return [3, 4];\n}\nfunction legalMoves(state) {\n  if (state.over || state.done[state.seat]) return [];\n  return [{ go: true }];\n}\nfunction sameMove(a, b) { return a.go === b.go; }\nfunction finish(st, ctx) {\n  const top = Math.max(...st.cash);\n  const winners = st.cash.map((v, i) => (v === top ? i : -1)).filter((i) => i >= 0);\n  st.over = true;\n  if (winners.length > 1) {\n    st.draw = true;\n    return { state: st, turn: null, payouts: settle(null, ctx) };\n  }\n  st.winner = winners[0];\n  return { state: st, turn: null, payouts: settle(ctx.players[winners[0]].id, ctx) };\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { random_dice:true, pos: ctx.players.map(() => 0), cash: ctx.players.map(() => 12), done: ctx.players.map(() => false), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      pos: state.pos, cash: state.cash, done: state.done,\n      seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: yourSeat === state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    const die = spin(state, ctx, \"|payday\", 6) + 1;\n    st.plies = state.plies + 1;\n    const day = st.pos[seat] + die;\n    if (day >= 31) {\n      st.pos[seat] = 31;\n      st.cash[seat] += 15;\n      st.done[seat] = true;\n    } else {\n      st.pos[seat] = day;\n      const ev = eventOf(day);\n      if (ev[0] === 1) st.cash[seat] -= ev[1];\n      else if (ev[0] === 2) st.cash[seat] += ev[1];\n      else if (ev[0] === 3 && st.cash[seat] >= ev[1]) st.cash[seat] += 5;\n    }\n    const n = ctx.players.length;\n    if (st.done.every(Boolean)) return finish(st, ctx);\n    for (let step = 1; step <= n; step++) {\n      const cand = (seat + step) % n;\n      if (!st.done[cand]) { st.seat = cand; break; }\n    }\n    if (st.plies >= BUDGET) return finish(st, ctx);\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) { return legalMoves(state)[0]; },\n  randomMove(state, playerId, ctx) { return legalMoves(state)[0]; }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "\nconst BUDGET = 200;\nfunction hashStr(s) { let h = 0; for (let i = 0; i < s.length; i++) { h = ((h * 31) + s.charCodeAt(i)) >>> 0; } return h; }\nfunction activeHumans(ctx) { return ctx.players.filter((p) => p.kind === \"human\" && p.active !== false); }\nfunction settle(winnerId, ctx) {\n  const hs = activeHumans(ctx);\n  const pot = ctx.pot;\n  const out = {};\n  if (hs.length === 0) return out;\n  if (winnerId && hs.some((p) => p.id === winnerId)) {\n    for (const p of hs) out[p.id] = p.id === winnerId ? pot : 0;\n    return out;\n  }\n  const base = Math.floor(pot / hs.length);\n  let rem = pot - base * hs.length;\n  for (const p of hs) { out[p.id] = base + (rem > 0 ? 1 : 0); if (rem > 0) rem--; }\n  return out;\n}\nfunction spin(state, ctx, salt, n) {\n  if (state.random_dice) return Math.floor(ctx.random()*n);\n  const text = ctx.players.map((p) => p.id).join(\"|\") + \"|\" + state.plies + \"|\" + state.seat + salt;\n  return hashStr(text) % n;\n}\nfunction eventOf(day) {\n  const kind = (day * 7) % 6;\n  if (kind === 0 || kind === 5) return [0, 0];\n  if (kind === 1 || kind === 4) return [1, (day % 4) + 2];\n  if (kind === 2) return [2, (day % 5) + 2];\n  return [3, 4];\n}\nfunction legalMoves(state) {\n  if (state.over || state.done[state.seat]) return [];\n  return [{ go: true }];\n}\nfunction sameMove(a, b) { return a.go === b.go; }\nfunction finish(st, ctx) {\n  const top = Math.max(...st.cash);\n  const winners = st.cash.map((v, i) => (v === top ? i : -1)).filter((i) => i >= 0);\n  st.over = true;\n  if (winners.length > 1) {\n    st.draw = true;\n    return { state: st, turn: null, payouts: settle(null, ctx) };\n  }\n  st.winner = winners[0];\n  return { state: st, turn: null, payouts: settle(ctx.players[winners[0]].id, ctx) };\n}\nconst game = {\n  newMatch(ctx) {\n    return { state: { random_dice:true, pos: ctx.players.map(() => 0), cash: ctx.players.map(() => 12), done: ctx.players.map(() => false), seat: 0, winner: null, over: false, draw: false, plies: 0 }, turn: [ctx.players[0].id] };\n  },\n  viewFor(state, playerId, ctx) {\n    const yourSeat = ctx.players.findIndex((p) => p.id === playerId);\n    return {\n      pos: state.pos, cash: state.cash, done: state.done,\n      ...(state.last_move ? { last_move: state.last_move } : {}),\n      seat: state.seat, your_seat: yourSeat,\n      winner: state.winner,\n      winner_name: state.winner === null ? null : ctx.players[state.winner].display_name,\n      over: state.over, draw: state.draw,\n      plies_left: BUDGET - state.plies,\n      options: yourSeat === state.seat ? legalMoves(state) : []\n    };\n  },\n  applyMove(state, playerId, move, ctx) {\n    if (state.over) throw new InvalidMove(\"the game is over\");\n    const seat = ctx.players.findIndex((p) => p.id === playerId);\n    if (seat !== state.seat) throw new InvalidMove(\"it is not your turn\");\n    if (!move || typeof move !== \"object\" || Array.isArray(move)) throw new InvalidMove(\"that move is not allowed\");\n    if (!legalMoves(state).some((m) => sameMove(m, move))) throw new InvalidMove(\"that move is not allowed\");\n    const st = JSON.parse(JSON.stringify(state));\n    const die = spin(state, ctx, \"|payday\", 6) + 1;\n    st.plies = state.plies + 1;\n    const day = st.pos[seat] + die;\n    if (day >= 31) {\n      st.pos[seat] = 31;\n      st.cash[seat] += 15;\n      st.done[seat] = true;\n    } else {\n      st.pos[seat] = day;\n      const ev = eventOf(day);\n      if (ev[0] === 1) st.cash[seat] -= ev[1];\n      else if (ev[0] === 2) st.cash[seat] += ev[1];\n      else if (ev[0] === 3 && st.cash[seat] >= ev[1]) st.cash[seat] += 5;\n    }\n    st.last_move = { seat, from: state.pos[seat], roll: die, cash_delta: st.cash[seat] - state.cash[seat] };\n    const n = ctx.players.length;\n    if (st.done.every(Boolean)) return finish(st, ctx);\n    for (let step = 1; step <= n; step++) {\n      const cand = (seat + step) % n;\n      if (!st.done[cand]) { st.seat = cand; break; }\n    }\n    if (st.plies >= BUDGET) return finish(st, ctx);\n    return { state: st, turn: [ctx.players[st.seat].id] };\n  },\n  computerMove(state, playerId, ctx) { return legalMoves(state)[0]; },\n  randomMove(state, playerId, ctx) { return legalMoves(state)[0]; }\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const single = winner => winner == null || winner === -1 || winner === 'draw'\n      ? {kind: 'draw'} : win([winner]);\n    return single(state.winner);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
   "translations": {
     "ar": {
       "display_name": "يوم القبض",
       "short_description": "يوم القبض: تجوّل في أيام شهر واحد — فواتير ومكاسب مفاجئة وصفقات حلوة — واقبض راتبك في اليوم 31، واختم بأمتلأ محفظة.",
       "game_logic_rules": "اللوح شهر واحد: الأيام من 0 إلى 31، واليوم 31 هو يوم القبض. ويبدأ الجميع في اليوم 0 ومعهم 12 دولاراً. ففي دورك، ارمِ وتقدّم بذلك العدد من الأيام. واليوم الذي تنزل فيه يقرر ما يحدث، وفق النمط المطبوع في التقويم: فبعض الأيام تجلب فاتورة من دولارين إلى خمسة يجب أن تدفعها؛ وبعضها يجلب مكسباً مفاجئاً من دولارين إلى ستة؛ وأيام الصفقات تتيح لك تحويل 4 دولارات إلى 9 — ربح خمسة دولارات — إن كان معك الأربعة لتخاطر بها؛ والباقي هادئ. فإذا بلغت اليوم 31 أو تجاوزته انتهى الشهر بالنسبة إليك: اقبض راتباً قدره 15 دولاراً وانتظر عند يوم القبض ريثما ينهي الآخرون. فإذا بلغ الجميع يوم القبض، فازت أمتلأ محفظة، والتعادل تعادل. وقد تنزل النقود تحت الصفر خلال الشهر؛ فالعدّ النهائي وحده هو المهم. وإن مرّت 200 دور، عُدّت المحافظ حيث تقف.",
-      "game_ui_rules": "سطر يُظهر نقود كل لاعب، والتالي مربعه. وزر واحد يرمي.",
+      "game_ui_rules": "اختر رمي النرد في دورك. تعرض اللوحة نتيجة آخر رمية وأثرها في الرصيد، ورصيد كل لاعب مرقّم واليوم الذي وصل إليه.",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "يوم الصفقة لا يكون حلواً إلا إذا احتفظت بالأربعة لتخاطر بها.",
         "How to play": "كيفية اللعب"
       },
       "client_strings": {
-        "cash_label": "{name}: {n}$",
         "draw": "إنه تعادل.",
         "go_word": "ارمِ",
-        "pos_label": "{name}: {n}",
         "server_it_is_not_your_turn": "ليس دورك",
         "server_that_move_is_not_allowed": "هذه الحركة غير مسموحة",
         "server_the_game_is_over": "انتهت اللعبة",
-        "title": "يوم القبض",
-        "waiting_for": "في انتظار {name}.",
         "wins": "{name} يفوز!",
-        "your_move": "دورك.",
-        "deck_left": "الرزمة · {n}",
-        "items_count": "تبقّى {n} للشراء",
-        "shopping_list": "قائمة مشترياتك · {items}",
-        "eliminated": "خارج اللعب"
+        "turn_now": "يا {name}، ارمِ النرد",
+        "turn_for": "الدور على {name}",
+        "resigned": "لقد انسحبت",
+        "timed_out": "انتهى الوقت",
+        "match_ended": "انتهت المباراة",
+        "die_result": "نتيجة الرمية: {n}",
+        "rolled": "رمى {name} وحصل على {n}",
+        "salary_result": "يوم القبض · الراتب +{amount} $",
+        "bill_result": "اليوم {day} · فاتورة −{amount} $",
+        "windfall_result": "اليوم {day} · مكسب +{amount} $",
+        "deal_result": "اليوم {day} · ربح الصفقة +{amount} $",
+        "missed_deal": "اليوم {day} · الصفقة تحتاج 4 $",
+        "quiet_result": "اليوم {day} · الرصيد كما هو",
+        "goal": "الفوز لمن يملك أكبر رصيد في نهاية الشهر",
+        "start": "يبدأ الجميع بـ 12 $",
+        "month_over": "وصل الجميع إلى يوم القبض",
+        "turn_limit": "بلغت المباراة حد الأدوار",
+        "bill_key": "فاتورة",
+        "windfall_key": "مكسب",
+        "deal_key": "صفقة",
+        "endpoint_key": "بداية/نهاية",
+        "start_day": "البداية",
+        "pay_day": "يوم القبض",
+        "day": "اليوم {day}",
+        "day_event": "اليوم {day} · {event}",
+        "position": "{name} · {location}",
+        "wallet": "{cash} $ · {location}"
       }
     },
     "de": {
       "display_name": "Pay Day",
       "short_description": "Pay Day: Würfle dich durch die Tage eines Monats — Rechnungen, Glücksfälle und süße Geschäfte — kassiere am 31. dein Gehalt und ende mit der vollsten Geldbörse.",
       "game_logic_rules": "Das Brett ist ein Monat: die Tage 0 bis 31, und Tag 31 ist Zahltag. Jeder beginnt an Tag 0 mit 12 $. Würfle in deinem Zug und ziehe so viele Tage vor. Der Tag, auf dem du landest, entscheidet, was geschieht, nach dem Muster, das in den Kalender gedruckt ist: Manche Tage bringen eine Rechnung von 2 bis 5 $, die du zahlen musst; manche bringen einen Glücksfall von 2 bis 6 $; Geschäftstage lassen dich 4 $ in 9 $ verwandeln — 5 $ Gewinn — wenn du die 4 $ zum Einsetzen hast; der Rest ist ruhig. Erreiche oder überschreite Tag 31, und der Monat endet für dich: Kassiere ein Gehalt von 15 $ und warte am Zahltag, während die anderen fertig werden. Wenn alle den Zahltag erreicht haben, gewinnt die vollste Geldbörse, und ein Gleichstand ist unentschieden. Bargeld darf während des Monats unter null fallen; nur die Endzählung zählt. Vergehen 200 Züge, werden die Geldbörsen gezählt, wo sie stehen.",
-      "game_ui_rules": "Eine Zeile zeigt das Bargeld jedes Spielers, die nächste sein Feld. Ein einziger Knopf würfelt.",
+      "game_ui_rules": "Wähle in deinem Zug Würfeln. Der Plan zeigt den letzten Wurf mit seiner Auswirkung auf das Geld sowie den Geldbetrag und den Tag jedes nummerierten Spielers.",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "Ein Geschäftstag ist nur süß, wenn du die 4 $ zum Einsetzen behalten hast.",
         "How to play": "So wird gespielt"
       },
       "client_strings": {
-        "cash_label": "{name}: {n} $",
         "draw": "Unentschieden.",
         "go_word": "Würfeln",
-        "pos_label": "{name}: {n}",
         "server_it_is_not_your_turn": "du bist nicht dran",
         "server_that_move_is_not_allowed": "dieser Zug ist nicht erlaubt",
         "server_the_game_is_over": "das Spiel ist vorbei",
-        "title": "Pay Day",
-        "waiting_for": "Warten auf {name}.",
         "wins": "{name} gewinnt!",
-        "your_move": "Du bist dran.",
-        "deck_left": "Stapel · {n}",
-        "items_count": "{n} zu kaufen",
-        "shopping_list": "Deine Einkaufsliste · {items}",
-        "eliminated": "Ausgeschieden"
+        "turn_now": "{name}, würfle",
+        "turn_for": "{name} ist dran",
+        "resigned": "Du hast aufgegeben",
+        "timed_out": "Zeit abgelaufen",
+        "match_ended": "Partie beendet",
+        "die_result": "Gewürfelt: {n}",
+        "rolled": "{name} würfelt {n}",
+        "salary_result": "Zahltag · Gehalt +{amount} $",
+        "bill_result": "Tag {day} · Rechnung −{amount} $",
+        "windfall_result": "Tag {day} · Bonus +{amount} $",
+        "deal_result": "Tag {day} · Gewinn +{amount} $",
+        "missed_deal": "Tag {day} · Geschäft kostet 4 $",
+        "quiet_result": "Tag {day} · Geld unverändert",
+        "goal": "Am Monatsende gewinnt das meiste Geld",
+        "start": "Alle starten mit 12 $",
+        "month_over": "Alle haben den Zahltag erreicht",
+        "turn_limit": "Zuglimit erreicht",
+        "bill_key": "Rechnung",
+        "windfall_key": "Bonus",
+        "deal_key": "Geschäft",
+        "endpoint_key": "Start/Ziel",
+        "start_day": "Start",
+        "pay_day": "Zahltag",
+        "day": "Tag {day}",
+        "day_event": "Tag {day} · {event}",
+        "position": "{name} · {location}",
+        "wallet": "{cash} $ · {location}"
       }
     },
     "es": {
       "display_name": "Pay Day",
       "short_description": "Pay Day: avanza por los días de un mes — facturas, golpes de suerte y tratos dulces — cobra tu sueldo el día 31, y termina con la cartera más llena.",
       "game_logic_rules": "El tablero es un mes: días 0 a 31, y el día 31 es el Día de Pago. Todos empiezan el día 0 con 12 $. En tu turno, tira y avanza tantos días. El día en que caes decide qué pasa, según el patrón impreso en el calendario: algunos días traen una factura de 2 a 5 $ que debes pagar; algunos traen un golpe de suerte de 2 a 6 $; los días de trato te dejan convertir 4 $ en 9 $ — una ganancia de 5 $ — si tienes los 4 $ para apostar; el resto son tranquilos. Llega o pasa el día 31 y el mes termina para ti: cobra un sueldo de 15 $ y espera en el Día de Pago mientras los demás terminan. Cuando todos hayan llegado al Día de Pago, gana la cartera más llena, y un empate es tablas. El efectivo puede bajar de cero durante el mes; solo cuenta el recuento final. Si pasan 200 turnos, las carteras se cuentan donde estén.",
-      "game_ui_rules": "Una línea muestra el efectivo de cada jugador, la siguiente su casilla. Un solo botón tira.",
+      "game_ui_rules": "En tu turno, pulsa Tirar. El tablero muestra la última tirada, su efecto en el dinero y el saldo y el día de cada jugador numerado.",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "Un día de trato solo es dulce si guardaste los 4 $ para apostar.",
         "How to play": "Cómo jugar"
       },
       "client_strings": {
-        "cash_label": "{name}: {n} $",
         "draw": "Es un empate.",
         "go_word": "Tirar",
-        "pos_label": "{name}: {n}",
         "server_it_is_not_your_turn": "no es tu turno",
         "server_that_move_is_not_allowed": "ese movimiento no está permitido",
         "server_the_game_is_over": "la partida terminó",
-        "title": "Pay Day",
-        "waiting_for": "Esperando a {name}.",
         "wins": "¡{name} gana!",
-        "your_move": "Tu turno.",
-        "deck_left": "Mazo · {n}",
-        "items_count": "Faltan {n}",
-        "shopping_list": "Tu lista de compras · {items}",
-        "eliminated": "Fuera"
+        "turn_now": "{name}, tira el dado",
+        "turn_for": "Le toca a {name}",
+        "resigned": "Te retiraste",
+        "timed_out": "Se acabó el tiempo",
+        "match_ended": "Partida terminada",
+        "die_result": "Resultado: {n}",
+        "rolled": "{name} sacó {n}",
+        "salary_result": "Día de pago · Sueldo +{amount} $",
+        "bill_result": "Día {day} · Factura −{amount} $",
+        "windfall_result": "Día {day} · Premio +{amount} $",
+        "deal_result": "Día {day} · Ganancia +{amount} $",
+        "missed_deal": "Día {day} · Trato cuesta 4 $",
+        "quiet_result": "Día {day} · Sin cambios",
+        "goal": "Gana quien acabe el mes con más dinero",
+        "start": "Todos empiezan con 12 $",
+        "month_over": "Todos llegaron al día de pago",
+        "turn_limit": "Se alcanzó el límite de turnos",
+        "bill_key": "Factura",
+        "windfall_key": "Premio",
+        "deal_key": "Trato",
+        "endpoint_key": "Extremos",
+        "start_day": "Inicio",
+        "pay_day": "Día de pago",
+        "day": "Día {day}",
+        "day_event": "Día {day} · {event}",
+        "position": "{name} · {location}",
+        "wallet": "{cash} $ · {location}"
       }
     },
     "fr": {
       "display_name": "Pay Day",
       "short_description": "Pay Day : avancez à travers les jours d'un mois — factures, aubaines et bonnes affaires — touchez votre salaire le jour 31, et finissez avec le portefeuille le plus plein.",
       "game_logic_rules": "Le plateau est un mois : les jours 0 à 31, et le jour 31 est le Jour de Paie. Chacun commence au jour 0 avec 12 $. À votre tour, lancez et avancez d'autant de jours. Le jour où vous atterrissez décide de ce qui se passe, selon le motif imprimé dans le calendrier : certains jours apportent une facture de 2 à 5 $ à payer ; certains apportent une aubaine de 2 à 6 $ ; les jours d'affaires vous laissent transformer 4 $ en 9 $ — un profit de 5 $ — si vous avez les 4 $ à miser ; le reste est calme. Atteignez ou dépassez le jour 31 et le mois se termine pour vous : touchez un salaire de 15 $ et attendez au Jour de Paie pendant que les autres finissent. Quand tout le monde a atteint le Jour de Paie, le portefeuille le plus plein gagne, et une égalité est nulle. L'argent peut passer sous zéro pendant le mois ; seul le compte final compte. Si 200 tours passent, les portefeuilles sont comptés là où ils sont.",
-      "game_ui_rules": "Une ligne montre l'argent de chaque joueur, la suivante sa case. Un seul bouton lance.",
+      "game_ui_rules": "À votre tour, sélectionnez Lancer. Le plateau montre le dernier lancer, son effet sur le solde et l’argent et la position de chaque joueur numéroté.",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "Un jour d'affaires n'est doux que si vous avez gardé les 4 $ à miser.",
         "How to play": "Comment jouer"
       },
       "client_strings": {
-        "cash_label": "{name} : {n} $",
         "draw": "Match nul.",
         "go_word": "Lancer",
-        "pos_label": "{name} : {n}",
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
         "server_that_move_is_not_allowed": "ce coup n'est pas autorisé",
         "server_the_game_is_over": "la partie est terminée",
-        "title": "Pay Day",
-        "waiting_for": "En attente de {name}.",
         "wins": "{name} gagne !",
-        "your_move": "À vous de jouer.",
-        "deck_left": "Pioche · {n}",
-        "items_count": "{n} à acheter",
-        "shopping_list": "Votre liste d’achats · {items}",
-        "eliminated": "Éliminé"
+        "turn_now": "{name}, lancez le dé",
+        "turn_for": "Au tour de {name}",
+        "resigned": "Vous avez abandonné",
+        "timed_out": "Temps écoulé",
+        "match_ended": "Partie terminée",
+        "die_result": "Résultat du dé : {n}",
+        "rolled": "{name} a fait {n}",
+        "salary_result": "Jour de paie · Salaire +{amount} $",
+        "bill_result": "Jour {day} · Facture −{amount} $",
+        "windfall_result": "Jour {day} · Bonus +{amount} $",
+        "deal_result": "Jour {day} · Bénéfice +{amount} $",
+        "missed_deal": "Jour {day} · Il faut 4 $",
+        "quiet_result": "Jour {day} · Solde inchangé",
+        "goal": "En fin de mois, le plus riche gagne",
+        "start": "Chacun commence avec 12 $",
+        "month_over": "Tous ont atteint le jour de paie",
+        "turn_limit": "Limite de tours atteinte",
+        "bill_key": "Facture",
+        "windfall_key": "Bonus",
+        "deal_key": "Affaire",
+        "endpoint_key": "Bornes",
+        "start_day": "Départ",
+        "pay_day": "Jour de paie",
+        "day": "Jour {day}",
+        "day_event": "Jour {day} · {event}",
+        "position": "{name} · {location}",
+        "wallet": "{cash} $ · {location}"
       }
     },
     "hi": {
       "display_name": "पे डे",
       "short_description": "पे डे: एक महीने के दिनों में घूमें — बिल, अचानक लाभ और मीठे सौदे — 31वें दिन अपनी तनख्वाह लें, और सबसे भरे बटुए के साथ समाप्त करें।",
       "game_logic_rules": "बोर्ड एक महीना है: दिन 0 से 31, और दिन 31 पे डे है। हर कोई 12 $ के साथ दिन 0 से शुरू करता है। अपनी बारी पर पासा फेंकें और उतने दिन आगे बढ़ें। जिस दिन आप उतरते हैं वह तय करता है कि क्या होगा, कैलेंडर में छपे पैटर्न के अनुसार: कुछ दिन 2 से 5 $ का बिल लाते हैं जो आपको देना होगा; कुछ दिन 2 से 6 $ का अचानक लाभ लाते हैं; सौदे वाले दिन आप 4 $ को 9 $ में बदल सकते हैं — 5 $ का लाभ — यदि आपके पास लगाने को 4 $ हों; बाकी शांत हैं। दिन 31 पर पहुँचें या पार करें और महीना आपके लिए खत्म: 15 $ तनख्वाह लें और पे डे पर इंतज़ार करें जबकि बाकी समाप्त करें। जब सभी पे डे पर पहुँच जाएँ, तो सबसे भरा बटुआ जीतता है, और बराबरी ड्रॉ होती है। महीने के दौरान नकदी शून्य से नीचे जा सकती है; केवल अंतिम गिनती मायने रखती है। यदि 200 बारी बीत जाएँ, तो बटुए वहीं गिने जाते हैं जहाँ वे हैं।",
-      "game_ui_rules": "एक पंक्ति हर खिलाड़ी की नकदी दिखाती है, अगली उनका खाना। एक ही बटन फेंकता है।",
+      "game_ui_rules": "अपनी बारी में पासा फेंकें। बोर्ड पिछली फेंक और उसका नकद असर दिखाता है, साथ ही हर क्रमांकित खिलाड़ी की नकद राशि और दिन भी।",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "सौदे वाला दिन तभी मीठा है जब आपने लगाने के 4 $ बचा रखे हों।",
         "How to play": "कैसे खेलें"
       },
       "client_strings": {
-        "cash_label": "{name}: ${n}",
         "draw": "यह बराबरी है।",
         "go_word": "पासा फेंकें",
-        "pos_label": "{name}: {n}",
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
         "server_that_move_is_not_allowed": "यह चाल अनुमत नहीं है",
         "server_the_game_is_over": "खेल समाप्त हो गया है",
-        "title": "पे डे",
-        "waiting_for": "{name} की प्रतीक्षा है।",
         "wins": "{name} जीता!",
-        "your_move": "आपकी बारी।",
-        "deck_left": "गड्डी · {n}",
-        "items_count": "{n} खरीदने हैं",
-        "shopping_list": "खरीदारी सूची · {items}",
-        "eliminated": "बाहर"
+        "turn_now": "{name}, पासा फेंकें",
+        "turn_for": "{name} की बारी है",
+        "resigned": "आपने खेल छोड़ दिया",
+        "timed_out": "समय समाप्त हो गया",
+        "match_ended": "खेल समाप्त हुआ",
+        "die_result": "पासे पर {n} आया",
+        "rolled": "{name} के पासे पर {n} आया",
+        "salary_result": "वेतन दिवस · वेतन +${amount}",
+        "bill_result": "दिन {day} · बिल −${amount}",
+        "windfall_result": "दिन {day} · अचानक लाभ +${amount}",
+        "deal_result": "दिन {day} · सौदे का लाभ +${amount}",
+        "missed_deal": "दिन {day} · सौदे के लिए $4 चाहिए",
+        "quiet_result": "दिन {day} · नकद में बदलाव नहीं",
+        "goal": "महीने के अंत में सबसे अधिक नकद वाला जीतेगा",
+        "start": "हर खिलाड़ी $12 से शुरू करता है",
+        "month_over": "सभी वेतन दिवस पर पहुँच गए",
+        "turn_limit": "बारी की सीमा पूरी हुई",
+        "bill_key": "बिल",
+        "windfall_key": "लाभ",
+        "deal_key": "सौदा",
+        "endpoint_key": "शुरू/अंत",
+        "start_day": "शुरुआत",
+        "pay_day": "वेतन दिवस",
+        "day": "दिन {day}",
+        "day_event": "दिन {day} · {event}",
+        "position": "{name} · {location}",
+        "wallet": "${cash} · {location}"
       }
     },
     "pt": {
       "display_name": "Pay Day",
       "short_description": "Pay Day: role pelos dias de um mês — contas, ganhos inesperados e bons negócios — receba o seu salário no dia 31, e termine com a carteira mais cheia.",
       "game_logic_rules": "O tabuleiro é um mês: dias 0 a 31, e o dia 31 é o Dia de Pagamento. Todos começam no dia 0 com 12 $. Na sua vez, role e avance esse número de dias. O dia em que cai decide o que acontece, pelo padrão impresso no calendário: alguns dias trazem uma conta de 2 a 5 $ que tem de pagar; alguns trazem um ganho inesperado de 2 a 6 $; os dias de negócio deixam-no transformar 4 $ em 9 $ — um lucro de 5 $ — se tiver os 4 $ para apostar; o resto é calmo. Alcance ou passe o dia 31 e o mês termina para si: receba um salário de 15 $ e espere no Dia de Pagamento enquanto os outros terminam. Quando todos tiverem chegado ao Dia de Pagamento, a carteira mais cheia vence, e um empate é empate. O dinheiro pode ficar abaixo de zero durante o mês; só a contagem final importa. Se passarem 200 turnos, as carteiras são contadas onde estiverem.",
-      "game_ui_rules": "Uma linha mostra o dinheiro de cada jogador, a seguinte a sua casa. Um único botão rola.",
+      "game_ui_rules": "No seu turno, selecione Lançar. O tabuleiro mostra a última jogada, seu efeito no saldo e o dinheiro e o dia de cada jogador numerado.",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "Um dia de negócio só é doce se guardou os 4 $ para apostar.",
         "How to play": "Como jogar"
       },
       "client_strings": {
-        "cash_label": "{name}: {n} $",
         "draw": "É um empate.",
         "go_word": "Rolar",
-        "pos_label": "{name}: {n}",
         "server_it_is_not_your_turn": "não é a sua vez",
         "server_that_move_is_not_allowed": "esse movimento não é permitido",
         "server_the_game_is_over": "o jogo acabou",
-        "title": "Pay Day",
-        "waiting_for": "Aguardando {name}.",
         "wins": "{name} vence!",
-        "your_move": "Sua vez.",
-        "deck_left": "Baralho · {n}",
-        "items_count": "{n} para comprar",
-        "shopping_list": "Sua lista de compras · {items}",
-        "eliminated": "Eliminado"
+        "turn_now": "{name}, lance o dado",
+        "turn_for": "É a vez de {name}",
+        "resigned": "Você desistiu",
+        "timed_out": "O tempo acabou",
+        "match_ended": "Partida encerrada",
+        "die_result": "Resultado: {n}",
+        "rolled": "{name} tirou {n}",
+        "salary_result": "Dia de pagamento · Salário +{amount} $",
+        "bill_result": "Dia {day} · Conta −{amount} $",
+        "windfall_result": "Dia {day} · Bônus +{amount} $",
+        "deal_result": "Dia {day} · Lucro +{amount} $",
+        "missed_deal": "Dia {day} · Negócio custa 4 $",
+        "quiet_result": "Dia {day} · Saldo igual",
+        "goal": "Quem tiver mais dinheiro no fim vence",
+        "start": "Todos começam com 12 $",
+        "month_over": "Todos chegaram ao dia de pagamento",
+        "turn_limit": "Limite de turnos atingido",
+        "bill_key": "Conta",
+        "windfall_key": "Bônus",
+        "deal_key": "Negócio",
+        "endpoint_key": "Extremos",
+        "start_day": "Início",
+        "pay_day": "Pagamento",
+        "day": "Dia {day}",
+        "day_event": "Dia {day} · {event}",
+        "position": "{name} · {location}",
+        "wallet": "{cash} $ · {location}"
       }
     },
     "zh": {
       "display_name": "发薪日",
       "short_description": "发薪日：掷骰走过一个月的每一天——账单、横财和好买卖——在第 31 天领工资，以最鼓的钱包结束。",
       "game_logic_rules": "棋盘是一个月：第 0 天到第 31 天，第 31 天是发薪日。每人从第 0 天开始，持有 12 元。轮到你时，掷骰子并前进相应天数。你落到的那一天决定会发生什么，依据印在日历上的规律：有些日子带来 2 到 5 元必须支付的账单；有些日子带来 2 到 6 元的横财；买卖日让你把 4 元变成 9 元——净赚 5 元——前提是你有 4 元本钱；其余日子则平静无事。到达或越过第 31 天，你的月份结束：领取 15 元工资，在发薪日等待其他人完成。当所有人都到达发薪日时，钱包最鼓者获胜，平手则平局。月中现金可以低于零；只有最终计数才算数。若 200 个回合过去，就按当时钱包计数。",
-      "game_ui_rules": "一行显示每位玩家的现金，下一行显示他们的位置。一个按钮用于掷骰子。",
+      "game_ui_rules": "轮到你时选择掷骰子。棋盘显示上次掷骰结果及现金变化，以及各编号玩家的现金和所在日期。",
       "tutorial_strings": {
         "A deal day is only sweet if you kept the $4 to stake.": "只有留着 4 元本钱，买卖日才是甜的。",
         "How to play": "玩法"
       },
       "client_strings": {
-        "cash_label": "{name}：{n}元",
         "draw": "平局。",
         "go_word": "掷骰",
-        "pos_label": "{name}：{n}",
         "server_it_is_not_your_turn": "还没轮到你",
         "server_that_move_is_not_allowed": "不允许这样走",
         "server_the_game_is_over": "游戏已结束",
-        "title": "发薪日",
-        "waiting_for": "等待{name}。",
         "wins": "{name}获胜！",
-        "your_move": "轮到你了。",
-        "deck_left": "牌堆 · {n}",
-        "items_count": "还需买 {n} 件",
-        "shopping_list": "购物清单 · {items}",
-        "eliminated": "出局"
+        "turn_now": "{name}，请掷骰子",
+        "turn_for": "轮到 {name}",
+        "resigned": "你已认输",
+        "timed_out": "时间已到",
+        "match_ended": "对局已结束",
+        "die_result": "掷出 {n} 点",
+        "rolled": "{name} 掷出 {n} 点",
+        "salary_result": "发薪日 · 工资 +${amount}",
+        "bill_result": "第 {day} 天 · 账单 −${amount}",
+        "windfall_result": "第 {day} 天 · 意外收入 +${amount}",
+        "deal_result": "第 {day} 天 · 交易获利 +${amount}",
+        "missed_deal": "第 {day} 天 · 交易需要 $4",
+        "quiet_result": "第 {day} 天 · 现金不变",
+        "goal": "月底现金最多者获胜",
+        "start": "每人起始现金为 $12",
+        "month_over": "所有人都到达发薪日",
+        "turn_limit": "已达到回合上限",
+        "bill_key": "账单",
+        "windfall_key": "意外收入",
+        "deal_key": "交易",
+        "endpoint_key": "起点/终点",
+        "start_day": "起点",
+        "pay_day": "发薪日",
+        "day": "第 {day} 天",
+        "day_event": "第 {day} 天 · {event}",
+        "position": "{name} · {location}",
+        "wallet": "${cash} · {location}"
       }
     }
   },
@@ -981,8 +1225,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 640,
-      "height": 565
+      "width": 423,
+      "height": 502
     },
     "boards": [
       {
@@ -990,137 +1234,193 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 640,
-        "height": 565,
-        "color": "#294840",
-        "line_color": "#64827d"
-      },
-      {
-        "id": "status",
-        "kind": "zone",
-        "x": 13,
-        "y": 96,
-        "width": 614,
-        "height": 96,
-        "color": "#39584f",
-        "line_color": "#69827a"
+        "width": 423,
+        "height": 502,
+        "color": "#253f39",
+        "line_color": "#8da79f"
       }
     ],
     "piece_types": {
-      "step": {
-        "shape": "circle",
-        "width": 47,
-        "height": 47,
-        "color": "#74968e",
-        "font_size": 28,
-        "text_color": "#193843"
-      },
-      "highlight": {
-        "shape": "circle",
-        "width": 53,
-        "height": 53,
-        "color": "#edcb8e",
-        "font_size": 31,
-        "text_color": "#3d3a32"
-      },
-      "guess": {
+      "quiet": {
         "shape": "rect",
-        "width": 69,
-        "height": 42,
-        "color": "#547a78",
-        "font_size": 16,
-        "text_color": "#eadfc4"
+        "width": 48,
+        "height": 45,
+        "color": "#e4e9da",
+        "font_size": 21,
+        "text_color": "#231f27"
+      },
+      "bill": {
+        "shape": "rect",
+        "width": 48,
+        "height": 45,
+        "color": "#ffc3b6",
+        "font_size": 21,
+        "text_color": "#231f27"
+      },
+      "windfall": {
+        "shape": "rect",
+        "width": 48,
+        "height": 45,
+        "color": "#aee4c2",
+        "font_size": 21,
+        "text_color": "#231f27"
+      },
+      "deal": {
+        "shape": "rect",
+        "width": 48,
+        "height": 45,
+        "color": "#ffd993",
+        "font_size": 21,
+        "text_color": "#231f27"
+      },
+      "endpoint": {
+        "shape": "rect",
+        "width": 48,
+        "height": 45,
+        "color": "#a6d5ef",
+        "font_size": 21,
+        "text_color": "#231f27"
+      },
+      "bill_key": {
+        "shape": "rect",
+        "width": 12,
+        "height": 12,
+        "color": "#ffc3b6",
+        "font_size": 7,
+        "text_color": "#231f27"
+      },
+      "windfall_key": {
+        "shape": "rect",
+        "width": 12,
+        "height": 12,
+        "color": "#aee4c2",
+        "font_size": 7,
+        "text_color": "#231f27"
+      },
+      "deal_key": {
+        "shape": "rect",
+        "width": 12,
+        "height": 12,
+        "color": "#ffd993",
+        "font_size": 7,
+        "text_color": "#231f27"
+      },
+      "endpoint_key": {
+        "shape": "rect",
+        "width": 12,
+        "height": 12,
+        "color": "#a6d5ef",
+        "font_size": 7,
+        "text_color": "#231f27"
       },
       "pawn_0": {
         "shape": "circle",
-        "width": 23,
-        "height": 23,
-        "color": "#efcc8a",
-        "font_size": 14,
-        "text_color": "#243949"
+        "width": 13,
+        "height": 13,
+        "color": "#253f39",
+        "font_size": 11,
+        "text_color": "#ffd993"
+      },
+      "seat_0": {
+        "shape": "circle",
+        "width": 20,
+        "height": 20,
+        "color": "#ffd993",
+        "font_size": 15,
+        "text_color": "#231f27"
       },
       "pawn_1": {
         "shape": "circle",
-        "width": 23,
-        "height": 23,
+        "width": 13,
+        "height": 13,
+        "color": "#253f39",
+        "font_size": 11,
+        "text_color": "#a6d5ef"
+      },
+      "seat_1": {
+        "shape": "circle",
+        "width": 20,
+        "height": 20,
         "color": "#a6d5ef",
-        "font_size": 14,
-        "text_color": "#243949"
+        "font_size": 15,
+        "text_color": "#231f27"
       },
       "pawn_2": {
         "shape": "circle",
-        "width": 23,
-        "height": 23,
-        "color": "#d0bced",
-        "font_size": 14,
-        "text_color": "#243949"
+        "width": 13,
+        "height": 13,
+        "color": "#253f39",
+        "font_size": 11,
+        "text_color": "#dfc8fa"
+      },
+      "seat_2": {
+        "shape": "circle",
+        "width": 20,
+        "height": 20,
+        "color": "#dfc8fa",
+        "font_size": 15,
+        "text_color": "#231f27"
       },
       "pawn_3": {
         "shape": "circle",
-        "width": 23,
-        "height": 23,
-        "color": "#e6a89b",
-        "font_size": 14,
-        "text_color": "#243949"
+        "width": 13,
+        "height": 13,
+        "color": "#253f39",
+        "font_size": 11,
+        "text_color": "#ffc3b6"
       },
-      "card_0": {
-        "shape": "rect",
-        "width": 64,
-        "height": 73,
-        "color": "#efcc8a",
-        "font_size": 38,
-        "text_color": "#34394b"
+      "seat_3": {
+        "shape": "circle",
+        "width": 20,
+        "height": 20,
+        "color": "#ffc3b6",
+        "font_size": 15,
+        "text_color": "#231f27"
       },
-      "card_1": {
-        "shape": "rect",
-        "width": 64,
-        "height": 73,
-        "color": "#a6d5ef",
-        "font_size": 38,
-        "text_color": "#34394b"
-      },
-      "card_2": {
-        "shape": "rect",
-        "width": 64,
-        "height": 73,
-        "color": "#d0bced",
-        "font_size": 38,
-        "text_color": "#34394b"
-      },
-      "card_3": {
-        "shape": "rect",
-        "width": 64,
-        "height": 73,
-        "color": "#e6a89b",
-        "font_size": 38,
-        "text_color": "#34394b"
-      },
-      "card_9": {
-        "shape": "rect",
-        "width": 64,
-        "height": 73,
-        "color": "#747e8f",
-        "font_size": 38,
-        "text_color": "#ece4d2"
+      "die": {
+        "shape": "dice",
+        "width": 35,
+        "height": 35,
+        "color": "#fff4e3",
+        "font_size": 21,
+        "text_color": "#231f27"
       }
     },
     "strings": {
-      "title": "Pay Day",
-      "your_move": "Your move.",
-      "waiting_for": "Waiting for {name}.",
       "wins": "{name} wins!",
       "go_word": "Roll",
-      "pos_label": "{name}: {n}",
-      "cash_label": "{name}: ${n}",
       "draw": "It's a draw.",
       "server_the_game_is_over": "the game is over",
       "server_it_is_not_your_turn": "it is not your turn",
       "server_that_move_is_not_allowed": "that move is not allowed",
-      "deck_left": "Deck · {n}",
-      "items_count": "{n} to buy",
-      "shopping_list": "Your shopping list · {items}",
-      "eliminated": "Out"
+      "turn_now": "{name}, roll the die",
+      "turn_for": "{name} is next",
+      "resigned": "You resigned",
+      "timed_out": "Time ran out",
+      "match_ended": "Match ended",
+      "die_result": "Rolled {n}",
+      "rolled": "{name} rolled {n}",
+      "salary_result": "Pay Day · Salary +${amount}",
+      "bill_result": "Day {day} · Bill −${amount}",
+      "windfall_result": "Day {day} · Windfall +${amount}",
+      "deal_result": "Day {day} · Deal profit +${amount}",
+      "missed_deal": "Day {day} · Deal needs $4",
+      "quiet_result": "Day {day} · Cash unchanged",
+      "goal": "Most cash at month’s end wins",
+      "start": "Everyone starts with $12",
+      "month_over": "Everyone reached Pay Day",
+      "turn_limit": "Turn limit reached",
+      "bill_key": "Bill",
+      "windfall_key": "Windfall",
+      "deal_key": "Deal",
+      "endpoint_key": "Endpoints",
+      "start_day": "Start",
+      "pay_day": "Pay Day",
+      "day": "Day {day}",
+      "day_event": "Day {day} · {event}",
+      "position": "{name} · {location}",
+      "wallet": "${cash} · {location}"
     },
-    "ui_code": "const BOARD = {\"mode\": \"payday\", \"icons\": [\"☀\", \"♫\", \"❄\", \"●\", \"\", \"\", \"\", \"\", \"\", \"×\"]};\nconst WORDS = {\"title\": \"Pay Day\", \"your_move\": \"Your move.\", \"waiting_for\": \"Waiting for {name}.\", \"wins\": \"{name} wins!\", \"go_word\": \"Roll\", \"pos_label\": \"{name}: {n}\", \"cash_label\": \"{name}: ${n}\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"deck_left\": \"Deck · {n}\", \"items_count\": \"{n} to buy\", \"shopping_list\": \"Your shopping list · {items}\", \"eliminated\": \"Out\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event?.type === 'tap' ? message.event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const date = mode === 'date';\n    const clue = mode === 'clue';\n    const careers = mode === 'careers';\n    const mall = mode === 'mall';\n    const over = state.status === 'over' || view.over;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let options = active ? view.options : [];\n    let selected = active && key === previous?.key ? previous.selected : [null,null,null];\n    const picker = /^pick_([012])_([0-5])$/.exec(event);\n    if (active && clue && picker) {\n      const field = Number(picker[1]), choice = Number(picker[2]);\n      selected = selected.map((value,i)=>i===field ? value===choice ? null : choice : value);\n    }\n    const strings = {...WORDS,...state.strings};\n    const t = (key,args={}) => strings[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names = state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene = {labels:[],pieces:[],controls:[],targets:[],paths:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color='#f6eee5') => scene.labels.push({id,text,x,y,font_size,color});\n    const tile = (id,type,x,y,text,chosen=false) => scene.pieces.push({\n      id,type,board:'main',position:{x,y},text,selected:chosen,\n    });\n    const control = (id,label,move,disabled=false) => {\n      scene.controls.push({id,kind:'button',label,disabled});\n      if (move && !disabled) moves.set(id,move);\n    };\n    const select = (id,x,y,aria_label,move) => {\n      scene.targets.push({id,board:'main',position:{x,y},color:'#ffe7a665',aria_label,\n        hit_area:{x:-43,y:-24,width:86,height:48}});\n      if (move) moves.set(id,move);\n    };\n    const status = over ? view.winner != null ? t('wins',{name:names[view.winner]}) : t('draw') :\n      active ? t('your_move') : t('waiting_for',{name:names[view.seat]});\n    label('title',t('title'),25,18,31);\n    label('status',status,25,62,19,'#ccdad5');\n    names.forEach((name,i)=>{\n      const x=24+i%2*309,y=108+Math.floor(i/2)*48;\n      let detail;\n      if (date) detail=t('cards_label',{name,n:view.sizes[i]});\n      else if (careers) detail=t('score_label',{name,n:view.scores[i]});\n      else if (clue) detail=t('pos_label',{name,n:view.pos[i]})+(view.out[i] ? ' · '+t('eliminated') : '');\n      else detail=t('cash_label',{name,n:view.cash[i]});\n      if (mall) detail+=' · '+t('items_count',{n:view.left_counts[i]});\n      label('player_'+i,detail,x,y,16,i===view.seat && !over ? '#ffd893' : '#e8dfd3');\n      if (careers) label('career_'+i,view.st[i].map((n,j)=>['★','♥','●'][j]+' '+n).join('   '),x,y+21,14,'#ccdad5');\n    });\n\n    if (date) {\n      const items = t('cat_names').split('|');\n      view.hand.forEach((c,i)=>tile('card_'+i,'card_'+c,72+i%7*82,276+Math.floor(i/7)*75,BOARD.icons[c]));\n      label('stock',t('deck_left',{n:view.deck_left}),25,193,17,'#ebcd93');\n      options.forEach(move=>{\n        if (move.go) control('draw_card',t('draw_word'),move);\n        else control('date_'+move.date,t('date_label',{thing:items[move.date]}),move);\n      });\n    } else {\n      const cells = careers ? 20 : mall ? 16 : clue ? 12 : 32;\n      const columns = careers ? 5 : mall || clue ? 6 : 8;\n      const xStep = (mode === 'payday' ? 72 : 98);\n      const start = (640-xStep*(columns-1))/2;\n      const coordinates = i => {\n        const row=Math.floor(i/columns),col=i%columns;\n        return {x:start+(row%2===0?col:columns-1-col)*xStep,y:240+row*(clue ? 84 : 86)};\n      };\n      const points=Array.from({length:cells},(_,i)=>coordinates(i));\n      scene.paths.push({id:'route',points,color:'#d6cb9d',width:4});\n      const rooms = clue ? t('place_names').split('|') : [];\n      const suspects = clue ? t('who_names').split('|') : [];\n      const snacks = clue ? t('snack_names').split('|') : [];\n      const remember = new Set(clue ? view.seen : mall ? view.left : []);\n      for (const [i,{x,y}] of points.entries()) {\n        const known = mall && remember.has(i);\n        const highlight = clue && i%2===1;\n        const value = clue ? i%2===1 ? String(1+Math.floor(i/2)) : '·' :\n          i===0 ? '◆' : String(i);\n        tile('space_'+i,known||highlight?'highlight':'step',x,y,value,known);\n      }\n      view.pos.forEach((location,i)=>{\n        const {x,y}=coordinates(location);\n        if (!clue || !view.out[i]) tile('pawn_'+i,'pawn_'+i,x-23+i*15,y+28,String(i+1));\n      });\n      if (mall && view.left.length) {\n        label('list',t('shopping_list',{items:view.left.join(' · ')}),24,531,17,'#ebcd93');\n      }\n      if (clue) {\n        const fields = [suspects,snacks,rooms];\n        view.facts.forEach(([type,slot],i)=>label('fact_'+i,\n          type===3 ? t('here_fact') : t('not_fact',{thing:fields[type][slot]}),\n          24+(i%2)*309,431+Math.floor(i/2)*21,14,'#d5e1d7'));\n        options = options.filter(move=>move.go || move.accuse);\n        if (active) {\n          for (const [field,entries] of fields.entries()) {\n            for (const [i,value] of entries.entries()) {\n              const x=64+i*98,y=541+field*51;\n              tile('guess_'+field+'_'+i,'guess',x,y,String(i+1),selected[field]===i);\n              select('pick_'+field+'_'+i,x,y,value,null);\n              label('option_label_'+field+'_'+i,value,x-42,y+17,11);\n            }\n          }\n          const solution = options.find(move=>!move.go && move.accuse.every((value,i)=>value===selected[i]));\n          if (solution) control('accuse',t('accuse_label',\n            {who:suspects[selected[0]],snack:snacks[selected[1]],place:rooms[selected[2]]}),solution);\n        }\n      }\n      const roll = options.find(move=>move.go);\n      if (roll) control('roll',t('go_word'),roll);\n    }\n    const move = active ? moves.get(event) : null;\n    return {scene,local_state:{key,selected},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"wins\": \"{name} wins!\", \"go_word\": \"Roll\", \"draw\": \"It's a draw.\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"turn_now\": \"{name}, roll the die\", \"turn_for\": \"{name} is next\", \"resigned\": \"You resigned\", \"timed_out\": \"Time ran out\", \"match_ended\": \"Match ended\", \"die_result\": \"Rolled {n}\", \"rolled\": \"{name} rolled {n}\", \"salary_result\": \"Pay Day · Salary +${amount}\", \"bill_result\": \"Day {day} · Bill −${amount}\", \"windfall_result\": \"Day {day} · Windfall +${amount}\", \"deal_result\": \"Day {day} · Deal profit +${amount}\", \"missed_deal\": \"Day {day} · Deal needs $4\", \"quiet_result\": \"Day {day} · Cash unchanged\", \"goal\": \"Most cash at month’s end wins\", \"start\": \"Everyone starts with $12\", \"month_over\": \"Everyone reached Pay Day\", \"turn_limit\": \"Turn limit reached\", \"bill_key\": \"Bill\", \"windfall_key\": \"Windfall\", \"deal_key\": \"Deal\", \"endpoint_key\": \"Endpoints\", \"start_day\": \"Start\", \"pay_day\": \"Pay Day\", \"day\": \"Day {day}\", \"day_event\": \"Day {day} · {event}\", \"position\": \"{name} · {location}\", \"wallet\": \"${cash} · {location}\"};\n\nconst COLORS = ['#ffd993', '#a6d5ef', '#dfc8fa', '#ffc3b6'];\nconst DAY_MARKS = {bill: '−', windfall: '+', deal: '*'};\nconst TRACK = Array.from({length: 32}, (_, day) => {\n  const row = Math.floor(day / 8);\n  const col = day % 8;\n  return {x: 33 + (row % 2 ? 7 - col : col) * 51, y: 169 + row * 58};\n});\n\nfunction pawnPosition(day, seat) {\n  const {x, y} = TRACK[day];\n  return {x: x - 19.5 + seat * 13, y: y + 16};\n}\n\nfunction shortName(name) {\n  let width = 0;\n  const letters = Array.from(name);\n  for (const [index, letter] of letters.entries()) {\n    width += letter.codePointAt(0) >= 0x2e80 ? 2 : 1;\n    if (width > 13) return letters.slice(0, index).join('') + '…';\n  }\n  return name;\n}\n\nfunction dayKind(day) {\n  if (day === 0 || day === 31) return 'endpoint';\n  return ['quiet', 'bill', 'windfall', 'deal', 'bill', 'quiet'][day % 6];\n}\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const view = state.view;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => values[name]);\n    const names = state.players.map(player => player.name);\n    const over = view.over || state.status === 'over';\n    const roll = !over && state.status === 'ongoing' && !state.replay &&\n      state.acting_for_player_index === view.seat && view.options.find(move => move.go);\n    const scene = {labels: [], pieces: [], controls: [], paths: []};\n    const label = (id, text, x, y, font_size, color = '#fff4e3') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, position, text, extra = {}) =>\n      scene.pieces.push({id, type, position, text, board: 'main', actions: [], ...extra});\n\n    let status = t(roll ? 'turn_now' : 'turn_for', {name: shortName(names[view.seat])});\n    if (view.over) {\n      status = view.draw ? t('draw') : t('wins', {name: shortName(names[view.winner])});\n    } else if (over) {\n      const reason = state.end_reason;\n      const resigned = reason === 'player_left' && state.local_play_mode === 'computer';\n      status = t(resigned ? 'resigned' : reason === 'timed_out' ? 'timed_out' : 'match_ended');\n    }\n    label('status', status, 13, 10, 24);\n\n    const last = view.last_move;\n    if (last) {\n      const day = view.pos[last.seat];\n      const kind = day === 31 ? 'salary' : dayKind(day);\n      piece('die', 'die', {x: 31, y: 74}, '', {\n        die_value: last.roll,\n        aria_label: t('die_result', {n: last.roll}),\n        animation: {kind: 'roll', key: 'roll_' + view.plies_left},\n      });\n      label('last_roll', t('rolled', {name: shortName(names[last.seat]), n: last.roll}),\n        59, 44, 20, COLORS[last.seat]);\n      const event = kind === 'deal' && last.cash_delta === 0 ? 'missed_deal' : kind + '_result';\n      label('last_result', t(event, {day, amount: Math.abs(last.cash_delta)}), 59, 73, 18);\n    } else if (!over) {\n      label('goal', t('goal'), 13, 48, 20);\n      label('start', t('start'), 13, 77, 18);\n    }\n\n    const finishedMonth = view.done.every(Boolean);\n    if (view.over) label('finish', t(finishedMonth ? 'month_over' : 'turn_limit'), 13, 108, 18);\n    else {\n      for (const [i, kind] of ['bill', 'windfall', 'deal', 'endpoint'].entries()) {\n        const x = 16 + i * 101;\n        piece('key_' + kind, kind + '_key', {x, y: 122}, DAY_MARKS[kind] || '');\n        label('legend_' + kind, t(kind + '_key'), x + 11, 108, 18);\n      }\n    }\n\n    scene.paths.push({id: 'route', points: TRACK, color: '#b3bb9e', width: 4});\n    for (const [day, point] of TRACK.entries()) {\n      const kind = dayKind(day);\n      const dayLabel = day === 0 ? t('start_day') : day === 31 ? t('pay_day') : t('day', {day});\n      piece('day_' + day, kind, point, String(day) + (DAY_MARKS[kind] || ''), {\n        selected: last != null && view.pos[last.seat] === day,\n        aria_label: kind === 'endpoint' || kind === 'quiet' ? dayLabel :\n          t('day_event', {day, event: t(kind + '_key')}),\n      });\n    }\n\n    view.pos.forEach((day, seat) => {\n      const position = pawnPosition(day, seat);\n      const dayLabel = day === 0 ? t('start_day') : day === 31 ? t('pay_day') : t('day', {day});\n      piece('pawn_' + seat, 'pawn_' + seat, position, String(seat + 1), {\n        aria_label: t('position', {name: names[seat], location: dayLabel}),\n      });\n      const x = 17 + (seat % 2) * 204;\n      const y = 385 + Math.floor(seat / 2) * 61;\n      piece('seat_' + seat, 'seat_' + seat, {x: x + 9, y: y + 14}, String(seat + 1));\n      label('player_' + seat, shortName(names[seat]), x + 25, y, 21, COLORS[seat]);\n      label('wallet_' + seat, t('wallet', {cash: view.cash[seat], location: dayLabel}),\n        x + 25, y + 27, 18);\n    });\n\n    if (roll) scene.controls.push({id: 'roll', kind: 'button', label: t('go_word')});\n    const event = message.event;\n    return {scene, ...(roll && event?.type === 'tap' && event.id === 'roll' ? {make_move: roll} : {})};\n  },\n\n  getLastMoveAnimations(view) {\n    const last = view.last_move;\n    if (!last) return [];\n    const distance = view.pos[last.seat] - last.from;\n    return [{\n      piece_id: 'pawn_' + last.seat,\n      duration_ms: distance * 100,\n      path: Array.from({length: distance + 1}, (_, offset) => ({\n        board: 'main', position: pawnPosition(last.from + offset, last.seat),\n      })),\n    }];\n  },\n};\n"
   }
 }

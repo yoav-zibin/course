@@ -13570,3 +13570,24 @@ Export `ui.js`, `presentation.json` and `translations.json` from
 as for v2. Apply [the repair](mini-bulls-and-cows-v3.patch)
 with `patch -p1 --fuzz=0`. The board distinguishes resignation and timeout
 from a draw and reveals the code only when play reaches a rules-defined ending.
+
+### Pay Day v2
+
+Export [pinned v1](https://buildplay.fun/games/84ceb253-0227-47ad-8256-747eccb3e782/versions/1)
+as `server.js`, `ui.js` from `declarative_ui.ui_code`, and
+`presentation.json` from the other presentation fields. Export
+`translations.json` without synthesized English, `all_state_public.json`
+from the public-state flag, and `ui-instructions.txt` from `game_ui_rules`.
+Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/696fb339/games/declarative/pay_day.json).
+Use sorted two-space UTF-8 JSON and one final LF for each file. Apply
+[the repair](pay-day-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the presentation in the [authoring package](../declarative/pay_day.json)
+with `python3 tools/build_archived_path_games.py pay_day`.
+
+BuildPlay keeps its one-month 2–4-player variant with fixed calendar events,
+automatic deals, the $15 salary and a highest-cash finish. The board names the
+next player, shows the last die roll and cash effect, and distinguishes normal
+results from interruptions. All balances, positions and completed rolls are
+public, so local play can advance directly to the next seat.
+[Winning Moves Classic Edition rules](https://winning-moves.com/images/PAYDAYRULES-SQ-2014.pdf)

@@ -63,6 +63,33 @@ def rebuild_mall(package):
     }
 
 
+def rebuild_payday(package):
+    strings = package["declarative_ui"]["strings"]
+    reducer = (PACKAGES / "pay_day_ui.js").read_text(encoding="utf-8")
+    width, height = 423, 502
+    day_colors = {
+        "quiet": "#e4e9da", "bill": "#ffc3b6", "windfall": "#aee4c2",
+        "deal": "#ffd993", "endpoint": "#a6d5ef",
+    }
+    types = {
+        kind: {**piece("rect", 48, color), "height": 45, "font_size": 21}
+        for kind, color in day_colors.items()
+    }
+    for kind in ("bill", "windfall", "deal", "endpoint"):
+        types[f"{kind}_key"] = piece("rect", 12, day_colors[kind])
+    for seat, color in enumerate(("#ffd993", "#a6d5ef", "#dfc8fa", "#ffc3b6")):
+        types[f"pawn_{seat}"] = {**piece("circle", 13, "#253f39", color), "font_size": 11}
+        types[f"seat_{seat}"] = {**piece("circle", 20, color), "font_size": 15}
+    types["die"] = piece("dice", 35, "#fff4e3")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1, "viewport": {"width": width, "height": height},
+        "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+                    "color": "#253f39", "line_color": "#8da79f"}],
+        "piece_types": types, "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + reducer,
+    }
+
+
 def rebuild(package, mode, reducer):
     if mode == "careers":
         rebuild_careers(package)
@@ -70,7 +97,10 @@ def rebuild(package, mode, reducer):
     if mode == "mall":
         rebuild_mall(package)
         return
-    height = {"date":540,"payday":565,"clue":698}[mode]
+    if mode == "payday":
+        rebuild_payday(package)
+        return
+    height = {"date":540,"clue":698}[mode]
     english = package["declarative_ui"]["strings"]
     for i,locale in enumerate(LOCALES):
         strings = english if i == 0 else package["translations"][locale]["client_strings"]
