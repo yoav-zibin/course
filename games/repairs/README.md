@@ -7706,6 +7706,13 @@ as `ui.js` and apply [the offer repair](aurora-stations-v12-offer.patch) with
 `patch -p1 --fuzz=0`. Eligible inventory resources on the active player's row
 become the offer controls during an exchange.
 
+### Aurora Stations v14 exchange receive
+
+Export the reducer from [pinned v13](https://buildplay.fun/games/ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f/versions/13)
+as `ui.js` and apply [the receive repair](aurora-stations-v13-receive.patch) with
+`patch -p1 --fuzz=0`. The bottom Exchange row highlights the available resources
+and becomes the receive control while making an exchange.
+
 ### Escoba v2
 
 Export the [pinned v1 package][escoba-v1] reducer as `ui.js` and the remaining
