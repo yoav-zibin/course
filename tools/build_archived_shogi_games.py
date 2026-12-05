@@ -10,7 +10,7 @@ STANDARD = ("", "K", "S", "G", "B", "P", "L", "R", "+P", "N", "E", "+B", "+R", "
 GAMES = {
     "annan_shogi": (9, 9, STANDARD), "dai_shogi": (15, 15, ()), "heian_shogi": (9, 8, STANDARD),
     "judkins_shogi": (6, 6, ()),
-    "microshogi": (4, 5, ("", "K", "S", "G", "B", "P", "L", "R", "+P", "N")),
+    "microshogi": (4, 5, ()),
     "minishogi": (5, 5, ()), "sho_shogi": (9, 9, STANDARD),
 }
 TEXT = {
@@ -85,7 +85,89 @@ def build_judkins_shogi(package):
     presentation["ui_code"] = f"const WORDS = {words};\n\n" + source
 
 
+
+MICROSHOGI_TEXT = {
+    "bottom_player": ("Bottom player", "Jugador de abajo", "Joueur du bas", "Untere Seite", "Jogador de baixo", "下方玩家", "नीचे का खिलाड़ी", "اللاعب في الأسفل"),
+    "top_player": ("Top player", "Jugador de arriba", "Joueur du haut", "Obere Seite", "Jogador de cima", "上方玩家", "ऊपर का खिलाड़ी", "اللاعب في الأعلى"),
+    "turn_name": ("{name} to move", "Turno de {name}", "À {name} de jouer", "{name} ist am Zug", "Vez de {name}", "轮到 {name}", "{name} की बारी", "دور {name}"),
+    "choose_piece": ("Select a marked piece.", "Elige una pieza marcada.", "Choisissez une pièce marquée.", "Wähle eine markierte Figur.", "Escolha uma peça marcada.", "选择标记的棋子。", "चिह्नित गोटी चुनें।", "اختر قطعة مميزة."),
+    "choose_destination": ("Choose a marked square.", "Elige una casilla marcada.", "Choisissez une case marquée.", "Wähle ein markiertes Feld.", "Escolha uma casa marcada.", "选择标记的格子。", "चिह्नित खाना चुनें।", "اختر مربعًا مميزًا."),
+    "in_check": ("King in check", "Rey en jaque", "Roi en échec", "König im Schach", "Rei em xeque", "王被将军", "राजा शह में है", "الملك في كش"),
+    "checkmate": ("Checkmate", "Jaque mate", "Échec et mat", "Schachmatt", "Xeque-mate", "将死", "शह और मात", "كش مات"),
+    "no_moves": ("No legal move", "Sin jugada legal", "Aucun coup légal", "Kein legaler Zug", "Sem jogada legal", "无合法走法", "कोई वैध चाल नहीं", "لا توجد نقلة قانونية"),
+    "replay": ("Match replay", "Repetición", "Relecture", "Partiewiedergabe", "Repetição da partida", "对局回放", "मैच का पुनर्प्रदर्शन", "إعادة عرض المباراة"),
+    "reserve": ("Reserve · {name}", "Reserva · {name}", "Réserve · {name}", "Vorrat · {name}", "Reserva · {name}", "持驹 · {name}", "आरक्षित गोटियाँ · {name}", "الاحتياط · {name}"),
+    "reserve_empty": ("Empty reserve · {name}", "Reserva vacía · {name}", "Réserve vide · {name}", "Vorrat leer · {name}", "Reserva vazia · {name}", "无持驹 · {name}", "आरक्षित गोटियाँ नहीं · {name}", "الاحتياط فارغ · {name}"),
+    "piece_at": ("{name}: {piece} on {square}", "{name}: {piece} en {square}", "{name} : {piece} en {square}", "{name}: {piece} auf {square}", "{name}: {piece} em {square}", "{name} 的 {piece} 在 {square}", "{square} पर {name} की {piece}", "{piece} لـ {name} على {square}"),
+    "drop_face": ("Drop as {piece}", "Colocar como {piece}", "Parachuter en {piece}", "Als {piece} einsetzen", "Colocar como {piece}", "以 {piece} 面打入", "{piece} के रूप में रखें", "أسقط بوجه {piece}"),
+    "move_at": ("Move to {square}", "Mover a {square}", "Déplacer en {square}", "Nach {square} ziehen", "Mover para {square}", "移动到 {square}", "{square} पर चलें", "انقل إلى {square}"),
+    "capture_at": ("Capture on {square}", "Capturar en {square}", "Prendre en {square}", "Auf {square} schlagen", "Capturar em {square}", "在 {square} 吃子", "{square} पर गोटी लें", "التقط على {square}"),
+    "last_move": ("Last move · {from} → {to}", "Última jugada · {from} → {to}", "Dernier coup · {from} → {to}", "Letzter Zug · {from} → {to}", "Última jogada · {from} → {to}", "上一步 · {from} → {to}", "पिछली चाल · {from} → {to}", "آخر نقلة · {from} إلى {to}"),
+    "last_drop": ("Dropped {face} on {to}", "Se colocó {face} en {to}", "{face} parachuté en {to}", "{face} auf {to} eingesetzt", "{face} em {to}", "{face} 打入 {to}", "{face} को {to} पर रखा", "سقط {face} على {to}"),
+    "last_flip": ("Capture on {to} · now {face}", "Captura en {to} · ahora {face}", "Prise en {to} · devient {face}", "Auf {to} geschlagen · jetzt {face}", "Captura em {to} · agora {face}", "在 {to} 吃子 · 翻为 {face}", "{to} पर गोटी ली · अब {face}", "التقاط على {to} · أصبحت {face}"),
+}
+
+MICROSHOGI_INSTRUCTIONS = (
+    "Select a marked piece, then a marked square. A non-king piece flips automatically when it captures. In your reserve, each pair shows two faces of the same piece. Select the face you want to drop.",
+    "Elige una pieza marcada y luego una casilla marcada. Toda pieza salvo el rey se voltea al capturar. En tu reserva, cada par muestra las dos caras de la misma pieza. Elige la cara que quieres colocar.",
+    "Choisissez une pièce marquée, puis une case marquée. Toute pièce sauf le roi se retourne automatiquement en prenant. Dans votre réserve, chaque paire montre les deux faces de la même pièce. Choisissez la face à parachuter.",
+    "Wähle eine markierte Figur und dann ein markiertes Feld. Jede Figur außer dem König wendet sich beim Schlagen automatisch. Jedes Paar im Vorrat zeigt zwei Seiten derselben Figur. Wähle die Seite zum Einsetzen.",
+    "Escolha uma peça marcada e depois uma casa marcada. Toda peça, exceto o rei, vira automaticamente ao capturar. Na reserva, cada par mostra as duas faces da mesma peça. Escolha a face que quer colocar.",
+    "先选择标记的棋子，再选择标记的格子。除王外，吃子的棋子会自动翻面。持驹区的每一组显示同一枚棋子的两面。选择要打入的一面。",
+    "पहले चिह्नित गोटी चुनें, फिर चिह्नित खाना। राजा के अलावा हर गोटी दूसरी गोटी लेने पर अपने आप पलटती है। आरक्षित गोटियों में हर जोड़ी एक ही गोटी के दो पहलू दिखाती है। रखने के लिए कोई एक पहलू चुनें।",
+    "اختر قطعة مميزة ثم مربعًا مميزًا. تنقلب القطعة تلقائيًا عندما تلتقط قطعة أخرى، باستثناء الملك. في احتياطك، يعرض كل زوج وجهي القطعة نفسها. اختر الوجه الذي تريد إسقاطه.",
+)
+
+
+def build_microshogi(package):
+    old = package["declarative_ui"]["strings"]
+    retained = ("server_illegal", "title", "board_wins", "board_draw", "board_finished", "shogi_clear")
+    for i, locale in enumerate(LOCALES):
+        prior = old if locale == "en" else package["translations"][locale]["client_strings"]
+        strings = {key: prior[key] for key in retained}
+        strings.update({key: values[i] for key, values in MICROSHOGI_TEXT.items()})
+        if locale == "en":
+            english = strings
+        else:
+            package["translations"][locale]["client_strings"] = strings
+            package["translations"][locale]["game_ui_rules"] = MICROSHOGI_INSTRUCTIONS[i]
+    package["ui_instructions"] = MICROSHOGI_INSTRUCTIONS[0]
+    width, height = 376, 658
+    source = (PACKAGES / "microshogi_ui.js").read_text(encoding="utf-8")
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "background", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": "#24353a", "line_color": "#24353a"},
+            {"id": "board_0", "kind": "grid", "x": 28, "y": 140, "width": 320, "height": 400,
+             "rows": 5, "columns": 4, "color": "#dfba83", "alternate_color": "#caa16d",
+             "line_color": "#75543a"},
+        ],
+        "piece_types": {
+            "bottom": dict(piece("rect", 58, "#fff0ce", "#273638"), font_size=26),
+            "top": dict(piece("rect", 58, "#273638", "#fff0ce"), font_size=26),
+            "selected": piece("rect", 73, "#267659"),
+            "legal": piece("rect", 69, "#174e3c"),
+            "check": piece("rect", 77, "#a02120"),
+            "last_square": piece("rect", 78, "#ffd26c"),
+            "hint": piece("circle", 23, "#174e3c"),
+            "capture": piece("rect", 76, "#267659"),
+            "pair": dict(piece("rect", 76, "#456369"), height=44),
+            "hand": dict(piece("rect", 34, "#dfd2ac"), font_size=15),
+            "hand_legal": dict(piece("rect", 34, "#b9e9d0"), font_size=15),
+            "hand_selected": dict(piece("rect", 34, "#60e0a8"), font_size=15),
+        },
+        "strings": english,
+        "ui_code": "const WORDS = " + json.dumps(english, ensure_ascii=False) + ";\n\n" + source,
+        "motion": {"move_ms": 230, "turn_pause_ms": 0},
+    }
+
+
 def build(kind, package, source):
+    if kind == "microshogi":
+        build_microshogi(package)
+        return
     if kind == "judkins_shogi":
         build_judkins_shogi(package)
         return
@@ -102,8 +184,6 @@ def build(kind, package, source):
     height = top + rows * unit + 119
     settings = dict(columns=columns, rows=rows, unit=unit, width=width, height=height,
                     left=left, top=top, names=names, countedHands=False)
-    if kind == "microshogi":
-        settings["reverseFaces"] = {2: 6, 3: 7, 4: 8, 5: 9}
     source_table = package["declarative_ui"]["strings"]
     keys = sorted(key for key in source_table if key.startswith("server_") or key == "title")
     for i, locale in enumerate(LOCALES):
