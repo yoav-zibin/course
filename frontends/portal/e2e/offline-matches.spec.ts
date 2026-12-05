@@ -1,6 +1,8 @@
 import {test,expect} from '@playwright/test';
 import {ensureMatchMenuClosed,ensureMatchMenuOpen,createGame,createUser,loginAs,uniqueName} from './helpers';
 
+test.use({serviceWorkers:'allow'});
+
 test.beforeEach(async({baseURL})=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Offline match checks require a disposable loopback server.');
 });
@@ -21,7 +23,7 @@ test('match names and playable packages download without catalog entries and sur
   // None of the visible catalog/library lists can provide this match's title.
   let offline=false;
   const catalogPaths=new Set(['/games','/v2/games','/games/popular','/v2/games/popular','/users/me/recent-games','/v2/users/me/recent-games','/users/me/saved-games','/v2/users/me/saved-games']);
-  await page.route(url=>catalogPaths.has(url.pathname)||url.pathname.startsWith('/v2/games/carousels'),route=>{
+  await page.context().route(url=>catalogPaths.has(url.pathname)||url.pathname.startsWith('/v2/games/carousels'),route=>{
     if(offline)return route.abort('internetdisconnected');
     const url=new URL(route.request().url());
     const paged=url.pathname.startsWith('/v2/')&&url.pathname!=='/v2/games/carousels';

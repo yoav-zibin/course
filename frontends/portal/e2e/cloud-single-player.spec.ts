@@ -1,6 +1,8 @@
 import {test,expect} from '@playwright/test';
 import {ensureMatchMenuClosed,ensureMatchMenuOpen,createGame,createUser,loginAs,uniqueName} from './helpers';
 
+test.use({serviceWorkers:'allow'});
+
 const headers=(user:any)=>({'X-User-Id':user.id,'X-User-Password':user.password});
 
 test.beforeEach(async({baseURL})=>{

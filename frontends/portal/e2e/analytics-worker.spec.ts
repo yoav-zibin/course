@@ -2,6 +2,8 @@ import {test, expect} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
 
+test.use({serviceWorkers:'allow'});
+
 // Exercise the production controller on loopback without sending any traffic to Google.
 const controller = readFileSync(path.join(__dirname, '../../../static/analytics.js'), 'utf8')
   .replace("location.hostname !== 'buildplay.fun'", 'false');

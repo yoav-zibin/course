@@ -1,6 +1,8 @@
 import {test,expect,type Page} from '@playwright/test';
 import {createGame,createUser,loginAs,uniqueName} from './helpers';
 
+test.use({serviceWorkers:'allow'});
+
 async function sharedSaves(page:Page){
   return page.evaluate(()=>Object.fromEntries(Object.keys(localStorage).filter(key=>key.startsWith('buildplay.shared.v1.')).map(key=>[key,localStorage.getItem(key)])));
 }

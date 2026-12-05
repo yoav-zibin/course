@@ -4,6 +4,8 @@ import path from 'node:path';
 import {ensureMatchMenuOpen,ensureMatchMenuClosed,createGame,createUser,loginAs,E2E_ADMIN_HEADERS,uniqueName} from './helpers';
 import sharedCopy from '../src/platform/ui-copy.json';
 
+test.use({serviceWorkers:'allow'});
+
 const fixture=JSON.parse(readFileSync(path.resolve(__dirname,'../../../games/declarative/tictactoe.json'),'utf8'));
 test.beforeEach(async({baseURL,page,request},info)=>{if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Portal acceptance tests require a disposable loopback server.');if(/^(?:host controls|short screens|empty fitted|browser Back from a local|full localized|a delayed browser Back|bundled public-state|a genuinely finished)/.test(info.title))await restore(page,await account(request,'Player 1'));});
 async function account(request:APIRequestContext,name:string){const response=await request.post('/users',{data:{display_name:name}});expect(response.ok()).toBeTruthy();return response.json();}
@@ -16,7 +18,7 @@ test('Chess uses the landscape board area without a duplicate title and remains 
   const game={...chess,id,version:1,renderer_type:'declarative',
     game_schemas:Object.fromEntries(['state','move','view'].map(key=>[key,chess.unit_tests[key+'_schema']]))};
   await loginAs(page,await createUser(request,uniqueName('Chess player')));
-  await page.route(url=>url.pathname===`/games/${id}`||url.pathname===`/games/${id}/versions/1`,
+  await page.context().route(url=>url.pathname===`/games/${id}`||url.pathname===`/games/${id}/versions/1`,
     route=>route.fulfill({json:game}));
   await page.goto(`/portal#game=${id}`);
   await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();
@@ -221,11 +223,11 @@ test('the first play-mode tap works while an uncached game is downloading',async
   const card={id:rules.id,version:rules.version,name:rules.name,description:rules.description,
     allowed_player_counts:rules.allowed_player_counts,renderer_type:rules.renderer_type};
   await restore(page,await account(request,'First game guest'));
-  await page.route('**/v2/games/carousels',route=>route.fulfill({json:[{id:'miscellaneous',title:'Miscellaneous'}]}));
-  await page.route('**/v2/games/carousels/miscellaneous?*',route=>route.fulfill({json:{items:[card],next_cursor:null}}));
+  await page.context().route('**/v2/games/carousels',route=>route.fulfill({json:[{id:'miscellaneous',title:'Miscellaneous'}]}));
+  await page.context().route('**/v2/games/carousels/miscellaneous?*',route=>route.fulfill({json:{items:[card],next_cursor:null}}));
   let release!:()=>void,downloads=0;
   const downloading=new Promise<void>(resolve=>{release=resolve;});
-  await page.route(url=>url.pathname==='/games/'+rules.id,async route=>{
+  await page.context().route(url=>url.pathname==='/games/'+rules.id,async route=>{
     downloads++;await downloading;await route.continue();
   });
   try {
@@ -245,11 +247,11 @@ test('How to play opens from a catalog summary while the game package is downloa
   const card={id:created.id,version:created.version,name:created.name,description:created.description,
     allowed_player_counts:created.allowed_player_counts,renderer_type:created.renderer_type};
   await page.setViewportSize({width:390,height:844});
-  await page.route('**/v2/games/carousels',route=>route.fulfill({json:[{id:'miscellaneous',title:'Miscellaneous'}]}));
-  await page.route('**/v2/games/carousels/miscellaneous?*',route=>route.fulfill({json:{items:[card],next_cursor:null}}));
+  await page.context().route('**/v2/games/carousels',route=>route.fulfill({json:[{id:'miscellaneous',title:'Miscellaneous'}]}));
+  await page.context().route('**/v2/games/carousels/miscellaneous?*',route=>route.fulfill({json:{items:[card],next_cursor:null}}));
   let release!:()=>void;
   const downloading=new Promise<void>(resolve=>{release=resolve;});
-  await page.route(url=>url.pathname==='/games/'+created.id,async route=>{
+  await page.context().route(url=>url.pathname==='/games/'+created.id,async route=>{
     await downloading;await route.continue();
   });
   try {
@@ -333,7 +335,7 @@ test('a delayed browser Back response cannot replace newer Matches navigation',a
   await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();await expect(page).toHaveURL(/#match=local-/);
   let release!:()=>void,started!:()=>void;
   const held=new Promise<void>(resolve=>{release=resolve;}),requested=new Promise<void>(resolve=>{started=resolve;});
-  await page.route(`**/games/${created.id}`,async route=>{started();await held;await route.continue();});
+  await page.context().route(`**/games/${created.id}`,async route=>{started();await held;await route.continue();});
   await page.goBack();await requested;
   await page.getByRole('button',{name:'Matches',exact:true}).click();await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
   const response=page.waitForResponse(response=>new URL(response.url()).pathname===`/games/${created.id}`);
@@ -560,7 +562,7 @@ test('two browser players share turns, a lost reply cannot duplicate a move, and
   await page.getByRole('button',{name:'Join match',exact:true}).click();
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   let lost=false;
-  await page.route(`**/matches/${match.id}/moves`,async route=>{if(route.request().method()==='POST'&&!lost){lost=true;await route.fetch();await route.abort('failed');}else await route.continue();});
+  await page.context().route(`**/matches/${match.id}/moves`,async route=>{if(route.request().method()==='POST'&&!lost){lost=true;await route.fetch();await route.abort('failed');}else await route.continue();});
   await page.getByRole('button',{name:'Cell 1',exact:true}).click();
   await expect(bob.getByRole('button',{name:'Cell 4',exact:true})).toBeVisible();await bob.getByRole('button',{name:'Cell 4',exact:true}).click();
   await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible({timeout:20000});

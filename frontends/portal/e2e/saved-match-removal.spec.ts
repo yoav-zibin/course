@@ -2,6 +2,8 @@ import {test,expect} from '@playwright/test';
 import bundled from '../src/core/bundled-tictactoe.json';
 import {ensureMatchMenuClosed,ensureMatchMenuOpen,createUser,loginAs,uniqueName} from './helpers';
 
+test.use({serviceWorkers:'allow'});
+
 test.beforeEach(async({baseURL})=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Saved-copy removal checks require a disposable loopback server.');
 });
@@ -26,7 +28,7 @@ for(const source of ['list','board'])test(`an old unsynced copy can be removed f
     localStorage.setItem('test.saved-match-removal.seeded','1');
   },{owner,target,keep,other,game:bundled,baseURL});
   const matchWrites:string[]=[];
-  await page.route(url=>/^\/matches(?:\/|$)/.test(url.pathname),route=>{
+  await page.context().route(url=>/^\/matches(?:\/|$)/.test(url.pathname),route=>{
     if(['GET','HEAD'].includes(route.request().method()))return route.continue();
     matchWrites.push(route.request().method()+' '+new URL(route.request().url()).pathname);return route.abort('blockedbyclient');
   });
@@ -77,7 +79,7 @@ for(const source of ['list','board'])test(`an old unsynced copy can be removed f
   const snapshot=before.data.local[target],cloud={...Object.fromEntries(['id','game_id','game_version','owner_user_id','match_kind','players','status','state','turn_of_player_indices','move_count','created_at'].map(key=>[key,snapshot[key]])),
     cloud_revision:1,single_player_state:snapshot};
   let oldLinkReads=0;
-  await page.route(url=>url.pathname===`/matches/${target}`,route=>{
+  await page.context().route(url=>url.pathname===`/matches/${target}`,route=>{
     if(route.request().method()!=='GET')return route.fallback();
     oldLinkReads++;return route.fulfill({json:cloud});
   });

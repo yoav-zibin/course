@@ -12,7 +12,8 @@ export default defineConfig({
   testIgnore:platformCI?['**/{backgammon-dice,backgammon-opening,crownfields,flipside,lanterntrails,stitchtime,twistfive}.spec.ts']:undefined,
   grepInvert:platformCI?/@game-specific/:undefined,
   reporter:process.env.CI?[['github'],['html',{outputFolder:path.join(root,'playwright-report'),open:'never'}]]:'list',
-  use:{baseURL:process.env.PORTAL_E2E_URL||'http://127.0.0.1:8128',trace:'retain-on-failure'},
+  // Page-level mocks cannot route requests owned by a service worker.
+  use:{serviceWorkers:'block',baseURL:process.env.PORTAL_E2E_URL||'http://127.0.0.1:8128',trace:'retain-on-failure'},
   projects:[{name:'chromium',use:{...devices['Desktop Chrome']}},{name:'mobile',use:{...devices['Pixel 7']}}],
   webServer:process.env.PORTAL_E2E_URL?undefined:{command:`"${python}" "${path.join(root,'e2e/start-server.py')}"`,url:'http://127.0.0.1:8128/health',reuseExistingServer:!process.env.CI,env:{E2E_PORT:'8128'}},
 });
