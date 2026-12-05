@@ -11694,3 +11694,22 @@ as `ui.js`. Apply [the repair](flinch-v2.patch) with
 `patch -p1 --fuzz=0`, then restore `ui.js` to `declarative_ui.ui_code`.
 Card art and empty slots explicitly disable legacy tap behavior. Legal card
 and destination targets receive the input.
+
+### Hunt the Thimble v2
+
+Export [pinned v1](https://buildplay.fun/games/a8bafa72-ef23-4630-b773-1db6a5d8ff07/versions/1)
+as `ui.js` from `declarative_ui.ui_code`, `presentation.json` from the
+remaining presentation fields, `translations.json` without synthesized English,
+and `ui-instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8
+JSON and a final LF. Apply [the repair](hunt-the-thimble-v1.patch) with
+`patch -p1 --fuzz=0` and restore the UI code to the presentation.
+Regenerate the [authoring package](../declarative/hunt_the_thimble.json)
+from the [reducer](../declarative/hunt_the_thimble_ui.js) with
+`python3 tools/build_hunt_the_thimble.py`.
+
+The room fits in a narrower viewport, with numbered legal targets, written
+temperature clues, the latest search, and the finder shown at the end.
+The BuildPlay variant uses one randomly hidden thimble on a 5×4 grid and
+one search per turn for two to four players. Clues use horizontal and
+vertical steps. [National Folklore Collection](https://www.duchas.ie/en/cbes/5008845/4960628/5076929)
+· [Oklahoma Ag in the Classroom rules](https://cdn.agclassroom.org/ok/lessons/lessons/games.pdf#page=6).
