@@ -77,7 +77,7 @@ test('legacy title tags stay hidden for cached pinned matches after the catalog 
 test('a slow profile lookup shows a loading label until the opponent name arrives',async({page,request})=>{
   const gameId=await createGame(request,uniqueName('Delayed player profile'));
   const host=await createUser(request,uniqueName('Delayed opponent'));
-  const viewer=await createUser(request,uniqueName('Delayed profile viewer'));
+  const joiner=await createUser(request,uniqueName('Delayed profile viewer'));
   const created=await request.post('/matches',{
     headers:{'X-User-Id':host.id,'X-User-Password':host.password},
     data:{game_id:gameId,target_player_count:2},
@@ -85,12 +85,17 @@ test('a slow profile lookup shows a loading label until the opponent name arrive
   expect(created.ok()).toBeTruthy();
   const match=await created.json();
   const joined=await request.post(`/matches/${match.id}/join`,{
-    headers:{'X-User-Id':viewer.id,'X-User-Password':viewer.password},data:{},
+    headers:{'X-User-Id':joiner.id,'X-User-Password':joiner.password},data:{},
   });
   expect(joined.ok()).toBeTruthy();
+  const running=await joined.json();
+  expect(running.status).toBe('ongoing');
+  const first=running.players.find((seat:{player_index:number})=>seat.player_index===running.turn_of_player_indices[0]);
+  const opponent=first.user_id===host.id?host:joiner;
+  const viewer=opponent===host?joiner:host;
   let releaseProfile!:()=>void;
   const profileReady=new Promise<void>(resolve=>{releaseProfile=resolve;});
-  await page.route(url=>url.pathname==='/users'&&(url.searchParams.get('ids')??'').split(',').includes(host.id),async route=>{
+  await page.route(url=>url.pathname==='/users'&&(url.searchParams.get('ids')??'').split(',').includes(opponent.id),async route=>{
     await profileReady;
     await route.continue();
   });
@@ -100,5 +105,5 @@ test('a slow profile lookup shows a loading label until the opponent name arrive
     await expect(page.getByTestId('game-stage')).toBeVisible();
     await expect(page.getByTestId('history-status')).toHaveText('Current turn · Loading…');
   }finally{releaseProfile();}
-  await expect(page.getByTestId('history-status')).toHaveText(`Current turn · ${host.display_name}`);
+  await expect(page.getByTestId('history-status')).toHaveText(`Current turn · ${opponent.display_name}`);
 });
