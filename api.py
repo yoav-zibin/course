@@ -1631,7 +1631,7 @@ def get_bundle(request: Request, platform: Platform, locale: str) -> Response:
     payload = cached_public_payload(
         platform, ("i18n-bundle", code), lambda: _render_game_bundle(platform, code),
     )
-    return payload.response(request)
+    return payload.response(request, headers={"Cache-Control": "no-cache"})
 
 
 def preload_language_bundles(platform: GamePlatform) -> int:
@@ -1688,7 +1688,7 @@ def get_catalog(
         payload, version = _catalog_payload.__wrapped__(code, prefix, fallback)
     else:
         payload, version = _catalog_payload(code, prefix, fallback)
-    return payload.response(request, headers={"ETag": f'"{version}"'})
+    return payload.response(request, headers={"ETag": f'"{version}"', "Cache-Control": "no-cache"})
 
 
 @lru_cache(maxsize=64)

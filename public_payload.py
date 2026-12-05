@@ -52,8 +52,7 @@ class PublicPayload:
         use_gzip = self.compressed is not None and _accepts_gzip(encoding)
         body = self.compressed if use_gzip else self.body
         etag = (headers or {}).get("ETag") or (self.compressed_etag if use_gzip else self.etag)
-        outgoing = {"Cache-Control": "no-cache", **(headers or {}),
-                    "ETag": etag, "Vary": "Accept-Encoding"}
+        outgoing = {**(headers or {}), "ETag": etag, "Vary": "Accept-Encoding"}
         validators = request.headers.get("if-none-match", "").split(",")
         if any(tag.strip().removeprefix("W/") in ("*", etag) for tag in validators):
             return Response(status_code=304, headers=outgoing)
