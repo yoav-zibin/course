@@ -14,7 +14,7 @@
   "all_state_public": true,
   "alternative_names": [],
   "rules": "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.",
-  "ui_instructions": "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.",
+  "ui_instructions": "On your turn, tap one of the words shown. It replaces the current word by changing exactly one letter. The changed letter is highlighted. The board shows how many moves remain before a draw.",
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width\"><p>Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.</p>",
     "text": "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw."
@@ -66,7 +66,8 @@
           "seat": 1,
           "turns": 1,
           "winners": [],
-          "word": "CORD"
+          "word": "CORD",
+          "previous_word": "COLD"
         },
         "expected_turn": [
           "u2"
@@ -83,7 +84,8 @@
           "seat": 1,
           "turns": 1,
           "winners": [],
-          "word": "CORD"
+          "word": "CORD",
+          "previous_word": "COLD"
         },
         "expected_view_of_other": {
           "options": [
@@ -97,7 +99,8 @@
           "seat": 1,
           "turns": 1,
           "winners": [],
-          "word": "CORD"
+          "word": "CORD",
+          "previous_word": "COLD"
         },
         "images": [
           {
@@ -178,7 +181,8 @@
           "seat": 1,
           "turns": 3,
           "winners": [],
-          "word": "WARD"
+          "word": "WARD",
+          "previous_word": "CARD"
         },
         "expected_turn": [
           "u2"
@@ -195,7 +199,8 @@
           "seat": 1,
           "turns": 3,
           "winners": [],
-          "word": "WARD"
+          "word": "WARD",
+          "previous_word": "CARD"
         },
         "expected_view_of_other": {
           "options": [
@@ -209,7 +214,8 @@
           "seat": 1,
           "turns": 3,
           "winners": [],
-          "word": "WARD"
+          "word": "WARD",
+          "previous_word": "CARD"
         },
         "images": [
           {
@@ -301,7 +307,8 @@
           "winners": [
             1
           ],
-          "word": "WARM"
+          "word": "WARM",
+          "previous_word": "WARD"
         },
         "expected_turn": null,
         "expected_view_of_mover": {
@@ -311,7 +318,8 @@
           "winners": [
             1
           ],
-          "word": "WARM"
+          "word": "WARM",
+          "previous_word": "WARD"
         },
         "expected_view_of_other": {
           "options": [],
@@ -320,7 +328,8 @@
           "winners": [
             1
           ],
-          "word": "WARM"
+          "word": "WARM",
+          "previous_word": "WARD"
         },
         "images": [
           {
@@ -427,6 +436,10 @@
         "word": {
           "pattern": "^[A-Z]{4}$",
           "type": "string"
+        },
+        "previous_word": {
+          "pattern": "^[A-Z]{4}$",
+          "type": "string"
         }
       },
       "required": [
@@ -470,6 +483,10 @@
         "word": {
           "pattern": "^[A-Z]{4}$",
           "type": "string"
+        },
+        "previous_word": {
+          "pattern": "^[A-Z]{4}$",
+          "type": "string"
         }
       },
       "required": [
@@ -482,13 +499,13 @@
       "type": "object"
     }
   },
-  "server_code": "const words = [\"COLD\",\"CORD\",\"CARD\",\"WARD\",\"WARM\",\"BOLD\",\"BALD\",\"BALL\",\"WALL\",\"WALK\",\"TALK\",\"TALL\",\"TAIL\",\"MAIL\",\"MALE\",\"MAKE\",\"WAKE\",\"WARE\",\"CARE\",\"CORE\",\"CORK\",\"WORK\",\"WORM\",\"WORD\",\"LORD\",\"LARD\",\"HARD\",\"HARM\"];\nconst distance = (a,b) => [...a].filter((letter,i)=>letter!==b[i]).length;\nfunction options(s){return [...new Set(words)].filter(w=>distance(s.word,w)===1);}\nfunction choose(s){return options(s).sort((a,b)=>distance(a,\"WARM\")-distance(b,\"WARM\"))[0];}\nconst game={\n newMatch(ctx){return {state:{word:\"COLD\",seat:0,turns:0,winners:[]},turn:[ctx.players[0].id]};},\n applyMove(s,id,m,ctx){\n  if(!m||Object.keys(m).length!==1||s.winners.length||s.turns===36||ctx.players[s.seat].id!==id||!options(s).includes(m.word))throw new InvalidMove(\"Choose a legal move on your turn.\");\n  const won=m.word===\"WARM\", turns=s.turns+1, seat=(s.seat+1)%ctx.players.length;\n  const state={word:m.word,seat,turns,winners:won?[s.seat]:[]};\n  if(!won&&turns<36)return {state,turn:[ctx.players[seat].id]};\n  const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false);\n  const paid=won&&humans.some(p=>p.id===id)?humans.filter(p=>p.id===id):humans;\n  return {state,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+(i<ctx.pot%paid.length?1:0)]))};\n },\n viewFor(s){return {...s,options:s.turns===36||s.winners.length?[]:options(s)};},\n computerMove(s,id,ctx){\n  const word=choose(s);\n  return {word:word===\"WARM\"&&ctx.move_count<ctx.players.length ? options(s).find(candidate=>candidate!==\"WARM\") : word};\n },\n randomMove(s,id,ctx){const choices=options(s);return {word:choices[Math.floor(ctx.random()*choices.length)]};}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const words = [\n  'COLD', 'CORD', 'CARD', 'WARD', 'WARM', 'BOLD', 'BALD', 'BALL', 'WALL',\n  'WALK', 'TALK', 'TALL', 'TAIL', 'MAIL', 'MALE', 'MAKE', 'WAKE', 'WARE',\n  'CARE', 'CORE', 'CORK', 'WORK', 'WORM', 'WORD', 'LORD', 'LARD', 'HARD', 'HARM',\n];\nconst target = 'WARM';\nconst moveLimit = 36;\n\nconst differByOneLetter = (a, b) => [...a].filter((letter, index) => letter !== b[index]).length === 1;\nconst neighbors = new Map(words.map(word => [word, words.filter(other => differByOneLetter(word, other))]));\n\n// A word that looks more like WARM can still lead away from it in this word list.\nconst stepsToTarget = new Map([[target, 0]]);\nconst queue = [target];\nfor (const word of queue) {\n  for (const next of neighbors.get(word)) {\n    if (stepsToTarget.has(next)) continue;\n    stepsToTarget.set(next, stepsToTarget.get(word) + 1);\n    queue.push(next);\n  }\n}\n\nconst isOver = state => state.winners.length > 0 || state.turns >= moveLimit;\nconst game = {\n  newMatch(ctx) {\n    return {state: {word: 'COLD', seat: 0, turns: 0, winners: []}, turn: [ctx.players[0].id]};\n  },\n  applyMove(s, id, move, ctx) {\n    if (!move || Object.keys(move).length !== 1 || isOver(s) ||\n        ctx.players[s.seat].id !== id || !neighbors.get(s.word)?.includes(move.word)) {\n      throw new InvalidMove('Choose a legal move on your turn.');\n    }\n    const won = move.word === target;\n    const seat = (s.seat + 1) % ctx.players.length;\n    const state = {\n      word: move.word,\n      previous_word: s.word,\n      seat,\n      turns: s.turns + 1,\n      winners: won ? [s.seat] : [],\n    };\n    if (!isOver(state)) return {state, turn: [ctx.players[seat].id]};\n\n    const humans = ctx.players.filter(player => player.kind === 'human' && player.active !== false);\n    const winner = won ? humans.find(player => player.id === id) : null;\n    const paid = winner ? [winner] : humans;\n    const payouts = Object.fromEntries(paid.map((player, index) => [\n      player.id, Math.floor(ctx.pot / paid.length) + (index < ctx.pot % paid.length ? 1 : 0),\n    ]));\n    const outcome = won ? {kind: 'win', winner_ids: [id]} : {kind: 'draw'};\n    return {state, turn: null, payouts, outcome};\n  },\n  viewFor(state) {\n    return {...state, options: isOver(state) ? [] : neighbors.get(state.word)};\n  },\n  computerMove(state, id, ctx) {\n    // Give every seat its first turn before a computer can end the race.\n    const choices = neighbors.get(state.word);\n    const eligible = ctx.move_count < ctx.players.length\n      ? choices.filter(word => word !== target)\n      : choices;\n    const ranked = [...(eligible.length ? eligible : choices)];\n    const remaining = word => stepsToTarget.get(word) ?? Infinity;\n    ranked.sort((a, b) => remaining(a) - remaining(b));\n    return {word: ranked[0]};\n  },\n  randomMove(state, id, ctx) {\n    const choices = neighbors.get(state.word);\n    return {word: choices[Math.floor(ctx.random() * choices.length)]};\n  },\n};\n",
   "translations": {
     "ar": {
       "display_name": "Word Ladder",
       "short_description": "غيّر حرفاً واحداً حتى تصل إلى WARM.",
       "game_logic_rules": "غيّر حرفاً واحداً حتى تصل إلى WARM.",
-      "game_ui_rules": "غيّر حرفاً واحداً حتى تصل إلى WARM.",
+      "game_ui_rules": "في دورك، اضغط على إحدى الكلمات المعروضة. تحل محل الكلمة الحالية بتغيير حرف واحد فقط. يُميّز الحرف المتغيّر. تعرض اللوحة عدد النقلات المتبقية قبل التعادل.",
       "tutorial_strings": {
         "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "غيّر حرفاً واحداً حتى تصل إلى WARM."
       },
@@ -497,26 +514,25 @@
         "tie": "تعادل",
         "title": "Word Ladder",
         "winner": "فاز {name}",
-        "board_turn": "دورك",
         "board_wait": "في انتظار {name}",
         "board_wins": "فاز {name}",
-        "board_draw": "تعادل",
-        "word_topic": "الفئة · {topic}",
-        "word_starts": "يبدأ بـ {letter}",
         "word_goal": "صل إلى {word}",
-        "word_recent": "الكلمات الأخيرة",
-        "word_input": "اكتب كلمة",
-        "word_submit": "العب الكلمة",
-        "word_prev": "الكلمات السابقة",
-        "word_next": "المزيد من الكلمات",
-        "word_pass": "مرّر"
+        "ladder_turn": "دورك يا {name}",
+        "ladder_pick": "اختر كلمة تختلف في حرف واحد.",
+        "ladder_start_word": "كلمة البداية · {word}",
+        "ladder_previous": "الكلمة السابقة · {word}",
+        "ladder_remaining": "النقلات المتبقية · {count}",
+        "ladder_draw": "تعادل بعد 36 نقلة",
+        "ladder_finished": "انتهت المباراة",
+        "ladder_replay": "استعراض سُلّم الكلمات",
+        "ladder_start": "في انتظار البداية"
       }
     },
     "de": {
       "display_name": "Word Ladder",
       "short_description": "Ändere jeweils einen Buchstaben bis WARM.",
       "game_logic_rules": "Ändere jeweils einen Buchstaben bis WARM.",
-      "game_ui_rules": "Ändere jeweils einen Buchstaben bis WARM.",
+      "game_ui_rules": "Tippe in deinem Zug auf eines der angezeigten Wörter. Es ersetzt das aktuelle Wort, wobei sich genau ein Buchstabe ändert. Dieser Buchstabe ist hervorgehoben. Das Brett zeigt, wie viele Züge bis zum Remis bleiben.",
       "tutorial_strings": {
         "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "Ändere jeweils einen Buchstaben bis WARM."
       },
@@ -525,26 +541,25 @@
         "tie": "Unentschieden",
         "title": "Word Ladder",
         "winner": "{name} gewinnt",
-        "board_turn": "Du bist am Zug",
         "board_wait": "{name} ist am Zug",
         "board_wins": "{name} gewinnt",
-        "board_draw": "Unentschieden",
-        "word_topic": "Kategorie · {topic}",
-        "word_starts": "Beginnt mit {letter}",
         "word_goal": "Erreiche {word}",
-        "word_recent": "Letzte Wörter",
-        "word_input": "Gib ein Wort ein",
-        "word_submit": "Wort spielen",
-        "word_prev": "Vorherige Wörter",
-        "word_next": "Weitere Wörter",
-        "word_pass": "Passen"
+        "ladder_turn": "Du bist dran, {name}",
+        "ladder_pick": "Ändere genau einen Buchstaben.",
+        "ladder_start_word": "Startwort · {word}",
+        "ladder_previous": "Vorheriges Wort · {word}",
+        "ladder_remaining": "Verbleibende Züge · {count}",
+        "ladder_draw": "Remis nach 36 Zügen",
+        "ladder_finished": "Partie beendet",
+        "ladder_replay": "Partieverlauf",
+        "ladder_start": "Warten auf den Start"
       }
     },
     "es": {
       "display_name": "Word Ladder",
       "short_description": "Cambia una letra hasta llegar a WARM.",
       "game_logic_rules": "Cambia una letra hasta llegar a WARM.",
-      "game_ui_rules": "Cambia una letra hasta llegar a WARM.",
+      "game_ui_rules": "En tu turno, toca una de las palabras que se muestran. Sustituye a la palabra actual cambiando una sola letra. La letra cambiada se resalta. El tablero muestra cuántas jugadas quedan antes del empate.",
       "tutorial_strings": {
         "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "Cambia una letra hasta llegar a WARM."
       },
@@ -553,26 +568,25 @@
         "tie": "Empate",
         "title": "Word Ladder",
         "winner": "Gana {name}",
-        "board_turn": "Tu turno",
         "board_wait": "Esperando a {name}",
         "board_wins": "Gana {name}",
-        "board_draw": "Empate",
-        "word_topic": "Categoría · {topic}",
-        "word_starts": "Empieza por {letter}",
         "word_goal": "Llega a {word}",
-        "word_recent": "Palabras recientes",
-        "word_input": "Escribe una palabra",
-        "word_submit": "Jugar palabra",
-        "word_prev": "Palabras anteriores",
-        "word_next": "Más palabras",
-        "word_pass": "Pasar"
+        "ladder_turn": "Tu turno, {name}",
+        "ladder_pick": "Elige un cambio de una letra.",
+        "ladder_start_word": "Inicio: {word}",
+        "ladder_previous": "Palabra anterior · {word}",
+        "ladder_remaining": "Jugadas restantes · {count}",
+        "ladder_draw": "Empate tras 36 jugadas",
+        "ladder_finished": "Partida terminada",
+        "ladder_replay": "Revisando la partida",
+        "ladder_start": "Esperando el inicio"
       }
     },
     "fr": {
       "display_name": "Word Ladder",
       "short_description": "Changez une lettre à la fois pour atteindre WARM.",
       "game_logic_rules": "Changez une lettre à la fois pour atteindre WARM.",
-      "game_ui_rules": "Changez une lettre à la fois pour atteindre WARM.",
+      "game_ui_rules": "À votre tour, touchez un des mots affichés. Il remplace le mot actuel en changeant une seule lettre. La lettre modifiée est mise en évidence. Le plateau indique le nombre de coups restants avant le match nul.",
       "tutorial_strings": {
         "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "Changez une lettre à la fois pour atteindre WARM."
       },
@@ -581,26 +595,25 @@
         "tie": "Égalité",
         "title": "Word Ladder",
         "winner": "{name} gagne",
-        "board_turn": "À vous de jouer",
         "board_wait": "En attente de {name}",
         "board_wins": "{name} gagne",
-        "board_draw": "Match nul",
-        "word_topic": "Catégorie · {topic}",
-        "word_starts": "Commence par {letter}",
         "word_goal": "Atteignez {word}",
-        "word_recent": "Mots récents",
-        "word_input": "Saisissez un mot",
-        "word_submit": "Jouer le mot",
-        "word_prev": "Mots précédents",
-        "word_next": "Plus de mots",
-        "word_pass": "Passer"
+        "ladder_turn": "À vous, {name}",
+        "ladder_pick": "Changez une seule lettre.",
+        "ladder_start_word": "Mot de départ · {word}",
+        "ladder_previous": "Mot précédent · {word}",
+        "ladder_remaining": "Coups restants · {count}",
+        "ladder_draw": "Match nul après 36 coups",
+        "ladder_finished": "Partie terminée",
+        "ladder_replay": "Relecture de la partie",
+        "ladder_start": "En attente du début"
       }
     },
     "hi": {
       "display_name": "Word Ladder",
       "short_description": "एक बार में एक अक्षर बदलकर WARM तक पहुँचें।",
       "game_logic_rules": "एक बार में एक अक्षर बदलकर WARM तक पहुँचें।",
-      "game_ui_rules": "एक बार में एक अक्षर बदलकर WARM तक पहुँचें।",
+      "game_ui_rules": "अपनी बारी में दिखाए गए शब्दों में से किसी एक को चुनें। वह मौजूदा शब्द की जगह लेता है और उसका ठीक एक अक्षर बदलता है। बदला हुआ अक्षर उभरकर दिखता है। बोर्ड पर ड्रॉ तक की बाकी चालें दिखती हैं।",
       "tutorial_strings": {
         "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "एक बार में एक अक्षर बदलकर WARM तक पहुँचें।"
       },
@@ -609,26 +622,25 @@
         "tie": "बराबरी",
         "title": "Word Ladder",
         "winner": "{name} जीते",
-        "board_turn": "आपकी बारी",
         "board_wait": "{name} की प्रतीक्षा",
         "board_wins": "{name} की जीत",
-        "board_draw": "बराबरी",
-        "word_topic": "श्रेणी · {topic}",
-        "word_starts": "{letter} से शुरू",
         "word_goal": "{word} तक पहुँचें",
-        "word_recent": "हाल के शब्द",
-        "word_input": "एक शब्द लिखें",
-        "word_submit": "शब्द खेलें",
-        "word_prev": "पिछले शब्द",
-        "word_next": "और शब्द",
-        "word_pass": "पास"
+        "ladder_turn": "आपकी बारी, {name}",
+        "ladder_pick": "एक अक्षर बदलने वाला शब्द चुनें।",
+        "ladder_start_word": "शुरुआती शब्द · {word}",
+        "ladder_previous": "पिछला शब्द · {word}",
+        "ladder_remaining": "बाकी चालें · {count}",
+        "ladder_draw": "36 चालों के बाद ड्रॉ",
+        "ladder_finished": "मैच समाप्त",
+        "ladder_replay": "शब्द-सीढ़ी का पुनरावलोकन",
+        "ladder_start": "शुरू होने की प्रतीक्षा"
       }
     },
     "pt": {
       "display_name": "Word Ladder",
       "short_description": "Muda uma letra de cada vez até WARM.",
       "game_logic_rules": "Muda uma letra de cada vez até WARM.",
-      "game_ui_rules": "Muda uma letra de cada vez até WARM.",
+      "game_ui_rules": "Na sua vez, toque numa das palavras apresentadas. Ela substitui a palavra atual com a troca de uma única letra. A letra alterada fica destacada. O tabuleiro mostra quantas jogadas faltam para o empate.",
       "tutorial_strings": {
         "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "Muda uma letra de cada vez até WARM."
       },
@@ -637,26 +649,25 @@
         "tie": "Empate",
         "title": "Word Ladder",
         "winner": "{name} vence",
-        "board_turn": "Sua vez",
         "board_wait": "Aguardando {name}",
         "board_wins": "{name} venceu",
-        "board_draw": "Empate",
-        "word_topic": "Categoria · {topic}",
-        "word_starts": "Começa com {letter}",
         "word_goal": "Chegue a {word}",
-        "word_recent": "Palavras recentes",
-        "word_input": "Digite uma palavra",
-        "word_submit": "Jogar palavra",
-        "word_prev": "Palavras anteriores",
-        "word_next": "Mais palavras",
-        "word_pass": "Passar"
+        "ladder_turn": "Sua vez, {name}",
+        "ladder_pick": "Escolha uma troca de uma letra.",
+        "ladder_start_word": "Palavra inicial · {word}",
+        "ladder_previous": "Palavra anterior · {word}",
+        "ladder_remaining": "Jogadas restantes · {count}",
+        "ladder_draw": "Empate após 36 jogadas",
+        "ladder_finished": "Partida terminada",
+        "ladder_replay": "Revendo a partida",
+        "ladder_start": "Aguardando o início"
       }
     },
     "zh": {
       "display_name": "Word Ladder",
       "short_description": "每次改一个字母，先拼到 WARM 获胜。",
       "game_logic_rules": "每次改一个字母，先拼到 WARM 获胜。",
-      "game_ui_rules": "每次改一个字母，先拼到 WARM 获胜。",
+      "game_ui_rules": "轮到你时，点选显示的一个词。它与当前词只有一个字母不同。更改的字母会高亮显示。棋盘会显示距离平局还剩多少步。",
       "tutorial_strings": {
         "Change one letter at a time from COLD to WARM using the words shown. Reach WARM first to win. After 36 moves the match is a draw.": "每次改一个字母，先拼到 WARM 获胜。"
       },
@@ -665,19 +676,18 @@
         "tie": "平局",
         "title": "Word Ladder",
         "winner": "{name} 获胜",
-        "board_turn": "轮到你了",
         "board_wait": "等待 {name}",
         "board_wins": "{name} 获胜",
-        "board_draw": "平局",
-        "word_topic": "类别 · {topic}",
-        "word_starts": "以 {letter} 开头",
         "word_goal": "到达 {word}",
-        "word_recent": "最近的词",
-        "word_input": "输入一个词",
-        "word_submit": "提交词语",
-        "word_prev": "上一组词",
-        "word_next": "更多词语",
-        "word_pass": "跳过"
+        "ladder_turn": "轮到你了，{name}",
+        "ladder_pick": "选择一个只改动一个字母的词。",
+        "ladder_start_word": "起始词 · {word}",
+        "ladder_previous": "上一个词 · {word}",
+        "ladder_remaining": "剩余步数 · {count}",
+        "ladder_draw": "36 步后平局",
+        "ladder_finished": "对局结束",
+        "ladder_replay": "回看词梯",
+        "ladder_start": "等待开始"
       }
     }
   },
@@ -685,8 +695,8 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 620,
-      "height": 436
+      "width": 360,
+      "height": 250
     },
     "boards": [
       {
@@ -694,39 +704,37 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 620,
-        "height": 436,
+        "width": 360,
+        "height": 250,
         "color": "#1a3039",
         "line_color": "#1a3039"
       },
       {
-        "id": "prompt",
+        "id": "rung",
         "kind": "zone",
-        "x": 15,
-        "y": 91,
-        "width": 590,
-        "height": 171,
+        "x": 16,
+        "y": 77,
+        "width": 328,
+        "height": 74,
         "color": "#304952",
         "line_color": "#587680"
-      },
-      {
-        "id": "recent",
-        "kind": "zone",
-        "x": 15,
-        "y": 267,
-        "width": 590,
-        "height": 156,
-        "color": "#284049",
-        "line_color": "#284049"
       }
     ],
     "piece_types": {
       "letter": {
         "shape": "rect",
-        "width": 50,
-        "height": 50,
+        "width": 56,
+        "height": 56,
         "color": "#f0cf92",
-        "font_size": 30,
+        "font_size": 33,
+        "text_color": "#202937"
+      },
+      "changed_letter": {
+        "shape": "rect",
+        "width": 56,
+        "height": 56,
+        "color": "#a6efd6",
+        "font_size": 33,
         "text_color": "#202937"
       }
     },
@@ -735,21 +743,23 @@
       "winner": "Winner: {name}",
       "server_illegal": "Choose a legal move on your turn.",
       "tie": "Draw",
-      "board_turn": "Your move",
       "board_wait": "Waiting for {name}",
       "board_wins": "{name} wins",
-      "board_draw": "Draw",
-      "word_topic": "Category · {topic}",
-      "word_starts": "Starts with {letter}",
       "word_goal": "Reach {word}",
-      "word_recent": "Recent words",
-      "word_input": "Type a word",
-      "word_submit": "Play word",
-      "word_prev": "Previous words",
-      "word_next": "More words",
-      "word_pass": "Pass"
+      "ladder_turn": "Your move, {name}",
+      "ladder_pick": "Pick a one-letter change.",
+      "ladder_start_word": "Start word · {word}",
+      "ladder_previous": "Previous word · {word}",
+      "ladder_remaining": "Moves left · {count}",
+      "ladder_draw": "Draw after 36 moves",
+      "ladder_finished": "Match ended",
+      "ladder_replay": "Reviewing the ladder",
+      "ladder_start": "Waiting to start"
     },
-    "ui_code": "const BOARD = {\"mode\": \"ladder\"};\nconst WORDS = {\"title\": \"Word Ladder\", \"winner\": \"Winner: {name}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"tie\": \"Draw\", \"board_turn\": \"Your move\", \"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"board_draw\": \"Draw\", \"word_topic\": \"Category · {topic}\", \"word_starts\": \"Starts with {letter}\", \"word_goal\": \"Reach {word}\", \"word_recent\": \"Recent words\", \"word_input\": \"Type a word\", \"word_submit\": \"Play word\", \"word_prev\": \"Previous words\", \"word_next\": \"More words\", \"word_pass\": \"Pass\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const view = state.view;\n    const s = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => s[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(args[name] ?? ''));\n    const names = state.players.map(player => Array.from(player.name).slice(0, 15).join(''));\n    const over = view.over || state.status === 'over' || (view.winners && view.winners.length > 0);\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const key = (state.move_count ?? 0) + ':' + view.seat;\n    let draft = active && previous?.key === key ? previous.draft : '';\n    let group = active && previous?.key === key ? previous.group : 0;\n    if (active && event?.type === 'change' && event.id === 'word' && typeof event.value === 'string') {\n      draft = Array.from(event.value.trim()).slice(0, 60).join('');\n      group = 0;\n    }\n    const scene = {labels: [], targets: [], controls: [], pieces: []};\n    const commands = new Map();\n    const label = (id, text, x, y, font_size, color = '#fbefdc') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const button = (id, label, move) => {\n      scene.controls.push({id, label, kind: 'button'});\n      if (move) commands.set(id, move);\n    };\n    const piece = (id, type, x, y, text) =>\n      scene.pieces.push({id, type, board: 'main', position: {x, y}, text, actions: []});\n    const winner = view.winner ?? (view.winners?.length === 1 ? view.winners[0] : null);\n    label('title', t('title'), 24, 18, 29);\n    label('status', over ? winner != null && winner >= 0 ? t('board_wins', {name: names[winner]}) :\n      t('board_draw') : active ? t('board_turn') : t('board_wait', {name: names[view.seat]}),\n      24, 55, 19, '#b2e2d0');\n    if (view.topic) label('subject', t('word_topic', {topic: view.topic}), 26, 103, 19, '#efd19a');\n    if (view.letter) label('initial', t('word_starts', {letter: view.letter}), 26, 130, 19);\n    const glyphs = Array.from(view.letters || view.word || '');\n    glyphs.forEach((letter, i) => piece('letter_' + i, 'letter', 47 + i * 65, 161, letter));\n    if (BOARD.mode === 'ladder') label('target', t('word_goal', {word: 'WARM'}), 25, 103, 19, '#efd19a');\n    if (Array.isArray(view.scores)) view.scores.forEach((score, seat) =>\n      label('score_' + seat, names[seat] + ' · ' + score, 25 + seat % 2 * 290, 209 + Math.floor(seat / 2) * 24, 16));\n    if (Array.isArray(view.alive)) {\n      view.alive.forEach((seat, i) => label('seat_' + i, names[seat], 25 + i % 3 * 195,\n        179 + Math.floor(i / 3) * 24, 16, '#b2e2d0'));\n    }\n    const recent = (view.claims || view.used || []).slice(-5);\n    if (recent.length) {\n      label('recent', t('word_recent'), 25, 280, 19, '#efd19a');\n      recent.forEach((item, i) => label('recent_' + i, typeof item === 'string' ? item :\n        t('claim_line', {name: names[item.seat], word: item.word, points: item.points}),\n        29, 310 + 23 * i, 17));\n    }\n    if (active) {\n      const normalize = value => value.normalize('NFC').toLowerCase();\n      const options = view.options || [];\n      const shown = draft ? options.filter(option => normalize(option).startsWith(normalize(draft))) : options;\n      const entered = options.find(option => normalize(option) === normalize(draft));\n      const count = Math.max(1, Math.ceil(shown.length / 8));\n      if (event?.type === 'tap' && event.id === 'word_prev') group = Math.max(0, group - 1);\n      if (event?.type === 'tap' && event.id === 'word_next') group = Math.min(count - 1, group + 1);\n      scene.controls.push({id: 'word', kind: 'text', label: t('word_input'), value: draft});\n      if (entered || (BOARD.mode === 'anagrams' && draft)) {\n        button('word_submit', t('word_submit'), {word: entered ?? draft.toUpperCase()});\n      }\n      for (const [i, word] of shown.slice(group * 8, (group + 1) * 8).entries()) {\n        button('suggestion_' + i, word, {word});\n      }\n      if (group > 0) button('word_prev', t('word_prev'));\n      if (group + 1 < count) button('word_next', t('word_next'));\n      if (BOARD.mode !== 'ladder') button('word_pass', t('word_pass'), {pass: true});\n    }\n    const move = active && event?.type === 'tap' ? commands.get(event.id) : null;\n    return {scene, local_state: {key, draft, group}, ...(move ? {make_move: move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"board_wait\": \"Waiting for {name}\", \"board_wins\": \"{name} wins\", \"ladder_draw\": \"Draw after 36 moves\", \"ladder_finished\": \"Match ended\", \"ladder_pick\": \"Pick a one-letter change.\", \"ladder_previous\": \"Previous word · {word}\", \"ladder_remaining\": \"Moves left · {count}\", \"ladder_replay\": \"Reviewing the ladder\", \"ladder_start\": \"Waiting to start\", \"ladder_start_word\": \"Start word · {word}\", \"ladder_turn\": \"Your move, {name}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"tie\": \"Draw\", \"title\": \"Word Ladder\", \"winner\": \"Winner: {name}\", \"word_goal\": \"Reach {word}\"};\n\nconst gameUI = {\n  reduce(message) {\n    const event = message.type === 'ui_event' ? message.event : null;\n    const state = event ? message.state_changed : message;\n    const {view} = state;\n    const strings = {...WORDS, ...state.strings};\n    const text = (key, values = {}) =>\n      strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => String(values[name] ?? ''));\n    const playerName = seat => Array.from(state.players[seat]?.name || '').slice(0, 16).join('');\n    const winner = view.winners[0];\n    const draw = winner == null && view.turns >= 36;\n    const over = winner != null || draw || state.status === 'over';\n    const active = !over && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat;\n    const scene = {labels: [], pieces: [], controls: []};\n    const label = (id, value, y, font_size, color) =>\n      scene.labels.push({id, text: value, x: 20, y, font_size, color});\n\n    label('goal', text('word_goal', {word: 'WARM'}), 13, 24, '#ffe2a5');\n    if (winner != null) {\n      label('status', text('board_wins', {name: playerName(winner)}), 45, 20, '#a6efd6');\n    } else if (draw) {\n      label('status', text('ladder_draw'), 45, 20, '#ffe2a5');\n    } else if (over || state.replay || state.status !== 'ongoing') {\n      const key = over ? 'ladder_finished' : state.replay ? 'ladder_replay' : 'ladder_start';\n      label('status', text(key), 45, 20, '#f3f5f1');\n    } else {\n      const key = active ? 'ladder_turn' : 'board_wait';\n      label('status', text(key, {name: playerName(view.seat)}), 45, 20, '#a6efd6');\n    }\n\n    for (const [index, letter] of Array.from(view.word).entries()) {\n      const changed = Boolean(view.previous_word && view.previous_word[index] !== letter);\n      scene.pieces.push({\n        id: 'letter_' + index,\n        type: changed ? 'changed_letter' : 'letter',\n        board: 'main',\n        position: {x: 78 + 68 * index, y: 116},\n        text: letter,\n        actions: [],\n        ...(changed ? {animation: {kind: 'pulse', key: 'letter-' + view.turns}} : {}),\n      });\n    }\n\n    const previous = view.previous_word ?? view.word;\n    const detail = view.previous_word ? 'ladder_previous' : 'ladder_start_word';\n    label('previous', text(detail, {word: previous}), 157, 18, '#e1eae6');\n    label('count', text('ladder_remaining', {count: Math.max(0, 36 - view.turns)}), 184, 18, '#d2e6df');\n\n    if (active) {\n      label('hint', text('ladder_pick'), 213, 18, '#ffe2a5');\n      scene.controls = view.options.map(word => ({id: 'play_' + word, kind: 'button', label: word}));\n    }\n    const control = event?.type === 'tap' && scene.controls.find(item => item.id === event.id);\n    return control ? {scene, make_move: {word: control.label}} : {scene};\n  },\n};\n",
+    "motion": {
+      "scene_transitions": true
+    }
   },
   "game_addition_request_id_and_secret": "unpublished-example-word_ladder"
 }

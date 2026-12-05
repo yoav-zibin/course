@@ -81,11 +81,13 @@ def main():
             ui_source = (PACKAGES / "categories_elimination_ui.js").read_text(encoding="utf-8")
             words = json.dumps(spec["strings"], ensure_ascii=False, sort_keys=True)
             spec["ui_code"] = f"const SOURCE_STRINGS = {words};\n\n" + ui_source
-        elif kind == "geography":
+        elif kind in ("geography", "word_ladder"):
             spec = package["declarative_ui"]
-            geography_source = (PACKAGES / "geography_ui.js").read_text(encoding="utf-8")
+            game_source = (PACKAGES / f"{kind}_ui.js").read_text(encoding="utf-8")
             words = json.dumps(spec["strings"], ensure_ascii=False, sort_keys=True)
-            spec["ui_code"] = f"const WORDS = {words};\n\n" + geography_source
+            spec["ui_code"] = f"const WORDS = {words};\n\n" + game_source
+            if kind == "word_ladder":
+                package["server_code"] = (PACKAGES / "word_ladder_server.js").read_text(encoding="utf-8")
         else:
             rebuild(kind, package, source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
