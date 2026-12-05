@@ -416,6 +416,12 @@ def main():
             rebuild_macao(package)
         elif kind == "poker_dice":
             rebuild_poker_dice(package)
+        elif kind == "mexico":
+            spec = package["declarative_ui"]
+            words = json.dumps(spec["strings"], ensure_ascii=False)
+            ui = (PACKAGES / "mexico_ui.js").read_text(encoding="utf-8")
+            spec["ui_code"] = f"const WORDS = {words};\n\n" + ui
+            package["server_code"] = (PACKAGES / "mexico_server.js").read_text(encoding="utf-8")
         elif kind == "cosmic_wimpout":
             spec = package["declarative_ui"]
             words = json.dumps(spec["strings"], ensure_ascii=False)

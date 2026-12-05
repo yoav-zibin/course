@@ -3,6 +3,24 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Mexico v2
+
+Export [pinned v1](https://buildplay.fun/games/a67f255a-fe36-4f01-b6ac-7989c9473077/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Use `unit_tests` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/630bb9dacba61971e3511e53d2675fd3f42ad653/games/declarative/mexico.json)
+as `unit-tests.json`. Write sorted two-space UTF-8 JSON and end each file
+with one LF. Apply [the repair](mexico-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the [authoring package](../declarative/mexico.json) with
+`python3 tools/build_archived_dice_games.py mexico`.
+
+The two-player variant keeps four starting chips, the leader's roll limit,
+free replays on ties, and a double penalty for a kept 21. The board shows both
+kept results and the actual chip loss after settlement, including at match end.
+The computer keeps a result that already ties or beats the lead roll.
+[Tactic dice rules](https://www.tactic.net/site/rules/UK/02480.pdf#page=2) ·
+[Nordic Dice Games](https://nordicdicegames.com/games/mexico)
+
 ### Cosmic Wimpout v2
 
 Export [pinned v1](https://buildplay.fun/games/b66852b8-b7f5-4277-a82b-f2c9bc10d86e/versions/1)
