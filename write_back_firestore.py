@@ -73,12 +73,14 @@ class WriteBackFirestore:
         self._run(self._warm_namespace, namespace, retired_matches_path)
 
     def _warm_namespace(self, namespace, retired_matches_path):
+        counters = f"{namespace}_counters"
+        if counters in self._complete_documents:
+            return
         for kind in ("invites", "invite_expirations", "account_deletion_fences",
                      "match_deletion_fences"):
             fields = ["tombstone"] if kind == "invites" else ["__name__"]
             self._load_keys(f"{namespace}_{kind}", fields)
         self._load_keys(retired_matches_path, ["__name__"])
-        counters = f"{namespace}_counters"
         self._complete_documents[counters] = {
             row.id: row.to_dict()
             for row in self.native.collection(counters).stream(**self._rpc)

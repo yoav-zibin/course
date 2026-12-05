@@ -488,9 +488,12 @@ class QueryStore:
             return None
         from game_platform.conversion_funnel import match_total_ids
 
+        uow = self._local.uow
+        match_path = self.ref("matches", match_id).path
+        if match_path not in uow["reads"] or uow["reads"][match_path] is not None:
+            return None
         allocation = "initial-match:" + key(match_id)
         event = self.ref("funnel_events", "invite:" + allocation)
-        uow = self._local.uow
         # These keys belong to this match alone. Creation already read its
         # match key and put_invite checks the permanent deletion marker.
         uow["reads"].setdefault(self.ref("invite_history", allocation).path, None)
