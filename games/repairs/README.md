@@ -13757,3 +13757,23 @@ and destinations, shows the supporting piece, and reports check, the latest
 move, and the result.
 [Lishogi Annan rules](https://lishogi.org/variant/annanshogi) ·
 [Japan Shogi Association base rules](https://www.shogi.or.jp/match/taikyoku_rules/)
+
+### Choboichi v2
+
+Export [pinned v1](https://buildplay.fun/games/e1cdf77b-5d3d-41f7-8698-a5d033da6914/versions/1)
+as `server.js`, `ui.js` from `declarative_ui.ui_code`, and `presentation.json`
+from the remaining presentation fields. Export `translations.json` without
+synthesized English and `ui-instructions.txt` from `game_ui_rules`. Take
+`unit-tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/3c7e8133781f486fa85f7579d7d6af070079838c/games/declarative/choboichi.json).
+Use sorted two-space UTF-8 JSON and one final LF for every file. Apply
+[the repair](choboichi-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+bundled game source with `python3 tools/build_archived_dice_games.py choboichi`.
+
+BuildPlay's two-player variant gives each player eight turns and starts them
+at 20 virtual points. A correct single-die prediction earns four times the
+stake in net points, and a miss loses the stake. Higher final score wins.
+Players review their selected stake and face before rolling. The board shows
+the last player, wager, die, and net score change. The rules use the platform's
+per-move randomness and record the final round as eight.
+[Dice Saloon rules](https://dice.saloon.jp/dice/dg_chobo1.html) ·
+[Kokugakuin University historical context](https://d-museum.kokugakuin.ac.jp/eos/detail/id=8933)

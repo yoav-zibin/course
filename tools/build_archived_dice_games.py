@@ -69,6 +69,44 @@ def rebuild_crown_and_anchor(package):
     spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
 
 
+def rebuild_choboichi(package):
+    spec = package["declarative_ui"]
+    copy = {key: CROWN_COPY[key] for key in (
+        "seat_name", "seat_turn", "round_progress", "match_ended", "first_roll",
+        "choose_stake", "stake_amount", "selected_stake",
+    )}
+    copy["points"] = KITSUNE_COPY["points"]
+    localized = json.loads((PACKAGES / "locales/choboichi.json").read_text(encoding="utf-8"))
+    instructions = localized.pop("instructions")
+    copy.update(localized)
+    keep = ("waiting", "winner", "draw", "replay", "server_illegal", "number")
+    for index, locale in enumerate(LOCALES):
+        entry = spec if locale == "en" else package["translations"][locale]
+        field = "strings" if locale == "en" else "client_strings"
+        entry[field] = {key: entry[field][key] for key in keep}
+        entry[field].update({key: variants[index] for key, variants in copy.items()})
+        if locale != "en":
+            entry["game_ui_rules"] = instructions[index]
+    package["ui_instructions"] = instructions[0]
+    spec["viewport"] = {"width": 448, "height": 575}
+    spec["boards"] = [
+        {"id": "table", "kind": "free", "x": 0, "y": 0, **spec["viewport"],
+         "color": "#24343c", "line_color": "#24343c"},
+        {"id": "tray", "kind": "zone", "x": 16, "y": 161, "width": 416, "height": 108,
+         "color": "#304952", "line_color": "#9babac"},
+    ]
+    spec["piece_types"] = {
+        "die": piece("dice", 76, "#fff0cc", "#24343c"),
+        "option": dict(piece("rect", 126, "#364e57", "#fff5df"), height=48, font_size=27,
+                       border_color="#a5c2c5"),
+        "selected": dict(piece("rect", 126, "#ffda89", "#24343c"), height=48, font_size=27),
+        "confirm": dict(piece("rect", 416, "#ffda89", "#24343c"), height=58, font_size=25),
+    }
+    source = (PACKAGES / "choboichi_ui.js").read_text(encoding="utf-8")
+    spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
+    package["server_code"] = (PACKAGES / "choboichi_server.js").read_text(encoding="utf-8")
+
+
 def rebuild_chuck_a_luck(package):
     spec = package["declarative_ui"]
     copy = {key: CROWN_COPY[key] for key in (
@@ -462,6 +500,8 @@ def main():
             rebuild_crown_and_anchor(package)
         elif kind == "bau_cua":
             rebuild_bau_cua(package)
+        elif kind == "choboichi":
+            rebuild_choboichi(package)
         elif kind == "chuck_a_luck":
             rebuild_chuck_a_luck(package)
         elif kind == "kitsune_bakuchi":
