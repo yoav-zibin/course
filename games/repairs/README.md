@@ -11644,3 +11644,23 @@ still in, and records who played or passed. Public-state pass-and-play skips
 the device handoff. The rules retain the roster-selected letter and category,
 the curated English word list, and untimed elimination by passing.
 [Western DuPage Special Recreation Association rules](https://www.wdsra.com/pdfs/Pages/Games%20and%20Activities%20Manual%202017.pdf#page=168).
+
+### Carrom v2
+
+Export [pinned v1](https://buildplay.fun/games/fad182c0-2eb4-40d2-92c8-a799bad6f8ba/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui-instructions.txt` from `game_ui_rules`.
+Take `unit-tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/64632fd/games/declarative/carrom.json).
+Use sorted two-space UTF-8 JSON and one final LF per file. Apply
+[the repair](carrom-v1-player-repair.patch) with `patch -p1 --fuzz=0` and
+restore `ui.js` to `declarative_ui.ui_code`. Rebuild the presentation with
+`python3 tools/build_carrom.py` after editing the
+[reducer source](../declarative/carrom_ui.js).
+
+The fixed center launch left the four pockets unreachable from the opening.
+Shots can now start from empty non-corner cells of the home edge. The board
+shows the active player, launch spots, aiming distances, the last shot, the
+queen's status, and the final score. The 9×9 grid, straight pushes, next-shot
+queen cover, scoring, and 200-turn limit remain the BuildPlay variant.
+[International Carrom Federation laws](https://icf-media.beepworld.de/laws-of-carrom.htm).
