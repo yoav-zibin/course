@@ -66,6 +66,40 @@ IGISORO_STRINGS = {
                         "लगातार बुवाई की सीमा पूरी हुई", "بلغ البذر المتتابع حده"),
 }
 
+ALEMUNGULA_STRINGS = {
+    **SOWING_FEEDBACK_STRINGS,
+    **{key: IGISORO_STRINGS[key] for key in ("pit_final", "pit_captured", "pit_relay_limit")},
+    "pit_no_capture": ("No seeds captured", "Sin capturas", "Aucune capture", "Keine Samen erbeutet",
+                       "Nenhuma semente capturada", "未捕获种子", "कोई बीज नहीं जीता", "لم تُؤسر بذور"),
+    "pit_final_score": ("{name} · {count} total", "{name} · {count} en total",
+                        "{name} · {count} au total", "{name} · {count} insgesamt",
+                        "{name} · {count} no total", "{name} · 总计 {count}",
+                        "{name} · कुल {count}", "{name} · المجموع {count}"),
+}
+
+ALEMUNGULA_DESCRIPTIONS = (
+    "Play BuildPlay's four-row relay variant of Alemungula, inspired by the traditional Ethiopian mancala.",
+    "Juega a la variante de cuatro filas con relevos de BuildPlay, inspirada en el mancala tradicional etíope.",
+    "Jouez à la variante BuildPlay à quatre rangées et semis en relais, inspirée du mancala éthiopien traditionnel.",
+    "Spiele die vierreihige BuildPlay-Variante von Alemungula mit Aussaat in Ketten, inspiriert vom traditionellen äthiopischen Mancala.",
+    "Jogue a variante BuildPlay de quatro fileiras com semeadura em cadeia, inspirada no mancala tradicional etíope.",
+    "来玩 BuildPlay 的四排接力播种版 Alemungula，灵感源自埃塞俄比亚传统播棋。",
+    "पारंपरिक इथियोपियाई मनकाला से प्रेरित अलेमुंगुला का चार पंक्तियों वाला BuildPlay रूप खेलें।",
+    "العب نسخة BuildPlay من أليمونغولا بأربعة صفوف وبذر متتابع، مستوحاة من المنقلة الإثيوبية التقليدية.",
+)
+
+ALEMUNGULA_SETUP = (
+    "This BuildPlay variant starts with three seeds in each pit. You control the two rows nearest your seat.",
+    "Esta variante de BuildPlay empieza con tres semillas por hoyo. Controlas las dos filas más cercanas a tu asiento.",
+    "Cette variante BuildPlay commence avec trois graines par case. Vous contrôlez les deux rangées les plus proches de votre place.",
+    "In dieser BuildPlay-Variante liegen anfangs drei Samen in jeder Mulde. Du spielst die beiden Reihen an deinem Platz.",
+    "Esta variante da BuildPlay começa com três sementes por casa. Você controla as duas fileiras mais próximas do seu lugar.",
+    "此 BuildPlay 变体中，每个坑起初有三粒种子。你控制离自己座位最近的两排。",
+    "इस BuildPlay रूप में हर गड्ढे में शुरू में तीन बीज होते हैं। अपनी सीट के पास की दो पंक्तियाँ आपकी हैं।",
+    "تبدأ نسخة BuildPlay هذه بثلاث بذور في كل حفرة. تتحكم في الصفين الأقرب إلى مقعدك.",
+)
+
+
 IGISORO_SETUP = (
     "In this BuildPlay variant, all 32 pits start with four seeds. Sow around the shared ring through both sides.",
     "En esta variante de BuildPlay, los 32 hoyos empiezan con cuatro semillas. Siembra por el recorrido común que cruza ambos lados.",
@@ -81,6 +115,9 @@ IGISORO_SETUP = (
 def rebuild(kind, package, source):
     columns, rows, unit, background, frame = GAMES[kind]
     width, height = max(460, columns * unit + 42), round(182 + (2 * rows - 0.5) * unit)
+    if kind == "alemungula":
+        width, height, unit = 420, 446, 67
+        source = (PACKAGES / "alemungula_ui.js").read_text()
     if kind == "lamlameta":
         height = 324
         source = (PACKAGES / "lamlameta_ui.js").read_text()
@@ -94,6 +131,15 @@ def rebuild(kind, package, source):
         previous = selector if loc == "en" else package["translations"][loc]["client_strings"]
         strings = {key: previous[key] for key in retained}
         strings.update({key: variants[i] for key, variants in STRINGS.items()})
+        if kind == "alemungula":
+            strings.update({key: variants[i] for key, variants in ALEMUNGULA_STRINGS.items()})
+            strings.pop("board_turn")
+            strings.pop("board_wait")
+            bundle = package if loc == "en" else package["translations"][loc]
+            bundle["description" if loc == "en" else "short_description"] = ALEMUNGULA_DESCRIPTIONS[i]
+            rule_key = "rules" if loc == "en" else "game_logic_rules"
+            if not bundle[rule_key].startswith(ALEMUNGULA_SETUP[i]):
+                bundle[rule_key] = f"{ALEMUNGULA_SETUP[i]}\n\n{bundle[rule_key]}"
         if kind == "lamlameta":
             strings.update({key: variants[i] for key, variants in SOWING_FEEDBACK_STRINGS.items()})
             strings["pit_score_gain"] = strings["pit_score"] + " (+{gain})"
@@ -131,6 +177,15 @@ def rebuild(kind, package, source):
                    f"const WORDS = {json.dumps(source_strings, ensure_ascii=False)};\n\n" + source,
         "motion": {"move_ms": 220, "turn_pause_ms": 0},
     }
+    if kind == "alemungula":
+        spec = package["declarative_ui"]
+        spec["boards"][1].update(y=94, height=133)
+        spec["boards"].append({**spec["boards"][1], "id": "lower_frame", "y": 226})
+        spec["piece_types"].update(start=piece("circle", 10, "#8edcff"),
+                                   landing=piece("circle", 10, "#ffffff"))
+        spec["piece_types"]["pit"].update(font_size=27)
+        spec["piece_types"]["empty"].update(font_size=24)
+
     if kind == "lamlameta":
         spec = package["declarative_ui"]
         spec["boards"][1].update(y=116, height=136)

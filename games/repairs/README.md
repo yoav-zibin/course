@@ -12465,3 +12465,23 @@ Export the presentation code from
 as `ui.js` and apply [the action-row repair](go-19-19-v2-stable-controls.patch)
 with `patch -p1 --fuzz=0`. The playing and scoring action rows keep their
 space while a player is waiting, with all actions disabled until legal.
+
+### Alemungula v2
+
+Export [pinned v1](https://buildplay.fun/games/46855787-e445-4cde-8cc7-82866d5d7e4c/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, the seven
+submitted locales as `translations.json`, and the description and rules as
+`description.txt` and `rules.txt`. Use `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/b61ac5cf6ec9215ef987ba8d5aa33a89377f2089/games/declarative/alemungula.json).
+Use sorted two-space UTF-8 JSON, LF endings and a final newline. Apply
+[the repair](alemungula-v1.patch) with `patch -p1 --fuzz=0`. Rebuild the
+authored board with `python3 tools/build_archived_mancala_games.py alemungula`.
+
+BuildPlay uses four rows with three seeds per pit, relay sowing, facing-pit
+captures from the inner row, and a 360-turn limit. The board identifies the
+active player, centers the legal tap targets, marks the last sowing and
+capture, and displays the scores after the final sweep. The computer checks
+the swept totals before choosing a finishing move. The traditional Wetawit
+game uses two rows with five stones per pit, single-lap sowing and captures
+of two or four. [Pankhurst bibliography](https://richardpankhurst.wordpress.com/bibliography/)
+· [Rules and recorded games](https://mancala.fandom.com/wiki/Alemungula)
