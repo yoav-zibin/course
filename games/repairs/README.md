@@ -12824,6 +12824,24 @@ variants and differ in how they score amour and complete a deal.
 [Historical Mariagespiel rules](https://storage.lib.uchicago.edu/pres/2015/pres2015-0997.pdf#page=106)
 · [David Parlett's Penguin Book of Card Games](https://rexresearch1.com/CardGamesLibrary/PenguinBookCardGames.pdf#page=378)
 
+### Trekort v2
+
+Export [pinned v1](https://buildplay.fun/games/45aa4ac2-08ec-4600-a92e-572126f798dc/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and `ui-instructions.txt`
+from `game_ui_rules`. Use sorted, two-space UTF-8 JSON and one final LF per file.
+Apply [the repair](trekort-v1.patch) with `patch -p1 --fuzz=0`. Rebuild the
+authored reducer with `python3 tools/build_archived_trick_games.py trekort`.
+
+BuildPlay uses a single 36-card hand for two players. Both declare play or
+pass. If both play, the most tricks wins. The two-active-player second-lead
+rule requires a high trump when held, with ace then king taking precedence.
+The deal now gives each player two cards, then one, before turning up trump.
+The table shows declarations, legal-card prompts, the previous trick and
+the reason a hand ended without play.
+[Historical account of Danish play](https://www.tommeruparkiv.dk/wp-content/uploads/2020/10/A-Christensens-Fynske-Boenders-Liv.pdf#page=86)
+· [Historical rules summary](https://en.wikipedia.org/wiki/Trekort#Rules)
+
 ### Laurel Chariots v2
 
 Export [pinned v1](https://buildplay.fun/games/25c93f3a-a172-4738-b10f-a0a3bd778c29/versions/1)
