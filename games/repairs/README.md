@@ -11413,3 +11413,23 @@ seats, the Evansville 24-card pack, two bidding rounds, automatic melds and
 Bell, and the 500-point finish.
 [Pagat’s rules from Evansville players](https://www.pagat.com/jass/clabber.html) ·
 [Evansville Living](https://www.evansvilleliving.com/top-deck/).
+
+### Poker Dice v2
+
+Export [pinned v1](https://buildplay.fun/games/81b7807f-41b1-4755-8306-da4b0c754c9f/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Save `game_ui_rules` as
+`ui-instructions.txt` with a final LF. Use sorted two-space UTF-8 JSON with a
+final LF and preserve the JavaScript line endings. Apply
+[the repair](poker-dice-v1.patch) with `patch -p1 --fuzz=0` and restore
+`ui.js` to `declarative_ui.ui_code`. Regenerate the
+[authored package](../declarative/poker_dice.json) with
+`python3 tools/build_archived_dice_games.py poker_dice`.
+
+The board shows which dice will reroll, the current hand rank and both locked
+hands. The computer locks a strong opening hand or a reply that already
+wins. BuildPlay keeps one hand per player, the opening cap of three rolls,
+the same roll budget for the reply as the opener used, and kicker tiebreaks.
+[Smithsonian Store rules](https://www.smithsonianstore.com/product_images/uploaded_images/Game_Box_Instructions.pdf#page=9) ·
+[PokerStars rules](https://www.pokerstars.com/poker/learn/news/is-it-yahtzee-is-it-poker-how-to-play-poker-dice/) ·
+[Nordic Dice Games opener rule](https://nordicdicegames.com/games/poker-dice).

@@ -1,6 +1,7 @@
 """Build portable dice tables using the archived roll and legal-choice views."""
 import argparse
 import json
+import re
 
 from build_archived_abstract_games import LOCALES, PACKAGES, piece
 
@@ -259,6 +260,26 @@ def rebuild(kind, package, source):
     }
 
 
+def rebuild_poker_dice(package):
+    spec = package["declarative_ui"]
+    spec["viewport"] = {"width": 450, "height": 396}
+    spec["boards"] = [{
+        "id": "table", "kind": "free", "x": 0, "y": 0, **spec["viewport"],
+        "color": "#253040", "line_color": "#253040",
+    }]
+    spec["piece_types"] = {
+        "die": piece("rect", 67, "#f3e4c7", "#283540"),
+        "picked": dict(piece("rect", 67, "#f6d17c", "#283540"), border_color="#fff6df"),
+        "empty": piece("rect", 67, "#344953", "#a9bdc2"),
+        "small_die": piece("rect", 36, "#d5ded9", "#242f39"),
+    }
+    # The live hand label uses the same rank encoding as the authoritative rules.
+    (ranker,) = re.findall(r"^function pokerValue\(d\)\{.*\}$", package["server_code"], re.MULTILINE)
+    words = json.dumps(spec["strings"], ensure_ascii=False)
+    source = (PACKAGES / "poker_dice_ui.js").read_text(encoding="utf-8")
+    spec["ui_code"] = f"const WORDS = {words};\n{ranker}\n\n{source}"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=sorted(GAMES))
@@ -277,6 +298,8 @@ def main():
             rebuild_kitsune_bakuchi(package)
         elif kind == "macao":
             rebuild_macao(package)
+        elif kind == "poker_dice":
+            rebuild_poker_dice(package)
         elif kind == "cookie_fu":
             package["declarative_ui"]["ui_code"] = (PACKAGES / "cookie_fu_ui.js").read_text(encoding="utf-8")
         elif kind == "hazard":
