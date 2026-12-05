@@ -11,8 +11,8 @@
   "allows_leave_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-  "ui_instructions": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+  "rules": "In this 2–4 player BuildPlay variant, everyone starts with 8 coins. In each of four draft rounds, each player takes one face-up book and gains coins equal to its value. The leftover book goes to the auction queue. The four books are then auctioned in queue order. Each bid raises by 1–8 coins and must fit your balance. Passing takes you out until the next lot. The last bidder left pays and takes the book. If nobody bids, discard the lot. After the auctions, the highest total book value in each category earns 3 points. Category ties go to the player with the earliest letter in that category. The highest final score wins, with an overall draw on equal top scores.",
+  "ui_instructions": "Tap a colored book to draft it. In an auction, tap an available bid or Pass. Your library shows the total value and earliest letter in each category.",
   "unit_tests": {
     "cases": [
       {
@@ -39,82 +39,77 @@
           "pot": 0,
           "seed": 1
         },
-        "description": "Apply the selected legal card move.",
+        "description": "Drafting a face-up book adds it to the library and earns coins equal to its value.",
         "expected_state": {
-          "bid": 0,
+          "deck": [
+            46,
+            13,
+            14,
+            53,
+            48,
+            19,
+            29,
+            36,
+            52,
+            58,
+            40,
+            59,
+            9,
+            26,
+            42,
+            4,
+            8,
+            32,
+            3,
+            17,
+            28,
+            24,
+            34,
+            12,
+            20,
+            5,
+            49,
+            41,
+            35,
+            44,
+            10,
+            27,
+            43,
+            56,
+            1,
+            7,
+            45,
+            31,
+            16,
+            2,
+            21,
+            47,
+            11,
+            18,
+            6,
+            23,
+            51,
+            50,
+            22,
+            38,
+            33,
+            15,
+            54,
+            55,
+            30,
+            0,
+            37
+          ],
+          "owned": [
+            [
+              57
+            ],
+            []
+          ],
           "cash": [
             11,
             8
           ],
-          "deck": [
-            34,
-            12,
-            58,
-            5,
-            45,
-            18,
-            3,
-            6,
-            57,
-            2,
-            16,
-            4,
-            25,
-            39,
-            24,
-            20,
-            50,
-            8,
-            38,
-            32,
-            11,
-            17,
-            31,
-            10,
-            23,
-            52,
-            30,
-            44,
-            47,
-            0,
-            46,
-            49,
-            40,
-            36,
-            42,
-            37,
-            55,
-            27,
-            53,
-            13,
-            54,
-            9,
-            33,
-            29,
-            43,
-            26,
-            21,
-            15,
-            7,
-            1,
-            51,
-            35,
-            56,
-            19,
-            41,
-            48,
-            59
-          ],
-          "display": [
-            28,
-            22
-          ],
-          "hands": [
-            [],
-            []
-          ],
-          "leader": -1,
-          "lot": -1,
           "market": [
             3,
             3,
@@ -122,43 +117,40 @@
             3,
             3
           ],
-          "owned": [
-            [
-              14
-            ],
-            []
-          ],
-          "phase": 1,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
+          "display": [
+            39,
+            25
           ],
           "queue": [],
           "round": 0,
           "seat": 1,
           "seller": 0,
-          "winners": []
+          "bid": 0,
+          "leader": -1,
+          "lot": -1,
+          "phase": 1,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": {
+            "kind": "draft",
+            "seat": 0,
+            "card": 57,
+            "coins": 3
+          }
         },
         "expected_turn": [
           "u2"
         ],
         "expected_view_of_mover": {
-          "bid": 0,
           "cash": [
             11,
             8
           ],
-          "choices": [],
-          "display": [
-            28,
-            22
-          ],
-          "hand": [],
-          "leader": -1,
-          "lot": -1,
           "market": [
             3,
             3,
@@ -166,45 +158,53 @@
             3,
             3
           ],
-          "owned": [
-            [
-              14
-            ]
-          ],
-          "phase": 1,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
+          "display": [
+            39,
+            25
           ],
           "round": 0,
           "seat": 1,
-          "seller": 0,
-          "winners": []
+          "bid": 0,
+          "leader": -1,
+          "lot": -1,
+          "phase": 1,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": {
+            "kind": "draft",
+            "seat": 0,
+            "card": 57,
+            "coins": 3
+          },
+          "lotsLeft": 0,
+          "collection": {
+            "totals": [
+              0,
+              0,
+              3,
+              0,
+              0
+            ],
+            "earliest": [
+              60,
+              60,
+              57,
+              60,
+              60
+            ]
+          },
+          "choices": []
         },
         "expected_view_of_other": {
-          "bid": 0,
           "cash": [
             11,
             8
           ],
-          "choices": [
-            {
-              "card": 28
-            },
-            {
-              "card": 22
-            }
-          ],
-          "display": [
-            28,
-            22
-          ],
-          "hand": [],
-          "leader": -1,
-          "lot": -1,
           "market": [
             3,
             3,
@@ -212,21 +212,54 @@
             3,
             3
           ],
-          "owned": [
-            []
-          ],
-          "phase": 1,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
+          "display": [
+            39,
+            25
           ],
           "round": 0,
           "seat": 1,
-          "seller": 0,
-          "winners": []
+          "bid": 0,
+          "leader": -1,
+          "lot": -1,
+          "phase": 1,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": {
+            "kind": "draft",
+            "seat": 0,
+            "card": 57,
+            "coins": 3
+          },
+          "lotsLeft": 0,
+          "collection": {
+            "totals": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "earliest": [
+              60,
+              60,
+              60,
+              60,
+              60
+            ]
+          },
+          "choices": [
+            {
+              "card": 39
+            },
+            {
+              "card": 25
+            }
+          ]
         },
         "images": [
           {
@@ -248,87 +281,79 @@
         ],
         "kind": "initial",
         "move": {
-          "card": 14
+          "card": 57
         },
         "name": "initial move",
         "other_player_id": "u2",
         "player_id": "u1",
         "state": {
-          "bid": 0,
+          "deck": [
+            46,
+            13,
+            14,
+            53,
+            48,
+            19,
+            29,
+            36,
+            52,
+            58,
+            40,
+            59,
+            9,
+            26,
+            42,
+            4,
+            8,
+            32,
+            3,
+            17,
+            28,
+            24,
+            34,
+            12,
+            20,
+            5,
+            49,
+            41,
+            35,
+            44,
+            10,
+            27,
+            43,
+            56,
+            1,
+            7,
+            45,
+            31,
+            16,
+            2,
+            21,
+            47,
+            11,
+            18,
+            6,
+            23,
+            51,
+            50,
+            22,
+            38,
+            33,
+            15,
+            54,
+            55,
+            30,
+            0,
+            37
+          ],
+          "owned": [
+            [],
+            []
+          ],
           "cash": [
             8,
             8
           ],
-          "deck": [
-            34,
-            12,
-            58,
-            5,
-            45,
-            18,
-            3,
-            6,
-            57,
-            2,
-            16,
-            4,
-            25,
-            39,
-            24,
-            20,
-            50,
-            8,
-            38,
-            32,
-            11,
-            17,
-            31,
-            10,
-            23,
-            52,
-            30,
-            44,
-            47,
-            0,
-            46,
-            49,
-            40,
-            36,
-            42,
-            37,
-            55,
-            27,
-            53,
-            13,
-            54,
-            9,
-            33,
-            29,
-            43,
-            26,
-            21,
-            15,
-            7,
-            1,
-            51,
-            35,
-            56,
-            19,
-            41,
-            48,
-            59
-          ],
-          "display": [
-            14,
-            28,
-            22
-          ],
-          "hands": [
-            [],
-            []
-          ],
-          "leader": -1,
-          "lot": -1,
           "market": [
             3,
             3,
@@ -336,87 +361,93 @@
             3,
             3
           ],
-          "owned": [
-            [],
-            []
-          ],
-          "phase": 1,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
+          "display": [
+            57,
+            39,
+            25
           ],
           "queue": [],
           "round": 0,
           "seat": 0,
           "seller": 0,
-          "winners": []
+          "bid": 0,
+          "leader": -1,
+          "lot": -1,
+          "phase": 1,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": null
         },
         "view_of_mover": {
-          "bid": 0,
           "cash": [
             8,
             8
           ],
+          "market": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "display": [
+            57,
+            39,
+            25
+          ],
+          "round": 0,
+          "seat": 0,
+          "bid": 0,
+          "leader": -1,
+          "lot": -1,
+          "phase": 1,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": null,
+          "lotsLeft": 0,
+          "collection": {
+            "totals": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "earliest": [
+              60,
+              60,
+              60,
+              60,
+              60
+            ]
+          },
           "choices": [
             {
-              "card": 14
+              "card": 57
             },
             {
-              "card": 28
+              "card": 39
             },
             {
-              "card": 22
+              "card": 25
             }
-          ],
-          "display": [
-            14,
-            28,
-            22
-          ],
-          "hand": [],
-          "leader": -1,
-          "lot": -1,
-          "market": [
-            3,
-            3,
-            3,
-            3,
-            3
-          ],
-          "owned": [
-            []
-          ],
-          "phase": 1,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "round": 0,
-          "seat": 0,
-          "seller": 0,
-          "winners": []
+          ]
         },
         "view_of_other": {
-          "bid": 0,
           "cash": [
             8,
             8
           ],
-          "choices": [],
-          "display": [
-            14,
-            28,
-            22
-          ],
-          "hand": [],
-          "leader": -1,
-          "lot": -1,
           "market": [
             3,
             3,
@@ -424,26 +455,48 @@
             3,
             3
           ],
-          "owned": [
-            []
-          ],
-          "phase": 1,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
+          "display": [
+            57,
+            39,
+            25
           ],
           "round": 0,
           "seat": 0,
-          "seller": 0,
-          "winners": []
+          "bid": 0,
+          "leader": -1,
+          "lot": -1,
+          "phase": 1,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": null,
+          "lotsLeft": 0,
+          "collection": {
+            "totals": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "earliest": [
+              60,
+              60,
+              60,
+              60,
+              60
+            ]
+          },
+          "choices": []
         }
       },
       {
         "ctx": {
-          "move_count": 8,
+          "move_count": 9,
           "players": [
             {
               "active": true,
@@ -465,123 +518,76 @@
           "pot": 0,
           "seed": 1
         },
-        "description": "Apply the selected legal card move.",
+        "description": "A raise from the last seat in the first bidding circuit gives the opener another turn.",
         "expected_state": {
-          "bid": 1,
-          "cash": [
-            15,
-            17
-          ],
           "deck": [
-            2,
-            16,
-            4,
-            25,
-            39,
-            24,
-            20,
-            50,
-            8,
-            38,
-            32,
-            11,
-            17,
-            31,
-            10,
-            23,
-            52,
-            30,
-            44,
-            47,
-            0,
-            46,
-            49,
+            58,
             40,
-            36,
-            42,
-            37,
-            55,
-            27,
-            53,
-            13,
-            54,
+            59,
             9,
-            33,
-            29,
-            43,
             26,
-            21,
-            15,
-            7,
-            1,
-            51,
-            35,
-            56,
-            19,
+            42,
+            4,
+            8,
+            32,
+            3,
+            17,
+            28,
+            24,
+            34,
+            12,
+            20,
+            5,
+            49,
             41,
-            48,
-            59
-          ],
-          "display": [],
-          "hands": [
-            [],
-            []
-          ],
-          "leader": 0,
-          "lot": 22,
-          "market": [
-            3,
-            3,
-            3,
-            3,
-            3
+            35,
+            44,
+            10,
+            27,
+            43,
+            56,
+            1,
+            7,
+            45,
+            31,
+            16,
+            2,
+            21,
+            47,
+            11,
+            18,
+            6,
+            23,
+            51,
+            50,
+            22,
+            38,
+            33,
+            15,
+            54,
+            55,
+            30,
+            0,
+            37
           ],
           "owned": [
             [
-              14,
-              34,
-              5,
-              3
+              57,
+              46,
+              53,
+              29
             ],
             [
-              28,
-              12,
-              45,
-              6
+              39,
+              13,
+              48,
+              36
             ]
           ],
-          "phase": 2,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "queue": [
-            58,
-            18,
-            57
-          ],
-          "round": 4,
-          "seat": 1,
-          "seller": 1,
-          "winners": []
-        },
-        "expected_turn": [
-          "u2"
-        ],
-        "expected_view_of_mover": {
-          "bid": 1,
           "cash": [
-            15,
-            17
+            17,
+            16
           ],
-          "choices": [],
-          "display": [],
-          "hand": [],
-          "leader": 0,
-          "lot": 22,
           "market": [
             3,
             3,
@@ -589,39 +595,136 @@
             3,
             3
           ],
-          "owned": [
-            [
-              14,
-              34,
-              5,
-              3
-            ]
-          ],
-          "phase": 2,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
+          "display": [],
+          "queue": [
+            14,
+            19,
+            52
           ],
           "round": 4,
-          "seat": 1,
+          "seat": 0,
           "seller": 1,
-          "winners": []
+          "bid": 2,
+          "leader": 1,
+          "lot": 25,
+          "phase": 2,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": {
+            "kind": "bid",
+            "seat": 1,
+            "coins": 2
+          }
+        },
+        "expected_turn": [
+          "u1"
+        ],
+        "expected_view_of_mover": {
+          "cash": [
+            17,
+            16
+          ],
+          "market": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "display": [],
+          "round": 4,
+          "seat": 0,
+          "bid": 2,
+          "leader": 1,
+          "lot": 25,
+          "phase": 2,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": {
+            "kind": "bid",
+            "seat": 1,
+            "coins": 2
+          },
+          "lotsLeft": 4,
+          "collection": {
+            "totals": [
+              0,
+              2,
+              0,
+              4,
+              2
+            ],
+            "earliest": [
+              60,
+              36,
+              60,
+              13,
+              39
+            ]
+          },
+          "choices": []
         },
         "expected_view_of_other": {
-          "bid": 1,
           "cash": [
-            15,
-            17
+            17,
+            16
           ],
+          "market": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "display": [],
+          "round": 4,
+          "seat": 0,
+          "bid": 2,
+          "leader": 1,
+          "lot": 25,
+          "phase": 2,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": {
+            "kind": "bid",
+            "seat": 1,
+            "coins": 2
+          },
+          "lotsLeft": 4,
+          "collection": {
+            "totals": [
+              0,
+              1,
+              3,
+              2,
+              3
+            ],
+            "earliest": [
+              60,
+              46,
+              57,
+              53,
+              29
+            ]
+          },
           "choices": [
             {
               "pass": true
-            },
-            {
-              "bid": 2
             },
             {
               "bid": 3
@@ -643,39 +746,11 @@
             },
             {
               "bid": 9
+            },
+            {
+              "bid": 10
             }
-          ],
-          "display": [],
-          "hand": [],
-          "leader": 0,
-          "lot": 22,
-          "market": [
-            3,
-            3,
-            3,
-            3,
-            3
-          ],
-          "owned": [
-            [
-              28,
-              12,
-              45,
-              6
-            ]
-          ],
-          "phase": 2,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "round": 4,
-          "seat": 1,
-          "seller": 1,
-          "winners": []
+          ]
         },
         "images": [
           {
@@ -697,555 +772,80 @@
         ],
         "kind": "intermediate",
         "move": {
-          "bid": 1
-        },
-        "name": "intermediate move",
-        "other_player_id": "u2",
-        "player_id": "u1",
-        "state": {
-          "bid": 0,
-          "cash": [
-            15,
-            17
-          ],
-          "deck": [
-            2,
-            16,
-            4,
-            25,
-            39,
-            24,
-            20,
-            50,
-            8,
-            38,
-            32,
-            11,
-            17,
-            31,
-            10,
-            23,
-            52,
-            30,
-            44,
-            47,
-            0,
-            46,
-            49,
-            40,
-            36,
-            42,
-            37,
-            55,
-            27,
-            53,
-            13,
-            54,
-            9,
-            33,
-            29,
-            43,
-            26,
-            21,
-            15,
-            7,
-            1,
-            51,
-            35,
-            56,
-            19,
-            41,
-            48,
-            59
-          ],
-          "display": [],
-          "hands": [
-            [],
-            []
-          ],
-          "leader": -1,
-          "lot": 22,
-          "market": [
-            3,
-            3,
-            3,
-            3,
-            3
-          ],
-          "owned": [
-            [
-              14,
-              34,
-              5,
-              3
-            ],
-            [
-              28,
-              12,
-              45,
-              6
-            ]
-          ],
-          "phase": 2,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "queue": [
-            58,
-            18,
-            57
-          ],
-          "round": 4,
-          "seat": 0,
-          "seller": 1,
-          "winners": []
-        },
-        "view_of_mover": {
-          "bid": 0,
-          "cash": [
-            15,
-            17
-          ],
-          "choices": [
-            {
-              "pass": true
-            },
-            {
-              "bid": 1
-            },
-            {
-              "bid": 2
-            },
-            {
-              "bid": 3
-            },
-            {
-              "bid": 4
-            },
-            {
-              "bid": 5
-            },
-            {
-              "bid": 6
-            },
-            {
-              "bid": 7
-            },
-            {
-              "bid": 8
-            }
-          ],
-          "display": [],
-          "hand": [],
-          "leader": -1,
-          "lot": 22,
-          "market": [
-            3,
-            3,
-            3,
-            3,
-            3
-          ],
-          "owned": [
-            [
-              14,
-              34,
-              5,
-              3
-            ]
-          ],
-          "phase": 2,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "round": 4,
-          "seat": 0,
-          "seller": 1,
-          "winners": []
-        },
-        "view_of_other": {
-          "bid": 0,
-          "cash": [
-            15,
-            17
-          ],
-          "choices": [],
-          "display": [],
-          "hand": [],
-          "leader": -1,
-          "lot": 22,
-          "market": [
-            3,
-            3,
-            3,
-            3,
-            3
-          ],
-          "owned": [
-            [
-              28,
-              12,
-              45,
-              6
-            ]
-          ],
-          "phase": 2,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "round": 4,
-          "seat": 0,
-          "seller": 1,
-          "winners": []
-        }
-      },
-      {
-        "ctx": {
-          "move_count": 15,
-          "players": [
-            {
-              "active": true,
-              "display_name": "Alice",
-              "id": "u1",
-              "kind": "human",
-              "max_loss": 0,
-              "picture_url": ""
-            },
-            {
-              "active": true,
-              "display_name": "Bob",
-              "id": "u2",
-              "kind": "human",
-              "max_loss": 0,
-              "picture_url": ""
-            }
-          ],
-          "pot": 0,
-          "seed": 1
-        },
-        "description": "Apply the selected legal card move.",
-        "expected_payouts": {
-          "u2": 0
-        },
-        "expected_state": {
-          "bid": 0,
-          "cash": [
-            15,
-            9
-          ],
-          "deck": [
-            2,
-            16,
-            4,
-            25,
-            39,
-            24,
-            20,
-            50,
-            8,
-            38,
-            32,
-            11,
-            17,
-            31,
-            10,
-            23,
-            52,
-            30,
-            44,
-            47,
-            0,
-            46,
-            49,
-            40,
-            36,
-            42,
-            37,
-            55,
-            27,
-            53,
-            13,
-            54,
-            9,
-            33,
-            29,
-            43,
-            26,
-            21,
-            15,
-            7,
-            1,
-            51,
-            35,
-            56,
-            19,
-            41,
-            48,
-            59
-          ],
-          "display": [],
-          "hands": [
-            [],
-            []
-          ],
-          "leader": -1,
-          "lot": -1,
-          "market": [
-            3,
-            3,
-            3,
-            3,
-            3
-          ],
-          "owned": [
-            [
-              14,
-              34,
-              5,
-              3
-            ],
-            [
-              28,
-              12,
-              45,
-              6,
-              22,
-              58,
-              18,
-              57
-            ]
-          ],
-          "phase": 2,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "queue": [],
-          "round": 4,
-          "seat": 0,
-          "seller": 1,
-          "winners": [
-            1
-          ]
-        },
-        "expected_turn": null,
-        "expected_view_of_mover": {
-          "bid": 0,
-          "cash": [
-            15,
-            9
-          ],
-          "choices": [],
-          "display": [],
-          "hand": [],
-          "leader": -1,
-          "lot": -1,
-          "market": [
-            3,
-            3,
-            3,
-            3,
-            3
-          ],
-          "owned": [
-            [
-              28,
-              12,
-              45,
-              6,
-              22,
-              58,
-              18,
-              57
-            ]
-          ],
-          "phase": 2,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "round": 4,
-          "seat": 0,
-          "seller": 1,
-          "winners": [
-            1
-          ]
-        },
-        "expected_view_of_other": {
-          "bid": 0,
-          "cash": [
-            15,
-            9
-          ],
-          "choices": [
-            {
-              "pass": true
-            },
-            {
-              "bid": 1
-            },
-            {
-              "bid": 2
-            },
-            {
-              "bid": 3
-            },
-            {
-              "bid": 4
-            },
-            {
-              "bid": 5
-            },
-            {
-              "bid": 6
-            },
-            {
-              "bid": 7
-            },
-            {
-              "bid": 8
-            }
-          ],
-          "display": [],
-          "hand": [],
-          "leader": -1,
-          "lot": -1,
-          "market": [
-            3,
-            3,
-            3,
-            3,
-            3
-          ],
-          "owned": [
-            [
-              14,
-              34,
-              5,
-              3
-            ]
-          ],
-          "phase": 2,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "round": 4,
-          "seat": 0,
-          "seller": 1,
-          "winners": [
-            1
-          ]
-        },
-        "images": [
-          {
-            "caption": "Before: mover",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
-          },
-          {
-            "caption": "Before: other",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
-          },
-          {
-            "caption": "After: mover",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
-          },
-          {
-            "caption": "After: other",
-            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
-          }
-        ],
-        "kind": "terminal",
-        "move": {
           "bid": 2
         },
-        "name": "terminal move",
+        "name": "intermediate move",
         "other_player_id": "u1",
         "player_id": "u2",
         "state": {
-          "bid": 1,
-          "cash": [
-            15,
-            11
-          ],
           "deck": [
-            2,
-            16,
-            4,
-            25,
-            39,
-            24,
-            20,
-            50,
-            8,
-            38,
-            32,
-            11,
-            17,
-            31,
-            10,
-            23,
-            52,
-            30,
-            44,
-            47,
-            0,
-            46,
-            49,
+            58,
             40,
-            36,
-            42,
-            37,
-            55,
-            27,
-            53,
-            13,
-            54,
+            59,
             9,
-            33,
-            29,
-            43,
             26,
-            21,
-            15,
-            7,
-            1,
-            51,
-            35,
-            56,
-            19,
+            42,
+            4,
+            8,
+            32,
+            3,
+            17,
+            28,
+            24,
+            34,
+            12,
+            20,
+            5,
+            49,
             41,
-            48,
-            59
+            35,
+            44,
+            10,
+            27,
+            43,
+            56,
+            1,
+            7,
+            45,
+            31,
+            16,
+            2,
+            21,
+            47,
+            11,
+            18,
+            6,
+            23,
+            51,
+            50,
+            22,
+            38,
+            33,
+            15,
+            54,
+            55,
+            30,
+            0,
+            37
           ],
-          "display": [],
-          "hands": [
-            [],
-            []
+          "owned": [
+            [
+              57,
+              46,
+              53,
+              29
+            ],
+            [
+              39,
+              13,
+              48,
+              36
+            ]
           ],
-          "leader": 0,
-          "lot": 57,
+          "cash": [
+            17,
+            16
+          ],
           "market": [
             3,
             3,
@@ -1253,43 +853,80 @@
             3,
             3
           ],
-          "owned": [
-            [
-              14,
-              34,
-              5,
-              3
-            ],
-            [
-              28,
-              12,
-              45,
-              6,
-              22,
-              58,
-              18
-            ]
+          "display": [],
+          "queue": [
+            14,
+            19,
+            52
           ],
-          "phase": 2,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "queue": [],
           "round": 4,
           "seat": 1,
           "seller": 1,
-          "winners": []
+          "bid": 1,
+          "leader": 0,
+          "lot": 25,
+          "phase": 2,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": {
+            "kind": "bid",
+            "seat": 0,
+            "coins": 1
+          }
         },
         "view_of_mover": {
-          "bid": 1,
           "cash": [
-            15,
-            11
+            17,
+            16
           ],
+          "market": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "display": [],
+          "round": 4,
+          "seat": 1,
+          "bid": 1,
+          "leader": 0,
+          "lot": 25,
+          "phase": 2,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": {
+            "kind": "bid",
+            "seat": 0,
+            "coins": 1
+          },
+          "lotsLeft": 4,
+          "collection": {
+            "totals": [
+              0,
+              2,
+              0,
+              4,
+              2
+            ],
+            "earliest": [
+              60,
+              36,
+              60,
+              13,
+              39
+            ]
+          },
           "choices": [
             {
               "pass": true
@@ -1318,53 +955,13 @@
             {
               "bid": 9
             }
-          ],
-          "display": [],
-          "hand": [],
-          "leader": 0,
-          "lot": 57,
-          "market": [
-            3,
-            3,
-            3,
-            3,
-            3
-          ],
-          "owned": [
-            [
-              28,
-              12,
-              45,
-              6,
-              22,
-              58,
-              18
-            ]
-          ],
-          "phase": 2,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
-          "round": 4,
-          "seat": 1,
-          "seller": 1,
-          "winners": []
+          ]
         },
         "view_of_other": {
-          "bid": 1,
           "cash": [
-            15,
-            11
+            17,
+            16
           ],
-          "choices": [],
-          "display": [],
-          "hand": [],
-          "leader": 0,
-          "lot": 57,
           "market": [
             3,
             3,
@@ -1372,32 +969,571 @@
             3,
             3
           ],
-          "owned": [
-            [
-              14,
-              34,
-              5,
-              3
-            ]
-          ],
-          "phase": 2,
-          "pop": [
-            0,
-            0,
-            0,
-            0,
-            0
-          ],
+          "display": [],
           "round": 4,
           "seat": 1,
-          "seller": 1,
-          "winners": []
+          "bid": 1,
+          "leader": 0,
+          "lot": 25,
+          "phase": 2,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": {
+            "kind": "bid",
+            "seat": 0,
+            "coins": 1
+          },
+          "lotsLeft": 4,
+          "collection": {
+            "totals": [
+              0,
+              1,
+              3,
+              2,
+              3
+            ],
+            "earliest": [
+              60,
+              46,
+              57,
+              53,
+              29
+            ]
+          },
+          "choices": []
+        }
+      },
+      {
+        "ctx": {
+          "move_count": 16,
+          "players": [
+            {
+              "active": true,
+              "display_name": "Alice",
+              "id": "u1",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            },
+            {
+              "active": true,
+              "display_name": "Bob",
+              "id": "u2",
+              "kind": "human",
+              "max_loss": 0,
+              "picture_url": ""
+            }
+          ],
+          "pot": 0,
+          "seed": 1
         },
+        "description": "A final pass awards the book to the leading bidder and scores the categories.",
         "expected_outcome": {
           "kind": "win",
           "winner_ids": [
             "u2"
           ]
+        },
+        "expected_payouts": {
+          "u2": 0
+        },
+        "expected_state": {
+          "deck": [
+            58,
+            40,
+            59,
+            9,
+            26,
+            42,
+            4,
+            8,
+            32,
+            3,
+            17,
+            28,
+            24,
+            34,
+            12,
+            20,
+            5,
+            49,
+            41,
+            35,
+            44,
+            10,
+            27,
+            43,
+            56,
+            1,
+            7,
+            45,
+            31,
+            16,
+            2,
+            21,
+            47,
+            11,
+            18,
+            6,
+            23,
+            51,
+            50,
+            22,
+            38,
+            33,
+            15,
+            54,
+            55,
+            30,
+            0,
+            37
+          ],
+          "owned": [
+            [
+              57,
+              46,
+              53,
+              29,
+              19
+            ],
+            [
+              39,
+              13,
+              48,
+              36,
+              25,
+              14,
+              52
+            ]
+          ],
+          "cash": [
+            16,
+            12
+          ],
+          "market": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "display": [],
+          "queue": [],
+          "round": 4,
+          "seat": 1,
+          "seller": 0,
+          "bid": 1,
+          "leader": 1,
+          "lot": 52,
+          "phase": 2,
+          "passed": [
+            true,
+            false
+          ],
+          "winners": [
+            1
+          ],
+          "scores": [
+            3,
+            12
+          ],
+          "categoryWinners": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "lastMove": {
+            "kind": "sale",
+            "seat": 1,
+            "card": 52,
+            "coins": 1
+          }
+        },
+        "expected_turn": null,
+        "expected_view_of_mover": {
+          "cash": [
+            16,
+            12
+          ],
+          "market": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "display": [],
+          "round": 4,
+          "seat": 1,
+          "bid": 1,
+          "leader": 1,
+          "lot": 52,
+          "phase": 2,
+          "passed": [
+            true,
+            false
+          ],
+          "winners": [
+            1
+          ],
+          "scores": [
+            3,
+            12
+          ],
+          "categoryWinners": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "lastMove": {
+            "kind": "sale",
+            "seat": 1,
+            "card": 52,
+            "coins": 1
+          },
+          "lotsLeft": 0,
+          "collection": {
+            "totals": [
+              0,
+              1,
+              3,
+              2,
+              4
+            ],
+            "earliest": [
+              60,
+              46,
+              57,
+              53,
+              19
+            ]
+          },
+          "choices": []
+        },
+        "expected_view_of_other": {
+          "cash": [
+            16,
+            12
+          ],
+          "market": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "display": [],
+          "round": 4,
+          "seat": 1,
+          "bid": 1,
+          "leader": 1,
+          "lot": 52,
+          "phase": 2,
+          "passed": [
+            true,
+            false
+          ],
+          "winners": [
+            1
+          ],
+          "scores": [
+            3,
+            12
+          ],
+          "categoryWinners": [
+            1,
+            1,
+            0,
+            1,
+            1
+          ],
+          "lastMove": {
+            "kind": "sale",
+            "seat": 1,
+            "card": 52,
+            "coins": 1
+          },
+          "lotsLeft": 0,
+          "collection": {
+            "totals": [
+              3,
+              2,
+              2,
+              4,
+              5
+            ],
+            "earliest": [
+              25,
+              36,
+              52,
+              13,
+              14
+            ]
+          },
+          "choices": []
+        },
+        "images": [
+          {
+            "caption": "Before: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "Before: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: mover",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          },
+          {
+            "caption": "After: other",
+            "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
+          }
+        ],
+        "kind": "terminal",
+        "move": {
+          "pass": true
+        },
+        "name": "terminal move",
+        "other_player_id": "u2",
+        "player_id": "u1",
+        "state": {
+          "deck": [
+            58,
+            40,
+            59,
+            9,
+            26,
+            42,
+            4,
+            8,
+            32,
+            3,
+            17,
+            28,
+            24,
+            34,
+            12,
+            20,
+            5,
+            49,
+            41,
+            35,
+            44,
+            10,
+            27,
+            43,
+            56,
+            1,
+            7,
+            45,
+            31,
+            16,
+            2,
+            21,
+            47,
+            11,
+            18,
+            6,
+            23,
+            51,
+            50,
+            22,
+            38,
+            33,
+            15,
+            54,
+            55,
+            30,
+            0,
+            37
+          ],
+          "owned": [
+            [
+              57,
+              46,
+              53,
+              29,
+              19
+            ],
+            [
+              39,
+              13,
+              48,
+              36,
+              25,
+              14
+            ]
+          ],
+          "cash": [
+            16,
+            13
+          ],
+          "market": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "display": [],
+          "queue": [],
+          "round": 4,
+          "seat": 0,
+          "seller": 0,
+          "bid": 1,
+          "leader": 1,
+          "lot": 52,
+          "phase": 2,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": {
+            "kind": "bid",
+            "seat": 1,
+            "coins": 1
+          }
+        },
+        "view_of_mover": {
+          "cash": [
+            16,
+            13
+          ],
+          "market": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "display": [],
+          "round": 4,
+          "seat": 0,
+          "bid": 1,
+          "leader": 1,
+          "lot": 52,
+          "phase": 2,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": {
+            "kind": "bid",
+            "seat": 1,
+            "coins": 1
+          },
+          "lotsLeft": 1,
+          "collection": {
+            "totals": [
+              0,
+              1,
+              3,
+              2,
+              4
+            ],
+            "earliest": [
+              60,
+              46,
+              57,
+              53,
+              19
+            ]
+          },
+          "choices": [
+            {
+              "pass": true
+            },
+            {
+              "bid": 2
+            },
+            {
+              "bid": 3
+            },
+            {
+              "bid": 4
+            },
+            {
+              "bid": 5
+            },
+            {
+              "bid": 6
+            },
+            {
+              "bid": 7
+            },
+            {
+              "bid": 8
+            },
+            {
+              "bid": 9
+            }
+          ]
+        },
+        "view_of_other": {
+          "cash": [
+            16,
+            13
+          ],
+          "market": [
+            3,
+            3,
+            3,
+            3,
+            3
+          ],
+          "display": [],
+          "round": 4,
+          "seat": 0,
+          "bid": 1,
+          "leader": 1,
+          "lot": 52,
+          "phase": 2,
+          "passed": [
+            false,
+            false
+          ],
+          "winners": [],
+          "scores": null,
+          "categoryWinners": [],
+          "lastMove": {
+            "kind": "bid",
+            "seat": 1,
+            "coins": 1
+          },
+          "lotsLeft": 1,
+          "collection": {
+            "totals": [
+              3,
+              2,
+              0,
+              4,
+              5
+            ],
+            "earliest": [
+              25,
+              36,
+              60,
+              13,
+              14
+            ]
+          },
+          "choices": []
         }
       }
     ],
@@ -1480,28 +1616,15 @@
           "maxItems": 6,
           "type": "array"
         },
-        "hands": {
-          "items": {
-            "items": {
-              "maximum": 69,
-              "minimum": 0,
-              "type": "integer"
-            },
-            "maxItems": 70,
-            "type": "array"
-          },
-          "maxItems": 5,
-          "type": "array"
-        },
         "leader": {
           "maximum": 4,
           "minimum": -1,
           "type": "integer"
         },
         "lot": {
-          "maximum": 69,
+          "type": "integer",
           "minimum": -1,
-          "type": "integer"
+          "maximum": 59
         },
         "market": {
           "items": {
@@ -1526,18 +1649,9 @@
           "type": "array"
         },
         "phase": {
-          "maximum": 2,
-          "minimum": 0,
-          "type": "integer"
-        },
-        "pop": {
-          "items": {
-            "maximum": 5,
-            "minimum": 0,
-            "type": "integer"
-          },
-          "maxItems": 5,
-          "type": "array"
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
         },
         "queue": {
           "items": {
@@ -1571,6 +1685,77 @@
           },
           "maxItems": 5,
           "type": "array"
+        },
+        "lastMove": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "draft",
+                "pass",
+                "bid",
+                "sale",
+                "unsold"
+              ]
+            },
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "card": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 59
+            },
+            "coins": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          }
+        },
+        "passed": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 4,
+          "minItems": 2
+        },
+        "scores": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15
+              },
+              "maxItems": 4,
+              "minItems": 2
+            }
+          ]
+        },
+        "categoryWinners": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 3
+          },
+          "maxItems": 5,
+          "minItems": 0
         }
       },
       "required": [
@@ -1579,7 +1764,6 @@
         "owned",
         "cash",
         "market",
-        "pop",
         "display",
         "round",
         "seller",
@@ -1587,9 +1771,12 @@
         "leader",
         "lot",
         "phase",
-        "hands",
         "deck",
-        "queue"
+        "queue",
+        "lastMove",
+        "passed",
+        "scores",
+        "categoryWinners"
       ],
       "type": "object"
     },
@@ -1667,24 +1854,15 @@
           "maxItems": 6,
           "type": "array"
         },
-        "hand": {
-          "items": {
-            "maximum": 69,
-            "minimum": 0,
-            "type": "integer"
-          },
-          "maxItems": 70,
-          "type": "array"
-        },
         "leader": {
           "maximum": 4,
           "minimum": -1,
           "type": "integer"
         },
         "lot": {
-          "maximum": 69,
+          "type": "integer",
           "minimum": -1,
-          "type": "integer"
+          "maximum": 59
         },
         "market": {
           "items": {
@@ -1695,32 +1873,10 @@
           "maxItems": 5,
           "type": "array"
         },
-        "owned": {
-          "items": {
-            "items": {
-              "maximum": 69,
-              "minimum": 0,
-              "type": "integer"
-            },
-            "maxItems": 70,
-            "type": "array"
-          },
-          "maxItems": 5,
-          "type": "array"
-        },
         "phase": {
-          "maximum": 2,
-          "minimum": 0,
-          "type": "integer"
-        },
-        "pop": {
-          "items": {
-            "maximum": 5,
-            "minimum": 0,
-            "type": "integer"
-          },
-          "maxItems": 5,
-          "type": "array"
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2
         },
         "round": {
           "maximum": 4,
@@ -1728,11 +1884,6 @@
           "type": "integer"
         },
         "seat": {
-          "maximum": 5,
-          "minimum": 0,
-          "type": "integer"
-        },
-        "seller": {
           "maximum": 5,
           "minimum": 0,
           "type": "integer"
@@ -1745,24 +1896,135 @@
           },
           "maxItems": 5,
           "type": "array"
+        },
+        "lastMove": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "kind"
+          ],
+          "properties": {
+            "kind": {
+              "enum": [
+                "draft",
+                "pass",
+                "bid",
+                "sale",
+                "unsold"
+              ]
+            },
+            "seat": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 3
+            },
+            "card": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 59
+            },
+            "coins": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 20
+            }
+          }
+        },
+        "passed": {
+          "type": "array",
+          "items": {
+            "type": "boolean"
+          },
+          "maxItems": 4,
+          "minItems": 2
+        },
+        "scores": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 15
+              },
+              "maxItems": 4,
+              "minItems": 2
+            }
+          ]
+        },
+        "categoryWinners": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": -1,
+            "maximum": 3
+          },
+          "maxItems": 5,
+          "minItems": 0
+        },
+        "lotsLeft": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "collection": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "totals",
+            "earliest"
+          ],
+          "properties": {
+            "totals": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 36
+              },
+              "maxItems": 5,
+              "minItems": 5
+            },
+            "earliest": {
+              "type": "array",
+              "items": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 60
+              },
+              "maxItems": 5,
+              "minItems": 5
+            }
+          }
         }
       },
       "required": [
         "seat",
         "winners",
-        "owned",
         "cash",
         "market",
-        "pop",
         "display",
         "round",
-        "seller",
         "bid",
         "leader",
         "lot",
         "phase",
-        "hand",
-        "choices"
+        "choices",
+        "lastMove",
+        "passed",
+        "scores",
+        "categoryWinners",
+        "lotsLeft",
+        "collection"
       ],
       "type": "object"
     }
@@ -1789,520 +2051,398 @@
       "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 180\"><rect width=\"320\" height=\"180\" fill=\"#1b2442\"/><rect x=\"105\" y=\"40\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#f9e6ba\"/><rect x=\"145\" y=\"47\" width=\"74\" height=\"100\" rx=\"9\" fill=\"#9ee6d6\"/><circle cx=\"183\" cy=\"95\" r=\"15\" fill=\"#1b2442\"/></svg>"
     }
   ],
-  "server_code": "const art=\"biblios\"===\"modern-art\";\nconst category=c=>c%5;\nconst value=c=>1+Math.floor(c/5)%3;\nfunction finish(s,ctx){\n const n=s.cash.length;\n let scores=s.cash;\n if(!art){\n scores=Array(n).fill(0);\n for(let k=0;k<5;k++){\n const vals=s.owned.map(h=>h.filter(c=>category(c)===k).reduce((a,c)=>a+value(c),0));\n const best=Math.max(...vals);\n if(best)scores[vals.indexOf(best)]+=s.market[k];\n }\n }\n s.winners=scores.flatMap((v,i)=>v===Math.max(...scores)?[i]:[]);\n const humans=ctx.players.filter(p=>p.kind===\"human\"&&p.active!==false),w=humans.filter(p=>s.winners.includes(ctx.players.indexOf(p))),paid=w.length?w:humans;\n return {state:s,turn:null,payouts:Object.fromEntries(paid.map((p,i)=>[p.id,Math.floor(ctx.pot/paid.length)+Number(i<ctx.pot%paid.length)]))};\n}\nfunction closeRound(s,ctx){\n const top=[0,1,2,3,4].filter(k=>s.pop[k]).sort((a,b)=>s.pop[b]-s.pop[a]||a-b).slice(0,3);\n top.forEach((k,i)=>s.market[k]+=30-i*10);\n s.owned.forEach((cards,i)=>{s.cash[i]+=cards.reduce((sum,c)=>sum+(top.includes(category(c))?s.market[category(c)]:0),0);});\n s.round++;s.pop.fill(0);s.owned=s.owned.map(()=>[]);\n if(s.round===4)return finish(s,ctx);\n const n=s.cash.length;\n s.hands=s.hands.map(h=>[...h,...s.deck.splice(0,Math.min(3,Math.floor(s.deck.length/n)))]);\n if(s.hands.every(h=>!h.length))return finish(s,ctx);\n return null;\n}\nfunction legal(s){\n const i=s.seat;\n if(s.phase===0)return s.hands[i].map(card=>({card}));\n if(s.phase===1)return s.display.map(card=>({card}));\n const out=[{pass:true}];\n for(let bid=s.bid+1;bid<=Math.min(s.cash[i],s.bid+8);bid++)out.push({bid});\n return out;\n}\nconst game={\n newMatch(ctx){\n const n=ctx.players.length;\n const deck=Array.from({length:art?70:60},(_,i)=>i);\n for(let i=deck.length-1;i>0;i--){const j=Math.floor(ctx.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}\n const state={deck,hands:ctx.players.map(()=>art?deck.splice(0,8):[]),owned:ctx.players.map(()=>[]),cash:Array(n).fill(art?100:8),market:Array(5).fill(art?0:3),pop:Array(5).fill(0),display:art?[]:deck.splice(0,n+1),queue:[],round:0,seat:0,seller:0,bid:0,leader:-1,lot:-1,phase:art?0:1,winners:[]};\n return {state,turn:[ctx.players[0].id]};\n },\n applyMove(s,id,m,ctx){\n if(!m||s.winners.length||ctx.players[s.seat].id!==id||!legal(s).some(o=>Object.keys(m).length===1&&Object.keys(o).every(k=>m[k]===o[k])))throw new InvalidMove(\"Choose a legal move on your turn.\");\n const n=s.cash.length,i=s.seat;\n const state={...s,deck:[...s.deck],hands:s.hands.map(h=>[...h]),owned:s.owned.map(h=>[...h]),cash:[...s.cash],market:[...s.market],pop:[...s.pop],display:[...s.display],queue:[...s.queue],seat:(i+1)%n};\n if(s.phase===0){\n state.seller=i;state.hands[i]=s.hands[i].filter(c=>c!==m.card);\n state.pop[category(m.card)]++;\n if(state.pop[category(m.card)]===5){\n const end=closeRound(state,ctx);if(end)return end;\n while(!state.hands[state.seat].length)state.seat=(state.seat+1)%n;\n }else{state.lot=m.card;state.phase=2;state.bid=0;state.leader=-1;}\n }else if(s.phase===1){\n state.display=state.display.filter(c=>c!==m.card);\n state.owned[i].push(m.card);state.cash[i]+=value(m.card);\n if(state.display.length===1){\n state.queue.push(state.display.pop());\n state.round++;\n if(state.round===4){state.phase=2;state.seller=i;state.lot=state.queue.shift();}\n else state.display=state.deck.splice(0,n+1);\n }\n }else{\n if(m.bid!==undefined){state.bid=m.bid;state.leader=i;}\n if(i===s.seller){\n const buyer=state.leader;\n if(buyer>=0){\n state.cash[buyer]-=state.bid;state.owned[buyer].push(s.lot);\n if(art&&buyer!==s.seller)state.cash[s.seller]+=state.bid;\n }\n state.bid=0;state.leader=-1;state.lot=-1;\n if(art){\n state.phase=0;\n if(state.hands.every(h=>!h.length)){const end=closeRound(state,ctx);if(end)return end;}\n while(!state.hands[state.seat].length)state.seat=(state.seat+1)%n;\n }else{\n if(!state.queue.length)return finish(state,ctx);\n state.lot=state.queue.shift();state.seller=i;\n }\n }\n }\n return {state,turn:[ctx.players[state.seat].id]};\n },\n viewFor(s,id,ctx){const {deck,hands,queue,owned,...pub}=s,i=ctx.players.findIndex(p=>p.id===id);return {...pub,hand:hands[i]??[],owned:art?owned:(i>=0?[owned[i]]:[]),choices:i===s.seat?legal(s):[]};},\n computerMove(s){const opts=legal(s);if(s.phase!==2)return opts[0];return opts.find(m=>m.bid===s.bid+1&&m.bid<=(art?12:5))??opts[0];},\n randomMove(s,id,ctx){return this.computerMove(s);}\n};\n\n// Report the game's outcome independently of its token settlement.\n{\n  function matchOutcomeFromRules(state, ctx) {\n    const roster = ctx.players;\n    const win = winners => {\n      const ids = winners.map(winner => {\n        const player = Number.isInteger(winner) ? roster[winner] : roster.find(p => p.id === winner);\n        if (!player) throw new Error('Match winner must be a roster player');\n        return player.id;\n      });\n      return ids.length ? {kind: 'win', winner_ids: ids} : {kind: 'draw'};\n    };\n    const tied = winners => winners.length === 1 ? win(winners) : {kind: 'draw'};\n    return tied(state.winners);\n  }\n  const applyMove = game.applyMove;\n  game.applyMove = function (state, playerId, move, ctx) {\n    const result = applyMove.call(this, state, playerId, move, ctx);\n    if (result.turn !== null || result.outcome !== undefined) return result;\n    return { ...result, outcome: matchOutcomeFromRules(result.state, ctx) };\n  };\n}\n",
+  "server_code": "const DRAFT_ROUNDS = 4;\nconst CATEGORY_COUNT = 5;\nconst category = card => card % CATEGORY_COUNT;\nconst value = card => 1 + Math.floor(card / CATEGORY_COUNT) % 3;\n\nfunction standings(books) {\n  const totals = Array(CATEGORY_COUNT).fill(0);\n  const earliest = Array(CATEGORY_COUNT).fill(60);\n  for (const card of books) {\n    const group = category(card);\n    totals[group] += value(card);\n    earliest[group] = Math.min(earliest[group], card);\n  }\n  return {totals, earliest};\n}\n\nfunction finish(state, ctx) {\n  const collections = state.owned.map(standings);\n  const scores = state.cash.map(() => 0);\n  state.categoryWinners = Array.from({length: CATEGORY_COUNT}, (_, group) => {\n    let winner = -1;\n    for (let seat = 0; seat < collections.length; seat++) {\n      const {totals, earliest} = collections[seat];\n      if (!totals[group]) continue;\n      const leading = collections[winner];\n      if (!leading || totals[group] > leading.totals[group] ||\n          (totals[group] === leading.totals[group] && earliest[group] < leading.earliest[group])) {\n        winner = seat;\n      }\n    }\n    if (winner >= 0) scores[winner] += state.market[group];\n    return winner;\n  });\n  const high = Math.max(...scores);\n  state.scores = scores;\n  state.winners = scores.flatMap((score, seat) => score === high ? [seat] : []);\n  const humans = ctx.players.filter(p => p.kind === 'human' && p.active !== false);\n  const winningHumans = humans.filter(p => state.winners.includes(ctx.players.indexOf(p)));\n  const paid = winningHumans.length ? winningHumans : humans;\n  const payouts = Object.fromEntries(paid.map((p, i) =>\n    [p.id, Math.floor(ctx.pot / paid.length) + Number(i < ctx.pot % paid.length)]));\n  const outcome = state.winners.length === 1\n    ? {kind: 'win', winner_ids: [ctx.players[state.winners[0]].id]}\n    : {kind: 'draw'};\n  return {state, turn: null, payouts, outcome};\n}\n\nfunction legal(state) {\n  if (state.scores) return [];\n  if (state.phase === 1) return state.display.map(card => ({card}));\n  const moves = [{pass: true}];\n  const high = Math.min(state.cash[state.seat], state.bid + 8);\n  for (let bid = state.bid + 1; bid <= high; bid++) moves.push({bid});\n  return moves;\n}\n\nfunction startLot(state) {\n  state.phase = 2;\n  state.lot = state.queue.shift();\n  state.bid = 0;\n  state.leader = -1;\n  state.passed.fill(false);\n  state.seat = (state.seller + 1) % state.cash.length;\n}\n\nconst game = {\n  newMatch(ctx) {\n    const seats = ctx.players.length;\n    const deck = Array.from({length: 60}, (_, i) => i);\n    for (let i = deck.length - 1; i > 0; i--) {\n      const j = Math.floor(ctx.random() * (i + 1));\n      [deck[i], deck[j]] = [deck[j], deck[i]];\n    }\n    const state = {\n      deck, owned: ctx.players.map(() => []), cash: Array(seats).fill(8),\n      market: Array(CATEGORY_COUNT).fill(3), display: deck.splice(0, seats + 1),\n      queue: [], round: 0, seat: 0, seller: 0, bid: 0, leader: -1, lot: -1, phase: 1,\n      passed: Array(seats).fill(false), winners: [], scores: null, categoryWinners: [],\n      lastMove: null,\n    };\n    return {state, turn: [ctx.players[0].id]};\n  },\n\n  applyMove(s, id, move, ctx) {\n    if (!move || ctx.players[s.seat].id !== id || !legal(s).some(option =>\n      Object.keys(move).length === 1 && Object.keys(option).every(key => move[key] === option[key]))) {\n      throw new InvalidMove(\"Choose a legal move on your turn.\");\n    }\n    const count = s.cash.length;\n    const seat = s.seat;\n    const state = {\n      ...s, deck: [...s.deck], owned: s.owned.map(cards => [...cards]), cash: [...s.cash],\n      display: [...s.display], queue: [...s.queue], passed: [...s.passed],\n      seat: (seat + 1) % count,\n    };\n\n    if (s.phase === 1) {\n      const card = move.card;\n      const coins = value(card);\n      state.display = s.display.filter(book => book !== card);\n      state.owned[seat].push(card);\n      state.cash[seat] += coins;\n      state.lastMove = {kind: 'draft', seat, card, coins};\n      if (state.display.length === 1) {\n        state.queue.push(state.display.pop());\n        state.round++;\n        if (state.round === DRAFT_ROUNDS) {\n          state.seller = seat;\n          startLot(state);\n        } else {\n          state.display = state.deck.splice(0, count + 1);\n        }\n      }\n    } else {\n      if (move.pass) {\n        state.passed[seat] = true;\n        state.lastMove = {kind: 'pass', seat};\n      } else {\n        state.bid = move.bid;\n        state.leader = seat;\n        state.lastMove = {kind: 'bid', seat, coins: move.bid};\n      }\n      const contenders = state.passed.filter(passed => !passed).length;\n      if (contenders === 0 || (contenders === 1 && state.leader >= 0)) {\n        const winner = state.leader;\n        if (winner >= 0) {\n          state.cash[winner] -= state.bid;\n          state.owned[winner].push(state.lot);\n          state.lastMove = {kind: 'sale', seat: winner, card: state.lot, coins: state.bid};\n        } else {\n          state.lastMove = {kind: 'unsold', card: state.lot};\n        }\n        if (!state.queue.length) return finish(state, ctx);\n        state.seller = (state.seller + 1) % count;\n        startLot(state);\n      } else {\n        while (state.passed[state.seat]) state.seat = (state.seat + 1) % count;\n      }\n    }\n    return {state, turn: [ctx.players[state.seat].id]};\n  },\n\n  viewFor(state, id, ctx) {\n    const {deck, queue, owned, seller, ...visible} = state;\n    const seat = ctx.players.findIndex(p => p.id === id);\n    return {\n      ...visible, lotsLeft: queue.length + Number(state.phase === 2 && !state.scores),\n      collection: seat >= 0 ? standings(owned[seat]) : null,\n      choices: seat === state.seat ? legal(state) : [],\n    };\n  },\n\n  computerMove(state) {\n    const moves = legal(state);\n    if (state.phase === 1) return moves.reduce((best, move) =>\n      value(move.card) > value(best.card) ? move : best, moves[0]) ?? null;\n    return moves.find(move => move.bid === state.bid + 1 && move.bid <= 5) ?? moves[0] ?? null;\n  },\n\n  randomMove(state, id, ctx) {\n    const moves = legal(state);\n    return moves[Math.floor(ctx.random() * moves.length)] ?? null;\n  },\n};\n",
   "translations": {
     "ar": {
       "display_name": "Biblios",
       "short_description": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_logic_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_ui_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+      "game_logic_rules": "في نسخة BuildPlay هذه التي تدعم 2–4 لاعبين، يبدأ الجميع بثماني عملات. في كل جولة من أربع جولات يأخذ كل لاعب كتابًا مكشوفًا ويكسب عملات بقدر قيمته. ينتقل الكتاب المتبقي إلى طابور المزاد. تُباع الكتب الأربعة بترتيب الطابور. تزيد كل مزايدة من عملة إلى ثماني عملات ضمن رصيدك. الانسحاب يخرجك من المزايدة حتى العنصر التالي. يدفع آخر مزايد ويأخذ الكتاب. إذا لم يزايد أحد يُستبعد الكتاب. عند النهاية يمنح أعلى مجموع لقيم الكتب في كل فئة ثلاث نقاط. عند تعادل الفئة يفوز صاحب أسبق حرف فيها أبجديًا. يفوز صاحب أعلى نتيجة، والتساوي على أعلى نتيجة يعني التعادل.",
+      "game_ui_rules": "المس كتابًا ملونًا لاختياره. في المزاد اختر مبلغًا متاحًا أو انسحب. تعرض مكتبتك مجموع القيمة وأسبق حرف لكل فئة.",
       "tutorial_strings": {
         "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
       },
       "client_strings": {
-        "bid": "زايد بمبلغ {number}",
-        "cards": "البطاقات: {cards}",
-        "pass": "مرر",
-        "pile": "الكومة: {cards}",
-        "server_illegal": "اختر حركة قانونية في دورك.",
-        "title": "Biblios",
-        "turn": "دور {name}",
-        "winners": "الفائز: {names}",
-        "board_draw": "تعادل",
         "activity_turn": "دور {name}",
-        "chips": "الرقائق {n}",
-        "points": "النقاط {n}",
-        "balance": "الرصيد {n}",
-        "offer_amount": "المزايدة {n}",
-        "choose_bid": "اختر مبلغ المزايدة",
-        "minimum_bid": "أقل زيادة · {n}",
-        "choose_note": "اختر ورقة النقد {n}",
-        "chips_on_card": "الرقائق على البطاقة · {n}",
-        "deck_left": "المتبقي · {n}",
-        "row_label": "الصف {n}",
-        "final_round": "الجولة الأخيرة",
-        "property_sale": "العقارات المعروضة في المزاد",
-        "property_checks": "الشيكات المتاحة",
-        "own_cards": "أوراقك",
-        "discard_luxury": "اختر بطاقة رفاهية للتخلص منها",
-        "discard_card": "تخلص من البطاقة {n}",
-        "day": "الجولة {n}",
+        "bid": "زايد بمبلغ {number}",
+        "board_draw": "تعادل",
+        "pass": "مرر",
         "pick_book": "اختر البطاقة {card}",
-        "offer_art": "اعرض اللوحة {card}"
+        "server_illegal": "اختر حركة قانونية في دورك.",
+        "winners": "الفائز: {names}",
+        "finished": "انتهت المباراة",
+        "your_turn": "دورك",
+        "draft_round": "اختيار الكتب · الجولة {n}/4",
+        "lots_left": "المزاد · {n} عناصر متبقية",
+        "last_draft": "أخذ {name} بطاقة {card} وكسب {n} عملات",
+        "last_bid": "زايد {name} بمبلغ {n} عملات",
+        "last_pass": "انسحب {name}",
+        "last_sale": "اشترى {name} بطاقة {card} مقابل {n} عملات",
+        "last_unsold": "لم تُبع بطاقة {card}",
+        "final_scores": "النتائج النهائية",
+        "tap_book": "المس كتابًا لأخذه وكسب العملات.",
+        "draft_books": "الكتب المتاحة",
+        "high_bid": "أعلى مزايدة · {name}، {n} عملات",
+        "no_bids": "لا توجد مزايدات بعد",
+        "tap_bid": "اختر مزايدة أو انسحب.",
+        "only_pass": "يمكنك الانسحاب فقط.",
+        "score_row": "{name} · {n} نقاط",
+        "coin_row": "{name} · {n} عملات",
+        "passed_row": "{name} · {n} عملات · انسحب",
+        "category_winners": "الفائزون حسب الفئة",
+        "category_winner": "{symbol} · {name} · {n} نقاط",
+        "your_totals": "مكتبتك · القيمة وأسبق حرف",
+        "category_total": "{symbol} · المجموع {n}، أسبق حرف {tie}"
       }
     },
     "de": {
       "display_name": "Biblios",
       "short_description": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_logic_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_ui_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+      "game_logic_rules": "In dieser BuildPlay-Variante für 2–4 Spieler beginnt jeder mit 8 Münzen. In jeder der vier Runden nimmt jeder ein offenes Buch und erhält dessen Wert in Münzen. Das übrige Buch kommt in die Auktionsreihe. Die vier Bücher werden in dieser Reihenfolge versteigert. Jedes Gebot erhöht um 1–8 Münzen und darf dein Guthaben nicht übersteigen. Wer passt, steigt bis zum nächsten Los aus. Der letzte Bieter zahlt und nimmt das Buch. Ohne Gebot wird das Los abgelegt. Am Ende bringt der höchste Buchwert jeder Kategorie 3 Punkte. Bei Gleichstand in einer Kategorie entscheidet der alphabetisch früheste Buchstabe. Die höchste Punktzahl gewinnt, bei gleicher Höchstpunktzahl endet die Partie unentschieden.",
+      "game_ui_rules": "Tippe auf ein farbiges Buch, um es zu wählen. Tippe in der Auktion auf ein verfügbares Gebot oder passe. Deine Bibliothek zeigt den Gesamtwert und den frühesten Buchstaben jeder Kategorie.",
       "tutorial_strings": {
         "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
       },
       "client_strings": {
-        "bid": "{number} bieten",
-        "cards": "Karten: {cards}",
-        "pass": "Passen",
-        "pile": "Stapel: {cards}",
-        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
-        "title": "Biblios",
-        "turn": "{name} ist am Zug",
-        "winners": "Gewonnen: {names}",
-        "board_draw": "Unentschieden",
         "activity_turn": "{name} ist am Zug",
-        "chips": "Chips {n}",
-        "points": "Punkte {n}",
-        "balance": "Guthaben {n}",
-        "offer_amount": "Gebot {n}",
-        "choose_bid": "Wähle die Gebotshöhe",
-        "minimum_bid": "Mindesterhöhung · {n}",
-        "choose_note": "Schein {n} wählen",
-        "chips_on_card": "Chips auf der Karte · {n}",
-        "deck_left": "Übrig · {n}",
-        "row_label": "Reihe {n}",
-        "final_round": "Letzte Runde",
-        "property_sale": "Immobilien zur Auktion",
-        "property_checks": "Ausliegende Schecks",
-        "own_cards": "Deine Karten",
-        "discard_luxury": "Wähle einen Luxus zum Ablegen",
-        "discard_card": "Karte {n} ablegen",
-        "day": "Runde {n}",
+        "bid": "{number} bieten",
+        "board_draw": "Unentschieden",
+        "pass": "Passen",
         "pick_book": "Karte {card} wählen",
-        "offer_art": "Gemälde {card} anbieten"
+        "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
+        "winners": "Gewonnen: {names}",
+        "finished": "Partie beendet",
+        "your_turn": "Du bist am Zug",
+        "draft_round": "Auswahl · Runde {n}/4",
+        "lots_left": "Auktion · Noch {n} Lose",
+        "last_draft": "{name} nahm {card} und erhielt {n} Münzen",
+        "last_bid": "{name} bot {n} Münzen",
+        "last_pass": "{name} passte",
+        "last_sale": "{name} kaufte {card} für {n} Münzen",
+        "last_unsold": "{card} blieb unverkauft",
+        "final_scores": "Endstand",
+        "tap_book": "Tippe auf ein Buch, um es zu nehmen und Münzen zu erhalten.",
+        "draft_books": "Verfügbare Bücher",
+        "high_bid": "Höchstgebot · {name}, {n} Münzen",
+        "no_bids": "Noch kein Gebot",
+        "tap_bid": "Tippe auf ein Gebot oder passe.",
+        "only_pass": "Du kannst nur passen.",
+        "score_row": "{name} · {n} Punkte",
+        "coin_row": "{name} · {n} Münzen",
+        "passed_row": "{name} · {n} Münzen · Passt",
+        "category_winners": "Kategoriesieger",
+        "category_winner": "{symbol} · {name} · {n} Punkte",
+        "your_totals": "Deine Bibliothek · Wert und bester Buchstabe",
+        "category_total": "{symbol} · Summe {n}, bester Buchstabe {tie}"
       }
     },
     "es": {
       "display_name": "Biblios",
       "short_description": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_logic_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_ui_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+      "game_logic_rules": "En esta variante de BuildPlay para 2–4 jugadores, todos empiezan con 8 monedas. En cada una de las cuatro rondas, cada jugador toma un libro boca arriba y gana tantas monedas como su valor. El libro sobrante se añade a la cola de subastas. Los cuatro libros se subastan en ese orden. Cada puja añade de 1 a 8 monedas y no puede superar tu saldo. Pasar te retira hasta el siguiente lote. El último postor paga y toma el libro. Sin pujas, se descarta. Al final, el mayor valor total en cada categoría da 3 puntos. En un empate de categoría gana quien tenga la primera letra en orden alfabético. Gana la puntuación más alta y hay empate si varias son iguales.",
+      "game_ui_rules": "Toca un libro de color para elegirlo. En una subasta, toca una puja disponible o Pasa. Tu biblioteca muestra el valor total y la primera letra de cada categoría.",
       "tutorial_strings": {
         "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
       },
       "client_strings": {
-        "bid": "Pujar {number}",
-        "cards": "Cartas: {cards}",
-        "pass": "Pasar",
-        "pile": "Pila: {cards}",
-        "server_illegal": "Elige una jugada válida en tu turno.",
-        "title": "Biblios",
-        "turn": "Turno de {name}",
-        "winners": "Gana: {names}",
-        "board_draw": "Empate",
         "activity_turn": "Turno de {name}",
-        "chips": "Fichas {n}",
-        "points": "Puntos {n}",
-        "balance": "Saldo {n}",
-        "offer_amount": "Puja {n}",
-        "choose_bid": "Elige el importe de la puja",
-        "minimum_bid": "Subida mínima · {n}",
-        "choose_note": "Seleccionar billete {n}",
-        "chips_on_card": "Fichas en la carta · {n}",
-        "deck_left": "Restantes · {n}",
-        "row_label": "Fila {n}",
-        "final_round": "Última ronda",
-        "property_sale": "Propiedades en subasta",
-        "property_checks": "Cheques en juego",
-        "own_cards": "Tus cartas",
-        "discard_luxury": "Elige un lujo para descartar",
-        "discard_card": "Descartar carta {n}",
-        "day": "Ronda {n}",
+        "bid": "Pujar {number}",
+        "board_draw": "Empate",
+        "pass": "Pasar",
         "pick_book": "Elegir carta {card}",
-        "offer_art": "Ofrecer cuadro {card}"
+        "server_illegal": "Elige una jugada válida en tu turno.",
+        "winners": "Gana: {names}",
+        "finished": "Partida terminada",
+        "your_turn": "Tu turno",
+        "draft_round": "Selección · Ronda {n}/4",
+        "lots_left": "Subasta · Quedan {n} lotes",
+        "last_draft": "{name} tomó {card} y ganó {n} monedas",
+        "last_bid": "{name} pujó {n} monedas",
+        "last_pass": "{name} pasó",
+        "last_sale": "{name} compró {card} por {n} monedas",
+        "last_unsold": "{card} quedó sin vender",
+        "final_scores": "Puntuaciones finales",
+        "tap_book": "Toca un libro para tomarlo y ganar monedas.",
+        "draft_books": "Libros disponibles",
+        "high_bid": "Puja más alta · {name}, {n} monedas",
+        "no_bids": "Aún no hay pujas",
+        "tap_bid": "Toca una puja o pasa.",
+        "only_pass": "Solo puedes pasar.",
+        "score_row": "{name} · {n} puntos",
+        "coin_row": "{name} · {n} monedas",
+        "passed_row": "{name} · {n} monedas · Pasó",
+        "category_winners": "Ganadores por categoría",
+        "category_winner": "{symbol} · {name} · {n} puntos",
+        "your_totals": "Tu biblioteca · Valor y mejor letra",
+        "category_total": "{symbol} · Total {n}, mejor letra {tie}"
       }
     },
     "fr": {
       "display_name": "Biblios",
       "short_description": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_logic_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_ui_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+      "game_logic_rules": "Dans cette variante BuildPlay à 2–4 joueurs, chacun commence avec 8 pièces. Pendant chacune des quatre manches, chaque joueur prend un livre visible et reçoit autant de pièces que sa valeur. Le livre restant rejoint la file des enchères. Les quatre livres sont vendus dans cet ordre. Chaque offre augmente de 1 à 8 pièces et doit rester dans votre budget. Passer vous retire jusqu’au prochain lot. Le dernier enchérisseur paie et prend le livre. Sans offre, le lot est défaussé. À la fin, le total de valeur le plus élevé de chaque catégorie rapporte 3 points. En cas d’égalité de catégorie, la première lettre dans l’ordre alphabétique l’emporte. Le meilleur score gagne et les meilleurs scores égaux donnent un match nul.",
+      "game_ui_rules": "Touchez un livre coloré pour le choisir. Aux enchères, touchez une offre disponible ou passez. Votre bibliothèque indique la valeur totale et la première lettre de chaque catégorie.",
       "tutorial_strings": {
         "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
       },
       "client_strings": {
-        "bid": "Offrir {number}",
-        "cards": "Cartes : {cards}",
-        "pass": "Passer",
-        "pile": "Pile : {cards}",
-        "server_illegal": "Choisissez un coup légal à votre tour.",
-        "title": "Biblios",
-        "turn": "Tour de {name}",
-        "winners": "Victoire : {names}",
-        "board_draw": "Match nul",
         "activity_turn": "À {name} de jouer",
-        "chips": "Jetons {n}",
-        "points": "Points {n}",
-        "balance": "Solde {n}",
-        "offer_amount": "Offre {n}",
-        "choose_bid": "Choisissez le montant de l’offre",
-        "minimum_bid": "Relance minimale · {n}",
-        "choose_note": "Sélectionner le billet {n}",
-        "chips_on_card": "Jetons sur la carte · {n}",
-        "deck_left": "Restants · {n}",
-        "row_label": "Rangée {n}",
-        "final_round": "Dernière manche",
-        "property_sale": "Biens aux enchères",
-        "property_checks": "Chèques à gagner",
-        "own_cards": "Vos cartes",
-        "discard_luxury": "Choisissez un luxe à défausser",
-        "discard_card": "Défausser la carte {n}",
-        "day": "Manche {n}",
+        "bid": "Offrir {number}",
+        "board_draw": "Match nul",
+        "pass": "Passer",
         "pick_book": "Choisir la carte {card}",
-        "offer_art": "Mettre en vente le tableau {card}"
+        "server_illegal": "Choisissez un coup légal à votre tour.",
+        "winners": "Victoire : {names}",
+        "finished": "Partie terminée",
+        "your_turn": "À vous de jouer",
+        "draft_round": "Choix · Manche {n}/4",
+        "lots_left": "Enchères · {n} lots restants",
+        "last_draft": "{name} a pris {card} et gagné {n} pièces",
+        "last_bid": "{name} a misé {n} pièces",
+        "last_pass": "{name} a passé",
+        "last_sale": "{name} a acheté {card} pour {n} pièces",
+        "last_unsold": "{card} est resté invendu",
+        "final_scores": "Scores finaux",
+        "tap_book": "Touchez un livre pour le prendre et gagner des pièces.",
+        "draft_books": "Livres disponibles",
+        "high_bid": "Meilleure offre · {name}, {n} pièces",
+        "no_bids": "Aucune offre",
+        "tap_bid": "Touchez une offre ou passez.",
+        "only_pass": "Vous pouvez seulement passer.",
+        "score_row": "{name} · {n} points",
+        "coin_row": "{name} · {n} pièces",
+        "passed_row": "{name} · {n} pièces · A passé",
+        "category_winners": "Gagnants par catégorie",
+        "category_winner": "{symbol} · {name} · {n} points",
+        "your_totals": "Votre bibliothèque · Valeur et meilleure lettre",
+        "category_total": "{symbol} · Total {n}, meilleure lettre {tie}"
       }
     },
     "hi": {
       "display_name": "Biblios",
       "short_description": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_logic_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_ui_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+      "game_logic_rules": "इस 2–4 खिलाड़ी वाले BuildPlay रूप में सभी को शुरुआत में 8 सिक्के मिलते हैं। चार दौर में हर खिलाड़ी हर बार एक खुली किताब लेता है और उसके मूल्य के बराबर सिक्के पाता है। बची हुई किताब नीलामी की कतार में जाती है। चारों किताबें कतार के क्रम में नीलाम होती हैं। हर बोली 1–8 सिक्कों से बढ़ती है और आपके शेष सिक्कों के भीतर होनी चाहिए। पास करने पर आप अगली खेप तक बाहर हैं। अंतिम बोलीदाता भुगतान कर किताब लेता है। कोई बोली न लगे तो किताब हटा दें। अंत में हर श्रेणी में किताबों के सबसे ज़्यादा कुल मूल्य को 3 अंक मिलते हैं। उस श्रेणी में बराबरी पर वर्णक्रम का सबसे पहला अक्षर जीतता है। सबसे अधिक अंक वाला विजेता है और बराबर सर्वोच्च अंकों पर खेल ड्रॉ है।",
+      "game_ui_rules": "किताब चुनने के लिए रंगीन कार्ड टैप करें। नीलामी में उपलब्ध बोली या पास चुनें। आपकी पुस्तकें हर श्रेणी का कुल मूल्य और सबसे पहला अक्षर दिखाती हैं।",
       "tutorial_strings": {
         "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
       },
       "client_strings": {
-        "bid": "{number} की बोली",
-        "cards": "पत्ते: {cards}",
-        "pass": "पास",
-        "pile": "ढेर: {cards}",
-        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
-        "title": "Biblios",
-        "turn": "{name} की बारी",
-        "winners": "विजेता: {names}",
-        "board_draw": "बराबरी",
         "activity_turn": "{name} की बारी",
-        "chips": "चिप {n}",
-        "points": "अंक {n}",
-        "balance": "शेष {n}",
-        "offer_amount": "बोली {n}",
-        "choose_bid": "बोली की राशि चुनें",
-        "minimum_bid": "न्यूनतम बढ़ोतरी · {n}",
-        "choose_note": "{n} का नोट चुनें",
-        "chips_on_card": "पत्ते पर चिप · {n}",
-        "deck_left": "शेष · {n}",
-        "row_label": "पंक्ति {n}",
-        "final_round": "अंतिम दौर",
-        "property_sale": "नीलामी में संपत्तियाँ",
-        "property_checks": "उपलब्ध चेक",
-        "own_cards": "आपके पत्ते",
-        "discard_luxury": "त्यागने के लिए विलासिता चुनें",
-        "discard_card": "पत्ता {n} त्यागें",
-        "day": "दौर {n}",
+        "bid": "{number} की बोली",
+        "board_draw": "बराबरी",
+        "pass": "पास",
         "pick_book": "{card} पत्ता चुनें",
-        "offer_art": "चित्र {card} पेश करें"
+        "server_illegal": "अपनी बारी में वैध चाल चुनें।",
+        "winners": "विजेता: {names}",
+        "finished": "खेल समाप्त",
+        "your_turn": "आपकी बारी",
+        "draft_round": "चुनाव · दौर {n}/4",
+        "lots_left": "नीलामी · {n} खेप बाकी",
+        "last_draft": "{name} ने {card} ली और {n} सिक्के पाए",
+        "last_bid": "{name} ने {n} सिक्कों की बोली लगाई",
+        "last_pass": "{name} ने पास किया",
+        "last_sale": "{name} ने {card} को {n} सिक्कों में खरीदा",
+        "last_unsold": "{card} नहीं बिकी",
+        "final_scores": "अंतिम अंक",
+        "tap_book": "किताब लेने और सिक्के पाने के लिए उसे टैप करें।",
+        "draft_books": "उपलब्ध किताबें",
+        "high_bid": "सबसे ऊँची बोली · {name}, {n} सिक्के",
+        "no_bids": "अभी कोई बोली नहीं",
+        "tap_bid": "बोली चुनें या पास करें।",
+        "only_pass": "आप केवल पास कर सकते हैं।",
+        "score_row": "{name} · {n} अंक",
+        "coin_row": "{name} · {n} सिक्के",
+        "passed_row": "{name} · {n} सिक्के · पास",
+        "category_winners": "श्रेणी के विजेता",
+        "category_winner": "{symbol} · {name} · {n} अंक",
+        "your_totals": "आपकी पुस्तकें · मूल्य और पहला अक्षर",
+        "category_total": "{symbol} · कुल {n}, पहला अक्षर {tie}"
       }
     },
     "pt": {
       "display_name": "Biblios",
       "short_description": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_logic_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_ui_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+      "game_logic_rules": "Nesta variante do BuildPlay para 2–4 jogadores, todos começam com 8 moedas. Em cada uma das quatro rodadas, cada jogador pega um livro aberto e ganha moedas iguais ao seu valor. O livro restante vai para a fila do leilão. Os quatro livros são leiloados nessa ordem. Cada lance sobe de 1 a 8 moedas e deve caber no saldo. Passar tira você da disputa até o próximo lote. O último licitante paga e pega o livro. Sem lances, o lote é descartado. No final, o maior valor total em cada categoria vale 3 pontos. Nos empates de categoria, vence quem tem a primeira letra em ordem alfabética. Vence a maior pontuação, com empate se as maiores pontuações forem iguais.",
+      "game_ui_rules": "Toque em um livro colorido para escolhê-lo. No leilão, toque em um lance disponível ou passe. Sua biblioteca mostra o valor total e a primeira letra de cada categoria.",
       "tutorial_strings": {
         "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
       },
       "client_strings": {
-        "bid": "Oferecer {number}",
-        "cards": "Cartas: {cards}",
-        "pass": "Passar",
-        "pile": "Pilha: {cards}",
-        "server_illegal": "Escolhe uma jogada válida na tua vez.",
-        "title": "Biblios",
-        "turn": "Vez de {name}",
-        "winners": "Vitória: {names}",
-        "board_draw": "Empate",
         "activity_turn": "Vez de {name}",
-        "chips": "Fichas {n}",
-        "points": "Pontos {n}",
-        "balance": "Saldo {n}",
-        "offer_amount": "Lance {n}",
-        "choose_bid": "Escolha o valor do lance",
-        "minimum_bid": "Aumento mínimo · {n}",
-        "choose_note": "Selecionar nota {n}",
-        "chips_on_card": "Fichas na carta · {n}",
-        "deck_left": "Restantes · {n}",
-        "row_label": "Fila {n}",
-        "final_round": "Última rodada",
-        "property_sale": "Imóveis em leilão",
-        "property_checks": "Cheques em jogo",
-        "own_cards": "Suas cartas",
-        "discard_luxury": "Escolha um luxo para descartar",
-        "discard_card": "Descartar carta {n}",
-        "day": "Rodada {n}",
+        "bid": "Oferecer {number}",
+        "board_draw": "Empate",
+        "pass": "Passar",
         "pick_book": "Escolher carta {card}",
-        "offer_art": "Oferecer quadro {card}"
+        "server_illegal": "Escolhe uma jogada válida na tua vez.",
+        "winners": "Vitória: {names}",
+        "finished": "Partida encerrada",
+        "your_turn": "Sua vez",
+        "draft_round": "Seleção · Rodada {n}/4",
+        "lots_left": "Leilão · Restam {n} lotes",
+        "last_draft": "{name} pegou {card} e ganhou {n} moedas",
+        "last_bid": "{name} deu um lance de {n} moedas",
+        "last_pass": "{name} passou",
+        "last_sale": "{name} comprou {card} por {n} moedas",
+        "last_unsold": "{card} não foi vendido",
+        "final_scores": "Pontuação final",
+        "tap_book": "Toque em um livro para pegá-lo e ganhar moedas.",
+        "draft_books": "Livros disponíveis",
+        "high_bid": "Maior lance · {name}, {n} moedas",
+        "no_bids": "Sem lances",
+        "tap_bid": "Toque em um lance ou passe.",
+        "only_pass": "Você só pode passar.",
+        "score_row": "{name} · {n} pontos",
+        "coin_row": "{name} · {n} moedas",
+        "passed_row": "{name} · {n} moedas · Passou",
+        "category_winners": "Vencedores por categoria",
+        "category_winner": "{symbol} · {name} · {n} pontos",
+        "your_totals": "Sua biblioteca · Valor e melhor letra",
+        "category_total": "{symbol} · Total {n}, melhor letra {tie}"
       }
     },
     "zh": {
       "display_name": "Biblios",
       "short_description": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_logic_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
-      "game_ui_rules": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.",
+      "game_logic_rules": "此 BuildPlay 变体支持 2–4 人，每人从 8 枚金币开始。四轮选书中，每位玩家每轮拿走一本正面朝上的书，并获得等同牌面数值的金币。每轮剩下的书加入拍卖队列。四本书依次拍卖，每次需加价 1–8 枚金币，且不得超过余额。放弃后须等下一件。最后剩下的出价者付款取书。无人出价则弃掉该书。拍卖结束后，每类书总值最高者得 3 分。同类平手时，该类书牌字母顺序最前者胜。总分最高者胜，最高分相同则平局。",
+      "game_ui_rules": "点彩色书牌选书。拍卖时点可用出价或放弃竞拍。你的藏书显示各类别总值及字母顺序最前的牌。",
       "tutorial_strings": {
         "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories.": "Draft books and earn coins, then bid on leftover books. Win points for leading each of the five categories."
       },
       "client_strings": {
-        "bid": "出价 {number}",
-        "cards": "手牌：{cards}",
-        "pass": "退出竞拍",
-        "pile": "牌堆：{cards}",
-        "server_illegal": "请在自己的回合选择合法走法。",
-        "title": "Biblios",
-        "turn": "轮到 {name}",
-        "winners": "获胜：{names}",
-        "board_draw": "平局",
         "activity_turn": "轮到 {name}",
-        "chips": "筹码 {n}",
-        "points": "分数 {n}",
-        "balance": "余额 {n}",
-        "offer_amount": "出价 {n}",
-        "choose_bid": "选择出价金额",
-        "minimum_bid": "最低加价 · {n}",
-        "choose_note": "选择面额 {n}",
-        "chips_on_card": "牌上筹码 · {n}",
-        "deck_left": "剩余 · {n}",
-        "row_label": "第 {n} 行",
-        "final_round": "最后一轮",
-        "property_sale": "待拍卖房产",
-        "property_checks": "待争夺支票",
-        "own_cards": "你的手牌",
-        "discard_luxury": "选择要弃掉的奢侈品",
-        "discard_card": "弃掉第 {n} 张牌",
-        "day": "第 {n} 轮",
+        "bid": "出价 {number}",
+        "board_draw": "平局",
+        "pass": "退出竞拍",
         "pick_book": "选择牌 {card}",
-        "offer_art": "拍卖画作 {card}"
+        "server_illegal": "请在自己的回合选择合法走法。",
+        "winners": "获胜：{names}",
+        "finished": "对局结束",
+        "your_turn": "轮到你了",
+        "draft_round": "选书 · 第 {n}/4 轮",
+        "lots_left": "拍卖 · 剩余 {n} 件",
+        "last_draft": "{name} 拿走 {card} 并获得 {n} 枚金币",
+        "last_bid": "{name} 出价 {n} 枚金币",
+        "last_pass": "{name} 放弃竞拍",
+        "last_sale": "{name} 花 {n} 枚金币买下 {card}",
+        "last_unsold": "{card} 流拍",
+        "final_scores": "最终得分",
+        "tap_book": "点一本书即可拿走它并获得金币。",
+        "draft_books": "可选书籍",
+        "high_bid": "最高出价 · {name}，{n} 枚金币",
+        "no_bids": "暂无出价",
+        "tap_bid": "点选金额或放弃竞拍。",
+        "only_pass": "你只能放弃竞拍。",
+        "score_row": "{name} · {n} 分",
+        "coin_row": "{name} · {n} 枚金币",
+        "passed_row": "{name} · {n} 枚金币 · 已放弃",
+        "category_winners": "各类别赢家",
+        "category_winner": "{symbol} · {name} · {n} 分",
+        "your_totals": "你的藏书 · 总值和最前字母",
+        "category_total": "{symbol} · 总值 {n}，最前字母 {tie}"
       }
     }
   },
   "game_addition_request_id_and_secret": "unpublished-example-biblios",
   "declarative_ui": {
-    "format": "buildplay-ui",
-    "version": 1,
-    "viewport": {
-      "width": 650,
-      "height": 530
-    },
     "boards": [
       {
+        "color": "#213e39",
+        "height": 470,
         "id": "table",
         "kind": "free",
+        "line_color": "#436d5f",
+        "width": 420,
         "x": 0,
-        "y": 0,
-        "width": 650,
-        "height": 530,
-        "color": "#213e39",
-        "line_color": "#436d5f"
-      },
-      {
-        "id": "scoreboard",
-        "kind": "zone",
-        "x": 13,
-        "y": 98,
-        "width": 624,
-        "height": 154,
-        "color": "#2d5147",
-        "line_color": "#446f61"
+        "y": 0
       }
     ],
+    "format": "buildplay-ui",
     "piece_types": {
-      "color_0": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
+      "book_0": {
         "color": "#e4b881",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_1": {
+        "font_size": 21,
+        "height": 53,
         "shape": "rect",
-        "width": 46,
-        "height": 52,
+        "text_color": "#231f27",
+        "width": 69
+      },
+      "book_1": {
         "color": "#a2d5c9",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_2": {
+        "font_size": 21,
+        "height": 53,
         "shape": "rect",
-        "width": 46,
-        "height": 52,
+        "text_color": "#231f27",
+        "width": 69
+      },
+      "book_2": {
         "color": "#eda2a0",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_3": {
+        "font_size": 21,
+        "height": 53,
         "shape": "rect",
-        "width": 46,
-        "height": 52,
+        "text_color": "#231f27",
+        "width": 69
+      },
+      "book_3": {
         "color": "#c5aff2",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_4": {
+        "font_size": 21,
+        "height": 53,
         "shape": "rect",
-        "width": 46,
-        "height": 52,
+        "text_color": "#231f27",
+        "width": 69
+      },
+      "book_4": {
         "color": "#88cce4",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_5": {
+        "font_size": 21,
+        "height": 53,
         "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#e6db8e",
-        "font_size": 17,
-        "text_color": "#231f27"
+        "text_color": "#231f27",
+        "width": 69
       },
-      "color_6": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#b7d290",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_7": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#e8cbe0",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "color_8": {
-        "shape": "rect",
-        "width": 46,
-        "height": 52,
-        "color": "#eff4eb",
-        "font_size": 17,
-        "text_color": "#231f27"
-      },
-      "small_color_0": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#e4b881",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_1": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#a2d5c9",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_2": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#eda2a0",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_3": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#c5aff2",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_4": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#88cce4",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_5": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#e6db8e",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_6": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#b7d290",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_7": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#e8cbe0",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "small_color_8": {
-        "shape": "rect",
-        "width": 32,
-        "height": 33,
-        "color": "#eff4eb",
-        "font_size": 14,
-        "text_color": "#231f27"
-      },
-      "card": {
-        "shape": "rect",
-        "width": 48,
-        "height": 55,
-        "color": "#f2d9af",
-        "font_size": 28,
-        "text_color": "#231f27"
-      },
-      "note": {
-        "shape": "rect",
-        "width": 47,
-        "height": 46,
+      "bid": {
         "color": "#c6dec0",
-        "font_size": 28,
-        "text_color": "#231f27"
-      },
-      "lot_card": {
+        "font_size": 21,
+        "height": 43,
         "shape": "rect",
-        "width": 102,
-        "height": 126,
-        "color": "#f2d09a",
-        "font_size": 60,
-        "text_color": "#231f27"
+        "text_color": "#231f27",
+        "width": 70
       }
     },
     "strings": {
-      "title": "Biblios",
-      "bid": "Bid {number}",
-      "pass": "Pass",
-      "cards": "Cards: {cards}",
-      "pile": "Pile: {cards}",
-      "turn": "Player {name}'s turn",
-      "winners": "{names} wins",
-      "server_illegal": "Choose a legal move on your turn.",
-      "board_draw": "Draw",
       "activity_turn": "{name} to act",
-      "chips": "Chips {n}",
-      "points": "Points {n}",
-      "balance": "Balance {n}",
-      "offer_amount": "Bid {n}",
-      "choose_bid": "Choose bid amount",
-      "minimum_bid": "Minimum raise · {n}",
-      "choose_note": "Select note {n}",
-      "chips_on_card": "Chips on card · {n}",
-      "deck_left": "Remaining · {n}",
-      "row_label": "Row {n}",
-      "final_round": "Final round",
-      "property_sale": "Properties up for auction",
-      "property_checks": "Checks up for grabs",
-      "own_cards": "Your cards",
-      "discard_luxury": "Choose a luxury to discard",
-      "discard_card": "Discard card {n}",
-      "day": "Round {n}",
+      "bid": "Bid {number}",
+      "board_draw": "Draw",
+      "pass": "Pass",
       "pick_book": "Choose card {card}",
-      "offer_art": "Offer painting {card}"
+      "server_illegal": "Choose a legal move on your turn.",
+      "winners": "{names} wins",
+      "finished": "Match finished",
+      "your_turn": "Your turn",
+      "draft_round": "Draft · Round {n}/4",
+      "lots_left": "Auction · {n} lots left",
+      "last_draft": "{name} took {card} and earned {n} coins",
+      "last_bid": "{name} bid {n} coins",
+      "last_pass": "{name} passed",
+      "last_sale": "{name} bought {card} for {n} coins",
+      "last_unsold": "{card} went unsold",
+      "final_scores": "Final scores",
+      "tap_book": "Tap a book to take it and earn coins.",
+      "draft_books": "Books on offer",
+      "high_bid": "High bid · {name}, {n} coins",
+      "no_bids": "No bids yet",
+      "tap_bid": "Tap a bid or pass.",
+      "only_pass": "You can only pass.",
+      "score_row": "{name} · {n} points",
+      "coin_row": "{name} · {n} coins",
+      "passed_row": "{name} · {n} coins · Passed",
+      "category_winners": "Category winners",
+      "category_winner": "{symbol} · {name} · {n} points",
+      "your_totals": "Your library · Value and best letter",
+      "category_total": "{symbol} · Total {n}, best letter {tie}"
     },
-    "ui_code": "const BOARD = {\"mode\": \"biblios\", \"notes\": [1, 2, 3, 4, 6, 8, 10, 12, 15, 20, 25], \"symbols\": [\"◆\", \"●\", \"▲\", \"■\", \"✦\", \"⬟\", \"✚\", \"+2\", \"★\"]};\nconst WORDS = {\"title\": \"Biblios\", \"bid\": \"Bid {number}\", \"pass\": \"Pass\", \"cards\": \"Cards: {cards}\", \"pile\": \"Pile: {cards}\", \"turn\": \"Player {name}'s turn\", \"winners\": \"{names} wins\", \"server_illegal\": \"Choose a legal move on your turn.\", \"board_draw\": \"Draw\", \"activity_turn\": \"{name} to act\", \"chips\": \"Chips {n}\", \"points\": \"Points {n}\", \"balance\": \"Balance {n}\", \"offer_amount\": \"Bid {n}\", \"choose_bid\": \"Choose bid amount\", \"minimum_bid\": \"Minimum raise · {n}\", \"choose_note\": \"Select note {n}\", \"chips_on_card\": \"Chips on card · {n}\", \"deck_left\": \"Remaining · {n}\", \"row_label\": \"Row {n}\", \"final_round\": \"Final round\", \"property_sale\": \"Properties up for auction\", \"property_checks\": \"Checks up for grabs\", \"own_cards\": \"Your cards\", \"discard_luxury\": \"Choose a luxury to discard\", \"discard_card\": \"Discard card {n}\", \"day\": \"Round {n}\", \"pick_book\": \"Choose card {card}\", \"offer_art\": \"Offer painting {card}\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const event = message.event;\n    const tap = event?.type === 'tap' ? event.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const noThanks = mode === 'thanks';\n    const color = mode === 'colors';\n    const property = mode === 'property';\n    const society = mode === 'society';\n    const cargo = mode === 'cargo';\n    const art = mode === 'art';\n    const books = mode === 'biblios';\n    const over = state.status === 'over' || view.winners.length > 0;\n    const active = !over && !state.replay && state.status === 'ongoing' && state.acting_for_player_index === view.seat;\n    const key = state.move_count + ':' + view.seat;\n    let selection = key === previous?.key ? previous.selection : 0;\n    let bid = key === previous?.key ? previous.bid : null;\n    if (event?.type === 'change' && event.id === 'bid') bid = Number(event.value);\n    if (active && society && /^note_\\d+$/.test(tap)) selection ^= 1 << Number(tap.slice(5));\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));\n    const scene = {labels:[], pieces:[], targets:[], controls:[]};\n    const moves = new Map();\n    const label = (id,text,x,y,font_size,color = '#f7ead5') =>\n      scene.labels.push({id,text,x,y,font_size,color});\n    const tile = (id,type,x,y,text,selected = false) =>\n      scene.pieces.push({id,type,board:'table',position:{x,y},text,selected});\n    const control = (id,label,move,disabled = false) => {\n      scene.controls.push({id,kind:'button',label,disabled});\n      if (move && !disabled) moves.set(id,move);\n    };\n    const cardTarget = (id,x,y,aria_label,move,width = 45) => {\n      scene.targets.push({id,board:'table',position:{x,y},color:'#fde6a364',aria_label,\n        hit_area:{x:-width/2,y:-28,width,height:56}});\n      if (move) moves.set(id,move);\n    };\n    const winnerNames = view.winners.map(i => names[i]).join(' · ');\n    label('heading',t('title'),25,17,33);\n    label('turn_status',over ? (winnerNames ? t(noThanks ? 'winner' : 'winners',{names:winnerNames}) : t('board_draw')) :\n      t('activity_turn',{name:names[view.seat]}),25,62,19,'#bce0c9');\n    const totals = noThanks ? view.chips : color ? view.scores : property ? view.coins : view.cash;\n    names.forEach((name,i) => {\n      const x = 25 + (i%3)*210, y = 110 + Math.floor(i/3)*51;\n      const total = totals[i];\n      const extra = view.offers?.[i] ?? 0;\n      label('player_' + i,name,x,y,16,i === view.seat && !over ? '#ffd58e' : '#e8deca');\n      const balance = total == null || total < 0 ? '' : t(noThanks ? 'chips' : color ? 'points' : 'balance',{n:total});\n      label('total_' + i,[balance,extra ? t('offer_amount',{n:extra}) : ''].filter(Boolean).join(' · '),x,y+20,14,'#bce0c9');\n    });\n    const cards = (items,id,y,format,start = 64,step = 60) => items.forEach((card,i) => {\n      const style = format(card);\n      tile(id + '_' + i,style.type ?? 'card',start+(i%9)*step,y+Math.floor(i/9)*58,style.text);\n    });\n    const numericBid = (min,max) => {\n      if (!active || min > max) return;\n      const offer = Number.isInteger(bid) && bid >= min && bid <= max ? bid : min;\n      scene.controls.push({id:'bid',kind:'number',min,max,step:1,label:t('choose_bid'),value:offer});\n      control('submit_bid',t('bid',{number:offer}),{bid:offer});\n    };\n\n    if (noThanks) {\n      const amount = view.card;\n      if (amount) {\n        tile('lot','lot_card',311,360,String(amount));\n        label('lot_offer',t('chips_on_card',{n:view.offer}),25,288,18,'#ffe0a3');\n        label('reserve',t('deck_left',{n:view.left}),25,321,16,'#bce0c9');\n      }\n      view.cards.forEach((group,i) => {\n        const values = group.slice().sort((a,b)=>a-b).join(', ');\n        label('collection_' + i,names[i]+' · '+(values || '—'),25,483+i*23,15);\n      });\n      if (active) {\n        control('take',t('take'),{choice:'take'});\n        control('pass',t('skip'),{choice:'pass'},view.chips[view.seat] <= 0);\n      }\n    } else if (color) {\n      if (view.pending !== null) tile('picked','color_' + view.pending,576,278,BOARD.symbols[view.pending]);\n      label('reserve',t('deck_left',{n:view.remaining}),25,276,17,'#bce0c9');\n      if (view.final && !over) label('final',t('final_round'),264,276,16,'#ffd58e');\n      view.rows.forEach((row,i) => {\n        const y = 337+i*59;\n        label('row_' + i,t('row_label',{n:i+1}),26,y-11,16);\n        if (row === null) return;\n        cards(row,'row_card_'+i,y,card => ({type:'color_'+card,text:BOARD.symbols[card]}),230,62);\n        const option = active && view.choices.find(move => move.place === i || move.take === i);\n        if (option) control('row_action_' + i,t('place' in option ? 'placeCard':'takeRow',{number:i+1}),option);\n      });\n      if (active && view.choices.some(move => move.draw)) control('draw',t('drawCard'),{draw:true});\n    } else if (property) {\n      label('lot_heading',t(view.phase === 0 ? 'property_sale' : 'property_checks'),25,286,20,'#ffe0a3');\n      cards(view.market,'market',354,card=>({text:String(card)}));\n      if (view.hand.length) {\n        label('own_heading',t('own_cards'),25,417,19,'#ffe0a3');\n        cards(view.hand,'own',476,card=>({text:String(card)}));\n      }\n      if (view.phase === 0) {\n        numericBid(Math.max(...view.offers)+1,view.coins[view.seat]);\n        if (active) control('pass',t('pass'),{pass:true});\n      } else if (active) view.hand.forEach((card,i) =>\n        cardTarget('sell_'+card,64+i%9*60,476+Math.floor(i/9)*58,t('sell',{number:card}),{sell:card}));\n    } else if (society) {\n      if (view.faux) label('discard_label',t('discard_luxury'),25,276,18,'#ffe0a3');\n      else {\n        const luxury = view.card <= 10 ? String(view.card) : ['×2','×2','×2','÷2','−5','×'][view.card-11];\n        tile('lot','lot_card',319,341,luxury ?? '·');\n        label('high',t('offer_amount',{n:view.high}),25,281,18,'#ffe0a3');\n      }\n      const show = view.faux ? view.owned[view.seat].filter(card => card >= 1 && card <= 10) : view.hand;\n      show.forEach((card,i) => {\n        const index = BOARD.notes.indexOf(card);\n        const x = 43 + i*53, y = 477;\n        const id = view.faux ? 'discard_' + card : 'note_' + index;\n        tile('held_' + i,'note',x,y,String(card),!!(selection & (1<<index)) && !view.faux);\n        if (active) cardTarget(id,x,y,t(view.faux ? 'discard_card' : 'choose_note',{n:card}),\n          view.faux ? {discard:card} : null,46);\n      });\n      if (active && !view.faux) {\n        const sum = bits => BOARD.notes.reduce((total,n,i)=>bits & (1<<i) ? total+n : total,0);\n        const total = view.bid + sum(selection);\n        const available = view.hand.reduce((mask,n)=>mask | 1<<BOARD.notes.indexOf(n),0);\n        let best = null;\n        for (let bits = available; bits; bits = (bits-1)&available) {\n          const offer = view.bid + sum(bits);\n          if (offer > view.high && (best === null || offer < best.offer)) best = {bits,offer};\n        }\n        control('submit_notes',t('bid',{number:total}),{bid:selection},total <= view.high);\n        if (best !== null) control('minimum_bid',t('minimum_bid',{n:best.offer}),{bid:best.bits});\n        control('pass',t('pass'),{pass:true});\n      }\n    } else if (cargo) {\n      const format = card => ({type:'color_'+Math.floor(card/7),text:card === 35 ? '10' : String(Math.min(5,card%7))});\n      label('day',t('day',{n:view.day+1}),25,238,18,'#ffe0a3');\n      label('reserve',t('deck_left',{n:view.remaining}),194,238,16,'#bce0c9');\n      cards(view.lot,'lot',319,format);\n      view.ships.forEach((ship,i) => {\n        const y = 390+i*39;\n        label('ship_name_'+i,names[i],25,y-10,15);\n        ship.forEach((card,j) => tile('ship_'+i+'_'+j,'small_'+format(card).type,220+j*57,y,format(card).text));\n      });\n      if (view.phase === 0 && active) {\n        if (view.remaining && view.lot.length < view.maxLot) control('draw',t('drawCargo'),{draw:true});\n        if (view.lot.length) control('auction',t('auctionCargo'),{sell:true});\n      } else if (active) {\n        if (view.ships[view.seat].length+view.lot.length<=5) numericBid(view.bid+1,view.cash[view.seat]);\n        control('pass',t('pass'),{pass:true});\n      }\n    } else if (art || books) {\n      const format = card => ({type:'color_'+card%5,text:BOARD.symbols[card%5]+(1+Math.floor(card/5)%3)});\n      label('round',t('day',{n:view.round+1}),25,239,18,'#ffe0a3');\n      if (view.lot >= 0 && view.phase === 2) cards([view.lot],'lot',315,format);\n      view.pop.forEach((n,i) => label('artist_'+i,BOARD.symbols[i]+' '+n+' · '+view.market[i],28+i*120,366,17));\n      const visible = books ? view.display : view.hand;\n      if (visible.length) cards(visible,books ? 'draft' : 'hand',461,format);\n      if (active) for (const option of view.choices) {\n        if (option.card !== undefined) {\n          const i = visible.indexOf(option.card);\n          if (i >= 0) cardTarget('card_'+option.card,64+i*60,461,\n            t(books ? 'pick_book' : 'offer_art',{card:format(option.card).text}),option);\n        } else if (option.bid !== undefined) control('bid_'+option.bid,t('bid',{number:option.bid}),option);\n        else if (option.pass) control('pass',t('pass'),option);\n      }\n    }\n    const move = active ? moves.get(tap) : null;\n    return {scene,local_state:{key,bid,selection},...(move ? {make_move:move} : {})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"activity_turn\": \"{name} to act\", \"bid\": \"Bid {number}\", \"board_draw\": \"Draw\", \"pass\": \"Pass\", \"pick_book\": \"Choose card {card}\", \"server_illegal\": \"Choose a legal move on your turn.\", \"winners\": \"{names} wins\", \"finished\": \"Match finished\", \"your_turn\": \"Your turn\", \"draft_round\": \"Draft · Round {n}/4\", \"lots_left\": \"Auction · {n} lots left\", \"last_draft\": \"{name} took {card} and earned {n} coins\", \"last_bid\": \"{name} bid {n} coins\", \"last_pass\": \"{name} passed\", \"last_sale\": \"{name} bought {card} for {n} coins\", \"last_unsold\": \"{card} went unsold\", \"final_scores\": \"Final scores\", \"tap_book\": \"Tap a book to take it and earn coins.\", \"draft_books\": \"Books on offer\", \"high_bid\": \"High bid · {name}, {n} coins\", \"no_bids\": \"No bids yet\", \"tap_bid\": \"Tap a bid or pass.\", \"only_pass\": \"You can only pass.\", \"score_row\": \"{name} · {n} points\", \"coin_row\": \"{name} · {n} coins\", \"passed_row\": \"{name} · {n} coins · Passed\", \"category_winners\": \"Category winners\", \"category_winner\": \"{symbol} · {name} · {n} points\", \"your_totals\": \"Your library · Value and best letter\", \"category_total\": \"{symbol} · Total {n}, best letter {tie}\"};\n\nconst SYMBOLS = ['◆', '●', '▲', '■', '✦'];\nconst letter = card => String.fromCharCode(65 + Math.floor(card / SYMBOLS.length));\nconst face = card => SYMBOLS[card % SYMBOLS.length] + ' ' + (1 + Math.floor(card / SYMBOLS.length) % 3) + letter(card);\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed || message;\n    const {view} = state;\n    const ended = state.status === 'over' || view.scores !== null;\n    const drafting = view.phase === 1;\n    const active = !ended && !state.replay && state.status === 'ongoing' &&\n      state.acting_for_player_index === view.seat && view.choices.length > 0;\n    const event = message.event?.type === 'tap' ? message.event.id : null;\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name]);\n    const names = Object.fromEntries(state.players.map(player =>\n      [player.player_index, Array.from(player.name).slice(0, 12).join('')]));\n    const scene = {labels: [], pieces: [], controls: []};\n    let move;\n    const label = (id, text, x, y, font_size = 18, color = '#fff7e6') =>\n      scene.labels.push({id, text, x, y, font_size, color});\n    const piece = (id, type, x, y, text, aria_label, choice) => {\n      scene.pieces.push({\n        id, type, board: 'table', position: {x, y}, text, aria_label,\n        actions: choice ? ['tap'] : [],\n      });\n      if (choice && id === event) move = choice;\n    };\n    const card = (id, book, x, y, choice) => {\n      const text = face(book);\n      piece(id, 'book_' + book % SYMBOLS.length, x, y, text,\n        choice ? t('pick_book', {card: text}) : text, choice);\n    };\n\n    const title = ended\n      ? view.winners.length > 1 ? t('board_draw')\n        : view.winners.length ? t('winners', {names: names[view.winners[0]]}) : t('finished')\n      : t(active ? 'your_turn' : 'activity_turn', {name: names[view.seat]});\n    label('status', title, 14, 10, 24, '#ffdf9f');\n    if (!ended) {\n      label('phase', drafting ? t('draft_round', {n: view.round + 1}) : t('lots_left', {n: view.lotsLeft}),\n        14, 43);\n    }\n\n    if (view.lastMove) {\n      const last = view.lastMove;\n      label('feedback', t('last_' + last.kind, {\n        name: names[last.seat], card: last.card === undefined ? '' : face(last.card), n: last.coins,\n      }), 14, 71, 16, '#ccecdf');\n    }\n\n    if (ended) {\n      label('prompt', t('final_scores'), 14, 108, 19, '#ffdf9f');\n    } else if (drafting) {\n      label('prompt', t(active ? 'tap_book' : 'draft_books'), 14, 108, 18);\n      view.display.forEach((book, i) => card('card_' + book, book, 47 + 81 * i, 173,\n        active ? view.choices.find(option => option.card === book) : null));\n    } else {\n      label('prompt', view.leader >= 0 ? t('high_bid', {name: names[view.leader], n: view.bid}) : t('no_bids'),\n        14, 108);\n      card('lot', view.lot, 370, 135);\n      if (active) {\n        const bids = view.choices.filter(option => option.bid !== undefined);\n        label('bid_hint', t(bids.length ? 'tap_bid' : 'only_pass'), 14, 149, 16);\n        bids.forEach((choice, i) => piece('bid_' + choice.bid, 'bid', 47 + 81 * (i % 5),\n          203 + 49 * Math.floor(i / 5), String(choice.bid), t('bid', {number: choice.bid}), choice));\n        const pass = view.choices.find(option => option.pass);\n        if (pass) {\n          scene.controls.push({id: 'pass', kind: 'button', label: t('pass')});\n          if (event === 'pass') move = pass;\n        }\n      }\n    }\n\n    const rowsY = ended ? 145 : drafting ? 222 : 286;\n    for (const [index, player] of state.players.entries()) {\n      const seat = player.player_index;\n      const name = names[seat];\n      const current = !ended && view.seat === seat;\n      const line = ended && view.scores\n        ? t('score_row', {name, n: view.scores[seat]})\n        : t(!drafting && view.passed[seat] ? 'passed_row' : 'coin_row', {name, n: view.cash[seat]});\n      label('seat_' + seat, line, 14, rowsY + 24 * index, 17, current ? '#ffdf9f' : '#fff7e6');\n    }\n\n    const collectionY = rowsY + 24 * state.players.length + 10;\n    if (ended && view.scores) {\n      label('collection', t('category_winners'), 14, collectionY, 18);\n      view.categoryWinners.forEach((seat, group) =>\n        label('category_' + group, t('category_winner', {\n          symbol: SYMBOLS[group], name: seat < 0 ? '–' : names[seat], n: seat < 0 ? 0 : view.market[group],\n        }), 14, collectionY + 28 + 23 * group, 16));\n    } else if (view.collection) {\n      label('collection', t('your_totals'), 14, collectionY, 18);\n      view.collection.totals.forEach((total, group) => {\n        const tie = total ? letter(view.collection.earliest[group]) : '–';\n        piece('total_' + group, 'book_' + group, 47 + 81 * group, collectionY + 54,\n          SYMBOLS[group] + ' ' + total + tie, t('category_total', {symbol: SYMBOLS[group], n: total, tie}));\n      });\n    }\n    return {scene, local_state: {}, ...(move ? {make_move: move} : {})};\n  },\n};\n",
+    "version": 1,
+    "viewport": {
+      "width": 420,
+      "height": 470
+    }
   }
 }

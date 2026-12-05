@@ -48,7 +48,7 @@ SYMBOLS = ("◆", "●", "▲", "■", "✦", "⬟", "✚", "+2", "★")
 
 
 def rebuild(package, mode, reducer):
-    height = {"thanks": 658, "colors": 640, "property": 574, "society": 542, "cargo": 694, "art": 530, "biblios": 530}[mode]
+    height = {"thanks": 658, "colors": 640, "property": 574, "society": 542, "cargo": 694, "art": 530}[mode]
     english = package["declarative_ui"]["strings"]
     for i, locale in enumerate(LOCALES):
         strings = english if i == 0 else package["translations"][locale]["client_strings"]
@@ -135,6 +135,13 @@ def rebuild_high_society(package):
     }
 
 
+def rebuild_biblios(package):
+    presentation = package["declarative_ui"]
+    strings = json.dumps(presentation["strings"], ensure_ascii=False)
+    reducer = (PACKAGES / "biblios_ui.js").read_text(encoding="utf-8")
+    presentation["ui_code"] = f"const WORDS = {strings};\n\n{reducer}"
+
+
 def rebuild_no_thanks(package):
     source = PACKAGES / "no_thanks"
     localized = json.loads((source / "strings.json").read_text(encoding="utf-8"))
@@ -206,6 +213,8 @@ if __name__ == "__main__":
         package = json.loads(path.read_text(encoding="utf-8"))
         if GAMES[kind] == "art":
             rebuild_modern_art(package)
+        elif GAMES[kind] == "biblios":
+            rebuild_biblios(package)
         elif GAMES[kind] == "society":
             rebuild_high_society(package)
         elif GAMES[kind] == "thanks":

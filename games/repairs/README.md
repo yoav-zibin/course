@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Biblios v2
+
+Export [pinned v1](https://buildplay.fun/games/3ee92652-d233-4309-9c14-022e5b24efe8/versions/1)
+as `server.js`, `ui.js` from `declarative_ui.ui_code`, and
+`presentation.json` from the remaining presentation fields. Export
+`translations.json` without synthesized English, `rules.txt` from
+`game_logic_rules`, and `ui-instructions.txt` from `game_ui_rules`.
+Take `unit-tests.json` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/696fb339/games/declarative/biblios.json).
+Use sorted two-space UTF-8 JSON with LF line endings and one final newline.
+Apply [the repair](biblios-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the embedded reducer in the [authoring package](../declarative/biblios.json)
+with `python3 tools/build_archived_auction_games.py biblios`.
+
+The 2–4-player BuildPlay variant keeps four public draft rounds and four
+coin auctions with fixed category values. Bids continue until a single
+bidder remains, with passes lasting through the lot. The earliest letter
+breaks equal category totals. The board shows draft progress, legal book
+and bid actions, public auction feedback, private library totals, and final
+category awards. [IELLO rules](https://playheavenlygames.com/wp-content/uploads/2023/05/ed90b-biblios_rules.pdf)
+
 ### Daifugo v2
 
 Export [pinned v1](https://buildplay.fun/games/dbd12ef7-d087-46e8-948a-c3ca657cb0de/versions/1)
