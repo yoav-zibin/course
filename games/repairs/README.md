@@ -3,6 +3,26 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Fallout: The Board Game v2
+
+Export [pinned v1](https://buildplay.fun/games/e42f17cd-38c6-4322-bcf3-b6eccefa8c5b/versions/1)
+as `server.js` from `server_code` and `ui.js` from `declarative_ui.ui_code`.
+Take `presentation.json` (without `ui_code`), `translations.json`,
+`unit-tests.json`, and `all-state-public.json` from the corresponding fields
+in the [v1 authoring package](https://github.com/yoav-zibin/course/blob/432d118c9abbd5327fb9add6a8fc20db7358bc12/games/declarative/fallout_the_board_game.json).
+Use two-space UTF-8 JSON in source key order and end each file with one LF.
+Preserve embedded line endings in the JavaScript. Apply
+[the repair](fallout-the-board-game-v1.patch) with `patch -p1 --fuzz=0`.
+
+BuildPlay's two- or three-player cooperative variant uses one action per
+player and shared progress, health, and shields. The board names the active
+player, describes the actions, reports the latest action and retaliation,
+and distinguishes goal completion, health loss, and the round limit.
+Health bottoms out at zero, and pass-and-play can show the shared board
+between turns.
+[Fantasy Flight base rules](https://images-cdn.fantasyflightgames.com/filer_public/76/1a/761a5a45-2e93-47bb-be7b-2ea61e6469a3/zx02_rules_reference.pdf) ·
+[Atomic Bonds cooperative rules](https://images-cdn.fantasyflightgames.com/filer_public/8c/a1/8ca189ab-e871-4af6-b744-0489a3b32ad6/zx05_cooperative_card_pack_rules.pdf)
+
 ### Dominion: Nocturne v2
 
 Export [pinned v1](https://buildplay.fun/games/8320da1f-b123-48bb-adf7-4ce34b3ba720/versions/1).
