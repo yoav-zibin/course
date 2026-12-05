@@ -16,6 +16,11 @@ TEXT={
 
 
 def rebuild(package,mode,source):
+    if mode == "mafia":
+        spec = package["declarative_ui"]
+        reducer = (PACKAGES / "mafia_ui.js").read_text(encoding="utf-8")
+        spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False)};\n\n" + reducer
+        return
     if mode == "spyfall":
         rebuild_spyfall(package)
         return

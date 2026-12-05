@@ -12318,3 +12318,23 @@ sealed-bid lots, two to four players, 12 starting coins, bids from zero to
 four, and earliest-bidder tiebreak. The boxed game uses a track and open
 bidding, and both versions score cash plus painting value.
 [Parker Brothers rules](https://www.gamecatalog.org/rules/ParkerBros_Masterpiece_c1970_qu.pdf)
+
+### Mafia v2
+
+Export [pinned v1](https://buildplay.fun/games/d17d70f4-afa1-413e-aeef-6c79b02da294/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without synthesized English. Export `game_logic_rules`, `game_ui_rules`
+and `tutorial_text` as `rules.txt`, `ui-instructions.txt` and `tutorial.txt`.
+Use sorted two-space UTF-8 JSON, LF endings and a final newline. Apply
+[the repair](mafia-v1.patch) with `patch -p1 --fuzz=0`. Rebuild the authored
+reducer with `python3 tools/build_archived_roles.py mafia`.
+
+BuildPlay uses one Mafia, one Detective and two Villagers. Every living player
+takes a private night turn, including a ready action for Villagers. Day votes
+eliminate the unique plurality leader and tied leaders survive. The Mafia wins
+at parity. The compact board names the active player, labels legal actions,
+shows the public vote and dawn results, and reveals the roles at the end.
+[Dimma Davidoff's original Mafia rules](https://gusandco.net/wp-content/uploads/2021/04/The-Original-Mafia-Rules-1.pdf)
+document the core day and night structure. [Cornell's Mafia activity](https://scl.cornell.edu/sub/sites/scl/files/downloads/basic_page/Group%20Teambuilding%20Games%20and%20Initiatives%20.pdf#page=43)
+documents the Detective role. The [UC Berkeley experimental rules](https://escholarship.org/content/qt77s0r5cd/qt77s0r5cd.pdf#page=67)
+use parity.

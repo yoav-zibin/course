@@ -9,8 +9,8 @@
   "allows_leave_mid_match": false,
   "all_state_public": false,
   "alternative_names": [],
-  "rules": "Roles are dealt in secret: one Mafia, one Detective and two Villagers. Each night the Mafia secretly chooses a victim, then the Detective secretly investigates one player and learns whether they are the Mafia. The victim is announced at dawn and leaves the game. Each day the living players vote in turn to eliminate one suspect; a unique plurality is eliminated and their role is revealed, while a tie eliminates nobody. The village wins by voting the Mafia out; the Mafia wins by surviving until they are at least half of the living players. Eliminated players watch but no longer act. During a private night, every living player acts once. Mafia and Detective submit their own secret choices. Villagers mark themselves ready.",
-  "ui_instructions": "At night or by day, click the name of your target. Your role, and the detective's investigation results, appear only in your own view.",
+  "rules": "Four players receive secret roles: one Mafia, one Detective and two Villagers. At night, living players take one private turn each. The Mafia picks another living player to eliminate, the Detective checks another living player for Mafia, and Villagers mark themselves ready. At dawn the victim is announced and leaves play. During the day, living players take turns voting for another living player. The player with the most votes is eliminated and their role is revealed. A tie for most votes eliminates nobody. The village wins if it votes out the Mafia. The Mafia wins once it makes up at least half of the living players. Eliminated players watch the rest of the game.",
+  "ui_instructions": "Check your private role above the player list. On your turn, tap a highlighted player or use Ready for morning if you are a Villager at night. The arrow marks the current player. Night choices stay private, and investigation results appear beside player names only for the Detective. Day votes are public. The table shows the result of the latest vote and the last dawn. All roles are revealed at the end.",
   "unit_tests": {
     "cases": [
       {
@@ -1247,7 +1247,7 @@
   },
   "tutorial": {
     "html": "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><h1>How to play</h1><p>Detectives: share what you know with care. Mafia: vote like an innocent.</p>",
-    "text": "Roles are dealt in secret: one Mafia, one Detective and two Villagers. Each night the Mafia secretly chooses a victim, then the Detective secretly investigates one player and learns whether they are the Mafia. The victim is announced at dawn and leaves the game. Each day the living players vote in turn to eliminate one suspect; a unique plurality is eliminated and their role is revealed, while a tie eliminates nobody. The village wins by voting the Mafia out; the Mafia wins by surviving until they are at least half of the living players. Eliminated players watch but no longer act."
+    "text": "Four players receive secret roles: one Mafia, one Detective and two Villagers. At night, living players take one private turn each. The Mafia picks another living player to eliminate, the Detective checks another living player for Mafia, and Villagers mark themselves ready. At dawn the victim is announced and leaves play. During the day, living players take turns voting for another living player. The player with the most votes is eliminated and their role is revealed. A tie for most votes eliminates nobody. The village wins if it votes out the Mafia. The Mafia wins once it makes up at least half of the living players. Eliminated players watch the rest of the game."
   },
   "images": [
     {
@@ -1272,8 +1272,8 @@
     "ar": {
       "display_name": "المافيا",
       "short_description": "المافيا: قرية من أربعة لاعبين فيها مافيا واحد ومحقق وقرويان. قتل ليلي وتحقيقات سرية وتصويت يومي.",
-      "game_logic_rules": "تُوزع الأدوار سرًا: مافيا واحد ومحقق وقرويان. كل ليلة يختار المافيا سرًا ضحية، ثم يحقق المحقق سرًا مع لاعب ويعرف ما إذا كان هو المافيا. تُعلن الضحية عند الفجر وتغادر اللعبة. وكل يوم يصوت الأحياء بالتناوب لإقصاء مشتبه فيه؛ يُقصى صاحب الأغلبية الوحيدة ويُكشف دوره، بينما لا يُقصي التعادل أحدًا. تفوز القرية بإخراج المافيا بالتصويت؛ ويفوز المافيا بالبقاء حتى يصبح نصف الأحياء على الأقل. المقصيون يشاهدون ولا يتصرفون بعد.",
-      "game_ui_rules": "في الليل أو النهار، انقر اسم هدفك. دورك ونتائج تحقيقات المحقق تظهر في مشهدك الخاص فقط.",
+      "game_logic_rules": "يتلقى أربعة لاعبين أدوارًا سرية: عضو مافيا ومحقق وقرويان. ليلًا يأخذ كل لاعب حي دورًا سريًا واحدًا. تختار المافيا لاعبًا حيًا آخر لإقصائه، ويكشف المحقق ما إذا كان لاعب حي آخر من المافيا، ويعلن القرويون استعدادهم. عند الفجر تُعلن الضحية وتخرج من اللعب. نهارًا يصوّت الأحياء بالتناوب ضد لاعب حي آخر. يُقصى صاحب أعلى عدد من الأصوات ويُكشف دوره. إذا تعادل المتصدرون فلا يُقصى أحد. تفوز القرية إذا أقصت المافيا بالتصويت. وتفوز المافيا عندما تصبح نصف الأحياء على الأقل. يكتفي المقصيون بمشاهدة باقي المباراة.",
+      "game_ui_rules": "تحقق من دورك السري أعلى قائمة اللاعبين. في دورك، اضغط على لاعب مميز أو أعلن استعدادك للصباح إذا كنت قرويًا في الليل. يشير السهم إلى اللاعب الحالي. تبقى اختيارات الليل سرية وتظهر نتائج التحقيق بجانب الأسماء للمحقق فقط. أصوات النهار علنية. تعرض اللوحة نتيجة آخر تصويت وآخر فجر. تُكشف كل الأدوار في النهاية.",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "أيها المحققون: شاركوا ما تعرفون بحذر. أيها المافيا: صوّتوا كالأبرياء.",
         "How to play": "كيفية اللعب"
@@ -1304,14 +1304,38 @@
         "name_mafia": "المافيا",
         "name_detective": "المحقق",
         "name_villager": "قروي",
-        "night_ready": "جاهز للصباح"
+        "night_ready": "جاهز للصباح",
+        "player_number": "اللاعب {n}",
+        "mafia_victory": "فازت المافيا",
+        "village_victory": "فازت القرية",
+        "parity": "أصبحت المافيا نصف اللاعبين الأحياء.",
+        "mafia_out": "أقصت القرية المافيا بالتصويت.",
+        "match_ended": "انتهت المباراة",
+        "waiting_start": "في انتظار البدء",
+        "night_heading": "الليل",
+        "day_heading": "التصويت النهاري",
+        "ready_prompt": "أعلن استعدادك للفجر.",
+        "vote_prompt": "اضغط على لاعب مميز للتصويت له.",
+        "investigate_prompt": "اضغط على لاعب مميز للتحقيق معه.",
+        "target_prompt": "اضغط على لاعب مميز لإقصائه عند الفجر.",
+        "your_role": "دورك · {role}",
+        "your_role_out": "دورك · {role} · تشاهد الآن",
+        "eliminated": "خارج اللعبة",
+        "vote": "صوّت",
+        "investigate": "حقّق",
+        "target": "استهدف",
+        "vote_name": "صوّت ضد {name}",
+        "investigate_name": "حقّق مع {name}",
+        "target_name": "استهدف {name}",
+        "vote_count": "الأصوات · {n}",
+        "last_vote": "صوّت {name} ضد {target}"
       }
     },
     "de": {
       "display_name": "Mafia",
       "short_description": "Mafia: Ein Dorf mit vier Spielern: eine Mafia, ein Detektiv und zwei Dorfbewohner. Nächtliche Morde, geheime Ermittlungen und eine tägliche Abstimmung.",
-      "game_logic_rules": "Die Rollen werden geheim verteilt: eine Mafia, ein Detektiv und zwei Dorfbewohner. Jede Nacht wählt die Mafia heimlich ein Opfer, dann untersucht der Detektiv heimlich einen Spieler und erfährt, ob er die Mafia ist. Das Opfer wird bei Morgengrauen verkündet und scheidet aus. Jeden Tag stimmen die lebenden Spieler reihum ab, einen Verdächtigen zu eliminieren; eine eindeutige Mehrheit wird eliminiert und ihre Rolle offenbart, während ein Gleichstand niemanden eliminiert. Das Dorf gewinnt, indem es die Mafia herauswählt; die Mafia gewinnt, wenn sie überlebt, bis sie mindestens die Hälfte der lebenden Spieler stellt. Eliminierte schauen zu, handeln aber nicht mehr.",
-      "game_ui_rules": "Klicke nachts oder tagsüber auf den Namen deines Ziels. Deine Rolle und die Ergebnisse des Detektivs erscheinen nur in deiner eigenen Ansicht.",
+      "game_logic_rules": "Vier Spieler erhalten geheime Rollen: ein Mafiamitglied, ein Detektiv und zwei Dorfbewohner. Nachts ist jeder lebende Spieler einmal geheim am Zug. Die Mafia wählt einen anderen lebenden Spieler zum Ausschluss, der Detektiv überprüft einen anderen lebenden Spieler auf Mafia-Zugehörigkeit und Dorfbewohner melden sich bereit. Bei Tagesanbruch wird das Opfer bekannt gegeben und scheidet aus. Tagsüber stimmen die Lebenden reihum gegen einen anderen lebenden Spieler. Wer die meisten Stimmen erhält, scheidet aus und seine Rolle wird aufgedeckt. Bei Gleichstand an der Spitze scheidet niemand aus. Das Dorf gewinnt, wenn es die Mafia abwählt. Die Mafia gewinnt, sobald sie mindestens die Hälfte der Lebenden stellt. Ausgeschiedene schauen bis zum Ende zu.",
+      "game_ui_rules": "Deine geheime Rolle steht über der Spielerliste. Tippe in deinem Zug auf einen markierten Spieler oder melde dich nachts als Dorfbewohner bereit. Der Pfeil zeigt, wer dran ist. Nachtaktionen bleiben geheim. Ermittlungsergebnisse stehen nur beim Detektiv neben den Namen. Tagesstimmen sind öffentlich. Die Tafel zeigt das letzte Abstimmungsergebnis und den letzten Tagesanbruch. Am Ende werden alle Rollen aufgedeckt.",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "Detektive: Teilt euer Wissen mit Bedacht. Mafia: Stimmt ab wie ein Unschuldiger.",
         "How to play": "So wird gespielt"
@@ -1342,14 +1366,38 @@
         "name_mafia": "Mafia",
         "name_detective": "Detektiv",
         "name_villager": "Dorfbewohner",
-        "night_ready": "Bereit für den Morgen"
+        "night_ready": "Bereit für den Morgen",
+        "player_number": "Spieler {n}",
+        "mafia_victory": "Die Mafia gewinnt",
+        "village_victory": "Das Dorf gewinnt",
+        "parity": "Die Mafia stellt die Hälfte der lebenden Spieler.",
+        "mafia_out": "Das Dorf hat die Mafia abgewählt.",
+        "match_ended": "Partie beendet",
+        "waiting_start": "Warten auf den Start",
+        "night_heading": "Nacht",
+        "day_heading": "Abstimmung",
+        "ready_prompt": "Melde dich bereit für den Morgen.",
+        "vote_prompt": "Tippe zum Abstimmen auf einen markierten Spieler.",
+        "investigate_prompt": "Tippe auf einen markierten Spieler, um ihn zu überprüfen.",
+        "target_prompt": "Wähle einen markierten Spieler, der bei Tagesanbruch ausscheidet.",
+        "your_role": "Deine Rolle · {role}",
+        "your_role_out": "Deine Rolle · {role} · Du schaust jetzt zu",
+        "eliminated": "Ausgeschieden",
+        "vote": "Abstimmen",
+        "investigate": "Überprüfen",
+        "target": "Anvisieren",
+        "vote_name": "Gegen {name} stimmen",
+        "investigate_name": "{name} überprüfen",
+        "target_name": "{name} anvisieren",
+        "vote_count": "Stimmen · {n}",
+        "last_vote": "{name} stimmte gegen {target}"
       }
     },
     "es": {
       "display_name": "Mafia",
       "short_description": "Mafia: un pueblo de cuatro jugadores con una mafia, un detective y dos aldeanos. Muertes nocturnas, investigaciones secretas y una votación diaria.",
-      "game_logic_rules": "Los roles se reparten en secreto: una Mafia, un Detective y dos Aldeanos. Cada noche la Mafia elige en secreto una víctima, y luego el Detective investiga en secreto a un jugador y sabe si es la Mafia. La víctima se anuncia al amanecer y deja la partida. Cada día los jugadores vivos votan por turnos eliminar a un sospechoso; la pluralidad única es eliminada y se revela su rol, mientras que un empate no elimina a nadie. El pueblo gana votando fuera a la Mafia; la Mafia gana sobreviviendo hasta ser al menos la mitad de los jugadores vivos. Los eliminados miran, pero ya no actúan.",
-      "game_ui_rules": "De noche o de día, haz clic en el nombre de tu objetivo. Tu rol, y los resultados del detective, aparecen solo en tu vista.",
+      "game_logic_rules": "Cuatro jugadores reciben roles secretos: un miembro de la Mafia, un Detective y dos Aldeanos. De noche, cada jugador vivo tiene un turno privado. La Mafia elige a otro jugador vivo para eliminarlo, el Detective averigua si otro jugador vivo es de la Mafia y los Aldeanos indican que están listos. Al amanecer se anuncia a la víctima, que queda fuera. De día, los jugadores vivos votan por turnos contra otro jugador vivo. Quien recibe más votos queda eliminado y se revela su rol. Si hay empate en el primer puesto, nadie queda eliminado. El pueblo gana si elimina a la Mafia por votación. La Mafia gana cuando representa al menos la mitad de los jugadores vivos. Los eliminados observan el resto de la partida.",
+      "game_ui_rules": "Consulta tu rol privado encima de la lista. En tu turno, toca a un jugador resaltado o indica que estás listo si eres Aldeano de noche. La flecha marca el turno actual. Las decisiones nocturnas son privadas y solo el Detective ve los resultados de investigación junto a los nombres. Los votos diurnos son públicos. El tablero muestra el último resultado de la votación y lo ocurrido al amanecer. Al final se revelan todos los roles.",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "Detectives: compartid lo que sabéis con cuidado. Mafia: votad como inocentes.",
         "How to play": "Cómo jugar"
@@ -1380,14 +1428,38 @@
         "name_mafia": "Mafia",
         "name_detective": "Detective",
         "name_villager": "Aldeano",
-        "night_ready": "Listo para la mañana"
+        "night_ready": "Listo para la mañana",
+        "player_number": "Jugador {n}",
+        "mafia_victory": "Gana la Mafia",
+        "village_victory": "Gana el pueblo",
+        "parity": "La Mafia alcanzó la mitad de los jugadores vivos.",
+        "mafia_out": "El pueblo eliminó a la Mafia en la votación.",
+        "match_ended": "Partida terminada",
+        "waiting_start": "Esperando el inicio",
+        "night_heading": "Noche",
+        "day_heading": "Votación diurna",
+        "ready_prompt": "Indica que estás listo para el amanecer.",
+        "vote_prompt": "Toca a un jugador resaltado para votar.",
+        "investigate_prompt": "Toca a un jugador resaltado para investigarlo.",
+        "target_prompt": "Toca a un jugador resaltado para eliminarlo al amanecer.",
+        "your_role": "Tu rol · {role}",
+        "your_role_out": "Tu rol · {role} · Ahora observas",
+        "eliminated": "Fuera",
+        "vote": "Votar",
+        "investigate": "Investigar",
+        "target": "Elegir",
+        "vote_name": "Votar contra {name}",
+        "investigate_name": "Investigar a {name}",
+        "target_name": "Elegir a {name}",
+        "vote_count": "Votos · {n}",
+        "last_vote": "{name} votó contra {target}"
       }
     },
     "fr": {
       "display_name": "Mafia",
       "short_description": "Mafia : un village de quatre joueurs avec une mafia, un détective et deux villageois. Meurtres nocturnes, enquêtes secrètes et un vote quotidien.",
-      "game_logic_rules": "Les rôles sont distribués en secret : une Mafia, un Détective et deux Villageois. Chaque nuit, la Mafia choisit secrètement une victime, puis le Détective enquête secrètement sur un joueur et apprend s'il est la Mafia. La victime est annoncée à l'aube et quitte la partie. Chaque jour, les joueurs vivants votent à tour de rôle pour éliminer un suspect ; la pluralité unique est éliminée et son rôle est révélé, tandis qu'une égalité n'élimine personne. Le village gagne en votant la Mafia dehors ; la Mafia gagne en survivant jusqu'à former au moins la moitié des joueurs vivants. Les éliminés regardent mais n'agissent plus.",
-      "game_ui_rules": "De nuit ou de jour, cliquez le nom de votre cible. Votre rôle, et les résultats du détective, n'apparaissent que dans votre vue.",
+      "game_logic_rules": "Quatre joueurs reçoivent des rôles secrets : un membre de la Mafia, un Détective et deux Villageois. La nuit, chaque joueur en vie joue une fois en privé. La Mafia choisit un autre joueur en vie à éliminer, le Détective vérifie si un autre joueur en vie fait partie de la Mafia et les Villageois indiquent qu’ils sont prêts. À l’aube, la victime est annoncée et quitte la partie. Le jour, les joueurs en vie votent à tour de rôle contre un autre joueur en vie. Celui qui reçoit le plus de voix est éliminé et son rôle est révélé. En cas d’égalité en tête, personne n’est éliminé. Le village gagne s’il élimine la Mafia par un vote. La Mafia gagne dès qu’elle représente au moins la moitié des joueurs en vie. Les éliminés observent la suite de la partie.",
+      "game_ui_rules": "Votre rôle secret figure au-dessus de la liste. À votre tour, touchez un joueur en surbrillance ou indiquez que vous êtes prêt si vous êtes Villageois la nuit. La flèche indique à qui de jouer. Les choix de nuit restent secrets. Seul le Détective voit le résultat des enquêtes à côté des noms. Les votes de jour sont publics. Le tableau affiche les résultats du dernier vote et de la dernière aube. Tous les rôles sont révélés à la fin.",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "Détectives : partagez vos connaissances avec prudence. Mafia : votez comme un innocent.",
         "How to play": "Comment jouer"
@@ -1418,14 +1490,38 @@
         "name_mafia": "Mafia",
         "name_detective": "Détective",
         "name_villager": "Villageois",
-        "night_ready": "Prêt pour le matin"
+        "night_ready": "Prêt pour le matin",
+        "player_number": "Joueur {n}",
+        "mafia_victory": "La Mafia gagne",
+        "village_victory": "Le village gagne",
+        "parity": "La Mafia représente la moitié des joueurs en vie.",
+        "mafia_out": "Le village a éliminé la Mafia par un vote.",
+        "match_ended": "Partie terminée",
+        "waiting_start": "En attente du début",
+        "night_heading": "Nuit",
+        "day_heading": "Vote du jour",
+        "ready_prompt": "Indiquez que vous êtes prêt pour l’aube.",
+        "vote_prompt": "Touchez un joueur en surbrillance pour voter.",
+        "investigate_prompt": "Touchez un joueur en surbrillance pour enquêter.",
+        "target_prompt": "Touchez un joueur en surbrillance pour l’éliminer à l’aube.",
+        "your_role": "Votre rôle · {role}",
+        "your_role_out": "Votre rôle · {role} · Vous observez",
+        "eliminated": "Éliminé",
+        "vote": "Voter",
+        "investigate": "Enquêter",
+        "target": "Viser",
+        "vote_name": "Voter contre {name}",
+        "investigate_name": "Enquêter sur {name}",
+        "target_name": "Viser {name}",
+        "vote_count": "Voix · {n}",
+        "last_vote": "{name} a voté contre {target}"
       }
     },
     "hi": {
       "display_name": "माफिया",
       "short_description": "माफिया: चार खिलाड़ियों का गाँव जिसमें एक माफिया, एक जासूस और दो ग्रामीण हैं। रात में हत्याएँ, गुप्त जाँच और रोज़ का वोट।",
-      "game_logic_rules": "भूमिकाएँ गुप्त रूप से बाँटी जाती हैं: एक माफिया, एक जासूस और दो ग्रामीण। हर रात माफिया गुप्त रूप से एक शिकार चुनता है, फिर जासूस गुप्त रूप से एक खिलाड़ी की जाँच करता है और जानता है कि वह माफिया है या नहीं। शिकार की घोषणा भोर में होती है और वह खेल से बाहर हो जाता है। हर दिन जीवित खिलाड़ी बारी से एक संदिग्ध को खत्म करने के लिए वोट देते हैं; अद्वितीय बहुमत खत्म होता है और उसकी भूमिका प्रकट होती है, जबकि बराबरी पर कोई खत्म नहीं होता। गाँव माफिया को वोट देकर बाहर करके जीतता है; माफिया तब जीतता है जब वह जीवित खिलाड़ियों का कम से कम आधा हो जाए। खत्म हुए खिलाड़ी देखते हैं पर अब कार्य नहीं करते।",
-      "game_ui_rules": "रात में या दिन में, अपने लक्ष्य के नाम पर क्लिक करें। आपकी भूमिका और जासूस की जाँच के परिणाम केवल आपकी अपनी दृश्य में दिखते हैं।",
+      "game_logic_rules": "चार खिलाड़ियों को गुप्त भूमिकाएँ मिलती हैं: एक माफ़िया, एक जासूस और दो ग्रामीण। रात में हर बचे हुए खिलाड़ी की एक निजी बारी होती है। माफ़िया किसी दूसरे बचे हुए खिलाड़ी को बाहर करने के लिए चुनता है। जासूस जाँचता है कि कोई दूसरा बचा हुआ खिलाड़ी माफ़िया है या नहीं। ग्रामीण तैयार होने का संकेत देते हैं। सुबह शिकार की घोषणा होती है और वह खेल से बाहर हो जाता है। दिन में बचे हुए खिलाड़ी बारी-बारी से किसी दूसरे बचे हुए खिलाड़ी के खिलाफ़ वोट देते हैं। सबसे ज़्यादा वोट पाने वाला खिलाड़ी बाहर होता है और उसकी भूमिका खुलती है। सबसे ज़्यादा वोटों में बराबरी हो तो कोई बाहर नहीं होता। माफ़िया को वोट से बाहर करने पर गाँव जीतता है। बचे हुए खिलाड़ियों में कम से कम आधे माफ़िया हों तो माफ़िया जीतता है। बाहर हुए खिलाड़ी बाकी खेल देखते हैं।",
+      "game_ui_rules": "खिलाड़ियों की सूची के ऊपर अपनी गुप्त भूमिका देखें। अपनी बारी पर किसी चिह्नित खिलाड़ी को टैप करें। अगर आप ग्रामीण हैं और रात है, तो सुबह के लिए तैयार होने का संकेत दें। तीर बताता है कि किसकी बारी है। रात के चुनाव गुप्त रहते हैं और खिलाड़ियों के नाम के पास जाँच के नतीजे सिर्फ़ जासूस को दिखते हैं। दिन के वोट सार्वजनिक हैं। बोर्ड पर पिछले मतदान और पिछली सुबह का नतीजा दिखता है। अंत में सभी की भूमिकाएँ खुलती हैं।",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "जासूस: जो जानते हैं उसे सोचकर साझा करें। माफिया: निर्दोष की तरह वोट दें।",
         "How to play": "कैसे खेलें"
@@ -1456,14 +1552,38 @@
         "name_mafia": "माफ़िया",
         "name_detective": "जासूस",
         "name_villager": "गाँववाला",
-        "night_ready": "सुबह के लिए तैयार"
+        "night_ready": "सुबह के लिए तैयार",
+        "player_number": "खिलाड़ी {n}",
+        "mafia_victory": "माफ़िया जीता",
+        "village_victory": "गाँव जीता",
+        "parity": "बचे हुए खिलाड़ियों में आधे माफ़िया हैं।",
+        "mafia_out": "गाँव ने वोट से माफ़िया को बाहर किया।",
+        "match_ended": "मैच समाप्त",
+        "waiting_start": "शुरू होने का इंतज़ार",
+        "night_heading": "रात",
+        "day_heading": "दिन का मतदान",
+        "ready_prompt": "बताएँ कि आप सुबह के लिए तैयार हैं।",
+        "vote_prompt": "वोट देने के लिए किसी चिह्नित खिलाड़ी को टैप करें।",
+        "investigate_prompt": "जाँच के लिए किसी चिह्नित खिलाड़ी को टैप करें।",
+        "target_prompt": "सुबह बाहर करने के लिए किसी चिह्नित खिलाड़ी को टैप करें।",
+        "your_role": "आपकी भूमिका · {role}",
+        "your_role_out": "आपकी भूमिका · {role} · अब आप दर्शक हैं",
+        "eliminated": "बाहर",
+        "vote": "वोट दें",
+        "investigate": "जाँचें",
+        "target": "चुनें",
+        "vote_name": "{name} के खिलाफ़ वोट दें",
+        "investigate_name": "{name} की जाँच करें",
+        "target_name": "{name} को चुनें",
+        "vote_count": "वोट · {n}",
+        "last_vote": "{name} ने {target} के खिलाफ़ वोट दिया"
       }
     },
     "pt": {
       "display_name": "Máfia",
       "short_description": "Máfia: uma vila de quatro jogadores com uma máfia, um detetive e dois aldeões. Mortes noturnas, investigações secretas e uma votação diária.",
-      "game_logic_rules": "Os papéis são distribuídos em segredo: uma Máfia, um Detetive e dois Aldeões. A cada noite a Máfia escolhe secretamente uma vítima, depois o Detetive investiga secretamente um jogador e descobre se ele é a Máfia. A vítima é anunciada ao amanhecer e sai do jogo. A cada dia os jogadores vivos votam em turnos para eliminar um suspeito; a pluralidade única é eliminada e seu papel é revelado, enquanto um empate não elimina ninguém. A vila vence votando a Máfia para fora; a Máfia vence sobrevivendo até ser pelo menos metade dos jogadores vivos. Os eliminados assistem, mas não agem mais.",
-      "game_ui_rules": "À noite ou de dia, clique no nome do seu alvo. Seu papel, e os resultados do detetive, aparecem só na sua própria vista.",
+      "game_logic_rules": "Quatro jogadores recebem papéis secretos: um membro da Máfia, um Detetive e dois Aldeões. À noite, cada jogador vivo tem um turno privado. A Máfia escolhe outro jogador vivo para eliminar, o Detetive verifica se outro jogador vivo é da Máfia e os Aldeões sinalizam que estão prontos. Ao amanhecer, a vítima é anunciada e sai da partida. De dia, os jogadores vivos votam em turnos contra outro jogador vivo. Quem recebe mais votos é eliminado e tem seu papel revelado. Se houver empate no maior número de votos, ninguém é eliminado. A vila vence se eliminar a Máfia na votação. A Máfia vence quando representa pelo menos metade dos jogadores vivos. Os eliminados assistem ao restante da partida.",
+      "game_ui_rules": "Confira seu papel secreto acima da lista. No seu turno, toque em um jogador destacado ou sinalize que está pronto se for Aldeão à noite. A seta mostra quem está jogando. As escolhas da noite ficam em segredo. Só o Detetive vê os resultados da investigação ao lado dos nomes. Os votos do dia são públicos. O quadro mostra o resultado da última votação e do último amanhecer. Todos os papéis são revelados no fim.",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "Detetives: compartilhem o que sabem com cuidado. Máfia: vote como um inocente.",
         "How to play": "Como jogar"
@@ -1494,14 +1614,38 @@
         "name_mafia": "Máfia",
         "name_detective": "Detetive",
         "name_villager": "Aldeão",
-        "night_ready": "Pronto para o dia"
+        "night_ready": "Pronto para o dia",
+        "player_number": "Jogador {n}",
+        "mafia_victory": "A Máfia vence",
+        "village_victory": "A vila vence",
+        "parity": "A Máfia chegou à metade dos jogadores vivos.",
+        "mafia_out": "A vila eliminou a Máfia na votação.",
+        "match_ended": "Partida encerrada",
+        "waiting_start": "Aguardando o início",
+        "night_heading": "Noite",
+        "day_heading": "Votação diurna",
+        "ready_prompt": "Avise que você está pronto para o amanhecer.",
+        "vote_prompt": "Toque em um jogador destacado para votar.",
+        "investigate_prompt": "Toque em um jogador destacado para investigar.",
+        "target_prompt": "Toque em um jogador destacado para eliminá-lo ao amanhecer.",
+        "your_role": "Seu papel · {role}",
+        "your_role_out": "Seu papel · {role} · Agora você observa",
+        "eliminated": "Eliminado",
+        "vote": "Votar",
+        "investigate": "Investigar",
+        "target": "Mirar",
+        "vote_name": "Votar contra {name}",
+        "investigate_name": "Investigar {name}",
+        "target_name": "Mirar em {name}",
+        "vote_count": "Votos · {n}",
+        "last_vote": "{name} votou contra {target}"
       }
     },
     "zh": {
       "display_name": "黑手党",
       "short_description": "黑手党：四人村庄，一名黑手党、一名侦探和两名村民。夜里杀人、秘密调查、白天投票。",
-      "game_logic_rules": "身份秘密发放：一名黑手党、一名侦探、两名村民。每晚黑手党秘密选择一名受害者，随后侦探秘密调查一名玩家并得知其是否为黑手党。黎明时公布受害者，其退出游戏。每天存活玩家轮流投票淘汰一名嫌疑人；得票唯一最高者被淘汰并公开身份，平局则无人被淘汰。村庄通过投票淘汰黑手党获胜；黑手党存活到占存活玩家至少一半时获胜。被淘汰的玩家只能旁观，不能行动。",
-      "game_ui_rules": "夜里或白天，点击你目标的名字。你的身份以及侦探的调查结果只会出现在你自己的视图中。",
+      "game_logic_rules": "四名玩家获得秘密身份：一名黑手党、一名侦探和两名村民。夜晚，每位存活玩家依次秘密行动一次。黑手党选择另一名存活玩家作为淘汰目标，侦探调查另一名存活玩家是否为黑手党，村民确认准备就绪。黎明公布受害者，该玩家出局。白天，存活玩家依次投票，投给另一名存活玩家。得票独占第一的玩家出局并公开身份；最高票并列则无人出局。投票淘汰黑手党时，村庄获胜。黑手党达到存活人数的一半时获胜。出局玩家只能观战。",
+      "game_ui_rules": "在玩家名单上方查看你的秘密身份。轮到你时，点按高亮玩家；如果你是村民，夜晚只需确认准备就绪。箭头标记当前行动玩家。夜晚行动保密，只有侦探能在玩家名字旁看到调查结果。白天投票公开。面板显示最近一次投票和上一次黎明的结果。对局结束时公开所有身份。",
       "tutorial_strings": {
         "Detectives: share what you know with care. Mafia: vote like an innocent.": "侦探：谨慎分享你所知道的。黑手党：要像无辜者一样投票。",
         "How to play": "玩法"
@@ -1532,7 +1676,31 @@
         "name_mafia": "黑手党",
         "name_detective": "侦探",
         "name_villager": "村民",
-        "night_ready": "等候天亮"
+        "night_ready": "等候天亮",
+        "player_number": "玩家 {n}",
+        "mafia_victory": "黑手党获胜",
+        "village_victory": "村庄获胜",
+        "parity": "黑手党占了存活玩家的一半。",
+        "mafia_out": "村民投票淘汰了黑手党。",
+        "match_ended": "对局结束",
+        "waiting_start": "等待开始",
+        "night_heading": "夜晚",
+        "day_heading": "白天投票",
+        "ready_prompt": "确认准备好迎接黎明。",
+        "vote_prompt": "点按高亮玩家投票。",
+        "investigate_prompt": "点按高亮玩家进行调查。",
+        "target_prompt": "点按高亮玩家，选择在黎明淘汰对方。",
+        "your_role": "你的身份 · {role}",
+        "your_role_out": "你的身份 · {role} · 正在观战",
+        "eliminated": "已出局",
+        "vote": "投票",
+        "investigate": "调查",
+        "target": "选为目标",
+        "vote_name": "投票淘汰{name}",
+        "investigate_name": "调查{name}",
+        "target_name": "将{name}选为目标",
+        "vote_count": "票数 · {n}",
+        "last_vote": "{name}投票给了{target}"
       }
     }
   },
@@ -1541,8 +1709,9 @@
     "format": "buildplay-ui",
     "version": 1,
     "viewport": {
-      "width": 642,
-      "height": 528
+      "width": 420,
+      "height": 410,
+      "camera_enabled": false
     },
     "boards": [
       {
@@ -1550,94 +1719,39 @@
         "kind": "free",
         "x": 0,
         "y": 0,
-        "width": 642,
-        "height": 528,
-        "color": "#2c3d4d",
-        "line_color": "#5d7890"
-      },
-      {
-        "id": "field",
-        "kind": "zone",
-        "x": 13,
-        "y": 143,
-        "width": 616,
-        "height": 120,
-        "color": "#394f60",
-        "line_color": "#657c8c"
+        "width": 420,
+        "height": 410,
+        "color": "#182533"
       }
     ],
     "piece_types": {
-      "badge": {
-        "shape": "circle",
-        "width": 64,
-        "height": 64,
-        "color": "#a4c7c0",
-        "font_size": 38,
-        "text_color": "#283e43"
-      },
-      "selected": {
-        "shape": "circle",
-        "width": 64,
-        "height": 64,
-        "color": "#edca8a",
-        "font_size": 38,
-        "text_color": "#3c3b41"
-      },
-      "dim": {
-        "shape": "circle",
-        "width": 64,
-        "height": 64,
-        "color": "#74838a",
-        "font_size": 38,
-        "text_color": "#293e43"
-      },
-      "seal": {
-        "shape": "circle",
-        "width": 24,
-        "height": 24,
-        "color": "#e6dfa7",
-        "font_size": 14,
-        "text_color": "#243d43"
-      },
-      "word": {
+      "seat": {
         "shape": "rect",
-        "width": 110,
-        "height": 53,
-        "color": "#ddd2be",
-        "font_size": 15,
-        "text_color": "#253a46"
+        "width": 388,
+        "height": 48,
+        "color": "#26394a",
+        "border_color": "#455969"
       },
-      "word_0": {
+      "eligible": {
         "shape": "rect",
-        "width": 110,
-        "height": 53,
-        "color": "#e5a096",
-        "font_size": 15,
-        "text_color": "#253a46"
+        "width": 388,
+        "height": 48,
+        "color": "#325143",
+        "border_color": "#91b689"
       },
-      "word_1": {
+      "current": {
         "shape": "rect",
-        "width": 110,
-        "height": 53,
-        "color": "#a3c8df",
-        "font_size": 15,
-        "text_color": "#253a46"
+        "width": 388,
+        "height": 48,
+        "color": "#654b2b",
+        "border_color": "#455969"
       },
-      "word_2": {
+      "out": {
         "shape": "rect",
-        "width": 110,
-        "height": 53,
-        "color": "#c7c0aa",
-        "font_size": 15,
-        "text_color": "#253a46"
-      },
-      "word_3": {
-        "shape": "rect",
-        "width": 110,
-        "height": 53,
-        "color": "#8396a4",
-        "font_size": 15,
-        "text_color": "#253a46"
+        "width": 388,
+        "height": 48,
+        "color": "#24303c",
+        "border_color": "#455969"
       }
     },
     "strings": {
@@ -1666,8 +1780,32 @@
       "name_mafia": "Mafia",
       "name_detective": "Detective",
       "name_villager": "Villager",
-      "night_ready": "Ready for morning"
+      "night_ready": "Ready for morning",
+      "player_number": "Player {n}",
+      "mafia_victory": "Mafia wins",
+      "village_victory": "Village wins",
+      "parity": "The Mafia reached half of the living players.",
+      "mafia_out": "The village voted out the Mafia.",
+      "match_ended": "Match ended",
+      "waiting_start": "Waiting to start",
+      "night_heading": "Night",
+      "day_heading": "Day vote",
+      "ready_prompt": "Mark yourself ready for dawn.",
+      "vote_prompt": "Tap a highlighted player to vote.",
+      "investigate_prompt": "Tap a highlighted player to investigate.",
+      "target_prompt": "Tap a highlighted player to eliminate at dawn.",
+      "your_role": "Your role · {role}",
+      "your_role_out": "Your role · {role} · Now watching",
+      "eliminated": "Out",
+      "vote": "Vote",
+      "investigate": "Investigate",
+      "target": "Target",
+      "vote_name": "Vote for {name}",
+      "investigate_name": "Investigate {name}",
+      "target_name": "Target {name}",
+      "vote_count": "Votes · {n}",
+      "last_vote": "{name} voted for {target}"
     },
-    "ui_code": "const BOARD = {\"mode\": \"mafia\"};\nconst WORDS = {\"role_mafia\": \"You are the Mafia. Eliminate the village.\", \"role_detective\": \"You are the Detective. Find the Mafia.\", \"role_villager\": \"You are a Villager. Vote the Mafia out.\", \"night_mafia_turn\": \"Night. Mafia, choose your victim.\", \"night_detective_turn\": \"Night. Detective, choose who to investigate.\", \"day_turn\": \"Day. Vote to eliminate a suspect.\", \"waiting\": \"{name} is playing.\", \"alive_label\": \"Alive: {names}\", \"night_result\": \"In the night, {name} was eliminated.\", \"day_result_eliminated\": \"The village eliminated {name}, who was {role}.\", \"day_result_tie\": \"The vote tied. Nobody was eliminated.\", \"investigation_line\": \"You investigated {name}: {result}\", \"result_mafia\": \"Mafia\", \"result_not_mafia\": \"not Mafia\", \"mafia_wins\": \"The Mafia, {name}, takes the village!\", \"village_wins\": \"The village finds the Mafia, {name}!\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"title\": \"Mafia\", \"board_draw\": \"Draw\", \"night_wait\": \"Night phase\", \"name_mafia\": \"Mafia\", \"name_detective\": \"Detective\", \"name_villager\": \"Villager\", \"night_ready\": \"Ready for morning\"};\n\nconst gameUI = {\n  reduce(message, previous) {\n    const state = message.state_changed || message;\n    const input = message.event;\n    const event = input?.type === 'tap' ? input.id : '';\n    const view = state.view;\n    const mode = BOARD.mode;\n    const code = mode === 'codenames';\n    const mafia = mode === 'mafia';\n    const spy = mode === 'spyfall';\n    const over = state.status === 'over' || view.over;\n    const privateNight=mafia&&view.seat<0;\n    const acting=state.acting_for_player_index;\n    const active = !over && state.status === 'ongoing' && !state.replay &&\n      (privateNight?state.turn_of_player_indices?.includes(acting)&&view.options.length>0:acting===view.seat);\n    const key = state.move_count + ':' + view.seat + ':' + view.phase;\n    let draft = active && key === previous?.key ? previous.draft : '';\n    const field = code ? 'clue_text' : view.phase === 'hint' ? 'hint' : 'guess_location';\n    if (input?.type === 'change' && input.id === field && active) draft=String(input.value).slice(0,code?30:40);\n    const w={...WORDS,...state.strings};\n    const t=(key,args={})=>w[key].replace(/\\{(\\w+)\\}/g,(_,name)=>args[name] ?? '');\n    const names=state.players.map(player=>Array.from(player.name).slice(0,15).join(''));\n    const scene={labels:[],pieces:[],targets:[],controls:[]};\n    const moves=new Map();\n    const label=(id,text,x,y,font_size,color='#f1e9de')=>scene.labels.push({id,text,x,y,font_size,color});\n    const tile=(id,type,x,y,text)=>scene.pieces.push({id,type,board:'main',position:{x,y},text});\n    const target=(id,x,y,aria_label,move,width=100,height=55)=>{\n      scene.targets.push({id,board:'main',position:{x,y},aria_label,color:'#f7d99358',\n        hit_area:{x:-width/2,y:-height/2,width,height}});\n      moves.set(id,move);\n    };\n    const control=(id,label,move,disabled=false)=>{\n      scene.controls.push({id,label,kind:'button',disabled});\n      if (!disabled) moves.set(id,move);\n    };\n    const textbox=(caption,submit)=>{\n      scene.controls.push({id:field,kind:'text',label:t(caption),value:draft});\n      control('submit',t(submit),{[field]:draft.trim()},!draft.trim());\n    };\n    const team=n=>t(n===0?'team_red':'team_blue');\n    const role=(n,sty)=>label('role',n,25,94,17,sty ?? '#f3d38e');\n    const placeNames=()=>names.forEach((name,i)=>{\n      const x=107+i*143,y=202;\n      tile('seat_'+i,mafia && !view.alive[i]?'dim':i===view.seat?'selected':'badge',x,y,String(i+1));\n      label('name_'+i,name,x-53,y+40,15);\n    });\n    label('title',t('title'),25,18,32);\n    let status;\n    if (over) {\n      if (view.draw) status=t('board_draw');\n      else if (code) status=t('won_line',{team:team(view.winner_team)});\n      else if (mafia) status=t(view.mafia_won?'mafia_wins':'village_wins',{name:view.mafia_name});\n      else status=t(view.spy_won?'spy_wins':spy?'group_wins':'resistance_wins',{name:view.spy_name ?? names[view.spy]});\n    } else {\n      if (code) status=active?t(view.phase==='clue'?'clue_turn':'guess_turn'):t('waiting',{name:names[view.seat]});\n      else if (mafia) {\n        if(privateNight)status=t(!active||view.your_role==='villager'?'night_wait':'night_'+view.your_role+'_turn');\n        else status=active?t(view.phase+'_turn'):view.phase.startsWith('night')?t('night_wait'):t('waiting',{name:names[view.seat]});\n      }\n      else if (spy) status=t(active?view.phase+'_turn':'waiting_'+view.phase,{name:names[view.seat]});\n      else status=active?t(view.phase+'_turn'):t('waiting',{name:names[view.seat]});\n    }\n    label('status',status,25,61,17,'#bfdbd6');\n    if (code) {\n      if (view.your_team!=null) role(t('your_team',{team:team(view.your_team)})+' · '+\n        t(view.you_are_spymaster?'role_spymaster':'role_operative'));\n      label('remaining',t('remaining_label',{red:view.remaining[0],blue:view.remaining[1]}),25,126,17);\n      if (view.clue) label('clue',t('clue_line',{word:view.clue.word,count:view.clue.count}),25,156,20,'#f3d38e');\n      const choices=new Map((active?view.options:[]).filter(m=>m.guess!==undefined).map(m=>[m.guess,m]));\n      for (const [i,word] of view.words.entries()) {\n        const x=75+(i%5)*123,y=225+Math.floor(i/5)*65;\n        const color=(view.key??view.key_masked)?.[i];\n        tile('word_'+i,color==null?'word':'word_'+color,x,y,word);\n        if (view.revealed[i]) tile('revealed_'+i,'seal',x+42,y-16,'✓');\n        if (choices.has(i)) target('guess_'+i,x,y,word,choices.get(i),112,48);\n      }\n      if (active && view.phase==='clue') textbox('placeholder','submit');\n      if (active && view.options.some(move=>move.pass)) control('pass',t('pass_label'),{pass:true});\n    } else if (mafia) {\n      if (view.your_role) role(t('role_'+view.your_role));\n      placeNames();\n      if (view.last_night_victim!=null) label('night',t('night_result',{name:names[view.last_night_victim]}),25,300,16);\n      if (view.last_day) {\n        const eliminated=view.last_day.eliminated;\n        const desc=eliminated==null?t('day_result_tie'):t('day_result_eliminated',\n          {name:names[eliminated],role:t('name_'+view.last_day.role)});\n        label('day',desc,25,330,16);\n      }\n      const history=view.investigations.slice(-5);\n      history.forEach((result,i)=>label('case_'+i,t('investigation_line',\n        {name:names[result.seat],result:t(result.mafia??result.is_mafia?'result_mafia':'result_not_mafia')}),\n        25,365+i*24,16,'#e5cd9a'));\n      if (active) for (const move of view.options) {\n        if(privateNight&&move.pick===acting)control('ready',t('night_ready'),move);\n        else target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);\n      }\n    } else if (spy) {\n      if (view.you_are_spy) role(t('you_are_spy'));\n      else if (view.your_location) role(t('your_location',{loc:view.your_location}));\n      placeNames();\n      view.hints.slice(-6).forEach((hint,i)=>label('hint_'+i,t('hint_line',\n        {name:names[hint.seat],word:hint.hint??hint.word}),25,287+i*28,16,'#ebd4a4'));\n      if (active && view.text_entry) textbox(view.phase==='hint'?'placeholder_hint':'placeholder_guess',\n        view.phase==='hint'?'submit_hint':'submit_guess');\n      if (active) for (const move of view.options) {\n        if (move.vote!==undefined) target('vote_'+move.vote,107+move.vote*143,202,names[move.vote],move,84,65);\n      }\n    } else {\n      if (view.your_seat>=0) role(t(view.you_are_spy?'your_role_spy':'your_role_resistance'));\n      placeNames();\n      label('mission',t('mission_label',{n:view.mission+1,size:view.mission_size,\n        results:view.results.map(x=>x?'✓':'×').join(' ')||'—'}),25,291,17,'#e5cd9a');\n      label('team',t('team_label',{names:view.team.map(i=>names[i]).join(' · ')||'—'}),25,329,17);\n      view.votes.forEach((vote,i)=>label('vote_'+i,t('vote_line',{name:names[vote.seat],\n        vote:t(vote.approve?'approve':'reject')}),25,371+i*24,16,'#bfdbd6'));\n      if (active) for (const move of view.options) {\n        if (move.pick!==undefined) target('pick_'+move.pick,107+move.pick*143,202,names[move.pick],move,84,65);\n        else if (move.approve!==undefined) {\n          const id=move.approve?'approve':'reject';\n          control(id,t(id),move);\n        } else if (move.card) control(move.card,t(move.card+'_card'),move);\n      }\n    }\n    const move=active?moves.get(event):null;\n    return {scene,local_state:{key,draft},...(move?{make_move:move}:{})};\n  },\n};\n"
+    "ui_code": "const WORDS = {\"role_mafia\": \"You are the Mafia. Eliminate the village.\", \"role_detective\": \"You are the Detective. Find the Mafia.\", \"role_villager\": \"You are a Villager. Vote the Mafia out.\", \"night_mafia_turn\": \"Night. Mafia, choose your victim.\", \"night_detective_turn\": \"Night. Detective, choose who to investigate.\", \"day_turn\": \"Day. Vote to eliminate a suspect.\", \"waiting\": \"{name} is playing.\", \"alive_label\": \"Alive: {names}\", \"night_result\": \"In the night, {name} was eliminated.\", \"day_result_eliminated\": \"The village eliminated {name}, who was {role}.\", \"day_result_tie\": \"The vote tied. Nobody was eliminated.\", \"investigation_line\": \"You investigated {name}: {result}\", \"result_mafia\": \"Mafia\", \"result_not_mafia\": \"not Mafia\", \"mafia_wins\": \"The Mafia, {name}, takes the village!\", \"village_wins\": \"The village finds the Mafia, {name}!\", \"server_the_game_is_over\": \"the game is over\", \"server_it_is_not_your_turn\": \"it is not your turn\", \"server_that_move_is_not_allowed\": \"that move is not allowed\", \"title\": \"Mafia\", \"board_draw\": \"Draw\", \"night_wait\": \"Night phase\", \"name_mafia\": \"Mafia\", \"name_detective\": \"Detective\", \"name_villager\": \"Villager\", \"night_ready\": \"Ready for morning\", \"player_number\": \"Player {n}\", \"mafia_victory\": \"Mafia wins\", \"village_victory\": \"Village wins\", \"parity\": \"The Mafia reached half of the living players.\", \"mafia_out\": \"The village voted out the Mafia.\", \"match_ended\": \"Match ended\", \"waiting_start\": \"Waiting to start\", \"night_heading\": \"Night\", \"day_heading\": \"Day vote\", \"ready_prompt\": \"Mark yourself ready for dawn.\", \"vote_prompt\": \"Tap a highlighted player to vote.\", \"investigate_prompt\": \"Tap a highlighted player to investigate.\", \"target_prompt\": \"Tap a highlighted player to eliminate at dawn.\", \"your_role\": \"Your role · {role}\", \"your_role_out\": \"Your role · {role} · Now watching\", \"eliminated\": \"Out\", \"vote\": \"Vote\", \"investigate\": \"Investigate\", \"target\": \"Target\", \"vote_name\": \"Vote for {name}\", \"investigate_name\": \"Investigate {name}\", \"target_name\": \"Target {name}\", \"vote_count\": \"Votes · {n}\", \"last_vote\": \"{name} voted for {target}\"};\n\nconst gameUI = {\n  reduce(message) {\n    const state = message.state_changed ?? message;\n    const view = state.view;\n    const night = view.phase.startsWith('night');\n    const finished = state.status === 'over' || view.over;\n    const turn = state.turn_of_player_indices?.[0] ?? (view.seat >= 0 ? view.seat : null);\n    const playing = state.status === 'ongoing' && !finished;\n    const active = playing && !state.replay && view.your_seat >= 0 &&\n      state.acting_for_player_index === view.your_seat && turn === view.your_seat;\n    const ready = night && view.your_role === 'villager';\n    const choices = new Map((active ? view.options : []).map(move => [move.pick, move]));\n    const verb = !night ? 'vote' : view.your_role === 'detective' ? 'investigate' : 'target';\n    const strings = {...WORDS, ...state.strings};\n    const t = (key, args = {}) => strings[key].replace(/\\{(\\w+)\\}/g, (_, name) => args[name] ?? '');\n    const fullName = seat => state.players[seat]?.name || t('player_number', {n: seat + 1});\n    const name = seat => {\n      const letters = Array.from(fullName(seat));\n      return letters.length > 16 ? letters.slice(0, 15).join('') + '…' : letters.join('');\n    };\n    const role = value => t('name_' + value);\n    const scene = {pieces: [], targets: [], labels: [], controls: []};\n    const accent = '#ffda93';\n    const muted = '#b5c5d5';\n    const label = (id, value, x, y, size, width, color = '#f3f6fb') => {\n      const units = Array.from(value).reduce((sum, char) => sum + (/^[\\x00-\\x7F]$/.test(char) ? .75 : 1.06), 0);\n      scene.labels.push({id, text: value, x, y, font_size: Math.min(size, width / Math.max(1, units)), color});\n    };\n    const line = (id, value, y, size = 21, color) => label(id, value, 22, y, size, 376, color);\n    const moves = new Map();\n\n    if (view.over) {\n      line('phase', t(view.draw ? 'board_draw' : view.mafia_won ? 'mafia_victory' : 'village_victory'), 14, 30);\n      if (!view.draw) {\n        line('status', t(view.mafia_won ? 'parity' : 'mafia_out'), 55, 22, accent);\n      }\n    } else if (!playing) {\n      line('phase', t('title'), 14, 30);\n      line('status', t(finished ? 'match_ended' : 'waiting_start'), 55, 22, accent);\n    } else {\n      line('phase', t(night ? 'night_heading' : 'day_heading'), 14, 30);\n      const status = !active ? t(turn === null ? 'waiting_start' : 'waiting', {name: turn === null ? '' : name(turn)}) :\n        t(ready ? 'ready_prompt' : verb + '_prompt');\n      line('status', status, 55, 22, accent);\n    }\n    if (view.your_role) {\n      const out = !view.alive[view.your_seat];\n      line('role', t(out && !finished ? 'your_role_out' : 'your_role', {role: role(view.your_role)}), 85, 20, muted);\n    }\n\n    state.players.forEach((_, seat) => {\n      const y = 138 + seat * 54;\n      const legal = choices.has(seat) && !(ready && seat === view.your_seat);\n      const current = playing && turn === seat;\n      const out = !view.alive[seat];\n      const type = legal ? 'eligible' : current ? 'current' : out ? 'out' : 'seat';\n      const investigation = view.investigations.find(result => result.seat === seat);\n      const revealedRole = view.roles?.[seat] ?? (seat === view.last_day?.eliminated ? view.last_day.role : null);\n      const knowledge = revealedRole ? role(revealedRole) :\n        investigation ? t(investigation.is_mafia ? 'result_mafia' : 'result_not_mafia') : '';\n      const voteCount = playing && !night ? view.votes.filter(vote => vote.pick === seat).length : 0;\n      const detail = [knowledge, voteCount ? t('vote_count', {n: voteCount}) : ''].filter(Boolean).join(' · ');\n      scene.pieces.push({id: 'seat_' + seat, type, board: 'main', position: {x: 210, y}, actions: []});\n      label('name_' + seat, (current ? '▶ ' : '') + (seat + 1) + ' · ' + name(seat),\n        28, y - (detail ? 21 : 12), 21, 244, out ? muted : '#f3f6fb');\n      if (detail) label('detail_' + seat, detail, 28, y + 1, 17, 230, accent);\n\n      const marker = out ? t('eliminated') : legal ? t(verb) : '';\n      if (marker) label('marker_' + seat, marker, 285, y - 11, 19, 104, legal ? accent : muted);\n      if (legal) {\n        const id = 'pick_' + seat;\n        scene.targets.push({id, board: 'main', position: {x: 210, y},\n          aria_label: t(verb + '_name', {name: fullName(seat)}),\n          color: '#00000000', hit_area: {x: -194, y: -24, width: 388, height: 48}});\n        moves.set(id, choices.get(seat));\n      }\n    });\n\n    if (active && ready && choices.has(view.your_seat)) {\n      scene.controls.push({id: 'ready', kind: 'button', label: t('night_ready')});\n      moves.set('ready', choices.get(view.your_seat));\n    }\n    const updates = [];\n    const vote = night ? null : view.votes[view.votes.length - 1];\n    if (vote && !finished) {\n      updates.push(['last_vote', t('last_vote', {name: name(vote.seat), target: name(vote.pick)})]);\n    }\n    const day = view.last_day;\n    const dayResult = day && ['day_result', day.eliminated === null ? t('day_result_tie') :\n      t('day_result_eliminated', {name: name(day.eliminated), role: role(day.role)})];\n    const dawn = view.last_night_victim === null ? null :\n      ['night_result', t('night_result', {name: name(view.last_night_victim)})];\n    const latestAtVote = night !== view.over;\n    updates.push(...(latestAtVote ? [dayResult, dawn] : [dawn, dayResult]));\n    updates.filter(Boolean).forEach(([id, value], i) => line(id, value, 329 + 25 * i, 20, i === 0 ? '#f3f6fb' : muted));\n\n    const event = message.event;\n    const move = event?.type === 'tap' ? moves.get(event.id) : undefined;\n    return {scene, ...(move ? {make_move: move} : {})};\n  },\n};\n"
   }
 }
