@@ -18,7 +18,7 @@ test('time the sending indicator and the acknowledged peer move',async({page,req
   await expect(button).toBeEnabled();
   await page.evaluate(id=>{
    const w=window as any, disk=w.BuildPlayStorage;
-   const get=disk.getItem.bind(disk), put=disk.setItem.bind(disk), fetch=w.fetch.bind(w);
+   const get=disk.getItem.bind(disk), put=disk.setItem.bind(disk);
    let queued=false;w.__turnReads=0;w.__readsAtSend=-1;
    disk.setItem=async(key:string,value:string)=>{
      await put(key,value);
@@ -28,17 +28,12 @@ test('time the sending indicator and the acknowledged peer move',async({page,req
      if(queued&&key.startsWith('buildplay.shared.v1.'))w.__turnReads++;
      return get(key);
    };
-   w.fetch=(...args:any[])=>{
-     if(String(args[0]).endsWith('/matches/'+id+'/moves')&&args[1]?.method==='POST'){
-       w.__readsAtSend=w.__turnReads;queued=false;
-     }
-     return fetch(...args);
-   };
+   w.__stopReadCount=()=>{queued=false;w.__readsAtSend=w.__turnReads;};
   },id);
   let postAt=0,ackAt=0;
   await page.route('**/matches/'+id+'/moves',async route=>{
    if(route.request().method()!=='POST')return route.continue();
-   postAt=Date.now();await new Promise(ok=>setTimeout(ok,765));
+   postAt=Date.now();await page.evaluate(()=>(window as any).__stopReadCount());await new Promise(ok=>setTimeout(ok,765));
    const result=await route.fetch();ackAt=Date.now();await route.fulfill({response:result});
   });
   const start=Date.now();
