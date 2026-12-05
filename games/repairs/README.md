@@ -12786,3 +12786,24 @@ Apply [the repair](black-peter-v2.patch) to `ui.js` from
 Card artwork is passive, leaving each offered card's draw target as the
 only interactive element at that position. Regenerate the presentation
 with `python3 tools/build_archived_matching_games.py black_peter`.
+
+### Barbut v2
+
+Export [pinned v1](https://buildplay.fun/games/52ce3d15-d2df-4de8-be8e-7b8f07169b31/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`translations.json` without synthesized English, and
+`ui-instructions.txt` from `game_ui_rules`. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/2911aea/games/declarative/barbut.json).
+Use sorted two-space UTF-8 JSON with a final newline. Apply
+[the repair](barbut-v1.patch) with `patch -p1 --fuzz=0`. Regenerate the
+[authoring package](../declarative/barbut.json) with
+`python3 tools/build_archived_dice_games.py barbut`.
+
+The two-player match goes to three round wins. A neutral throw only passes
+the dice, and the winner of each settled round starts the next one. Vari
+reverses wins and losses for one throw. The board names the roller and shows
+whether the throw passed the dice, awarded a point to the roller, or awarded
+one to the opponent. The final scoreboard gives the match winner.
+[365 Games instructions](https://www.kmart.com.au/wcsstore/Kmart/pdfs/43383603_Manual.pdf#page=10) ·
+[King’s Resort combinations](https://kings-resort.com/news/new-at-kings-barbut) ·
+[Vari rules](https://pedia.games/en/games/barbut)

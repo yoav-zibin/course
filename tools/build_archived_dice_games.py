@@ -171,6 +171,62 @@ def rebuild_kitsune_bakuchi(package):
     spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
 
 
+BARBUT_COPY = {
+    "rounds_won": ("Rounds: {n}/3", "Rondas: {n}/3", "Manches : {n}/3", "Runden: {n}/3", "Rodadas: {n}/3", "胜局：{n}/3", "जीते राउंड: {n}/3", "جولات الفوز: {n}/3"),
+    "no_roll": ("No rolls yet", "Sin tiradas aún", "Aucun lancer", "Noch kein Wurf", "Nenhuma rolagem", "尚未掷骰", "अभी कोई रोल नहीं", "لا رميات بعد"),
+    "last_roll": ("Standard roll", "Tirada normal", "Lancer normal", "Normaler Wurf", "Rolagem normal", "普通掷骰", "सामान्य रोल", "رمية عادية"),
+    "last_vari": ("Vari roll", "Tirada Vari", "Lancer Vari", "Vari-Wurf", "Rolagem Vari", "Vari 掷骰", "Vari रोल", "رمية Vari"),
+    "roller_won": ("Roller wins the round", "Gana quien tiró", "Le lanceur gagne la manche", "Wer würfelt, gewinnt", "Quem rolou vence", "掷骰者赢得本轮", "फेंकने वाला राउंड जीता", "الرامي يفوز بالجولة"),
+    "opponent_won": ("Opponent wins the round", "Gana el rival", "L’adversaire gagne", "Gegner gewinnt die Runde", "O rival vence a rodada", "对手赢得本轮", "प्रतिद्वंद्वी राउंड जीता", "الخصم يفوز بالجولة"),
+    "dice_pass": ("Dice pass · no point", "Pasan los dados · sin punto", "On passe les dés · aucun point", "Würfel weiter · kein Punkt", "Passe os dados · sem ponto", "换人掷骰 · 无人得分", "पासे आगे · कोई अंक नहीं", "ينتقل النرد · بلا نقطة"),
+    "win_pairs": ("Roller wins: {pairs}", "Gana quien tira: {pairs}", "Lanceur gagne : {pairs}", "Wurf gewinnt: {pairs}", "Quem rola vence: {pairs}", "掷骰者赢：{pairs}", "फेंकने वाला जीते: {pairs}", "يفوز الرامي: {pairs}"),
+    "lose_pairs": ("Roller loses: {pairs}", "Pierde quien tira: {pairs}", "Lanceur perd : {pairs}", "Wurf verliert: {pairs}", "Quem rola perde: {pairs}", "掷骰者输：{pairs}", "फेंकने वाला हारे: {pairs}", "يخسر الرامي: {pairs}"),
+    "vari_hint": ("Vari swaps wins and losses for one roll.", "Vari invierte el resultado de una tirada.", "Vari inverse les gains et pertes d’un lancer.", "Vari kehrt Sieg und Niederlage einmal um.", "Vari inverte o resultado só nesta rolagem.", "Vari 只对本次掷骰反转胜负。", "Vari एक रोल की जीत और हार उलटता है।", "يعكس Vari الفوز والخسارة لرمية واحدة."),
+    "vari": ("Roll with Vari", "Tirar con Vari", "Lancer avec Vari", "Mit Vari würfeln", "Rolar com Vari", "使用 Vari 掷骰", "Vari के साथ फेंकें", "ارمِ مع Vari"),
+}
+
+BARBUT_INSTRUCTIONS = (
+    "On your turn, choose Roll or Roll with Vari. Vari swaps winning and losing pairs for that roll. A neutral roll passes the dice without scoring. A deciding roll gives the round winner one point and the next roll. The first player to win three rounds wins the match.",
+    "En tu turno, elige Tirar o Tirar con Vari. Vari intercambia las combinaciones ganadoras y perdedoras en esa tirada. Una tirada neutra pasa los dados sin dar puntos. Quien gana la ronda suma un punto y tira a continuación. Gana la partida quien gane tres rondas primero.",
+    "À votre tour, choisissez Lancer ou Lancer avec Vari. Vari inverse les combinaisons gagnantes et perdantes pour ce lancer. Un lancer neutre passe les dés sans donner de point. Le gagnant de la manche marque un point et lance ensuite. Le premier à gagner trois manches remporte la partie.",
+    "Wähle in deinem Zug Würfeln oder Mit Vari würfeln. Vari vertauscht die Gewinn- und Verlustkombinationen für diesen Wurf. Bei einem neutralen Wurf wechseln die Würfel ohne Punkt. Wer die Runde gewinnt, erhält einen Punkt und würfelt als Nächstes. Drei gewonnene Runden entscheiden das Spiel.",
+    "Na sua vez, escolha Rolar ou Rolar com Vari. Vari troca as combinações vencedoras e perdedoras nessa rolagem. Em uma rolagem neutra, os dados passam sem pontuar. Quem ganha a rodada marca um ponto e rola em seguida. Vence a partida quem ganhar três rodadas primeiro.",
+    "轮到你时，选择掷骰或使用 Vari 掷骰。Vari 只对本次掷骰交换取胜和落败的组合。掷出中性组合时，双方均不得分，换对手掷骰。每轮胜者得一分并掷下一次。先赢三轮者获胜。",
+    "अपनी बारी पर फेंकें या Vari के साथ फेंकें चुनें। Vari उस रोल में जीत और हार वाले जोड़ों को उलट देता है। तटस्थ रोल पर कोई अंक नहीं मिलता और पासे दूसरे खिलाड़ी को जाते हैं। राउंड जीतने वाले को एक अंक मिलता है और वही अगली बार फेंकता है। पहले तीन राउंड जीतने वाला मैच जीतता है।",
+    "في دورك، اختر الرمي أو الرمي مع Vari. يبدّل Vari مجموعات الفوز والخسارة لهذه الرمية فقط. الرمية المحايدة تنقل النرد إلى الخصم بلا نقاط. ينال الفائز بالجولة نقطة ويرمي في الدور التالي. أول من يفوز بثلاث جولات يفوز بالمباراة.",
+)
+
+
+def rebuild_barbut(package):
+    spec = package["declarative_ui"]
+    copy = {key: CROWN_COPY[key] for key in ("seat_name", "seat_turn", "match_ended")}
+    copy.update(BARBUT_COPY, die_face=KITSUNE_COPY["die_face"])
+    keep = ("waiting", "your_turn", "winner", "roll", "server_illegal")
+    package["ui_instructions"] = BARBUT_INSTRUCTIONS[0]
+    for index, locale in enumerate(LOCALES):
+        entry = spec if locale == "en" else package["translations"][locale]
+        field = "strings" if locale == "en" else "client_strings"
+        entry[field] = {key: entry[field][key] for key in keep}
+        entry[field].update({key: variants[index] for key, variants in copy.items()})
+        if locale != "en":
+            entry["game_ui_rules"] = BARBUT_INSTRUCTIONS[index]
+
+    spec["viewport"] = {"width": 360, "height": 294}
+    spec["boards"] = [
+        {"id": "table", "kind": "free", "x": 0, "y": 0, **spec["viewport"],
+         "color": "#163b35", "line_color": "#163b35"},
+        {"id": "score_first", "kind": "zone", "x": 12, "y": 48, "width": 336, "height": 33,
+         "color": "#235047", "line_color": "#65877f"},
+        {"id": "score_second", "kind": "zone", "x": 12, "y": 86, "width": 336, "height": 33,
+         "color": "#235047", "line_color": "#65877f"},
+        {"id": "tray", "kind": "zone", "x": 12, "y": 126, "width": 336, "height": 82,
+         "color": "#20463e", "line_color": "#65877f"},
+    ]
+    spec["piece_types"] = {"die": piece("dice", 48, "#fff1d4", "#163b35")}
+    source = (PACKAGES / "barbut_ui.js").read_text(encoding="utf-8")
+    spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
+
+
 MACAO_COPY = {
     "macao_pending": ("Waiting", "En espera", "En attente", "Wartet", "Aguardando", "等待中", "प्रतीक्षा", "ينتظر"),
     "macao_total": ("Total: {n}", "Total: {n}", "Total : {n}", "Summe: {n}", "Total: {n}", "总点数：{n}", "योग: {n}", "المجموع: {n}"),
@@ -412,6 +468,8 @@ def main():
             rebuild_kitsune_bakuchi(package)
         elif kind == "dreidel":
             rebuild_dreidel(package)
+        elif kind == "barbut":
+            rebuild_barbut(package)
         elif kind == "macao":
             rebuild_macao(package)
         elif kind == "poker_dice":
