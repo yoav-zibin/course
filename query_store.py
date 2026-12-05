@@ -787,7 +787,8 @@ class QueryStore:
             return [doc.to_dict() for doc in query.stream()]
 
     def flush(self):
-        pass  # Every successful operation has already committed.
+        if flush := getattr(self.client, "flush", None):
+            flush()
 
     def _query(self, kind, filters=(), *, limit=101, after=None):
         uow = getattr(self._local, "uow", None)

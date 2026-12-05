@@ -480,6 +480,31 @@ def test_list_matches_for_game_returns_only_that_games_matches(store):
     assert store.list_matches_for_game("no-such-game") == []
 
 
+def test_ram_write_back_move_round_trips_through_firestore_emulator(store):
+    from game_platform.write_back_firestore import WriteBackFirestore
+
+    client = WriteBackFirestore(store.client)
+    ram_store = QueryStore(client, namespace=store.namespace)
+    api = api_for(ram_store)
+    platform = api.client.app.state.platform
+    try:
+        alice, bob = api.new_user("alice"), api.new_user("bob")
+        match = api.new_match(
+            owner=alice, game_id=api.new_game(owner=alice), joiners=[bob], start=True,
+        )
+        args = dict(caller_id=alice, match_id=match, expected_move_count=0,
+                    move={"state": {"n": 1}, "turn_indices": [1]}, request_id="move-in-ram")
+        assert len(platform.make_move(**args).moves) == 1
+        assert len(platform.make_move(**args).moves) == 1
+        ram_store.flush()
+        assert len(store.get_match(match).moves) == 1
+        assert store.counts()["moves_total"] == 1
+    finally:
+        platform.close_workers()
+        ram_store.close()
+        client.close()
+
+
 def test_idempotent_move_does_not_append_or_pay_twice(store):
     from game_platform.tests.test_match_pot_refunds import paid_match
 
