@@ -12235,3 +12235,21 @@ removal, and immediate promotion during a capture. BuildPlay uses its
 published 200-move draw limit.
 [International Draughts Federation rules](https://idf64.org/rules-of-the-game/) ·
 [Estonian Draughts Federation code](https://www.kabeliit.ee/uploads/info/EKL64_2016.pdf)
+
+### Italian Draughts v3
+
+Export [pinned v2](https://buildplay.fun/games/e6f41d60-2813-44d4-aa7b-3d8526b5a1cb/versions/2)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export `game_logic_rules` as `rules.txt`, `game_ui_rules` as
+`ui-instructions.txt`, and the seven submitted locales as `translations.json`.
+Take `unit-tests.json` from the [v2 authoring package](https://github.com/yoav-zibin/course/blob/ea930f2/games/declarative/italian_draughts.json).
+Use sorted two-space UTF-8 JSON, trim trailing whitespace and use LF endings
+with a final newline. Apply [the repair](italian-draughts-v2.patch) with
+`patch -p1 --fuzz=0`. Rebuild the authoring package with
+`python3 tools/build_archived_chess_family.py italian_draughts`.
+
+The board has the dark right-hand corner and 1–32 numbering. Men capture
+forward and the server applies the full sequence of capture priorities.
+The board identifies the active side, outlines legal pieces, previews
+multi-jumps, and explains captures, promotion and results. The digital
+game retains its 200-move draw. [Federazione Italiana Dama official rules](https://www.fid.it/regolamenti/capo1.htm)
