@@ -12517,3 +12517,20 @@ Apply [the presentation repair](dunsanys-chess-v2.patch) to `ui.js`
 from [pinned v2](https://buildplay.fun/games/fa71a87f-73ce-48c8-8edf-497346f8f229/versions/2).
 The Portal exposes only legal source and destination targets as board
 buttons. Pieces, dots and highlights are passive.
+
+### Era Weavers v3
+
+Export the reducer from [pinned v2](https://buildplay.fun/games/6cc7f076-1e28-4362-9a78-dc321ba2d359/versions/2)
+as `ui.js`, the remaining declarative package as `presentation.json`, the
+seven authored locales as `translations.json` and `game_ui_rules` as
+`ui_instructions.txt`. Use sorted two-space UTF-8 JSON and a final newline.
+Apply [the repair](era-weavers-v2.patch) with `patch -p1 --fuzz=0`. Run
+`python3 games/mobile_rewrites/build.py era_weavers` in the configured
+Python environment to regenerate the [bundle](../declarative/era_weavers.json).
+
+The compact timeline identifies the current year, the active seat, the gaps
+where a written event can be placed, the placement result and the final scores.
+Era Weavers keeps its two- to four-player competitive format. Correct placements
+earn two points, and the highest score wins at nine events or 14 turns.
+The catalog identifies [Ben Robbins’s Microscope](https://lamemage.itch.io/microscope)
+as the inspiration for inventing and placing events across a shared history.

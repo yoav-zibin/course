@@ -422,6 +422,26 @@ def build(record, motif):
             ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False) + ";\n\n"
                     + (HERE / "four_seasons_commons_ui.js").read_text(),
         )
+    if key == "era_weavers":
+        localized = json.loads((HERE / "era_weavers_strings.json").read_text())
+        words = {lang: {"server_choose_an_available_action": words[lang]["server_choose_an_available_action"],
+                        **localized[lang]} for lang in LOCALES}
+        for lang, entry in translations.items():
+            entry.update(game_ui_rules=words[lang]["instructions"], client_strings=words[lang])
+        package["ui_instructions"] = words["en"]["instructions"]
+        board_color = "#192940"
+        package["declarative_ui"].update(
+            viewport={"width": 360, "height": 394},
+            boards=[{"id": "table", "kind": "free", "x": 0, "y": 0, "width": 360, "height": 394,
+                     "color": board_color, "line_color": board_color}],
+            piece_types={
+                "event": {"shape": "rect", "width": 336, "height": 23, "font_size": 16,
+                          "color": "#304867", "text_color": "#fff4db"},
+            },
+            strings=words["en"],
+            ui_code="const WORDS = " + json.dumps(words["en"], ensure_ascii=False, indent=2) + ";\n\n"
+                    + (HERE / "era_weavers_ui.js").read_text(),
+        )
     if key == "straight_face_studio":
         localized = json.loads((HERE / "straight_face_studio_strings.json").read_text())
         words = {lang: {"server_choose_an_available_action": words[lang]["server_choose_an_available_action"],
