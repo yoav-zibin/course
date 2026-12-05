@@ -12115,3 +12115,23 @@ captures, and the reason the game ended. Getting the king to a corner resolves
 any captures made by that slide. Immobilizing the other side on move 160
 wins the match. [Masters Traditional Games rules](https://www.mastersofgames.com/rules/tablut-rules.htm) ·
 [World Tafl Federation historical rules](https://aagenielsen.dk/tafl_rules.php)
+
+### Monopoly Deal v2
+
+Export [pinned v1](https://buildplay.fun/games/fc905885-1fd7-4af2-bc1e-fcee79b0c9b7/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export the seven submitted locales as `translations.json` and
+`game_ui_rules` as `ui-instructions.txt`. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/108b126/games/declarative/monopoly_deal.json).
+Use sorted two-space UTF-8 JSON, LF endings, and a final newline.
+Apply [the repair](monopoly-deal-v1-player-repair.patch) with `patch -p1 --fuzz=0`.
+Rebuild the authoring package with
+`python3 tools/build_archived_collection_cards.py monopoly_deal`.
+
+BuildPlay uses 52 cards and one optional play per turn for two to four players.
+Rent comes from rivals’ banks, and Sly Deal can take from a completed group.
+Two cards are drawn before the player chooses, including on the first turn.
+The final draw leaves its player a turn before scoring by sets and bank totals.
+The table highlights legal cards and theft targets and explains the latest
+play and final result. [Hasbro's rules](https://instructions.hasbro.com/en-us/instruction/monopoly-deal-card-game)
+document the five-card deal, draw-before-play order and three-set objective.

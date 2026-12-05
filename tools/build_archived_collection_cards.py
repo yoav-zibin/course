@@ -31,6 +31,53 @@ def queens_table(strings, source):
     }
 
 
+def rebuild_monopoly_deal(package):
+    strings = package["declarative_ui"]["strings"]
+    text = json.loads((PACKAGES / "locales" / "monopoly_deal.json").read_text(encoding="utf-8"))
+    used = {"collect_draw", "collect_more", "collect_previous", "collect_sets", "collect_take",
+            "collect_turn", "collect_wait", "collect_wins", "color_names", "money_label",
+            "pass_word", "rent_word", "steal_word"}
+    for locale, phrases in text.items():
+        existing = strings if locale == "en" else package["translations"][locale]["client_strings"]
+        localized = {key: value for key, value in existing.items()
+                     if key in used or key.startswith("server_")}
+        localized.update((key, value) for key, value in phrases.items() if key != "ui")
+        if locale == "en":
+            strings = localized
+            package["ui_instructions"] = phrases["ui"]
+        else:
+            package["translations"][locale].update(client_strings=localized, game_ui_rules=phrases["ui"])
+
+    types = {
+        "selected": {"shape": "rect", "width": 68, "height": 50, "color": "#ffd486"},
+        "playable": {"shape": "rect", "width": 68, "height": 50, "color": "#b9dfd5"},
+        "complete": {"shape": "rect", "width": 42, "height": 34, "color": "#e7cf91"},
+        "available": {"shape": "rect", "width": 42, "height": 34, "color": "#93e5dc"},
+        "money": {"shape": "rect", "width": 62, "height": 44, "color": "#e5ead9",
+                  "font_size": 15, "text_color": "#1b352f"},
+        "action": {"shape": "rect", "width": 62, "height": 44, "color": "#f5dca2",
+                   "font_size": 24, "text_color": "#1b352f"},
+    }
+    for i, hue in enumerate(PALETTE):
+        types[f"card_{i}"] = {"shape": "rect", "width": 62, "height": 44, "color": hue,
+                              "font_size": 22, "text_color": "#273843"}
+        types[f"dot_{i}"] = {"shape": "rect", "width": 36, "height": 28, "color": hue,
+                             "font_size": 13, "text_color": "#253740"}
+    width, height = 390, 565
+    package["declarative_ui"] = {
+        "format": "buildplay-ui",
+        "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+                    "color": "#223d38", "line_color": "#223d38"}],
+        "piece_types": types,
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False, sort_keys=True)};\n\n"
+                   + (PACKAGES / "monopoly_deal_ui.js").read_text(encoding="utf-8"),
+    }
+    package["server_code"] = (PACKAGES / "monopoly_deal_server.js").read_text(encoding="utf-8")
+
+
 def rebuild(package, kind, source):
     strings = package["declarative_ui"]["strings"]
     types = {"selected": {"shape": "rect", "width": 88, "height": 86, "color": "#ffde8e"}}
@@ -69,6 +116,8 @@ if __name__ == "__main__":
         if kind == "sleeping_queens":
             queens_source = (PACKAGES / "sleeping_queens_ui.js").read_text(encoding="utf-8")
             package["declarative_ui"] = queens_table(package["declarative_ui"]["strings"], queens_source)
+        elif kind == "monopoly_deal":
+            rebuild_monopoly_deal(package)
         else:
             package["declarative_ui"] = rebuild(package, GAMES[kind], source)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
