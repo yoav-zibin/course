@@ -13671,6 +13671,12 @@ bond ownership and interest. The map highlights legal moves and the board states
 the last action and the final scores. Computer players prioritize scoring bonds.
 [Rio Grande Games rules](https://www.riograndegames.com/wp-content/uploads/2013/02/Imperial-Rules.pdf)
 
+### Imperial v2
+
+Apply [the follow-up repair](imperial-v2.patch) with `patch -p1 --fuzz=0`.
+The board artwork declares no interactive actions so that clicks and taps
+reach the legal action targets below it.
+
 ### Progressive Chess v2
 
 Export [pinned v1](https://buildplay.fun/games/f30b4335-8f6a-4767-85c7-4f5cae876fe5/versions/1)
