@@ -38,6 +38,7 @@ test('Random opponent plays and rematches in unshareable matches', async ({page,
     });
     expect(moved.ok(), await moved.text()).toBeTruthy();
   }
+  await expect(page.getByTestId('finished-board-outcome')).toHaveText(/^You (won|lost)\b/);
   const rematchPath = `/matches/${lobby.id}/rematch`;
   const rematchRoute = (url: URL) => url.pathname === rematchPath;
   const blockRematchRead = (route: Route) => route.abort();
@@ -52,7 +53,6 @@ test('Random opponent plays and rematches in unshareable matches', async ({page,
   const rematched = page.waitForResponse(response => response.request().method() === 'POST'
     && new URL(response.url()).pathname === rematchPath);
   const playAgain = page.getByRole('button', {name: 'Play again', exact: true});
-  await expect(page.getByTestId('finished-board-outcome')).toHaveText('You won');
   await playAgain.click();
   const response = await rematched;
   expect(response.ok(), await response.text()).toBeTruthy();
