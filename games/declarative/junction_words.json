@@ -8,6 +8,7 @@
   ],
   "category": "word-puzzles",
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "allowed_player_counts": [
     2,
     3

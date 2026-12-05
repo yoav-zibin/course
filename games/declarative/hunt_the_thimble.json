@@ -10,6 +10,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "2 to 4 players. The room is a grid of 20 spots (5 columns by 4 rows) and a thimble is hidden in one of them, chosen at random. On your turn you search one spot that nobody has searched yet. If the thimble is there you find it and win. Otherwise the spot is marked Hot if it is next to the thimble, Warm if it is two steps away, and Cold if it is further. Any other move is rejected.",
   "ui_instructions": "On your turn, tap a highlighted spot to search it. The board keeps each clue and outlines the latest search. Count steps horizontally or vertically. Hot means 1 step away, Warm means 2, and Cold means 3 or more. The first player to find the thimble wins.",

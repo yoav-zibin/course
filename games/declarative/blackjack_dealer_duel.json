@@ -8,6 +8,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "One hand, two seats: Player and Dealer. A shuffled 52-card deck deals two cards to each seat. The Player’s cards are face up; the Dealer’s second card is hidden. Number cards count at face value, J/Q/K count as 10, and each ace counts as 11 or 1 to give the best total without busting. If either seat opens with a two-card 21 (blackjack), play goes straight to the Dealer’s reveal. One blackjack wins and two are a push. On the Player’s turn, Hit draws a card and Stand keeps the current total. Reaching 21 passes play to the Dealer. Going over 21 loses, with the result shown after the reveal. The Dealer confirms the reveal; if the hand is still in contention, the Dealer draws automatically below 17 and stands on every 17, including soft 17. The higher total at or below 21 wins; equal totals push. The winner takes the pot in a staked duel, and a push returns the stakes. There is no split, double down or insurance.",
   "ui_instructions": "Cards are dealt when the match starts. The Dealer’s hand is above the Player’s. The table marks who acts, shows the Player’s total, and keeps the Dealer’s total hidden until the reveal. On the Player’s turn, use Hit to draw or Stand to keep the total. On the Dealer’s turn, use Reveal and resolve. Both totals and the result then appear.",

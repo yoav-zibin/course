@@ -10,6 +10,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "The game picks one hidden four-letter English word from its word list. Players take turns submitting words from the same list. Every guess and its score is public. A bull is a correct letter in the right position. A cow is a correct letter in a different position. The first player to get four bulls wins. If everyone uses all ten guesses without solving the word, the match is a draw.",
   "ui_instructions": "On your turn, enter a four-letter English word from the game list and select Submit guess. Use ABLE for an example at the start. Read the newest clues first and use Older clues to review past guesses on your turn.",

@@ -10,6 +10,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "2 to 4 players, 3 expeditions. Each expedition uses 9 treasure cards (1 to 13) and 6 hazard cards (snake, spider and rockfall, two of each). Each step a card is revealed: treasure is shared equally among the players still inside (the remainder is lost) and each adds their share to their loot; a hazard seen for the second time ends the expedition and everyone still inside loses their loot. After each reveal every player still inside, in turn, chooses to stay or to leave and bank their loot. After 3 expeditions the most banked treasure wins; ties share the win.",
   "ui_instructions": "Once the first card appears, wait for your name or “Your turn”. Choose Stay in to risk your current loot on the next card, or bank the displayed amount and leave for camp. The board shows what each explorer has at risk and what is already safe. A second hazard of the same kind ends the expedition and costs everyone still inside their unbanked loot. After three expeditions, the most banked treasure wins.",

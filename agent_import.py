@@ -194,7 +194,7 @@ LOGIC_FIELDS = frozenset({'server_code', 'unit_tests', 'allowed_player_counts',
                           'allows_leave_mid_match', 'allows_join_mid_match'})
 PRESENTATION_FIELDS = frozenset({'declarative_ui', 'client_code'})
 BROWSER_AUDIT_FIELDS = LOGIC_FIELDS | PRESENTATION_FIELDS
-CATALOG_FIELDS = frozenset({'alternative_names', 'hidden_alternative_names', 'category'})
+METADATA_FIELDS = frozenset({'alternative_names', 'hidden_alternative_names', 'category', 'pass_and_play_handoff'})
 
 
 def merge_update(game, patch):
@@ -632,10 +632,9 @@ def make_router(platform_dependency):
                 return GameOut.of(target)
             if changed & PRESENTATION_FIELDS:
                 await run_in_threadpool(game_traces.assert_complete, platform, body)
-            # Catalog fields are validated by GameUpdate without changing
-            # any previously verified artifacts.
+            # These metadata fields do not modify any verified artifacts.
             verified = None
-            if changed - CATALOG_FIELDS:
+            if changed - METADATA_FIELDS:
                 verified = await run_in_threadpool(verify_submission, body, changed_fields=changed)
         except (InvalidRequestError, ValueError) as exc:
             raise HTTPException(422, str(exc)) from exc

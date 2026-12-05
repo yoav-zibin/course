@@ -10,6 +10,7 @@
   "allows_join_mid_match": false,
   "allows_leave_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.",
   "ui_instructions": "Choose one or six decks and wager virtual chips on each round. Use hit, stand, double or split when eligible. The dealer draws below 17. Play up to ten rounds. In solo, finish above 1,000 chips to win. At a multiplayer table the highest balance wins.",

@@ -9,6 +9,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Open a wrapped gift or steal an open gift from another player. After a steal, the displaced player chooses next and cannot take back that same gift immediately. A gift locks after two steals. When a gift is opened, the next round starts with the next seat in the original order. After all eight gifts are open, the highest total value wins. Equal highest totals draw.",
   "ui_instructions": "Tap a highlighted gift to open or steal it. The player whose gift was stolen chooses next. Locked gifts stay with their owners. The score above each name adds up that player’s gifts.",

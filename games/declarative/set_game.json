@@ -12,6 +12,7 @@
   "allows_join_mid_match": false,
   "allows_leave_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Players take turns claiming one set of three different cards for one point. On those cards, number, shape, color and fill must each be all alike or all different. The table starts with 12 cards, refills to 12 after claims when possible, and adds three at a time when there is no set. Once the deck is empty and no set remains, most points wins. Equal top scores draw.",
   "ui_instructions": "On your turn, tap three cards. Tap a selected card again to remove it, or clear the whole selection. If the cards do not form a set, the board names a feature to check. Select Claim the set to score and pass the turn. The last claimed trio appears above the table.",

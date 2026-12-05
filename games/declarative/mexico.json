@@ -8,6 +8,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins.",
   "ui_instructions": "Each player starts with four chips. Roll two dice up to three times, then keep the last roll. The leader’s rolls set the opponent’s limit. Rank 21 highest, then doubles 66 down to 11, then other numbers with the larger die first. The lower result loses a chip, or two if either final result is 21; ties replay. The loser leads next. Last player with chips wins.",

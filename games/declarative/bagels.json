@@ -10,6 +10,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "The match hides one secret code of 3 digits with no repeats. Players take turns submitting a guess. The answer uses the classic clues: Fermi means a digit in the right place, Pico means a digit that belongs in the code but in the wrong place, and Bagels means no digit matches at all. The first player to guess the whole code exactly wins. If every player uses all 10 guesses without cracking it, the match is a draw.",
   "ui_instructions": "On your turn, choose three different digits (0–9), then select Guess. Zero can come first. Read the latest clue at the top of the public guess history.",

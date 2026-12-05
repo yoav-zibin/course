@@ -150,7 +150,8 @@ actual values, and validates the fields and dependencies that changed:
 | `server_code`, `unit_tests`, allowed player counts or join/leave behavior | Validate test artifacts, schemas and rosters; run approved examples, settlement and move checks, and random walks against the resulting server logic. A fresh recorded presentation test flow is not required when the presentation is unchanged. |
 | `declarative_ui` or its generated `client_code` | Validate the resulting presentation and localization, including its examples, and require the complete recorded `/game-test/*` flow for the resulting full payload. Review the changed scenes and interactions in the scene playground. |
 | Name, description, textual `rules`, `ui_instructions`, tutorial, images, language or translations | Validate the relevant text, translation, tutorial or image contracts and size limits. Do not run random walks or require a recorded presentation test flow for these edits alone. |
-| `all_state_public` or `pass_and_play_handoff` | Validate the flags and size limits. These metadata edits need no server-logic checks or recorded presentation flow. Setting `all_state_public: true` clears the stored handoff flag. |
+| `all_state_public` | Validate the flag and size limits. Setting this to true clears the stored handoff flag. |
+| `pass_and_play_handoff` | Validate that the resulting game has hidden state. This field needs no server-logic checks or recorded presentation flow. |
 | Supplied values equal the current values | No new game version or heavy validation. |
 
 Changing textual `rules` documents the game; changing `allowed_player_counts`

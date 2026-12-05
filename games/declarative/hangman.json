@@ -8,6 +8,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Hangman is a two-player word-guessing game. One hidden word of four to ten letters is chosen when the match starts. The players take turns guessing a single lowercase letter. A correct letter is revealed in every position where it appears in the word. A wrong guess counts only against the player who made it. The player who guesses the letter that reveals the last hidden letter wins. If either player makes six wrong guesses, the other player wins. There is no draw. A letter that has already been guessed cannot be guessed again, and a player may only guess on their own turn. The hidden word is never shown to either player or to spectators until the match is over, when it is revealed to everyone. In a match against a computer, the computer guesses on its own turns. Each human stakes tokens up to their maximum loss when they join; when the match ends, the whole pot goes to the human winner, or back to the human if the computer won.",
   "ui_instructions": "On your turn, tap an unused letter to guess it in the hidden English word. A check mark shows a hit and fills every matching blank. A cross shows a miss and adds one mark to your own counter. Reveal the final blank or let your opponent reach six misses to win. The answer and the reason the match ended appear on the board.",

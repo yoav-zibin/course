@@ -12,7 +12,8 @@ games declaring `pass_and_play_handoff: false`. Aurora Stations uses this option
 because the research stack is concealed from every seat. Viewer-specific
 controls alone do not require a handoff. Hidden-state games with private hands
 or boards show the handoff by default. Existing matches use the flags from
-their pinned game version.
+their pinned game version. The [hidden-state handoff review](../games/pass-and-play-handoffs.json)
+records the reviewed shared boards and the fields that vary by seat.
 
 The [December 5 catalog review](../games/public-view-migration.json) covers
 the 817 games then published and records each public game and each changed

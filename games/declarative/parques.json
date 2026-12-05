@@ -10,6 +10,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Short Colombian Parqués for 2–4 players. Start with two pawns in jail. Roll once per turn. Doubles release one jailed pawn to its safe start and use both dice. Otherwise, spend one die at a time, using the same pawn or different pawns. Landing on an unmarked track square sends all opponents there to jail. Every diamond marks a safe square. Reach home with an exact die. The first to bring both pawns home wins. After 64 total turns, the highest score wins: 100 per pawn at home, one point per space past its start, and −1 per pawn in jail. Tied leaders draw.",
   "ui_instructions": "Roll the dice. After rolling, select a highlighted pawn and tap or drag to a marked landing square, or use a move button. Each move spends the die shown. If no move fits, choose End turn. Follow the track arrows. The numbered squares in your color count down to home.",

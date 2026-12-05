@@ -10,6 +10,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "2 to 4 players. The bag starts with one item (star, circle, square or triangle). On your turn you repeat the whole list in order, tapping one item at a time; a wrong tap eliminates you. When you have repeated all of it, you add one new item to the end of the list and the next player continues. The list is shown only as the last item added, so remember it. Last player left wins; if the list reaches 6 items, all players still in share the win.",
   "ui_instructions": "Remember the first shape shown in the bag. On your turn, tap each shape in the order it was packed. A wrong tap puts you out. After recalling the full list, tap any shape to pack it, even one already in the bag. The last player in wins. If the bag reaches six shapes, everyone still in wins together.",

@@ -10,6 +10,7 @@
   "allows_join_mid_match": false,
   "allows_leave_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "MicroMacro: Crime City is a cooperative game for 2 to 4 players. A crime has three questions to answer, and the answers are hidden on a 5 by 5 city grid, along with two clues for each question: a row clue that reveals the row of the answer, and a column clue that reveals its column. Players take turns: on your turn, search one location to reveal what is hidden there, or answer the current question by naming a location. A correct answer moves to the next question. A wrong answer is a strike; three strikes end the case in failure. You have 20 searches in total; if they run out before the third question is answered, the case fails. Answer all three questions to solve the case and win. This BuildPlay version is one standalone case, not the poster-sized map of the tabletop game.",
   "ui_instructions": "In Search mode, tap an unsearched block to reveal its contents. The number on each clue or scene identifies its question. A gold dot marks blocks that match the current question’s row or column clues. To answer, choose Answer, select a block, then confirm the coordinates.",

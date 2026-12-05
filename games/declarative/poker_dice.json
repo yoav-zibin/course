@@ -8,6 +8,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Roll five poker dice, with faces 9, 10, J, Q, K, A. Tap dice to reroll only those dice, at most three rolls total, then keep your hand. The first player sets the second player’s roll limit. Rankings: five of a kind, four, full house, straight, three, two pairs, pair, high card. Ties compare grouped ranks then kickers.",
   "ui_instructions": "Roll all five dice to start. Tap the dice you want to reroll, then press Reroll dice. Raised gold dice will reroll and the others stay. Each new roll clears your selection. Lock your hand to end your turn. The first player’s roll count is the second player’s limit. Compare both locked hands at the end.",

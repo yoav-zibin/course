@@ -10,6 +10,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "This is BuildPlay’s 13-round, single-card variant of Faro. Faro is played with a standard 52-card deck and 2 to 4 players. The deck is shuffled at the start of every match. Everyone starts with 10 chips. The match lasts 13 rounds. In each round, the player to move bets 1 chip on the rank of the next card, from 2 to ace, and the next card is turned over. If the card matches the rank bet, the player wins 1 chip. If it does not match, the player loses 1 chip. Everyone can see the cards already turned over, and how many of each rank are left in the deck. After 13 rounds the player with the most chips wins. A tie splits the pot.",
   "ui_instructions": "Tap a rank on your turn to bet 1 chip. The number beside each rank shows how many cards of that rank remain. The latest reveal shows who bet, which rank they chose and whether they gained or lost a chip.",

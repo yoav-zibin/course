@@ -11,6 +11,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Two different five-letter words are hidden. Every typed guess is scored against both words at once, with green, yellow and gray letters for each board. A board is solved when someone types its word exactly. The player who solves the second board wins the match. Each player has seven guesses. In solo play, you lose if you use all seven before finding both words. With multiple players, the match is a draw if everyone runs out before both words are found.",
   "ui_instructions": "On your turn, enter a five-letter English word and select Guess. Each accepted guess uses one of your seven attempts and gives clues for both words. A check marks the right spot, an arrow marks a letter elsewhere, and a cross marks an unmatched letter, including extra copies. A check in a word heading marks a solved word. In multiplayer, finding the second word wins, even if someone else found the first.",

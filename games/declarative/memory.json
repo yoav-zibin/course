@@ -1,5 +1,6 @@
 {
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "name": "Memory pairs (Declarative)",
   "alternative_names": [
     "Memory",

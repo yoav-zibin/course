@@ -11,6 +11,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "BuildPlay deals each player one independent hand from a single 52-card deck. After seeing your two end cards, bet one or two virtual chips. Aces are high and suits do not affect the result. If the end ranks are consecutive, the stake is returned without a third card. If the ends form a pair, a matching third rank pays 11:1 and any other third rank returns the stake. Otherwise, the third rank must fall strictly between the end ranks. Spreads of 1, 2, 3, and 4 or more ranks pay 5:1, 4:1, 2:1, and 1:1 respectively. A miss loses the stake. The highest net chip score wins after all players have finished their hands. Equal top scores tie.",
   "ui_instructions": "On your turn, check the two end cards and the payout above them. Bet one or two virtual chips to settle your deal. Any third card is revealed between the end cards. The latest wager shows its result, and the scoreboard shows each player’s net chips.",

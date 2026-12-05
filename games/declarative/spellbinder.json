@@ -8,6 +8,7 @@
   "allows_join_mid_match": false,
   "allows_leave_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Each wizard starts with 6 health. Each round both wizards secretly lock in one gesture for each hand; the pairs reveal and resolve together after both choices. Read a sequence across consecutive rounds on the same hand. PP casts Shield for the current round, stopping all incoming damage. SD casts Missile for 1 damage, and WFP casts Cause Light Wounds for 2. Damage from both hands adds together. A wizard who reaches 0 health loses; if both reach 0 together, the duel is a draw. After 16 rounds, more remaining health wins and equal health is a draw.",
   "ui_instructions": "On your turn, choose one letter for each hand, then select Lock in gestures. You can change either selection before locking in. The wizard panels show health, each hand’s last three revealed gestures, spells just cast, and damage received or blocked. Use the spell guide below the gestures to plan your next round.",

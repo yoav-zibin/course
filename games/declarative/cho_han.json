@@ -8,6 +8,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Predict whether the sum of two six-sided dice will be odd or even. A correct prediction wins your stake; an incorrect prediction loses it. Use virtual points only. Each player starts with 20 points and plays eight turns. Highest final score wins; a tie splits the match pot. Bets use 1, 2 or 3 points unless otherwise stated.",
   "ui_instructions": "On your turn, tap a stake of 1, 2 or 3 points under Chō (even) or Han (odd). The two dice roll immediately. Below them, see the total, the last bet and the points won or lost. After both players have taken eight turns, the higher score wins. Equal scores draw.",

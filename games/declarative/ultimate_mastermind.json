@@ -11,6 +11,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Find the hidden code of six pegs using eight colors. Colors may repeat. Each player has up to 12 guesses, and players take turns. The first player to match all six positions wins. If everyone runs out of guesses, a group match ends in a draw and a solo match ends in a loss.",
   "ui_instructions": "Tap six colors, then select Submit guess. Undo peg removes the last peg before you submit. Exact counts pegs with the right color and position. Elsewhere counts matching colors in different positions. Use Earlier guesses and Later guesses to review the history.",

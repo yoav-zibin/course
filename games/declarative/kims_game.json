@@ -16,6 +16,7 @@
   "allows_join_mid_match": false,
   "allows_leave_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Study the tray of eight objects. After every player is ready, the tray is hidden. Select up to eight objects you remember and submit your answer. Each correctly recalled object earns a point. Highest score wins.",
   "ui_instructions": "Study the eight objects and choose Ready on your turn. The tray stays visible until everyone is ready. When it is your turn to recall, tap up to eight objects. Tap a selected object again to remove it. You can submit an empty answer. Your score appears after you submit. The original tray returns at the end.",

@@ -10,6 +10,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "2 to 4 players. A hidden pattern of 3 scissors positions is chosen at random, each either open (O) or crossed (X). On your turn you choose one pattern that has not been tried yet. You are told how many of its 3 positions are right, and everyone sees every try. The first player to guess the exact pattern wins.",
   "ui_instructions": "2 to 4 players. A hidden pattern of 3 scissors positions is chosen at random, each either open (O) or crossed (X). On your turn you choose one pattern that has not been tried yet. You are told how many of its 3 positions are right, and everyone sees every try. The first player to guess the exact pattern wins.",

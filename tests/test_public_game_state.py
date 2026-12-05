@@ -109,6 +109,12 @@ def test_explicit_handoff_requires_hidden_rules_state(api, classified_game, hand
     rejected = api.client.patch(path, json={**secret, "pass_and_play_handoff": handoff})
     assert rejected.status_code == 422
     assert api.ok("GET", path + "/versions/2")["pass_and_play_handoff"] is handoff
+    reclassified = api.ok("PATCH", path, json={
+        **secret, "all_state_public": False, "pass_and_play_handoff": handoff,
+    })
+    assert reclassified["version"] == 4
+    assert reclassified["all_state_public"] is False
+    assert reclassified["pass_and_play_handoff"] is handoff
 
 
 @pytest.mark.parametrize("value", [None, "false", 0])

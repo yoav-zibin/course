@@ -11,6 +11,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "A five-letter English word is hidden. Players take turns typing a guess; every valid five-letter word counts. Each letter is marked: green is the right letter in the right place, yellow is a letter in the word but in another place, and gray is a letter that is not in the word (allowing for duplicates). The first player to type the hidden word wins. If everyone uses all 6 guesses, the match is a draw.",
   "ui_instructions": "Type your guess in the box. The colored history belongs to everyone, so watch your rivals' clues too.",

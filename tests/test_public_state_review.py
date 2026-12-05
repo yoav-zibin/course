@@ -137,7 +137,14 @@ def test_every_declarative_fixture_explicitly_classifies_its_gameplay_state():
                 if path.stem not in {"backgammon.schema", "aluette_text"}}
     assert {"backgammon", "chess", "nim", "tictactoe"} <= packages.keys()
     assert HIDDEN_FIXTURES <= packages.keys()
+    reviewed_handoffs = json.loads((ROOT / "games/pass-and-play-handoffs.json").read_text())
+    shared_boards = set(reviewed_handoffs["checked_in_shared_board"])
+    assert shared_boards <= HIDDEN_FIXTURES
     for kind, package in packages.items():
+        if kind in shared_boards:
+            assert package["pass_and_play_handoff"] is False, kind
+        else:
+            assert "pass_and_play_handoff" not in package, kind
         assert package["all_state_public"] is (kind not in HIDDEN_FIXTURES), kind
         assert uses_public_rules_state(package["all_state_public"], package["server_code"]) is (kind not in HIDDEN_FIXTURES), kind
         if package["all_state_public"]:

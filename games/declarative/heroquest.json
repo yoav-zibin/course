@@ -10,6 +10,7 @@
   "allows_join_mid_match": false,
   "allows_leave_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "The dungeon is a six-by-six grid. Heroes enter at square 0, in the top-left corner, and the exit is square 35, in the bottom-right. Five squares are solid wall. Six squares hold treasure worth 10, 15, 10, 15, 10 and 20 gold. A monster stalks a fixed patrol, one square per turn, shown on the board. On your turn you roll for movement and may walk up to that many squares through open floor — each button is one square you can reach. End on a treasure square and the gold is yours, once only. End on the monster's square and you fight: fate decides — win and you take 10 gold off it; lose and you are thrown back to the entrance, dropping 5 gold. Reach the exit holding at least 20 gold and you escape and win at once. If 300 turns pass, the most gold wins, with a tie drawn.",
   "ui_instructions": "Your hero’s number matches the gold tally. Tap a green room or drag your hero there. To spend your turn in place, choose Stay in this room. Gold circles show unclaimed treasure and the purple symbol marks the monster. The gold border marks the last destination.",

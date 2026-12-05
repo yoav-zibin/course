@@ -8,6 +8,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Roll two dice. 3-3, 5-5, 6-6 or 5-6 wins the round for the roller; 1-1, 2-2, 4-4 or 1-2 loses it. Other rolls pass the dice without settling. You may choose vari before rolling to reverse wins and losses. The round winner rolls next. First to win three rounds wins.",
   "ui_instructions": "On your turn, choose Roll or Roll with Vari. Vari swaps winning and losing pairs for that roll. A neutral roll passes the dice without scoring. A deciding roll gives the round winner one point and the next roll. The first player to win three rounds wins the match.",

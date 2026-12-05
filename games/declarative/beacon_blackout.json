@@ -8,6 +8,7 @@
   "rules": "Work together to identify one faulty relay among sixteen. Each relay carries three lettered components. Choose a scan or inspection before rolling. You have three attempts to match all three sensors. Scans give movement points. Reach an unused station and read whether the faulty relay contains its component. Inspections uncover two relay profiles. Rule out profiles that contradict the signals. Identify the fault correctly or leave only the correct profile to win. A wrong identification or the storm reaching 36 ends the mission.",
   "ui_instructions": "Tap a ring to move, or tap two facedown profiles to inspect them. A check beside a component means the faulty relay contains it.",
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "allowed_player_counts": [
     2,
     3,

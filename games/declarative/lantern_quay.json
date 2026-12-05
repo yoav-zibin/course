@@ -8,6 +8,7 @@
   "rules": "Sail clockwise by one die. Each completed lap earns two coins. Buy each unclaimed berth you reach. Pay the posted fee at rival berths, doubled when the owner controls both berths of that color. Dispatches award coins, move boats or grant berths. Customs holds your boat until you spend a coin or a clearance pass. The first unpaid bill ends the game. The remaining captain with the most cash wins, with berth value breaking ties.",
   "ui_instructions": "Tap the turn action. When a dispatch offers a choice, tap the ring around a berth.",
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "allowed_player_counts": [
     2,
     3,

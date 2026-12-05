@@ -10,6 +10,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Players take turns facing one question each and type their answer. Answers are judged kindly: case, punctuation and small wording differences do not matter, and common alternative answers count. A right answer scores 10 points. Each player faces 8 questions; the highest score wins, and a tie for first place is a draw. The correct answer is revealed after every question. Questions are in English.",
   "ui_instructions": "On your turn, type an answer and select Submit answer. The board shows the latest result and everyone’s score. Use the match history to review earlier answers.",

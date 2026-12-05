@@ -10,6 +10,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "2 to 4 players, 6 lots. Each player starts with 12 coins. For each lot every player in turn places a hidden bid from 0 to 4 (never more than their coins); the highest bid wins the lot (ties go to the earliest bidder) and pays its bid. A lot shows an estimate, but its true value (1 to 8) is only revealed when it is won. After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.",
   "ui_instructions": "On your turn, tap an affordable bid to submit it in secret. A bid of 0 is valid and can win. The last sale shows who won, what they paid and the lot’s true value. Your total is your remaining coins plus the value of your art.",

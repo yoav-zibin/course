@@ -1,5 +1,6 @@
 {
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "name": "Cartographers (Declarative)",
   "alternative_names": [
     "Cartographers: A Roll Player Tale",

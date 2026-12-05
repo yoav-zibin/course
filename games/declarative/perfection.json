@@ -9,6 +9,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "2 or 3 players. Twelve face-down tiles hide six pairs of shapes. On your turn you flip one tile and then a second tile. If the two shapes match you keep the pair and flip again; if not, both tiles are turned back (everyone has seen them) and the next player goes. When all pairs are found, the player with the most pairs wins; ties share the win.",
   "ui_instructions": "A single responsive page that works in portrait and landscape on phones, tablets and laptops. A title and a status line at the top say whose turn it is and what to do. The board, cards, dice and other game parts are shown as panels made of large tiles; hidden information is shown as a question mark and each player only ever sees their own secrets. When it is your turn every legal move is either a highlighted tile you can tap or a button in the actions area, so you can only choose legal moves. A side list shows every player with their score, and the player to move is underlined. All tap targets are at least 30 by 30 CSS pixels, text is high contrast, and nothing relies on colour alone because every tile also carries text.",

@@ -1014,6 +1014,7 @@
     }
   },
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "declarative_ui": {
     "format": "buildplay-ui",
     "version": 1,

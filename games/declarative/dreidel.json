@@ -8,6 +8,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.",
   "ui_instructions": "Each player has four chips and antes one into the center. Spin in turns: nun does nothing; gimel takes the entire pool; hei takes half, rounding up; shin pays one chip. An empty pool makes everyone ante again. A player without chips is eliminated; the other wins.",

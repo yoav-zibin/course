@@ -8,6 +8,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.",
   "ui_instructions": "Build a beetle by rolling one die each turn: 6 body, 5 head, 4 wings (two), 3 legs (six), 2 antennae (two), 1 eyes (two). You need the body before any other part, and the head before eyes or antennae. First complete beetle wins.",

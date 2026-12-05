@@ -8,6 +8,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Two players race to bank 100 points. Matching sides score 1. Mixed poses add their values: side 0, back or feet 5, snout 10, leaning jowler 15. Matching backs, feet, snouts and jowlers score 20, 20, 40 and 60. Pig Out (opposite sides) costs your turn points. Oinker (touching) also wipes your banked score. Piggyback eliminates you. Digital tosses simulate poses and rare contact.",
   "ui_instructions": "Roll both pigs. After a scoring toss, roll again or bank your turn points and pass. Bank 100 or more to win.",

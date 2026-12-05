@@ -11,6 +11,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Each player stakes 2 virtual chips on Red, Black, Couleur or Inverse. From six 52-card decks, deal the Black row first and the Red row second. Stop each row when its total exceeds 30. Aces count as 1, face cards as 10, and other cards at face value. The lower total wins the Red or Black bet. Compare the first card dealt to the Black row with the winning row’s color. A match pays Couleur and a mismatch pays Inverse. Winning bets gain 2 chips and losing bets lose 2. Equal totals return the stakes, except at 31–31, when each player loses 1 chip. BuildPlay settles that half-stake loss immediately. Highest net chips wins, with a draw for tied leaders.",
   "ui_instructions": "Tap one bet on your turn. The table records your choice and deals both rows after the last bet. The gold outline marks the first card dealt when it determines Couleur or Inverse. Read the result below the cards and the net chip changes next to each player.",

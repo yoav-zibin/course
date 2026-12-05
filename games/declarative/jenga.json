@@ -10,6 +10,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "2 to 4 players. The tower is 8 layers of 3 blocks (24 blocks); four blocks, chosen at random and hidden, are weak. On your turn you pull one block that is still in the tower. If it is weak the tower falls: you lose and every other player wins and shares the pot. Otherwise the block is removed and the next player goes. Moves that are not pulling a block still in the tower are rejected.",
   "ui_instructions": "A single responsive page that works in portrait and landscape on phones, tablets and laptops. A title and a status line at the top say whose turn it is and what to do. The board, cards, dice and other game parts are shown as panels made of large tiles; hidden information is shown as a question mark and each player only ever sees their own secrets. When it is your turn every legal move is either a highlighted tile you can tap or a button in the actions area, so you can only choose legal moves. A side list shows every player with their score, and the player to move is underlined. All tap targets are at least 30 by 30 CSS pixels, text is high contrast, and nothing relies on colour alone because every tile also carries text.",

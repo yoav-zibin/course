@@ -8,6 +8,7 @@
   "allows_leave_mid_match": false,
   "allows_join_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Two players race to bank 300 points. Your first bank must be at least 35, and you cannot bank onto the other player’s total. Start your turn with five cubes. A single 5 or 10 scores its value. Three matching faces form a Flash worth ten times the face. The wild Sun forms a Flash with the highest available pair, or scores 10 by itself. Five natural matches form a Freight Train worth 100 times the face, except five 6s win instantly and five 10s lose instantly. Scoring cubes are set aside. To clear a Flash, score again. If the Flash face appears, reroll the same cubes and ignore that throw. When all five cubes have scored, you must roll all five again. A roll with no points ends your turn and loses its unbanked points.",
   "ui_instructions": "Use Roll to throw the shown number of cubes. The table highlights newly scored cubes in gold. Bank saves your turn points and passes play, or wins at 300. If only Roll appears, the board explains what you need to do before banking.",

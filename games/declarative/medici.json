@@ -11,6 +11,7 @@
   "allows_join_mid_match": false,
   "allows_leave_mid_match": false,
   "all_state_public": false,
+  "pass_and_play_handoff": false,
   "alternative_names": [],
   "rules": "Build auction lots of up to three goods. Bid once per lot and fit purchases into your five-space ship. For three days, earn money from cargo value and cumulative commodity majorities. The richest player wins.",
   "ui_instructions": "Build auction lots of up to three goods. Bid once per lot and fit purchases into your five-space ship. For three days, earn money from cargo value and cumulative commodity majorities. The richest player wins.",
