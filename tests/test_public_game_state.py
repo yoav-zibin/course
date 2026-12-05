@@ -93,3 +93,22 @@ def test_public_state_roundtrips_storage_and_old_records_default_false(api, clas
     del old["data"]["game_versions"][0]["all_state_public"]
     path.write_text(json.dumps(old))
     assert read_snapshot(path).game_versions[0].all_state_public is False
+
+
+def test_public_match_and_history_bypass_projection_for_each_viewer(api, classified_game, monkeypatch):
+    public = replace(classified_game, all_state_public=True,
+                     server_code=classified_game.server_code + IDENTITY_VIEW)
+    api.platform._store.put_game_version(public)
+    alice, bob = api.new_user("Alice"), api.new_user("Bob")
+    match_id = api.new_match(owner=alice, game_id=public.id, joiners=[bob])
+    result = api.move(match_id, as_user=alice, next_turn=1, state={"board": ["X", None]})
+    assert result.status_code == 200, result.text
+    match = api.platform._store.get_match(match_id)
+
+    def unexpected_projection(*args, **kwargs):
+        pytest.fail("The server tried to project a public rules-state version")
+
+    monkeypatch.setattr(api.platform, "_logic_for", unexpected_projection)
+    for viewer in (alice, bob, None):
+        assert api.platform.view_state(match, viewer) == match.state
+        assert api.platform.view_history(match, viewer) == (match.initial_state, [match.state])

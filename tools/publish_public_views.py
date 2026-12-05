@@ -11,9 +11,9 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import secrets
 import subprocess
 import tempfile
+import time
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
@@ -121,7 +121,7 @@ def publish(entry, proof, credential, token, state, state_file, *, submit_only=F
         if index in progress['sessions']:
             continue
         record = {**common, 'mode': session['mode'], 'config': session['config'],
-                  'session_id': f'public-state-{index}-{secrets.token_hex(8)}'}
+                  'session_id': f'public-state-{progress["submission_id"]}-{index}'}
         verified = request(BASE, '/game-test/verify-match', {**record, **session['trace']})
         if not verified.get('verified'):
             raise ValueError('recorded playthrough was rejected')
@@ -166,6 +166,7 @@ def main():
     ]
     failed = False
     token = None
+    token_time = 0.0
     for entry in entries:
         trace = args.traces / (entry['id'] + '.json')
         if not trace.is_file():
@@ -174,9 +175,10 @@ def main():
                 failed = True
             continue
         try:
-            if token is None:
+            if token is None or time.monotonic() - token_time > 2700:
                 token = subprocess.run(['gcloud', 'auth', 'print-access-token', '--quiet'],
                                        capture_output=True, check=True, text=True, env=env).stdout.strip()
+                token_time = time.monotonic()
             result = publish(entry, json.loads(trace.read_text()), credential, token, state,
                              args.state_file, submit_only=args.submit_only)
             print(f'{entry["name"]}: {result}', flush=True)

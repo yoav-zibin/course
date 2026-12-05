@@ -22,14 +22,15 @@ def verify_fixture(path):
     package = json.loads(path.read_text())
     if not package.get('all_state_public'):
         return
-    body = GameImport.model_validate(package)
-    if not uses_public_rules_state(body.all_state_public, body.server_code):
+    source = package['server_code']
+    if not uses_public_rules_state(package['all_state_public'], source):
         raise ValueError('missing identity view')
-    schemas = body.game_schemas()
+    contract = package['unit_tests']
+    schemas = {name: contract[name + '_schema'] for name in ('state', 'move', 'view')}
     if schemas['view'] != schemas['state']:
         raise ValueError('public view schema differs from the state schema')
-    logic = GameLogic(body.server_code, game_schemas=schemas)
-    for case in body.unit_tests['cases']:
+    logic = GameLogic(source, game_schemas=schemas)
+    for case in contract['cases']:
         ctx = case['ctx']
         for name in ('state', 'expected_state'):
             if name not in case:
@@ -38,7 +39,7 @@ def verify_fixture(path):
             for viewer in [None, *(player['id'] for player in ctx['players'])]:
                 if logic.call('viewFor', state, viewer, ctx=ctx) != state:
                     raise ValueError(f"{case['name']}: viewer received a different state")
-    verify_example_presentations(body.declarative_ui, body.unit_tests['cases'])
+    verify_example_presentations(package['declarative_ui'], contract['cases'])
 
 
 def build_candidate(entry):
