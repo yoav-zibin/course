@@ -21,7 +21,7 @@ jobs:
         with:
           github-token: ${{ github.token }}
           repository: yoav-zibin/course
-          run-id: '47541054903'
+          run-id: '47540373323'
           name: BuildPlay-web
           path: game_platform
       - working-directory: game_platform
@@ -30,4 +30,4 @@ jobs:
           pip install -r requirements.txt
           npm ci
           npx playwright install --with-deps webkit
-          npx playwright test -c frontends/portal/diagnostic.config.ts navigation-scroll.spec.ts --grep "all play options reachable" --retries 0
+          npx playwright test -c frontends/portal/diagnostic.config.ts paired-timing.spec.ts --retries 0
