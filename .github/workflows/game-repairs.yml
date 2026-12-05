@@ -21,7 +21,7 @@ jobs:
         with:
           github-token: ${{ github.token }}
           repository: yoav-zibin/course
-          run-id: '47541054903'
+          run-id: '47541648488'
           name: BuildPlay-web
           path: game_platform
       - working-directory: game_platform
@@ -30,4 +30,4 @@ jobs:
           pip install -r requirements.txt
           npm ci
           npx playwright install --with-deps webkit
-          npx playwright test -c frontends/portal/diagnostic.config.ts move-animations.spec.ts --grep "the destination supplies its identity" --retries 0
+          npx playwright test -c frontends/portal/diagnostic.config.ts move-animations.spec.ts --grep "the next turn becomes playable" --retries 0
