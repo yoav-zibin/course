@@ -331,6 +331,8 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     gamesLabel:t('ui.portal.nav_games','Games'),matchesLabel:t('ui.portal.nav_matches','Matches'),
     onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),
   };
+  const matchLinks=boardVisible&&navWidth>0&&!matchMenuOpen
+    ? <View style={{width:navWidth,alignItems:'center'}}><PortalNavigation {...navigationProps}/></View> : null;
   const header=<PortalHeader width={boardVisible?Math.min(width-80,700):width} insideDialog={boardVisible} locale={p.locale} baseUrl={p.baseUrl} account={p.account} balance={p.profile?.token_balance??p.account?.token_balance??0} unread={p.unreadNotifications} ready={p.ready}
         {...navigationProps} selected={screen==='games'?'games':'matches'}
         gameDetails={gameDetails}
@@ -362,9 +364,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     <SafeAreaView style={[s.safe,{direction:getDirection()}]} edges={['top','bottom','left','right']}>
       <StatusBar style="light" />
       {showDetails&&header}
-      {boardVisible&&(!matchFocused||navWidth>0)&&<View style={s.matchDockSpace}>
-        {navWidth>0&&!matchMenuOpen&&<View style={{width:navWidth,alignItems:'center'}}><PortalNavigation {...navigationProps}/></View>}
-      </View>}
+      {boardVisible&&!matchFocused&&<View style={s.matchDockSpace}>{matchLinks}</View>}
       <View style={{flex:1,flexDirection:'row',minHeight:0}}>
         {backgammonStage||fillBoard?<View style={s.boardFrame}>{contentBody}</View>:
         <ScrollView ref={content} key={contentKey} testID={gameDetails?'game-detail-scroll':undefined} style={{flex:1,minWidth:0}} scrollEnabled={!fittedBoard}
@@ -382,6 +382,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
           scrollEventThrottle={32}>
           {gameDetails?<View style={[s.content,s.detailContent,{padding:width<600?14:28}]}>{contentBody}</View>:contentBody}
         </ScrollView>}
+        {matchFocused&&matchLinks}
       </View>
       {!matchMenuOpen&&!account&&!inbox&&<NotificationPrompt/>}
       {account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}

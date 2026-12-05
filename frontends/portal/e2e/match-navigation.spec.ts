@@ -35,7 +35,7 @@ test('online matches use the shared navigation and retain their public game thro
     await expect(page.getByTestId('game-stage')).toBeVisible();
     await expect(page.getByText(/^(?:Public match|Invite only)$/)).toHaveCount(0);
     await expect(page.getByRole('heading',{name,exact:true})).toHaveCount(0);
-    await expect(matchesNavigation(page)).toHaveCount(0);
+    await expect(matchesNavigation(page)).toHaveCount(viewport.width===1440?1:0);
     await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
     await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
     await expect(backToMatches(page)).toHaveCount(0);
@@ -87,7 +87,7 @@ test('single-player matches use the shared navigation and resume the played boar
     await page.setViewportSize(viewport);
     await expect(backToMatches(page)).toHaveCount(0);
     await expect(page.getByText(/^(?:On this device|Saved on this device)$/)).toHaveCount(0);
-    await expect(matchesNavigation(page)).toHaveCount(0);
+    await expect(matchesNavigation(page)).toHaveCount(viewport.width===1440?1:0);
     await activate(page.getByTestId('match-menu-button'),isMobile);
     await expect(page.getByText('Saved in the cloud',{exact:true})).toBeVisible();
     await expect(matchesNavigation(page)).toHaveCount(1);
@@ -100,11 +100,11 @@ test('single-player matches use the shared navigation and resume the played boar
     await expect(page).toHaveURL(matchUrl);
     await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
     await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
-    await expect(matchesNavigation(page)).toHaveCount(0);
+    await expect(matchesNavigation(page)).toHaveCount(viewport.width===1440?1:0);
     await activate(page.getByTestId('match-menu-button'),isMobile);
     await expect(page.getByText('1 moves · 2 players · Pass and play',{exact:true})).toBeVisible();
     await activate(page.getByTestId('match-menu-button'),isMobile);
-    await expect(matchesNavigation(page)).toHaveCount(0);
+    await expect(matchesNavigation(page)).toHaveCount(viewport.width===1440?1:0);
     await expect(backToMatches(page)).toHaveCount(0);
     await expect(page.getByRole('button',{name:'Report a bug or request a feature',exact:true})).toBeVisible();
     await activate(page.getByTestId('match-menu-button'),isMobile);
