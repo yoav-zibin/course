@@ -13,43 +13,35 @@ The flag is versioned with the rules. Existing matches pinned to older downloade
 packages keep their original behavior; a new local match from the refreshed game
 uses its reviewed classification. Historical rules and saved moves are preserved.
 
-The 21 checked-in declarative submissions explicitly classify all games. Public:
-Backgammon, Checkers, Chess, Connect Four, Domineering, four-player Chess, Gomoku,
-Hex, Mancala, Nim, Pig, Quoridor, Reversi, and Tic-tac-toe. Hidden: Battleship,
-Crazy Eights, Go Fish, Guess Who, Hearts, Memory, and Spades. The generators retain
-these classifications, as do bundled Tic-tac-toe and the native Connect Four
-fixture.
+The [December 5 catalog review](../games/public-view-migration.json) covers
+the 817 games then published and records each public game and each changed
+classification with its reviewed version and rules hash. Cartographers
+(Two-Player), Casino War, Six-Card Golf, Trivial Pursuit and War require a
+server projection. The checked-in packages also classify their implemented
+rules, including simplified adaptations with visible positions and rolls.
 
-The production catalog was also reviewed on November 19, 2026. The bounded
-[manifest](../games/public-state-review.json) records all 149 published declarative
-games, their reviewed versions and rule-source hashes, the chosen Boolean, and
-the reason for it: 78 public and 71 hidden. These classifications describe the
-implemented rules and filtered views, including concealed draw piles in games
-whose current board is otherwise public.
+New public versions use the [shared rules-state contract](server-side-game-api.md#public-rules-state-and-private-projections).
+The server and offline player skip the callable `viewFor` for those versions.
+The client reducer derives per-player display fields from the shared state.
+This applies to live play and replay. Older pinned versions keep the state
+format expected by their original reducer.
 
-Changing checked-in submissions does not update games already in the database.
-After deploying the API, apply this review through the ordinary metadata-only
-`PATCH /games/{id}` endpoint:
+The catalog migration uses the ordinary `PATCH /games/{id}` endpoint. Apply
+flag-only changes through the metadata path. For each server and presentation
+migration, run the **Public game view migration** workflow and download its
+`public-view-traces-*` artifacts into one directory. The publication tool
+checks the live rules hash, converts the stored approved examples, verifies
+the resulting sources against the CI artifact, and records the authoring
+playthroughs before PATCH. Its resume file records submitted IDs and verified
+sessions. It does not store the password.
 
 ```sh
-python -m game_platform.tools.publish_public_state_flags
-python -m game_platform.tools.publish_public_state_flags --apply \
+python -m game_platform.tools.publish_public_views \
+  --traces /private/path/to/public-view-traces \
   --secret-file /private/path/to/master-password \
-  --report /private/path/to/public-state-publication.json
+  --state-file /private/path/to/public-view-progress.json
 ```
 
-The first command is read-only. The second checks every reviewed game before
-the first write, then rechecks the exact source and version immediately before
-each update. An intervening source or version edit requiring a write stops the
-run for review. Updates send only the Boolean and the authorization secret;
-rules, presentation and validation artifacts are omitted. Already-correct flags
-are accepted on reruns, including the new versions created by a prior run. The
-secret stays in its private file and is never included in output or reports.
-
-When concurrent updates to `main` keep superseding automatic deployments, the
-`Deploy tested main revision` workflow accepts a completed, successful push-to-main
-CI/CD run ID. It verifies the required checks and artifact provenance, deploys
-that exact source and web build, preserves private configuration, and restores
-the previous release if verification fails. It refuses to replace a newer
-production revision. Trigger it with `gh workflow run deploy-tested.yml --ref main
--f ci_run_id=RUN_ID`, then apply the reviewed flags after deployment succeeds.
+The [November 19 classification manifest](../games/public-state-review.json)
+and its metadata-only publication tool remain available for the reviewed
+historical versions.

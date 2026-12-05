@@ -1,31 +1,34 @@
 name: Public game view migration
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'games/public-view-migration.json'
-      - 'audit/public-views.py'
-      - 'tools/migrate_public_views.mjs'
-      - '.github/workflows/public-game-views.yml'
+    inputs:
+      mode:
+        description: Checked-in packages or live publication candidates
+        type: choice
+        options: [fixtures, live]
+        default: fixtures
+      game:
+        description: Optional exact game name or fixture slug
+        type: string
 
 permissions:
   contents: read
-concurrency:
-  group: public-game-views
-  cancel-in-progress: true
 
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        shard: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]
+        shard: ${{ fromJSON(inputs.game != '' && '[0]' || '[0,1,2,3,4,5,6,7,8,9,10,11]') }}
     defaults:
       run:
         working-directory: game_platform
+    env:
+      MODE: ${{ inputs.mode }}
+      GAME: ${{ inputs.game }}
+      SHARD: ${{ matrix.shard }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -37,19 +40,21 @@ jobs:
           cache: pip
           cache-dependency-path: game_platform/requirements.txt
       - uses: actions/setup-node@v4
+        if: inputs.mode == 'live'
         with:
           node-version: '22'
           cache: npm
           cache-dependency-path: game_platform/package-lock.json
       - run: pip install -r requirements.txt
       - run: npm ci
-      - name: Verify identity and rendering for checked-in packages
-        run: PYTHONPATH=.. python audit/public-views.py fixtures --shards 12 --shard ${{ matrix.shard }}
-      - name: Generate traces through the candidate presentation for published games
-        if: ${{ !cancelled() }}
-        run: PYTHONPATH=.. python audit/public-views.py live --shards 12 --shard ${{ matrix.shard }} --output "$RUNNER_TEMP/public-view-traces"
+        if: inputs.mode == 'live'
+      - name: Verify selected games
+        run: |
+          args=(--shards 12 --shard "$SHARD")
+          if [[ -n "$GAME" ]]; then args=(--game "$GAME"); fi
+          PYTHONPATH=.. python audit/public-views.py "$MODE" "${args[@]}" --output "$RUNNER_TEMP/public-view-traces"
       - uses: actions/upload-artifact@v4
-        if: ${{ !cancelled() }}
+        if: inputs.mode == 'live' && !cancelled()
         with:
           name: public-view-traces-${{ matrix.shard }}
           path: ${{ runner.temp }}/public-view-traces
