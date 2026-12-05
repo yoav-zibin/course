@@ -12807,3 +12807,22 @@ one to the opponent. The final scoreboard gives the match winner.
 [365 Games instructions](https://www.kmart.com.au/wcsstore/Kmart/pdfs/43383603_Manual.pdf#page=10) ·
 [King’s Resort combinations](https://kings-resort.com/news/new-at-kings-barbut) ·
 [Vari rules](https://pedia.games/en/games/barbut)
+
+### Bisca v2
+
+Export [pinned v1](https://buildplay.fun/games/53fcf84d-b6e5-4af2-b17e-417e378f0944/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`,
+`ui-instructions.txt` from `game_ui_rules`, and `translations.json` without
+synthesized English. Take `unit-tests.json` from the
+[v1 authoring package](https://github.com/yoav-zibin/course/blob/75f5d88/games/declarative/bisca.json).
+Use sorted two-space UTF-8 JSON and LF endings. Apply [the repair](bisca-v1.patch)
+with `patch -p1 --fuzz=0`. Regenerate the authoring package with
+`python3 tools/build_archived_trick_games.py bisca`.
+
+The board shows the active action, match points, stock and trump, and both
+the current and last completed trick. It reveals deal points at the end of
+each deal. The two-player match reports its winning seat when a player
+reaches four game points. BuildPlay retains three-card play for two or four
+players, counterclockwise draws, and partnership scoring for four.
+[Pagat's Bisca rules](https://www.pagat.com/aceten/bisca.html) ·
+[Suecaria's Bisca rules](https://suecaria.com/bisca)

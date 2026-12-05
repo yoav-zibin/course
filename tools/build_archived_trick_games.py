@@ -5,7 +5,7 @@ import re
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS as BOARD_STRINGS
 
-ARCHIVED_TABLE_GAMES = {"bisca", "gaigel", "triomphe", "bierkopf", "koenigrufen"}
+ARCHIVED_TABLE_GAMES = {"gaigel", "triomphe", "bierkopf", "koenigrufen"}
 STAGED_TABLE_GAMES = {"binokel", "bura", "ninety_nine_trick", "julepe", "ruff_and_honours", "mouche"}
 SEQUENCE_GAMES = {"fox_in_the_forest", "kille_varmland", "poch"}
 ARCHIVED_TABLE_GAMES |= STAGED_TABLE_GAMES | SEQUENCE_GAMES
@@ -18,7 +18,7 @@ STANDARD_INDEX = {"bete", "bester_bube", "black_maria", "brusquembille", "calabr
                   "funfzehnern", "karnoffel", "knuffeln", "polignac", "ramsch", "reversis", "ristikontra"}
 AUCTION_GAMES = {"boston", "coinche", "dreierles", "dreiertarock", "five_hundred", "preference", "quadrille", "zwikken"}
 TAROT_GAMES = {"dreierles", "dreiertarock"}
-AUTHORED_TABLE_GAMES = {"boston", "briscan", "cucu", "cucumber", "ganjifa", "mariage", "michigan", "one_thousand_one", "put", "rams", "reversis", "triomphe", "twenty_nine"}
+AUTHORED_TABLE_GAMES = {"bisca", "boston", "briscan", "cucu", "cucumber", "ganjifa", "mariage", "michigan", "one_thousand_one", "put", "rams", "reversis", "triomphe", "twenty_nine"}
 GAMES = AUTHORED_TABLE_GAMES | CHOICE_GAMES | EXCHANGE_GAMES | CONTRACT_GAMES | INDEXED_GAMES | STANDARD_INDEX | AUCTION_GAMES | {"agram", "brisca", "german_whist", "sedma", "sueca", "tarocchi"}
 TEAM_GAMES = {"bisca", "bierkopf", "ruff_and_honours", "tarocchi"} | (CHOICE_GAMES - ACTION_GAMES - {"oh_hell"}) | {"twenty_nine"} | CONTRACT_GAMES | {"doppelkopf", "jass", "schafkopf", "sueca", "tarneeb"}
 TEXT = {
@@ -83,7 +83,7 @@ def rebuild(kind, package, source):
         return
 
     if kind in AUTHORED_TABLE_GAMES:
-        if kind in {"cucumber", "one_thousand_one", "rams"}:
+        if kind in {"bisca", "cucumber", "one_thousand_one", "rams"}:
             package["server_code"] = (PACKAGES / f"{kind}_server.js").read_text(encoding="utf-8")
         ui = package["declarative_ui"]
         words = json.dumps(ui["strings"], ensure_ascii=False, sort_keys=True)
@@ -114,10 +114,7 @@ def rebuild(kind, package, source):
              "CDHST" if kind in TAROT_GAMES else
              "CDHS" if kind in STANDARD_INDEX | AUCTION_GAMES | CONTRACT_GAMES | CHOICE_GAMES | EXCHANGE_GAMES else "SHDC")
     deck = []
-    if kind == "bisca":
-        suits = "CDHS"
-        deck = [(suit, rank) for suit in range(4) for rank in ("2", "3", "4", "5", "6", "Q", "J", "K", "7", "A")]
-    elif kind == "kille_varmland":
+    if kind == "kille_varmland":
         suits = "X"
         deck = [(0, str(card//2+1)) for card in range(42)]
     elif kind == "koenigrufen":
@@ -142,7 +139,7 @@ def rebuild(kind, package, source):
     if kind in CHOICE_GAMES:
         settings["choice_table"] = True
     if kind in ACTION_GAMES:
-        settings.update(action_table=True, team_scores=kind in {"twenty_nine", "bisca", "bierkopf", "ruff_and_honours"})
+        settings.update(action_table=True, team_scores=kind in {"twenty_nine", "bierkopf", "ruff_and_honours"})
     if kind in ARCHIVED_TABLE_GAMES:
         settings["archived_table"] = kind
     if kind == "koenigrufen":
