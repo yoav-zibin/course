@@ -4,7 +4,7 @@ import json
 
 from build_archived_abstract_games import PACKAGES
 
-GAMES = {"sleeping_queens": "queens", "monopoly_deal": "properties", "unstable_unicorns": "unicorns"}
+GAMES = ("sleeping_queens", "monopoly_deal", "unstable_unicorns")
 PALETTE = ("#b99479", "#9bcbd5", "#d99cae", "#ead0a5", "#dd9492", "#f1d58b", "#a8c7a0", "#9da9ce")
 
 
@@ -78,36 +78,62 @@ def rebuild_monopoly_deal(package):
     package["server_code"] = (PACKAGES / "monopoly_deal_server.js").read_text(encoding="utf-8")
 
 
-def rebuild(package, kind, source):
-    strings = package["declarative_ui"]["strings"]
-    types = {"selected": {"shape": "rect", "width": 88, "height": 86, "color": "#ffde8e"}}
-    for i, hue in enumerate(PALETTE):
-        types[f"card_{i}"] = {"shape": "rect", "width": 80, "height": 78, "color": hue,
-                              "font_size": 35, "text_color": "#273843"}
-        types[f"dot_{i}"] = {"shape": "circle", "width": 25, "height": 25, "color": hue,
-                             "font_size": 15, "text_color": "#253740"}
-    return {
+def rebuild_unstable_unicorns(package):
+    phrases = json.loads((PACKAGES / "locales" / "unstable_unicorns.json").read_text(encoding="utf-8"))
+    used = {
+        "card_unicorn", "card_draw_two", "card_steal", "card_destroy", "collect_more",
+        "collect_play", "collect_previous", "collect_wait", "deck_label", "discard_label",
+        "draw_button", "hand_label", "no_cards", "over", "pass_button", "phase_action",
+        "phase_draw", "tie", "waiting_platform", "wins",
+    }
+    for locale, text in phrases.items():
+        existing = (package["declarative_ui"]["strings"] if locale == "en"
+                    else package["translations"][locale]["client_strings"])
+        localized = {key: value for key, value in existing.items()
+                     if key in used or key.startswith("server_")}
+        localized.update((key, value) for key, value in text.items() if key not in ("rules", "ui"))
+        if locale == "en":
+            strings = localized
+            package.update(rules=text["rules"], ui_instructions=text["ui"])
+        else:
+            package["translations"][locale].update(
+                client_strings=localized, game_logic_rules=text["rules"], game_ui_rules=text["ui"])
+
+    def rect(width, height, color):
+        return {"shape": "rect", "width": width, "height": height, "color": color}
+
+    types = {
+        "stable": rect(174, 56, "#443751"),
+        "current_stable": rect(174, 56, "#654d73"),
+        "legal": rect(86, 50, "#d8bee9"),
+        "selected": rect(86, 50, "#ffdd9e"),
+        "card_icon": {"shape": "text", "width": 32, "height": 16, "font_size": 16, "text_color": "#1f152b"},
+        "baby": {**rect(21, 20, "#ffb9d5"), "font_size": 14, "text_color": "#342036"},
+        "unicorn": {**rect(21, 20, "#d9c2f1"), "font_size": 14, "text_color": "#342036"},
+        "empty_unicorn": {**rect(21, 20, "#32263e"), "font_size": 14, "text_color": "#a091ad"},
+    }
+    for color, shade in (("lilac", "#dfc8f7"), ("blue", "#badce9"),
+                         ("peach", "#ffdab4"), ("rose", "#fac1d0")):
+        types[color] = rect(78, 42, shade)
+    width, height = 390, 374
+    package["declarative_ui"] = {
         "format": "buildplay-ui",
         "version": 1,
-        "viewport": {"width": 620, "height": 608},
-        "boards": [
-            {"id": "main", "kind": "free", "x": 0, "y": 0, "width": 620, "height": 608,
-             "color": "#273945", "line_color": "#4b6271"},
-            {"id": "collections", "kind": "zone", "x": 12, "y": 110, "width": 596, "height": 243,
-             "color": "#394f5b", "line_color": "#627a84"},
-        ],
+        "viewport": {"width": width, "height": height},
+        "boards": [{"id": "main", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+                    "color": "#2d2338", "line_color": "#2d2338"}],
         "piece_types": types,
         "strings": strings,
-        "ui_code": f"const BOARD = {json.dumps({'kind': kind})};\n"
-                   f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False, sort_keys=True)};\n\n"
+                   + (PACKAGES / "unstable_unicorns_ui.js").read_text(encoding="utf-8"),
     }
+    package["server_code"] = (PACKAGES / "unstable_unicorns_server.js").read_text(encoding="utf-8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("games", nargs="*", default=list(GAMES))
     args = parser.parse_args()
-    source = (PACKAGES / "archived_collection_cards_ui.js").read_text(encoding="utf-8")
     for kind in args.games:
         if kind not in GAMES:
             parser.error(f"Unknown game: {kind}")
@@ -118,6 +144,6 @@ if __name__ == "__main__":
             package["declarative_ui"] = queens_table(package["declarative_ui"]["strings"], queens_source)
         elif kind == "monopoly_deal":
             rebuild_monopoly_deal(package)
-        else:
-            package["declarative_ui"] = rebuild(package, GAMES[kind], source)
+        elif kind == "unstable_unicorns":
+            rebuild_unstable_unicorns(package)
         path.write_text(json.dumps(package, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

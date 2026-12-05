@@ -23,6 +23,24 @@ A block cannot connect to a closed palace. Equal-size palaces leave the
 largest-palace bonus with the earlier claim.
 [2014 publisher rulebook](https://world-of-board-games.com.sg/docs/Medina2ed.pdf#page=2)
 
+### Unstable Unicorns v2
+
+Export [pinned v1](https://buildplay.fun/games/f674ec4c-7d50-47d0-ae78-4d8925ba4198/versions/1)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, and
+`translations.json` without synthesized English. Export `game_logic_rules` and
+`game_ui_rules` as `rules.txt` and `ui-instructions.txt`. Take `unit-tests.json`
+from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/55a6a770e0d18b4a599b1dcbe4d0822331354635/games/declarative/unstable_unicorns.json).
+Use sorted two-space UTF-8 JSON, LF endings and a final newline. Apply
+[the repair](unstable-unicorns-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the [authoring package](../declarative/unstable_unicorns.json) with
+`python3 tools/build_archived_collection_cards.py unstable_unicorns`.
+
+The simplified 40-card variant keeps its five-unicorn goal, protected Babies
+and the option to pass after drawing. The board shows legal cards, named
+spell targets, stable progress, public action feedback and the reason for
+the result. Computer spells target the eligible rival with the largest stable.
+[Publisher's second-edition rules](https://news.lincc.org/sites/default/files/lot-manuals/unstable%20unicorns%20card%20game%20rule%20book%202nd%20edition.pdf)
+
 ### Mexico v2
 
 Export [pinned v1](https://buildplay.fun/games/a67f255a-fe36-4f01-b6ac-7989c9473077/versions/1)
