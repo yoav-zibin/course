@@ -12435,6 +12435,23 @@ Use LF endings, final newlines and sorted two-space UTF-8 JSON where applicable.
 Apply [teen-patti-v2-funded-bets.patch](teen-patti-v2-funded-bets.patch) with `patch -p1`.
 Calls, raises and shows require sufficient chips. Seats below the next boot sit out, and the match settles early when fewer than two seats can fund another hand.
 
+### Teen Patti v4 table and showdown
+
+Export [pinned v3](https://buildplay.fun/games/f2c58bf9-618b-4255-8319-887c4393903b/versions/3)
+as `server.js`, `ui.js`, `presentation.json` without `ui_code`, `rules.txt`,
+`ui-instructions.txt`, `tutorial.json`, the seven submitted locales as
+`translations.json`, and the existing authoring schemas and examples as
+`unit-tests.json`. Normalize to LF with final newlines and sort JSON keys
+with two-space UTF-8 indentation. Apply
+[the repair](teen-patti-v3-table-and-showdown.patch) with `patch -p1 --fuzz=0`.
+
+The table gives the current seat, priced actions, last action, and hand and
+match results. A fold win keeps cards private, and comparisons show the
+participating hands. An action-limit comparison can follow a fold. The
+engine reports the terminal win or draw. A-2-3 ranks directly below A-K-Q
+as in [Octro’s rules](https://tpf2.octrocdn.com/learn-teen-patti/index.html).
+The existing seats, chip limits, and heads-up show variant are preserved.
+
 ### Bulls and Cows (Bulgarian) v3
 
 Export [pinned v2](https://buildplay.fun/games/8d7471fa-fd7b-412c-9f81-c03dc6ab8112/versions/2)
