@@ -11,7 +11,10 @@ const gameUI = {
     const view = state.view;
     const strings = {...WORDS, ...state.strings};
     const t = (key, args = {}) => strings[key].replace(/\{(\w+)\}/g, (_, name) => args[name] ?? '');
-    const names = state.players.map(player => Array.from(player.name).slice(0, 14).join(''));
+    const names = state.players.map(player => {
+      const characters = Array.from(player.name);
+      return characters.length > 12 ? characters.slice(0, 11).join('') + '…' : player.name;
+    });
     const seat = state.acting_for_player_index;
     const turn = state.turn_of_player_indices?.[0];
     const over = state.status === 'over';
@@ -56,29 +59,29 @@ const gameUI = {
     const status = over ? (view.winner == null ? t('over') : t('wins',{name:names[view.winner]})) :
       turn == null ? t('waiting_platform') :
       active ? t('shed_turn') : t('duel_turn',{name:names[turn]});
-    label('status', status, 20, 10, 27, '#f6cc80');
+    label('status', status, 20, 10, 22, '#f6cc80');
     view.counts.forEach((count, index) => {
-      const x = 20 + index * 188;
+      const y = 47 + index * 23;
       const name = names[index];
-      label('player_'+index, index === view.you ? t('player_line_you',{name}) : name, x, 48, 18,
+      label('player_'+index, index === view.you ? t('player_line_you',{name}) : name, 20, y, 16,
         !over && index === turn ? '#f6cc80' : '#f9ecd9');
-      label('count_'+index, t('cards',{count}), x, 70, 17, '#b0d7ca');
+      label('count_'+index, t('cards',{count}), 280, y, 17, '#b0d7ca');
     });
 
     const last = view.lastAction;
     const feedback = last?.type === 'pass' ? t('passed',{name:names[last.seat]}) :
       last?.type === 'play' ? t('played',{name:names[last.seat], cards:last.cards.map(face).join(' ')}) :
       t('shed_empty');
-    label('feedback', feedback, 20, 110, 18, '#b0d7ca');
+    label('feedback', feedback, 20, 110, 16, '#b0d7ca');
     view.pile.forEach((value, index) => card('pile_'+index, value, HAND_START+index*HAND_STEP, 167));
     if (view.opening && !over) {
-      label('action_hint', t('opening_hint'), 20, 206, 17);
+      label('action_hint', t('opening_hint'), 20, 206, 16);
     } else if (active) {
       const hint = !view.pile.length ? 'duel_lead' : !plays.length ? 'duel_pass_only' :
         view.pile.length === 1 ? 'duel_follow_one' : 'duel_follow_set';
-      label('action_hint', t(hint,{count:view.pile.length}), 20, 206, 17);
+      label('action_hint', t(hint,{count:view.pile.length}), 20, 206, 16);
     } else if (last?.type === 'pass' && !over) {
-      label('action_hint', t('shed_empty'), 20, 206, 17);
+      label('action_hint', t('shed_empty'), 20, 206, 16);
     }
 
     if (hand.length && !over) {

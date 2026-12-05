@@ -13820,6 +13820,12 @@ the next action, and the winner.
 [Bicycle Presidents](https://bicyclecards.com/how-to-play/presidents) ·
 [Pagat President](https://www.pagat.com/climbing/president.html)
 
+For v3, export `ui.js` and `translations.json` from
+[pinned v2](https://buildplay.fun/games/bd0119f6-4e95-47d1-b750-407661bb6b9a/versions/2)
+using the same formats. Apply [the v2 repair](president-duel-v2.patch) with
+`patch -p1 --fuzz=0`. The seats have separate rows and the translated reply
+prompts fit the board.
+
 ### Brag v2
 
 Export [pinned v1](https://buildplay.fun/games/442a937b-879e-4b40-b91d-c2f122b21dbe/versions/1)
