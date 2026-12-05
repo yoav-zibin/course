@@ -13694,3 +13694,21 @@ The board marks legal pieces and destinations, shows progress through the
 series, and gives explicit pass, promotion, check and result feedback.
 [Variant Chess tournament rules](https://www.mayhematics.com/s/iprog.htm)
 · [Learn and Master Progressive Chess](https://zalozba.fri.uni-lj.si/guid2017.pdf)
+
+### Sette e mezzo, six-round duel, v2
+
+Export [pinned v1](https://buildplay.fun/games/1c610f80-5823-4bc4-9da7-39e4de02b671/versions/1)
+as `ui.js` from `declarative_ui.ui_code`, `presentation.json` from the other
+presentation fields, `translations.json` without synthesized English, and
+`ui-instructions.txt` from `game_ui_rules`. Use sorted two-space UTF-8 JSON and
+one final LF in each file. Apply [the repair](sette-e-mezzo-duel-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the embedded reducer in the
+[authoring package](../declarative/sette_e_mezzo.json) with
+`python3 tools/build_archived_card_tables.py sette_e_mezzo`.
+
+This variant alternates the bank over six rounds with two players. Two-card
+7½ breaks a tie with a longer 7½, and the banker wins other equal totals.
+The table labels the active hand, keeps the last round result visible after
+the redeal, and shows the locked total when a player stands with the wild king.
+[Pagat rules](https://www.pagat.com/banking/sette_e_mezzo.html) ·
+[Sisal rulebook](https://www.sisal.it/content/dam/new-dam/italy/canali/sisal-it/doc-pdf/giochi-di-carte/regolamenti-giochi/setteemezzo.pdf#page=4)

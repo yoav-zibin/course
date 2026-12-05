@@ -18,7 +18,7 @@ def rebuild(kind, package, source):
         reducer = (PACKAGES / "blackjack_dealer_duel_ui.js").read_text(encoding="utf-8")
         package["declarative_ui"]["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + reducer
         return
-    if kind in {"baccarat", "five_card_draw"}:
+    if kind in {"baccarat", "five_card_draw", "sette_e_mezzo"}:
         spec = package["declarative_ui"]
         spec["ui_code"] = f"const WORDS = {json.dumps(english, ensure_ascii=False)};\n\n" + (
             PACKAGES / f"{kind}_ui.js"
