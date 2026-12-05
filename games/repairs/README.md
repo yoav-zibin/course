@@ -13124,3 +13124,10 @@ the latest action, and shows capital counts and why the match ended. The game
 reports wins and draws to the Portal.
 [Hasbro instructions](https://instructions.hasbro.com/en-us/instruction/axis-and-allies-pacific) ·
 [Avalon Hill 2001 rulebook](https://assets-us-01.kc-usercontent.com/500e0a65-283d-00ef-33b2-7f1f20488fe2/7ac13a0b-6513-4675-ba51-49d464e0f1ff/9b4612b9be4c44eef4a06b02844ca8d9.pdf#page=9).
+
+For v3, export `all_state_public` from
+[pinned v2](https://buildplay.fun/games/6def41d5-f3f7-416e-bbfe-18be4e70ab33/versions/2)
+as `all_state_public.json` with a final LF. Apply
+[the visibility repair](axis-allies-pacific-v2.patch) with `patch -p1 --fuzz=0`.
+Every seat and spectator already receives the full board. New pass-and-play
+matches can advance turns without a private-hand screen.
