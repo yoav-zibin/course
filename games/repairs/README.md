@@ -3,6 +3,25 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
+### Dominion: Nocturne v2
+
+Export [pinned v1](https://buildplay.fun/games/8320da1f-b123-48bb-adf7-4ce34b3ba720/versions/1).
+Use `server_code` as `server.js`, `declarative_ui.ui_code` as `ui.js`,
+and the rest of `declarative_ui` as `presentation.json`. Use the stored
+import's `unit_tests` as `unit-tests.json`, and translations without
+synthesized English as `translations.json`. Export `game_logic_rules`
+and `game_ui_rules` as `rules.txt` and `ui-instructions.txt`.
+Use sorted two-space UTF-8 JSON and one final LF for each file.
+Apply [the repair](dominion-nocturne-v1.patch) with `patch -p1 --fuzz=0`.
+
+The two-to-four-player variant keeps the fixed supply, simplified Ghost Town
+and Monastery effects, three recurring Boons, and immediate supply endings.
+Played cards stay out of the discard until cleanup, so Ghost Town cannot
+draw itself. The board groups hand copies and shows purchase costs, legal
+actions, the active player, public move feedback, and the final scores.
+[Rio Grande Games Nocturne rules](https://www.riograndegames.com/wp-content/uploads/2022/03/Dominion-Rules-Nocturne.pdf) ·
+[Dominion base game](https://www.riograndegames.com/games/dominion/)
+
 ### Yaniv v2
 
 Export [pinned v1](https://buildplay.fun/games/1724a9f7-cee8-4c00-b1fe-d4326163cd47/versions/1)
