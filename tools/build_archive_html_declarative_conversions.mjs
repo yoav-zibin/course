@@ -630,7 +630,7 @@ function build(entry) {
     }
   }
   const payload={
-    all_state_public:source.all_state_public,
+    all_state_public:source.all_state_public, pass_and_play_handoff:source.pass_and_play_handoff,
     name:title,
     alternative_names:ALTERNATIVE_NAMES[title.replace(/ \(Declarative\)$/, '').replace(/[!?]+$/, '').toLowerCase()],
     description,allowed_player_counts:source.allowed_player_counts,

@@ -599,7 +599,7 @@ function packageFor(entry) {
       game_logic_rules:metadata.rules[i],game_ui_rules:metadata.ui[i],
       tutorial_strings:{[entry.rules]:metadata.rules[i],[entry.ui]:metadata.ui[i],[title]:translatedTitle},client_strings:{...strings,title:translatedTitle}};
   }
-  const payload = {all_state_public:source.all_state_public,
+  const payload = {all_state_public:source.all_state_public, pass_and_play_handoff:source.pass_and_play_handoff,
     name:title,
     alternative_names:ALTERNATIVE_NAMES[title.replace(/ \(Declarative\)$/, '').replace(/[!?]+$/, '').toLowerCase()],
     description:entry.rules,allowed_player_counts:entry.players,

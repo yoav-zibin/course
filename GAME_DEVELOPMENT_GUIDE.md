@@ -24,6 +24,12 @@ game, follow the partial-update instructions below.
 2. Define state, move and view schemas and complete initial, intermediate and terminal examples.
    For public games, use the [identity view contract](docs/server-side-game-api.md#public-rules-state-and-private-projections)
    and derive player-specific display data inside the presentation reducer.
+   For hidden-state games, compare `viewFor` for every seat at the same position
+   in each phase. Set `pass_and_play_handoff: false` when the board and gameplay
+   information are shared and the rules conceal secrets from all seats. Keep
+   the handoff for private hands, roles, clues or choices shown to one seat.
+   Seat labels, orientation and legal-action controls can vary on a shared
+   board. See the [handoff contract](docs/server-side-game-api.md#pass-and-play-handoff).
    Include `expected_outcome` in the terminal examples. Cover a zero-token
    ending and any ties or other distinct endings supported by the game.
 3. Build a `declarative_ui` package conforming to [the schema](schemas/declarative-ui.schema.json).
@@ -97,7 +103,10 @@ runners, investigates failures, and validates repairs. See
 Update an existing game only through `PATCH /games/{game_id}`, including its
 submission secret or the configured master password in
 `game_addition_request_id_and_secret`. Send only the content fields that should
-change; omit unchanged fields instead of sending `null`. PATCH returns HTTP 200;
+change; omit unchanged fields instead of sending `null`. Both visibility flags
+are accepted on creation and edits. Only hidden-state games accept
+`pass_and_play_handoff`, and publishing as public clears that option.
+PATCH returns HTTP 200;
 the POST routes create new games only (HTTP 201). Server logic, unit-test and
 mechanical-rule changes run server checks and random walks;
 presentation changes require the recorded test flow for the complete resulting
