@@ -11896,3 +11896,20 @@ and 500-flip draw limit are preserved. The loss resolves when the next
 required flip cannot happen. The table keeps the last card visible after
 collection and identifies the turn, remaining payment, and pile recipient.
 [Pagat's rules](https://www.pagat.com/war/beggar_my_neighbour.html).
+
+### Dreidel v2
+
+Export [pinned v1](https://buildplay.fun/games/b3fa5b4a-967d-40d7-8d3b-5154016f07d1/versions/1)
+as `ui.js`, `presentation.json` without `ui_code`, and `translations.json`
+without the synthesized English bundle. Use sorted two-space UTF-8 JSON and
+LF endings with a final newline. Apply [the repair](dreidel-v1.patch) with
+`patch -p1 --fuzz=0`. Regenerate the repository package with
+`python3 tools/build_archived_dice_games.py dreidel`.
+
+The compact board highlights the current player, makes the dreidel tappable
+and retains the Spin button. It identifies the previous spinner, explains
+each face, and shows the chip stacks and center pot. An external match ending
+has its own status. The two-player, four-chip game still rounds Hei up and
+refills the pot when empty. [Reform Judaism](https://reformjudaism.org/jewish-holidays/hanukkah/how-play-dreidel-traditional-game-plus-new-spin)
+and the [Chabad of Contra Costa tournament rules](https://www.jewishcontracosta.com/templates/articlecco_cdo/aid/2388878/jewish/How-to-Play.htm)
+document the face effects and variations in antes and elimination.

@@ -12,11 +12,9 @@ GAMES = {
 }
 FACES = {
     "bau_cua": ["🎃", "🦀", "🐟", "🦌", "🐓", "🦐"],
-    "dreidel": ["נ", "ג", "ה", "ש"],
     "poker_dice": ["9", "10", "J", "Q", "K", "A"],
     "cosmic_wimpout": [None, "2", "3", "4", "5", None, None, None, None, "10"],
 }
-SPIN = ("Spin", "Girar", "Tourner", "Drehen", "Girar", "转动", "घुमाएँ", "أدر")
 COPY = {
     "dice_add": ("Add one point to {face}", "Añadir un punto a {face}", "Ajouter un point à {face}", "Einen Punkt auf {face} setzen", "Adicionar um ponto a {face}", "为 {face} 加一点", "{face} पर एक अंक बढ़ाएँ", "أضف نقطة إلى {face}"),
     "dice_remove": ("Remove one point from {face}", "Quitar un punto de {face}", "Retirer un point de {face}", "Einen Punkt von {face} abziehen", "Retirar um ponto de {face}", "从 {face} 减一点", "{face} से एक अंक हटाएँ", "أزل نقطة من {face}"),
@@ -216,19 +214,52 @@ def rebuild_macao(package):
     spec["ui_code"] = f"const WORDS = {json.dumps(spec['strings'], ensure_ascii=False, sort_keys=True)};\n\n" + source
 
 
+def rebuild_dreidel(package):
+    copy = {key: CROWN_COPY[key] for key in ("seat_name", "seat_turn", "match_ended")}
+    copy.update({
+        "chips": ("Chips: {n}", "Fichas: {n}", "Jetons : {n}", "Chips: {n}", "Fichas: {n}", "筹码：{n}", "चिप: {n}", "القطع: {n}"),
+        "first_spin": ("No spins yet", "Aún sin giros", "Aucun lancer", "Noch kein Dreh", "Nenhum giro", "尚未转动", "अभी तक नहीं घुमाया", "لم يُدَر بعد"),
+        "last_spin": ("{name} spun", "{name} giró", "{name} a lancé", "{name} hat gedreht", "{name} girou", "{name} 转动了陀螺", "{name} ने घुमाया", "أدار {name} الدريدل"),
+        "spin_dreidel": ("Spin dreidel", "Girar el dreidel", "Lancer la toupie", "Dreidel drehen", "Girar o dreidel", "转动陀螺", "ड्रेडल घुमाएँ", "أدر الدريدل"),
+        "nun": ("No change", "Sin cambios", "Rien ne change", "Keine Änderung", "Nada muda", "无变化", "कोई बदलाव नहीं", "لا تغيير"),
+        "gimel": ("Take all", "Toma todo", "Tout prendre", "Alles nehmen", "Pegue tudo", "拿走全部", "सब लें", "خذ الكل"),
+        "hei": ("Half, round up", "Mitad al alza", "Moitié arrondie ↑", "Hälfte, aufrunden", "Metade, p/ cima", "一半，向上取整", "आधा, ऊपर पूर्णांक", "النصف بالتقريب لأعلى"),
+        "shin": ("Add one", "Pon una ficha", "Ajouter un jeton", "Einen einzahlen", "Ponha uma ficha", "放入一枚", "एक डालें", "أضف قطعة"),
+        "refill_rule": ("Empty pot? Each player adds one.", "Si se vacía, cada quien pone una.", "Pot vide ? Chacun ajoute un jeton.", "Topf leer? Jeder gibt einen Chip.", "Pote vazio? Cada um põe uma ficha.", "奖池空了？每人放入一枚。", "पात्र खाली हो तो दोनों एक चिप डालें।", "إذا فرغ الوعاء يضيف كل لاعب قطعة."),
+        "refilled": ("Pot refilled: each player added one.", "Cada jugador puso una ficha al bote.", "Chacun a remis un jeton au pot.", "Beide haben einen Chip eingezahlt.", "Cada jogador pôs uma ficha no pote.", "每人放入一枚，重新填充奖池。", "दोनों ने पात्र में एक चिप डाली।", "أضاف كل لاعب قطعة إلى الوعاء."),
+    })
+    spec = package["declarative_ui"]
+    keep = ("waiting", "winner", "draw", "pool", "replay", "server_illegal")
+    for index, locale in enumerate(LOCALES):
+        entry = spec if locale == "en" else package["translations"][locale]
+        field = "strings" if locale == "en" else "client_strings"
+        entry[field] = {key: entry[field][key] for key in keep}
+        entry[field].update({key: variants[index] for key, variants in copy.items()})
+
+    spec["viewport"] = {"width": 360, "height": 315}
+    spec["boards"] = [
+        {"id": "table", "kind": "free", "x": 0, "y": 0, **spec["viewport"],
+         "color": "#282239", "line_color": "#282239"},
+        {"id": "seats", "kind": "zone", "x": 12, "y": 48, "width": 336, "height": 72,
+         "color": "#3d3151", "line_color": "#695b80"},
+        {"id": "tray", "kind": "zone", "x": 12, "y": 126, "width": 336, "height": 87,
+         "color": "#49395e", "line_color": "#806f97"},
+    ]
+    spec["piece_types"] = {"top": dict(piece("rect", 52, "#ffd788", "#332320"), height=48, font_size=30)}
+    words = json.dumps(spec["strings"], ensure_ascii=False, sort_keys=True)
+    source = (PACKAGES / "dreidel_ui.js").read_text(encoding="utf-8")
+    spec["ui_code"] = f"const WORDS = {words};\n\n" + source
+
+
 def rebuild(kind, package, source):
     height = 601 if kind == "keno" else 503 if kind in {"beetle", "bau_cua"} else 440
-    background, panel = (
-        ("#253040", "#344953") if kind != "dreidel" else ("#302c4a", "#504569")
-    )
+    background, panel = "#253040", "#344953"
     settings = {"kind": kind, "height": height, "faces": FACES.get(kind)}
     selector = package["declarative_ui"]["strings"]
     for i, locale in enumerate(LOCALES):
         strings = dict(selector if locale == "en" else package["translations"][locale]["client_strings"])
         if kind == "bau_cua":
             strings.update({key: versions[i] for key, versions in COPY.items()})
-        if kind == "dreidel":
-            strings["dice_spin"] = SPIN[i]
         if locale == "en":
             english = strings
         else:
@@ -380,6 +411,8 @@ def main():
             rebuild_chuck_a_luck(package)
         elif kind == "kitsune_bakuchi":
             rebuild_kitsune_bakuchi(package)
+        elif kind == "dreidel":
+            rebuild_dreidel(package)
         elif kind == "macao":
             rebuild_macao(package)
         elif kind == "poker_dice":
