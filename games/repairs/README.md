@@ -11922,3 +11922,23 @@ has its own status. The two-player, four-chip game still rounds Hei up and
 refills the pot when empty. [Reform Judaism](https://reformjudaism.org/jewish-holidays/hanukkah/how-play-dreidel-traditional-game-plus-new-spin)
 and the [Chabad of Contra Costa tournament rules](https://www.jewishcontracosta.com/templates/articlecco_cdo/aid/2388878/jewish/How-to-Play.htm)
 document the face effects and variations in antes and elimination.
+
+### Malaysian Checkers v2
+
+Export [pinned v1](https://buildplay.fun/games/b195903b-4c87-4498-ad8a-f7556565ae26/versions/1)
+as `server.js`, `ui.js`, and `presentation.json` without `ui_code`.
+Export the English rules and UI instructions as `rules.txt` and
+`ui-instructions.txt` and the seven submitted locales as `translations.json`.
+Use the pre-repair archive for `unit-tests.json`. Use sorted, two-space UTF-8
+JSON and LF endings with a final newline. Apply
+[the repair](malaysian-checkers-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the repository package with
+`python3 tools/build_archived_chess_family.py malaysian_checkers`.
+
+The active player and movable checkers are marked. Players can tap or drag
+to centered landing targets, preview a chain, and review the last route,
+captures and promotion. Checkers retain their identity when moved or crowned.
+The 8×8 variant still allows backward captures by men, any complete capture
+route, deferred removal, flying kings crowned on the final landing, and a
+200-move draw. [FMJD variant survey](https://www.fmjd.org/downloads/variants/Checkers_families_and_rules_28-9-2018.pdf#page=16)
+· [Lipandes' Dam Haji](https://play.google.com/store/apps/details?id=com.lipandes.game.damhaji).
