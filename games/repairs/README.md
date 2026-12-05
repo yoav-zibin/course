@@ -13291,3 +13291,9 @@ keeps one 48-card deal, private teams based on the club queens, a silent solo
 for the holder of both queens, and Kontra winning at 120–120. See
 [the DDV tournament rulebook](https://doko-verband.de/wp-content/uploads/2026/04/Turnierspielregeln-Stand-2026-02-21.pdf),
 sections 2.3–2.4, 4.4, 5.2–5.3 and 7.1.
+
+For v3, export `declarative_ui.ui_code` from
+[pinned v2](https://buildplay.fun/games/a3628672-4987-4257-af67-d3d238ab3e65/versions/2)
+as `ui.js`. Apply [the card interaction repair](doppelkopf-v2-card-actions.patch)
+with `patch -p1 --fuzz=0`. Legal cards receive the tap directly. The
+highlight and cards outside the legal set are inert.
