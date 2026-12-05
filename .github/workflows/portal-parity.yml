@@ -18,7 +18,7 @@ on:
           - remaining-games
 
 concurrency:
-  group: workflow-phone-accessibility-retry
+  group: workflow-native-layout-confirmation
   cancel-in-progress: false
 
 permissions:
@@ -27,13 +27,18 @@ permissions:
 
 jobs:
   ios-runtime:
-    name: Genuine iOS pages and computer-game interactions
+    strategy:
+      fail-fast: false
+      matrix:
+        device: ['iPad Air 11-inch', 'iPhone 17']
+    name: Layout on ${{ matrix.device }}
     runs-on: macos-26-intel
     timeout-minutes: 55
     env:
       MAESTRO_CLI_NO_ANALYTICS: '1'
       MAESTRO_DRIVER_STARTUP_TIMEOUT: '360000'
       CI: '1'
+      DEVICE_NAME: ${{ matrix.device }}
     steps:
       - uses: actions/checkout@v4
       - uses: maxim-lobanov/setup-xcode@v1
@@ -67,18 +72,20 @@ jobs:
           ditto -x -k input/BuildPlay-simulator.zip model
           bundle=$(/usr/libexec/PlistBuddy -c 'Print CFBundleIdentifier' model/BuildPlay.app/Info.plist)
           runtime=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[]|select(.isAvailable and (.identifier|contains(".iOS-")))]|last.identifier')
-          device=$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[]|select(.name|. == "iPhone 17")]|last.identifier')
+          device=$(xcrun simctl list devicetypes -j | jq -r --arg name "$DEVICE_NAME" '[.devicetypes[]|select(.name|contains($name))]|last.identifier')
           udid=$(xcrun simctl create BuildPlay-Tablet "$device" "$runtime")
           xcrun simctl boot "$udid"
           xcrun simctl bootstatus "$udid" -b
-          for rev in candidate; do
+          revisions=(candidate)
+          if [[ "$DEVICE_NAME" == "iPad Air 11-inch" ]]; then revisions=(baseline candidate); fi
+          for rev in "${revisions[@]}"; do
             if [[ "$rev" == candidate ]]; then
               git fetch origin --depth=1 cc8b0371af4d08c4fe7b9a37669b8a9db2b81ebf
               git worktree add --detach "$RUNNER_TEMP/source" cc8b0371
               (cd "$RUNNER_TEMP/source/frontends/portal" && npm ci && npx --no-install expo export --platform ios --output-dir "$RUNNER_TEMP/js")
               cp "$RUNNER_TEMP/js"/_expo/static/js/ios/*.hbc model/BuildPlay.app/main.jsbundle
               codesign --force --sign - --preserve-metadata=identifier,entitlements model/BuildPlay.app
-              true
+              xcrun simctl uninstall "$udid" "$bundle" || true
             fi
             xcrun simctl install "$udid" model/BuildPlay.app
             xcrun simctl launch "$udid" "$bundle"
@@ -89,6 +96,8 @@ jobs:
               echo "$rev reached the lower action" | tee -a "results/$rev.log"
             else
               tail -40 "results/$rev.log"
+              xcrun simctl io "$udid" screenshot "results/$rev-failure.png"
+              cp -R "$(ls -td "$HOME"/.maestro/tests/* | head -1)" "results/$rev-debug" || true
               [[ "$rev" == baseline ]] || exit 1
             fi
             xcrun simctl io "$udid" screenshot "results/$rev.png"
@@ -96,5 +105,5 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: iphone-scroll-results
+          name: scroll-results-${{ matrix.device }}
           path: results

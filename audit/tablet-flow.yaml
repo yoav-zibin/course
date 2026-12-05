@@ -1,5 +1,8 @@
 appId: APP_ID
 ---
+- tapOn:
+    text: "Open"
+    optional: true
 - extendedWaitUntil:
     visible: "Play against the computer"
     timeout: 60000
@@ -10,7 +13,8 @@ appId: APP_ID
     direction: DOWN
     visibilityPercentage: 95
     timeout: 25000
+- takeScreenshot: ready-to-play
 - tapOn:
     text: "Random opponent"
     index: 1
-- assertVisible: ".*(Log in|Continue with.*|Account).*"
+- assertVisible: "Welcome to BuildPlay"
