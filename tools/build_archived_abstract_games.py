@@ -245,6 +245,86 @@ TOADS_INSTRUCTIONS = (
 )
 
 
+def build_hexapawn(package):
+    strings = {
+        key: text for key, text in package["declarative_ui"]["strings"].items()
+        if key.startswith("server_") or key in {"board_turn", "board_wins", "board_finished"}
+    }
+    strings.update(
+        red="Red", blue="Blue", move_turn="{name} to move",
+        pick_pawn="Choose a marked pawn", pick_square="Choose a marked square",
+        won_far_row="A pawn reached the far row",
+        won_blocked="The opponent has no legal move",
+        won_capture="All opposing pawns captured",
+        pawn_at="{side} pawn at {cell}", select_pawn="Select pawn at {cell}",
+        clear_pawn="Deselect pawn at {cell}", capture_at="Capture at {cell}",
+        advance_at="Advance to {cell}", last_capture="Capture  {from} → {to}",
+        last_step="Advance  {from} → {to}",
+    )
+    package["ui_instructions"] = (
+        "Red moves first. Choose a marked pawn, then a marked square. "
+        "A dot marks an advance and a ring marks a capture. Tap the pawn again to deselect it."
+    )
+    locales = json.loads((PACKAGES / "locales" / "hexapawn.json").read_text())
+    for locale, translated in locales.items():
+        bundle = package["translations"][locale]
+        bundle["game_ui_rules"] = translated["instructions"]
+        bundle["client_strings"] = {
+            key: translated[key] if key in translated else bundle["client_strings"][key]
+            for key in strings
+        }
+
+    width, height = 360, 426
+    background = "#192b38"
+    source = (PACKAGES / "hexapawn_ui.js").read_text()
+    package["declarative_ui"] = {
+        "format": "buildplay-ui", "version": 1,
+        "viewport": {"width": width, "height": height},
+        "boards": [
+            {"id": "board", "kind": "free", "x": 0, "y": 0, "width": width, "height": height,
+             "color": background, "line_color": background},
+        ],
+        "piece_types": {
+            "light_square": piece("rect", 90, "#3c5564"),
+            "dark_square": piece("rect", 90, "#263e4d"),
+            "recent": {**piece("rect", 87, "#00000000"), "border_color": "#d8b8f2"},
+            "red_pawn": piece("circle", 55, "#ffab9e"),
+            "blue_pawn": piece("circle", 55, "#9ddcff"),
+            "source": piece("circle", 64, "#f5f1de"),
+            "selected": piece("circle", 71, "#ffde83"),
+            "landing": piece("circle", 24, "#ffde83"),
+            "capture": {**piece("circle", 69, "#00000000"), "border_color": "#ffde83"},
+        },
+        "strings": strings,
+        "ui_code": f"const WORDS = {json.dumps(strings, ensure_ascii=False)};\n\n" + source,
+        "motion": {"move_ms": 220, "turn_pause_ms": 0},
+    }
+
+    feedback = "\n" + (PACKAGES / "hexapawn_move_feedback.js").read_text()
+    if not package["server_code"].endswith(feedback):
+        package["server_code"] = package["server_code"].rstrip() + "\n" + feedback
+    tests = package["unit_tests"]
+    move_schema = {
+        "type": "object", "additionalProperties": False,
+        "required": ["from", "to", "capture"],
+        "properties": {
+            "from": {"type": "integer", "minimum": 0, "maximum": 8},
+            "to": {"type": "integer", "minimum": 0, "maximum": 8},
+            "capture": {"type": "boolean"},
+        },
+    }
+    for key in ("state_schema", "view_schema"):
+        tests[key]["properties"]["last_move"] = move_schema
+    for case in tests["cases"]:
+        move = case["move"]
+        last_move = {
+            "from": move["a"], "to": move["b"],
+            "capture": case["state"]["board"][move["b"]] != 0,
+        }
+        for key in ("expected_state", "expected_view_of_mover", "expected_view_of_other"):
+            case[key]["last_move"] = last_move
+
+
 def build_toads_and_frogs(package):
     strings = package["declarative_ui"]["strings"]
     for index, locale in enumerate(LOCALES):
@@ -1545,6 +1625,8 @@ def main():
             build_col(package)
         elif kind == "snort":
             build_snort(package)
+        elif kind == "hexapawn":
+            build_hexapawn(package)
         elif kind == "toads_and_frogs":
             build_toads_and_frogs(package)
         elif kind == "wythoff":

@@ -12647,3 +12647,20 @@ keeps its two- to four-player growing chant. The traditional children's
 game uses spoken replies and forbidden words, with regional variations
 recorded by [Alice Gomme](https://electricscotland.com/kids/traditionalgames02gommuoft.pdf#page=36)
 and [Dorothy Canfield and the Lucases](https://www.gutenberg.org/files/31186/31186-h/31186-h.htm).
+
+
+### Hexapawn v2
+
+Export [pinned v1](https://buildplay.fun/games/5acc0ca6-95d1-4be2-b353-74a5fe4c0e2c/versions/1)
+as `ui.js`, `server.js`, `ui-instructions.txt`, and `presentation.json`
+without `ui_code`. Export the seven authored translations as `translations.json`
+and copy `unit_tests` from the [v1 authoring package](https://github.com/yoav-zibin/course/blob/b7ab9c0ba4e34dced96bb28e229c7d5f7e4cf1e8/games/declarative/hexapawn.json)
+to `unit_tests.json`. Use sorted two-space UTF-8 JSON and one final LF per file.
+Apply [hexapawn-v1.patch](hexapawn-v1.patch) with `patch -p1 --fuzz=0`.
+Regenerate the checked-in package with `python3 tools/build_archived_abstract_games.py hexapawn`.
+
+The board centers legal tap targets, distinguishes advances from captures,
+and keeps the last move visible on replay or reconnect. It names the winner and
+the reason the round ended. It preserves the 3×3 rules from
+[Martin Gardner's account](https://www.cs.tufts.edu/comp/150FP/archive/martin-gardner/matchbox-game-learner.pdf#page=5),
+with red moving first toward the top and blue toward the bottom.
