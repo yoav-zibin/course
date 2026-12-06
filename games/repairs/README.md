@@ -14025,3 +14025,10 @@ Export `server_code` from [pinned v4](https://buildplay.fun/games/a37d8e53-5d67-
 as `server.js` and apply [the bag shuffle repair](the-quacks-of-quedlinburg-v4-match-randomness.patch)
 with `patch -p1 --fuzz=0`. The match random stream shuffles each player's
 starting bag and reshuffles its chips between rounds.
+
+### Mystic Vale v4 match randomness
+
+Export `server_code` from [pinned v3](https://buildplay.fun/games/bb865e3d-3c48-4fce-8056-e809dbc04a75/versions/3)
+as `server.js` and apply [the opening shuffle repair](mystic-vale-v3-match-randomness.patch)
+with `patch -p1 --fuzz=0`. The match random stream now shuffles the starting
+decks and advancement pool.
