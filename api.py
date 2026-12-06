@@ -1886,6 +1886,23 @@ def maintenance_health(platform: Platform):
             "write_mode": "ram-first" if getattr(store.client, "ram_first", False) else "synchronous"}
 
 
+@router.delete("/admin/maintenance/game-versions/{game_id}/{version}",
+               dependencies=[MaintenanceAutomation], include_in_schema=False,
+               status_code=HTTPStatus.NO_CONTENT)
+def retire_old_game_version(platform: Platform, game_id: str, version: int) -> None:
+    store = _maintenance_store(platform)
+    with platform._lock:
+        current = store.get_game_without_code(game_id)
+        if current is None or version >= current.version:
+            raise HTTPException(HTTPStatus.CONFLICT, "Only older game versions can be retired.")
+        if store.get_game_version_without_code(game_id, version) is None:
+            return
+        try:
+            store.delete_game_version(game_id, version)
+        except ValueError as exc:
+            raise HTTPException(HTTPStatus.CONFLICT, str(exc)) from exc
+
+
 @router.post("/admin/maintenance/account-deletions", dependencies=[MaintenanceAutomation],
              include_in_schema=False)
 def maintenance_account_deletions(
