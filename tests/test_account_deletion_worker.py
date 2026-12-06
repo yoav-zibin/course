@@ -70,7 +70,20 @@ def test_maintenance_routes_share_the_serving_store_and_require_automation_auth(
 
     with_store = query_store("maintenance_routes")
     monkeypatch.setattr(with_store, "health", lambda: None)
-    platform = Api(store=with_store).platform
+    from dataclasses import replace
+    import datetime as dt
+
+    api = Api(store=with_store)
+    platform = api.platform
+    owner = api.new_user("Backfill owner")
+    game = api.new_game(owner=owner)
+    assigned = api.new_match(owner=owner, game_id=game)
+    missing = api.new_match(owner=owner, game_id=game, num_computer_opponents=1)
+    original = with_store.get_invite(with_store.get_match(assigned).invite_code)
+    with_store.put_invite(replace(original, expires_at=original.created_at + dt.timedelta(days=7)))
+    computer = with_store.get_match(missing)
+    with_store.delete_invite(computer.invite_code)
+    with_store.put_match(replace(computer, invite_code=None))
     client = TestClient(create_app(platform, debug_tools=False, master_password="maintenance-test"))
     calls = []
     monkeypatch.setattr(worker, "sweep", lambda platform, **kw: (
@@ -84,7 +97,14 @@ def test_maintenance_routes_share_the_serving_store_and_require_automation_auth(
         response = client.post("/admin/maintenance/account-deletions?max_steps=10", auth=auth)
         assert response.json() == {"processed": 1}
         response = client.post("/admin/maintenance/match-codes", auth=auth)
-        assert response.json() == {"checked": 0, "next_cursor": None}
+        assert response.json() == {"checked": 2, "next_cursor": None}
+        persisted = with_store.get_match(missing)
+        assert persisted.cloud_revision == computer.cloud_revision
+        assert persisted.seats == computer.seats
+        assert with_store.get_invite(persisted.invite_code).match_id == missing
+        assert with_store.get_invite(original.token) == replace(original, expires_at=None)
+        client.post("/admin/maintenance/match-codes", auth=auth).raise_for_status()
+        assert with_store.get_match(missing).invite_code == persisted.invite_code
         assert calls == [
             (with_store, {"limit": 25, "max_steps": 10, "max_seconds": 1800}),
         ]

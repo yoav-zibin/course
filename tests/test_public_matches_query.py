@@ -114,7 +114,7 @@ def test_query_creation_and_rematches_are_human_only_but_old_computer_matches_co
             api.platform.run_due_jobs()
         assert store.get_match(legacy_id).status == "over"
         assert api.request("POST", f"/matches/{legacy_id}/rematch", as_user=alice).status_code == 409
-        assert api.request("GET", f"/matches/{legacy_id}", as_user=bob).status_code == 404
+        assert api.request("GET", f"/matches/{legacy_id}", as_user=bob).json()["single_player_state"] is None
     finally:
         api.platform.close_workers()
 

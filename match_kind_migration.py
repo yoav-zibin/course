@@ -71,7 +71,6 @@ def migrated_row(row, payload, kind):
     value.pop("private", None)
     result.pop("private", None)
     if kind != "multiplayer":
-        value["invite_code"] = None
         # Legacy cloud games already have a durable revision. The first
         # portable snapshot must use this version when continuing elsewhere.
         value["cloud_revision"] = max(1, value.get("cloud_revision", 0))
@@ -162,13 +161,9 @@ def cleanup(store, directory, *, apply=False, page_size=50, max_documents=10000)
                             else:
                                 outcome[kind] = 1
                                 after = migrated_row(before, payload, kind)
-                                invites = (store.list_invites(match_id=payload["id"])
-                                           if kind != "multiplayer" else [])
-                                if before != after or invites:
+                                if before != after:
                                     outcome["backfill"] = 1
                                     if apply:
-                                        for invite in invites:
-                                            store.delete_invite(invite.token)
                                         store.raw_put(document.reference, after)
                                         _backup_transaction(store, directory / "preimages",
                                                             document.reference, include_moves=False)

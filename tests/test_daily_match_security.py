@@ -174,7 +174,7 @@ def test_partial_payout_cannot_be_replaced_by_a_player_refund(api):
     assert sum(store.get_user(uid).token_balance for uid in (alice, bob)) == 20
 
 
-@pytest.mark.parametrize("reason", ["expired", "started"])
+@pytest.mark.parametrize("reason", ["revoked", "expired", "started"])
 def test_invite_lifecycle_preserves_private_card_views(api, reason):
     alice, bob, outsider = [api.new_user(name) for name in ("alice", "bob", "outsider")]
     game_id = _create_game(api, alice)
@@ -183,6 +183,11 @@ def test_invite_lifecycle_preserves_private_card_views(api, reason):
     invite = api.ok("POST", f"/matches/{match_id}/invites", as_user=alice)
     token = invite["token"]
     api.ok("POST", f"/invites/{token}/accept", as_user=bob)
+    if reason != "started":
+        # Imported per-recipient invites are separate from the permanent match code.
+        stored = api.platform._store.get_invite(token)
+        token = "legacy-card-invitation"
+        api.platform._store.put_invite(replace(stored, token=token, allocation_id="legacy-card-allocation"))
     if reason == "revoked":
         api.ok("POST", f"/invites/{token}/revoke", as_user=alice)
     elif reason == "expired":

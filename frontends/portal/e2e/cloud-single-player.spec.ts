@@ -59,7 +59,7 @@ for(const source of ['bundled','downloaded'])test(`pass-and-play keeps offline t
   }finally{await other.close();}
 });
 
-test('computer matches are cloud saved with one owner with a spectator link',async({page,request})=>{
+test('a spectator can watch a cloud-saved computer match via its share button',async({page,request,browser})=>{
   const owner=await createUser(request,uniqueName('Cloud computer owner'));
   await loginAs(page,owner);await page.goto('/portal#local');
   await page.getByRole('button',{name:'Practice with a computer',exact:true}).click();
@@ -74,4 +74,17 @@ test('computer matches are cloud saved with one owner with a spectator link',asy
   expect(match.invite_code).toMatch(/^[a-z]+$/);
   await expect(page.getByRole('button',{name:'Share match',exact:true})).toBeEnabled();
   expect((await (await request.get(`/matches/${id}`)).json()).single_player_state).toBeNull();
+  await page.evaluate(()=>{
+    Object.defineProperty(navigator,'share',{configurable:true,value:async(data:ShareData)=>{
+      document.documentElement.dataset.sharedMatch=data.url;
+    }});
+  });
+  await page.getByRole('button',{name:'Share match',exact:true}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-shared-match',page.url());
+  const spectator=await browser.newPage();
+  try{
+    await spectator.goto(page.url());
+    await expect(spectator.getByTestId('game-stage')).toBeVisible();
+    await expect(spectator.getByTestId('game-stage').locator('[role="button"][aria-disabled="false"]')).toHaveCount(0);
+  }finally{await spectator.close();}
 });

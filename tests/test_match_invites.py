@@ -158,7 +158,7 @@ def test_week_old_codes_still_open_and_seat_players(api: Api) -> None:
 
 
 @pytest.mark.parametrize("query", [False, True])
-def test_codes_are_unique_and_keep_opening_the_same_match_until_expiry(query: bool) -> None:
+def test_codes_are_unique_and_keep_opening_the_same_match_after_completion(query: bool) -> None:
     from game_platform.tests.fake_firestore import query_store
 
     api = Api(store=query_store() if query else None)

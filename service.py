@@ -2858,7 +2858,7 @@ class GamePlatform:
                             and self._matchmaking_elo_floor(player, game_id) == elo_floor):
                         eligible.append(user_id)
                 if not eligible:
-                    self._store.delete_match(lobby.id)
+                    self._delete_match_and_invites(lobby.id)
                 else:
                     if tuple(eligible) != lobby.human_user_ids:
                         lobby = self._resize_random_lobby(lobby, eligible)
@@ -2882,6 +2882,10 @@ class GamePlatform:
 
     def _resize_random_lobby(self, match: Match, players: list[str]) -> Match:
         owner = match.owner_user_id if match.owner_user_id in players else players[0]
+        if owner != match.owner_user_id and match.invite_code:
+            invite = self._store.get_invite(match.invite_code)
+            if invite and invite.match_id == match.id:
+                self._store.put_invite(replace(invite, created_by_user_id=owner))
         return self._save(replace(match, owner_user_id=owner,
                                   seats=_waiting_seats(human_user_ids=players, num_computer_opponents=0)))
 
@@ -3165,7 +3169,7 @@ class GamePlatform:
         if not self._match_is_declarative(match):
             raise NotFoundError("match not found")
         if match.effective_match_kind != "multiplayer":
-            raise ForbiddenError("single-player matches cannot be joined or shared")
+            raise ForbiddenError("single-player matches cannot be joined")
         if match.matchmaking_elo_floor is not None and not random_opponent:
             raise NotFoundError("match not found")
         if match.seat_of(caller_id) is not None:
@@ -4511,7 +4515,7 @@ class GamePlatform:
         remaining = [user_id for user_id in match.human_user_ids if user_id != caller_id]
         if remaining:
             return self._resize_random_lobby(match, remaining)
-        self._store.delete_match(match.id)
+        self._delete_match_and_invites(match.id)
         return match
 
     def _compute_leave_preview(
@@ -4906,28 +4910,18 @@ class GamePlatform:
         max_uses: int | None = None,
         recipient_user_id: str | None = None,
     ) -> Invite:
-        """Compatibility endpoint: return the lobby's shared URL code.
+        """Compatibility endpoint: return the match's shared URL code.
 
         Codes belong to matches, so old per-invite expiration and use options
         no longer create independent allocations.
         """
         with self._lock:
             match = self._get_match(match_id)
-            if match.effective_match_kind != "multiplayer":
-                raise ForbiddenError("single-player matches cannot be shared")
-            if match.matchmaking_elo_floor is not None:
-                raise ForbiddenError("random-opponent matches cannot be shared")
             if not match.involves(caller_id):
                 raise ForbiddenError("you are not a player in this match")
-            if match.status != "waiting_for_players":
-                raise ConflictError("the match has already started")
-            if match.awaiting_rematch_confirmation:
-                raise ConflictError("paid rematches are for the original players")
             if recipient_user_id is not None:
                 raise InvalidRequestError("targeted invites are no longer supported; share the match URL")
             match = self._ensure_match_invite(match)
-            if match.invite_code is None:
-                raise ConflictError("this match has no human opponents")
             return self._get_invite(match.invite_code)
 
     def share_match(self, *, caller_id: str | None, match_id: str, channel: str,

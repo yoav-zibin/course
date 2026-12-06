@@ -39,7 +39,7 @@ def test_random_opponents_use_game_player_count_and_elo(api: Api) -> None:
     assert find(alice, game_id=other_game)["id"] != match_id
     assert find(carol)["id"] != match_id
     assert api.ok("GET", path, as_user=alice)["invite_code"] == lobby["invite_code"]
-    assert api.request("POST", path + "/invites", as_user=alice).status_code == 403
+    assert api.ok("POST", path + "/invites", as_user=alice)["token"] == lobby["invite_code"]
     assert api.request("POST", path + "/share", as_user=alice, json={"channel": "share_link"}).status_code == 204
     assert api.request("POST", path + "/join", as_user=dave).status_code == 404
     assert api.request("POST", path + "/start", as_user=alice).status_code == 409

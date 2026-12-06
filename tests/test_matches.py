@@ -280,7 +280,7 @@ def test_start_is_rejected_when_it_does_not_make_sense(api: Api) -> None:
     assert error(start(two)) == (409, "the match has already started")
 
 
-def test_only_owner_can_view_a_computer_match(api: Api) -> None:
+def test_spectators_can_watch_a_computer_match_without_the_owner_save(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     game_id = api.new_game(owner=alice)
     match_id = api.new_match(
@@ -289,15 +289,15 @@ def test_only_owner_can_view_a_computer_match(api: Api) -> None:
     api.move(match_id, as_user=alice, next_turn=1, state={"pot": 5})
     # The computer took its turn at once and handed it back to alice.
 
-    assert api.request("GET", f"/matches/{match_id}", as_user=bob).status_code == 404
-    assert api.request("GET", f"/matches/{match_id}").status_code == 404
+    assert api.request("GET", f"/matches/{match_id}", as_user=bob).json()["single_player_state"] is None
+    assert api.request("GET", f"/matches/{match_id}").json()["single_player_state"] is None
     assert api.summary(api.ok("GET", f"/matches/{match_id}", as_user=alice)) == {
         "status": "ongoing",
         "players": ["alice", "computer"],
         "turn": [0],
         "state": {"pot": 5},
     }
-    assert api.request("GET", f"/matches/{match_id}/moves").status_code == 404
+    assert api.request("GET", f"/matches/{match_id}/moves").status_code == 200
     # Alice, seated, sees her views of both states.
     assert [
         move["new_state"]

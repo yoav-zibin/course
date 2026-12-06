@@ -112,9 +112,9 @@ def test_joining_cannot_take_over_a_single_player_computer(api: Api) -> None:
     game = api.new_game(owner=alice, allows_join_mid_match=True)
     mid = api.new_match(owner=alice, game_id=game, num_computer_opponents=1, start=True)
     assert error(api.request("POST", f"/matches/{mid}/join", as_user=bob)) == (
-        403, "single-player matches cannot be joined or shared")
+        403, "single-player matches cannot be joined")
     assert api.match_summary(mid, as_user=alice)["players"] == ["alice", "computer"]
-    assert api.request("GET", f"/matches/{mid}", as_user=bob).status_code == 404
+    assert api.request("GET", f"/matches/{mid}", as_user=bob).json()["single_player_state"] is None
 
 
 def test_joining_mid_match_adds_seats_up_to_the_games_maximum(api: Api) -> None:

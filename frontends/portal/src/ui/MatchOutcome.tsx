@@ -11,7 +11,7 @@ export function MatchOutcome({match,testID='match-outcome'}:{match:Match;testID?
   // A shared local device names the winner. A computer practice has one human
   // viewer even when that player is using the app without an account.
   const kind=matchKind(match);
-  const viewer=kind==='pass_and_play'&&match.players.length>1?null:kind==='computer'?match.players.find(player=>player.kind==='human')?.user_id:p.account?.id;
+  const viewer=kind==='pass_and_play'&&match.players.length>1?null:kind==='computer'&&match.localMode?match.players.find(player=>player.kind==='human')?.user_id:p.account?.id;
   const outcome=matchOutcome(match,viewer);if(!outcome)return null;
   const labels={win:['ui.match.you_won','You won'],loss:['ui.match.you_lost','You lost'],defeat:['ui.match.defeat','Defeat'],draw:['ui.match.draw','Draw'],early:['ui.match.ended_early','Ended early'],unknown:['ui.match.result_unavailable','Result unavailable'],finished:['end_reason.finished','Finished'],winner:['ui.match.won','{name} won']} as const;
   const [key,fallback]=labels[outcome.kind];

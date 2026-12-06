@@ -532,9 +532,8 @@ Rematches keep the setting.
 
 ### Match links and invites
 
-Multiplayer matches can be opened through shared match links and invitations.
-Computer and pass-and-play matches can only be read by their owner and never
-provide invitations or join controls. The portal lists all three kinds from
+Every match can be opened through its share link. Computer and pass-and-play
+matches let visitors watch and reserve control of the seats for the owner. The portal lists all three kinds from
 your account, including cloud-saved single-player games.
 Existing matches remain available to their permitted viewers if the game is
 later unpublished or deleted; `GET /matches/{id}/game` uses the same access rule

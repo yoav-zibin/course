@@ -1476,7 +1476,7 @@ def list_moves(platform: Platform, match_id: str, caller_id: OptionalCallerId) -
     ]
 
 
-# Multiplayer matches use a four-letter invite URL.
+# Every match has a permanent sharing URL.
 
 
 def _public_base_url(request: Request) -> str:
@@ -1904,7 +1904,7 @@ def maintenance_account_deletions(
              include_in_schema=False)
 def backfill_match_codes(platform: Platform, cursor: str | None = None):
     store = _maintenance_store(platform)
-    page = store.page("matches", limit=50, cursor=cursor)
+    page = store.page("matches", limit=20, cursor=cursor)
     checked = 0
     for item in page.items:
         with platform._lock:
@@ -1912,6 +1912,8 @@ def backfill_match_codes(platform: Platform, cursor: str | None = None):
             if match is not None:
                 platform._ensure_match_invite(match)
                 checked += 1
+    if page.next_cursor is None:
+        store.flush()
     return {"checked": checked, "next_cursor": page.next_cursor}
 
 

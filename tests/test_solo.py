@@ -51,7 +51,7 @@ def test_solo_game_can_start_continue_and_finish_with_one_human(api: Api):
     assert restored['status'] == finished['status'] == 'over'
     assert restored['state'] == {'score': 2} and restored['move_count'] == 2
     assert restored['single_player_state']['moves'] == snapshot['moves']
-    assert api.request('GET', f"/matches/{snapshot['id']}").status_code == 404
+    assert api.request('GET', f"/matches/{snapshot['id']}").json()["single_player_state"] is None
 
     # Pre-cloud one-seat records still support their authenticated server flow.
     legacy = api.new_match(owner=alice, game_id=game, start=True)
@@ -61,7 +61,7 @@ def test_solo_game_can_start_continue_and_finish_with_one_human(api: Api):
     assert api.match_summary(legacy, as_user=alice)['turn'] == [0]
     assert api.move(legacy, as_user=alice, next_turn=None, state={'score': 2}).status_code == 201
     assert api.match_summary(legacy, as_user=alice)['status'] == 'over'
-    assert api.request('GET', f'/matches/{legacy}').status_code == 404
+    assert api.request('GET', f'/matches/{legacy}').json()["single_player_state"] is None
 
 
 def test_solo_only_game_cannot_add_a_second_seat(api: Api):
@@ -70,13 +70,13 @@ def test_solo_only_game_cannot_add_a_second_seat(api: Api):
     snapshot = single_player(alice, game)
     match = save(api, alice, snapshot)['id']
     assert error(api.request('POST', f'/matches/{match}/join', as_user=bob)) == (
-        403, 'single-player matches cannot be joined or shared')
+        403, 'single-player matches cannot be joined')
     assert len(api.ok('GET', f'/matches/{match}', as_user=alice)['players']) == 1
-    assert api.request('GET', f'/matches/{match}', as_user=bob).status_code == 404
+    assert api.request('GET', f'/matches/{match}', as_user=bob).json()["single_player_state"] is None
     assert api.request('POST', '/matches', as_user=alice, json={'game_id': game, 'num_computer_opponents': 1}).status_code == 422
     legacy = api.new_match(owner=alice, game_id=game)
     assert error(api.request('POST', f'/matches/{legacy}/join', as_user=bob)) == (
-        403, 'single-player matches cannot be joined or shared')
+        403, 'single-player matches cannot be joined')
     assert len(api.ok('GET', f'/matches/{legacy}', as_user=alice)['players']) == 1
 
 
@@ -99,7 +99,7 @@ def test_same_game_can_offer_solo_and_multiplayer(api: Api):
     assert computer['match_kind'] == 'computer'
     for private in (solo, computer):
         for caller in (None, bob):
-            assert api.request('GET', f"/matches/{private['id']}", as_user=caller).status_code == 404
+            assert api.request('GET', f"/matches/{private['id']}", as_user=caller).json()["single_player_state"] is None
 
     # The same version also retains playable legacy server-computer records.
     legacy = api.new_match(owner=alice, game_id=game, num_computer_opponents=1, start=True)

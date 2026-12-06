@@ -357,8 +357,8 @@ def test_private_match_privacy_and_revision_errors_have_localized_stable_codes(
     responses = [
         (api.client.post(f"/matches/{value['id']}/join", headers=headers(other)),
          403, "single_player_join_forbidden"),
-        (api.client.post(f"/matches/{value['id']}/invites", headers=headers(owner), json={}),
-         403, "single_player_share_forbidden"),
+        (api.client.post(f"/matches/{value['id']}/invites", headers=headers(other), json={}),
+         403, "match_not_player"),
         (api.client.post("/matches/single-player-sync", headers=headers(owner),
                          json={"match": snapshot(owner, game, turns=1), "expected_revision": 0}),
          409, "single_player_revision_changed"),

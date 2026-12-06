@@ -234,8 +234,8 @@ def test_owner_can_start_a_migrated_waiting_computer_match_privately(api: Api):
     assert started["single_player_state"]["logicState"] == store.get_match(identity).state
     assert api.request("GET", f"/matches/{identity}", as_user=stranger).json()["single_player_state"] is None
     assert api.request("POST", f"/matches/{identity}/join", as_user=stranger).status_code == 403
-    for caller in (owner, stranger):
-        assert api.request("POST", f"/matches/{identity}/invites", as_user=caller, json={}).status_code == 403
+    assert api.ok("POST", f"/matches/{identity}/invites", as_user=owner)["token"] == started["invite_code"]
+    assert api.request("POST", f"/matches/{identity}/invites", as_user=stranger).status_code == 403
 
 
 def test_bundled_game_save_uses_trusted_retained_package(api: Api):
