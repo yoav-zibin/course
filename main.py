@@ -168,6 +168,7 @@ def main() -> None:
     )
     monitor = observability.Monitor(config.monitoring)
     store: SavingStore
+    prepared = None
     ram_client = None
     if config.firestore.enabled:
         if (
@@ -205,6 +206,10 @@ def main() -> None:
             backup_keep=config.data_file.backup_keep,
         )
         logger.info("Using data file %s", data_file)
+    if config.firestore.enabled:
+        from game_platform import deployment_cache
+
+        prepared = deployment_cache.open_prepared(args.config, config.firestore)
     # Times every database call, for the metrics line and the store_slow alert.
     store = observability.TimedStore(store, monitor)
     push_notifier: PushNotifier | None = None
@@ -217,6 +222,7 @@ def main() -> None:
             platform_class = ScalablePlatform
         platform = platform_class(
             store=store,
+            check_game_schemas=prepared is None,
             push_notifier=push_notifier,
             max_push_subscriptions_per_user=push_config.max_subscriptions_per_user,
             computer_move_delay_seconds=config.computer_move_delay_seconds,
@@ -234,7 +240,6 @@ def main() -> None:
             purge_example_data(platform)
             return
         # Published community games live in the data store, not in games/.
-        platform.resume_computer_moves()
         warn_about_insecure_setup(config, platform)
         app = create_app(
             platform,
@@ -264,14 +269,23 @@ def main() -> None:
             reporter.start()
         monitor.start()
         if config.firestore.enabled:
-            # Populate the shared snapshot before accepting the first request;
-            # a background warm-up races the first carousel page requests.
-            try:
-                catalog = platform.game_catalog()
-                logger.info("Prewarmed public game catalog with %d games", len(catalog.games))
-            except Exception:
-                logger.exception("Could not prewarm the game catalog")
-            logger.info("Preloaded %d language bundles", preload_language_bundles(platform))
+            restored = False
+            if prepared is not None:
+                try:
+                    restored = deployment_cache.restore(prepared, platform, client, config.firestore.namespace)
+                except Exception:
+                    logger.exception("Could not restore prepared language bundles")
+            if not restored:
+                # Populate the shared snapshot before accepting the first request;
+                # a background warm-up races the first carousel page requests.
+                try:
+                    catalog = platform.game_catalog()
+                    logger.info("Prewarmed public game catalog with %d games", len(catalog.games))
+                except Exception:
+                    logger.exception("Could not prewarm the game catalog")
+                logger.info("Preloaded %d language bundles", preload_language_bundles(platform))
+        # Finish seeding public responses before workers can invalidate them.
+        platform.resume_computer_moves()
         observability.log_event(
             "server_started",
             f"serving on {config.server.host}:{config.server.port}",
@@ -292,6 +306,8 @@ def main() -> None:
             log_config=None,
         )
     finally:
+        if prepared is not None:
+            prepared.close()
         monitor.stop()
         observability.log_event("server_stopping", "the server is shutting down")
         if "platform" in locals() and hasattr(platform, "close_workers"):

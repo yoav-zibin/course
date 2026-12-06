@@ -465,6 +465,9 @@ class QueryStore:
         """Shared serialized game data whose result never depends on the caller."""
         return self._public_game_payloads.get_or_fetch(key, fetch)
 
+    def seed_game_catalog(self, catalog):
+        self._game_catalog_cache.put("catalog", catalog)
+
     def seed_language_bundle(self, locale, payload, *, refresh_on_read):
         self._public_game_payloads.put(("i18n-bundle", locale), payload, stale=refresh_on_read)
 

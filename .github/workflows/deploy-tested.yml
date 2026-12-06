@@ -189,6 +189,9 @@ jobs:
             else echo 'Deployment failed; automatic recovery was incomplete. Private recovery records are retained.'; fi
             exit "$status"
           }
+          if git cat-file -e "$sha:deploy/prepare-startup.sh"; then
+            git show "$sha:deploy/prepare-startup.sh" | bash -s -- "$sha"
+          fi
           trap rollback ERR
           install_requirements "$staging/requirements.txt"
           git diff --quiet
