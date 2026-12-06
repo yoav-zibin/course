@@ -269,9 +269,9 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   useEffect(()=>{
     if(!p.ready)return;
     let stopped=false,timer:ReturnType<typeof setTimeout>;
-    // Local moves publish immediately. Poll their shared save at the home-screen
-    // cadence so large game packages do not compete with each touch on native.
-    const localGame=Platform.OS!=='web'&&!!p.selectedMatch?.localMode;
+    // The device applies private moves immediately. Poll for cloud changes at
+    // the catalog cadence, including on web where storage events update peers.
+    const localGame=Boolean(p.selectedMatch?.localMode);
     const interval=localGame?5000:p.selectedMatch?.status==='ongoing'?400:p.selectedMatch?2000:5000;
     const poll=async()=>{try{if(AppState.currentState==='active'&&(Platform.OS!=='web'||!document.hidden)){if(p.selectedMatch)await p.actions.refreshMatch();else await p.actions.refresh();}}catch{/* Store exposes connection status and preserves the last board. */}finally{if(!stopped)timer=setTimeout(poll,interval);}};
     timer=setTimeout(poll,localGame?interval:1000);return()=>{stopped=true;clearTimeout(timer);};
