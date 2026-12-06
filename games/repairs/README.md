@@ -14011,3 +14011,10 @@ Export `server_code` from [pinned v14](https://buildplay.fun/games/1a94829a-e417
 as `server.js` and apply [the match randomness repair](monopoly-city-v14-match-randomness.patch)
 with `patch -p1 --fuzz=0`. Each new match uses its own random stream for the
 opening chance deck and dice seed. The saved state preserves deterministic play.
+
+### Hero Realms v3 match randomness
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/77966bda-b2cc-443c-acf7-1e2c22a33f88/versions/2)
+as `server.js` and apply [the match randomness repair](hero-realms-v2-match-randomness.patch)
+with `patch -p1 --fuzz=0`. Each match seeds its starting decks and market from
+its own random stream. Discard reshuffles advance the saved seed.
