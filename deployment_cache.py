@@ -15,7 +15,7 @@ from google.cloud import firestore
 from pydantic import TypeAdapter
 
 from game_platform import i18n
-from game_platform.api import _encode_game_bundle
+from game_platform.api import _encode_game_bundle, preload_legacy_catalog
 from game_platform.config import load_config
 from game_platform.game_catalog import GameCatalog
 from game_platform.models import Game
@@ -118,7 +118,9 @@ def restore(archive, platform, client, namespace):
         return False
     payloads = {code: PublicPayload.build(archive.read(code)) for code in i18n.LOCALE_CODES}
     games = _catalog_games.validate_json(archive.read("catalog"))
-    platform._store.seed_game_catalog(GameCatalog.build(games))
+    catalog = GameCatalog.build(games)
+    platform._store.seed_game_catalog(catalog)
+    preload_legacy_catalog(platform, catalog)
     for code, payload in payloads.items():
         platform._store.seed_language_bundle(
             code, payload, refresh_on_read=platform._translation.enabled and code in manifest["partial"],

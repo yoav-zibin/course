@@ -12,7 +12,7 @@ from pathlib import Path
 import uvicorn
 
 from game_platform import firestore_write_mode, metrics, observability
-from game_platform.api import create_app, preload_language_bundles
+from game_platform.api import create_app, preload_language_bundles, preload_legacy_catalog
 from game_platform.config import Config, load_config
 from game_platform.json_file_store import JsonFileStore
 from game_platform.saving_store import SavingStore
@@ -330,6 +330,7 @@ def main() -> None:
                 # a background warm-up races the first carousel page requests.
                 try:
                     catalog = platform.game_catalog()
+                    preload_legacy_catalog(platform, catalog)
                     logger.info("Prewarmed public game catalog with %d games", len(catalog.games))
                 except Exception:
                     logger.exception("Could not prewarm the game catalog")

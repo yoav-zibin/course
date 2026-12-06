@@ -444,7 +444,8 @@ def test_compact_hourly_bootstrap_requires_the_complete_batch_workflow_and_safeg
     assert "Before any report action, read" in prompt
     assert "hourly batch" in prompt and "group duplicates" in prompt
     assert "fresh review.py get policy only" in prompt
-    assert "per-report approval" in prompt and "single pending question" in prompt
+    assert "Investigate every report without approval" in prompt
+    assert "substantial Portal change" in prompt and "single pending question" in prompt
     assert "confirm publication before handling each report" in prompt
     assert len(prompt) < len(instructions) // 4
     assert "owner_google_user_id" in instructions
@@ -714,7 +715,7 @@ def test_student_identity_requires_consistent_pinned_server_ids_and_preserves_ow
     assert review.student_suggestion_authorized(config, report) is True
 
 
-def test_every_unlisted_report_needs_individual_authorization_even_a_clear_bug():
+def test_unlisted_reports_do_not_have_implicit_per_report_approval():
     policy = review.with_review_policy({}, foreign_report())["_review_policy"]
     assert policy["preauthorized"] is False and policy["explicitly_authorized"] is False
     assert policy["authorization_required"] is True
@@ -913,6 +914,35 @@ def test_non_actionable_closure_does_not_require_fix_authorization_or_claim_roll
         with pytest.raises(ValueError, match="No-change closure"):
             review.set_status(state_dir, report["id"], **{**opts, "expected_status": pending.get.return_value["status"]})
     pending.request.assert_not_called()
+
+
+def test_routine_fix_requires_assessment_and_respects_pending_decisions(state_dir, pending):
+    report = foreign_report(reporter=None)
+    pending.get.return_value = report
+    pending.request.return_value = {"id": report["id"], "status": "handling"}
+    notes = private_note(state_dir, "notes", "Restore established behavior.")
+    opts = dict(status="handling", notes_file=notes, expected_status="open",
+                expected_updated_at=report["updated_at"], routine_fix=True)
+    with pytest.raises(PermissionError):
+        review.set_status(state_dir, report["id"], **opts)
+    report.update(score=4, score_rationale="Restores an existing player flow.")
+    review.set_status(state_dir, report["id"], **opts)
+    pending.request.reset_mock()
+    review.request_authorization(state_dir, report["id"], summary_file=notes, substantial_change=True)
+    with pytest.raises(PermissionError):
+        review.set_status(state_dir, report["id"], **opts)
+    pending.request.assert_not_called()
+
+
+def test_substantial_change_can_require_approval_from_a_pinned_owner(state_dir, pending):
+    configure_owner(state_dir)
+    report = {**owner_report(), "updated_at": "2026-11-20T12:00:00Z"}
+    pending.get.return_value = report
+    summary = private_note(state_dir, "notes", "Replace a core Portal flow.")
+    review.request_authorization(state_dir, report["id"], summary_file=summary, substantial_change=True)
+    policy = review.with_review_policy(review.configuration(state_dir), report,
+                                       review.authorizations(state_dir, review.configuration(state_dir)))["_review_policy"]
+    assert policy["preauthorized"] and policy["authorization_pending"] and policy["authorization_required"]
 
 
 def test_concurrent_recovery_cannot_reserve_two_authorization_questions(state_dir, pending):

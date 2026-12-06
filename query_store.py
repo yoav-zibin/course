@@ -468,6 +468,9 @@ class QueryStore:
     def seed_game_catalog(self, catalog):
         self._game_catalog_cache.put("catalog", catalog)
 
+    def seed_legacy_catalog(self, payload):
+        self._public_game_payloads.put(("catalog-list", ()), payload)
+
     def seed_language_bundle(self, locale, payload, *, refresh_on_read):
         self._public_game_payloads.put(("i18n-bundle", locale), payload, stale=refresh_on_read)
 

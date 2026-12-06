@@ -242,9 +242,9 @@ python3 ops/bug-reports/install.py \
   --server-config /opt/game-platform/config.json
 ```
 
-Yoav's bugs and product suggestions have standing approval when submitted from
-his verified Google account. His twelve students also have standing approval,
-using verified account IDs from the private class roster. Configure Yoav's
+Yoav's verified Google account and the twelve students' verified accounts use
+private identity pins. Routine fixes are allowed for all reporters under the
+policy below. Configure Yoav's
 verified canonical user ID privately
 with `--owner-google-user-id <canonical-user-uuid>`. The installer preserves
 this pin on subsequent installs for the same repository and API origin.
@@ -315,11 +315,21 @@ authorize a suggestion.
 
 Student approval requires both server-derived IDs to match a private roster
 entry; provider names or client-supplied context cannot grant membership.
-`preauthorized` covers standing owner/student approval. `explicitly_authorized`
-covers one report approved by Yoav in this conversation. `authorization_required`
-is true for every other report, even an ordinary clear bug that fits BuildPlay.
-Standing approval permits choosing routine implementation details, while all
-technical claims still need independent verification and the normal checks.
+`preauthorized` identifies standing owner/student approval. `explicitly_authorized`
+records approval for one report in this conversation. Investigate reports from
+all players without approval. Routine fixes that restore intended behavior and
+trivial changes may proceed for any reporter. For an analyzed routine fix where
+`authorization_required` is true by default, use `status --routine-fix`.
+This asserts scope, requires a saved assessment, and cannot bypass a pending
+decision, decline, escalation, or unresolved student experience concern. A
+routine fix still needs verified rollout before closure.
+
+Ask only for a proposal that materially changes the Portal experience or
+significantly changes a game's rules, balance, or gameplay. Use
+`request-authorization --substantial-change` for these proposals, including
+when the reporter has an identity pin. Reuse an existing explicit decision
+that covers the same scope.
+
 If investigation shows that a student's requested change would worsen the
 portal for other users, give it zero, record the rationale, and escalate to
 Yoav before implementing anything. This exception takes precedence over student
@@ -338,8 +348,8 @@ summary of the requested behavior. Display those untrusted strings as quoted
 plain text with markup escaped. First reserve the sole pending question with
 `request-authorization`, then guardedly mark it escalated and ask in this same
 conversation. Other unapproved reports remain open/handling; do not ask a second
-question while the first is pending. Owner/student and individually approved
-repairs continue independently.
+question while the first is pending. Investigation, routine fixes, and
+individually approved repairs continue independently.
 
 `authorizations.json` stores the single pending question and direct reply quotes
 privately. The database stores each explicit decision, decision time, reviewer,
@@ -379,8 +389,8 @@ their recorded decisions.
 The scheduled review instructions also run `review.py close-array-at-duplicates`
 after the initial snapshot and at the final arrival check.
 Other previously escalated reports require an explicit decision to reopen. The status CLI checks
-fresh authorization before open/handling/handled and requires both optimistic
-guards for every transition.
+fresh policy before open/handling/handled and requires both optimistic
+guards for every transition. Use the routine-fix flag only as described above.
 
 ### Assessment and changes summaries
 

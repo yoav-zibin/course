@@ -1036,6 +1036,17 @@ _GAME_SUMMARY_LIST = TypeAdapter(list[GameSummaryOut])
 _GAME_VERSION_LIST = TypeAdapter(list[GameOut])
 
 
+def _render_legacy_catalog(games) -> PublicPayload:
+    return PublicPayload.build(_GAME_SUMMARY_LIST.dump_json([GameSummaryOut.of(game) for game in games]))
+
+
+def preload_legacy_catalog(platform: GamePlatform, catalog) -> None:
+    """Serve the first legacy request from the prepared public catalog."""
+    seed = getattr(platform._store, "seed_legacy_catalog", None)
+    if seed is not None and platform._bundle_games_ttl_seconds > 0:
+        seed(_render_legacy_catalog(catalog.games.values()))
+
+
 @router.get("/games")
 def list_games(
     request: Request,
@@ -1046,15 +1057,11 @@ def list_games(
     must match, ignoring case). The list never includes code: with every game's
     client and server code included, it was over a megabyte, and nobody reads
     code from a list. Load one game in full from /games/{id}/versions/{version}."""
-    def summaries():
-        games = platform.list_games(query=q, include_code=False)
-        return [GameSummaryOut.of(game) for game in games]
-
     if len(q) > 128:
-        return summaries()
+        return [GameSummaryOut.of(game) for game in platform.list_games(query=q, include_code=False)]
     query = tuple(q.casefold().split())
     payload = cached_public_payload(platform, ("catalog-list", query),
-                                    lambda: PublicPayload.build(_GAME_SUMMARY_LIST.dump_json(summaries())))
+                                    lambda: _render_legacy_catalog(platform.list_games(query=q, include_code=False)))
     return payload.response(request)
 
 

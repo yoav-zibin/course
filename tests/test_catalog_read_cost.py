@@ -8,7 +8,7 @@ import gzip
 from concurrent.futures import ThreadPoolExecutor
 
 from game_platform import i18n
-from game_platform.api import preload_language_bundles
+from game_platform.api import preload_language_bundles, preload_legacy_catalog
 from game_platform.service import GamePlatform
 from game_platform.tests.fake_firestore import query_store
 from game_platform.tests.helpers import Api
@@ -139,6 +139,27 @@ def test_catalog_list_reuses_rendered_payload_and_reflects_committed_writes():
         second_id = api.new_game(owner=owner)
         api.ok("POST", f"/games/{first_id}/unpublish", as_user=owner)
         assert [row["id"] for row in api.ok("GET", "/games")] == [second_id]
+    finally:
+        store.close()
+
+
+def test_preloaded_legacy_catalog_preserves_full_response_and_visibility():
+    store = query_store()
+    api = Api(store=store)
+    try:
+        owner = api.new_user("Catalog owner")
+        first = api.new_game(owner=owner)
+        second = api.new_game(owner=owner)
+        baseline = api.request("GET", "/games")
+        catalog = api.platform.game_catalog()
+        store.clear_cache()
+        preload_legacy_catalog(api.platform, catalog)
+        with patch.object(store, "list_games_without_code", side_effect=AssertionError("cold catalog read")):
+            response = api.request("GET", "/games")
+            assert response.content == baseline.content
+            assert response.headers["etag"] == baseline.headers["etag"]
+        api.ok("POST", f"/games/{first}/unpublish", as_user=owner)
+        assert [row["id"] for row in api.ok("GET", "/games")] == [second]
     finally:
         store.close()
 
