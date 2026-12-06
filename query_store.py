@@ -1764,16 +1764,20 @@ class QueryStore:
                     f"refusing to delete the latest version {game_id}@{version}; "
                     "pass allow_latest=True to delete it"
                 )
-            pinned = self._query(
-                "matches",
-                [("game_id", "==", game_id), ("game_version", "==", version)],
-                limit=1,
-            )
-            if pinned:
-                raise ValueError(
-                    f"refusing to delete {game_id}@{version}: pinned by a match; "
-                    "delete the matches first"
-                )
+            # Read by game using its single-field index. Include every page so
+            # a pin after the first hundred matches still protects the version.
+            after = None
+            while True:
+                matches = self._query("matches", [("game_id", "==", game_id)],
+                                      limit=100, after=after)
+                if any(doc.to_dict().get("game_version") == version for doc in matches):
+                    raise ValueError(
+                        f"refusing to delete {game_id}@{version}: pinned by a match; "
+                        "delete the matches first"
+                    )
+                if len(matches) < 100:
+                    break
+                after = matches[-1].id
             self._delete("game_versions", f"{game_id}@{version}")
             if is_latest:
                 previous = None
