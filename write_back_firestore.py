@@ -88,16 +88,21 @@ class WriteBackFirestore:
         counters = f"{namespace}_counters"
         if counters in self._complete_documents:
             return
-        for kind in (
+        kinds = (
             "invites", "retired_match_codes", "matches", "account_deletion_fences",
             "match_deletion_fences", "requests", "jobs", "outbox", "token_ledger_pending",
             "invite_history", "funnel_events", "funnel_totals", "push_subscriptions",
             "game_popularity", "matchmaking", "cleanup", "users", "recruitment_nodes",
             "experiments", "experiment_assignments", "experiment_events",
-        ):
-            fields = ["tombstone", "match_id"] if kind == "invites" else ["__name__"]
-            self._load_keys(f"{namespace}_{kind}", fields)
-        self._load_keys(retired_matches_path, ["__name__"])
+        )
+        paths = [f"{namespace}_{kind}" for kind in kinds] + [retired_matches_path]
+        # Firestore lists independent collections concurrently. Only the owner
+        # installs their results, before it can process any reads or writes.
+        with ThreadPoolExecutor(max_workers=4, thread_name_prefix="firestore-warm") as pool:
+            for path, (keys, matches) in zip(paths, pool.map(self._load_keys, paths)):
+                self._complete_keys[path] = keys
+                for invite, match_id in matches.items():
+                    self._update_invite_match(path, invite, match_id)
         for kind in ("push_subscriptions", "experiments", "experiment_events"):
             self._portal_query_kinds[f"{namespace}_{kind}"] = kind
         self._complete_documents[counters] = {
@@ -105,21 +110,27 @@ class WriteBackFirestore:
             for row in self.native.collection(counters).stream(**self._stream_rpc)
         }
 
-    def _load_keys(self, path, fields):
+    def _load_keys(self, path):
         keys = {}
+        matches = {}
+        invites = path.endswith("_invites")
+        fields = ["tombstone", "match_id"] if invites else ["__name__"]
         page = self.native.collection(path).select(fields).order_by("__name__").limit(1000)
         query = page
         while True:
             rows = list(query.stream(**self._stream_rpc))
             for row in rows:
+                if not invites:
+                    keys[row.id] = True
+                    continue
                 data = row.to_dict() or {}
                 keys[row.id] = not data.get("tombstone")
-                if path.endswith("_invites") and keys[row.id]:
-                    self._update_invite_match(path, row.id, data.get("match_id"))
+                if keys[row.id] and data.get("match_id") is not None:
+                    matches[row.id] = data["match_id"]
             if len(rows) < 1000:
                 break
             query = page.start_after({"__name__": rows[-1].reference})
-        self._complete_keys[path] = keys
+        return keys, matches
 
     def _update_invite_match(self, collection, invite, match_id):
         old_match = self._invite_matches.pop((collection, invite), None)
