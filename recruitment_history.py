@@ -4,9 +4,9 @@ Only opaque identifiers and lifecycle times belong here. Display names, login
 identities, credentials and request/device information are never copied.
 """
 
-from zoneinfo import ZoneInfo
 from contextlib import nullcontext
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 from game_platform.conversion_funnel import record_event
 
@@ -16,8 +16,15 @@ NODE_KIND = "recruitment_nodes"
 NODE_FIELDS = (
     "user_id", "inviter_user_id", "via_match_id", "created_at", "attributed_at",
     "deleted_at", "merged_into_user_id", "original_inviter_user_id",
-    "original_via_match_id", "original_attributed_at", "verified_activity_days",
+    "original_via_match_id", "original_attributed_at",
 )
+
+
+def _node_fields(row):
+    node = {field: row.get(field) for field in NODE_FIELDS}
+    if "verified_activity_days" in row:
+        node["verified_activity_days"] = row["verified_activity_days"]
+    return node
 
 
 def _time(value):
@@ -28,7 +35,7 @@ def _read(store, user_id):
     """Read a historical node, lazily preserving a still-live legacy account."""
     node = store.get_analytics(NODE_KIND, user_id)
     if node is not None:
-        return {field: node.get(field) for field in NODE_FIELDS}
+        return _node_fields(node)
     get_user = getattr(store, "get_user", None)
     user = get_user(user_id) if get_user else None
     if user is None:
@@ -52,7 +59,7 @@ def record_node(store, user_id, created_at=None):
     """Create a root without changing an existing node or its first inviter."""
     existing = store.get_analytics(NODE_KIND, user_id)
     if existing is not None:
-        return {field: existing.get(field) for field in NODE_FIELDS}
+        return _node_fields(existing)
     if created_at is None:
         live = getattr(store, "get_user", lambda _: None)(user_id)
         if live is not None:
