@@ -81,6 +81,9 @@ test('local carousels are newest first, show opponent labels and disappear indep
   await expect(page.getByTestId('match-outcome')).toContainText('won');await page.getByTestId('header-matches').click();
   const computers=page.getByTestId('computer-local-matches'),passes=page.getByTestId('pass-local-matches');
   await expect(computers).toBeVisible();await expect(passes).toBeVisible();
+  const multiplayer=page.getByRole('heading',{name:'Multiplayer',exact:true});
+  await expect(multiplayer).toBeVisible();
+  expect((await multiplayer.boundingBox())!.y).toBeLessThan((await computers.boundingBox())!.y);
   await page.screenshot({path:info.outputPath('local-carousels.png')});
   expect(await computers.locator('[data-testid^="match-card-"]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-testid')))).toEqual([`match-card-${newComputer}`,`match-card-${oldComputer}`]);
   expect(await passes.locator('[data-testid^="match-card-"]').evaluateAll(nodes=>nodes.map(node=>node.getAttribute('data-testid')))).toEqual([`match-card-${newPass}`,`match-card-${oldPass}`]);

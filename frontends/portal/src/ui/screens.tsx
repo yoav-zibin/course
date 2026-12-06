@@ -344,12 +344,12 @@ export function Matches() {
       :deletion&&<Notice error={!!deletion.failures} onDismiss={p.actions.dismissMatchDeletion}>{deletion.failures
         ?copyText('Deleted {v0} matches. {v1} could not be deleted and are still in your list.',{v0:deletion.deleted,v1:deletion.failures})
         :copyText('Deleted {v0} matches.',{v0:deletion.deleted})}</Notice>}
-    <LocalMatchCarousels/>
     {!p.account&&<Button onPress={openAccount}>{t('ui.auth.log_in','Log in to see your matches')}</Button>}
 
     {p.account&&<Title small>{copyText('Multiplayer')}</Title>}
     {multiplayer.length>0?groups.map(group=><View key={group.id} style={{gap:12}}><Row><Title small>{group.title} · {group.matches.length}</Title>{selecting&&<Button secondary compact onPress={()=>selectMany(group.matches.filter(match=>matchBulkEligible(match,false,cloudIdentity)).map(match=>match.id))}>{copyText('Select all')}</Button>}</Row>{group.matches.length?<MatchCarousel matches={group.matches} testID={`multiplayer-${group.id}-carousel`}/>:<Empty>{copyText("No matches here yet.")}</Empty>}</View>)
       :p.account?<Empty>{copyText("No multiplayer matches yet.")}</Empty>:null}
+    <LocalMatchCarousels/>
     {p.cursors.myMatches&&<Button secondary onPress={()=>run(()=>p.actions.loadMore('myMatches'))}>{copyText("Load more matches")}</Button>}
     <Dialog visible={!!bulkConfirm} title={copyText('Delete matches?')} onClose={()=>setBulkConfirm(null)}>
       {bulkConfirm&&counts&&<>

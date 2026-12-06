@@ -13,9 +13,12 @@ export function matchControlsSize(width:number,insets:Insets) {
     height:MATCH_CONTROLS_HEIGHT};
 }
 
-// Leave room for both destinations once the history controls and turn status fit.
+export const MATCH_NAVIGATION_BUTTON_WIDTH=100;
+
+// Reserve 500 points for the dock, its outer margin, and the turn status.
 export function matchNavigationWidth(safeWidth:number) {
-  return safeWidth>=800?200:0;
+  const available=safeWidth-500;
+  return MATCH_NAVIGATION_BUTTON_WIDTH*Math.max(0,Math.min(2,Math.floor(available/MATCH_NAVIGATION_BUTTON_WIDTH)));
 }
 
 export function matchDockSize(width:number,insets:Insets) {

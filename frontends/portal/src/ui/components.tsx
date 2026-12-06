@@ -92,7 +92,9 @@ export function Notice({children, error, onDismiss, busy}: {children: ReactNode;
 export function DialogContent({title,children,onClose,wide,avoidKeyboard,bottomClearance}: {title:string;children:ReactNode;onClose:()=>void;wide?:boolean;avoidKeyboard?:boolean;bottomClearance?:number}) {
   const web=Platform.OS==='web';
   const content=<>
-    <Pressable accessible={false} focusable={false} tabIndex={-1} aria-hidden importantForAccessibility="no" onPress={onClose} style={StyleSheet.absoluteFill}/>
+    {web
+      ? <div aria-hidden="true" onClick={onClose} style={{position:'absolute',inset:0}}/>
+      : <Pressable accessible={false} focusable={false} importantForAccessibility="no" onPress={onClose} style={StyleSheet.absoluteFill}/>}
     <View style={[styles.modal,wide&&{maxWidth:760}]}><Row style={{justifyContent:'space-between'}}><Title small>{title}</Title><Button compact secondary label={copyText('Close dialog')} onPress={onClose}>×</Button></Row><ScrollView testID={web?'portal-dialog-scroll':undefined} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:18,paddingBottom:10,paddingEnd:web?8:undefined}}>{children}</ScrollView></View>
   </>;
   const shade=[styles.modalShade,bottomClearance?{paddingBottom:bottomClearance}:undefined];

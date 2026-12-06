@@ -87,6 +87,15 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   if(width===1440){
     await page.setViewportSize({width:390,height:900});
     await expect(page.getByTestId('header-games')).toHaveCount(0);
+    await page.setViewportSize({width:650,height:900});
+    await expect(page.getByTestId('header-games')).toBeVisible();
+    await expect(page.getByTestId('header-matches')).toHaveCount(0);
+    await page.setViewportSize({width:768,height:1024});
+    await expect(page.getByTestId('header-games')).toBeVisible();
+    const matchesShortcut=page.getByTestId('header-matches');
+    await expect(matchesShortcut).toBeVisible();
+    const shortcutBox=(await matchesShortcut.boundingBox())!,dockBox=(await group.boundingBox())!;
+    expect(shortcutBox.x>=dockBox.x+dockBox.width-1||shortcutBox.x+shortcutBox.width<=dockBox.x+1).toBe(true);
     await page.setViewportSize({width,height:900});
     await page.getByTestId('header-matches').click();
     await expect(page.getByTestId('portal-header')).toBeVisible();

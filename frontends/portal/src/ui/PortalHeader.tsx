@@ -31,13 +31,13 @@ function amount(value:number,locale:string,compact=false){
 }
 
 type NavigationProps={
-  gamesLabel:string;matchesLabel:string;onGames:()=>void;onMatches:()=>void;selected?:'games'|'matches';narrow?:boolean;
+  gamesLabel:string;matchesLabel:string;onGames:()=>void;onMatches:()=>void;selected?:'games'|'matches';narrow?:boolean;gamesOnly?:boolean;
 };
 
-export function PortalNavigation({gamesLabel,matchesLabel,onGames,onMatches,selected,narrow=false}:NavigationProps){
+export function PortalNavigation({gamesLabel,matchesLabel,onGames,onMatches,selected,narrow=false,gamesOnly=false}:NavigationProps){
   return <View style={[s.navigation,narrow&&{gap:3}]}>{[
       {key:'games',label:gamesLabel,onPress:onGames},{key:'matches',label:matchesLabel,onPress:onMatches},
-    ].map(link=><Pressable key={link.key} testID={`header-${link.key}`} accessibilityRole="button" accessibilityLabel={link.label} accessibilityState={{selected:selected===link.key}} {...(Platform.OS==='web'&&selected===link.key?{'aria-current':'page' as const}:{})}
+    ].filter(link=>!gamesOnly||link.key==='games').map(link=><Pressable key={link.key} testID={`header-${link.key}`} accessibilityRole="button" accessibilityLabel={link.label} accessibilityState={{selected:selected===link.key}} {...(Platform.OS==='web'&&selected===link.key?{'aria-current':'page' as const}:{})}
       onPress={()=>{recordDiagnosticEvent('press',{label:link.label});link.onPress();}}
       style={({pressed,focused}:any)=>[s.navButton,link.key==='games'&&s.homeButton,narrow&&s.smallNavButton,selected===link.key&&s.selected,pressed&&{opacity:.8},focused&&{outlineColor:colors.blue,outlineStyle:'solid',outlineWidth:2}]}>
       <Text numberOfLines={1} style={[s.navText,narrow&&s.smallNavText,selected===link.key&&{color:colors.accent}]}>{link.label}</Text>
