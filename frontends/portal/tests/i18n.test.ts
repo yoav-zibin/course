@@ -10,7 +10,7 @@ import portuguese from '../../../locales/pt.json';
 import chinese from '../../../locales/zh.json';
 import hindi from '../../../locales/hi.json';
 import arabic from '../../../locales/ar.json';
-import {configureI18n,copyText,gameTexts,getDirection,t,localizeGame,playerText} from '../src/platform/i18n';
+import {configureI18n,copyText,gameTexts,getDirection,getLocale,t,localizeGame,playerText} from '../src/platform/i18n';
 
 const codes=['es','fr','de','pt','zh','hi','ar'];
 const catalogs:Record<string,typeof english>={es:spanish,fr:french,de:german,pt:portuguese,zh:chinese,hi:hindi,ar:arabic};
@@ -93,4 +93,40 @@ test('cached catalogs and pinned game translations hide renderer terminology whi
     assert.equal(Reflect.get(restored,'_sourceText').name,game.name);assert.equal(restored.server_code,game.server_code);assert.equal(restored.renderer_type,'declarative');assert.deepEqual(restored.declarative_ui,game.declarative_ui);
     assert.equal(JSON.stringify(game),original);
   }finally{await configureI18n('','en',true);}
+});
+
+
+test('Portal shares JSON locale choices with the classic site and migrates bare values', async () => {
+  const key = 'game-platform.locale.v1';
+  const values = new Map<string, string>();
+  const previous = Object.getOwnPropertyDescriptor(globalThis, 'localStorage');
+  const originalFetch = globalThis.fetch;
+  const urls: string[] = [];
+  Object.defineProperty(globalThis, 'localStorage', {configurable: true, value: {
+    getItem: (name: string) => values.get(name) ?? null,
+    setItem: (name: string, value: string) => values.set(name, value),
+  }});
+  globalThis.fetch = (async input => {
+    const path = new URL(String(input)).pathname;
+    urls.push(path);
+    return new Response(JSON.stringify(path === '/i18n/locales'
+      ? {locales: [{code: 'en', direction: 'ltr'}, {code: 'fr', direction: 'ltr'}]}
+      : {catalog: {messages: {'fixture.message': 'Bonjour'}}}));
+  }) as typeof fetch;
+  try {
+    for (const saved of [JSON.stringify('fr'), 'fr']) {
+      values.set(key, saved);
+      urls.length = 0;
+      await configureI18n('https://locale.test');
+      assert.equal(getLocale(), 'fr');
+      assert.equal(t('fixture.message'), 'Bonjour');
+      assert.deepEqual(urls.filter(path => path.startsWith('/i18n/bundle/')), ['/i18n/bundle/fr']);
+      assert.equal(values.get(key), JSON.stringify('fr'));
+    }
+  } finally {
+    await configureI18n('', 'en', true);
+    globalThis.fetch = originalFetch;
+    if (previous) Object.defineProperty(globalThis, 'localStorage', previous);
+    else Reflect.deleteProperty(globalThis, 'localStorage');
+  }
 });

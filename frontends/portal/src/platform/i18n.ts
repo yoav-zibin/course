@@ -88,11 +88,18 @@ async function cacheSet(key: string, value: any) {
   }
 }
 function adopt(value: any) { bundle = value; messages = value.catalog?.messages ?? value.messages ?? {}; direction = value.direction ?? value.catalog?.direction ?? 'ltr'; listeners.forEach(fn => fn()); }
+const LOCALE_CHOICE_KEY = 'game-platform.locale.v1';
+function savedLocale(raw: string | null): string | undefined {
+  if (!raw) return undefined;
+  let value: unknown = raw;
+  try { value = JSON.parse(raw); } catch { /* Older Portal versions stored a bare locale. */ }
+  return typeof value === 'string' && locales.some(item => item.code === value) ? value : undefined;
+}
 export async function configureI18n(base: string, preferred?: string, localOnly = false, onCached?:()=>void): Promise<void> {
   baseUrl = base; offlineOnly = localOnly;
-  const [savedLocales,stored] = await Promise.all([cacheGet('game-platform.i18n-locales.v1'),storage.getItem('game-platform.locale.v1').catch(()=>null)]);
+  const [savedLocales,stored] = await Promise.all([cacheGet('game-platform.i18n-locales.v1'),storage.getItem(LOCALE_CHOICE_KEY).catch(()=>null)]);
   locales = (Array.isArray(savedLocales) ? savedLocales : savedLocales?.locales) ?? locales;
-  const value = preferred || stored || 'en';
+  const value = preferred || savedLocale(stored) || 'en';
   async function updateLocales() {
     if(localOnly)return;
     try {
@@ -105,13 +112,13 @@ export async function configureI18n(base: string, preferred?: string, localOnly 
       await cacheSet('game-platform.i18n-locales.v1',data);
     } catch { /* retain the local list */ }
   }
-  await Promise.all([setLocale(value,onCached,stored!==value),updateLocales()]);
+  await Promise.all([setLocale(value,onCached,stored!==JSON.stringify(value)),updateLocales()]);
 }
 export async function setLocale(value: string, onCached?:()=>void, persist=true): Promise<boolean> {
   const request = ++localeRequest, base = baseUrl, localOnly = offlineOnly;
   const current = () => request === localeRequest;
   locale = value; direction = locales.find(item => item.code === value)?.direction ?? 'ltr';
-  if(persist)await storage.setItem('game-platform.locale.v1', value).catch(error => reportCacheFailure('locale',error));
+  if(persist)await storage.setItem(LOCALE_CHOICE_KEY, JSON.stringify(value)).catch(error => reportCacheFailure('locale',error));
   if (!current()) return false;
   const key = `game-platform.i18n-bundle.v1:${value}`;
   const saved = await cacheGet(key); if (!current()) return false;

@@ -14018,3 +14018,10 @@ Export `server_code` from [pinned v2](https://buildplay.fun/games/77966bda-b2cc-
 as `server.js` and apply [the match randomness repair](hero-realms-v2-match-randomness.patch)
 with `patch -p1 --fuzz=0`. Each match seeds its starting decks and market from
 its own random stream. Discard reshuffles advance the saved seed.
+
+### The Quacks of Quedlinburg v5 match randomness
+
+Export `server_code` from [pinned v4](https://buildplay.fun/games/a37d8e53-5d67-457e-9f6b-3681ff4b6e47/versions/4)
+as `server.js` and apply [the bag shuffle repair](the-quacks-of-quedlinburg-v4-match-randomness.patch)
+with `patch -p1 --fuzz=0`. The match random stream shuffles each player's
+starting bag and reshuffles its chips between rounds.
