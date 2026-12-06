@@ -1374,6 +1374,12 @@ export class PortalStore {
         }
       }
       result = await this.requestMatchAction(match,waiting ? 'leave' : 'playerLeft');
+      if (bulk && result?.status === 'over') {
+        await this.request('DELETE', `/matches/${encodeURIComponent(match.id)}`);
+        guard();
+        await this.archiveMatch(match.id, { deleted: true });
+        return;
+      }
     }
     catch (error) { guard(); if (isMatchNotFound(error)) { await this.purgeMissingMatch(match.id); return; } throw error; }
     guard();

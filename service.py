@@ -4830,6 +4830,7 @@ class GamePlatform:
                     hidden_for_user_ids=match.hidden_for_user_ids | {caller_id},
                 )
             )
+            self._remove_match_notifications(match_id, (caller_id,))
 
     # Each multiplayer match has a short URL code.
 
@@ -5086,9 +5087,18 @@ class GamePlatform:
         holds, so no deletion path (a player's, an admin's, deleting the owner's
         account) can make a stake disappear. The caller holds the lock."""
         match = self._store.get_match(match_id)
+        invites = tuple(self._store.list_invites(match_id=match_id))
         if match is not None:
             self._refund_held_pot(match)
-        for invite in self._store.list_invites(match_id=match_id):
+            if match.effective_match_kind == "multiplayer":
+                recipients = (
+                    *match.human_user_ids, match.owner_user_id,
+                    *match.invited_opponent_ids, *match.reserved_for_user_ids,
+                    *(timeout.user_id for timeout in match.timeouts),
+                    *(invite.recipient_user_id for invite in invites if invite.recipient_user_id),
+                )
+                self._remove_match_notifications(match_id, recipients)
+        for invite in invites:
             self._store.delete_invite(invite.token)
         self._store.delete_match(match_id)
 
@@ -5505,6 +5515,17 @@ class GamePlatform:
                 item, match_id=self._notification_match_id(item),
             ) for item in user.notifications
         )
+
+    def _remove_match_notifications(self, match_id: str, recipient_ids: Iterable[str]) -> None:
+        for user_id in dict.fromkeys(recipient_ids):
+            user = self._store.get_user(user_id)
+            if user is None:
+                continue
+            remaining = tuple(
+                item for item in user.notifications if self._notification_match_id(item) != match_id
+            )
+            if remaining != user.notifications:
+                self._store.put_user(replace(user, notifications=remaining))
 
     def list_notifications(self, *, caller: User, limit: int = 20,
                            cursor: str | None = None) -> dict[str, Any]:

@@ -58,7 +58,10 @@ async function fixture() {
     }
     else if(method==='POST'&&url.pathname.endsWith('/playerLeft')){
       const matchId=url.pathname.split('/')[2];
-      if(leavePreviews.delete(matchId)){value=registry.get(matchId);registry.delete(matchId);}
+      if(leavePreviews.delete(matchId)){
+        value={...registry.get(matchId)!,status:'over',turn_of_player_indices:null};
+        registry.set(matchId,value);
+      }
       else{status=409;value={detail:'preview it with maybeLeave first'};}
     }
     else if(id&&method==='GET'){const match=registry.get(id);if(match&&!gone.has(id))value=match;else{status=404;value={detail:'match not found'};}}
@@ -186,6 +189,8 @@ test('bulk removal previews a free ongoing match and leaves a staked match for i
     assert.deepEqual(f.calls.filter(call=>/^POST \/matches\/(free|paid)\//.test(call)),[
       'POST /matches/free/maybeLeave','POST /matches/free/playerLeft',
     ]);
+    assert.ok(f.calls.indexOf('DELETE /matches/free')>f.calls.indexOf('POST /matches/free/playerLeft'));
+    assert.equal(f.store.getSnapshot().myMatches.some(match=>match.id===free.id),false);
     assert.equal(f.store.getSnapshot().matchDeletion?.deleted,1);
     assert.equal(f.store.getSnapshot().matchDeletion?.failures,1);
     assert.ok(f.registry.has(paid.id));

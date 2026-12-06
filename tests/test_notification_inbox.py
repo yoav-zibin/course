@@ -84,6 +84,36 @@ def test_profile_opt_out_suppresses_push_but_keeps_inbox():
     assert message.notification_id == _feed(api, bob)["items"][0]["id"]
 
 
+def test_deleting_a_match_removes_its_notifications_but_keeps_other_inbox_entries():
+    api = Api()
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    game = api.new_game(owner=alice)
+    old = api.new_match(owner=alice, game_id=game, joiners=[bob], start=True)
+    other = api.new_match(owner=alice, game_id=game, joiners=[bob], start=True)
+    api.move(old, as_user=alice, next_turn=1)
+    api.move(other, as_user=alice, next_turn=1)
+    assert old in {entry["match_id"] for entry in _feed(api, bob)["items"]}
+    assert api.request("DELETE", f"/matches/{old}", as_user=alice).status_code == 204
+    assert [entry["match_id"] for entry in _feed(api, bob)["items"]] == [other]
+
+
+def test_hiding_a_finished_match_clears_only_the_callers_notifications():
+    api = Api()
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    game = api.new_game(owner=alice)
+    match_id = api.new_match(owner=alice, game_id=game, joiners=[bob], start=True)
+    api.move(match_id, as_user=alice, next_turn=1)
+    platform = api.platform
+    with platform._lock:
+        match = platform._store.get_match(match_id)
+        match = replace(match, status="over", turn_of_player_indices=None)
+        platform._store.put_match(match)
+        platform._notify_match_event("notify.match_over", match=match, recipient_ids=[bob, alice], tag_suffix="over")
+    assert api.request("DELETE", f"/matches/{match_id}", as_user=bob).status_code == 204
+    assert _feed(api, bob)["items"] == []
+    assert [entry["match_id"] for entry in _feed(api, alice)["items"]] == [match_id]
+
+
 def test_targeted_invites_are_rejected_without_notifications_or_code_changes():
     notifier = FakeNotifier()
     api = Api(push_notifier=notifier)
