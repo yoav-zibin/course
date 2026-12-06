@@ -128,6 +128,7 @@ export class PortalStore {
   private pendingPackages = new Map<string,Promise<Game>>();
   private preparedPackage?: {generation:number; owner:string; game:Game};
   private offlineDownloadPromise: Promise<void> | null = null;
+  private matchIndexSync: Promise<void> | null = null;
   private offlineDownloadScope = '';
   private offlineDownloadAfter = 0;
   private syncPromise: Promise<void> | null = null;
@@ -456,9 +457,9 @@ export class PortalStore {
   private matchSummaries(matches: Match[]) {
     return matches.map(({state: _state, pending: _pending, conflict: _conflict, ...summary}) => summary);
   }
-  private async saveMatchIndex(matches: Match[], complete = false) {
+  private async saveMatchIndex(matches: Match[]) {
     const hidden = hiddenMatchIds(this.data);
-    const combined = new Map((complete ? [] : this.state.myMatches).map(match => [match.id,match]));
+    const combined = new Map<string,Match>();
     // A match disappearing from a server page must not hide a pending action.
     for (const id of new Set([...Object.keys(this.data.queues),...Object.keys(this.data.creations || {}),...Object.keys(this.data.conflicts)])) {
       const match = this.data.responses[`/matches/${encodeURIComponent(id)}`];
@@ -469,15 +470,15 @@ export class PortalStore {
       combined.set(match.id,saved && (this.data.queues[match.id]?.length || this.data.conflicts[match.id] || saved.move_count > match.move_count) ? saved : match);
     }
     const items = [...combined.values()].filter(match => !hidden.has(match.id)).sort((a,b) => matchRetentionPriority(b,this.turnIdentity())-matchRetentionPriority(a,this.turnIdentity()));
-    this.patch({myMatches:items.map(match => this.decorate(match)!),...(complete ? {cursors:{...this.state.cursors,myMatches:null}} : {})});
+    this.patch({myMatches:items.map(match => this.decorate(match)!),cursors:{...this.state.cursors,myMatches:null}});
     await this.cache('/matches',this.matchSummaries(items));
   }
   /** Downloads use the same account-scoped cache and pending-action guards as
    * opening a match, without changing the selected screen or blocking it. */
   private startOfflineDownloads() {
-    if (this.localOnly || !this.state.account || !isOnline() || !this.state.network) return;
+    if (this.localOnly || !this.state.account || !isOnline()) return;
     const scope = JSON.stringify([this.state.baseUrl,this.identity(),this.generation]);
-    if (scope === this.offlineDownloadScope && (this.offlineDownloadPromise || Date.now() < this.offlineDownloadAfter)) return;
+    if (scope === this.offlineDownloadScope && (this.offlineDownloadPromise || Date.now() < this.offlineDownloadAfter)) return this.matchIndexSync;
     this.offlineDownloadScope = scope;
     this.offlineDownloadAfter = Date.now()+60000;
     const guardAccount = this.capture(), matchIndexRevision = this.matchIndexRevision;
@@ -485,19 +486,62 @@ export class PortalStore {
       guardAccount();
       if (matchIndexRevision !== this.matchIndexRevision) throw new Error('Match membership changed during download');
     };
-    const pending = this.downloadOwnMatches(guard).catch(() => {
+    const membership = this.syncMatchIndex(guard);
+    this.matchIndexSync = membership.then(() => {}, () => {});
+    const pending = membership.then(matches => this.downloadOwnMatches(matches,guard)).catch(() => {
       // Optional downloads never turn a working online view into an error.
       if (scope === this.offlineDownloadScope) this.offlineDownloadAfter = Date.now()+15000;
     }).finally(() => {if (this.offlineDownloadPromise === pending) this.offlineDownloadPromise = null;});
     this.offlineDownloadPromise = pending;
+    return this.matchIndexSync;
   }
-  private async downloadOwnMatches(guard: () => void) {
+  private async syncMatchIndex(guard: () => void) {
     const candidates = cachedMatchIds(this.data);
     const selectedAtStart = this.state.selectedMatch?.id;
     const ownSelection = this.state.myMatches.some(row => row.id === selectedAtStart) || !!this.data.local[selectedAtStart || ''];
     const all = new Map<string,Match>();
+    const cursors = new Set<string>();
+    let cursor: string | null = null;
+    do {
+      guard();
+      const query = new URLSearchParams({limit:'100'});
+      if (cursor) query.set('cursor',cursor);
+      const page = await this.request('GET',this.paginated ? `/v2/matches?${query}` : '/matches');
+      guard();
+      const items = this.paginated ? page?.items : page;
+      if (!Array.isArray(items) || this.paginated && page.next_cursor != null && typeof page.next_cursor !== 'string')
+        throw new Error('Invalid match page');
+      for (const match of items) {
+        if (typeof match?.id !== 'string' || typeof match.game_id !== 'string' || !Number.isSafeInteger(match.game_version) || !Array.isArray(match.players)) throw new Error('Invalid match list entry');
+        all.set(match.id,match);
+      }
+      cursor = this.paginated ? page.next_cursor || null : null;
+      if (cursor && cursors.has(cursor)) throw new Error('Repeated match cursor');
+      if (cursor) cursors.add(cursor);
+    } while (cursor);
+    const server = new Set(all.keys());
+    const owner = this.identity();
+    const stale = [...candidates].some(id => !server.has(id));
+    if (stale || this.data.archives.length || this.data.archivedMatches.length) {
+      const removed = await this.repository.mutate(owner, data => {
+        guard();
+        return reconcileMatchCache(data,candidates,server);
+      });
+      guard();
+      const volatile = this.volatileResponses.get(owner);
+      if (volatile) for (const path of volatile.keys()) {
+        const id = cachedMatchId(path);
+        if (id && removed.has(id) || /^\/(?:v2\/)?matches(?:\?|$)/.test(path)) volatile.delete(path);
+      }
+      if (ownSelection && selectedAtStart && removed.has(selectedAtStart) && this.state.selectedMatch?.id === selectedAtStart) this.clearMatch();
+      await this.reloadData();guard();
+    }
+    await this.saveMatchIndex([...all.values()]);guard();
+    await this.repository.clearLegacyMatchStorage(owner);guard();
+    return [...all.values()].sort((a,b) => matchRetentionPriority(b,this.turnIdentity())-matchRetentionPriority(a,this.turnIdentity()));
+  }
+  private async downloadOwnMatches(matches: Match[], guard: () => void) {
     let failed = false;
-    const statuses = this.paginated ? ['ongoing','waiting_for_players','over'] : ['all'];
     const download = async (match: Match) => {
       guard(); if (!isOnline()) throw new TypeError('Offline');
       if (hiddenMatchIds(this.data).has(match.id)) return;
@@ -515,83 +559,20 @@ export class PortalStore {
       const historyPath = presentationHistoryPath(snapshot,this.paginated);
       if (historyPath && !Object.hasOwn(this.data.responses,historyPath)) try {await this.read(historyPath);guard();} catch {guard();failed=true;}
     };
-    for (const status of statuses) {
-      const matches: Match[] = [], cursors = new Set<string>();
-      let cursor: string | null = null;
-      do {
-        guard();if (!isOnline()) throw new TypeError('Offline');
-        const query = new URLSearchParams({status,limit:'100'});
-        if (cursor) query.set('cursor',cursor);
-        const result = await this.request('GET',this.paginated ? `/v2/matches?${query}` : '/matches');guard();
-        const items = this.paginated ? result.items : result;
-        if (!Array.isArray(items)) throw new Error('Invalid match list');
-        for (const match of items) {
-          if (typeof match?.id !== 'string' || typeof match.game_id !== 'string' || !Number.isSafeInteger(match.game_version) || !Array.isArray(match.players)) throw new Error('Invalid match list entry');
-          all.set(match.id,match);matches.push(match);
-        }
-        await this.saveMatchIndex([...all.values()]);guard();
-        cursor = this.paginated ? result.next_cursor || null : null;
-        if (cursor && cursors.has(cursor)) throw new Error('Repeated match cursor');
-        if (cursor) cursors.add(cursor);
-      } while (cursor);
-      // See every ongoing page before ordering: your turn always comes before
-      // somebody else's turn, even when the server returned it on a later page.
-      matches.sort((a,b) => matchRetentionPriority(b,this.turnIdentity())-matchRetentionPriority(a,this.turnIdentity()));
-      for (const match of matches) {await download(match);guard();}
-      const ids = [...new Set(matches.flatMap(match => match.players.map(player => player.user_id).filter((id): id is string => !!id)))];
-      for (let start=0;start<ids.length;start+=100) {
-        guard();
-        try {
-          const profiles = await this.request('GET',`/users?ids=${encodeURIComponent(ids.slice(start,start+100).join(','))}`);guard();
-          if (Array.isArray(profiles)) for (const profile of profiles) {
-            if (typeof profile?.id !== 'string') continue;
-            if (profile.id === this.identity() || profile.id === this.turnIdentity()) continue;
-            await this.cache(`/users/${encodeURIComponent(profile.id)}`,profile);guard();
-            this.patch({profiles:{...this.state.profiles,[profile.id]:profile}});
-          }
-        } catch {guard();failed=true;}
-      }
-    }
-    const server = new Set(all.keys());
-    // A lobby can move from waiting to ongoing between status queries.
-    // Confirm missing candidates against an unfiltered membership listing.
-    if (this.paginated && [...candidates].some(id => !server.has(id))) {
-      const seen = new Set<string>();
-      let cursor: string | null = null;
-      do {
-        const query = new URLSearchParams({limit:'100'});
-        if (cursor) query.set('cursor',cursor);
-        const page = await this.request('GET',`/v2/matches?${query}`);guard();
-        if (!Array.isArray(page?.items) || page.next_cursor != null && typeof page.next_cursor !== 'string')
-          throw new Error('Invalid match page');
-        for (const row of page.items) {
-          if (typeof row?.id !== 'string') throw new Error('Invalid match list entry');
-          server.add(row.id);
-          if (!all.has(row.id)) all.set(row.id,row);
-        }
-        cursor = page.next_cursor || null;
-        if (cursor && seen.has(cursor)) throw new Error('Repeated match cursor');
-        if (cursor) seen.add(cursor);
-      } while (cursor);
-    }
-    const owner = this.identity();
-    const stale = [...candidates].some(id => !server.has(id));
-    if (stale || this.data.archives.length || this.data.archivedMatches.length) {
-      const removed = await this.repository.mutate(owner, data => {
-        guard();
-        return reconcileMatchCache(data,candidates,server);
-      });
+    for (const match of matches) {await download(match);guard();}
+    const ids = [...new Set(matches.flatMap(match => match.players.map(player => player.user_id).filter((id): id is string => !!id)))];
+    for (let start=0;start<ids.length;start+=100) {
       guard();
-      const volatile = this.volatileResponses.get(owner);
-      if (volatile) for (const path of volatile.keys()) {
-        const id = cachedMatchId(path);
-        if (id && removed.has(id) || /^\/(?:v2\/)?matches(?:\?|$)/.test(path)) volatile.delete(path);
-      }
-      if (ownSelection && selectedAtStart && removed.has(selectedAtStart) && this.state.selectedMatch?.id === selectedAtStart) this.clearMatch();
-      await this.reloadData();guard();
+      try {
+        const profiles = await this.request('GET',`/users?ids=${encodeURIComponent(ids.slice(start,start+100).join(','))}`);guard();
+        if (Array.isArray(profiles)) for (const profile of profiles) {
+          if (typeof profile?.id !== 'string') continue;
+          if (profile.id === this.identity() || profile.id === this.turnIdentity()) continue;
+          await this.cache(`/users/${encodeURIComponent(profile.id)}`,profile);guard();
+          this.patch({profiles:{...this.state.profiles,[profile.id]:profile}});
+        }
+      } catch {guard();failed=true;}
     }
-    await this.saveMatchIndex([...all.values()],true);guard();
-    await this.repository.clearLegacyMatchStorage(owner);guard();
     // A later ordinary refresh retries partial downloads without discarding any
     // already usable snapshot, package, or compact game-name metadata.
     this.offlineDownloadAfter = Date.now()+(failed ? 15000 : 60000);
@@ -679,6 +660,8 @@ export class PortalStore {
       if (this.state.account && isOnline()) await this.sync().catch(() => {});
       guard();
       const updateAuth=()=>this.read('/auth/config').then(authConfig=>{guard();this.patch({authConfig});});
+      if (startup) await this.startOfflineDownloads();
+      guard();
       if (this.state.selectedMatch) { this.startOfflineDownloads();await Promise.all([this.state.selectedMatch.id===freshlyOpenedId?undefined:this.refreshMatch(),startup?updateAuth().catch(()=>{}):undefined]); return; }
       const jobs: Promise<any>[] = [updateAuth(), this.loadCatalogCarousels(),
         ...Array.from(this.visibleCarousels, kind => this.refreshCarousel(kind))];
@@ -689,7 +672,10 @@ export class PortalStore {
         jobs.push(this.refreshCarousel('popularGames'));
         if (this.state.account) jobs.push(this.refreshCarousel('recentGames'));
       }
-      if (this.state.account) jobs.push(this.refreshNotifications(), this.list('myMatches'), this.list('savedGames'), this.refreshProfile());
+      if (this.state.account) {
+        jobs.push(this.refreshNotifications(), this.list('savedGames'), this.refreshProfile());
+        if (!startup) jobs.push(this.list('myMatches'));
+      }
       const results = await Promise.allSettled(jobs); guard();
       await this.claimDailyLogin().catch(() => {}); guard();
       const first = results.find(r => r.status === 'rejected') as PromiseRejectedResult | undefined;

@@ -84,9 +84,10 @@ test('deleting a synced local match the server has lost purges the device copy i
   const f=await fixture();
   try{
     await f.repository.mutate('alice',data=>{data.local['gone-local']=localSynced('gone-local');});
-    f.gone.add('gone-local'); // the cloud record is already gone; only the device copy remains
+    f.registry.set('gone-local',cloudMatch('gone-local','computer'));
     await f.bootstrap();
     assert.ok(f.store.getSnapshot().localMatches.some(match=>match.id==='gone-local'));
+    f.gone.add('gone-local'); // server cleanup after startup
     await f.store.actions.deleteLocal('gone-local');
     assert.ok(f.calls.includes('DELETE /matches/gone-local'));
     const after=await f.repository.read('alice');

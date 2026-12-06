@@ -78,10 +78,9 @@ const downloaded = (store: PortalStore) => (store as any).offlineDownloadPromise
 test('all pages download in turn priority and a never-opened match restores and queues a move offline', async () => {
   const mine = match('mine'), other = match('other', 'ongoing', false), waiting = match('waiting', 'waiting_for_players'), finished = match('finished', 'over');
   const f = fixture({matches: {alice: [finished, other, waiting, mine]}, page: url => {
-    if (!url.searchParams.has('status')) return {items: [summary(finished)], next_cursor: 'unloaded-matches'};
-    if (url.searchParams.get('status') !== 'ongoing') return undefined;
+    if (url.searchParams.get('limit') === '50') return {items: [summary(finished)], next_cursor: 'unloaded-matches'};
     switch (url.searchParams.get('cursor')) {
-      case null: return {items: [summary(other)], next_cursor: 'empty-page'};
+      case null: return {items: [summary(other),summary(waiting),summary(finished)], next_cursor: 'empty-page'};
       case 'empty-page': return {items: [], next_cursor: 'your-turn-page'};
       case 'your-turn-page': return {items: [summary(mine)], next_cursor: null};
       default: throw new Error('Unexpected cursor');
@@ -209,11 +208,12 @@ test('switching accounts cancels a delayed background download before it can pub
 
 for (const complete of [true,false]) test(`server match cleanup requires every page (complete=${complete})`,async()=>{
   const gone=match('deleted'), f=fixture({matches:{alice:[]},respond:({url})=>{
-    if (url.pathname==='/v2/matches' && url.searchParams.get('status')==='over' && !complete)
-      return new Response('{}',{status:503});
+    if (url.pathname==='/v2/matches' && !url.searchParams.has('cursor')) return {items:[],next_cursor:'last'};
+    if (url.pathname==='/v2/matches' && !complete) return new Response('{}',{status:503});
   }});
   try {
     await f.repo.mutate('alice',data=>{
+      data.selectedId=gone.id;
       data.responses['/matches']=[gone];
       data.responses['/matches/deleted']=gone;
       data.responses['/v2/matches/deleted/history?start=0&limit=1']={items:[{move_number:1}]};
@@ -221,7 +221,7 @@ for (const complete of [true,false]) test(`server match cleanup requires every p
       data.archives=[{source:'old app',match:gone}];
       data.local.deleted={...gone,localMode:'pass',cloud_revision:1,local_revision:1,synced_local_revision:1} as any;
     });
-    await f.store.bootstrap(base);await downloaded(f.store);
+    await f.store.bootstrap(base);
     const data=await f.repo.read('alice');
     assert.equal(!!data.responses['/matches/deleted'],!complete);
     assert.equal(!!data.responses['/v2/matches/deleted/history?start=0&limit=1'],!complete);
@@ -229,6 +229,8 @@ for (const complete of [true,false]) test(`server match cleanup requires every p
     assert.equal(!!data.local.deleted,!complete);
     assert.equal(data.archives.length,complete?0:1);
     if(complete){
+      assert.equal(data.selectedId,null);
+      assert.equal(f.store.getSnapshot().selectedMatch,null);
       assert.deepEqual(data.responses['/matches'],[]);
       assert.deepEqual(f.store.getSnapshot().myMatches,[]);
       assert.deepEqual(f.store.getSnapshot().localMatches,[]);

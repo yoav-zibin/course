@@ -1356,6 +1356,9 @@ test('a guest who leaves a waiting lobby can rejoin and see it in their matches 
   });
   try {
     const store = new PortalStore(testRuntime()); await store.bootstrap('https://local.test'); await store.actions.selectMatch('rejoin-lobby');
+    await (store as any).offlineDownloadPromise;
+    (store as any).offlineDownloadAfter = 0;
+    (store as any).startOfflineDownloads();
     await downloadStarted;
     const downloading = (store as any).offlineDownloadPromise;
     await store.actions.leaveMatch();
