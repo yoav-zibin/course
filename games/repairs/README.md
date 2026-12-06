@@ -13987,3 +13987,11 @@ Export the reducer from [pinned v14](https://buildplay.fun/games/ad4c812e-5583-4
 as `ui.js` and apply [the Depot repair](aurora-stations-v14-depot.patch)
 with `patch -p1 --fuzz=0`. After choosing what to offer, tap a highlighted
 resource in the active player's inventory to receive it from the Depot.
+
+### Rummy 500 v13 round transition
+
+Export [pinned v12](https://buildplay.fun/games/d340f1d1-31b3-4bde-b5f5-2d10c4a0591d/versions/12)
+as `server.js` and export the retained authoring tests as `unit_tests.json`
+using sorted two-space UTF-8 JSON with a final LF. Apply
+[the round transition repair](rummy-500-v12-next-round.patch) with
+`patch -p1 --fuzz=0`. Only the player assigned the next turn can start the round.
