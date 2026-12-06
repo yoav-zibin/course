@@ -131,7 +131,7 @@ def test_public_matches_keep_their_pinned_renderer_after_game_retirement(query, 
         match_id = api.new_match(owner=alice, game_id=game_id, joiners=[bob], start=True)
         api.ok("PATCH", f"/games/{game_id}", as_user=alice, json={
             "name": "Updated counter game",
-            "all_state_public": True,
+            "pass_and_play_handoff": True,
             "game_addition_request_id_and_secret": TEST_GAME_SECRET,
         })
         api.ok("POST", f"/games/{game_id}/unpublish", as_user=alice)
