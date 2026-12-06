@@ -13991,6 +13991,13 @@ Export `server_code` from [pinned v2](https://buildplay.fun/games/ddf64729-967d-
 as `server.js` and apply [the dice repair](catan-traders-barbarians-v2-dice.patch)
 with `patch -p1 --fuzz=0`. The match random stream generates each game's roll sequence.
 
+### Aurora Stations v16 tile stack
+
+Export [pinned v15](https://buildplay.fun/games/ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f/versions/15)
+as `server.js` and apply [the tile shuffle repair](aurora-stations-v15-stack.patch)
+with `patch -p1 --fuzz=0`. Setup shuffles the same 20 tiles using the match
+random stream, preserving deterministic replay with the same seed.
+
 ### Aurora Stations v15 Depot receive
 
 Export the reducer from [pinned v14](https://buildplay.fun/games/ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f/versions/14)
