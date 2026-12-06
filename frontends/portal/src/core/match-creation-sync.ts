@@ -4,7 +4,7 @@ import type {Account, Match} from './types';
 import {isUnsupportedCreationFields, RetryableSyncCompatibilityError} from './sync-compatibility';
 
 export async function syncMatchCreations(api:PortalApi,repository:AccountRepository,account:Account,
-  options:{guard():void;matchId?:string;onSending?(id:string):void;onCreated?(match:Match):void}):Promise<void> {
+  options:{guard():void;matchId?:string;onSending?(id:string):void;onCreated?():void}):Promise<void> {
   const data=await repository.read(account.id);options.guard();
   for(const [id,creation] of Object.entries(data.creations || {})) {
     if(options.matchId && options.matchId!==id)continue;
@@ -34,7 +34,7 @@ export async function syncMatchCreations(api:PortalApi,repository:AccountReposit
         return true;
       });
       options.guard();
-      if(committed)options.onCreated?.(match);
+      if(committed)options.onCreated?.();
     }catch(error){
       options.guard();if(!(error instanceof ApiError)||error.status>=500)throw error;
       if(isUnsupportedCreationFields(error))throw new RetryableSyncCompatibilityError(error);

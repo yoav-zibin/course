@@ -11,7 +11,7 @@ export interface SyncOptions {
   matchId?: string;
   onSending?(id: string): void;
   onCreating?(id: string): void;
-  onCreated?(match: Match): void;
+  onCreated?(): void;
   onConfirmed?(before: Match, after: Match): void;
 }
 

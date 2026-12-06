@@ -745,9 +745,8 @@ export class PortalStore {
     this.patch({notifications, unreadNotifications: Math.max(0, this.state.unreadNotifications - (this.state.notifications.length - notifications.length))});
     return saved;
   }
-  private offerCreationReminder(match: Match) {
-    if (match.match_kind === 'multiplayer' && match.owner_user_id === this.turnIdentity())
-      this.patch({notificationPrompt: true, creationReminder: true});
+  private offerCreationReminder() {
+    this.patch({notificationPrompt: true, creationReminder: true});
   }
   private async offerNotificationPrompt(before: Match, after: Match) {
     const account = this.state.account; if (!account || !handsTurnToOpponent(before, after, account.id)) return;
@@ -1252,7 +1251,7 @@ export class PortalStore {
     if (this.randomOpponentRequest === request) this.randomOpponentRequest = undefined;
     ++this.matchIndexRevision;
     this.patch({myMatches:unique([match, ...this.state.myMatches])});
-    if (!knownMatch) this.offerCreationReminder(match);
+    if (!knownMatch && match.owner_user_id === this.turnIdentity()) this.offerCreationReminder();
     return match;
   }
   private async requestMatchAction(match: Match, action: string, body?: any) { this.requireNoSendingMove(match.id); const token = this.selection; const path=action==='join'&&!match.awaiting_rematch_confirmation&&!match.can_accept_opponent_invite&&this.selectedInvite?.matchId===match.id?`/invites/${encodeURIComponent(this.selectedInvite.token)}/accept`:`/matches/${encodeURIComponent(match.id)}/${action}`; const result = await this.request('POST', path, body); if (result?.id) { await this.cache(`/matches/${result.id}`, result); if (token === this.selection && this.state.selectedMatch?.id === match.id) this.patch({ selectedMatch: this.decorate(result) }); } await this.refreshProfile().catch(() => {}); return result; }
@@ -1439,7 +1438,7 @@ export class PortalStore {
     };
     const pending = syncAccount(this.api, this.repository, account, {
       paginated: this.paginated, guard, freshRequestId, matchId,
-      onCreated: match => this.offerCreationReminder(match),
+      onCreated: () => this.offerCreationReminder(),
       onCreating: id => {creating.add(id);this.patch({creatingMatchIds: [...creating]});},
       onSending: id => { if (!this.sendingMoves.has(id)) finishSending.set(id, this.startSendingMove(id)); },
       onConfirmed: (before, after) => confirmed.push({before, after}),
@@ -1925,7 +1924,7 @@ export class PortalStore {
       const guard = this.capture();
       const next: Match = await this.request('POST', `/matches/${encodeURIComponent(match.id)}/rematch`);
       guard();
-      if (!match.rematch_match_id) this.offerCreationReminder(next);
+      if (!match.rematch_match_id && next.owner_user_id === this.turnIdentity()) this.offerCreationReminder();
       return next;
     },
     recordInviteShare:(id:string,channel:InviteShareChannel)=>this.request('POST',`/matches/${encodeURIComponent(id)}/share`,{channel}).catch(()=>{}),
