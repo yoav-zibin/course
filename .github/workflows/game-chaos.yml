@@ -3,7 +3,10 @@ on:
   workflow_dispatch:
     inputs:
       game:
-        description: Optional exact game ID to replay
+        description: Optional game ID (a saved snapshot also accepts comma-separated IDs)
+        type: string
+      snapshot_run:
+        description: Optional earlier chaos run ID to reuse its exact game packages
         type: string
       seed:
         description: Unsigned 32-bit seed
@@ -16,6 +19,7 @@ concurrency:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   prepare:
@@ -28,9 +32,23 @@ jobs:
           node-version: '22'
           cache: npm
           cache-dependency-path: frontends/portal/package-lock.json
-      - run: python3 audit/fetch-game-catalog.py game-catalog.json --game "$CHAOS_GAME"
+      - uses: actions/download-artifact@v4
+        if: inputs.snapshot_run != ''
+        with:
+          name: chaos-input
+          run-id: ${{ inputs.snapshot_run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/saved-chaos
+      - name: Prepare versioned catalog
         env:
           CHAOS_GAME: ${{ inputs.game }}
+          SNAPSHOT_RUN: ${{ inputs.snapshot_run }}
+        run: |
+          args=(--game "$CHAOS_GAME")
+          if [[ -n "$SNAPSHOT_RUN" ]]; then
+            args+=(--snapshot "$RUNNER_TEMP/saved-chaos/chaos-input.tar.gz")
+          fi
+          python3 audit/fetch-game-catalog.py game-catalog.json "${args[@]}"
       - run: npm --prefix frontends/portal ci
       - run: npm run build:portal
       - run: tar -czf chaos-input.tar.gz game-catalog.json static/app
@@ -77,13 +95,13 @@ jobs:
       - name: Exercise versioned boards with random browser input
         env:
           E2E_GAME_CATALOG: ${{ github.workspace }}/game_platform/game-catalog.json
-          CHAOS_GAME: ${{ inputs.game }}
+          SELECTED_GAMES: ${{ inputs.game }}
           CHAOS_SEED: ${{ inputs.seed || '271828' }}
           CHAOS_SHARD: ${{ matrix.shard }}
           CHAOS_ALL_ROSTERS: '1'
           CHAOS_EXTENDED_CASES: '1'
         run: |
-          if [[ -n "$CHAOS_GAME" ]]; then
+          if [[ -n "$SELECTED_GAMES" ]]; then
             npx playwright test -c playwright.chaos.config.ts
           else
             npx playwright test -c playwright.chaos.config.ts --shard="$CHAOS_SHARD/12"
