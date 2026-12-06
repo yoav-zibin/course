@@ -203,8 +203,9 @@ def main() -> None:
         if ram_write_back:
             from game_platform.write_back_firestore import WriteBackFirestore
         if ram_write_back and not standby:
-
             ram_client = WriteBackFirestore(client, background_indexes=prepared is not None)
+            if args.slot_port:
+                ram_client.track_handoffs()
         try:
             store = QueryStore(ram_client or client, namespace=config.firestore.namespace)
         except BaseException:
@@ -291,22 +292,39 @@ def main() -> None:
             if standby:
                 if not restored:
                     raise RuntimeError("Public data changed during staging; retry preparation")
-                # No HTTP handlers, durable workers or write-back indexes have run.
+                if ram_write_back:
+                    # Build the candidate's indexes read-only. The adapter is
+                    # attached to the application only after the old writer exits.
+                    ram_client = WriteBackFirestore(client)
+                    ram_client.warm_namespace(config.firestore.namespace, store._retired_matches_path())
+                # No HTTP handlers or durable application workers have run.
                 # The kernel can queue connections on the new port during the drain.
                 listener = socket.create_server(("127.0.0.1", args.slot_port), backlog=2048)
                 with socket.socket(fileno=args.handoff_fd) as control:
                     control.sendall(b"R")
                     if control.recv(1) != b"A":
                         raise RuntimeError("Deployment cancelled before activation")
+                    with control.makefile("rb") as stream:
+                        report = json.load(stream)
+                db = config.firestore
+                changes = (report.get("paths") if ram_write_back and
+                           report.get("database") == [db.project_id, db.database, db.namespace] else None)
+                public_collections = {f"{db.namespace}_{kind}" for kind in (
+                    "games", "game_versions", "translations", "translation_bundles", "meta")}
+                if changes is None or any(path.split("/", 1)[0] in public_collections for path in changes):
+                    if not deployment_cache.still_current(prepared, client, db.namespace):
+                        store.clear_cache()
+                        restored = False
                 if ram_write_back:
-                    ram_client = WriteBackFirestore(client, background_indexes=True)
-                    # TimedStore wraps the same QueryStore referenced by the app.
+                    if changes is None:
+                        ram_client.close()
+                        ram_client = WriteBackFirestore(client, background_indexes=True)
+                        ram_client.warm_namespace(db.namespace, store._retired_matches_path())
+                    else:
+                        ram_client.reconcile_indexes(changes)
+                    ram_client.track_handoffs()
                     store.client = ram_client
-                    ram_client.warm_namespace(config.firestore.namespace, store._retired_matches_path())
                 retire_html_matches(platform)
-                if not deployment_cache.still_current(prepared, client, config.firestore.namespace):
-                    store.clear_cache()
-                    restored = False
             if not restored:
                 # Populate the shared snapshot before accepting the first request;
                 # a background warm-up races the first carousel page requests.
@@ -375,7 +393,15 @@ def main() -> None:
 
     if args.slot_port:
         # A receipt is emitted only after the HTTP drain and successful flush.
-        Path(f"/run/buildplay-handoff/drained-{os.getpid()}").touch(mode=0o600)
+        directory = Path("/run/buildplay-handoff")
+        capture = directory / f"capture-{os.getpid()}"
+        report = {}
+        if ram_client is not None and capture.exists():
+            db = config.firestore
+            started = int(capture.read_text())
+            report = {"started": started, "database": [db.project_id, db.database, db.namespace],
+                      "paths": ram_client.changes_since(started)}
+        (directory / f"drained-{os.getpid()}").write_text(json.dumps(report))
         os._exit(0)
 
 

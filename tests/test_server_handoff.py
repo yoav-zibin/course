@@ -44,3 +44,37 @@ def test_handoff_waits_for_acknowledged_write_and_seals_writer():
     assert remote.docs[ref.path] == {"turn": 1}
     with pytest.raises(ServiceUnavailable):
         cache._publish({})
+
+
+def test_staged_indexes_reconcile_claims_deletes_and_counters_after_flush():
+    import time
+
+    remote = PausedFirestore()
+    old = WriteBackFirestore(remote)
+    new = WriteBackFirestore(remote)
+    try:
+        old.track_handoffs()
+        old.warm_namespace("writeback", "retired/run/matches")
+        # The accepted write is still invisible to the native standby scan.
+        old.collection("writeback_invites").document("A").set({"match_id": "first"})
+        assert remote.entered_commit.wait(5)
+        started = time.monotonic_ns()
+        new.warm_namespace("writeback", "retired/run/matches")
+        remote.allow_commit.set()
+        old.collection("writeback_invites").document("B").set({"match_id": "second"})
+        old.collection("writeback_invites").document("A").delete()
+        old.collection("writeback_counters").document("0").set({"moves": 42})
+        old.flush()
+        changes = old.changes_since(started)
+        new.reconcile_indexes(changes)
+        assert new.invite_keys_for_match("writeback_invites", "first") == []
+        assert new.invite_keys_for_match("writeback_invites", "second") == ["B"]
+        assert not new.key_exists(new.collection("writeback_invites").document("A"))
+        assert new.key_exists(new.collection("writeback_invites").document("B"))
+        assert new.collection("writeback_counters").document("0").get().to_dict() == {"moves": 42}
+        old.handoff_commits.extend((started, str(i)) for i in range(old.handoff_commits.maxlen))
+        assert old.changes_since(started) is None
+    finally:
+        remote.allow_commit.set()
+        old.close()
+        new.close()

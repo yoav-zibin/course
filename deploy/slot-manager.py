@@ -1,5 +1,6 @@
 """Start or reload the production service, retaining its systemd identity."""
 
+import json
 import os
 from pathlib import Path
 import re
@@ -114,15 +115,22 @@ def reload(old_pid):
     previous = CADDY.read_text()
     old_port = active_port(previous)
     port = 8002 if old_port == 8001 else 8001
+    argv = Path(f"/proc/{old_pid}/cmdline").read_bytes().split(b"\0")
+    if old_port != 8000 and (b"--slot-port" not in argv or
+                             argv[argv.index(b"--slot-port") + 1] != str(old_port).encode()):
+        raise RuntimeError("Refusing to stage over a slot inconsistent with the live worker")
     stage(port)
     old_fd = os.pidfd_open(old_pid)
     poll = select.poll()
     poll.register(old_fd, select.POLLIN)
     parent, child = socket.socketpair()
     with parent, child:
+        capture = Path(f"/run/buildplay-handoff/capture-{old_pid}")
+        started_ns = time.monotonic_ns()
+        capture.write_text(str(started_ns))
         candidate = worker(port, child.fileno())
         child.close()
-        moved = routed = draining = False
+        moved = routed = draining = activated = False
         try:
             Path(f"/run/buildplay-handoff/drained-{old_pid}").unlink(missing_ok=True)
             parent.settimeout(180)
@@ -139,12 +147,20 @@ def reload(old_pid):
             draining = True
             signal.pidfd_send_signal(old_fd, signal.SIGINT if old_port == 8000 else signal.SIGTERM)
             poll.poll()  # Includes HTTP drain, worker shutdown and write-back flush.
+            changes = {}
             if old_port != 8000:
                 receipt = Path(f"/run/buildplay-handoff/drained-{old_pid}")
                 if not receipt.is_file():
                     raise RuntimeError("Old worker exited without confirming its final flush")
+                record = receipt.read_bytes()
+                if record:
+                    report = json.loads(record)
+                    if report.get("started") == started_ns:
+                        changes = report
                 receipt.unlink()
-            parent.sendall(b"A")
+            parent.sendall(b"A" + json.dumps(changes).encode())
+            parent.shutdown(socket.SHUT_WR)
+            activated = True
             with urllib.request.urlopen(f"http://127.0.0.1:{port}/health", timeout=90) as reply:
                 if reply.status != 200:
                     raise RuntimeError("New worker failed its health check")
@@ -160,7 +176,7 @@ def reload(old_pid):
                     promote(old_pid)
                 candidate.terminate()
                 candidate.wait()
-            else:
+            elif not activated:
                 # The old writer has been told to drain. Never start another
                 # writer ahead of it. Systemd recovers the selected slot cold.
                 poll.poll()
@@ -168,6 +184,7 @@ def reload(old_pid):
                 candidate.wait()
             raise
         finally:
+            capture.unlink(missing_ok=True)
             os.close(old_fd)
 
 

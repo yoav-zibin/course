@@ -61,6 +61,7 @@ class WriteBackFirestore:
         self._max_pending_bytes = max_pending_bytes
         self._pending = deque()
         self._sealed = False
+        self.handoff_commits = None
         self._dirty = {}
         self._background_indexes = background_indexes
         self._loading_keys = {}
@@ -129,6 +130,51 @@ class WriteBackFirestore:
         for invite, match_id in matches.items():
             self._update_invite_match(path, invite, match_id)
         del self._loading_keys[path]
+
+    def track_handoffs(self):
+        # Record durable commit times, including writes already pending when
+        # the standby began reading. Only document paths are retained.
+        self.handoff_commits = deque(maxlen=4096)
+
+    def changes_since(self, started):
+        # Called after the writer is sealed and joined. A truncated interval
+        # requires fresh indexes instead of a partial replay.
+        log = self.handoff_commits
+        if log is None or len(log) == log.maxlen and started <= log[0][0]:
+            return None
+        return sorted({path for stamp, path in log if stamp >= started})
+
+    def reconcile_indexes(self, paths):
+        """Repair changed membership/counters after the previous writer's flush."""
+        def reconcile():
+            refs = []
+            for path in paths:
+                collection, name = path.rsplit("/", 1)
+                if collection in self._complete_keys or collection in self._complete_documents:
+                    refs.append(self.native.collection(collection).document(name))
+            for offset in range(0, len(refs), 100):
+                batch = refs[offset:offset + 100]
+                rows = {row.reference.path: row.to_dict() for row in self.native.get_all(batch)}
+                for ref in batch:
+                    collection, name = ref.path.rsplit("/", 1)
+                    value = rows.get(ref.path)
+                    if collection in self._complete_documents:
+                        documents = self._complete_documents[collection]
+                        if value is None:
+                            documents.pop(name, None)
+                        else:
+                            documents[name] = value
+                    else:
+                        invites = collection.endswith("_invites")
+                        keys = self._complete_keys[collection]
+                        if value is None:
+                            keys.pop(name, None)
+                        else:
+                            keys[name] = not (invites and value.get("tombstone"))
+                        if invites:
+                            self._update_invite_match(collection, name,
+                                                      (value or {}).get("match_id") if keys.get(name) else None)
+        self._run(reconcile)
 
     def _load_keys(self, path):
         keys = {}
@@ -209,6 +255,9 @@ class WriteBackFirestore:
                     self._stopping.wait(delay)
                     delay = min(delay * 2, 5)
                 else:
+                    if self.handoff_commits is not None:
+                        stamp = time.monotonic_ns()
+                        self.handoff_commits.extend((stamp, path) for path in pending.writes)
                     pending.flushed.set_result(None)
                     break
 
