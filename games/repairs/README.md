@@ -13974,3 +13974,16 @@ as `server.js` and apply [the dice repair](catan-seafarers-v6-dice.patch) with
 Export `server_code` from [pinned v2](https://buildplay.fun/games/05c3a0f8-45e4-4de4-b150-eec40ddbb5c3/versions/2)
 as `server.js` and apply [the dice repair](catan-cities-knights-v2-dice.patch)
 with `patch -p1 --fuzz=0`. The match random stream generates each game's roll sequence.
+
+### Catan: Traders & Barbarians v3 dice
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/ddf64729-967d-43a0-999c-a21a8dec0e2a/versions/2)
+as `server.js` and apply [the dice repair](catan-traders-barbarians-v2-dice.patch)
+with `patch -p1 --fuzz=0`. The match random stream generates each game's roll sequence.
+
+### Aurora Stations v15 Depot receive
+
+Export the reducer from [pinned v14](https://buildplay.fun/games/ad4c812e-5583-4c29-b2ba-0ca75bc7fb5f/versions/14)
+as `ui.js` and apply [the Depot repair](aurora-stations-v14-depot.patch)
+with `patch -p1 --fuzz=0`. After choosing what to offer, tap a highlighted
+resource in the active player's inventory to receive it from the Depot.
