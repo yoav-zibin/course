@@ -103,6 +103,10 @@ def open_prepared(config_path, db):
     return None
 
 
+def still_current(archive, client, namespace):
+    return _fingerprint(client, namespace) == json.loads(archive.read("manifest"))["fingerprint"]
+
+
 def restore(archive, platform, client, namespace):
     manifest = json.loads(archive.read("manifest"))
     tables = json.loads(archive.read("tables"))

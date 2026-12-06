@@ -182,7 +182,11 @@ jobs:
             ln -s "$previous_app" "static/.app-rollback-$deployment" || restored=false
             mv -Tf "static/.app-rollback-$deployment" static/app || restored=false
             install_requirements "$staging/previous-requirements.txt" >/dev/null 2>&1 || restored=false
-            systemctl restart game-platform.service || restored=false
+            if [ -f /usr/local/lib/buildplay/slot-manager.py ]; then
+              python3 /usr/local/lib/buildplay/slot-manager.py rollback || restored=false
+            else
+              systemctl restart game-platform.service || restored=false
+            fi
             test "$(git rev-parse HEAD)" = "$previous" || restored=false
             test "$(readlink static/app)" = "$previous_app" || restored=false
             if [ "$restored" = true ]; then echo 'Deployment failed; restored prior revision and web link.';
@@ -203,7 +207,8 @@ jobs:
           esac
           ln -s "$release/app" "static/.app-tested-$deployment"
           mv -Tf "static/.app-tested-$deployment" static/app
-          systemctl restart game-platform.service
+          if [ -f deploy/reload-production.sh ]; then bash deploy/reload-production.sh;
+          else systemctl restart game-platform.service; fi
           test "$(git rev-parse HEAD)" = "$sha"
           test "$(readlink static/app)" = "$release/app"
           git diff --quiet

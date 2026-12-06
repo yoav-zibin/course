@@ -184,7 +184,6 @@ jobs:
           VM_HOST: ${{ secrets.GCP_VM_HOST }}
           VM_USER: ${{ secrets.GCP_VM_USER }}
           VM_SSH_KEY: ${{ secrets.GCP_VM_SSH_KEY }}
-          VM_DEPLOY_COMMAND: ${{ secrets.GCP_VM_DEPLOY_COMMAND }}
         run: |
           install -m 700 -d ~/.ssh
           printf '%s\n' "$VM_SSH_KEY" > ~/.ssh/id_deploy
@@ -245,7 +244,19 @@ jobs:
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
             "if [ -d /opt/game-platform/game_platform/static/app ] && [ ! -L /opt/game-platform/game_platform/static/app ]; then sudo mv /opt/game-platform/game_platform/static/app /opt/game-platform/web-builds/$GITHUB_SHA/previous-app; fi && sudo ln -sfnT /opt/game-platform/web-builds/$GITHUB_SHA/app /opt/game-platform/game_platform/static/app"
           if [ "$restart" -eq 3 ]; then
-            ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" "$VM_DEPLOY_COMMAND"
+            ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
+              "sudo bash -s -- '$GITHUB_SHA'" <<'REMOTE'
+          set -euo pipefail
+          cd /opt/game-platform/game_platform
+          git diff --quiet HEAD --
+          git merge --quiet --ff-only "$1"
+          test "$(git rev-parse HEAD)" = "$1"
+          /opt/game-platform/.venv/bin/python -m pip install --disable-pip-version-check --quiet -r requirements.txt
+          bash deploy/reload-production.sh
+          REMOTE
+          elif [ -f deploy/slot-manager.py ]; then
+            ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
+              'if test -f /usr/local/lib/buildplay/slot-manager.py; then sudo python3 /usr/local/lib/buildplay/slot-manager.py assets; fi'
           fi
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
             "test \"\$(sudo git -C /opt/game-platform/game_platform rev-parse HEAD)\" = \"$GITHUB_SHA\""

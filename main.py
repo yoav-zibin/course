@@ -5,6 +5,8 @@ import logging
 import json
 import os
 import stat
+import socket
+import signal
 from pathlib import Path
 
 import uvicorn
@@ -137,7 +139,12 @@ def main() -> None:
         "GAME_PLATFORM_VAPID_PRIVATE_KEY environment variable); the public key is "
         "served to browsers by /push/config",
     )
+    parser.add_argument("--slot-port", type=int, choices=(8001, 8002), help=argparse.SUPPRESS)
+    parser.add_argument("--handoff-fd", type=int, help=argparse.SUPPRESS)
     args = parser.parse_args()
+    standby = args.handoff_fd is not None
+    if standby and not args.slot_port:
+        parser.error("standby requires a slot port")
     if args.generate_vapid_keys:
         private_key, public_key = generate_vapid_keys()
         print(f'push.vapid_private_key: "{private_key}"')
@@ -156,6 +163,8 @@ def main() -> None:
     if args.print_config:
         print(config.model_dump_json(indent=2))
         return
+    if args.slot_port and not config.firestore.enabled:
+        parser.error("port handoff requires Firestore query storage")
     admin_google_emails = configured_admin_emails(config, args.config)
     push_config = config.push
     if env_key := os.environ.get("GAME_PLATFORM_VAPID_PRIVATE_KEY"):
@@ -189,8 +198,11 @@ def main() -> None:
         from game_platform import deployment_cache
 
         prepared = deployment_cache.open_prepared(args.config, config.firestore)
+        if standby and prepared is None:
+            raise RuntimeError("Standby requires a prepared cache for this revision")
         if ram_write_back:
             from game_platform.write_back_firestore import WriteBackFirestore
+        if ram_write_back and not standby:
 
             ram_client = WriteBackFirestore(client, background_indexes=prepared is not None)
         try:
@@ -234,9 +246,10 @@ def main() -> None:
         # Retire old matches before HTTP requests or workers can execute them.
         from game_platform.legacy_games import retire_html_matches
 
-        retirement = retire_html_matches(platform)
-        if retirement["matches_deleted"]:
-            logger.info("Retired %d HTML-game matches", retirement["matches_deleted"])
+        if not standby:
+            retirement = retire_html_matches(platform)
+            if retirement["matches_deleted"]:
+                logger.info("Retired %d HTML-game matches", retirement["matches_deleted"])
         if args.purge_example_data:
             purge_example_data(platform)
             return
@@ -267,8 +280,7 @@ def main() -> None:
             app.add_middleware(
                 metrics.ApiCallMetricsMiddleware, counter=reporter.counter
             )
-            reporter.start()
-        monitor.start()
+
         if config.firestore.enabled:
             restored = False
             if prepared is not None:
@@ -276,6 +288,25 @@ def main() -> None:
                     restored = deployment_cache.restore(prepared, platform, client, config.firestore.namespace)
                 except Exception:
                     logger.exception("Could not restore prepared language bundles")
+            if standby:
+                if not restored:
+                    raise RuntimeError("Public data changed during staging; retry preparation")
+                # No HTTP handlers, durable workers or write-back indexes have run.
+                # The kernel can queue connections on the new port during the drain.
+                listener = socket.create_server(("127.0.0.1", args.slot_port), backlog=2048)
+                with socket.socket(fileno=args.handoff_fd) as control:
+                    control.sendall(b"R")
+                    if control.recv(1) != b"A":
+                        raise RuntimeError("Deployment cancelled before activation")
+                if ram_write_back:
+                    ram_client = WriteBackFirestore(client, background_indexes=True)
+                    # TimedStore wraps the same QueryStore referenced by the app.
+                    store.client = ram_client
+                    ram_client.warm_namespace(config.firestore.namespace, store._retired_matches_path())
+                retire_html_matches(platform)
+                if not deployment_cache.still_current(prepared, client, config.firestore.namespace):
+                    store.clear_cache()
+                    restored = False
             if not restored:
                 # Populate the shared snapshot before accepting the first request;
                 # a background warm-up races the first carousel page requests.
@@ -286,26 +317,41 @@ def main() -> None:
                     logger.exception("Could not prewarm the game catalog")
                 logger.info("Preloaded %d language bundles", preload_language_bundles(platform))
         # Finish seeding public responses before workers can invalidate them.
+        if config.monitoring.cloud_metrics_enabled:
+            reporter.start()
+        monitor.start()
         platform.resume_computer_moves()
+        host = "127.0.0.1" if args.slot_port else config.server.host
+        port = args.slot_port or config.server.port
         observability.log_event(
             "server_started",
-            f"serving on {config.server.host}:{config.server.port}",
-            host=config.server.host,
-            port=config.server.port,
+            f"serving on {host}:{port}",
+            host=host,
+            port=port,
             store=("firestore_ram_first" if ram_write_back else
                    "firestore" if config.firestore.enabled else "data_file"),
             log_format=config.monitoring.log_format,
             translation=config.translation.provider,
         )
-        uvicorn.run(
-            app,
-            host=config.server.host,
-            port=config.server.port,
+        options = dict(
+            host=host,
+            port=port,
             timeout_keep_alive=config.server.keep_alive_timeout_seconds,
             log_level=config.log_level.lower(),
             # Use the logging set up above, so uvicorn's lines are JSON too.
             log_config=None,
         )
+        if args.slot_port:
+            # Uvicorn re-raises SIGTERM after draining connections. Return to the
+            # finally block so workers stop and every accepted write is flushed.
+            signal.signal(signal.SIGTERM, lambda *_: None)
+            server = uvicorn.Server(uvicorn.Config(app, **options))
+            if not standby:
+                listener = socket.create_server((host, port), backlog=2048)
+            with listener:
+                server.run(sockets=[listener])
+        else:
+            uvicorn.run(app, **options)
     finally:
         if prepared is not None:
             prepared.close()
@@ -322,7 +368,15 @@ def main() -> None:
             store.close()
         finally:
             if ram_client is not None:
-                ram_client.close()
+                if args.slot_port:
+                    ram_client.close(handoff=True)
+                else:
+                    ram_client.close()
+
+    if args.slot_port:
+        # A receipt is emitted only after the HTTP drain and successful flush.
+        Path(f"/run/buildplay-handoff/drained-{os.getpid()}").touch(mode=0o600)
+        os._exit(0)
 
 
 if __name__ == "__main__":

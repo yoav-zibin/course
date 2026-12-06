@@ -60,6 +60,7 @@ class WriteBackFirestore:
         self._max_cache_bytes = max_cache_bytes
         self._max_pending_bytes = max_pending_bytes
         self._pending = deque()
+        self._sealed = False
         self._dirty = {}
         self._background_indexes = background_indexes
         self._loading_keys = {}
@@ -294,6 +295,8 @@ class WriteBackFirestore:
         return [_Snapshot(ref, values[ref.path]) for ref in refs]
 
     def _publish(self, writes, transaction=None):
+        if self._sealed:
+            raise ServiceUnavailable("Firestore writer is shutting down")
         if transaction is not None and transaction.changed:
             raise Aborted("Another operation changed the in-memory store")
         self._reap()
@@ -427,9 +430,17 @@ class WriteBackFirestore:
             pending.cancel()
             return "Firestore cache owner is unavailable"
 
-    def close(self):
+    def close(self, *, handoff=False):
+        def seal_and_drain():
+            self._sealed = True
+            if handoff and self._pending:
+                # The writer retries in order. Do not release ownership while
+                # accepted writes still exist only in this process.
+                self._pending[-1].flushed.result()
+            self._drain()
+
         try:
-            self.flush()
+            self._run(seal_and_drain)
         finally:
             self._stopping.set()
             self._flush_queue.put(None)
