@@ -16,3 +16,6 @@ fi
 cd "$work"
 nice -n 10 "$python" -m game_platform.deployment_cache \
   /opt/game-platform/config.json "$revision"
+if systemctl is-active --quiet caddy && [ -f /etc/caddy/Caddyfile ]; then
+  python3 game_platform/deploy/enable-cutover-retries.py
+fi
