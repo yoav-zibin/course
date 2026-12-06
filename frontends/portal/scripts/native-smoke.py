@@ -18,6 +18,10 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 
 
+def move_count_label(count: int) -> str:
+    return "1 move" if count == 1 else f"{count} moves"
+
+
 def normalized(value: str) -> str:
     return " ".join(unicodedata.normalize("NFKC", value).replace("’", "'").split()).casefold()
 
@@ -360,7 +364,7 @@ class NativeSmoke:
         self.launch()
         self.open_match_menu()
         count = len(self.played_cells)
-        self.wait(f"{count} moves", contains=True, timeout=60, scroll=True, dialog=True)
+        self.wait(move_count_label(count), contains=True, timeout=60, scroll=True, dialog=True)
         details = {label for node in self.dump().iter("node") for label in self.labels(node)}
         if not any(re.search(rf"(?<!\d){count}\s+moves\b", label) for label in details):
             raise RuntimeError(f"Process restart did not restore the expected {count}-move board")
@@ -375,7 +379,7 @@ class NativeSmoke:
         return tree, canvas
 
     def tap_cell(self, number: int, *, finished: bool = False):
-        expected = "Player 1 won" if finished else f"{len(self.played_cells) + 1} moves"
+        expected = "Player 1 won" if finished else move_count_label(len(self.played_cells) + 1)
         for attempt in range(4):
             tree, canvas = self.remount_fitted_board()
             labels = {label for node in tree.iter("node") for label in self.labels(node)}

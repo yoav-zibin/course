@@ -12,6 +12,15 @@ test('all three match kinds require choosing an account before creation',async({
     await expect(page.getByTestId('game-stage')).toHaveCount(0);
     await page.getByRole('button',{name:'Close dialog',exact:true}).click();
   }
+  await page.getByTestId('play-pass').getByRole('button').click();
+  const dialog=page.getByRole('dialog');
+  await dialog.getByRole('button',{name:'Continue with: Guest',exact:true}).click();
+  await dialog.getByRole('textbox').fill('Guest player');
+  await dialog.getByRole('button',{name:'Continue as guest',exact:true}).click();
+  await expect(dialog).toBeHidden();
+  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toBeVisible();
+  await page.getByTestId('play-pass').getByRole('button').click();
+  await expect(page.getByTestId('game-stage')).toBeVisible();
 });
 
 test('the legacy single-player route still requires an account in normal web launches',async({page,baseURL})=>{

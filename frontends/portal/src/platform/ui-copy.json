@@ -4174,5 +4174,239 @@
     "zh": "玩家人数足够时即可提前开始。",
     "hi": "पर्याप्त खिलाड़ी जुड़ने पर आप जल्दी शुरू कर सकते हैं।",
     "ar": "يمكنك البدء مبكرًا عند انضمام عدد كافٍ من اللاعبين."
+  },
+  "New Games": {
+    "es": "Juegos nuevos",
+    "fr": "Nouveaux jeux",
+    "de": "Neue Spiele",
+    "pt": "Novos jogos",
+    "zh": "新游戏",
+    "hi": "नए खेल",
+    "ar": "ألعاب جديدة"
+  },
+  "Classical Board Games": {
+    "es": "Juegos de mesa clásicos",
+    "fr": "Jeux de plateau classiques",
+    "de": "Klassische Brettspiele",
+    "pt": "Jogos de tabuleiro clássicos",
+    "zh": "经典棋盘游戏",
+    "hi": "पारंपरिक बोर्ड गेम",
+    "ar": "ألعاب لوحية كلاسيكية"
+  },
+  "Abstract Strategy Games": {
+    "es": "Juegos de estrategia abstracta",
+    "fr": "Jeux de stratégie abstraits",
+    "de": "Abstrakte Strategiespiele",
+    "pt": "Jogos de estratégia abstrata",
+    "zh": "抽象策略游戏",
+    "hi": "अमूर्त रणनीति के खेल",
+    "ar": "ألعاب استراتيجية مجردة"
+  },
+  "Children’s Games": {
+    "es": "Juegos infantiles",
+    "fr": "Jeux pour enfants",
+    "de": "Kinderspiele",
+    "pt": "Jogos infantis",
+    "zh": "儿童游戏",
+    "hi": "बच्चों के खेल",
+    "ar": "ألعاب الأطفال"
+  },
+  "Modern Strategy Games": {
+    "es": "Juegos de estrategia modernos",
+    "fr": "Jeux de stratégie modernes",
+    "de": "Moderne Strategiespiele",
+    "pt": "Jogos de estratégia modernos",
+    "zh": "现代策略游戏",
+    "hi": "आधुनिक रणनीति के खेल",
+    "ar": "ألعاب استراتيجية حديثة"
+  },
+  "Chess & Shogi Variants": {
+    "es": "Variantes de ajedrez y shōgi",
+    "fr": "Variantes des échecs et du shogi",
+    "de": "Schach- und Shōgi-Varianten",
+    "pt": "Variantes de xadrez e shogi",
+    "zh": "国际象棋与将棋变体",
+    "hi": "शतरंज और शोगी के प्रकार",
+    "ar": "أنواع الشطرنج والشوغي"
+  },
+  "Checkers & Draughts": {
+    "es": "Damas y variantes",
+    "fr": "Jeux de dames",
+    "de": "Damevarianten",
+    "pt": "Damas e variantes",
+    "zh": "跳棋及其变体",
+    "hi": "चेकर्स और ड्राफ्ट्स",
+    "ar": "الداما وأنواعها"
+  },
+  "Race Board Games": {
+    "es": "Juegos de mesa de carreras",
+    "fr": "Jeux de course sur plateau",
+    "de": "Brettspiele mit Wettrennen",
+    "pt": "Jogos de corrida de tabuleiro",
+    "zh": "竞速棋盘游戏",
+    "hi": "दौड़ वाले बोर्ड गेम",
+    "ar": "ألعاب سباق لوحية"
+  },
+  "Connection & Alignment Games": {
+    "es": "Juegos de conexión y alineación",
+    "fr": "Jeux de connexion et d’alignement",
+    "de": "Verbindungs- und Reihenspiele",
+    "pt": "Jogos de conexão e alinhamento",
+    "zh": "连通与连线游戏",
+    "hi": "जोड़ने और कतार बनाने के खेल",
+    "ar": "ألعاب الربط والمحاذاة"
+  },
+  "Hunt & Tafl Games": {
+    "es": "Juegos de caza y tafl",
+    "fr": "Jeux de chasse et de tafl",
+    "de": "Jagd- und Taflspiele",
+    "pt": "Jogos de caça e tafl",
+    "zh": "围猎棋与塔夫尔棋",
+    "hi": "शिकार और टाफ़ल के खेल",
+    "ar": "ألعاب الصيد والتافل"
+  },
+  "Tile-Laying Games": {
+    "es": "Juegos de colocación de losetas",
+    "fr": "Jeux de pose de tuiles",
+    "de": "Legespiele",
+    "pt": "Jogos de colocação de peças",
+    "zh": "板块拼放游戏",
+    "hi": "टाइल बिछाने के खेल",
+    "ar": "ألعاب وضع البلاطات"
+  },
+  "Mancala Games": {
+    "es": "Juegos de mancala",
+    "fr": "Jeux de mancala",
+    "de": "Mancala-Spiele",
+    "pt": "Jogos de mancala",
+    "zh": "播棋游戏",
+    "hi": "मनकला खेल",
+    "ar": "ألعاب المنقلة"
+  },
+  "Trick-Taking Games": {
+    "es": "Juegos de bazas",
+    "fr": "Jeux de plis",
+    "de": "Stichspiele",
+    "pt": "Jogos de vazas",
+    "zh": "吃墩游戏",
+    "hi": "हाथ जीतने के ताश के खेल",
+    "ar": "ألعاب أخذ اللمات"
+  },
+  "Two-Player Trick-Taking": {
+    "es": "Juegos de bazas para dos",
+    "fr": "Jeux de plis à deux",
+    "de": "Stichspiele für zwei",
+    "pt": "Jogos de vazas para dois",
+    "zh": "双人吃墩游戏",
+    "hi": "दो खिलाड़ियों के लिए हाथ जीतने के खेल",
+    "ar": "ألعاب أخذ اللمات للاعبين"
+  },
+  "Card Shedding Games": {
+    "es": "Juegos de descarte",
+    "fr": "Jeux de défausse",
+    "de": "Ablegespiele",
+    "pt": "Jogos de descarte",
+    "zh": "脱手牌游戏",
+    "hi": "पत्ते खत्म करने के खेल",
+    "ar": "ألعاب التخلص من الأوراق"
+  },
+  "Rummy & Card Matching": {
+    "es": "Rummy y juegos de combinaciones",
+    "fr": "Rami et jeux de combinaisons",
+    "de": "Rommé und Kartenkombinationen",
+    "pt": "Rummy e combinações de cartas",
+    "zh": "拉米与配牌游戏",
+    "hi": "रमी और पत्ते मिलाने के खेल",
+    "ar": "الرومي ومطابقة الأوراق"
+  },
+  "Casino Games": {
+    "es": "Juegos de casino",
+    "fr": "Jeux de casino",
+    "de": "Casinospiele",
+    "pt": "Jogos de cassino",
+    "zh": "赌场游戏",
+    "hi": "कैसीनो खेल",
+    "ar": "ألعاب الكازينو"
+  },
+  "Trivia & Game Shows": {
+    "es": "Preguntas y concursos",
+    "fr": "Quiz et jeux télévisés",
+    "de": "Quiz und Spielshows",
+    "pt": "Perguntas e programas de competição",
+    "zh": "知识问答与竞赛节目",
+    "hi": "प्रश्नोत्तरी और गेम शो",
+    "ar": "مسابقات المعلومات وبرامج الألعاب"
+  },
+  "Word Puzzles": {
+    "es": "Pasatiempos de palabras",
+    "fr": "Jeux de lettres",
+    "de": "Worträtsel",
+    "pt": "Passatempos de palavras",
+    "zh": "文字谜题",
+    "hi": "शब्द पहेलियाँ",
+    "ar": "ألغاز الكلمات"
+  },
+  "Logic & Deduction Games": {
+    "es": "Juegos de lógica y deducción",
+    "fr": "Jeux de logique et de déduction",
+    "de": "Logik- und Deduktionsspiele",
+    "pt": "Jogos de lógica e dedução",
+    "zh": "逻辑推理游戏",
+    "hi": "तर्क और अनुमान के खेल",
+    "ar": "ألعاب المنطق والاستنتاج"
+  },
+  "Paper & Pencil Games": {
+    "es": "Juegos de lápiz y papel",
+    "fr": "Jeux de papier et crayon",
+    "de": "Papier-und-Bleistift-Spiele",
+    "pt": "Jogos de papel e lápis",
+    "zh": "纸笔游戏",
+    "hi": "कागज़ और पेंसिल के खेल",
+    "ar": "ألعاب الورقة والقلم"
+  },
+  "Sports & Dexterity Games": {
+    "es": "Juegos de deportes y destreza",
+    "fr": "Jeux de sport et d’adresse",
+    "de": "Sport- und Geschicklichkeitsspiele",
+    "pt": "Jogos de esportes e destreza",
+    "zh": "体育与技巧游戏",
+    "hi": "खेलकूद और कौशल के खेल",
+    "ar": "ألعاب الرياضة والمهارة"
+  },
+  "Railways & Transport Games": {
+    "es": "Juegos de trenes y transporte",
+    "fr": "Jeux de trains et de transport",
+    "de": "Eisenbahn- und Transportspiele",
+    "pt": "Jogos de trens e transporte",
+    "zh": "铁路与运输游戏",
+    "hi": "रेल और परिवहन के खेल",
+    "ar": "ألعاب القطارات والنقل"
+  },
+  "Auction & Trading Games": {
+    "es": "Juegos de subastas y comercio",
+    "fr": "Jeux d’enchères et de commerce",
+    "de": "Auktions- und Handelsspiele",
+    "pt": "Jogos de leilão e comércio",
+    "zh": "拍卖与交易游戏",
+    "hi": "नीलामी और व्यापार के खेल",
+    "ar": "ألعاب المزادات والتجارة"
+  },
+  "Wargames & Area Control": {
+    "es": "Juegos de guerra y control de territorios",
+    "fr": "Jeux de guerre et de contrôle de territoire",
+    "de": "Kriegs- und Gebietskontrollspiele",
+    "pt": "Jogos de guerra e controle de territórios",
+    "zh": "战争与区域控制游戏",
+    "hi": "युद्ध और क्षेत्र नियंत्रण के खेल",
+    "ar": "ألعاب الحرب والسيطرة على المناطق"
+  },
+  "Cooperative & Story Games": {
+    "es": "Juegos cooperativos y narrativos",
+    "fr": "Jeux coopératifs et narratifs",
+    "de": "Kooperative und erzählerische Spiele",
+    "pt": "Jogos cooperativos e narrativos",
+    "zh": "合作与叙事游戏",
+    "hi": "सहयोग और कहानी के खेल",
+    "ar": "الألعاب التعاونية والقصصية"
   }
 }

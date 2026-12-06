@@ -142,7 +142,7 @@ export class PortalStore {
   private stopConnectivity?: () => void;
   private observations = new Map<string, any[]>();
   private selectedInvite: {matchId: string; token: string} | null = null;
-  private requestedLink:{kind:'match'|'invite';id:string}|null=null;
+  private requestedLink:{kind:'match'|'invite'|'game';id:string}|null=null;
   private inviteMatchIds=new Map<string,string>();
   private inviteAcceptance:{key:string;pending:Promise<Match|null>}|null=null;
   private retryAfter = 0;
@@ -949,6 +949,7 @@ export class PortalStore {
     return { ...game, declarative_ui: presentation };
   }
   async selectGame(id: string) {
+    this.requestedLink={kind:'game',id};
     const token = ++this.selection; const guard = this.capture(); const owner = this.identity();
     this.repository.protectGame(owner,id);
     // Clear the previous match before any await. A restored match must never be
@@ -1088,6 +1089,7 @@ export class PortalStore {
   async switchAccount(id: string,intentGuard?:()=>void,loginAttribution?:MatchAttribution) {
     intentGuard?.();
     const account = this.state.accounts.find(a => a.id === id); if (!account) throw new Error('Account not found on this device');
+    const gameLink=!this.state.account&&this.requestedLink?.kind==='game'?this.requestedLink:null;
     const transition = ++this.generation; ++this.selection; this.refreshPromise = null; this.syncPromise = null; this.notificationPromise = null; this.dismissedNotificationIds.clear(); this.notificationPromptClaim = null; this.observations.clear();
     const current=()=>{if(transition!==this.generation)throw new AccountScopeChangedError();intentGuard?.();};
     await this.writeSelection(id,current).catch(()=>{});current();
@@ -1097,6 +1099,9 @@ export class PortalStore {
     this.data = emptyAccountData(); this.patch({ ...initial(), ready, baseUrl, accounts, authConfig, account, locale, storageError, network: !this.localOnly && isOnline() }); const guard = this.capture(); await this.reloadData(); guard();
     this.patch({ games: savedList(this.data.responses['/games']), myMatches: savedList(this.data.responses['/matches']), ...cachedCarousels(this.data.responses, true) }); await this.refresh(); guard();
     await this.completeLinkLogin(target);guard();
+    // Signing in from a game resets account-scoped data. Load the public game
+    // again for this account if the player is still on that detail screen.
+    if(gameLink&&this.requestedLink===gameLink){await this.selectGame(gameLink.id);guard();}
     const latest=await newAccountAttribution(this.state.accounts);guard();
     if(equal(latest,target))await forgetMatchAttribution();
   }
