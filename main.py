@@ -186,13 +186,18 @@ def main() -> None:
             project=config.firestore.project_id or None,
             database=config.firestore.database,
         )
+        from game_platform import deployment_cache
+
+        prepared = deployment_cache.open_prepared(args.config, config.firestore)
         if ram_write_back:
             from game_platform.write_back_firestore import WriteBackFirestore
 
-            ram_client = WriteBackFirestore(client)
+            ram_client = WriteBackFirestore(client, background_indexes=prepared is not None)
         try:
             store = QueryStore(ram_client or client, namespace=config.firestore.namespace)
         except BaseException:
+            if prepared is not None:
+                prepared.close()
             if ram_client is not None:
                 ram_client.close()
             raise
@@ -206,10 +211,6 @@ def main() -> None:
             backup_keep=config.data_file.backup_keep,
         )
         logger.info("Using data file %s", data_file)
-    if config.firestore.enabled:
-        from game_platform import deployment_cache
-
-        prepared = deployment_cache.open_prepared(args.config, config.firestore)
     # Times every database call, for the metrics line and the store_slow alert.
     store = observability.TimedStore(store, monitor)
     push_notifier: PushNotifier | None = None

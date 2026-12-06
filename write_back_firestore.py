@@ -17,7 +17,7 @@ import queue
 import threading
 import time
 from collections import OrderedDict, deque
-from concurrent.futures import Future, ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor, wait
 from dataclasses import dataclass, replace
 from functools import cmp_to_key
 
@@ -47,7 +47,7 @@ class WriteBackFirestore:
     ram_first = True
 
     def __init__(self, client, *, max_cache_bytes=64 * 1024 * 1024,
-                 max_pending_bytes=64 * 1024 * 1024, flush_timeout=10):
+                 max_pending_bytes=64 * 1024 * 1024, flush_timeout=10, background_indexes=False):
         self.native = client
         self._rpc = {"timeout": 5, "retry": None} if isinstance(client, firestore.Client) else {}
         # Query.stream() consults the retry predicate if the response stream
@@ -61,6 +61,8 @@ class WriteBackFirestore:
         self._max_pending_bytes = max_pending_bytes
         self._pending = deque()
         self._dirty = {}
+        self._background_indexes = background_indexes
+        self._loading_keys = {}
         self._complete_keys = {}
         self._complete_documents = {}
         self._portal_queries = OrderedDict()
@@ -96,19 +98,36 @@ class WriteBackFirestore:
             "experiments", "experiment_assignments", "experiment_events",
         )
         paths = [f"{namespace}_{kind}" for kind in kinds] + [retired_matches_path]
-        # Firestore lists independent collections concurrently. Only the owner
-        # installs their results, before it can process any reads or writes.
-        with ThreadPoolExecutor(max_workers=4, thread_name_prefix="firestore-warm") as pool:
-            for path, (keys, matches) in zip(paths, pool.map(self._load_keys, paths)):
-                self._complete_keys[path] = keys
-                for invite, match_id in matches.items():
-                    self._update_invite_match(path, invite, match_id)
+        # Finish each collection before its first indexed read or accepted
+        # write. Public responses can use their prepared cache in the meantime.
+        pool = ThreadPoolExecutor(max_workers=4, thread_name_prefix="firestore-warm")
+        try:
+            self._loading_keys.update((path, pool.submit(self._load_keys, path)) for path in paths)
+        finally:
+            pool.shutdown(wait=False)
+        if not self._background_indexes:
+            for path in paths:
+                self._finish_keys(path)
         for kind in ("push_subscriptions", "experiments", "experiment_events"):
             self._portal_query_kinds[f"{namespace}_{kind}"] = kind
         self._complete_documents[counters] = {
             row.id: row.to_dict()
             for row in self.native.collection(counters).stream(**self._stream_rpc)
         }
+
+    def _finish_keys(self, path):
+        pending = self._loading_keys.get(path)
+        if pending is None:
+            return
+        if pending.done() and pending.exception() is not None:
+            # A transient scan failure must not install a partial registry.
+            keys, matches = self._load_keys(path)
+        else:
+            keys, matches = pending.result()
+        self._complete_keys[path] = keys
+        for invite, match_id in matches.items():
+            self._update_invite_match(path, invite, match_id)
+        del self._loading_keys[path]
 
     def _load_keys(self, path):
         keys = {}
@@ -148,6 +167,7 @@ class WriteBackFirestore:
         transaction = self._current_transaction()
 
         def lookup():
+            self._finish_keys(collection)
             if transaction is not None:
                 transaction.queries.add(collection)
             return sorted(self._invites_by_match.get((collection, match_id), ()))
@@ -162,6 +182,7 @@ class WriteBackFirestore:
                 return value is not None and not value.get("tombstone")
             transaction.reads.add(path)
         collection, name = path.rsplit("/", 1)
+        self._finish_keys(collection)
         return self._complete_keys[collection].get(name, False)
 
     def key_exists(self, ref):
@@ -214,6 +235,7 @@ class WriteBackFirestore:
         if path in self._dirty:
             return self._dirty[path].writes[path][1]
         collection, name = path.rsplit("/", 1)
+        self._finish_keys(collection)
         if collection in self._complete_documents:
             return self._complete_documents[collection].get(name)
         if collection in self._complete_keys:
@@ -280,6 +302,8 @@ class WriteBackFirestore:
             raise ServiceUnavailable("Firestore write-back queue is full")
         item = _Pending(writes, size, Future(), time.monotonic())
         collections = {path.rsplit("/", 1)[0] for path in writes}
+        for collection in collections:
+            self._finish_keys(collection)
         for other in self._active:
             if other is not transaction and (
                 not other.reads.isdisjoint(writes) or not other.queries.isdisjoint(collections)
@@ -410,6 +434,7 @@ class WriteBackFirestore:
             self._stopping.set()
             self._flush_queue.put(None)
             self._owner.shutdown()
+            wait(self._loading_keys.values())
             self._writer.join(timeout=self._flush_timeout)
 
 

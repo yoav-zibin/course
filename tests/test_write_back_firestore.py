@@ -267,3 +267,38 @@ def test_repeated_push_subscription_lookup_uses_ram_and_sees_pending_writes(ram_
 
     store.raw_put(ref, None)
     assert list(query.stream()) == []
+
+
+def test_prepared_start_can_serve_while_first_invite_write_joins_its_index(monkeypatch):
+    remote = PausedFirestore()
+    remote.allow_commit.set()
+    cache = WriteBackFirestore(remote, background_indexes=True)
+    scanned, release = Event(), Event()
+    load = cache._load_keys
+
+    def pause_invites(path):
+        result = load(path)
+        if path == "writeback_invites":
+            scanned.set()
+            assert release.wait(5)
+        return result
+
+    monkeypatch.setattr(cache, "_load_keys", pause_invites)
+    try:
+        store = QueryStore(cache, namespace="writeback")
+        assert scanned.wait(5)
+        assert store.ref("meta", "unrelated").get().exists is False
+        with ThreadPoolExecutor(max_workers=1) as writers:
+            ref = store.ref("invites", "new")
+            write = writers.submit(ref.set, {"match_id": "match"})
+            try:
+                assert not remote.entered_commit.wait(.05)
+            finally:
+                release.set()
+            write.result(timeout=5)
+        assert store.invite_code_is_claimed("new")
+        assert cache.invite_keys_for_match("writeback_invites", "match") == [ref.id]
+        store.close()
+    finally:
+        release.set()
+        cache.close()
