@@ -277,10 +277,13 @@ test('a multiplayer lobby starts on the final join and exposes names, navigation
     await expect(matchMenu(page).getByRole('button',{name:'Games',exact:true})).toBeVisible();
     await expect(matchMenu(page).getByRole('button',{name:'Matches',exact:true})).toBeVisible();
     await matchMenu(page).getByRole('button',{name:'Leave match',exact:true}).click();
-    await expect(page.getByText('Leave this match?',{exact:true})).toBeVisible();
-    await page.getByRole('button',{name:'Close dialog',exact:true}).click();
+    const heading=page.getByText('Leave this match?',{exact:true});
+    await heading.click();
+    await expect(heading).toBeVisible();
+    await page.mouse.click(4,4);
     await expect(matchMenu(page).getByRole('button',{name:'Leave match',exact:true})).toBeVisible();
-    await matchMenu(page).getByRole('button',{name:'Close dialog',exact:true}).click();await expect(matchMenu(page)).toHaveCount(0);
+    await page.mouse.click(4,4);
+    await expect(matchMenu(page)).toHaveCount(0);
     await page.getByTestId('match-menu-button').click();await matchMenu(page).getByTestId('header-matches').click();
     await expect(page).toHaveURL(/#matches$/);
     await page.goto('/portal#local');await page.getByRole('button',{name:'Pass and play',exact:true}).click();
