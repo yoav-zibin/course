@@ -442,7 +442,7 @@ class NativeSmoke:
         self.command("shell", "am", "force-stop", self.package)
         self.launch()
         self.open_match_menu()
-        self.wait("1 moves", contains=True, timeout=60, scroll=True, dialog=True)
+        self.wait("1 move", contains=True, timeout=60, scroll=True, dialog=True)
         self.close_match_menu()
         self.assert_public_board()
         self.wait("Cell 4", scroll=True)
@@ -452,17 +452,17 @@ class NativeSmoke:
         # Test navigation from the fitted board after inspecting match details.
         self.command("shell", "input", "keyevent", "4")
         self.wait("Pass and play", scroll=True)
-        self.wait("1 moves", contains=True, scroll=True)
+        self.wait("1 move", contains=True, scroll=True)
         self.events.append({"assertion": "hardware-back-opens-saved-local-match-list"})
         self.capture("game-03-local-list")
         # Select the saved card by its move count, so an unrelated migrated
         # local match cannot be opened accidentally.
-        self.tap("1 moves", contains=True)
+        self.tap("1 move", contains=True)
         self.assert_public_board()
         self.tap("Back to matches", scroll=False)
-        self.wait("1 moves", contains=True, scroll=True)
+        self.wait("1 move", contains=True, scroll=True)
         self.events.append({"assertion": "dock-back-opens-saved-local-match-list"})
-        self.tap("1 moves", contains=True)
+        self.tap("1 move", contains=True)
         self.assert_public_board()
 
         for index, cell in enumerate((4, 2, 5, 3), start=2):

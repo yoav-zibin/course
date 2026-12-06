@@ -99,7 +99,7 @@ def test_clipped_canvas_is_revealed_then_physical_tap_ignores_bad_virtual_bounds
 
     def wait(label, **options):
         waited.append(label)
-        return ET.Element("node") if label in {"Close dialog", "Match menu", "0 moves", "1 moves", "Game board."} else pytest.fail(label)
+        return ET.Element("node") if label in {"Close dialog", "Match menu", "0 moves", "1 move", "Game board."} else pytest.fail(label)
 
     value.wait = wait
     value.tap_cell(1)
@@ -110,7 +110,7 @@ def test_clipped_canvas_is_revealed_then_physical_tap_ignores_bad_virtual_bounds
     assert touches[2][6:] == ("--ez", "buildplayLocalUiTest", "true")
     assert touches[3:] == [("shell", "input", "tap", "163", "855")]
     assert value.played_cells == [1]
-    assert waited == ["Close dialog", "0 moves", "Match menu", "Close dialog", "1 moves", "Match menu", "Game board."]
+    assert waited == ["Close dialog", "0 moves", "Match menu", "Close dialog", "1 move", "Match menu", "Game board."]
     physical_touch = actions.index(("command", ("shell", "input", "tap", "163", "855")))
     assert actions[physical_touch - 1] == ("control", "Close dialog")
     assert actions[physical_touch + 1] == ("control", "Match menu")

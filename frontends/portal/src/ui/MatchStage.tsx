@@ -1,5 +1,5 @@
 import {matchPlayerLabel} from '../core/player-label';
-import {copyText} from '../platform/i18n';
+import {copyText,moveCountLabel,playerCountLabel} from '../platform/i18n';
 import React,{useCallback,useEffect,useRef,useState,type ReactNode} from 'react';
 import {ActivityIndicator,Image,Platform,StyleSheet,View,useWindowDimensions} from 'react-native';
 import {shareInvite} from '../platform/share';
@@ -146,7 +146,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     void run(()=>p.actions.deleteLocal(id));
   };
   const details=<View testID="match-details" style={{gap:22}}>
-    <View style={{gap:8}}><Row><Title>{gameTitle}</Title><View style={{flex:1}}/>{over?<MatchOutcome match={match}/>:<Copy style={{color:yourTurn?colors.accent:colors.blue,fontWeight:'700'}}>{waiting?singlePlayer?privateReady:copyText("Waiting for players"):yourTurn?copyText("Your turn"):copyText("Game in progress")}</Copy>}</Row><Copy small muted>{match.move_count} {copyText("moves ·")} {match.players.length} {copyText("players")}{' · '}{matchKind(match)==='computer'?copyText('Against computers'):matchKind(match)==='pass_and_play'?copyText('Pass and play'):randomOpponent?copyText('Random opponent'):copyText('Multiplayer')}<TurnClock deadline={match.turn_deadline} serverTime={match.server_time}/></Copy></View>
+    <View style={{gap:8}}><Row><Title>{gameTitle}</Title><View style={{flex:1}}/>{over?<MatchOutcome match={match}/>:<Copy style={{color:yourTurn?colors.accent:colors.blue,fontWeight:'700'}}>{waiting?singlePlayer?privateReady:copyText("Waiting for players"):yourTurn?copyText("Your turn"):copyText("Game in progress")}</Copy>}</Row><Copy small muted>{moveCountLabel(match.move_count)}{' · '}{playerCountLabel(match.players.length)}{' · '}{matchKind(match)==='computer'?copyText('Against computers'):matchKind(match)==='pass_and_play'?copyText('Pass and play'):randomOpponent?copyText('Random opponent'):copyText('Multiplayer')}<TurnClock deadline={match.turn_deadline} serverTime={match.server_time}/></Copy></View>
     {!singlePlayer&&match.cloud_pending&&<Notice busy={creatingMatch}>
       {creatingMatch
         ?copyText('Saving match…')
@@ -198,7 +198,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
           <Row><Button disabled={p.loading||!game?.server_code||!targetPlayers} onPress={practiceWhileWaiting}>{copyText('Play against the computer')}</Button>
             <Button secondary onPress={()=>navigate('games')}>{copyText('Play another game')}</Button></Row>
         </>}
-        {owner&&!randomOpponent&&<Copy small muted>{copyText("You can start early when enough players have joined.")}</Copy>}
+        {owner&&!randomOpponent&&game?.allowed_player_counts.some(count=>count>=2&&targetPlayers!==null&&count<targetPlayers)&&<Copy small muted>{copyText("You can start early when enough players have joined.")}</Copy>}
         {owner&&!randomOpponent&&!game?.allowed_player_counts.includes(activePlayers)&&<Copy small muted>{copyText("This game needs")} {game?.allowed_player_counts.filter(count=>targetPlayers===null||count<=targetPlayers).join(', ')} {copyText("players.")}</Copy>}</Card>
       :match.awaitingHandoff&&feedbackText?<Card style={{alignItems:'center',padding:40}}>
         <Title small>{feedbackText}</Title>

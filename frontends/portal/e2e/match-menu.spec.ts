@@ -57,7 +57,7 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   await assertBoardUnchanged(page);
   await expect(matchMenu(page).getByTestId('match-details').getByText(owner.display_name,{exact:true})).toBeVisible();
   await expect(matchMenu(page).getByText('Player 2',{exact:true})).toBeVisible();
-  await expect(matchMenu(page).getByText('1 moves · 2 players · Pass and play',{exact:true})).toBeVisible();
+  await expect(matchMenu(page).getByText('1 move · 2 players · Pass and play',{exact:true})).toBeVisible();
   await expect(matchMenu(page).getByText('Game in progress',{exact:true})).toBeVisible();
   await expect(matchMenu(page).getByText('Current turn',{exact:true})).toBeVisible();
   for(const id of historyIds)await expect(page.getByTestId(id)).toBeDisabled();

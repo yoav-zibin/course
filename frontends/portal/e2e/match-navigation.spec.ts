@@ -102,7 +102,7 @@ test('single-player matches use the shared navigation and resume the played boar
     await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
     await expect(matchesNavigation(page)).toHaveCount(viewport.width===1440?1:0);
     await activate(page.getByTestId('match-menu-button'),isMobile);
-    await expect(page.getByText('1 moves · 2 players · Pass and play',{exact:true})).toBeVisible();
+    await expect(page.getByText('1 move · 2 players · Pass and play',{exact:true})).toBeVisible();
     await activate(page.getByTestId('match-menu-button'),isMobile);
     await expect(matchesNavigation(page)).toHaveCount(viewport.width===1440?1:0);
     await expect(backToMatches(page)).toHaveCount(0);

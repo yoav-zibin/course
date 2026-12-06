@@ -27,6 +27,14 @@ export function copyText(source: string, params: Record<string, any> = {}): stri
   const value = locale === 'en' ? source : (require('./ui-copy.json') as Record<string,Record<string,string>>)[source]?.[locale] ?? source;
   return playerText(value.replace(/\{(\w+)\}/g, (match, name) => Object.hasOwn(params, name) ? String(params[name]) : match));
 }
+export function playerCountLabel(count: number | string): string {
+  return count === 1 ? copyText('1 player') : copyText('{count} players', {count});
+}
+
+export function moveCountLabel(count: number): string {
+  return count === 1 ? copyText('1 move') : copyText('{count} moves', {count});
+}
+
 export function t(key: string, params: Record<string, any> = {}, fallback = key): string {
   return playerText((messages[key] ?? copyText(fallback)).replace(/\{(\w+)\}/g, (match, name) => Object.hasOwn(params, name) ? String(params[name]) : match));
 }

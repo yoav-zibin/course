@@ -4102,5 +4102,77 @@
     "zh": "此存档副本已从此设备移除。",
     "hi": "यह सहेजी गई प्रति इस डिवाइस से हटा दी गई है।",
     "ar": "أُزيلت هذه النسخة المحفوظة من هذا الجهاز."
+  },
+  "1 player": {
+    "es": "1 jugador",
+    "fr": "1 joueur",
+    "de": "1 Spieler",
+    "pt": "1 jogador",
+    "zh": "1 名玩家",
+    "hi": "1 खिलाड़ी",
+    "ar": "لاعب واحد"
+  },
+  "{count} players": {
+    "es": "{count} jugadores",
+    "fr": "{count} joueurs",
+    "de": "{count} Spieler",
+    "pt": "{count} jogadores",
+    "zh": "{count} 名玩家",
+    "hi": "{count} खिलाड़ी",
+    "ar": "عدد اللاعبين: {count}"
+  },
+  "1 move": {
+    "es": "1 jugada",
+    "fr": "1 coup",
+    "de": "1 Zug",
+    "pt": "1 jogada",
+    "zh": "1 步",
+    "hi": "1 चाल",
+    "ar": "نقلة واحدة"
+  },
+  "{count} moves": {
+    "es": "{count} jugadas",
+    "fr": "{count} coups",
+    "de": "{count} Züge",
+    "pt": "{count} jogadas",
+    "zh": "{count} 步",
+    "hi": "{count} चालें",
+    "ar": "عدد النقلات: {count}"
+  },
+  "Time expired": {
+    "es": "Se acabó el tiempo",
+    "fr": "Temps écoulé",
+    "de": "Zeit abgelaufen",
+    "pt": "Tempo esgotado",
+    "zh": "时间已到",
+    "hi": "समय समाप्त",
+    "ar": "انتهى الوقت"
+  },
+  "Back to matches": {
+    "es": "Volver a las partidas",
+    "fr": "Retour aux parties",
+    "de": "Zurück zu den Partien",
+    "pt": "Voltar às partidas",
+    "zh": "返回对局列表",
+    "hi": "मैचों पर वापस जाएँ",
+    "ar": "العودة إلى المباريات"
+  },
+  "Delete all": {
+    "es": "Eliminar todo",
+    "fr": "Tout supprimer",
+    "de": "Alle löschen",
+    "pt": "Excluir tudo",
+    "zh": "全部删除",
+    "hi": "सभी हटाएँ",
+    "ar": "حذف الكل"
+  },
+  "You can start early when enough players have joined.": {
+    "es": "Puedes empezar antes si se unen suficientes jugadores.",
+    "fr": "Vous pouvez commencer plus tôt si suffisamment de joueurs ont rejoint la partie.",
+    "de": "Du kannst früher starten, sobald genügend Spieler beigetreten sind.",
+    "pt": "Você pode começar antes quando houver jogadores suficientes.",
+    "zh": "玩家人数足够时即可提前开始。",
+    "hi": "पर्याप्त खिलाड़ी जुड़ने पर आप जल्दी शुरू कर सकते हैं।",
+    "ar": "يمكنك البدء مبكرًا عند انضمام عدد كافٍ من اللاعبين."
   }
 }
