@@ -300,16 +300,27 @@ for(const portable of [false,true])test(`Play again from a finished cloud comput
   const originalId='finished-cloud-computer',created='2026-01-01T00:00:00Z';
   let original:any;const rematchRequests:string[]=[];
   await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:fixture}));
-  await page.route(url=>url.pathname===`/matches/${originalId}`,async route=>{
-    const owner=route.request().headers()['x-user-id'];
+  const originalFor=(owner:string)=>{
     const players=[{id:owner,user_id:owner,player_index:0,kind:'human',active:true,name:'Original owner'},
       {id:'original-computer',user_id:null,player_index:1,kind:'computer',active:true,name:'Computer 2'}];
     const state={turn:2,winner:1,done:true,private_for:owner};
     const snapshot={id:originalId,game_id:fixture.id,game_version:1,owner_user_id:owner,match_kind:'computer',localMode:'computer',
       players,status:'over',state,logicState:state,practiceSeed:1,moves:[],initialState:state,initialTurn:[0],
       turn_of_player_indices:null,move_count:0,created_at:created,awaitingHandoff:false};
-    original={...snapshot,localMode:undefined,cloud_revision:portable?1:0,single_player_state:portable?snapshot:null};
+    return {...snapshot,localMode:undefined,cloud_revision:portable?1:0,single_player_state:portable?snapshot:null};
+  };
+  await page.route(url=>url.pathname===`/matches/${originalId}`,async route=>{
+    original=originalFor(route.request().headers()['x-user-id']);
     await route.fulfill({json:original});
+  });
+  await page.route(url=>url.pathname==='/v2/matches'||url.pathname==='/matches',async route=>{
+    const request=route.request(),owner=request.headers()['x-user-id'],url=new URL(request.url());
+    const status=url.searchParams.get('status');
+    if(request.method()!=='GET'||!owner||status&&status!=='over'||url.searchParams.has('cursor'))return route.fallback();
+    const response=await route.fetch();
+    if(!response.ok())return route.fulfill({response});
+    const data=await response.json(),match=originalFor(owner);
+    return route.fulfill({response,json:Array.isArray(data)?[match,...data]:{...data,items:[match,...data.items]}});
   });
   page.on('request',request=>{if(request.method()==='POST'&&new URL(request.url()).pathname.endsWith('/rematch'))rematchRequests.push(request.url());});
   await page.goto(`/portal#match=${originalId}`);
