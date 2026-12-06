@@ -29,6 +29,7 @@ function mockedFetch(extra: (url: URL, init: RequestInit) => any = () => undefin
     const url = new URL(String(input)); let value = await extra(url, init);
     if (value === undefined) {
       if (url.pathname === '/matches/single-player-sync') { const body=JSON.parse(init.body as string), previous=cloud.get(body.match.id); value={...body.match,cloud_revision:(previous?.cloud_revision || 0)+1,single_player_state:body.match}; cloud.set(value.id,value); }
+      else if (url.pathname === '/matches' && init.method === 'GET') value=[...cloud.values()];
       else if (url.pathname.startsWith('/matches/local-') && cloud.has(url.pathname.slice('/matches/'.length))) value=cloud.get(url.pathname.slice('/matches/'.length));
       else if (url.pathname === '/i18n/locales') value = { locales: [{ code: 'en', name: 'English', direction: 'ltr' }] };
       else if (url.pathname.startsWith('/i18n/bundle/')) value = { catalog: { messages: {}, direction: 'ltr' }, games: {} };
@@ -37,6 +38,7 @@ function mockedFetch(extra: (url: URL, init: RequestInit) => any = () => undefin
       else if (/^\/users\/[^/]+$/.test(url.pathname)) value = { id: 'alice', token_balance: 100 };
       else value = [];
     }
+    if (url.pathname === '/matches' && init.method === 'POST' && value?.id) cloud.set(value.id,value);
     return new Response(JSON.stringify(value), { status: 200 });
   }) as typeof fetch;
   return () => { globalThis.fetch = original; };

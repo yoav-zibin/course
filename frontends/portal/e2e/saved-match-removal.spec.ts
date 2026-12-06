@@ -8,7 +8,7 @@ test.beforeEach(async({baseURL})=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Saved-copy removal checks require a disposable loopback server.');
 });
 
-for(const source of ['list','board'])test(`an old unsynced copy can be removed from its ${source} while preserving recovery data`,async({page,request,context,baseURL},info)=>{
+for(const source of ['list','board'])test(`an old unsynced copy can be removed from its ${source} without keeping the removed board`,async({page,request,context,baseURL},info)=>{
   const owner=await createUser(request,uniqueName('Saved-copy owner'));
   const target='local-old-recovery',keep='local-keep-pending',other='retained-other-account';
   await loginAs(page,owner);

@@ -131,10 +131,11 @@ test('a delayed acknowledgement and later cloud downloads cannot resurrect a rem
       const response:Match={...body.match,cloud_revision:1,single_player_state:body.match};remote=response;f.showCloud(response);
       return new Response(JSON.stringify(response),{status:200});
     });
+    const expected=f.expected();
     const syncing=f.store.actions.refresh();await entered;
     // This is the actual rendered snapshot: refresh published it before sync
     // persisted transport metadata and then paused waiting for HTTP.
-    const expected=f.expected();assert.equal(expected.cloud_inflight,undefined);
+    assert.equal(expected.cloud_inflight,undefined);
     assert.equal((await f.repository.read('alice')).local[id].cloud_inflight!.snapshot.id,id);
     await f.store.actions.removeSavedMatch(id,expected);
     release();await syncing;assert.equal(posts,1);

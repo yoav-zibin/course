@@ -575,20 +575,23 @@ export class PortalStore {
       } while (cursor);
     }
     const owner = this.identity();
-    const removed = await this.repository.mutate(owner, data => {
+    const stale = [...candidates].some(id => !server.has(id));
+    if (stale || this.data.archives.length || this.data.archivedMatches.length) {
+      const removed = await this.repository.mutate(owner, data => {
+        guard();
+        return reconcileMatchCache(data,candidates,server);
+      });
       guard();
-      return reconcileMatchCache(data,candidates,server);
-    });
-    guard();
-    const volatile = this.volatileResponses.get(owner);
-    if (volatile) for (const path of volatile.keys()) {
-      const id = cachedMatchId(path);
-      if (id && removed.has(id) || /^\/(?:v2\/)?matches(?:\?|$)/.test(path)) volatile.delete(path);
+      const volatile = this.volatileResponses.get(owner);
+      if (volatile) for (const path of volatile.keys()) {
+        const id = cachedMatchId(path);
+        if (id && removed.has(id) || /^\/(?:v2\/)?matches(?:\?|$)/.test(path)) volatile.delete(path);
+      }
+      if (ownSelection && selectedAtStart && removed.has(selectedAtStart) && this.state.selectedMatch?.id === selectedAtStart) this.clearMatch();
+      await this.reloadData();guard();
     }
-    if (ownSelection && selectedAtStart && removed.has(selectedAtStart) && this.state.selectedMatch?.id === selectedAtStart) this.clearMatch();
-    await this.repository.clearLegacyMatchStorage(owner);
-    guard();await this.reloadData();guard();
     await this.saveMatchIndex([...all.values()],true);guard();
+    await this.repository.clearLegacyMatchStorage(owner);guard();
     // A later ordinary refresh retries partial downloads without discarding any
     // already usable snapshot, package, or compact game-name metadata.
     this.offlineDownloadAfter = Date.now()+(failed ? 15000 : 60000);
@@ -1231,6 +1234,7 @@ export class PortalStore {
   async removePlayer(userId: string) { const match = this.state.selectedMatch; if (!match) return; const token = this.selection; const result = await this.request('DELETE', `/matches/${encodeURIComponent(match.id)}/players/${encodeURIComponent(userId)}`); await this.cache(`/matches/${result.id}`, result); if (token === this.selection) this.patch({ selectedMatch: this.decorate(result) }); }
   async archiveMatch(id: string, { deleted = false, hidePermanently = true, onlySynced = false, cloudOnly = false }: { deleted?: boolean; hidePermanently?: boolean; onlySynced?: boolean; cloudOnly?: boolean } = {}) {
     const guard = this.capture(), owner = this.identity(), token = this.selection;
+    ++this.matchIndexRevision;
     const archived=await this.repository.mutate(owner, data => {
       guard();
       // A turn may have been saved while the deletion-check GET was in flight.
