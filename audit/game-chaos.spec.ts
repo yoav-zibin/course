@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import {test,expect,type Page,type CDPSession} from '@playwright/test';
+import {test,expect,errors,type Page,type CDPSession} from '@playwright/test';
 import {createUser,loginAs,uniqueName} from '../frontends/portal/e2e/helpers';
 
 type Game = {id:string; name:string; version:number; renderer_type:string; allowed_player_counts:number[]};
@@ -168,8 +168,17 @@ for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}
         continue;
       }
       if(await ready.isVisible()){
-        actions.push({kind:'handoff',label:'I’m ready'});
-        await ready.click();
+        // A preceding coordinate tap can already be revealing the next hand.
+        // The pending button then disappears while Playwright waits to click it.
+        try{
+          await ready.click({timeout:6000});
+          actions.push({kind:'handoff',label:'I’m ready'});
+        }catch(error){
+          if(!(error instanceof errors.TimeoutError)||await ready.isVisible()||!await stage.isVisible()){
+            throw error;
+          }
+          info.annotations.push({type:'handoff',description:'Board input already revealed the next hand'});
+        }
         await expect(stage).toBeVisible({timeout:6000});
         continue;
       }
