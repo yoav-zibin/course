@@ -14032,3 +14032,10 @@ Export `server_code` from [pinned v3](https://buildplay.fun/games/bb865e3d-3c48-
 as `server.js` and apply [the opening shuffle repair](mystic-vale-v3-match-randomness.patch)
 with `patch -p1 --fuzz=0`. The match random stream now shuffles the starting
 decks and advancement pool.
+
+### Burgle Bros. v3 match randomness
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/b293f444-e995-4965-b3c2-edb517ccc388/versions/2)
+as `server.js` and apply [the opening shuffle repair](burgle-bros-v2-match-randomness.patch)
+with `patch -p1 --fuzz=0`. The match random stream now shuffles the opening
+rooms, characters, guard patrols and decks.
