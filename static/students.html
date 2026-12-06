@@ -19,6 +19,16 @@
       </div>
       <a href="/bug-reports?status=all" target="_blank" rel="noopener" data-i18n="ui.students.all_reports">Browse all bug reports</a>
     </div>
+    <section id="invite-summary" class="score-summary" aria-labelledby="invite-heading" hidden>
+      <h3 id="invite-heading" data-i18n="ui.students.invite_heading">Invitation leaderboard</h3>
+      <p class="muted" id="invite-note" data-i18n="ui.students.invite_note">Since tracking began, each signed-in invitee earns one point per active day (New York time). Direct and indirect invitees count. One player active on seven days earns seven points and counts as one person.</p>
+      <div class="score-summary-wrap" tabindex="0" role="region" aria-labelledby="invite-heading">
+        <table class="score-summary-table" aria-labelledby="invite-heading" aria-describedby="invite-note">
+          <thead><tr><th scope="col" data-column="name" data-i18n="ui.students.person">Person</th><th scope="col" aria-sort="descending" data-i18n="ui.students.invitee_days">Invitee-days</th><th scope="col" data-i18n="ui.students.active_invitees">Distinct active invitees</th></tr></thead>
+          <tbody id="invite-rows"></tbody>
+        </table>
+      </div>
+    </section>
     <section id="score-summary" class="score-summary" aria-labelledby="score-summary-heading" hidden>
       <h3 id="score-summary-heading" data-i18n="ui.students.score_summary">Bug report score leaderboard</h3>
       <p id="score-summary-note" class="muted" data-i18n="ui.students.score_summary_note">Totals and averages use assessed reports only. Unassessed reports are included in the report count.</p>
@@ -48,6 +58,6 @@
   </main>
   <script src="/static/common.js?v=42"></script>
   <script src="/static/i18n.js?v=11"></script>
-  <script src="/static/students.js?v=4"></script>
+  <script src="/static/students.js?v=5"></script>
 </body>
 </html>

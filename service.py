@@ -1160,7 +1160,7 @@ class GamePlatform:
             ):
                 raise UnauthorizedError("missing or invalid X-User-Id / X-User-Password headers")
             try:
-                return self._resolve_replaced(user)
+                return self._record_verified_activity(self._resolve_replaced(user))
             except NotFoundError:
                 raise UnauthorizedError("missing or invalid X-User-Id / X-User-Password headers") from None
 
@@ -1535,6 +1535,16 @@ class GamePlatform:
             merged = self._attribute_recruitment(merged, invite_token=invite_token, invite_match_id=invite_match_id, visitor_id=visitor_id)
             return self._grant_verified_login_bonus(merged), merged_from
 
+    def _record_verified_activity(self, user: User) -> User:
+        if not user.linked_accounts:
+            return user
+        day = self._clock().astimezone(recruitment_history.COURSE_TIMEZONE).date().isoformat()
+        if day != user.last_verified_activity_day:
+            recruitment_history.record_verified_day(self._store, user.id, day)
+            user = replace(user, last_verified_activity_day=day)
+            self._store.put_user(user)
+        return user
+
     def _grant_verified_login_bonus(self, user: User) -> User:
         """Award one verified-login reward per UTC day, with the lock held.
 
@@ -1543,6 +1553,7 @@ class GamePlatform:
         """
         if not user.linked_accounts:
             return user
+        user = self._record_verified_activity(user)
         issued = self._free_tokens_issued(user)
         first = not user.verified_login_bonus_granted
         today = self._clock().astimezone(dt.timezone.utc).date().isoformat()

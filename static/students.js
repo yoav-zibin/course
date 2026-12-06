@@ -220,6 +220,13 @@ function render() {
   const notes = state.data.notes || [];
   $("dashboard-notes").replaceChildren(...notes.map(note => el("li", {textContent: note})));
   $("dashboard-notes").hidden = !notes.length;
+  const byInvitationScore = [...students].sort((a, b) =>
+    b.invitee_days - a.invitee_days || b.active_invitees - a.active_invitees || a.name.localeCompare(b.name));
+  $("invite-rows").replaceChildren(...byInvitationScore.map(student => el("tr", {},
+    el("th", {scope: "row", "data-column": "name", textContent: student.name}),
+    el("td", {textContent: count(student.invitee_days)}),
+    el("td", {textContent: count(student.active_invitees)}))));
+  $("invite-summary").hidden = false;
   renderScoreSummary(students);
   renderOverview(students);
   const column = sortOptions.find(option => option.key === $("student-sort").value) || sortOptions[0];

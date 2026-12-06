@@ -151,6 +151,7 @@ class User:
     free_tokens_granted: int | None = None
     # UTC calendar day of the most recent verified-login reward.
     last_token_grant_day: str | None = None
+    last_verified_activity_day: str | None = None
     created_at: dt.datetime
     updated_at: dt.datetime
 

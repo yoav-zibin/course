@@ -301,3 +301,34 @@ def test_ambiguous_name_accounts_are_visible_and_explained():
     payload = build_dashboard(store, [PERSON, other], roster_fetched_at="now")
     assert [student["account_count"] for student in payload["students"]] == [1, 1]
     assert len(payload["notes"]) == 1
+
+
+@pytest.mark.parametrize("query", [False, True])
+def test_daily_invitation_score_uses_verified_days_and_transitive_attribution(query):
+    store = query_store() if query else InMemoryStore()
+    now = NOW.replace(hour=4)  # Still December 31 in New York.
+    platform = GamePlatform(store=store, clock=lambda: now)
+    linked = (LinkedAccount(kind="email", identifier="friend@example.test", linked_at=NOW),)
+    for account in (user("alice", "Alice"), user("friend", linked_accounts=linked),
+                    user("guest"), user("grandchild", linked_accounts=(
+                        LinkedAccount(kind="email", identifier="other@example.test", linked_at=NOW),))):
+        store.put_user(account)
+    record_attribution(store, "grandchild", "friend", via_match_id="b", at=now)
+
+    def visit(uid):
+        platform.authenticate(user_id=uid, password=store.get_user(uid).password)
+
+    visit("grandchild")
+    now += dt.timedelta(hours=1)
+    record_attribution(store, "friend", "alice", via_match_id="a", at=now)
+    record_attribution(store, "guest", "alice", via_match_id="c", at=now)
+    visit("guest")
+    for _ in range(7):
+        visit("friend")
+        visit("friend")
+        now += dt.timedelta(days=1)
+    row, = build_dashboard(store, [PERSON], roster_fetched_at="now")["students"]
+    assert (row["invitee_days"], row["active_invitees"]) == (7, 1)
+    visit("grandchild")
+    row, = build_dashboard(store, [PERSON], roster_fetched_at="now")["students"]
+    assert (row["invitee_days"], row["active_invitees"]) == (8, 2)

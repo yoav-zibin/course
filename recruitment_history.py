@@ -4,17 +4,19 @@ Only opaque identifiers and lifecycle times belong here. Display names, login
 identities, credentials and request/device information are never copied.
 """
 
+from zoneinfo import ZoneInfo
 from contextlib import nullcontext
 from datetime import datetime, timezone
 
 from game_platform.conversion_funnel import record_event
 
 
+COURSE_TIMEZONE = ZoneInfo("America/New_York")
 NODE_KIND = "recruitment_nodes"
 NODE_FIELDS = (
     "user_id", "inviter_user_id", "via_match_id", "created_at", "attributed_at",
     "deleted_at", "merged_into_user_id", "original_inviter_user_id",
-    "original_via_match_id", "original_attributed_at",
+    "original_via_match_id", "original_attributed_at", "verified_activity_days",
 )
 
 
@@ -59,6 +61,14 @@ def record_node(store, user_id, created_at=None):
     node.update(user_id=user_id, created_at=_time(created_at))
     store.put_analytics(NODE_KIND, user_id, node)
     return node
+
+
+def record_verified_day(store, user_id, day):
+    node = _read(store, user_id)
+    days = node.get("verified_activity_days") or []
+    if day not in days:
+        node["verified_activity_days"] = [*days, day]
+        store.put_analytics(NODE_KIND, user_id, node)
 
 
 def canonical_user_id(store, user_id):

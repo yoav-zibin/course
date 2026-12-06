@@ -11,6 +11,7 @@ function person(id:string,name:string,score:number|null,recruits:number){
       canonical_user_id:`account-${id}`,emails:[`${id}@personal.example`],login_methods:['google','email'],
       match_reasons:['email','first name'],created_at:'2026-11-01T10:00:00Z'}],
     matches:matches(2,1,3),other_players:4,direct_recruits:2,transitive_recruits:recruits,
+    invitee_days:recruits * 2,active_invitees:recruits,
     recruits_matches:matches(3,0,4),reports:{total:3,assessed:score===null?0:2,unassessed:score===null?3:1,
       average_score:score,total_score:score===null?0:score*2,status_counts:{open:1,handled:2},top:score===null?[]:[report],lowest:score===null?[]:[report]}};
 }
@@ -38,6 +39,9 @@ test('admin students tab keeps identities, metrics and report examples in one wi
   await expect(dashboard.locator('.leaderboard-table')).toHaveCount(1);
   await expect(dashboard.locator('.leaderboard-table tbody > tr')).toHaveCount(3);
   await expect(dashboard.locator('.student-detail')).toHaveCount(0);
+  const invites=dashboard.locator('#invite-rows tr');
+  await expect(invites).toHaveCount(3);
+  await expect(invites.first().locator('th,td')).toHaveText(['Bruno Sample','10','5']);
   const alice=dashboard.locator('.student-row[data-student-id="course-alice"]');
   await expect(alice.locator('[data-column="institutional_email"]')).toContainText('course-alice@university.example');
   await expect(alice.locator('[data-column="personal_email"]')).toHaveText('Not provided');
@@ -180,7 +184,7 @@ test('top score summary includes all thirteen people and ranks exact sums indepe
     return route.fulfill({json:{...payload,students:[unassessed,precision,zero,highAverage,...remaining,teacher]}});
   });
   await page.goto('/admin/students');
-  const summary=page.locator('.score-summary-table');
+  const summary=page.locator('#score-summary .score-summary-table');
   const rows=summary.locator('.score-summary-row');
   await expect(rows).toHaveCount(13);
   await expect(summary.getByRole('columnheader')).toHaveText(['Person','Total score','Bug reports','Average score']);

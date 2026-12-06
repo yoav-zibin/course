@@ -17,6 +17,8 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
 
+from game_platform.recruitment_history import COURSE_TIMEZONE
+
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import FileResponse
 
@@ -179,6 +181,10 @@ def build_dashboard(store, roster, *, roster_fetched_at):
     # Historical edges survive deletion. A live record is a fallback only when
     # no durable node exists, never a replacement for a retained inviter edge.
     children = defaultdict(set)
+    attributed_days = {}
+    activity_days = defaultdict(set)
+    for node in nodes.values():
+        activity_days[resolve(node["user_id"])].update(node.get("verified_activity_days") or ())
     for user_id in users.keys() | nodes.keys():
         node = nodes.get(user_id)
         inviter = (node.get("inviter_user_id") if node is not None
@@ -187,6 +193,9 @@ def build_dashboard(store, roster, *, roster_fetched_at):
             parent = resolve(inviter)
             if parent != user_id:
                 children[parent].add(user_id)
+                if node and node.get("attributed_at"):
+                    at = dt.datetime.fromisoformat(node["attributed_at"])
+                    attributed_days[user_id] = at.astimezone(COURSE_TIMEZONE).date().isoformat()
 
     students, cohorts, descendants = [], [], []
     account_owners = defaultdict(list)
@@ -213,14 +222,20 @@ def build_dashboard(store, roster, *, roster_fetched_at):
                 "created_at": user.created_at.isoformat(),
             })
         direct = set().union(*(children[root] for root in roots)) - roots if roots else set()
-        recruited, seen, pending = set(), set(roots), list(direct)
+        recruited, seen = set(), set(roots)
+        pending = [(uid, "") for uid in direct]
+        invitee_days = active_invitees = 0
         while pending:
-            user_id = pending.pop()
+            user_id, first_day = pending.pop()
             if user_id in seen:
                 continue
             seen.add(user_id)
             recruited.add(user_id)
-            pending.extend(children[user_id] - seen)
+            first_day = max(first_day, attributed_days.get(user_id, ""))
+            days = sum(day >= first_day for day in activity_days[user_id])
+            invitee_days += days
+            active_invitees += int(days > 0)
+            pending.extend((child, first_day) for child in children[user_id] - seen)
         cohorts.append(roots)
         descendants.append(recruited)
         students.append({
@@ -231,6 +246,7 @@ def build_dashboard(store, roster, *, roster_fetched_at):
             "canonical_account_count": len(roots),
             "matches": empty_matches(), "other_players": 0,
             "direct_recruits": len(direct), "transitive_recruits": len(recruited),
+            "invitee_days": invitee_days, "active_invitees": active_invitees,
             "recruits_matches": empty_matches(),
             "reports": {"total": 0, "manual": 0, "automatic": 0, "assessed": 0, "unassessed": 0,
                         "total_score": 0,
