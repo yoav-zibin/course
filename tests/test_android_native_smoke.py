@@ -37,7 +37,7 @@ def test_declared_viewport_is_not_replaced_with_board_bounds():
 def android_tree(canvas, *legal_cells, move_count=0):
     root = ET.Element("hierarchy")
     scroll = ET.SubElement(root, "node", {"class": "android.widget.ScrollView", "bounds": "[0,469][1080,2328]"})
-    ET.SubElement(scroll, "node", {"text": f"{move_count} moves · 2 players", "bounds": "[0,470][1080,520]"})
+    ET.SubElement(scroll, "node", {"text": f"{smoke.move_count_label(move_count)} · 2 players", "bounds": "[0,470][1080,520]"})
     view = ET.SubElement(scroll, "node", {"content-desc": "Game board. Use pieces and highlighted destinations.", "bounds": canvas})
     for cell in legal_cells:
         # Deliberately wrong Android virtual bounds from the actual CI failure.
@@ -48,7 +48,7 @@ def android_tree(canvas, *legal_cells, move_count=0):
 def android_match_menu(move_count=0):
     root = ET.Element("hierarchy")
     dialog = ET.SubElement(root, "node", {"content-desc": "Match menu", "bounds": "[54,180][1026,2100]"})
-    ET.SubElement(dialog, "node", {"text": f"{move_count} moves · 2 players", "bounds": "[100,470][980,520]"})
+    ET.SubElement(dialog, "node", {"text": f"{smoke.move_count_label(move_count)} · 2 players", "bounds": "[100,470][980,520]"})
     ET.SubElement(dialog, "node", {"content-desc": "Close dialog", "clickable": "true", "bounds": "[880,200][1000,320]"})
     return root
 
