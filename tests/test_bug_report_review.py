@@ -677,7 +677,9 @@ def test_existing_generic_question_can_acquire_a_fresh_student_harm_gate(state_d
     config["student_user_ids"] = [OTHER_ID]
     review.save_json(state_dir / "config.json", config)
     report.update(score=0, score_rationale="This change would remove a working flow for other players.")
-    assert review.with_review_policy(config, report, review.authorizations(state_dir, config))["_review_policy"]["authorization_required"] is False
+    policy = review.with_review_policy(config, report, review.authorizations(state_dir, config))["_review_policy"]
+    assert policy["preauthorized"] and policy["authorization_required"]
+    assert policy["authorization_pending"] and not policy["student_experience_concern"]
     review.request_authorization(state_dir, report["id"], summary_file=summary, student_experience_concern=True)
     state = review.authorizations(state_dir, config)
     assert state["pending"]["report_id"] == report["id"]
