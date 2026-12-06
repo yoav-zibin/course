@@ -190,7 +190,8 @@ test('another tab refresh retires its selected board and cached row without requ
   try{
     await f.repository.mutate('alice',data=>{data.local[id].game_id='bundled-tictactoe';});
     await f.store.actions.refresh();
-    const remote:Match={...f.match,cloud_revision:1,single_player_state:f.match};f.showCloud(remote);
+    const snapshot={...f.match,game_id:'bundled-tictactoe'};
+    f.showCloud({...snapshot,cloud_revision:1,single_player_state:snapshot});
     const other=new PortalStore(async()=>({}));await other.bootstrap(base);await other.actions.selectMatch(id);
     assert.ok(other.getSnapshot().myMatches.some(match=>match.id===id));
     const bob=await f.repository.read('bob');await f.store.actions.removeSavedMatch(id,f.expected());
