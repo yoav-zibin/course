@@ -1,11 +1,21 @@
 # Course leaderboard
 
-Open `/admin#students` for the course leaderboard. The top table shows the
-instructor and all 12 students, ranked by their total bug report score from
-highest to lowest, with alphabetical name order for ties. It shows each person's
-total score, number of bug reports and average score. All 13 course members stay
-in this table independently of the search and sort controls for the detailed
-table below.
+Open `/admin#students` for the course leaderboard. The invitation table ranks
+the instructor and all 12 students by invitee-days, highest first. A verified
+sign-in or authenticated session request counts once per invited player per New
+York calendar day. The adjacent column counts those same players once across
+the entire tracking period. One invitee active on seven days contributes seven
+invitee-days and one distinct active invitee. Ties are ordered by distinct
+active invitees and then by name.
+
+Daily tracking starts with deployment of this leaderboard. Both columns include
+direct and indirect invitees, starting on the day the full invitation chain
+exists. The existing multiplayer invitation rules below determine that chain.
+
+The bug report table ranks the same 13 course members by total bug report
+score, highest first, with alphabetical name order for ties. It shows each
+person's total score, number of bug reports and average score. Both summary
+tables retain all 13 rows when the detailed table is searched or sorted.
 
 The detailed leaderboard remains one wide, horizontally scrollable table on
 desktop and mobile, with one row per course member. Headers
