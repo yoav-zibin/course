@@ -188,7 +188,7 @@ var gameUI = {
       else if (canDraw) hint = legal.length ? T("place_or_stack_hint") : T("tap_stack_draw");
       else hint = legal.length ? T("place_hint") : T("need_draw");
     } else if (current !== null) hint = T(me == null ? "spectating" : "hint_wait");
-    if (hint) label("hint", hint, 14, 155, hint.length > 38 ? 16 : 20, "#ffffff");
+    if (hint) label("hint", hint, 14, 166, hint.length > 38 ? 16 : 20, "#ffffff");
 
     if (!over && myId !== null && pattern >= 0) {
       const tileLabel = T(useDrawn ? "drawn_tile" : "held_label");
