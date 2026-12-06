@@ -439,10 +439,10 @@ test('a full legacy browser cache is evicted automatically while durable saves a
   expect(preserved.legacy.responses['/old-unused-download']).toBeUndefined();
   expect(preserved.saved.responses['/old-unused-download']).toBeUndefined();
   expect(preserved.legacy.queues.pending[0].requestId).toBe('preserved-legacy-request');
-  expect(preserved.saved.queues).toEqual(preserved.legacy.queues);
-  expect(preserved.saved.archives).toEqual([{source:'original recovery'}]);
+  expect(preserved.saved.queues).toEqual({});
+  expect(preserved.saved.archives).toEqual([]);
   expect(preserved.legacy.unknownRecovery).toEqual({keep:true});
-  expect(preserved.saved.responses['/games/preserved/versions/7'].server_code).toBe('exact saved rules');
+  expect(preserved.saved.responses['/games/preserved/versions/7']).toBeUndefined();
   expect(preserved.credentials).toBe('[]');expect(preserved.selection).toBe('visitor');expect(preserved.other).toBe('protected other account bytes');
   const owner=await createUser(request,'Player 1');await loginAs(page,owner);await page.reload();await expect(page.getByTestId('header-account')).toHaveAccessibleName('Account menu');await expect(page.getByRole('heading',{name:created.name,exact:true})).toBeVisible();
   await page.evaluate(async()=>{if('serviceWorker'in navigator)await navigator.serviceWorker.ready;});await context.setOffline(true);

@@ -88,7 +88,7 @@ test('deleting a synced local match the server has lost purges the device copy i
     assert.ok(f.calls.includes('DELETE /matches/gone-local'));
     const after=await f.repository.read('alice');
     assert.equal(after.local['gone-local'],undefined);
-    assert.ok(after.archivedMatches.some(entry=>entry.id==='gone-local'),'the purge keeps the same recovery archive as a completed delete');
+    assert.deepEqual(after.archivedMatches.find(entry=>entry.id==='gone-local'),{id:'gone-local'});
     assert.equal(f.store.getSnapshot().localMatches.some(match=>match.id==='gone-local'),false);
     assert.equal(f.store.getSnapshot().myMatches.some(match=>match.id==='gone-local'),false);
   }finally{f.restore();}

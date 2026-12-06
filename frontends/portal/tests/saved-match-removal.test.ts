@@ -50,7 +50,7 @@ async function fixture(payload='') {
     showCloud:(match:Match)=>{remote=match;},onSync:(response:(body:any)=>Promise<Response>)=>{syncResponse=response;},restore(){globalThis.fetch=previousFetch;if(previousStorage)Object.defineProperty(globalThis,'localStorage',previousStorage);else delete(globalThis as any).localStorage;}};
 }
 
-test('a never-uploaded old save can be removed without a server request, retaining its complete recovery branch',async()=>{
+test('a never-uploaded old save can be removed without a server request, retaining only a hide marker',async()=>{
   const f=await fixture();
   try{
     const before=await f.repository.read('alice'),other=await f.repository.read('bob');
@@ -58,12 +58,11 @@ test('a never-uploaded old save can be removed without a server request, retaini
     await assert.rejects(f.store.actions.resolveConflict(id),/match not found/);
     await f.store.actions.removeSavedMatch(id,f.expected());
     const after=await f.repository.read('alice'),archive=after.archives[0];
-    assert.equal(archive.kind,REMOVED_SAVED_MATCH);assert.deepEqual(archive.match,before.local[id]);
-    assert.deepEqual(archive.moves,before.queues[id]);assert.deepEqual(archive.conflict,before.conflicts[id]);
+    assert.deepEqual(archive,{kind:REMOVED_SAVED_MATCH,id});
     assert.equal(after.local[id],undefined);assert.equal(after.queues[id],undefined);assert.equal(after.conflicts[id],undefined);
     assert.deepEqual(after.local['keep-me'],before.local['keep-me']);assert.deepEqual(after.conflicts['keep-me'],before.conflicts['keep-me']);
     assert.deepEqual(await f.repository.read('bob'),other);
-    assert.equal(f.store.getSnapshot().pending,1);assert.equal(f.store.getSnapshot().archived.length,1);
+    assert.equal(f.store.getSnapshot().pending,1);
     assert.deepEqual(f.calls.filter(call=>/^(POST|DELETE) \/matches/.test(call)),[]);
   }finally{f.restore();}
 });
@@ -87,7 +86,7 @@ test('removing a listed save preserves an unrelated selected board and retires o
     assert.equal(await f.store.actions.removeSavedMatch(id,f.expected()),false);
     const after=await f.repository.read('alice');assert.equal(after.selectedId,'keep-me');
     assert.deepEqual(f.store.getSnapshot().selectedMatch,selected);assert.equal(after.creations?.[id],undefined);
-    assert.deepEqual(after.archives[0].creation,creation);assert.equal(f.store.getSnapshot().pending,1);
+    assert.deepEqual(after.archives[0],{kind:REMOVED_SAVED_MATCH,id});assert.equal(f.store.getSnapshot().pending,1);
   }finally{f.restore();}
 });
 
@@ -108,12 +107,12 @@ test('a failed durable archive write preserves the original pending save and ret
   }finally{f.restore();}
 });
 
-test('a removal archive survives archive trimming and quota pressure while legacy credentials are redacted',async()=>{
+test('a small hide marker survives quota pressure without retaining the board or credentials',async()=>{
   const f=await fixture('durable-pending-history'.repeat(60000));
   try{
     await f.repository.mutate('alice',data=>{(data.local[id] as any).oldCredentials={password:'legacy-credential-never-export'};});
     await f.store.actions.refresh();await f.store.actions.removeSavedMatch(id,f.expected());
-    const original=await f.repository.read('alice');assert.ok(JSON.stringify(original.archives[0]).length>1_000_000);
+    const original=await f.repository.read('alice');assert.deepEqual(original.archives,[{kind:REMOVED_SAVED_MATCH,id}]);
     assert.doesNotMatch(JSON.stringify(original.archives),/legacy-credential-never-export/);
     const originalBytes=Buffer.byteLength(JSON.stringify(original));f.setQuota(originalBytes+100000);
     await f.repository.mutate('alice',data=>{data.responses['/recoverable-download']={payload:'x'.repeat(400000)};});
@@ -141,7 +140,7 @@ test('a delayed acknowledgement and later cloud downloads cannot resurrect a rem
     release();await syncing;assert.equal(posts,1);
     await f.repository.cache('alice',`/matches/${id}`,remote);await f.store.actions.refresh();
     const after=await f.repository.read('alice');assert.equal(after.local[id],undefined);assert.equal(after.conflicts[id],undefined);
-    assert.equal(after.archives[0].match.cloud_inflight.snapshot.id,id);assert.equal(after.archives[0].kind,REMOVED_SAVED_MATCH);
+    assert.deepEqual(after.archives[0],{kind:REMOVED_SAVED_MATCH,id});
     assert.equal(f.store.getSnapshot().myMatches.some(match=>match.id===id),false);
     const restarted=new PortalStore(async()=>({}));await restarted.bootstrap(base);
     assert.equal(restarted.getSnapshot().localMatches.some(match=>match.id===id),false);assert.equal(restarted.getSnapshot().myMatches.some(match=>match.id===id),false);
@@ -166,13 +165,13 @@ test('old links and a stale saved selection cannot reopen a removed cloud copy a
     await f.repository.mutate('alice',data=>{data.local['keep-me'].game_id='bundled-tictactoe';});
     await f.store.actions.selectMatch('keep-me');
     await f.store.actions.removeSavedMatch(id,f.expected());
-    const archive=copy((await f.repository.read('alice')).archives),snapshot=archive[0].match;
+    const archive=copy((await f.repository.read('alice')).archives),snapshot=f.match;
     // MatchOut keeps portable localMode inside single_player_state, never as
     // an outer field. Without the guard this can look like an online board.
     const remote:Match={...Object.fromEntries(['id','game_id','game_version','owner_user_id','match_kind','players','status','state','turn_of_player_indices','move_count','created_at'].map(key=>[key,snapshot[key]])),
       cloud_revision:1,single_player_state:snapshot} as Match;
     f.showCloud(remote);const before=f.calls.length;
-    await assert.rejects(f.store.actions.selectMatch(id),/saved copy was removed.*recovery data/);
+    await assert.rejects(f.store.actions.selectMatch(id),/saved copy was removed/);
     assert.equal(f.store.getSnapshot().selectedMatch?.id,'keep-me');
     assert.equal(f.calls.slice(before).some(call=>call===`GET /matches/${id}`),false);
     await f.repository.mutate('alice',data=>{data.selectedId=id;data.responses[`/matches/${id}`]=remote;data.responses['/matches']=[remote];});
@@ -181,7 +180,7 @@ test('old links and a stale saved selection cannot reopen a removed cloud copy a
     await restarted.bootstrap(base);
     assert.ok(seen.length>0);assert.ok(seen.every(state=>!state.retiredRow&&!state.retiredBoard),'no stale retired row or board flashes during any bootstrap state');
     assert.equal(restarted.getSnapshot().selectedMatch,null);
-    await assert.rejects(restarted.actions.selectMatch(id),/saved copy was removed.*recovery data/);
+    await assert.rejects(restarted.actions.selectMatch(id),/saved copy was removed/);
     const after=await f.repository.read('alice');assert.equal(after.local[id],undefined);assert.deepEqual(after.archives,archive);
   }finally{f.restore();}
 });
@@ -223,7 +222,7 @@ test('selection waiting for the repository lock cannot reactivate a copy another
     await f.repository.mutate('alice',data=>{data.local[id].game_id=data.local['keep-me'].game_id='bundled-tictactoe';});
     await f.store.actions.refresh();const other=new PortalStore(async()=>({}));await other.bootstrap(base);await other.actions.selectMatch('keep-me');
     AccountRepository.prototype.mutate=async function<T>(owner:string,update:any):Promise<T>{if(owner==='alice'&&hold){hold=false;entered();await gate;}return original.call(this,owner,update) as Promise<T>;};
-    hold=true;const selecting=assert.rejects(other.actions.selectMatch(id),/saved copy was removed.*recovery data/);await started;
+    hold=true;const selecting=assert.rejects(other.actions.selectMatch(id),/saved copy was removed/);await started;
     await f.store.actions.removeSavedMatch(id,f.expected());const archive=copy((await f.repository.read('alice')).archives);release();await selecting;
     assert.equal(other.getSnapshot().selectedMatch?.id,'keep-me');assert.equal((await f.repository.read('alice')).local[id],undefined);
     assert.deepEqual((await f.repository.read('alice')).archives,archive);

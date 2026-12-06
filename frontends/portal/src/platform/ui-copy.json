@@ -1970,42 +1970,6 @@
     "hi": "कंप्यूटर के साथ खेलें",
     "ar": "العب ضد الحواسيب"
   },
-  "Preserved previous app data": {
-    "es": "Datos conservados de la aplicación anterior",
-    "fr": "Données conservées de l’ancienne application",
-    "de": "Erhaltene Daten der früheren App",
-    "pt": "Dados preservados do aplicativo anterior",
-    "zh": "保留的旧版应用数据",
-    "hi": "पिछले ऐप का सुरक्षित रखा डेटा",
-    "ar": "بيانات التطبيق السابق المحفوظة"
-  },
-  "Saved games and pending branches from the previous app are preserved for review. Retired HTML moves cannot be submitted to current online matches.": {
-    "es": "Las partidas y ramas pendientes de la aplicación anterior se conservan para revisarlas. Las jugadas HTML antiguas no pueden enviarse a las partidas en línea actuales.",
-    "fr": "Les parties et branches en attente de l’ancienne application sont conservées pour examen. Les anciens coups HTML ne peuvent pas être envoyés aux parties en ligne actuelles.",
-    "de": "Gespeicherte Partien und ausstehende Spielstände der früheren App bleiben zur Prüfung erhalten. Alte HTML-Züge können nicht an aktuelle Onlinepartien gesendet werden.",
-    "pt": "Partidas e ações pendentes do aplicativo anterior ficam preservadas para revisão. Jogadas HTML antigas não podem ser enviadas às partidas online atuais.",
-    "zh": "旧版应用保存的对局和待同步分支均已保留，供查看恢复。旧版 HTML 游戏的走法不能提交到当前在线对局。",
-    "hi": "पिछले ऐप के सहेजे मैच और लंबित शाखाएँ समीक्षा के लिए सुरक्षित हैं। पुराने HTML खेलों की चालें मौजूदा ऑनलाइन मैचों में नहीं भेजी जा सकतीं।",
-    "ar": "تُحفظ مباريات التطبيق السابق والفروع المعلقة للمراجعة. لا يمكن إرسال نقلات ألعاب HTML القديمة إلى المباريات الحالية عبر الإنترنت."
-  },
-  "saved records": {
-    "es": "registros guardados",
-    "fr": "enregistrements sauvegardés",
-    "de": "gespeicherte Datensätze",
-    "pt": "registros salvos",
-    "zh": "条保存记录",
-    "hi": "सहेजे गए रिकॉर्ड",
-    "ar": "سجلات محفوظة"
-  },
-  "Copy preserved data": {
-    "es": "Copiar datos conservados",
-    "fr": "Copier les données conservées",
-    "de": "Erhaltene Daten kopieren",
-    "pt": "Copiar dados preservados",
-    "zh": "复制保留的数据",
-    "hi": "सुरक्षित रखा डेटा कॉपी करें",
-    "ar": "نسخ البيانات المحفوظة"
-  },
   "Invite links let friends join a match.": {
     "es": "Los enlaces de invitación permiten a tus amigos unirse a una partida.",
     "fr": "Les liens d’invitation permettent à vos amis de rejoindre une partie.",
@@ -2727,19 +2691,49 @@
     "ar": "إرسال البلاغ"
   },
   "{name} opens the rematch.": {
-    "es": "{name} empieza la revancha.", "fr": "{name} ouvre la revanche.", "de": "{name} eröffnet das Rückspiel.", "pt": "{name} começa a revanche.", "zh": "{name} 先手开始重赛。", "hi": "{name} रीमैच शुरू करते हैं।", "ar": "{name} يبدأ مباراة الإعادة."
+    "es": "{name} empieza la revancha.",
+    "fr": "{name} ouvre la revanche.",
+    "de": "{name} eröffnet das Rückspiel.",
+    "pt": "{name} começa a revanche.",
+    "zh": "{name} 先手开始重赛。",
+    "hi": "{name} रीमैच शुरू करते हैं।",
+    "ar": "{name} يبدأ مباراة الإعادة."
   },
   "Go to start": {
-    "es": "Ir al inicio", "fr": "Aller au début", "de": "Zum Anfang", "pt": "Ir ao início", "zh": "跳到开始", "hi": "शुरुआत पर जाएँ", "ar": "الانتقال إلى البداية"
+    "es": "Ir al inicio",
+    "fr": "Aller au début",
+    "de": "Zum Anfang",
+    "pt": "Ir ao início",
+    "zh": "跳到开始",
+    "hi": "शुरुआत पर जाएँ",
+    "ar": "الانتقال إلى البداية"
   },
   "Go to end": {
-    "es": "Ir al final", "fr": "Aller à la fin", "de": "Zum Ende", "pt": "Ir ao fim", "zh": "跳到最后", "hi": "अंत पर जाएँ", "ar": "الانتقال إلى النهاية"
+    "es": "Ir al final",
+    "fr": "Aller à la fin",
+    "de": "Zum Ende",
+    "pt": "Ir ao fim",
+    "zh": "跳到最后",
+    "hi": "अंत पर जाएँ",
+    "ar": "الانتقال إلى النهاية"
   },
   "Previous move": {
-    "es": "Jugada anterior", "fr": "Coup précédent", "de": "Vorheriger Zug", "pt": "Jogada anterior", "zh": "上一步", "hi": "पिछली चाल", "ar": "الحركة السابقة"
+    "es": "Jugada anterior",
+    "fr": "Coup précédent",
+    "de": "Vorheriger Zug",
+    "pt": "Jogada anterior",
+    "zh": "上一步",
+    "hi": "पिछली चाल",
+    "ar": "الحركة السابقة"
   },
   "Next move": {
-    "es": "Siguiente jugada", "fr": "Coup suivant", "de": "Nächster Zug", "pt": "Próxima jogada", "zh": "下一步", "hi": "अगली चाल", "ar": "الحركة التالية"
+    "es": "Siguiente jugada",
+    "fr": "Coup suivant",
+    "de": "Nächster Zug",
+    "pt": "Próxima jogada",
+    "zh": "下一步",
+    "hi": "अगली चाल",
+    "ar": "الحركة التالية"
   },
   "Match menu": {
     "es": "Menú de la partida",
@@ -3965,15 +3959,6 @@
     "hi": "यह सहेजी गई प्रति हटाएँ?",
     "ar": "هل تريد إزالة هذه النسخة المحفوظة؟"
   },
-  "This stops syncing this copy and removes it from this device's match list. A recovery copy is kept in Preserved previous app data. Any cloud match stays unchanged.": {
-    "es": "Esto detiene la sincronización de esta copia y la quita de la lista de partidas de este dispositivo. Se conserva una copia de recuperación en Datos conservados de la aplicación anterior. Las partidas en la nube no cambian.",
-    "fr": "Cette action arrête la synchronisation de cette copie et la retire de la liste des parties de cet appareil. Une copie de récupération est conservée dans Données conservées de l’ancienne application. Les parties dans le cloud restent inchangées.",
-    "de": "Die Synchronisierung dieser Kopie wird beendet und sie wird aus der Spielliste dieses Geräts entfernt. Eine Wiederherstellungskopie bleibt unter „Erhaltene Daten der früheren App“ gespeichert. Spiele in der Cloud bleiben unverändert.",
-    "pt": "Isso interrompe a sincronização desta cópia e a remove da lista de partidas deste dispositivo. Uma cópia de recuperação fica em Dados preservados do aplicativo anterior. As partidas na nuvem permanecem inalteradas.",
-    "zh": "这会停止同步此副本，并将其从此设备的对局列表中移除。恢复副本会保存在“保留的旧版应用数据”中。云端对局保持不变。",
-    "hi": "इससे इस प्रति का सिंक रुक जाएगा और यह इस डिवाइस की मैच सूची से हट जाएगी। पुनर्प्राप्ति के लिए एक प्रति “पिछले ऐप का सुरक्षित रखा डेटा” में रखी जाएगी। क्लाउड पर मौजूद मैच में कोई बदलाव नहीं होगा।",
-    "ar": "سيؤدي هذا إلى إيقاف مزامنة هذه النسخة وإزالتها من قائمة المباريات على هذا الجهاز. تُحفظ نسخة للاستعادة في «بيانات التطبيق السابق المحفوظة». تبقى أي مباراة في السحابة دون تغيير."
-  },
   "Remove saved copy": {
     "es": "Quitar copia guardada",
     "fr": "Retirer la copie sauvegardée",
@@ -3982,24 +3967,6 @@
     "zh": "移除存档副本",
     "hi": "सहेजी गई प्रति हटाएँ",
     "ar": "إزالة النسخة المحفوظة"
-  },
-  "Saved games and pending branches are kept here for recovery. Copy them before clearing app data. Retired HTML moves cannot be submitted to current online matches.": {
-    "es": "Las partidas guardadas y las ramas pendientes se conservan aquí para su recuperación. Cópialas antes de borrar los datos de la aplicación. Los movimientos del antiguo sistema HTML no se pueden enviar a las partidas en línea actuales.",
-    "fr": "Les parties sauvegardées et les branches en attente sont conservées ici pour récupération. Copiez-les avant d’effacer les données de l’application. Les coups de l’ancien système HTML ne peuvent pas être envoyés aux parties en ligne actuelles.",
-    "de": "Gespeicherte Spiele und ausstehende Spielstände bleiben hier zur Wiederherstellung erhalten. Kopiere sie, bevor du die App-Daten löschst. Züge aus dem früheren HTML-System können nicht an aktuelle Online-Spiele gesendet werden.",
-    "pt": "As partidas salvas e as ramificações pendentes ficam aqui para recuperação. Copie-as antes de limpar os dados do aplicativo. Jogadas do antigo sistema HTML não podem ser enviadas às partidas online atuais.",
-    "zh": "已保存的游戏和待处理分支会保存在此处以便恢复。清除应用数据前请先复制。旧版 HTML 系统的操作无法提交到当前在线对局。",
-    "hi": "सहेजे गए गेम और लंबित शाखाएँ पुनर्प्राप्ति के लिए यहाँ रखी जाती हैं। ऐप का डेटा मिटाने से पहले इन्हें कॉपी कर लें। पुराने HTML सिस्टम की चालें वर्तमान ऑनलाइन मैचों में नहीं भेजी जा सकतीं।",
-    "ar": "تُحفظ الألعاب المحفوظة والفروع المعلّقة هنا للاستعادة. انسخها قبل مسح بيانات التطبيق. لا يمكن إرسال حركات نظام HTML القديم إلى المباريات الحالية عبر الإنترنت."
-  },
-  "This saved copy was removed from this device. Its recovery data is available in Preserved previous app data.": {
-    "es": "Esta copia guardada se quitó de este dispositivo. Sus datos de recuperación están disponibles en Datos conservados de la aplicación anterior.",
-    "fr": "Cette copie sauvegardée a été retirée de cet appareil. Ses données de récupération sont disponibles dans Données conservées de l’ancienne application.",
-    "de": "Diese gespeicherte Kopie wurde von diesem Gerät entfernt. Ihre Wiederherstellungsdaten findest du unter „Erhaltene Daten der früheren App“.",
-    "pt": "Esta cópia salva foi removida deste dispositivo. Os dados de recuperação estão disponíveis em Dados preservados do aplicativo anterior.",
-    "zh": "此存档副本已从此设备移除。可在“保留的旧版应用数据”中找到其恢复数据。",
-    "hi": "यह सहेजी गई प्रति इस डिवाइस से हटा दी गई है। इसकी पुनर्प्राप्ति का डेटा “पिछले ऐप का सुरक्षित रखा डेटा” में उपलब्ध है।",
-    "ar": "أُزيلت هذه النسخة المحفوظة من هذا الجهاز. تتوفر بيانات استعادتها في «بيانات التطبيق السابق المحفوظة»."
   },
   "Last updated: November 22, 2026.": {
     "zh": "最后更新：2026年11月22日。",
@@ -4117,5 +4084,23 @@
     "zh": "你的席位将开放给其他玩家。",
     "hi": "आपकी जगह किसी और खिलाड़ी के लिए उपलब्ध हो जाएगी।",
     "ar": "سيصبح مقعدك متاحًا للاعب آخر."
+  },
+  "This stops syncing this copy and removes it from this device's match list. Any cloud match stays unchanged.": {
+    "es": "Esto detiene la sincronización de esta copia y la quita de la lista de partidas de este dispositivo. Las partidas en la nube no cambian.",
+    "fr": "Cette action arrête la synchronisation de cette copie et la retire de la liste des parties de cet appareil. Les parties dans le cloud restent inchangées.",
+    "de": "Die Synchronisierung dieser Kopie wird beendet und sie wird aus der Spielliste dieses Geräts entfernt. Spiele in der Cloud bleiben unverändert.",
+    "pt": "Isso interrompe a sincronização desta cópia e a remove da lista de partidas deste dispositivo. As partidas na nuvem permanecem inalteradas.",
+    "zh": "这会停止同步此副本，并将其从此设备的对局列表中移除。云端对局保持不变。",
+    "hi": "इससे इस प्रति का सिंक रुक जाएगा और यह इस डिवाइस की मैच सूची से हट जाएगी। क्लाउड पर मौजूद मैच में कोई बदलाव नहीं होगा।",
+    "ar": "سيؤدي هذا إلى إيقاف مزامنة هذه النسخة وإزالتها من قائمة المباريات على هذا الجهاز. تبقى أي مباراة في السحابة دون تغيير."
+  },
+  "This saved copy was removed from this device.": {
+    "es": "Esta copia guardada se quitó de este dispositivo.",
+    "fr": "Cette copie sauvegardée a été retirée de cet appareil.",
+    "de": "Diese gespeicherte Kopie wurde von diesem Gerät entfernt.",
+    "pt": "Esta cópia salva foi removida deste dispositivo.",
+    "zh": "此存档副本已从此设备移除。",
+    "hi": "यह सहेजी गई प्रति इस डिवाइस से हटा दी गई है।",
+    "ar": "أُزيلت هذه النسخة المحفوظة من هذا الجهاز."
   }
 }

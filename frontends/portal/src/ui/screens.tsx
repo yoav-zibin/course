@@ -3,7 +3,6 @@ import {ApiError} from '../core/api';
 import {copyText,playerText} from '../platform/i18n';
 import React, {createContext, useCallback, useContext, useEffect, useRef, useState} from 'react';
 import {FlatList, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions} from 'react-native';
-import * as Clipboard from 'expo-clipboard';
 import {categoryKey, CAROUSEL_PAGE_SIZE} from '../core';
 import type {Game, GameCarousel, Match} from '../core/types';
 import {Button, Card, Choices, Copy, Dialog, Empty, Field, LoadingSpinner, Notice, Row, Title, colors, usePendingAction} from './components';
@@ -311,10 +310,6 @@ function LocalMatchCarousels() {
   return <>{groups.map(group=>{const matches=saved.filter(match=>matchKind(match)===group.kind);return matches.length?<View key={group.id} testID={group.id} style={{gap:12}}><Row><Title small>{group.title}</Title>{selection?.selecting&&<Button secondary compact onPress={()=>selection.selectMany(matches.filter(match=>matchBulkEligible(match,true,bulkIdentity(true,{accountId:p.account?.id}))).map(match=>match.id))}>{copyText('Select all')}</Button>}</Row><MatchCarousel matches={matches} local testID={`${group.id}-carousel`}/></View>:null;})}</>;
 }
 
-function PreservedAppData() {
-  const {p,run}=useApp();
-  return p.archived.length>0?<Card><Title small>{copyText('Preserved previous app data')}</Title><Copy muted>{copyText('Saved games and pending branches are kept here for recovery. Copy them before clearing app data. Retired HTML moves cannot be submitted to current online matches.')}</Copy><Copy small>{p.archived.length} {copyText('saved records')}</Copy><Button secondary onPress={()=>run(async()=>{await Clipboard.setStringAsync(JSON.stringify(p.archived,null,2));})}>{copyText('Copy preserved data')}</Button></Card>:null;
-}
 
 export function Matches() {
   const {p,run,openAccount}=useApp(),t=useText();
@@ -356,7 +351,6 @@ export function Matches() {
     {multiplayer.length>0?groups.map(group=><View key={group.id} style={{gap:12}}><Row><Title small>{group.title} · {group.matches.length}</Title>{selecting&&<Button secondary compact onPress={()=>selectMany(group.matches.filter(match=>matchBulkEligible(match,false,cloudIdentity)).map(match=>match.id))}>{copyText('Select all')}</Button>}</Row>{group.matches.length?<MatchCarousel matches={group.matches} testID={`multiplayer-${group.id}-carousel`}/>:<Empty>{copyText("No matches here yet.")}</Empty>}</View>)
       :p.account?<Empty>{copyText("No multiplayer matches yet.")}</Empty>:null}
     {p.cursors.myMatches&&<Button secondary onPress={()=>run(()=>p.actions.loadMore('myMatches'))}>{copyText("Load more matches")}</Button>}
-    <PreservedAppData/>
     <Dialog visible={!!bulkConfirm} title={copyText('Delete matches?')} onClose={()=>setBulkConfirm(null)}>
       {bulkConfirm&&counts&&<>
         <Copy>{copyText('Delete {v0} matches? This cannot be undone.',{v0:bulkConfirm.length})}</Copy>
@@ -377,7 +371,6 @@ export function LocalMatches() {
   const localOnly=useRef(readLocalUiTest()).current;
   const start=async(computers:number)=>{if(!p.account&&!localOnly){openAccount();return;}const match=await p.actions.startPractice('bundled-tictactoe',{humans:2-computers,computers,humanSeat:computers?Math.floor(Math.random()*2):0});showSelectedMatch(match.id);};
   return <><Title>{copyText('Single-player matches')}</Title><Copy muted>{copyText('Your private computer and pass-and-play matches save locally first and sync to the cloud. Download a game once, then keep playing offline.')}</Copy><LocalMatchCarousels/><Card><Title small>{copyText("Tic-tac-toe")}</Title><Copy muted>{copyText("A bundled game, ready to play offline on a fresh installation.")}</Copy><Row><Button onPress={()=>run(()=>start(0))}>{copyText("Pass and play")}</Button><Button secondary onPress={()=>run(()=>start(1))}>{copyText("Practice with a computer")}</Button></Row></Card>{!singlePlayerMatches(p.myMatches,p.localMatches).length&&<Empty>{copyText('No single-player matches yet. Choose a game to get started.')}</Empty>}
-    <PreservedAppData/>
   </>;
 }
 

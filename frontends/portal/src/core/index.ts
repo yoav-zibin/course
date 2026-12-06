@@ -20,7 +20,7 @@ import { syncAccount } from './sync';
 import {RetryableSyncCompatibilityError} from './sync-compatibility';
 import {hiddenMatchIds, hydrateSinglePlayer, localRevision, needsCloudSave, REMOVED_SAVED_MATCH, removedSavedMatch, savedMatchBranch, singlePlayerKind} from './single-player';
 import {handsTurnToOpponent, pendingNotifications} from './notifications';
-import {redactedArchive} from './redaction';
+import {cachedMatchIds, cachedMatchId, reconcileMatchCache, removeCachedMatches} from './match-cache';
 import * as storage from '../platform/storage';
 import { loadAccounts, saveAccounts, loadCurrentAccount, saveCurrentAccount } from '../platform/credentials';
 import { isOnline, watchConnectivity } from '../platform/connectivity';
@@ -34,7 +34,7 @@ import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCa
 export * from './types';
 export { t } from '../platform/i18n';
 
-const initial = (): PortalState => ({ sendingMoveIds: [], creatingMatchIds: [], matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, archived: [], network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
+const initial = (): PortalState => ({ sendingMoveIds: [], creatingMatchIds: [], matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
 const listPaths: Record<ListKind, string> = { games: '/games', myMatches: '/matches', savedGames: '/users/me/saved-games' };
 const legacyCarouselPaths = {
   popularGames: '/games/popular',
@@ -88,7 +88,7 @@ function readLocalTurnFeedback(input: unknown): LocalTurnFeedback | null {
   return null;
 }
 class RemovedSavedMatchError extends Error {
-  constructor(){super(copyText('This saved copy was removed from this device. Its recovery data is available in Preserved previous app data.'));}
+  constructor(){super(copyText('This saved copy was removed from this device.'));}
 }
 
 class MatchNoLongerExistsError extends Error {
@@ -238,7 +238,7 @@ export class PortalStore {
     }
     this.patch({matchGames:this.downloadedGameNames(),profiles:{...profiles,...this.state.profiles},
       ...(this.state.storageError===this.turnSaveError&&!this.repository.deviceTurns(this.identity())?.hasPending?{storageError:null}:{}),
-      ...(ownProfile && !this.state.profile && !this.state.deletionUpdating ? {profile: ownProfile, account: {...this.state.account!, canonical_user_id: ownProfile.id}} : {}), ...(retired ? {history:null,replayIndex:null} : {}), localMatches: Object.values(data.local).map(match => this.decorate(match) as LocalMatch), conflicts: {...Object.fromEntries(this.unknownOnlineMoves),...data.conflicts}, archived: [...data.archivedMatches, ...data.archives], pending: Object.values(data.queues).reduce((n, q) => n + q.length, 0) + Object.values(data.local).filter(needsCloudSave).length + Object.keys(data.creations || {}).length, selectedMatch: this.decorate(next), myMatches: this.state.myMatches.filter(match=>!hidden.has(match.id)).map(m => this.decorate(data.responses[`/matches/${m.id}`] || m)!) });
+      ...(ownProfile && !this.state.profile && !this.state.deletionUpdating ? {profile: ownProfile, account: {...this.state.account!, canonical_user_id: ownProfile.id}} : {}), ...(retired ? {history:null,replayIndex:null} : {}), localMatches: Object.values(data.local).map(match => this.decorate(match) as LocalMatch), conflicts: {...Object.fromEntries(this.unknownOnlineMoves),...data.conflicts}, pending: Object.values(data.queues).reduce((n, q) => n + q.length, 0) + Object.values(data.local).filter(needsCloudSave).length + Object.keys(data.creations || {}).length, selectedMatch: this.decorate(next), myMatches: this.state.myMatches.filter(match=>!hidden.has(match.id)).map(m => this.decorate(data.responses[`/matches/${m.id}`] || m)!) });
   }
   private mergeVolatile(data: AccountData) {
     const pending=this.volatileResponses.get(this.identity());if(!pending)return;
@@ -492,6 +492,9 @@ export class PortalStore {
     this.offlineDownloadPromise = pending;
   }
   private async downloadOwnMatches(guard: () => void) {
+    const candidates = cachedMatchIds(this.data);
+    const selectedAtStart = this.state.selectedMatch?.id;
+    const ownSelection = this.state.myMatches.some(row => row.id === selectedAtStart) || !!this.data.local[selectedAtStart || ''];
     const all = new Map<string,Match>();
     let failed = false;
     const statuses = this.paginated ? ['ongoing','waiting_for_players','over'] : ['all'];
@@ -523,7 +526,7 @@ export class PortalStore {
         const items = this.paginated ? result.items : result;
         if (!Array.isArray(items)) throw new Error('Invalid match list');
         for (const match of items) {
-          if (typeof match?.id !== 'string' || typeof match.game_id !== 'string' || !Number.isSafeInteger(match.game_version) || !Array.isArray(match.players)) continue;
+          if (typeof match?.id !== 'string' || typeof match.game_id !== 'string' || !Number.isSafeInteger(match.game_version) || !Array.isArray(match.players)) throw new Error('Invalid match list entry');
           all.set(match.id,match);matches.push(match);
         }
         await this.saveMatchIndex([...all.values()]);guard();
@@ -549,6 +552,42 @@ export class PortalStore {
         } catch {guard();failed=true;}
       }
     }
+    const server = new Set(all.keys());
+    // A lobby can move from waiting to ongoing between status queries.
+    // Confirm missing candidates against an unfiltered membership listing.
+    if (this.paginated && [...candidates].some(id => !server.has(id))) {
+      const seen = new Set<string>();
+      let cursor: string | null = null;
+      do {
+        const query = new URLSearchParams({limit:'100'});
+        if (cursor) query.set('cursor',cursor);
+        const page = await this.request('GET',`/v2/matches?${query}`);guard();
+        if (!Array.isArray(page?.items) || page.next_cursor != null && typeof page.next_cursor !== 'string')
+          throw new Error('Invalid match page');
+        for (const row of page.items) {
+          if (typeof row?.id !== 'string') throw new Error('Invalid match list entry');
+          server.add(row.id);
+          if (!all.has(row.id)) all.set(row.id,row);
+        }
+        cursor = page.next_cursor || null;
+        if (cursor && seen.has(cursor)) throw new Error('Repeated match cursor');
+        if (cursor) seen.add(cursor);
+      } while (cursor);
+    }
+    const owner = this.identity();
+    const removed = await this.repository.mutate(owner, data => {
+      guard();
+      return reconcileMatchCache(data,candidates,server);
+    });
+    guard();
+    const volatile = this.volatileResponses.get(owner);
+    if (volatile) for (const path of volatile.keys()) {
+      const id = cachedMatchId(path);
+      if (id && removed.has(id) || /^\/(?:v2\/)?matches(?:\?|$)/.test(path)) volatile.delete(path);
+    }
+    if (ownSelection && selectedAtStart && removed.has(selectedAtStart) && this.state.selectedMatch?.id === selectedAtStart) this.clearMatch();
+    await this.repository.clearLegacyMatchStorage(owner);
+    guard();await this.reloadData();guard();
     await this.saveMatchIndex([...all.values()],true);guard();
     // A later ordinary refresh retries partial downloads without discarding any
     // already usable snapshot, package, or compact game-name metadata.
@@ -885,7 +924,7 @@ export class PortalStore {
         game = await this.cached(path);guard();
       }
       if (version === undefined && game?.deleted === true) throw new ApiError(404, 'Game not found');
-      if (!game?.declarative_ui) throw new Error('This game uses an earlier renderer. Its saved data is preserved in the archive.');
+      if (!game?.declarative_ui) throw new Error('This game uses an earlier renderer. Open a current game to play.');
       if (!isValidDownloadedGame(game,id,version ?? game.version)) throw new Error('The downloaded game package is incomplete or has the wrong version.');
     }
     // Native digest work and persistence are independent once the pin is verified.
@@ -1201,11 +1240,9 @@ export class PortalStore {
         throw new Error(copyText('Sync or resolve pending actions before hiding this match.'));
       }
       if (!deleted && !data.local[id] && (data.queues[id]?.length || data.conflicts[id] || this.data.conflicts[id])) throw new Error(copyText('Sync or resolve pending actions before hiding this match.'));
-      const archives = hidePermanently ? data.archivedMatches : data.archives;
-      archives.push({ id, match: data.local[id] || data.responses[`/matches/${id}`], moves: data.queues[id] || [], savedAt: new Date().toISOString() });
-      delete data.local[id]; delete data.queues[id]; delete data.conflicts[id]; delete data.responses[`/matches/${id}`];
-      if (Array.isArray(data.responses['/matches'])) data.responses['/matches'] = data.responses['/matches'].filter((match: Match) => match.id !== id);
-      if (data.selectedId === id) data.selectedId = null;
+      if (hidePermanently) data.archivedMatches.push({id});
+      delete data.queues[id]; delete data.conflicts[id];
+      removeCachedMatches(data,new Set([id]));
       return true;
     });
     if(!archived)return;
@@ -1215,7 +1252,7 @@ export class PortalStore {
   // The server has already lost this match (deleted on another device, an
   // expired lobby, a cloud copy that never landed). A delete or open can then
   // only succeed locally: retire the device entry exactly like a completed
-  // delete — recovery archive included — so no zombie row survives to fail
+  // delete so no zombie row survives to fail
   // the same way on every later tap.
   private async purgeMissingMatch(id: string) {
     ++this.matchIndexRevision;
@@ -1736,15 +1773,10 @@ export class PortalStore {
       const current={...match,pending:data.queues[id]?.length || 0,conflict:data.conflicts[id] || null};
       if (expected.id !== id || !equal(savedMatchBranch(current),savedMatchBranch(expected)))
         throw new Error(copyText('This saved copy changed. Review it again before removing it.'));
-      // Keep the full pending branch and its retry intent before retiring it.
-      // archives is durable: archivedMatches is a quota-sheddable cache.
-      data.archives.push(JSON.parse(redactedArchive({kind:REMOVED_SAVED_MATCH,id,match,moves:data.queues[id] || [],
-        conflict:data.conflicts[id],creation:data.creations?.[id],savedAt:new Date().toISOString()})));
-      delete data.local[id];delete data.queues[id];delete data.conflicts[id];
+      data.archives.push({kind:REMOVED_SAVED_MATCH,id});
+      delete data.queues[id];delete data.conflicts[id];
       if(data.creations)delete data.creations[id];
-      for(const path of [`/matches/${id}`,`/matches/${encodeURIComponent(id)}`])delete data.responses[path];
-      if(Array.isArray(data.responses['/matches']))data.responses['/matches']=data.responses['/matches'].filter((item:Match)=>item.id!==id);
-      if(data.selectedId===id)data.selectedId=null;
+      removeCachedMatches(data,new Set([id]));
     });
     guard();
     const removedSelected=token===this.selection && this.state.selectedMatch?.id===id;

@@ -50,7 +50,7 @@ for(const source of ['list','board'])test(`an old unsynced copy can be removed f
   const before=await read();
   const remove=()=>source==='list'?page.getByTestId(`match-card-${target}`).getByRole('button',{name:'Remove saved copy…',exact:true}):page.getByRole('button',{name:'Remove saved copy…',exact:true});
   await remove().click();await expect(page.getByRole('heading',{name:'Remove this saved copy?',exact:true})).toBeVisible();
-  await expect(page.getByText(/A recovery copy is kept in Preserved previous app data\. Any cloud match stays unchanged\./)).toBeVisible();
+  await expect(page.getByText(/Any cloud match stays unchanged\./)).toBeVisible();
   await page.getByRole('dialog',{name:'Remove this saved copy?',exact:true}).getByRole('button',{name:'Close dialog',exact:true}).click();
   expect((await read()).data.local[target]).toEqual(before.data.local[target]);
   await remove().click();await page.getByRole('button',{name:'Remove saved copy',exact:true}).click();
@@ -58,20 +58,17 @@ for(const source of ['list','board'])test(`an old unsynced copy can be removed f
   await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
   await expect(page.getByTestId(`match-card-${target}`)).toHaveCount(0);await expect(page.getByTestId(`match-card-${keep}`)).toBeVisible();
   await expect(page.getByText(/1 pending saves/)).toBeVisible();
-  await expect(page.getByRole('heading',{name:'Preserved previous app data',exact:true})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Preserved previous app data',exact:true})).toHaveCount(0);
   const after=await read();
   expect(after.data.local[target]).toBeUndefined();expect(after.data.conflicts[target]).toBeUndefined();
-  expect(after.data.archives).toHaveLength(1);expect(after.data.archives[0]).toMatchObject({id:target,kind:'removed-single-player-save',match:before.data.local[target],conflict:before.data.conflicts[target]});
+  expect(after.data.archives).toHaveLength(1);expect(after.data.archives[0]).toEqual({id:target,kind:'removed-single-player-save'});
   expect(after.data.local[keep]).toEqual(before.data.local[keep]);expect(after.other).toEqual(before.other);
   expect(matchWrites).toEqual([]);
-  await page.getByRole('heading',{name:'Preserved previous app data',exact:true}).scrollIntoViewIfNeeded();
   await page.screenshot({path:info.outputPath(`removed-${source}-recovery.png`),fullPage:true});
   await page.reload();await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
   await expect(page.getByTestId(`match-card-${target}`)).toHaveCount(0);await expect(page.getByTestId(`match-card-${keep}`)).toBeVisible();
   expect((await read()).data.archives).toEqual(after.data.archives);
-  await context.setOffline(false);await context.grantPermissions(['clipboard-read','clipboard-write']);
-  await page.getByRole('button',{name:'Copy preserved data',exact:true}).click();
-  await expect.poll(()=>page.evaluate(()=>navigator.clipboard.readText())).toBe(JSON.stringify(after.data.archives,null,2));
+  await context.setOffline(false);
   expect(matchWrites).toEqual([]);
 
   // The cloud copy can still exist after a slow upload. An old browser entry
@@ -85,7 +82,7 @@ for(const source of ['list','board'])test(`an old unsynced copy can be removed f
   });
   if(source==='board')await page.goBack();else await page.goto(`/portal#match=${target}`);
   await expect(page).toHaveURL(new RegExp(`#match=${target}$`));
-  const removedNotice=page.getByText('This saved copy was removed from this device. Its recovery data is available in Preserved previous app data.',{exact:true});
+  const removedNotice=page.getByText('This saved copy was removed from this device.',{exact:true});
   await expect(removedNotice).toBeVisible();await expect(page.getByTestId('game-stage')).toHaveCount(0);
   await page.reload();await expect(removedNotice).toBeVisible();await expect(page.getByTestId('game-stage')).toHaveCount(0);
   expect(oldLinkReads).toBe(0);expect((await read()).data.archives).toEqual(after.data.archives);expect(matchWrites).toEqual([]);

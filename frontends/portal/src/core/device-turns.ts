@@ -49,7 +49,7 @@ function applyTurns(data:AccountData,turns:DeviceTurn[]):boolean {
     // unmatched turn for recovery without reviving or overwriting that board.
     if(!data.archives.some(entry=>entry?.kind==='device-turn-conflict'&&entry.turn?.id===turn.id)){
       data.archives.push({kind:'device-turn-conflict',id:turn.matchId,turn});
-      if(match&& !data.conflicts[match.id])data.conflicts[match.id]={message:'A saved move belongs to an earlier board. It is available in Preserved previous app data.'};
+      if(match&& !data.conflicts[match.id])data.conflicts[match.id]={message:'A saved move belongs to an earlier board.'};
       changed=true;
     }
   }

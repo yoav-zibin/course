@@ -67,12 +67,10 @@ localStorage reference only after that transaction succeeds. Later reads and
 writes use the same IndexedDB snapshot, including after a restart.
 
 An owner can explicitly remove a pending or conflicted single-player copy after
-confirming the action. Keep its complete saved branch and pending intents in the
-protected recovery archive, stop retrying that copy and hide it from this
-device's match lists. The cloud copy and other matches stay unchanged. This is
-an owner-requested recovery action, not automatic cache eviction; the recovery
-record must not be shed under storage pressure. It remains available through
-the preserved-data export.
+confirming the action. Remove the local branch and pending intents, retaining only its ID
+to keep the cloud copy hidden on this device. After a complete online match
+listing, discard cached boards and histories for matches the account no longer
+has. Pending offline saves and moves remain available to sync.
 
 ## API fields
 

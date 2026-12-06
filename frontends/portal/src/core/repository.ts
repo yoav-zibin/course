@@ -48,22 +48,6 @@ function touchResponse(data: AccountData, path: string): void {
   if (!Number.isSafeInteger(clock)) { const sorted = Object.keys(data.responseRecency).sort((a,b) => data.responseRecency![a]-data.responseRecency![b]); sorted.forEach((key,index) => {data.responseRecency![key]=index;}); clock=Math.max(Date.now(),sorted.length); }
   data.cacheClock = clock; data.responseRecency[path] = clock;
 }
-export function migrateLegacy(raw: any): AccountData {
-  const data = emptyAccountData();
-  for (const key of ['responses', 'queues', 'conflicts', 'local'] as const) if (raw?.[key] && typeof raw[key] === 'object' && !Array.isArray(raw[key])) (data[key] as any) = raw[key];
-  data.archives = Array.isArray(raw?.archives) ? raw.archives : [];
-  data.archivedMatches = Array.isArray(raw?.archivedMatches) ? raw.archivedMatches : [];
-  data.selectedId = typeof raw?.selectedId === 'string' ? raw.selectedId : null;
-  // Keep unsupported legacy intents for explicit recovery rather than issuing an
-  // obsolete new_state request against the current semantic-move endpoint.
-  for (const [id, queue] of Object.entries(data.queues)) {
-    if (!Array.isArray(queue)) throw new Error(`Saved queue ${id} needs recovery`);
-    if (queue.some(item => !item?.body || !Object.hasOwn(item.body, 'move'))) {
-      data.conflicts[id] = { message: 'This saved branch uses an earlier game protocol. It is preserved; review it before loading the server version.' };
-    }
-  }
-  data.imported = true; return data;
-}
 // Several stores can share the native module in one process. They must also
 // share the writer for the same account and backend.
 const deviceJournals=new WeakMap<TurnStorage,Map<string,DeviceTurns>>();
@@ -130,27 +114,21 @@ export class AccountRepository {
   private async readAccount(id: string): Promise<AccountData> {
     const text = await this.adapter.getItem(this.key(id));
     if (text) { const parsed = JSON.parse(text); if (parsed?.version !== 1 || !parsed.responses || !parsed.queues || !parsed.local) throw new Error('Saved portal data needs recovery; the original data was kept.'); if (text.length * 3 > PRUNE_ON_LOAD_BYTES && utf8Size(text) > PRUNE_ON_LOAD_BYTES) this.trim(parsed, id); return parsed; }
-    if (this.adapter.supportsBrowserImports === false) return emptyAccountData();
-    // Previous browser saves belong to their serving origin.
-    const legacyOrigin=await this.adapter.getItem(LEGACY_ORIGIN_KEY);
-    const originalOrigin=typeof globalThis.location?.origin==='string'?globalThis.location.origin:DEFAULT_API_ORIGIN;
-    if(apiOrigin(this.backend)!==apiOrigin(legacyOrigin??originalOrigin))return emptyAccountData();
-    const base = `game-platform.portal.v1.${id}`;
-    const legacyText = await this.adapter.getItem(base);
-    let raw = legacyText ? JSON.parse(legacyText) : {};
-    // Import the split browser store, including partially completed migrations.
-    for (const key of await this.adapter.keys()) {
-      if (!key.startsWith(`${base}.`)) continue;
-      const suffix = key.slice(base.length + 1); const text = await this.adapter.getItem(key);
-      if (!text || text === '__portal_offline_deleted__') continue;
-      const value = JSON.parse(text);
-      const part = /^([rqcl])\.(.*)$/.exec(suffix);
-      if (part) { const group = ({ r: 'responses', q: 'queues', c: 'conflicts', l: 'local' } as any)[part[1]]; raw[group] ??= {}; raw[group][decodeURIComponent(part[2])] = value; }
-      else if (suffix === 'archives') raw.archives = value;
-      else if (suffix === 'archived') raw.archivedMatches = value;
-      else if (suffix === 'selected') raw.selectedId = value;
-    }
-    return migrateLegacy(raw);
+    return emptyAccountData();
+  }
+  async clearLegacyMatchStorage(id: string) {
+    if (this.adapter.supportsBrowserImports === false || !this.adapter.removeItem) return;
+    await this.lock(id,async () => {
+      const legacyOrigin = await this.adapter.getItem(LEGACY_ORIGIN_KEY);
+      const origin = globalThis.location?.origin || DEFAULT_API_ORIGIN;
+      if (apiOrigin(this.backend) !== apiOrigin(legacyOrigin ?? origin)) return;
+      const base = `game-platform.portal.v1.${id}`;
+      for (const key of await this.adapter.keys()) {
+        const suffix = key.slice(base.length);
+        if (key === base || key.startsWith(base) && /^\.(?:[rqcl]\.|(?:meta|recency|lru|archives|archived|selected)$)/.test(suffix))
+          await this.adapter.removeItem!(key);
+      }
+    });
   }
   async write(id: string, data: AccountData, options: {optionalCache?: boolean} = {}): Promise<void> {
     // One atomic replacement commits queue+snapshot together on every platform.

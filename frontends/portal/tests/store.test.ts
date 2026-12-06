@@ -255,7 +255,7 @@ test('a failed initial local save prevents a multiplayer creation request',async
   } finally {restore();}
 });
 
-test('a clean cloud mirror deleted on another device is archived and removed from the match list',async()=>{
+test('a clean cloud mirror deleted on another device is removed from the match list',async()=>{
   browserStorage(true);let deleted=false,id='';const restore=mockedFetch(url=>{
     if(deleted&&url.pathname===`/matches/${id}`)throw new ApiError(404,'Match deleted');
   });
@@ -265,7 +265,7 @@ test('a clean cloud mirror deleted on another device is archived and removed fro
     id=store.getSnapshot().selectedMatch!.id;assert.equal(store.getSnapshot().selectedMatch!.cloud_pending,false);
     deleted=true;await store.actions.refreshMatch();
     const data=await new AccountRepository('https://local.test').read('visitor');assert.equal(data.local[id],undefined);
-    assert.equal(data.archivedMatches.find(item=>item.id===id)?.match.id,id);assert.equal(store.getSnapshot().selectedMatch,null);
+    assert.deepEqual(data.archivedMatches.find(item=>item.id===id),{id});assert.equal(store.getSnapshot().selectedMatch,null);
     assert.ok(!store.getSnapshot().localMatches.some(match=>match.id===id));assert.ok(!store.getSnapshot().myMatches.some(match=>match.id===id));
   } finally {restore();}
 });
@@ -1323,7 +1323,7 @@ for (const scenario of [
       assert.deepEqual(durable.responses['/matches'].map((item: any) => item.id), ['keep-me']);
       assert.equal(durable.selectedId, null);
       assert.equal(durable.archivedMatches.length, scenario.name === 'waiting guest' ? 0 : 1);
-      assert.equal(durable.archives.length, scenario.name === 'waiting guest' ? 1 : 0);
+      assert.equal(durable.archives.length, 0);
     } else {
       assert.equal(store.getSnapshot().selectedMatch!.status, 'over');
       assert.equal(store.getSnapshot().selectedMatch!.players[1].active, false);

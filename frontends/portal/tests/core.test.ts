@@ -9,6 +9,7 @@ class MemoryStorage implements StorageAdapter {
   values = new Map<string, string>(); failWrites = false;
   async getItem(key: string) { return this.values.get(key) ?? null; }
   async setItem(key: string, value: string) { if (this.failWrites) throw new Error('disk full'); this.values.set(key, value); }
+  async removeItem(key:string) { this.values.delete(key); }
   async keys() { return [...this.values.keys()]; }
   async exclusive<T>(_name: string, run: () => Promise<T>) { return run(); }
 }
@@ -43,20 +44,6 @@ test('opening an empty native account reads its own file without scanning storag
   assert.deepEqual(reads,[repo.key('visitor')]);
 });
 
-test('split browser migration retains queues, pinned packages, local matches and original bytes', async () => {
-  const storage = new MemoryStorage(); const repository = new AccountRepository('', storage); const base = 'game-platform.portal.v1.alice';
-  const queue = [{ requestId: 'saved', body: { move: { cell: 2 }, expected_move_count: 0 }, baseState: null, baseTurn: [0] }];
-  storage.values.set(`${base}.q.m`, JSON.stringify(queue)); storage.values.set(`${base}.r.${encodeURIComponent('/games/g/versions/7')}`, JSON.stringify({ id: 'g', version: 7 }));
-  storage.values.set(`${base}.l.local-one`, JSON.stringify({ id: 'local-one' })); storage.values.set(`${base}.selected`, JSON.stringify('m'));
-  const before = new Map(storage.values); const data = await repository.read('alice'); await repository.write('alice', data);
-  assert.deepEqual(data.queues.m, queue); assert.equal(data.responses['/games/g/versions/7'].version, 7); assert.equal(data.local['local-one'].id, 'local-one'); assert.equal(data.selectedId, 'm');
-  for (const [key, value] of before) assert.equal(storage.values.get(key), value);
-});
-test('obsolete native-style state queues become preserved conflicts', async () => {
-  const storage = new MemoryStorage(); const repository = new AccountRepository('', storage);
-  storage.values.set('game-platform.portal.v1.alice', JSON.stringify({ queues: { m: [{ body: { new_state: { x: 1 } } }] } }));
-  const data = await repository.read('alice'); assert.match(data.conflicts.m.message, /earlier game protocol/); assert.equal(data.queues.m.length, 1);
-});
 test('corrupt current saves remain untouched and never become an empty account', async () => {
   const storage = new MemoryStorage(); const repository = new AccountRepository('', storage); storage.values.set(repository.key('alice'), 'not json');
   await assert.rejects(repository.mutate('alice', data => { data.selectedId = 'replacement'; })); assert.equal(storage.values.get(repository.key('alice')), 'not json');
@@ -70,42 +57,17 @@ test('accounts and nonproduction backends have independent data namespaces', asy
   const { storage, repository } = await fixture(); assert.deepEqual((await repository.read('bob')).queues, {});
   const otherServer = new AccountRepository('https://example.test', storage); assert.deepEqual((await otherServer.read('alice')).queues, {});
 });
-test('legacy production snapshots and split queues never migrate into another API origin',async()=>{
-  const storage=new MemoryStorage(),original=emptyAccountData();
-  original.responses['/matches/m']={...match,state:{hand:'private production hand'}};
-  original.selectedId='m';
-  storage.values.set('game-platform.portal.v1.alice',JSON.stringify(original));
-  storage.values.set('game-platform.portal.v1.alice.q.m',JSON.stringify([{requestId:'production-only',body:{move:{card:'private card'},expected_move_count:0},baseState:match.state,baseTurn:[0]}]));
-  const before=new Map(storage.values),foreign=new AccountRepository('https://different.test',storage);
-  const data=await foreign.read('alice');
-  assert.deepEqual(data,emptyAccountData());
-  await foreign.write('alice',data);
-  assert.doesNotMatch(storage.values.get(foreign.key('alice'))!,/private production|private card|production-only/);
-  for(const [key,value] of before)assert.equal(storage.values.get(key),value);
-  const production=await new AccountRepository('https://buildplay.fun',storage).read('alice');
-  assert.equal(production.responses['/matches/m'].state.hand,'private production hand');
-  assert.equal(production.queues.m[0].requestId,'production-only');
-});
-test('an explicit legacy origin marker permits only the matching server migration',async()=>{
-  const storage=new MemoryStorage(),data=emptyAccountData();data.responses['/matches/m']=match;
-  storage.values.set('game-platform.portal.v1.alice',JSON.stringify(data));
+test('retired browser matches are never imported and cleanup respects the account and API origin',async()=>{
+  const storage=new MemoryStorage(),base='game-platform.portal.v1.alice';
   storage.values.set(LEGACY_ORIGIN_KEY,'https://private.test/');
-  assert.deepEqual(await new AccountRepository('https://buildplay.fun',storage).read('alice'),emptyAccountData());
-  assert.deepEqual(await new AccountRepository('https://different.test',storage).read('alice'),emptyAccountData());
-  assert.equal((await new AccountRepository('https://private.test',storage).read('alice')).responses['/matches/m'].id,'m');
-});
-test('a browser upgrade keeps its own custom-origin legacy saves without importing them into another API',async()=>{
-  const previous=Object.getOwnPropertyDescriptor(globalThis,'location');
-  Object.defineProperty(globalThis,'location',{configurable:true,value:new URL('https://custom-browser.test/portal')});
-  try{
-    const storage=new MemoryStorage(),original=emptyAccountData();
-    original.responses['/matches/m']={...match,state:{hand:'custom-origin-private-hand'}};
-    storage.values.set('game-platform.portal.v1.alice',JSON.stringify(original));
-    storage.values.set('game-platform.portal.v1.alice.q.m',JSON.stringify([{requestId:'custom-origin-queue',body:{move:{cell:3},expected_move_count:0},baseState:match.state,baseTurn:[0]}]));
-    const same=await new AccountRepository('https://custom-browser.test',storage).read('alice');
-    assert.equal(same.responses['/matches/m'].state.hand,'custom-origin-private-hand');assert.equal(same.queues.m[0].requestId,'custom-origin-queue');
-    for(const origin of ['https://buildplay.fun','https://different.test'])assert.deepEqual(await new AccountRepository(origin,storage).read('alice'),emptyAccountData());
-  }finally{if(previous)Object.defineProperty(globalThis,'location',previous);else delete(globalThis as any).location;}
+  for(const key of [base,base+'.q.m',base+'.l.m',base+'.archives',base+'.meta','game-platform.portal.v1.bob','game-platform.accounts.v1'])
+    storage.values.set(key,'retired');
+  const owner=new AccountRepository('https://private.test',storage),foreign=new AccountRepository('https://different.test',storage);
+  assert.deepEqual(await owner.read('alice'),emptyAccountData());
+  await foreign.clearLegacyMatchStorage('alice');
+  assert.ok(storage.values.has(base));
+  await owner.clearLegacyMatchStorage('alice');
+  assert.deepEqual([...storage.values.keys()],[LEGACY_ORIGIN_KEY,'game-platform.portal.v1.bob','game-platform.accounts.v1']);
 });
 test('fresh action posts once using the original key and captured account headers', async () => {
   const { storage, repository } = await fixture(); const calls: string[] = [];

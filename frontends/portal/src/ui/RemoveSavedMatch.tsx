@@ -34,7 +34,7 @@ export function RemoveSavedMatch({match,onRemoved}: {match:Match;onRemoved?:()=>
   return <>
     {available&&<Button secondary compact onPress={()=>{setError('');setConfirmation(JSON.parse(JSON.stringify(local)));}}>{copyText('Remove saved copy…')}</Button>}
     <Dialog visible={confirmation!==null} title={copyText('Remove this saved copy?')} onClose={close}>
-      <Copy>{copyText("This stops syncing this copy and removes it from this device's match list. A recovery copy is kept in Preserved previous app data. Any cloud match stays unchanged.")}</Copy>
+      <Copy>{copyText("This stops syncing this copy and removes it from this device's match list. Any cloud match stays unchanged.")}</Copy>
       {error&&<Notice error>{error}</Notice>}
       <Button danger disabled={busy} onPress={confirm}>{copyText('Remove saved copy')}</Button>
     </Dialog>
