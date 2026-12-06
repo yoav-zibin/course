@@ -34,6 +34,9 @@ def update_fields(game, repair):
                        cwd=working_dir, check=True, stdout=subprocess.DEVNULL)
         spec["ui_code"] = ui.read_text(encoding="utf-8")
         patched_server = server.read_text(encoding="utf-8")
+    if source := repair.get("ui_source"):
+        if spec["ui_code"] != (REPAIRS.parent / "declarative" / source).read_text(encoding="utf-8"):
+            raise ValueError("The repair patch and authored reducer differ")
     fields = {"declarative_ui": spec}
     if patched_server != server_source:
         fields["server_code"] = patched_server
@@ -110,6 +113,14 @@ def splendor_event(ui, message, frame, move):
     return tap_sequence(ui, message, frame, move, ids)
 
 
+def metro_event(ui, message, frame, move):
+    if "place" in move:
+        ids = [f't-cell-{move["place"]}', "build"]
+    else:
+        ids = ["stockpile" if move.get("draw") else "pass"]
+    return tap_sequence(ui, message, frame, move, ids)
+
+
 def record_traces(out):
     (game,) = json.loads((out / "game-catalog.json").read_text())
     body = GameImport.model_construct(
@@ -117,7 +128,7 @@ def record_traces(out):
         allowed_player_counts=game["allowed_player_counts"],
         unit_tests={name + "_schema": schema for name, schema in game["game_schemas"].items()},
     )
-    find_event = {"Azul": azul_event, "Splendor": splendor_event}.get(game["name"], scene_event)
+    find_event = {"Azul": azul_event, "Splendor": splendor_event, "Metro": metro_event}.get(game["name"], scene_event)
     sessions = []
     for i, (mode, count, seat) in enumerate(publication_configurations(body)):
         trace, observations = play_trace(body, seed=903 + i, mode=mode,

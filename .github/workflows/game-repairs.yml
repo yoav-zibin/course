@@ -1,6 +1,14 @@
 name: Browser game repair validation
 on:
   workflow_dispatch:
+    inputs:
+      patch:
+        description: Optional patch filename from the chaos repair manifest
+        type: string
+      seed:
+        description: Browser input seed
+        type: string
+        default: '271828'
   push:
     branches: [main]
     paths:
@@ -27,7 +35,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        patch: [azul-v1.patch, boggle-v2.patch, catan-v5.patch, kings-in-the-corner-v2.patch, splendor-v2.patch]
+        patch: ${{ fromJSON(inputs.patch && format('[{0}]', toJSON(inputs.patch)) || '["azul-v1.patch","boggle-v2.patch","catan-v5.patch","kings-in-the-corner-v2.patch","splendor-v2.patch"]') }}
     defaults:
       run:
         working-directory: game_platform
@@ -58,6 +66,10 @@ jobs:
       - name: Replay the browser audit against the candidate board
         env:
           E2E_GAME_CATALOG: ${{ runner.temp }}/game-repair/game-catalog.json
+          CHAOS_SEED: ${{ inputs.seed || '271828' }}
+          CHAOS_ALL_ROSTERS: ${{ inputs.patch && '1' || '' }}
+          CHAOS_EXTENDED_CASES: ${{ inputs.patch && '1' || '' }}
+          CHAOS_CAPTURE_BOARD: ${{ inputs.patch && '1' || '' }}
         run: npx playwright test -c playwright.chaos.config.ts
       - name: Generate the publication playthroughs
         if: ${{ !cancelled() && steps.prepare.outcome != 'failure' }}

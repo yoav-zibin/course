@@ -154,6 +154,9 @@ for(const {game,players} of cases)test(`${game.name} [${game.id}@${game.version}
     await expect(stage).toBeVisible({timeout:12_000});
     await expect(stage.getByLabel('Loading game board')).toBeHidden({timeout:12_000});
     initialBoard=true;
+    if(process.env.CHAOS_CAPTURE_BOARD){
+      await info.attach('initial-board.png',{body:await stage.screenshot(),contentType:'image/png'});
+    }
     const touch=isMobile?await page.context().newCDPSession(page):null;
     const passDevice=page.getByRole('button',{name:'Pass the device',exact:true});
     // Match end is tracked from the single-player sync payload (matchStatus):
