@@ -324,7 +324,6 @@ def prepare(body, *, changed_fields=None):
         if len(code.encode('utf-8')) > MAX_CODE_BYTES:
             raise InvalidRequestError('Each code field must be at most 200000 UTF-8 bytes')
     values = {
-        'public_rules_state': public_rules_state,
         'understanding': {'text': body.rules, 'questions': []},
         'identity': {'display_name': body.name, 'short_description': body.description},
         'logic': {'text': body.rules, 'allowed_player_counts': body.allowed_player_counts,
@@ -436,7 +435,8 @@ def prepare(body, *, changed_fields=None):
     if creating or changed & (PRESENTATION_FIELDS | {'server_code'}):
         selected.add('localization')
     from game_platform.game_checks import CHECKS
-    checks = run_checks(body.client_code, body.server_code, values, body.game_rules(),
+    checks = run_checks(body.client_code, body.server_code,
+                       {**values, 'public_rules_state': public_rules_state}, body.game_rules(),
                        skip={name for name, _ in CHECKS} - selected) if selected else {}
     failed = [name for name, result in checks.items() if not result['passed']]
     if failed:

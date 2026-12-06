@@ -61,6 +61,19 @@ GAME_FUNCTIONS = (
     "playerLeft",
 )
 
+_VIEW_INSPECTOR = """
+const __inspectViewFor = (() => {
+  const describe = Object.getOwnPropertyDescriptor;
+  const source = Function.prototype.call.bind(Function.prototype.toString);
+  return () => {
+    const callback = describe(game, "viewFor");
+    if (!callback) return "viewFor" in game ? false : null;
+    return typeof callback.value === "function" ? source(callback.value) : false;
+  };
+})();
+"""
+
+
 _PRELUDE = r"""
 class InvalidMove extends Error {
   constructor(message) {
@@ -121,16 +134,6 @@ function __random() {
   return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
 }
 Math.random = __random;
-
-const __inspectViewFor = (() => {
-  const describe = Object.getOwnPropertyDescriptor;
-  const source = Function.prototype.call.bind(Function.prototype.toString);
-  return () => {
-    const callback = describe(game, "viewFor");
-    if (!callback) return "viewFor" in game ? false : null;
-    return typeof callback.value === "function" ? source(callback.value) : false;
-  };
-})();
 
 // A frozen clock: a no-argument Date is the move's time (set by __invoke
 // on every call) and Date.now() agrees with it, so a replay sees exactly
@@ -528,7 +531,7 @@ class GameLogic:
             for name, validator in self._schema_validators.items()
         }
 
-    def _new_context(self) -> quickjs.Context:
+    def _new_context(self, *, inspect_view: bool = False) -> quickjs.Context:
         # Initializing the script always has the standard budget, even
         # when the eventual playerLeft call requested a longer one.
         self.last_call_time_limit_seconds = self._time_limit_seconds
@@ -547,6 +550,8 @@ class GameLogic:
                 "(function(){ const run = __invoke; return function(name, input, seed, now) {"
                 " return run(name, input, seed, now); }; })()"
             )
+            if inspect_view:
+                eval_cached(context, _VIEW_INSPECTOR)
             eval_cached(context, self._server_code)
             defined = context.eval(
                 "typeof game === 'object' && game !== null"
@@ -554,7 +559,7 @@ class GameLogic:
             available = {
                 function: bool(context.eval(f"typeof game.{function} === 'function'"))
                 for function in GAME_FUNCTIONS
-            } if defined else {}
+            } if defined and not inspect_view else {}
         except quickjs.JSException as error:
             # The new context is still local when initialization fails.
             # Preserve its available snapshot before it is discarded.
@@ -590,9 +595,9 @@ class GameLogic:
     def view_for_source(self) -> str | bool | None:
         """Inspect the callback without invoking it. False denotes an unsupported declaration."""
         with self._lock:
-            self.load()
+            context = self._new_context(inspect_view=True)
             try:
-                return self._context.eval("__inspectViewFor()")
+                return context.eval("__inspectViewFor()")
             except quickjs.JSException as error:
                 raise GameLogicError("game.viewFor could not be inspected") from error
             finally:
