@@ -1567,6 +1567,16 @@ cards on larger bid buttons, and names trick winners and tied match winners.
 [Paskievics rules](https://www.pagat.com/tarot/xx-hivas.html) ·
 [Tarokk Cup rules](https://tarokk.hu/T_tajekoztatok/Pasvievics_versenyszabalyzat_2018_mod2c.pdf)
 
+### Lords of Waterdeep: Scoundrels of Skullport v4
+
+Export [pinned v3](https://buildplay.fun/games/fd489e37-b789-4b14-8ad7-7e45a743f2ba/versions/3)
+as `server.js`. Apply [the deck shuffle repair](scoundrels-of-skullport-v3-decks.patch)
+with `patch -p1 --fuzz=0`.
+
+The quest and intrigue decks use the match random stream. Rematches with
+different seeds can start with different hands, and replays with the same
+seed reproduce the same decks.
+
 ### Lords of Waterdeep: Scoundrels of Skullport v3
 
 Export [pinned v2](https://buildplay.fun/games/fd489e37-b789-4b14-8ad7-7e45a743f2ba/versions/2)
