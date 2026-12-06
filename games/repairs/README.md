@@ -13995,3 +13995,12 @@ as `server.js` and export the retained authoring tests as `unit_tests.json`
 using sorted two-space UTF-8 JSON with a final LF. Apply
 [the round transition repair](rummy-500-v12-next-round.patch) with
 `patch -p1 --fuzz=0`. Only the player assigned the next turn can start the round.
+
+### Guandan v11 team outcome
+
+Export [pinned v10](https://buildplay.fun/games/50ebb440-5eda-4cd8-85f2-c171e28f8e88/versions/10)
+as `server.js` and export the retained authoring tests as `unit_tests.json`
+using sorted two-space UTF-8 JSON with a final LF. Apply
+[the team outcome repair](guandan-v10-team-outcome.patch) with
+`patch -p1 --fuzz=0`. The match result lists both winning seats independently
+of token payouts.
