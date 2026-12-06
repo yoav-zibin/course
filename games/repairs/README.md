@@ -14039,3 +14039,10 @@ Export `server_code` from [pinned v2](https://buildplay.fun/games/b293f444-e995-
 as `server.js` and apply [the opening shuffle repair](burgle-bros-v2-match-randomness.patch)
 with `patch -p1 --fuzz=0`. The match random stream now shuffles the opening
 rooms, characters, guard patrols and decks.
+
+### Catan: Explorers & Pirates v3 dice
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/24bb0fb8-c1f2-488f-ad44-0f25dcabae64/versions/2)
+as `server.js` and apply [the dice repair](catan-explorers-pirates-v2-dice.patch)
+with `patch -p1 --fuzz=0`. The match random stream generates the 64 dice rolls
+at setup. Replaying a match uses the same rolls.
