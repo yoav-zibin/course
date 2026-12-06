@@ -390,7 +390,7 @@ without). On iOS, push works only when the portal is installed to the home scree
 | `GET /users/me/invites?match_id=` | yes | The caller's match invites, with views and who accepted |
 | `GET /invites/{token}` |  | What an invite opens: the match, game and inviter, and whether it's still usable (counts a view) |
 | `POST /invites/{token}/accept` | yes | Join an available seat, or return the full lobby as a spectator |
-| `POST /invites/{token}/revoke` | yes | Stop the link working (its creator or the match's owner) |
+| `POST /invites/{token}/revoke` | yes | Revoke a legacy invitation. Permanent match codes stay active |
 | `GET /users/me/referrals` | yes | The caller's referral stats: invites, views, acceptances, sign-ups and referred users |
 | `GET /push/config` |  | Whether web push is set up, and the VAPID public key to subscribe with |
 | `POST /push/subscriptions` | yes | Register (201) or refresh (200) the caller's browser subscription `{endpoint, keys, expiration_time?}`, keyed by endpoint |

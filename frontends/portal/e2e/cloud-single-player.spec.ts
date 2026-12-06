@@ -49,7 +49,10 @@ for(const source of ['bundled','downloaded'])test(`pass-and-play keeps offline t
     const second=await other.newPage();await loginAs(second,owner);await second.goto(`/portal#match=${id}`);await ensureMatchMenuOpen(second);
     await expect(second.getByText(/3 moves/)).toBeVisible();
     await ensureMatchMenuClosed(second);
-    for(const cell of [5,3])await second.getByRole('button',{name:`Cell ${cell}`,exact:true}).click();
+    for(const cell of [5,3]){
+      const target=second.getByRole('button',{name:`Cell ${cell}`,exact:true});
+      await target.click();await expect(target).toHaveCount(0);
+    }
     await ensureMatchMenuOpen(second);
     await expect(second.getByTestId('match-outcome')).toBeVisible();
     await expect(second.getByText('Saved in the cloud',{exact:true})).toBeVisible({timeout:30000});

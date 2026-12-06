@@ -68,6 +68,7 @@ export function hydrateSinglePlayer(data: AccountData, cloud: Match): LocalMatch
   if (!singlePlayerKind(cloud) || !snapshot || snapshot.id !== cloud.id || !Array.isArray(snapshot.players)
     || !Number.isSafeInteger(cloud.cloud_revision) || cloud.cloud_revision! < 1) return null;
   const current = data.local[cloud.id];
+  if (current && cloud.invite_code) current.invite_code = cloud.invite_code;
   if (current && (needsCloudSave(current) || data.conflicts[cloud.id]
     || (current.cloud_revision || 0) >= cloud.cloud_revision!)) return current;
   const match: LocalMatch = {...snapshot, id: cloud.id, invite_code: cloud.invite_code, owner_user_id: cloud.owner_user_id,

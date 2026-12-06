@@ -454,7 +454,7 @@ class Match:
     updated_at: dt.datetime
     # The match created as a replay of this match, if any.
     rematch_match_id: str | None = None
-    # The multiplayer match's current short URL reservation, if assigned.
+    # Permanent URL code shared by players and spectators.
     invite_code: str | None = None
 
     # None turn means this legacy match has no recorded starting snapshot.
@@ -502,12 +502,12 @@ class Match:
     # Direct invitations awaiting a player's acceptance.
     invited_opponent_ids: frozenset[str] = frozenset()
     # None is accepted only for pre-migration records. All newly written matches
-    # declare their kind; computer records remain private even before migration.
+    # declare their kind.
     match_kind: MatchKind | None = None
     # A host-selected seat limit for multiplayer. Legacy lobbies use the
     # pinned game's maximum when no limit was saved.
     target_player_count: int | None = None
-    # A random-opponent match stays private to its players after it starts.
+    # Lower rating bound used to match players in a random-opponent lobby.
     matchmaking_elo_floor: int | None = None
     cloud_revision: int = 0
     # Owner-only, portable save for the two single-account modes. It contains
@@ -621,7 +621,7 @@ class Invite:
     revoked: bool = False
     # Who used the invite, oldest first; the referral record.
     acceptances: tuple[InviteAcceptance, ...] = ()
-    # Permanent identity of this allocation, independent of its recyclable code.
+    # Permanent identity of this allocation, also used by historical records from before codes became permanent.
     allocation_id: str = ""
     # How many times the link was opened (GET /invites/{token}), whether or not
     # anyone joined; the top of the referral funnel.

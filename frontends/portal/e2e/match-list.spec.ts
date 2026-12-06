@@ -87,7 +87,7 @@ test('local carousels are newest first, show opponent labels and disappear indep
   expect((await computers.boundingBox())!.y).toBeLessThan((await passes.boundingBox())!.y);
   await expect(card(page,newComputer).getByRole('heading',{name:/Tic-tac-toe against Computer/})).toBeVisible();await expect(card(page,newPass).getByRole('heading',{name:'Tic-tac-toe against Player 2',exact:true})).toBeVisible();
   await expect(card(page,newPass).getByRole('button',{name:'Delete',exact:true})).toBeVisible();
-  for(const id of [newComputer,oldComputer]){await card(page,id).getByRole('button',{name:'Delete',exact:true}).click();await expect(page.getByText('This deletes your private match from your account and this device.',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Delete',exact:true}).last().click();await expect(card(page,id)).toHaveCount(0);}
+  for(const id of [newComputer,oldComputer]){await card(page,id).getByRole('button',{name:'Delete',exact:true}).click();await expect(page.getByText('This deletes your match from your account and this device.',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Delete',exact:true}).last().click();await expect(card(page,id)).toHaveCount(0);}
   await expect(computers).toHaveCount(0);await expect(passes).toBeVisible();
   await card(page,newPass).getByRole('button',{name:'Delete',exact:true}).click();await page.getByRole('button',{name:'Delete',exact:true}).last().click();await expect(card(page,newPass)).toHaveCount(0);await expect(card(page,oldPass)).toBeVisible();
   await card(page,oldPass).getByRole('button',{name:'Delete',exact:true}).click();await page.getByRole('button',{name:'Delete',exact:true}).last().click();await expect(passes).toHaveCount(0);

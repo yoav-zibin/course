@@ -972,11 +972,17 @@ export class PortalStore {
   async openInvite(token: string) {
     this.requestedLink={kind:'invite',id:token};
     const guard = this.capture(), selection = ++this.selection;
+    const local = Object.values(this.data.local).find(match => match.invite_code === token);
+    if (local) {
+      await this.selectMatch(local.id, undefined, local, false);
+      return null;
+    }
     if (!isOnline()) {
       await this.reloadData(); guard();
       if (selection !== this.selection) return null;
-      const saved = Object.entries(this.data.responses).find(([path, match]) =>
-        /^\/matches\/[^/]+$/.test(path) && match?.invite_code === token)?.[1] as Match | undefined;
+      const saved = Object.values(this.data.local).find(match => match.invite_code === token)
+        ?? Object.entries(this.data.responses).find(([path, match]) =>
+          /^\/matches\/[^/]+$/.test(path) && match?.invite_code === token)?.[1] as Match | undefined;
       if (saved) {
         await this.selectMatch(saved.id, undefined, saved, false, true);
         return null;

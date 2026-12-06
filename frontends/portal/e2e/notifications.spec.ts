@@ -261,8 +261,9 @@ test('a late refresh of the previous match cannot undo opening a turn notificati
   let releaseNew!:()=>void,releaseOld!:()=>void;
   const opening=new Promise<void>(resolve=>{releaseNew=resolve;});
   const polling=new Promise<void>(resolve=>{releaseOld=resolve;});
-  await page.route('**/matches/'+ongoing.id,async route=>{await opening;await route.continue();});
-  const requested=page.waitForRequest(request=>new URL(request.url()).pathname==='/matches/'+ongoing.id);
+  const previewPath='/invites/'+ongoing.invite_code;
+  await page.route('**'+previewPath,async route=>{await opening;await route.continue();});
+  const requested=page.waitForRequest(request=>new URL(request.url()).pathname===previewPath);
   await page.getByTestId('notification-'+item.id).click();
   await requested;
   const oldPoll=page.waitForRequest(request=>new URL(request.url()).pathname==='/matches/'+waiting.id);

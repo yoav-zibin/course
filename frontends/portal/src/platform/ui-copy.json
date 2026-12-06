@@ -3833,14 +3833,14 @@
     "hi": "आपका खाता हर मैच क्लाउड में सहेजता है।",
     "ar": "يحفظ حسابك كل مباراة في السحابة."
   },
-  "This deletes your private match from your account and this device.": {
-    "es": "Esto elimina tu partida privada de tu cuenta y de este dispositivo.",
-    "fr": "Cette action supprime votre partie privée de votre compte et de cet appareil.",
-    "de": "Dadurch wird deine private Partie aus deinem Konto und von diesem Gerät gelöscht.",
-    "pt": "Isso exclui sua partida privada da conta e deste dispositivo.",
-    "zh": "这会从你的账号和此设备中删除这场私人对局。",
-    "hi": "इससे आपका निजी मैच आपके खाते और इस डिवाइस से मिट जाएगा।",
-    "ar": "سيؤدي هذا إلى حذف مباراتك الخاصة من حسابك ومن هذا الجهاز."
+  "This deletes your match from your account and this device.": {
+    "es": "Esto elimina tu partida de tu cuenta y de este dispositivo.",
+    "fr": "Cette action supprime votre partie de votre compte et de cet appareil.",
+    "de": "Dadurch wird deine Partie aus deinem Konto und von diesem Gerät gelöscht.",
+    "pt": "Isso exclui sua partida da conta e deste dispositivo.",
+    "zh": "这会从你的账号和此设备中删除这场对局。",
+    "hi": "इससे आपका मैच आपके खाते और इस डिवाइस से मिट जाएगा।",
+    "ar": "سيؤدي هذا إلى حذف مباراتك من حسابك ومن هذا الجهاز."
   },
   "No single-player matches yet. Choose a game to get started.": {
     "es": "Aún no hay partidas individuales. Elige un juego para empezar.",
@@ -3869,14 +3869,14 @@
     "hi": "कंप्यूटर से खेलें, डिवाइस पास करें या दोस्तों को बुलाएँ। सभी मैच वेब, iPhone और Android पर आपके खाते में सहेजे जाते हैं।",
     "ar": "العب ضد الكمبيوتر أو مرّر الجهاز أو ادعُ أصدقاءك. تُحفظ جميع المباريات في حسابك عبر الويب وiPhone وAndroid."
   },
-  "A private match against computers, saved to your account. Your seat is chosen randomly.": {
-    "es": "Una partida privada contra computadoras, guardada en tu cuenta. Tu asiento se elige al azar.",
-    "fr": "Une partie privée contre des ordinateurs, enregistrée dans votre compte. Votre place est choisie au hasard.",
-    "de": "Eine private Partie gegen Computer, in deinem Konto gespeichert. Dein Platz wird zufällig gewählt.",
-    "pt": "Uma partida privada contra computadores, salva na sua conta. Seu lugar é escolhido aleatoriamente.",
-    "zh": "与你的账号关联的私人电脑对局。你的位置随机分配。",
-    "hi": "कंप्यूटर के विरुद्ध निजी मैच आपके खाते में सहेजा जाता है। आपकी सीट यादृच्छिक रूप से चुनी जाती है।",
-    "ar": "مباراة خاصة ضد الكمبيوتر، محفوظة في حسابك. يتم اختيار مقعدك عشوائيًا."
+  "A match against computers, saved to your account. Your seat is chosen randomly.": {
+    "es": "Una partida contra computadoras, guardada en tu cuenta. Tu asiento se elige al azar.",
+    "fr": "Une partie contre des ordinateurs, enregistrée dans votre compte. Votre place est choisie au hasard.",
+    "de": "Eine Partie gegen Computer, in deinem Konto gespeichert. Dein Platz wird zufällig gewählt.",
+    "pt": "Uma partida contra computadores, salva na sua conta. Seu lugar é escolhido aleatoriamente.",
+    "zh": "与你的账号关联的电脑对局。你的位置随机分配。",
+    "hi": "कंप्यूटर के विरुद्ध मैच आपके खाते में सहेजा जाता है। आपकी सीट यादृच्छिक रूप से चुनी जाती है।",
+    "ar": "مباراة ضد الكمبيوتر، محفوظة في حسابك. يتم اختيار مقعدك عشوائيًا."
   },
   "Play with other people, with no computer opponents. Share the invite so friends can join. Turn notifications keep everyone up to date.": {
     "es": "Juega con otras personas, sin computadoras. Comparte la invitación para que tus amigos se unan. Las notificaciones de turno mantienen a todos al día.",
@@ -3887,23 +3887,23 @@
     "hi": "दूसरे लोगों के साथ खेलें, कंप्यूटर विरोधियों के बिना। दोस्तों को जोड़ने के लिए आमंत्रण साझा करें। बारी की सूचनाएँ सभी को जानकारी देती हैं।",
     "ar": "العب مع أشخاص آخرين دون خصوم من الكمبيوتر. شارك الدعوة لينضم الأصدقاء. تُبقي إشعارات الأدوار الجميع على اطلاع."
   },
-  "A private game saved to your account.": {
-    "es": "Una partida privada guardada en tu cuenta.",
-    "fr": "Une partie privée enregistrée dans votre compte.",
-    "de": "Ein privates Spiel in deinem Konto.",
-    "pt": "Um jogo privado salvo na sua conta.",
-    "zh": "保存到你账号的私人游戏。",
-    "hi": "आपके खाते में सहेजा गया निजी गेम।",
-    "ar": "لعبة خاصة محفوظة في حسابك."
+  "A game saved to your account.": {
+    "es": "Una partida guardada en tu cuenta.",
+    "fr": "Une partie enregistrée dans votre compte.",
+    "de": "Ein Spiel in deinem Konto.",
+    "pt": "Um jogo salvo na sua conta.",
+    "zh": "保存到你账号的游戏。",
+    "hi": "आपके खाते में सहेजा गया गेम।",
+    "ar": "لعبة محفوظة في حسابك."
   },
-  "Take turns with friends on one device. Only your account sees this match.": {
-    "es": "Túrnate con amigos en un dispositivo. Solo tu cuenta puede ver esta partida.",
-    "fr": "Jouez à tour de rôle avec des amis sur un appareil. Seul votre compte peut voir cette partie.",
-    "de": "Spielt abwechselnd mit Freunden auf einem Gerät. Nur dein Konto kann diese Partie sehen.",
-    "pt": "Reveze com amigos em um dispositivo. Só sua conta pode ver esta partida.",
-    "zh": "与好友轮流使用同一设备。只有你的账号能查看这场对局。",
-    "hi": "एक डिवाइस पर दोस्तों के साथ बारी-बारी से खेलें। केवल आपका खाता यह मैच देख सकता है।",
-    "ar": "تناوب اللعب مع الأصدقاء على جهاز واحد. حسابك وحده يمكنه رؤية هذه المباراة."
+  "Take turns with friends on one device.": {
+    "es": "Túrnate con amigos en un dispositivo.",
+    "fr": "Jouez à tour de rôle avec des amis sur un appareil.",
+    "de": "Spielt abwechselnd mit Freunden auf einem Gerät.",
+    "pt": "Reveze com amigos em um dispositivo.",
+    "zh": "与好友轮流使用同一设备。",
+    "hi": "एक डिवाइस पर दोस्तों के साथ बारी-बारी से खेलें।",
+    "ar": "تناوب اللعب مع الأصدقاء على جهاز واحد."
   },
   "Every match is saved to your account. Single-player matches are private; multiplayer matches are shared with human players.": {
     "es": "Cada partida se guarda en tu cuenta. Las individuales son privadas; las multijugador se comparten con personas.",
@@ -3914,14 +3914,14 @@
     "hi": "हर मैच आपके खाते में सहेजा जाता है। एकल-खिलाड़ी मैच निजी हैं; मल्टीप्लेयर मैच मानव खिलाड़ियों के साथ साझा होते हैं।",
     "ar": "تُحفظ كل مباراة في حسابك. المباريات الفردية خاصة؛ والمباريات متعددة اللاعبين مشتركة مع لاعبين بشريين."
   },
-  "Your private computer and pass-and-play matches save locally first and sync to the cloud. Download a game once, then keep playing offline.": {
-    "es": "Tus partidas privadas contra computadoras y por turnos en un dispositivo se guardan primero localmente y se sincronizan con la nube. Descarga un juego una vez y sigue sin conexión.",
-    "fr": "Vos parties privées contre l’ordinateur ou sur un appareil partagé sont d’abord enregistrées localement, puis synchronisées dans le cloud. Téléchargez un jeu une fois pour continuer hors connexion.",
-    "de": "Deine privaten Computer- und Weiterreichen-Partien werden zuerst lokal gespeichert und mit der Cloud synchronisiert. Lade ein Spiel einmal herunter und spiele offline weiter.",
-    "pt": "Suas partidas privadas contra computadores e no mesmo dispositivo são salvas primeiro localmente e sincronizadas com a nuvem. Baixe um jogo uma vez e continue offline.",
-    "zh": "你的私人电脑对局和传递设备对局会先保存在本地，再同步到云端。下载游戏一次后，即可继续离线游玩。",
-    "hi": "कंप्यूटर और डिवाइस पास करके खेले जाने वाले आपके निजी मैच पहले स्थानीय रूप से सहेजे जाते हैं, फिर क्लाउड से सिंक होते हैं। गेम एक बार डाउनलोड करें, फिर ऑफ़लाइन खेलते रहें।",
-    "ar": "تُحفظ مبارياتك الخاصة ضد الكمبيوتر وبتمرير الجهاز محليًا أولًا ثم تُزامَن مع السحابة. نزّل اللعبة مرة واحدة ثم واصل اللعب دون اتصال."
+  "Your computer and pass-and-play matches save locally first and sync to the cloud. Download a game once, then keep playing offline.": {
+    "es": "Tus partidas contra computadoras y por turnos en un dispositivo se guardan primero localmente y se sincronizan con la nube. Descarga un juego una vez y sigue sin conexión.",
+    "fr": "Vos parties contre l’ordinateur ou sur un appareil partagé sont d’abord enregistrées localement, puis synchronisées dans le cloud. Téléchargez un jeu une fois pour continuer hors connexion.",
+    "de": "Deine Computer- und Weiterreichen-Partien werden zuerst lokal gespeichert und mit der Cloud synchronisiert. Lade ein Spiel einmal herunter und spiele offline weiter.",
+    "pt": "Suas partidas contra computadores e no mesmo dispositivo são salvas primeiro localmente e sincronizadas com a nuvem. Baixe um jogo uma vez e continue offline.",
+    "zh": "你的电脑对局和传递设备对局会先保存在本地，再同步到云端。下载游戏一次后，即可继续离线游玩。",
+    "hi": "कंप्यूटर और डिवाइस पास करके खेले जाने वाले आपके मैच पहले स्थानीय रूप से सहेजे जाते हैं, फिर क्लाउड से सिंक होते हैं। गेम एक बार डाउनलोड करें, फिर ऑफ़लाइन खेलते रहें।",
+    "ar": "تُحفظ مبارياتك ضد الكمبيوتر وبتمرير الجهاز محليًا أولًا ثم تُزامَن مع السحابة. نزّل اللعبة مرة واحدة ثم واصل اللعب دون اتصال."
   },
   "Choose an unsynced single-player save first.": {
     "es": "Primero elige una partida individual guardada que aún no se haya sincronizado.",
