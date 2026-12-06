@@ -6,7 +6,7 @@ from game_platform.game_testing import test_server_code
 
 
 def examples(code, server, spec, rules):
-    results = verify_examples(server, spec['tests'])
+    results = verify_examples(server, spec['tests'], public_rules_state=spec.get('public_rules_state', False))
     return {'passed': all(item['passed'] for item in results), 'details': results}
 
 
@@ -49,6 +49,7 @@ def random_walks(code, server, spec, rules):
         game_schemas=game_schemas,
         rules=rules,
         contract=test_schemas,
+        public_rules_state=spec.get('public_rules_state', False),
         # Keep ordinary verification at 8s. A long first complete board game
         # may use up to 30s, below the import subprocess's 200s timeout. Further
         # walks retain the 8s deadline and all existing failure assertions.

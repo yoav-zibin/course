@@ -144,7 +144,8 @@ def submission_by_id(store, digest, submission_id):
     return None
 
 
-def record_submission(store, *, secret, game_name, body_dict, browser_version=None, runtime_schemas=None):
+def record_submission(store, *, secret, game_name, body_dict, browser_version=None, runtime_schemas=None,
+                      public_rules_state=False):
     """Step 1: store the exact import payload under test, chunked like a
     game body, and return the submission row."""
     submission_id = secrets_module.token_hex(16)
@@ -167,6 +168,8 @@ def record_submission(store, *, secret, game_name, body_dict, browser_version=No
         "created_at": _now(),
         "created_ns": time.time_ns(),
     }
+    if public_rules_state:
+        row["public_rules_state"] = True
     if credential_redacted:
         row["credential_redacted"] = True
     with store.atomic():
@@ -303,7 +306,17 @@ def run_server_checks(body):
     from game_platform import game_checks
     from game_platform.game_testing import format_report, test_server_code
 
-    spec = {"tests": body.unit_tests}
+    from game_platform.game_logic import GameLogicError
+    from game_platform.public_game_state import verify_public_view
+
+    if body.all_state_public:
+        try:
+            verify_public_view(body.server_code)
+        except GameLogicError as exc:
+            return {"passed": False, "error": str(exc), "checks": {}}
+        if body.unit_tests["view_schema"] != body.unit_tests["state_schema"]:
+            return {"passed": False, "error": "Public rules state uses the same schema for state and view", "checks": {}}
+    spec = {"tests": body.unit_tests, "public_rules_state": body.all_state_public}
     rules = body.game_rules()
     started = time.monotonic()
     checks = {
@@ -326,6 +339,7 @@ def run_server_checks(body):
         },
         rules=rules,
         contract=body.unit_tests,
+        public_rules_state=body.all_state_public,
         budget_seconds=24,
         max_walks=1000,
     )
@@ -1159,12 +1173,13 @@ def make_router(platform_dependency):
 
         if body.game_id:
             game_edit_target(request, platform, body.game_id, payload.secret)
-        verify_submission(body)
+        verified = verify_submission(body)
         row = record_submission(
             store,
             secret=payload.secret,
             game_name=payload.game_name,
             body_dict=body.model_dump(),
+            public_rules_state=verified.get("public_rules_state", False),
         )
         return {
             "submission_id": row["id"],

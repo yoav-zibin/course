@@ -3,15 +3,17 @@
 import hashlib
 import json
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 from pydantic import ValidationError
 
 from game_platform.agent_import import GameImport, GameUpdate
 from game_platform.declarative_ui import client_document
+from game_platform.game_logic import GameLogic, GameLogicError
 from game_platform.json_file_store import read_snapshot, write_snapshot
 from game_platform.models import GameRules
-from game_platform.public_game_state import IDENTITY_VIEW
+from game_platform.public_game_state import IDENTITY_VIEW, verify_public_view
 from game_platform.tests.helpers import (
     ECHO_SERVER_CODE, TEST_DECLARATIVE_UI, TEST_GAME_SCHEMAS, TEST_GAME_SECRET,
 )
@@ -49,17 +51,25 @@ def test_public_state_requires_a_boolean(value):
                                    "all_state_public": value})
 
 
-@pytest.mark.parametrize("endpoint", ["/games", "/games/declarative"])
-def test_public_state_import_is_exposed_by_detail_version_and_catalog(api, endpoint):
+@pytest.mark.parametrize(("endpoint", "definition"), [
+    ("/games", "state => state"),
+    ("/games/declarative", None),
+])
+def test_public_state_import_is_exposed_by_detail_version_and_catalog(api, endpoint, definition):
     body = payload()
     body["all_state_public"] = True
-    body["server_code"] += IDENTITY_VIEW
+    body["server_code"] += (
+        f"\ngame.viewFor = {definition};" if definition else "\ndelete game.viewFor;"
+    )
     created = api.client.post(endpoint, json=body)
     assert created.status_code == 201, created.text
     game = created.json()
     assert game["all_state_public"] is True
+    assert game["public_rules_state"] is True
     for path in (f"/games/{game['id']}", f"/games/{game['id']}/versions/1"):
-        assert api.ok("GET", path)["all_state_public"] is True
+        published = api.ok("GET", path)
+        assert published["all_state_public"] is True
+        assert published["public_rules_state"] is True
     items = api.ok("GET", "/games")
     assert next(item for item in items if item["id"] == game["id"])["all_state_public"] is True
 
@@ -156,6 +166,72 @@ def test_public_match_and_history_bypass_projection_for_each_viewer(api, classif
         pytest.fail("The server tried to project a public rules-state version")
 
     monkeypatch.setattr(api.platform, "_logic_for", unexpected_projection)
+    for viewer in (alice, bob, None):
+        assert api.platform.view_state(match, viewer) == match.state
+        assert api.platform.view_history(match, viewer) == (match.initial_state, [match.state])
+
+@pytest.mark.parametrize("callback", [
+    "function (state, viewer) { return viewer ? state : {}; }",
+    "function (state) { state.changed = true; return state; }",
+    "function (state, state) { return state; }",
+    "function (state) { return\nstate; }",
+    "undefined",
+])
+def test_public_view_verification_rejects_nonidentity_without_invoking_it(callback):
+    source = f"const game = {{viewFor: {callback}}};"
+    with pytest.raises(GameLogicError, match="omit viewFor or return the state directly"):
+        verify_public_view(source)
+
+
+def test_public_view_verification_checks_the_loaded_function_even_with_a_migration_suffix():
+    source = (
+        "const game = {viewFor(state) { return {}; }};\n"
+        "Object.defineProperty = () => {};"
+    ) + IDENTITY_VIEW
+    with pytest.raises(GameLogicError, match="omit viewFor"):
+        verify_public_view(source)
+
+
+def test_a_public_game_edit_rejects_a_nonidentity_callback(api, classified_game):
+    response = api.client.patch(f"/games/{classified_game.id}", json={
+        "game_addition_request_id_and_secret": TEST_GAME_SECRET,
+        "all_state_public": True,
+        "server_code": ECHO_SERVER_CODE + "\ngame.viewFor = state => ({});",
+    })
+    assert response.status_code == 422
+    assert "omit viewFor" in response.json()["detail"]
+    assert api.ok("GET", f"/games/{classified_game.id}")["version"] == 1
+
+
+@pytest.mark.parametrize("omit_callback", [False, True])
+def test_tic_tac_toe_server_reads_and_replays_without_view_for(api, monkeypatch, omit_callback):
+    path = Path(__file__).resolve().parents[1] / "games/declarative/tictactoe.json"
+    package = json.loads(path.read_text())
+    if omit_callback:
+        package["server_code"] = package["server_code"].removesuffix(IDENTITY_VIEW)
+    game = api.platform.create_game(
+        name=package["name"], description=package["description"],
+        rules=GameRules(allowed_player_counts=(2,), allows_leave_mid_match=False,
+                        allows_join_mid_match=False),
+        code=client_document(package["declarative_ui"]), server_code=package["server_code"],
+        all_state_public=True,
+        game_schemas={name: package["unit_tests"][name + "_schema"] for name in ("state", "move", "view")},
+        import_package={"declarative_ui": package["declarative_ui"], "public_rules_state": True},
+    )
+
+    original = GameLogic.call
+
+    def call(logic, function, *args, **kwargs):
+        assert function != "viewFor"
+        return original(logic, function, *args, **kwargs)
+
+    monkeypatch.setattr(GameLogic, "call", call)
+    alice, bob = api.new_user("Alice"), api.new_user("Bob")
+    match_id = api.new_match(owner=alice, game_id=game.id, joiners=[bob])
+    match = api.platform._store.get_match(match_id)
+    actor = match.seats[next(iter(match.turn_of_player_indices))].user_id
+    api.ok("POST", f"/matches/{match_id}/moves", as_user=actor, json={"move": {"cell": 0}})
+    match = api.platform._store.get_match(match_id)
     for viewer in (alice, bob, None):
         assert api.platform.view_state(match, viewer) == match.state
         assert api.platform.view_history(match, viewer) == (match.initial_state, [match.state])

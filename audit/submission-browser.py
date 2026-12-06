@@ -135,10 +135,15 @@ def browser_report(candidate, *, vm=False):
 
 
 def development_candidate(body):
+    from game_platform.public_game_state import verify_public_view
+
+    if body.all_state_public:
+        verify_public_view(body.server_code)
     return {"inputs_hash": "0" * 64, "game": {
         "id": "development-candidate", "version": 1, "name": body.name, "description": body.description,
         "renderer_type": "declarative", "code": body.client_code, "declarative_ui": body.declarative_ui,
         "server_code": body.server_code, "game_schemas": body.game_schemas(),
+        "public_rules_state": body.all_state_public,
         "game_logic_rules": body.rules, "game_ui_rules": body.ui_instructions,
         "tutorial_html": body.tutorial["html"], "tutorial_text": body.tutorial["text"],
         "translations": {lang: translation.model_dump() for lang, translation in body.translations.items()},

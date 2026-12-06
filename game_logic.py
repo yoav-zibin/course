@@ -122,6 +122,16 @@ function __random() {
 }
 Math.random = __random;
 
+const __inspectViewFor = (() => {
+  const describe = Object.getOwnPropertyDescriptor;
+  const source = Function.prototype.call.bind(Function.prototype.toString);
+  return () => {
+    const callback = describe(game, "viewFor");
+    if (!callback) return "viewFor" in game ? false : null;
+    return typeof callback.value === "function" ? source(callback.value) : false;
+  };
+})();
+
 // A frozen clock: a no-argument Date is the move's time (set by __invoke
 // on every call) and Date.now() agrees with it, so a replay sees exactly
 // the same time as the original call.
@@ -576,6 +586,17 @@ class GameLogic:
                     )
                     self._drop_context()
                     raise
+
+    def view_for_source(self) -> str | bool | None:
+        """Inspect the callback without invoking it. False denotes an unsupported declaration."""
+        with self._lock:
+            self.load()
+            try:
+                return self._context.eval("__inspectViewFor()")
+            except quickjs.JSException as error:
+                raise GameLogicError("game.viewFor could not be inspected") from error
+            finally:
+                self._drop_context()
 
     def _drop_context(self) -> None:
         self._context = None

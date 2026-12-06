@@ -138,6 +138,7 @@ def test_server_code(
     max_moves_per_walk: int = 1000,
     run_seed: int | None = None,
     contract: dict | None = None,
+    public_rules_state: bool | None = None,
     sample_observer: Callable[[str, tuple[Any, ...], Any], None] | None = None,
 ) -> GameTestReport:
     """Tests [server_code] under [rules] with random walks, replaying
@@ -160,7 +161,7 @@ def test_server_code(
             isolate_calls=False,
         )
     public_rules_state = (
-        uses_public_rules_state(True, server_code)
+        (uses_public_rules_state(True, server_code) if public_rules_state is None else public_rules_state)
         and game_schemas.get("state") == game_schemas.get("view")
         and (not contract or contract["state_schema"] == contract["view_schema"])
     )

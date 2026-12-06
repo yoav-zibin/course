@@ -86,7 +86,7 @@ def _uses_player_left(case):
     return 'move' in case and (case['move'] is None or case['move'] == {'type': 'leave'})
 
 
-def verify_examples(code, contract):
+def verify_examples(code, contract, *, public_rules_state=False):
     logic = ContractLogic(code, contract, isolate_calls=False)
     results = []
     for case in contract['cases']:
@@ -94,6 +94,8 @@ def verify_examples(code, contract):
             ctx = {k:v for k,v in case['ctx'].items() if k != 'seed'}
             seed = case['ctx']['seed']
             def call(fn, *args):
+                if fn == 'viewFor' and public_rules_state:
+                    return args[0]
                 first = logic.call(fn,*args,ctx=ctx,seed=seed)
                 random_draw = logic.last_call_used_random and fn in ('newMatch','applyMove')
                 second = logic.call(fn,*args,ctx=ctx,seed=seed)

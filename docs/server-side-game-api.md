@@ -68,17 +68,23 @@ every step. Public rolls generated on demand qualify. Private hands, face-down
 cards, unrevealed answers, concealed deck order and stored secret random seeds
 require `all_state_public: false`.
 
-End the public version’s server source with this identity callback.
+Omit `game.viewFor` for a public game, or define it as an identity
+callback that directly returns its first argument.
 
 ```js
-Object.defineProperty(game, 'viewFor', {value: function (state) { return state; }});
+const game = {
+  // Other game callbacks go here.
+  viewFor(state) { return state; },
+};
 ```
 
-Keep its own line and final newline. The platform uses this declaration with the
-Boolean to identify the shared-state wire format. Set `view_schema` to the
-same schema as `state_schema` and use the exact before/after states for the view
-fields in unit-test cases. The server and offline player pass the rules state
-through directly. Older pinned versions keep their original wire format.
+The submission and edit checks inspect the loaded declaration and reject
+viewer-specific output, copies and mutations. Set `view_schema` to the same
+schema as `state_schema` and use the exact before/after states for the view
+fields in test cases. Verified public versions pass the rules state through
+directly. Match reads, replays and the submission runner skip `viewFor`.
+Older pinned versions that supplied their presentation through `viewFor`
+continue to use that format for their saved matches.
 
 Compute legal highlights, orientation, viewer labels and other derived display
 data in the declarative reducer. Use the supplied `my_player_index`, the player
@@ -394,8 +400,9 @@ The bounded validator runs approved examples, settlement/move probes and up to
 1000 random walks of up to 1000 moves each. See [the import reference](agent-game-import.md)
 for current limits. Each walk uses a random player count, either all humans or one human plus
 computers, random `max_loss` values and a random seed; moves come from
-`computerMove`/`randomMove`; `viewFor` is called for every player and a
-spectator after each move; joins/leaves happen occasionally if allowed
+`computerMove`/`randomMove`. Hidden-state walks check `viewFor` for each player
+and a spectator after each move. Public-state walks use the rules state
+directly. Joins and leaves happen occasionally if allowed
 (full and partial payout distributions are checked, and departed seats remain
 inactive at their original indices); malformed
 moves are fuzzed into `applyMove`. Every result is validated

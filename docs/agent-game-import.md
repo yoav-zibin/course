@@ -100,8 +100,9 @@ device handoff between turns in local pass-and-play. Hidden-state games can set
 rules conceal information from every seat. Set it to true for private hands,
 boards or choices. Omitting it defaults to showing the handoff for hidden-state
 games. Omit it for public-state games. Both flags are versioned and exposed in
-catalog summaries and game details. New public-state packages use
-the [identity view and shared state contract](server-side-game-api.md#public-rules-state-and-private-projections).
+catalog summaries and game details. New public-state packages and
+changed public server code may omit `viewFor` or return the rules state
+directly. See the [shared state contract](server-side-game-api.md#public-rules-state-and-private-projections).
 `game_addition_request_id_and_secret` (required, 16–200 characters) is a long
 random secret the agent picks when creating the game. Keep it for future PATCH
 updates. Only its SHA-256 hash is stored on the game; API responses never return

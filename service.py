@@ -60,7 +60,6 @@ from game_platform.models import (
     UserNotification,
     WebPushSubscription,
 )
-from game_platform.public_game_state import uses_public_rules_state
 from game_platform.game_logic import (
     TIME_LIMIT_SECONDS,
     GameLogic,
@@ -2754,6 +2753,7 @@ class GamePlatform:
                     contract=(updated.import_package or {}).get("unit_tests")
                     if _import_package is not UNSET
                     else None,
+                    public_rules_state=updated.public_rules_state,
                 )
             # Matches and offline clients pin the executable package and its
             # state-visibility policy to a game version.
@@ -2761,6 +2761,7 @@ class GamePlatform:
                 server_contract_changed
                 or client_code_changed
                 or updated.all_state_public != game.all_state_public
+                or updated.public_rules_state != game.public_rules_state
                 or updated.pass_and_play_handoff != game.pass_and_play_handoff
                 or (updated.import_package or {}).get("declarative_ui")
                 != (game.import_package or {}).get("declarative_ui")
@@ -3554,6 +3555,7 @@ class GamePlatform:
         game_id: str | None,
         budget_seconds: float = 10.0,
         contract: dict[str, JsonValue] | None = None,
+        public_rules_state: bool = False,
     ) -> GameTestReport:
         stored = (
             self._store.get_game_test_seeds(game_id) if game_id else None
@@ -3564,7 +3566,8 @@ class GamePlatform:
         if contract:
             from game_platform.game_contract import verify_examples
             from game_platform.game_testing import TestFailure
-            failures = [result for result in verify_examples(server_code, contract) if not result['passed']]
+            examples = verify_examples(server_code, contract, public_rules_state=public_rules_state)
+            failures = [result for result in examples if not result['passed']]
             if failures:
                 return GameTestReport(passed=False, walks_completed=0, moves_made=0, too_slow=False,
                     failures=tuple(TestFailure(function='approved_example', message=result['name'] + ': ' + result['error'],
@@ -3576,6 +3579,7 @@ class GamePlatform:
             rules=rules,
             regression_seeds=stored.seeds if stored else (),
             contract=contract,
+            public_rules_state=public_rules_state,
             budget_seconds=budget_seconds,
         )
         if game_id:
@@ -3596,6 +3600,7 @@ class GamePlatform:
         *,
         budget_seconds: float = 10.0,
         contract: dict[str, JsonValue] | None = None,
+        public_rules_state: bool = False,
     ) -> None:
         """The publish gate (Phase 5): server code about to be published
         must pass the random-walk tests, or publishing is refused. The schemas are
@@ -3611,6 +3616,7 @@ class GamePlatform:
             game_id=game_id,
             budget_seconds=budget_seconds,
             contract=contract,
+            public_rules_state=public_rules_state,
         )
         if report.passed:
             return
@@ -4321,7 +4327,7 @@ class GamePlatform:
             # No server code, no view (every game has server code; this
             # covers records that predate that requirement).
             return None
-        if uses_public_rules_state(game.all_state_public, game.server_code):
+        if game.public_rules_state:
             return match.state
         seat = match.seat_of(caller_id) if caller_id else None
         # Whose eyes: an active seat (or a seat in a finished match) sees
@@ -4350,7 +4356,7 @@ class GamePlatform:
         if caller_id == match.owner_user_id:
             return True
         game = self._store.get_game_version(match.game_id, match.game_version)
-        return bool(game and uses_public_rules_state(game.all_state_public, game.server_code))
+        return bool(game and game.public_rules_state)
 
     def view_history(
         self, match: Match, caller_id: str | None

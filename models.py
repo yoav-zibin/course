@@ -250,6 +250,15 @@ class Game:
     published: bool = True
 
     @property
+    def public_rules_state(self) -> bool:
+        from game_platform.public_game_state import uses_public_rules_state
+
+        return uses_public_rules_state(
+            self.all_state_public, self.server_code,
+            verified=(self.import_package or {}).get("public_rules_state") is True,
+        )
+
+    @property
     def is_declarative(self) -> bool:
         """Whether this stored version has the portable presentation contract."""
         return isinstance((self.import_package or {}).get("declarative_ui"), dict)

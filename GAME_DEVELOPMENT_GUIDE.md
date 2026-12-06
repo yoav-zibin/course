@@ -22,7 +22,7 @@ game, follow the partial-update instructions below.
    player IDs, `draw` for a tie, `loss` for a solo or cooperative defeat, or
    `finished` for a game that ends without a competitive result.
 2. Define state, move and view schemas and complete initial, intermediate and terminal examples.
-   For public games, use the [identity view contract](docs/server-side-game-api.md#public-rules-state-and-private-projections)
+   For public games, omit `viewFor` or follow the [identity view contract](docs/server-side-game-api.md#public-rules-state-and-private-projections)
    and derive player-specific display data inside the presentation reducer.
    For hidden-state games, compare `viewFor` for every seat at the same position
    in each phase. Set `pass_and_play_handoff: false` when the board and gameplay

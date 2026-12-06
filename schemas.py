@@ -538,6 +538,7 @@ class GameSummaryOut(BaseModel):
 
 
 class GameOut(GameSummaryOut):
+    public_rules_state: bool = Field(default=False, exclude_if=lambda value: not value)
     game_logic_rules: str = ""
     game_ui_rules: str = ""
     tutorial_html: str = ""
@@ -554,6 +555,7 @@ class GameOut(GameSummaryOut):
     def of(cls, game: Game) -> "GameOut":
         return cls(
             **GameSummaryOut.of(game).model_dump(),
+            public_rules_state=game.public_rules_state,
             game_logic_rules=(game.import_package or {}).get("rules_text", ""),
             game_ui_rules=(game.import_package or {}).get("ui_text", ""),
             tutorial_html=(game.import_package or {}).get("tutorial", {}).get("html", ""),

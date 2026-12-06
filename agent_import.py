@@ -15,7 +15,8 @@ from starlette.concurrency import run_in_threadpool
 from game_platform.game_artifacts import text, validate_artifact, validate_test_rosters
 from game_platform.game_catalog import NEW_GAMES_CATEGORY, game_categories
 from game_platform.i18n import LOCALE_CODES as LANGUAGES
-from game_platform.public_game_state import uses_public_rules_state
+from game_platform.game_logic import GameLogicError
+from game_platform.public_game_state import verify_public_view
 from game_platform.models import GameRules, package_secret_hash, with_package_secret_hash
 from game_platform.schemas import GameOut, Name, PlayerCounts
 from game_platform.service import InvalidRequestError
@@ -265,9 +266,10 @@ def merge_update(game, patch):
         if 'declarative_ui' in changed and 'client_code' not in patch.model_fields_set:
             body.client_code = None
         body._normalize_presentation()
-    if (body.all_state_public and uses_public_rules_state(game.all_state_public, game.server_code)
-            and not uses_public_rules_state(body.all_state_public, body.server_code)):
-        raise InvalidRequestError('Keep the public identity viewFor when editing the server code')
+    if body.all_state_public and changed & {'all_state_public', 'server_code'} and 'unit_tests' not in changed:
+        schemas = game.game_schemas or {}
+        if schemas.get('view') != schemas.get('state'):
+            raise InvalidRequestError('Public rules state uses the same schema for state and view')
     if body.language not in LANGUAGES:
         raise InvalidRequestError(f'Unsupported language: {body.language!r}')
     return body, changed
@@ -308,18 +310,21 @@ def prepare(body, *, changed_fields=None):
     """Validate without writes. Run in a killable process, including user schemas."""
     creating = changed_fields is None
     changed = set(GameImport.model_fields) if creating else set(changed_fields)
-    public_rules_state = uses_public_rules_state(body.all_state_public, body.server_code)
-    if creating and body.game_id is None and body.all_state_public and not public_rules_state:
-        raise InvalidRequestError('New public games must declare the identity viewFor described in the server-side game API')
-    if ((creating or changed & (LOGIC_FIELDS | {'all_state_public'}))
-            and public_rules_state
-            and body.unit_tests.get('view_schema') != body.unit_tests.get('state_schema')):
-        raise InvalidRequestError('Public rules state uses the same schema for state and view')
+    check_visibility = creating or bool(changed & (LOGIC_FIELDS | PRESENTATION_FIELDS | {'all_state_public'}))
+    public_rules_state = check_visibility and body.all_state_public
+    if public_rules_state:
+        if body.unit_tests.get('view_schema') != body.unit_tests.get('state_schema'):
+            raise InvalidRequestError('Public rules state uses the same schema for state and view')
+        try:
+            verify_public_view(body.server_code)
+        except GameLogicError as exc:
+            raise InvalidRequestError(str(exc)) from exc
 
     for code in (body.client_code, body.server_code):
         if len(code.encode('utf-8')) > MAX_CODE_BYTES:
             raise InvalidRequestError('Each code field must be at most 200000 UTF-8 bytes')
     values = {
+        'public_rules_state': public_rules_state,
         'understanding': {'text': body.rules, 'questions': []},
         'identity': {'display_name': body.name, 'short_description': body.description},
         'logic': {'text': body.rules, 'allowed_player_counts': body.allowed_player_counts,
@@ -398,6 +403,8 @@ def prepare(body, *, changed_fields=None):
         'images': body.images,
         'unit_tests': body.unit_tests,
     }
+    if public_rules_state:
+        package['public_rules_state'] = True
     if body.declarative_ui is not None:
         from game_platform.declarative_ui import verify_example_presentations
         if creating or changed & (PRESENTATION_FIELDS | {'unit_tests'}):
@@ -599,10 +606,11 @@ def make_router(platform_dependency):
                                           game_id=game_id, version=target.version + 1)
         if current['state'] in {'pending', 'passed'}:
             return {'browser_audit': current}
-        await run_in_threadpool(verify_submission, body, changed_fields=changed)
+        verified = await run_in_threadpool(verify_submission, body, changed_fields=changed)
         row = await run_in_threadpool(game_traces.record_submission, platform._store,
                                       secret=body.game_addition_request_id_and_secret, game_name=body.name,
                                       body_dict=body.model_dump(), browser_version=target.version + 1,
+                                      public_rules_state=verified.get('public_rules_state', False),
                                       runtime_schemas=None if changed & LOGIC_FIELDS else target.game_schemas)
         return {'submission_id': row['id'], 'browser_audit': {'state': 'pending'}}
 
@@ -643,6 +651,10 @@ def make_router(platform_dependency):
         package = copy.deepcopy(target.import_package or {})
         schemas = body.game_schemas() if changed & LOGIC_FIELDS else target.game_schemas
         if verified is not None:
+            if verified.get('public_rules_state'):
+                package['public_rules_state'] = True
+            elif not body.all_state_public:
+                package.pop('public_rules_state', None)
             for key, field in {
                 'language': 'language', 'translations': 'translations', 'rules_text': 'rules',
                 'ui_text': 'ui_instructions', 'tutorial': 'tutorial', 'images': 'images',

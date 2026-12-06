@@ -23,7 +23,7 @@ from pathlib import Path
 from game_platform.agent_import import GameImport
 from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.game_contract import ContractLogic
-from game_platform.public_game_state import uses_public_rules_state
+from game_platform.public_game_state import verify_public_view
 from game_platform.game_traces import RESOLUTIONS, canonical_json, step4_required_pairs
 from game_platform.tools.declarative_demo import DEMO_KINDS
 
@@ -1096,7 +1096,9 @@ def play_trace(body, *, seed, mode, human_seat=None, num_players=None, find_even
     ui = DeclarativeLogic(body.declarative_ui)
     result = logic.call("newMatch", ctx=ctx, seed=seed)
     states, moves, observations = [result["state"]], [], []
-    public_rules_state = uses_public_rules_state(body.all_state_public, body.server_code)
+    public_rules_state = body.all_state_public
+    if public_rules_state:
+        verify_public_view(body.server_code)
     local = [None] * count
     for index in range(1000):
         if result["turn"] is None or (

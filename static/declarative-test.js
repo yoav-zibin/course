@@ -48,7 +48,7 @@
     const mover = players.find(player => player.player_id === first.player_id)?.player_index ?? null;
     const turn = (first.turn || [first.player_id]).map(id => players.find(player => player.player_id === id)?.player_index);
     const publicState = body.all_state_public === true &&
-      body.server_code?.endsWith("\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n");
+      (body.public_rules_state === true || body.server_code?.endsWith("\nObject.defineProperty(game, 'viewFor', {value: function (state) { return state; }});\n"));
     const view = publicState ? first.state : first.view_of_mover;
     $("message").value = JSON.stringify({
       type: "state_changed", state: view, view, players, turn_of_player_indices: turn,

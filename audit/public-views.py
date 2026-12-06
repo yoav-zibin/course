@@ -11,9 +11,8 @@ from urllib.request import urlopen
 
 from game_platform.agent_import import GameImport
 from game_platform.declarative_ui import verify_example_presentations
-from game_platform.game_logic import GameLogic
 from game_platform.game_traces import RESOLUTIONS
-from game_platform.public_game_state import uses_public_rules_state
+from game_platform.public_game_state import verify_public_view
 from game_platform.tools.publish_declarative_games import (
     offered_events, play_trace, publication_configurations, scene_event,
 )
@@ -26,23 +25,18 @@ def verify_fixture(path):
     package = json.loads(path.read_text())
     if not package.get('all_state_public'):
         return
-    source = package['server_code']
-    if not uses_public_rules_state(package['all_state_public'], source):
-        raise ValueError('missing identity view')
+    verify_public_view(package['server_code'])
     contract = package['unit_tests']
-    schemas = {name: contract[name + '_schema'] for name in ('state', 'move', 'view')}
-    if schemas['view'] != schemas['state']:
+    if contract['view_schema'] != contract['state_schema']:
         raise ValueError('public view schema differs from the state schema')
-    logic = GameLogic(source, game_schemas=schemas)
     for case in contract['cases']:
-        ctx = case['ctx']
-        for name in ('state', 'expected_state'):
-            if name not in case:
-                continue
-            state = case[name]
-            for viewer in [None, *(player['id'] for player in ctx['players'])]:
-                if logic.call('viewFor', state, viewer, ctx=ctx) != state:
-                    raise ValueError(f"{case['name']}: viewer received a different state")
+        if case['view_of_mover'] != case['state'] or case['view_of_other'] != case['state']:
+            raise ValueError(f"{case['name']}: before views must equal the rules state")
+        if 'expected_state' in case and (
+            case['expected_view_of_mover'] != case['expected_state']
+            or case['expected_view_of_other'] != case['expected_state']
+        ):
+            raise ValueError(f"{case['name']}: after views must equal the rules state")
     verify_example_presentations(package['declarative_ui'], contract['cases'])
 
 

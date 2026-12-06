@@ -180,6 +180,24 @@ def test_submission_with_broken_code_is_rejected_and_not_stored(api):
     assert response.status_code == 404
 
 
+def test_public_submission_rejects_projection_and_accepts_an_omitted_view(api):
+    public = {**BODY, "all_state_public": True}
+    response = api.client.post(
+        "/game-test/submissions",
+        json={"secret": SECRET, "game_name": BODY["name"], "body": public},
+    )
+    assert response.status_code == 422
+    assert "omit viewFor" in response.json()["detail"]
+    assert api.client.get("/game-test/submission", params={"secret": SECRET}).status_code == 404
+
+    public["server_code"] += "\ndelete game.viewFor;"
+    submission_id = submit(api, body=public)
+    check = api.ok("POST", "/game-test/server-check", json={
+        "secret": SECRET, "submission_id": submission_id,
+    })
+    assert check["passed"], check
+
+
 def test_submission_rejects_a_mismatched_secret(api):
     response = api.client.post(
         "/game-test/submissions",
