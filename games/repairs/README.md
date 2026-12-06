@@ -13968,3 +13968,9 @@ For these patches, serialize JSON as sorted two-space UTF-8 with unescaped Unico
 Export `server_code` from [pinned v6](https://buildplay.fun/games/2b0eb3d7-d297-4aee-86e2-306fd5b29b2b/versions/6)
 as `server.js` and apply [the dice repair](catan-seafarers-v6-dice.patch) with
 `patch -p1 --fuzz=0`. The match random stream generates each game's roll sequence.
+
+### Catan: Cities & Knights v3 dice
+
+Export `server_code` from [pinned v2](https://buildplay.fun/games/05c3a0f8-45e4-4de4-b150-eec40ddbb5c3/versions/2)
+as `server.js` and apply [the dice repair](catan-cities-knights-v2-dice.patch)
+with `patch -p1 --fuzz=0`. The match random stream generates each game's roll sequence.
