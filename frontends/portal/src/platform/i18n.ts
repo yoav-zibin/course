@@ -93,7 +93,8 @@ function savedLocale(raw: string | null): string | undefined {
   if (!raw) return undefined;
   let value: unknown = raw;
   try { value = JSON.parse(raw); } catch { /* Older Portal versions stored a bare locale. */ }
-  return typeof value === 'string' && locales.some(item => item.code === value) ? value : undefined;
+  // The cached locale list can be incomplete at startup.
+  return typeof value === 'string' && /^[a-z]{2,3}(?:[-_][a-z0-9]{2,8})*$/i.test(value) ? value : undefined;
 }
 export async function configureI18n(base: string, preferred?: string, localOnly = false, onCached?:()=>void): Promise<void> {
   baseUrl = base; offlineOnly = localOnly;
