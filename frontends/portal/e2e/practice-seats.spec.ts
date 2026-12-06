@@ -1,12 +1,15 @@
 import {test,expect,type Page} from '@playwright/test';
 import {ensureMatchMenuOpen,ensureMatchMenuClosed,createUser,loginAs,uniqueName} from './helpers';
 
+const cloudByPage=new WeakMap<Page,Map<string,any>>();
+
 test.beforeEach(async({baseURL,page,request})=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Practice checks require a disposable loopback server.');
   await loginAs(page,await createUser(request,uniqueName('Practice owner')));
   // These renderer/seat fixtures deliberately have no catalog records. Keep the
   // cloud transport explicit; real persistence is covered by cloud-single-player.
   const cloud=new Map<string,any>();
+  cloudByPage.set(page,cloud);
   await page.route('**/matches/single-player-sync',async route=>{
     const body=route.request().postDataJSON(),snapshot=body.match;
     const fields=['id','game_id','game_version','owner_user_id','match_kind','players','status','state','turn_of_player_indices','move_count','created_at','end_reason','last_move_player_index'];
@@ -19,7 +22,12 @@ test.beforeEach(async({baseURL,page,request})=>{
     const saved=cloud.get(new URL(route.request().url()).pathname.split('/').at(-1)!);
     if(saved&&route.request().method()==='GET')await route.fulfill({json:saved});else await route.continue();
   });
-  await page.route(url=>url.pathname==='/matches',route=>route.fulfill({json:[...cloud.values()].map(({state,single_player_state,last_move_player_index,...summary})=>summary)}));
+  await page.route(url=>['/matches','/v2/matches'].includes(url.pathname),route=>{
+    const url=new URL(route.request().url()),status=url.searchParams.get('status');
+    const items=[...cloud.values()].filter(match=>!status||match.status===status)
+      .map(({state,single_player_state,last_move_player_index,...summary})=>summary);
+    return route.fulfill({json:url.pathname==='/matches'?items:{items,next_cursor:null}});
+  });
 });
 
 // A private host fixture: one round in seat order, with a private viewer marker.
@@ -314,13 +322,9 @@ for(const portable of [false,true])test(`Play again from a finished cloud comput
     await route.fulfill({json:original});
   });
   await page.route(url=>url.pathname==='/v2/matches'||url.pathname==='/matches',async route=>{
-    const request=route.request(),owner=request.headers()['x-user-id'],url=new URL(request.url());
-    const status=url.searchParams.get('status');
-    if(request.method()!=='GET'||!owner||status&&status!=='over'||url.searchParams.has('cursor'))return route.fallback();
-    const response=await route.fetch();
-    if(!response.ok())return route.fulfill({response});
-    const data=await response.json(),match=originalFor(owner);
-    return route.fulfill({response,json:Array.isArray(data)?[match,...data]:{...data,items:[match,...data.items]}});
+    const owner=route.request().headers()['x-user-id'];
+    if(owner)cloudByPage.get(page)!.set(originalId,originalFor(owner));
+    return route.fallback();
   });
   page.on('request',request=>{if(request.method()==='POST'&&new URL(request.url()).pathname.endsWith('/rematch'))rematchRequests.push(request.url());});
   await page.goto(`/portal#match=${originalId}`);
