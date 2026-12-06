@@ -330,8 +330,8 @@ significantly changes a game's rules, balance, or gameplay. Use
 when the reporter has an identity pin. Reuse an existing explicit decision
 that covers the same scope.
 
-If investigation shows that a student's requested change would worsen the
-portal for other users, give it zero, record the rationale, and escalate to
+If investigation shows that a student's requested change would materially
+worsen the Portal for other users, give it zero, record the rationale, and escalate to
 Yoav before implementing anything. This exception takes precedence over student
 standing approval. Reserve the decision using `request-authorization` with
 `--student-experience-concern`; it requires a fresh, server-verified student

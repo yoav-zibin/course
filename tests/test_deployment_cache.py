@@ -19,6 +19,7 @@ def test_startup_validates_public_data_before_serving_prepared_responses(tmp_pat
     monkeypatch.setattr(deployment_cache, "_fingerprint", lambda *_: "after" if changed else "before")
     platform = Mock()
     platform._bundle_tables = {}
+    platform._bundle_games_ttl_seconds = 180
     platform._translation.enabled = True
     with ZipFile(path) as reader:
         assert deployment_cache.restore(reader, platform, None, "test") is (not changed)
@@ -30,3 +31,4 @@ def test_startup_validates_public_data_before_serving_prepared_responses(tmp_pat
         assert payload.body == locale.encode()
         assert call.kwargs["refresh_on_read"] == (locale == "es")
     assert platform._store.seed_game_catalog.call_count == (0 if changed else 1)
+    assert platform._store.seed_legacy_catalog.call_count == (0 if changed else 1)

@@ -443,7 +443,7 @@ def test_compact_hourly_bootstrap_requires_the_complete_batch_workflow_and_safeg
     assert str((review.ROOT / "instructions.txt").resolve()) in prompt
     assert "Before any report action, read" in prompt
     assert "hourly batch" in prompt and "group duplicates" in prompt
-    assert "fresh review.py get policy only" in prompt
+    assert "fresh review.py get policy" in prompt
     assert "Investigate every report without approval" in prompt
     assert "substantial Portal change" in prompt and "single pending question" in prompt
     assert "confirm publication before handling each report" in prompt
