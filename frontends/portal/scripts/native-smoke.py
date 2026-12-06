@@ -364,9 +364,10 @@ class NativeSmoke:
         self.launch()
         self.open_match_menu()
         count = len(self.played_cells)
-        self.wait(move_count_label(count), contains=True, timeout=60, scroll=True, dialog=True)
+        expected_label = move_count_label(count)
+        self.wait(expected_label, contains=True, timeout=60, scroll=True, dialog=True)
         details = {label for node in self.dump().iter("node") for label in self.labels(node)}
-        if not any(re.search(rf"(?<!\d){count}\s+moves\b", label) for label in details):
+        if not any(re.search(rf"(?<!\d){expected_label}\b", label) for label in details):
             raise RuntimeError(f"Process restart did not restore the expected {count}-move board")
         self.close_match_menu()
         tree, canvas = self.fitted_canvas()
