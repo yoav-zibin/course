@@ -71,7 +71,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     if(!targetPlayers||targetPlayers<2||!game?.server_code)return;
     const practice=await p.actions.startPractice(match.game_id,{humans:1,computers:targetPlayers-1,
       gameVersion:match.game_version,sourceMatchId:match.id,humanSeat:Math.floor(Math.random()*targetPlayers)});
-    showSelectedMatch(practice.id);
+    showSelectedMatch(practice.id,practice.invite_code);
   });
   const availableSeat=!singlePlayer&&!randomOpponent&&waiting&&(awaitingRematch?Boolean(match.can_respond_to_rematch):targetPlayers!==null&&activePlayers<targetPlayers);
   const canLeave=over?Boolean(p.account&&match.players.some(player=>player.kind==='human'&&player.user_id===p.account?.id)):participant&&(waiting||Boolean(game?.allows_leave_mid_match));
@@ -120,7 +120,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
       const next=await p.actions.startPractice(match.game_id,{humans:match.players.length-computers,computers,humanSeat,
         gameVersion:match.game_version,sourceMatchId:local?undefined:match.id,presentOpening:true,
         ...(computers?{}:{names:match.players.map(player=>player.name||copyText('Player'))})});
-      showSelectedMatch(next.id);
+      showSelectedMatch(next.id,next.invite_code);
       const previousHuman=match.players.find(player=>player.kind==='human');
       const opener=next.players.find(player=>player.player_index===next.initialTurn?.[0]);
       if(computers&&previousHuman?.player_index!==humanSeat&&opener?.name)

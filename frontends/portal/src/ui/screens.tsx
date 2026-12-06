@@ -177,7 +177,7 @@ export function GameDetail() {
         ? await p.actions.createMatch({game_id:game.id,match_kind:'multiplayer',target_player_count:players,bet_per_player:stake,turn_seconds:speed||null})
         : await p.actions.startPractice(game.id,{humans:computer?1:players,computers:computer?players-1:0,humanSeat:computer?Math.floor(Math.random()*players):0});
       setOnlineSetup(false);
-      showSelectedMatch(match.id,match.random_opponent);
+      showSelectedMatch(match.id,match.invite_code);
     } catch(error) {
       if(!online)throw error;
       setSetupError(visibleErrorMessage(error)??'');
@@ -369,7 +369,7 @@ export function Matches() {
 export function LocalMatches() {
   const {p,run,showSelectedMatch,openAccount}=useApp(),t=useText();
   const localOnly=useRef(readLocalUiTest()).current;
-  const start=async(computers:number)=>{if(!p.account&&!localOnly){openAccount();return;}const match=await p.actions.startPractice('bundled-tictactoe',{humans:2-computers,computers,humanSeat:computers?Math.floor(Math.random()*2):0});showSelectedMatch(match.id);};
+  const start=async(computers:number)=>{if(!p.account&&!localOnly){openAccount();return;}const match=await p.actions.startPractice('bundled-tictactoe',{humans:2-computers,computers,humanSeat:computers?Math.floor(Math.random()*2):0});showSelectedMatch(match.id,match.invite_code);};
   return <><Title>{copyText('Single-player matches')}</Title><Copy muted>{copyText('Your private computer and pass-and-play matches save locally first and sync to the cloud. Download a game once, then keep playing offline.')}</Copy><LocalMatchCarousels/><Card><Title small>{copyText("Tic-tac-toe")}</Title><Copy muted>{copyText("A bundled game, ready to play offline on a fresh installation.")}</Copy><Row><Button onPress={()=>run(()=>start(0))}>{copyText("Pass and play")}</Button><Button secondary onPress={()=>run(()=>start(1))}>{copyText("Practice with a computer")}</Button></Row></Card>{!singlePlayerMatches(p.myMatches,p.localMatches).length&&<Empty>{copyText('No single-player matches yet. Choose a game to get started.')}</Empty>}
   </>;
 }

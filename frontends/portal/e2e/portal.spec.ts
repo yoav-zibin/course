@@ -1,3 +1,4 @@
+import {currentMatchId} from './helpers';
 import {test,expect,Page,APIRequestContext} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
@@ -91,7 +92,8 @@ test('short screens refit the complete board after rotation and resizing without
   await page.getByRole('button',{name:'Pass and play',exact:true}).click();
   const board=page.getByLabel('Game board. Use pieces and highlighted destinations.');
   const canvas=board.locator('svg').first();await expect(page.getByRole('button',{name:'Cell 9',exact:true})).toBeAttached();
-  const route=page.url(),id=decodeURIComponent(new URL(route).hash.slice('#match='.length));
+  await expect(page).toHaveURL(/\/match\/[a-z]+$/);
+  const route=page.url(),id=await currentMatchId(page);
   const savedMoves=()=>page.evaluate(id=>{for(const key of Object.keys(localStorage).filter(key=>key.startsWith('buildplay.shared.v1.'))){const match=JSON.parse(localStorage.getItem(key)!).local?.[id];if(match)return match.move_count;}return null;},id);
   for(const [index,viewport] of [{width:320,height:480},{width:480,height:320},{width:844,height:390},{width:390,height:844},{width:1024,height:600},{width:600,height:1024}].entries()){
     const original=await canvas.elementHandle(),cell=page.getByRole('button',{name:`Cell ${9-index}`,exact:true});
@@ -236,7 +238,7 @@ test('the first play-mode tap works while an uncached game is downloading',async
     await page.getByRole('button',{name:'Pass and play',exact:true}).click();
     await expect.poll(()=>downloads).toBe(1);
     release();
-    await expect(page).toHaveURL(/#match=local-/);
+    await expect(page).toHaveURL(/\/match\/[a-z]+$/);
     await expect(page.getByTestId('game-stage')).toBeVisible();
     expect(downloads).toBe(1);
   } finally {release();}
@@ -271,7 +273,7 @@ test('How to play opens from a catalog summary while the game package is downloa
 test('browser Back from a local match restores its game detail screen and play controls',async({page,request})=>{
   const created=await game(request,uniqueName('History game'));await page.goto(`/portal#game=${created.id}`);
   await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
-  await expect(page).toHaveURL(/#match=local-/);const matchUrl=page.url();await page.goBack();
+  await expect(page).toHaveURL(/\/match\/[a-z]+$/);const matchUrl=page.url();await page.goBack();
   await expect(page).toHaveURL(new RegExp(`#game=${created.id}$`));await expect(page.getByRole('heading',{name:created.name,exact:true})).toBeVisible();
   await expect(page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true})).toBeVisible();
   await page.goto('/portal');
@@ -332,7 +334,7 @@ test('full localized instructions remain available between public turns, at game
 
 test('a delayed browser Back response cannot replace newer Matches navigation',async({page,request})=>{
   const created=await game(request,uniqueName('Delayed history game'));await page.goto(`/portal#game=${created.id}`);
-  await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();await expect(page).toHaveURL(/#match=local-/);
+  await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();await expect(page).toHaveURL(/\/match\/[a-z]+$/);
   let release!:()=>void,started!:()=>void;
   const held=new Promise<void>(resolve=>{release=resolve;}),requested=new Promise<void>(resolve=>{started=resolve;});
   await page.context().route(`**/games/${created.id}`,async route=>{started();await held;await route.continue();});

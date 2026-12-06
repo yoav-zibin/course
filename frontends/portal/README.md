@@ -184,13 +184,12 @@ new key; do not uninstall an existing guest installation to work around that
 without preserving its data. The new generated debug signing identity is stable
 for future CI builds. iOS updates retain the configured bundle identifier/team.
 
-The browser address and Share link action both use the four-letter invite code,
-for example `https://buildplay.fun/invite/abcd`. Anyone with that URL can open the
-lobby or watch the game after it starts. Visitors can sign in or continue as a
-guest to join an available seat. Paid rematches require explicit acceptance.
-Daily [maintenance](../../docs/invite-code-cleanup.md) reclaims expired codes.
+Every saved match has a permanent URL such as `https://buildplay.fun/match/abcd`.
+Use Share match in the match menu or on the finished board. Eligible players
+can join open multiplayer lobbies. Single-player and random-opponent links
+open the spectator board.
 
-The Expo configuration claims `/invite/` HTTPS links through iOS Associated
+The Expo configuration claims `/match/` HTTPS links through iOS Associated
 Domains and Android verified App Links. The API serves the public association
 files from `static/app-links/` at their `/.well-known/` URLs without redirects.
 The Apple app identifier was verified from the existing distribution profile;

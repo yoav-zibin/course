@@ -1,3 +1,4 @@
+import {currentMatchId} from './helpers';
 import {test,expect} from '@playwright/test';
 import {ensureMatchMenuClosed,ensureMatchMenuOpen,createGame,createUser,loginAs,uniqueName} from './helpers';
 
@@ -17,10 +18,10 @@ for(const source of ['bundled','downloaded'])test(`pass-and-play keeps offline t
   await loginAs(page,owner);await page.goto(gameId?`/portal#game=${gameId}`:'/portal#local');
   await page.getByRole('button',{name:'Pass and play',exact:true}).click();
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
-  const id=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
+  const id=await currentMatchId(page);
   await ensureMatchMenuOpen(page);
   await expect(page.getByText('Saved in the cloud',{exact:true})).toBeVisible();
-  await expect(page.getByRole('button',{name:'Share link',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Share match',exact:true})).toBeEnabled();
   await expect(page.getByRole('button',{name:'Join match',exact:true})).toHaveCount(0);
   await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
   await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
@@ -40,8 +41,8 @@ for(const source of ['bundled','downloaded'])test(`pass-and-play keeps offline t
   const saved=await request.get(`/matches/${id}`,{headers:headers(owner)});
   expect(saved.ok(),await saved.text()).toBeTruthy();
   expect(await saved.json()).toMatchObject({match_kind:'pass_and_play',move_count:3,single_player_state:{move_count:3}});
-  expect((await request.get(`/matches/${id}`)).status()).toBe(404);
-  expect((await request.get(`/matches/${id}`,{headers:headers(stranger)})).status()).toBe(404);
+  expect((await (await request.get(`/matches/${id}`)).json()).single_player_state).toBeNull();
+  expect((await request.get(`/matches/${id}`,{headers:headers(stranger)})).status()).toBe(200);
   expect((await request.post(`/matches/${id}/join`,{headers:headers(stranger)})).ok()).toBeFalsy();
   const other=await browser.newContext({baseURL,viewport:page.viewportSize()!});
   try{
@@ -58,19 +59,19 @@ for(const source of ['bundled','downloaded'])test(`pass-and-play keeps offline t
   }finally{await other.close();}
 });
 
-test('computer matches are cloud saved with one owner and no share controls',async({page,request})=>{
+test('computer matches are cloud saved with one owner with a spectator link',async({page,request})=>{
   const owner=await createUser(request,uniqueName('Cloud computer owner'));
   await loginAs(page,owner);await page.goto('/portal#local');
   await page.getByRole('button',{name:'Practice with a computer',exact:true}).click();
   await ensureMatchMenuOpen(page);
   await expect(page.getByText('Saved in the cloud',{exact:true})).toBeVisible({timeout:30000});
-  const id=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
+  const id=await currentMatchId(page);
   const response=await request.get(`/matches/${id}`,{headers:headers(owner)});
   expect(response.ok(),await response.text()).toBeTruthy();const match=await response.json();
   expect(match.match_kind).toBe('computer');
   expect(match.players.filter((player:any)=>player.kind==='human').map((player:any)=>player.user_id)).toEqual([owner.id]);
   expect(match.players.some((player:any)=>player.kind==='computer')).toBe(true);
-  expect(match.invite_code).toBeNull();
-  await expect(page.getByRole('button',{name:'Share link',exact:true})).toHaveCount(0);
-  expect((await request.get(`/matches/${id}`)).status()).toBe(404);
+  expect(match.invite_code).toMatch(/^[a-z]+$/);
+  await expect(page.getByRole('button',{name:'Share match',exact:true})).toBeEnabled();
+  expect((await (await request.get(`/matches/${id}`)).json()).single_player_state).toBeNull();
 });

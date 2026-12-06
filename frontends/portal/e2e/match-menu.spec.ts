@@ -1,3 +1,4 @@
+import {currentMatchId} from './helpers';
 import fs from 'node:fs';
 import path from 'node:path';
 import {test,expect,type Page,type APIRequestContext} from '@playwright/test';
@@ -294,7 +295,7 @@ test('a private match can be deleted from its menu while the match is ongoing',a
   await page.goto(`/portal#game=${gameId}`);
   await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
-  const matchId=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
+  const matchId=await currentMatchId(page);
   const menu=page.getByTestId('match-menu-button');
   await menu.click();
   const remove=matchMenu(page).getByRole('button',{name:'Delete',exact:true});

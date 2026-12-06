@@ -1,3 +1,4 @@
+import {currentMatchId} from './helpers';
 import fs from 'node:fs';
 import path from 'node:path';
 import {test,expect,type Page} from '@playwright/test';
@@ -32,7 +33,7 @@ test('Stitch & Time: a full game against the computer, with patch rotation, ends
   const stage=page.getByTestId('game-stage');
   const outcome=stage.getByText(/ wins with -?\d+!$/);
   await expect(page).toHaveURL(/#match=local-/);
-  const matchId=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
+  const matchId=await currentMatchId(page);
   const savedMoves=()=>page.evaluate(matchId=>{
     for(const key of Object.keys(localStorage)){
       if(!key.startsWith('buildplay.shared.v1.'))continue;

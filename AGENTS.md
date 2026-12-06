@@ -80,6 +80,6 @@ scale-validation tasks.
 Before changing matches, offline storage, sharing or notifications, read
 [the match contract](docs/match-kinds.md). Every match is cloud-backed and has
 `match_kind` (`computer`, `pass_and_play`, `multiplayer`). The first two are
-private to one owner account and accept unlimited locally saved offline turns;
-multiplayer has human accounts only and uses sharing and notifications. Preserve
+controlled by one owner account and accept unlimited locally saved offline turns;
+multiplayer has human accounts only and uses notifications. All cloud matches have permanent spectator links. Preserve
 pending local work until cloud acknowledgement, including during migrations.

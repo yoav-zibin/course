@@ -46,3 +46,13 @@ export async function ensureMatchMenuClosed(page:Page){
   if(await menu.getAttribute('aria-expanded')==='true')await menu.click();
   await expect(menu).toHaveAttribute('aria-expanded','false');
 }
+
+export async function currentMatchId(page:Page):Promise<string>{
+  const url=new URL(page.url());
+  const pending=new URLSearchParams(url.hash.slice(1)).get('match');
+  if(pending)return pending;
+  expect(url.pathname).toMatch(/^\/match\/[a-z]+$/);
+  const preview=await page.request.get('/invites/'+url.pathname.split('/')[2],{headers:{'X-Link-Open':'0'}});
+  expect(preview.ok()).toBeTruthy();
+  return (await preview.json()).match.id;
+}

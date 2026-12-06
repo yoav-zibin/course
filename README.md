@@ -254,13 +254,10 @@ another of your accounts.
 
 #### Invite links (referrals)
 
-Only multiplayer matches can be shared. The browser address and Share link action
-use a four-letter code, such as `https://buildplay.fun/invite/wxyz`. Opening the
-link can join a signed-in player to a lobby with an available seat. After play
-starts the same address opens the match for players and spectators. Paid rematches
-require explicit acceptance. Visitors can log in or continue as a guest. Codes
-expire after seven days in a lobby or seven days after a match finishes. There is no
-invite-management page or personal referral URL/code.
+Every cloud match has a permanent URL such as `https://buildplay.fun/match/wxyz`.
+Share it from the match menu or the finished board. A regular multiplayer lobby
+can seat an eligible visitor. Computer, pass-and-play and random-opponent links
+let visitors watch. Paid rematches require explicit acceptance.
 
 Opening a shared match or invitation records the match owner as the viewer's
 `invited_by_user_id` when the viewer has no inviter. This works for new signups
@@ -377,14 +374,14 @@ without). On iOS, push works only when the portal is installed to the home scree
 | `POST /feedback` | yes | Legacy feedback API `{kind, target_type, target_id?, text, page?}`; see [Feedback](#feedback) |
 | `POST /matches` | yes | Create a human-only multiplayer match `{game_id, match_kind?: "multiplayer", client_match_id?, max_loss?, turn_seconds?}` (`turn_seconds`: 60, 180 or 600 for a [speed match](#speed-matches)); the caller is player 0 |
 | `GET /matches?status=&game_id=` | yes | List the caller's matches (owned or seated, minus hidden ones) |
-| `GET /matches/{id}` | owner for single player | Get a match with `match_kind` and `cloud_revision`. Multiplayer may be viewed through shared links; private computer/pass-and-play details require owner authentication. Speed matches include `turn_deadline` and `server_time` |
+| `GET /matches/{id}` | optional | Get a match with `match_kind` and `cloud_revision`. Spectators receive the public board. Only the owner receives the portable save. Speed matches include `turn_deadline` and `server_time` |
 | `POST /matches/single-player-sync` | yes | Save a private computer/pass-and-play snapshot `{match, expected_revision}`; idempotent retry, 409 on a competing cloud revision; returns owner-only `single_player_state` |
 | `POST /matches/{id}/join` | yes | Take a multiplayer seat. Filling the lobby starts the match with the joiner in seat zero. |
 | `POST /matches/{id}/start` | yes | Start the match (owner only); the server calls the game's `newMatch` |
 | `POST /matches/{id}/leave` | yes | Leave the match |
 | `POST /matches/{id}/moves` | yes | Make a move `{move, expected_move_count?}`; the server runs the game's `applyMove` |
 | `DELETE /matches/{id}/players/{user_id}` | yes | Owner removes a player before the match starts (like them leaving; the stake is refunded); they can't join it again. |
-| `GET /matches/{id}/moves` | owner for single player | Permitted caller’s move history; private single-player history is owner-only |
+| `GET /matches/{id}/moves` | optional | Projected move history. Private device history is owner-only |
 | `DELETE /matches/{id}` | yes | A seated player may cancel a waiting or free match, or hide an ended match from their own list. Ongoing matches holding tokens must use the normal leave/settlement flow |
 | `GET /users/me/saved-games` | yes | The caller's saved games, most recently saved first |
 | `PUT /users/me/saved-games/{game_id}` | yes | Save a game (idempotent); returns the library |
@@ -424,7 +421,7 @@ Game fields: `name`, `description`, `allowed_player_counts` (non-empty, distinct
 - Every match has `match_kind`: `computer`, `pass_and_play`, or `multiplayer`.
   Computer matches have one human owner seat and computer opponents;
   pass-and-play matches have only human seats controlled by one owner account.
-  Both are private to that account and cannot be shared, joined or spectated.
+  Both support spectators. Only the owner controls the seats and portable save.
   Multiplayer contains only human accounts and uses invitations and notifications.
   All three save locally first and then to the cloud. Downloaded single-player
   games keep accepting turns offline and sync their full progress on reconnect.
@@ -545,16 +542,9 @@ and supplies the pinned rendering package. The
 [data migration](docs/match-data-cleanup.md) backfills kinds and removes invalid
 legacy rosters.
 
-- **Short invite codes** use `<public_base_url>/invite/abcd`. `MatchOut.invite_code` is the
-  automatically assigned reservation. Opening a multiplayer match can assign a
-  fresh code when the previous reservation is gone. Full lobbies remain
-  viewable through their active invite. Four-letter codes are unique among active
-  reservations, with transactional allocation across API instances. A released or
-  expired code is no longer usable and may later identify another match.
-  [Daily maintenance](docs/invite-code-cleanup.md) reclaims expired reservations
-  and alerts when more than half of the 456,976 available codes are reserved.
-  Native Universal Links/App Links configuration and public domain associations
-  are documented in the [portal guide](frontends/portal/README.md).
+- **Permanent match codes** use `<public_base_url>/match/abcd`. Every cloud
+  match reserves its code transactionally. After five collisions at a given
+  length, allocation tries codes one letter longer. Retired codes stay reserved.
 - **Recruitment tracking**: opening a shared multiplayer match or invitation
   attributes its owner to an authenticated account with no recorded inviter.
   Signup and login carry the shared match context so this also works for new
@@ -912,7 +902,7 @@ Once the server is running, open these pages in a browser:
   its players and the actions you can take (join and start if you own it,
   leave, delete or hide), and renders its declarative scene with platform-owned
   boards, pieces and controls. The page polls for other players' moves. Links like
-  `/portal#match=<id>` open a match directly, also for people who aren't playing in it.
+  `/match/<code>` open a match directly, also for people who aren't playing in it.
 - `/static/declarative-test.html`: inspect declarative scenes and their UI events.
   Use the [recorded REST test flow](docs/agent-game-import.md) to verify complete
   matches and publish the tested package.

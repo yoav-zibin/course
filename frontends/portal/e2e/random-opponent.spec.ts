@@ -75,7 +75,7 @@ test('practice leaves an existing random-opponent request waiting', async ({page
   await page.getByTestId('play-random').getByRole('button', {name: 'Random opponent', exact: true}).click();
   const lobby = await (await queued).json();
   await page.getByRole('button', {name: 'Play against the computer', exact: true}).click();
-  await expect(page).toHaveURL(/#match=local-/);
+  await expect(page).toHaveURL(/\/match\/[a-z]+$/);
   const stillWaiting = await request.get(`/matches/${lobby.id}`, {
     headers: {'X-User-Id': player.id, 'X-User-Password': player.password},
   });

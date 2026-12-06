@@ -5,8 +5,8 @@ sharing, notifications and UI labels; internet availability is not a match kind.
 
 | `match_kind` | People and seats | Access | Sharing and alerts |
 | --- | --- | --- | --- |
-| `computer` | Exactly one human seat belonging to the owner, plus one or more computer seats | Only the signed-in owner | No invite, join, spectator, turn notification or opponent alert |
-| `pass_and_play` | One or more human seats controlled through the owner's account; no computers | Only the signed-in owner | No invite, join, spectator, turn notification or opponent alert |
+| `computer` | Exactly one human seat belonging to the owner, plus one or more computer seats | Owner controls all moves | Public spectator link, no opponent alerts |
+| `pass_and_play` | One or more human seats controlled through the owner's account; no computers | Owner controls all moves | Public spectator link, no opponent alerts |
 | `multiplayer` | Human accounts only; no computer opponents or timeout substitution | Shared human multiplayer match | Share the invite to bring players into the lobby; normal multiplayer notifications and alerts apply |
 
 Computer and pass-and-play matches are also called **single player** because
@@ -95,16 +95,16 @@ range when matching players. Starting computer practice or browsing another
 game leaves the random-opponent lobby active. Players who were waiting receive
 an in-app notification when the final player joins and the match starts.
 
-The website uses `/invite/abcd` for multiplayer lobbies and matches once the
-server acknowledges creation. The four-letter address can be copied directly.
-A visitor can join an open lobby or watch the match after it starts. The code
-stays reserved during play and for seven days after the match ends.
+Every cloud match has a permanent `/match/<code>` address. Share from the match
+menu or the finished board. Regular multiplayer lobbies can seat eligible
+visitors. Other visitors watch the public board. A match created offline gets
+its permanent address when the server first acknowledges it.
 
 The first Play again request creates a rematch with the same rules version and
 saves its ID on the finished match. Later requests from that match open the
 same rematch. Use Play again on the rematch itself to start the next round.
 A free multiplayer rematch starts with the original players and keeps the turn
-clock setting. Random-opponent rematches stay private to the players. A
+clock setting. Random-opponent rematches keep their original seats. A
 paid rematch keeps the original stake and starts only after every original
 player accepts it. Opening the rematch notification or URL only shows the
 request. Declining before the match starts returns any stakes already paid.
@@ -136,9 +136,8 @@ local player IDs. These private snapshots have no competitive or token authority
 - Include `match_kind` in model serialization, API detail and list responses,
   snapshots, client types and admin inspection. Keep `localMode` only as an
   internal compatibility/runtime detail, never as the privacy or save policy.
-- Enforce owner-only reads and writes for both single-player kinds on the server,
-  including history, rules access through a match, invitations and join routes.
-  Hiding a button alone is insufficient.
+- Enforce owner-only writes and portable saves for both single-player kinds.
+  Spectators receive the public board projection.
 - Do not mix computers with several human accounts. Do not replace multiplayer
   players with computers on leave or timeout. Test validation walks may still
   construct computer/human combinations to exercise game logic; those are not

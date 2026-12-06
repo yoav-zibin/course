@@ -1,3 +1,4 @@
+import {currentMatchId} from './helpers';
 import {test,expect,type Page} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
@@ -45,7 +46,7 @@ test('saved Backgammon opening ties remain clear after computer rerolls and the 
   await page.goto(`/portal#game=${game.id}`);
   await page.getByRole('button',{name:'Play against the computer',exact:true}).click();
   await expect(page).toHaveURL(/#match=local-/);
-  const id=new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;
+  const id=await currentMatchId(page);
   const roll=page.getByRole('button',{name:'Roll one die: Select',exact:true});
   await expect(roll).toBeEnabled();
   await expect(page.getByText('Play to',{exact:true})).toHaveCount(0);

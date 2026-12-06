@@ -1,3 +1,4 @@
+import {currentMatchId} from './helpers';
 import {test,expect,type APIRequestContext,type Page} from '@playwright/test';
 import {ensureMatchMenuOpen,createGame,createUser,loginAs,uniqueName} from './helpers';
 
@@ -69,7 +70,7 @@ test('local carousels are newest first, show opponent labels and disappear indep
   await loginAs(page,await createUser(request,uniqueName('Single-player list owner')));
   await page.goto('/portal#matches');await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
   await expect(page.getByTestId('computer-local-matches')).toHaveCount(0);await expect(page.getByTestId('pass-local-matches')).toHaveCount(0);
-  async function start(computer:boolean){await page.goto('/portal#local');await page.getByRole('button',{name:computer?'Practice with a computer':'Pass and play',exact:true}).click();await expect(page).toHaveURL(/#match=local-/);return new URLSearchParams(new URL(page.url()).hash.slice(1)).get('match')!;}
+  async function start(computer:boolean){await page.goto('/portal#local');await page.getByRole('button',{name:computer?'Practice with a computer':'Pass and play',exact:true}).click();await expect(page).toHaveURL(/\/match\/[a-z]+$/);return await currentMatchId(page);}
   const oldComputer=await start(true),newComputer=await start(true),oldPass=await start(false),newPass=await start(false);
   for(const cell of [1,4,2,5,3]){
     const target=page.getByRole('button',{name:`Cell ${cell}`,exact:true});

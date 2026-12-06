@@ -57,7 +57,7 @@ see [GAME_DEVELOPMENT_GUIDE.md](GAME_DEVELOPMENT_GUIDE.md).
 - Progressive web app (add to Home Screen)
 - Single-player modes (a full game can be played offline)
 - Multiplayer modes (a move can be made offline and is sent when back online)
-- Invite to a match via short link (e.g. buildplay.fun/invite/xkn8d)
+- Invite to a match via short link (e.g. buildplay.fun/match/abcd)
 - Viewing a match when you are not a player (spectating)
 - Random opponents
 - Push notifications + in-app notifications

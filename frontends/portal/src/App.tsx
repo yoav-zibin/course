@@ -118,11 +118,17 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const navigate = (next: Screen) => {onCloseMatchMenu();history.stopPlayback();clearInvite();if(next==='games')p.actions.clearGame();else p.actions.clearMatch(); setScreen(next); writeRoute(next);};
   backAction.current=()=>navigate('matches');
   const openGame = async (id: string) => {clearInvite();setScreen('games');writeRoute(`game=${encodeURIComponent(id)}`);await p.actions.selectGame(id);};
-  const showSelectedMatch = (id:string,_randomOpponent=false) => {clearInvite();setScreen('matches');writeRoute(`match=${encodeURIComponent(id)}`);};
+  const showSelectedMatch = (id:string,code?:string|null) => {
+    clearInvite();setScreen('matches');
+    const path=code&&matchInvitePath(code);
+    if(Platform.OS==='web'&&path){
+      if(window.location.pathname!==path)window.history.pushState(null,'',path);
+    }else writeRoute(`match=${encodeURIComponent(id)}`);
+  };
   const openMatch = async (id: string, initialMatch?: Match) => {
     const match=initialMatch??(p.selectedMatch?.id===id?p.selectedMatch:p.myMatches.find(item=>item.id===id));
     const code=match?.invite_code;
-    if(Platform.OS!=='web'||!code||window.location.pathname!==matchInvitePath(code))showSelectedMatch(id,match?.random_opponent);
+    if(Platform.OS!=='web'||!code||window.location.pathname!==matchInvitePath(code))showSelectedMatch(id,code);
     await p.actions.selectMatch(id,initialMatch);
   };
   const openInvite = async (token: string) => {
@@ -139,7 +145,6 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     if(!attributed)await p.actions.rememberAttribution(raw);
     if(!target)return;
     if(target.kind==='invite')await openInvite(target.id);
-    else if(target.kind==='match'&&target.shared){clearInvite();setScreen('matches');await p.actions.selectMatch(target.id);}
     else if(target.kind==='match')await openMatch(target.id);
     else if(target.kind==='game')await openGame(target.id);
     else if(target.kind==='rematch')await openMatch(target.id);

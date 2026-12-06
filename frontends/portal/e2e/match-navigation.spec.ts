@@ -81,7 +81,7 @@ test('single-player matches use the shared navigation and resume the played boar
   await activate(page.getByRole('button',{name:'Cell 1',exact:true}),isMobile);
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
-  const matchUrl=page.url();expect(matchUrl).toMatch(/#match=local-/);
+  await expect(page).toHaveURL(/\/match\/[a-z]+$/);const matchUrl=page.url();
 
   for(const viewport of viewports){
     await page.setViewportSize(viewport);

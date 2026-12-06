@@ -1,4 +1,4 @@
-export type PlayerLink = {kind: 'match'; id: string; shared?: boolean}
+export type PlayerLink = {kind: 'match'; id: string}
   | {kind: 'game' | 'invite' | 'rematch' | 'app-login'; id: string}
   | {kind: 'screen'; id: 'games' | 'matches' | 'local'};
 
