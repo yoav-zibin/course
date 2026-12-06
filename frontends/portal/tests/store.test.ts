@@ -206,6 +206,8 @@ test('multiplayer creation is durable before POST and retries a lost acknowledge
     const created=await store.actions.createMatch({game_id:'bundled-tictactoe',bet_per_player:0});await store.actions.refresh();
     assert.equal(created.match_kind,'multiplayer');assert.ok((await repository.read('visitor')).creations?.[created.id]);
     const restarted=new PortalStore(testRuntime());await restarted.bootstrap('https://local.test');
+    assert.equal(store.getSnapshot().notificationPrompt,false);
+    assert.equal(restarted.getSnapshot().creationReminder,true);
     assert.deepEqual(ids,[created.id,created.id]);assert.deepEqual((await repository.read('visitor')).creations,{});
     assert.equal(restarted.getSnapshot().selectedMatch!.id,created.id);assert.equal(restarted.getSnapshot().selectedMatch!.invite_code,'abcd');
   } finally {restore();}

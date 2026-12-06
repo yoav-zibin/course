@@ -463,6 +463,7 @@ def _merge_finalize(store, job):
         into,
         notifications_enabled=into.notifications_enabled and source.notifications_enabled,
         notification_prompt_seen=into.notification_prompt_seen or source.notification_prompt_seen,
+        notification_reminder_after_ms=max(into.notification_reminder_after_ms, source.notification_reminder_after_ms),
         notifications=tuple(sorted(
             {item.id: item for item in (*source.notifications, *into.notifications)}.values(),
             key=lambda item: (item.created_at, item.id), reverse=True,

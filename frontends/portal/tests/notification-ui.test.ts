@@ -47,6 +47,7 @@ async function fixture() {
     else if(url.pathname==='/storage/capabilities') value={pagination:false};
     else if(url.pathname==='/auth/config') value={};
     else if(url.pathname==='/matches/m/moves'&&method==='POST') {if(failMove)throw new TypeError('Connection lost');match={...match,move_count:match.move_count+1,turn_of_player_indices:retainTurn?[0]:[1]};value=match;}
+    else if(url.pathname==='/matches/m/rematch') value={...match,id:'rematch',match_kind:'multiplayer'};
     else if(url.pathname==='/matches/m') value=match;
     else if(url.pathname==='/matches') value=[match];
     else if(url.pathname==='/users/me/notifications') value=onFeed?await onFeed(id,url.searchParams):{items:[event(id)],next_cursor:null,unread_count:1};
@@ -89,6 +90,31 @@ test('the first confirmed multiplayer handoff prompts once and persists the acco
     assert.equal(f.store.getSnapshot().notificationPrompt,false);
     assert.equal(f.patches.filter(patch=>patch.notification_prompt_seen).length,1);
   }finally{f.restore();}
+});
+
+test('creation checks the device and honors the account snooze even when the legacy prompt was seen',async()=>{
+  const f=await fixture();
+  const create=async(subscribed=false)=>{
+    await f.store.actions.requestRematch(before);
+    await f.store.actions.claimNotificationPrompt(subscribed);
+    const ready=f.store.getSnapshot().notificationPromptReady;
+    f.store.actions.dismissNotificationPrompt();
+    return ready;
+  };
+  try {
+    const profile=f.profiles.alice;
+    profile.notification_prompt_seen=true;
+    assert.equal(await create(true),false);
+    assert.equal(await create(false),true);
+    profile.notifications_enabled=false;
+    assert.equal(await create(true),true);
+    profile.notification_reminder_after_ms=Date.now()+60000;
+    assert.equal(await create(),false);
+    profile.notification_reminder_after_ms=Date.now()-1;
+    assert.equal(await create(),true);
+    await f.store.actions.snoozeNotificationReminder();
+    assert.equal(await create(),false);
+  } finally {f.restore();}
 });
 
 test('an unconfirmed offline move does not prompt until the saved action is accepted',async()=>{

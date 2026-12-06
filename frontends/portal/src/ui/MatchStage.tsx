@@ -112,7 +112,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     setRematching(true);
     try {
       if(!singlePlayer){
-        const next=await p.actions.request('POST',`/matches/${encodeURIComponent(match.id)}/rematch`);
+        const next=await p.actions.requestRematch(match);
         await openMatch(next.id,next);return;
       }
       const computers=match.players.filter(player=>player.kind==='computer').length;

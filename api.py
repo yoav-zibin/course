@@ -709,6 +709,7 @@ def update_user(
         locale=body.locale,
         notifications_enabled=body.notifications_enabled,
         notification_prompt_seen=body.notification_prompt_seen,
+        snooze_notification_reminder=body.snooze_notification_reminder,
     )
     return UserOut.of(user, own=True)
 

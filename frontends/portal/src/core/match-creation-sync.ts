@@ -4,7 +4,7 @@ import type {Account, Match} from './types';
 import {isUnsupportedCreationFields, RetryableSyncCompatibilityError} from './sync-compatibility';
 
 export async function syncMatchCreations(api:PortalApi,repository:AccountRepository,account:Account,
-  options:{guard():void;matchId?:string;onSending?(id:string):void}):Promise<void> {
+  options:{guard():void;matchId?:string;onSending?(id:string):void;onCreated?(match:Match):void}):Promise<void> {
   const data=await repository.read(account.id);options.guard();
   for(const [id,creation] of Object.entries(data.creations || {})) {
     if(options.matchId && options.matchId!==id)continue;
@@ -27,11 +27,14 @@ export async function syncMatchCreations(api:PortalApi,repository:AccountReposit
       options.onSending?.(id);
       const match=await api.request<Match>('POST','/matches',creation.body,account,creation.requestId);options.guard();
       if(match?.id!==id || match.match_kind!=='multiplayer')throw new Error('Invalid cloud lobby response; the saved creation was kept.');
-      await repository.mutate(account.id,current=>{
-        options.guard();if(current.creations?.[id]?.requestId!==creation.requestId)return;
+      const committed=await repository.mutate(account.id,current=>{
+        options.guard();if(current.creations?.[id]?.requestId!==creation.requestId)return false;
         delete current.creations[id];current.responses[`/matches/${id}`]=match;
         if(Array.isArray(current.responses['/matches']))current.responses['/matches']=current.responses['/matches'].map((item:Match)=>item.id===id?match:item);
+        return true;
       });
+      options.guard();
+      if(committed)options.onCreated?.(match);
     }catch(error){
       options.guard();if(!(error instanceof ApiError)||error.status>=500)throw error;
       if(isUnsupportedCreationFields(error))throw new RetryableSyncCompatibilityError(error);

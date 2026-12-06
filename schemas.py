@@ -148,6 +148,7 @@ class UserUpdate(_Request):
     locale: LocaleCode | None = None
     notifications_enabled: StrictBool | None = None
     notification_prompt_seen: StrictBool | None = None
+    snooze_notification_reminder: StrictBool | None = None
 
     @model_validator(mode="after")
     def _require_a_change(self) -> "UserUpdate":
@@ -182,6 +183,7 @@ class UserOut(BaseModel):
     is_verified: bool | None = None
     notifications_enabled: bool | None = None
     notification_prompt_seen: bool | None = None
+    notification_reminder_after_ms: int | None = None
     # Deletion lifecycle is private, like the wallet and notification settings.
     deletion_requested_at: dt.datetime | None = None
     deletion_scheduled_at: dt.datetime | None = None
@@ -193,6 +195,7 @@ class UserOut(BaseModel):
             id=user.id,
             notifications_enabled=user.notifications_enabled if own else None,
             notification_prompt_seen=user.notification_prompt_seen if own else None,
+            notification_reminder_after_ms=user.notification_reminder_after_ms if own else None,
             deletion_requested_at=user.deletion_requested_at if own else None,
             deletion_scheduled_at=user.deletion_scheduled_at if own else None,
             deletion_started_at=user.deletion_started_at if own else None,

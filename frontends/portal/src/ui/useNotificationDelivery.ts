@@ -1,6 +1,6 @@
 import {visibleErrorMessage} from '../core/account-scope';
 import {useCallback, useEffect, useRef, useState} from 'react';
-import {AppState} from 'react-native';
+import {AppState, Linking, Platform} from 'react-native';
 import {PortalApi} from '../core/api';
 import {copyText} from '../platform/i18n';
 import {createNotifications} from '../platform/notifications';
@@ -12,14 +12,15 @@ export interface NotificationDelivery {
   status: DeliveryStatus | null;
   busy: boolean;
   setEnabled(enabled: boolean): Promise<void>;
-  enableDevice(): Promise<void>;
+  enableDevice(fromReminder?: boolean): Promise<void>;
+  checkStatus(): Promise<DeliveryStatus | undefined>;
 }
 
 /** Each registration owns the credentials and API origin it was created with. */
 export function useNotificationDelivery(p: Portal, onOpen: (url: string) => Promise<void>, onError: (message: string) => void, disabled = false): NotificationDelivery {
   const [status, setStatus] = useState<DeliveryStatus | null>(null), [busy, setBusy] = useState(false);
   const current = useRef<Manager | null>(null), latest = useRef(p), open = useRef(onOpen), error = useRef(onError), permission = useRef(status);
-  permission.current = status;
+  useEffect(() => {permission.current = status;}, [status]);
   latest.current = p; open.current = onOpen; error.current = onError;
   const enabled = p.profile?.notifications_enabled ?? p.account?.notifications_enabled ?? true;
   useEffect(() => {
@@ -97,19 +98,34 @@ export function useNotificationDelivery(p: Portal, onOpen: (url: string) => Prom
       if (stillCurrent()) throw reason;
     } finally {if (stillCurrent()) setBusy(false);}
   }, []);
-  const enableDevice = useCallback(async () => {
+  const enableDevice = useCallback(async (fromReminder = false) => {
     const manager = current.current, account = latest.current.account, base = latest.current.baseUrl;
     if (!manager || !account) throw new Error('Log in first');
     const stillCurrent = () => current.current === manager && latest.current.account?.id === account.id && latest.current.baseUrl === base;
     setBusy(true);
     try {
+      if (fromReminder && permission.current?.permission === 'denied') {
+        await latest.current.actions.updateProfile({notifications_enabled:true});
+        if (!stillCurrent()) return;
+        if (Platform.OS === 'web') throw new Error(copyText('Notifications are blocked. Allow them in your browser or device settings.'));
+        await Linking.openSettings();
+        return;
+      }
       const result = await manager.enable(); if (!stillCurrent()) return;
       setStatus(result);
-      if (['granted','denied'].includes(result.permission)) await latest.current.actions.updateProfile({notification_prompt_seen:true,...(result.subscribed ? {notifications_enabled:true} : {})});
+      if (fromReminder && result.permission === 'denied') {
+        await latest.current.actions.snoozeNotificationReminder();
+      } else if (['granted','denied'].includes(result.permission)) await latest.current.actions.updateProfile({notification_prompt_seen:true,...(result.subscribed ? {notifications_enabled:true} : {})});
       if (result.permission !== 'granted' || !result.subscribed) throw new Error(copyText(result.reason || (result.permission === 'denied' ? 'Notifications are blocked. Allow them in your browser or device settings.' : 'Push notifications are unavailable on this device.')));
     } catch (reason) {
       if (stillCurrent()) throw reason;
     } finally {if (stillCurrent()) setBusy(false);}
   }, []);
-  return {status, busy, setEnabled, enableDevice};
+  const checkStatus = useCallback(async () => {
+    const manager = current.current, result = await manager?.status();
+    if (manager !== current.current || !result) return;
+    permission.current = result;
+    return result;
+  }, []);
+  return {status, busy, setEnabled, enableDevice, checkStatus};
 }

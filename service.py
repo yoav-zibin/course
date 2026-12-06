@@ -1059,6 +1059,7 @@ class GamePlatform:
         locale: str | None = None,
         notifications_enabled: bool | None = None,
         notification_prompt_seen: bool | None = None,
+        snooze_notification_reminder: bool | None = None,
     ) -> User:
         """Changes the given fields of a user; [None] leaves a field as it is."""
         with self._lock:
@@ -1074,9 +1075,13 @@ class GamePlatform:
                 changes["notifications_enabled"] = notifications_enabled
             if notification_prompt_seen is not None:
                 changes["notification_prompt_seen"] = notification_prompt_seen
-            if not changes:
+            if not changes and not snooze_notification_reminder:
                 return user
-            user = replace(user, updated_at=self._clock(), **changes)
+            now = self._clock()
+            if snooze_notification_reminder:
+                changes["notification_reminder_after_ms"] = int((now + dt.timedelta(days=7)).timestamp() * 1000)
+                changes["notification_prompt_seen"] = True
+            user = replace(user, updated_at=now, **changes)
             self._store.put_user(user)
             self._saved_locales.pop(user.id, None)
             return user
@@ -1770,6 +1775,7 @@ class GamePlatform:
             into,
             notifications_enabled=into.notifications_enabled and source.notifications_enabled,
             notification_prompt_seen=into.notification_prompt_seen or source.notification_prompt_seen,
+            notification_reminder_after_ms=max(into.notification_reminder_after_ms, source.notification_reminder_after_ms),
             notifications=tuple(sorted(
                 {item.id: item for item in (*source.notifications, *into.notifications)}.values(),
                 key=lambda item: (item.created_at, item.id), reverse=True,

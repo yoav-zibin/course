@@ -34,7 +34,7 @@ import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCa
 export * from './types';
 export { t } from '../platform/i18n';
 
-const initial = (): PortalState => ({ sendingMoveIds: [], creatingMatchIds: [], matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
+const initial = (): PortalState => ({ sendingMoveIds: [], creatingMatchIds: [], matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, creationReminder: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
 const listPaths: Record<ListKind, string> = { games: '/games', myMatches: '/matches', savedGames: '/users/me/saved-games' };
 const legacyCarouselPaths = {
   popularGames: '/games/popular',
@@ -745,6 +745,10 @@ export class PortalStore {
     this.patch({notifications, unreadNotifications: Math.max(0, this.state.unreadNotifications - (this.state.notifications.length - notifications.length))});
     return saved;
   }
+  private offerCreationReminder(match: Match) {
+    if (match.match_kind === 'multiplayer' && match.owner_user_id === this.turnIdentity())
+      this.patch({notificationPrompt: true, creationReminder: true});
+  }
   private async offerNotificationPrompt(before: Match, after: Match) {
     const account = this.state.account; if (!account || !handsTurnToOpponent(before, after, account.id)) return;
     const key = JSON.stringify([this.state.baseUrl, account.id]);
@@ -757,14 +761,37 @@ export class PortalStore {
       this.patch({notificationPrompt: true});
     } catch { /* Notification permission must never make an accepted move fail. */ }
   }
-  async claimNotificationPrompt(): Promise<void> {
+  private reminderStorageKey() {
+    return 'buildplay.notification-reminder:' + JSON.stringify([this.state.baseUrl, this.turnIdentity()]);
+  }
+  private async snoozeNotificationReminder() {
+    const key = this.reminderStorageKey();
+    const deadline = Date.now() + 7 * 24 * 60 * 60 * 1000;
+    const accountUpdate = this.updateProfile({snooze_notification_reminder: true});
+    this.actions.dismissNotificationPrompt();
+    // The local deadline also covers an offline dismissal or an older server.
+    const saved = await Promise.allSettled([accountUpdate, storage.setItem(key, String(deadline))]);
+    if (saved[0].status === 'rejected' && saved[1].status === 'rejected') throw saved[0].reason;
+  }
+  async claimNotificationPrompt(subscribed = false): Promise<void> {
     if (!this.state.account || !this.state.notificationPrompt || this.state.notificationPromptReady) return;
     if (this.notificationPromptClaim) return this.notificationPromptClaim;
     const guard = this.capture();
     const pending = (async () => {
       await this.refreshProfile(); guard();
-      if (this.state.profile?.notification_prompt_seen || this.state.profile?.notifications_enabled === false) {this.patch({notificationPrompt: false}); return;}
-      await this.updateProfile({notification_prompt_seen: true}); guard();
+      const localDeadline = Number(await storage.getItem(this.reminderStorageKey()).catch(() => null));
+      guard();
+      const profile = this.state.profile;
+      if (Math.max(localDeadline || 0, profile?.notification_reminder_after_ms ?? 0) > Date.now()
+          || (subscribed && profile?.notifications_enabled !== false)) {
+        this.actions.dismissNotificationPrompt(); return;
+      }
+      if (!this.state.creationReminder) {
+        if (profile?.notification_prompt_seen || profile?.notifications_enabled === false) {
+          this.actions.dismissNotificationPrompt(); return;
+        }
+        await this.updateProfile({notification_prompt_seen: true}); guard();
+      }
       if (this.state.notificationPrompt) this.patch({notificationPromptReady: true});
     })().finally(() => {if (this.notificationPromptClaim === pending) this.notificationPromptClaim = null;});
     this.notificationPromptClaim = pending; return pending;
@@ -1219,11 +1246,13 @@ export class PortalStore {
       throw error;
     }
     guard();
+    const knownMatch = this.state.myMatches.some(item => item.id === match.id);
     await this.selectMatch(match.id, undefined, match, false);
     guard();
     if (this.randomOpponentRequest === request) this.randomOpponentRequest = undefined;
     ++this.matchIndexRevision;
     this.patch({myMatches:unique([match, ...this.state.myMatches])});
+    if (!knownMatch) this.offerCreationReminder(match);
     return match;
   }
   private async requestMatchAction(match: Match, action: string, body?: any) { this.requireNoSendingMove(match.id); const token = this.selection; const path=action==='join'&&!match.awaiting_rematch_confirmation&&!match.can_accept_opponent_invite&&this.selectedInvite?.matchId===match.id?`/invites/${encodeURIComponent(this.selectedInvite.token)}/accept`:`/matches/${encodeURIComponent(match.id)}/${action}`; const result = await this.request('POST', path, body); if (result?.id) { await this.cache(`/matches/${result.id}`, result); if (token === this.selection && this.state.selectedMatch?.id === match.id) this.patch({ selectedMatch: this.decorate(result) }); } await this.refreshProfile().catch(() => {}); return result; }
@@ -1410,6 +1439,7 @@ export class PortalStore {
     };
     const pending = syncAccount(this.api, this.repository, account, {
       paginated: this.paginated, guard, freshRequestId, matchId,
+      onCreated: match => this.offerCreationReminder(match),
       onCreating: id => {creating.add(id);this.patch({creatingMatchIds: [...creating]});},
       onSending: id => { if (!this.sendingMoves.has(id)) finishSending.set(id, this.startSendingMove(id)); },
       onConfirmed: (before, after) => confirmed.push({before, after}),
@@ -1884,13 +1914,20 @@ export class PortalStore {
   }
   actions = {
     flushDeviceTurns: () => this.flushDeviceTurns(),
-    refreshNotifications: (more = false) => this.refreshNotifications(more), readNotification: (id: string) => this.perform(() => this.readNotification(id), false), claimNotificationPrompt: () => this.claimNotificationPrompt(), dismissNotificationPrompt: () => this.patch({notificationPrompt: false, notificationPromptReady: false}),
+    refreshNotifications: (more = false) => this.refreshNotifications(more), readNotification: (id: string) => this.perform(() => this.readNotification(id), false), snoozeNotificationReminder: () => this.snoozeNotificationReminder(), claimNotificationPrompt: (subscribed = false) => this.claimNotificationPrompt(subscribed), dismissNotificationPrompt: () => this.patch({notificationPrompt: false, notificationPromptReady: false, creationReminder: false}),
     bootstrap: (baseUrl?: string, localOnly = false,initialUrl?:string) => this.bootstrap(baseUrl, localOnly,initialUrl), refresh: () => this.refresh(), refreshMatch: () => this.refreshMatch(),
     refreshLocalMatchFromStorage: (key?:string|null) => this.refreshLocalMatchFromStorage(key),
     rememberAttribution:(url:string)=>this.rememberAttribution(url),
     watchInvite:()=>{if(this.requestedLink?.kind==='invite')this.requestedLink=this.state.selectedMatch?{kind:'match',id:this.state.selectedMatch.id}:null;},
     request: (method: string, path: string, body?: any) => this.perform(() => this.request(method, path, body), false),
     listPreviousOpponents: (matchId: string) => this.request('GET', `/matches/${encodeURIComponent(matchId)}/previous-opponents`),
+    requestRematch: async (match: Match) => {
+      const guard = this.capture();
+      const next: Match = await this.request('POST', `/matches/${encodeURIComponent(match.id)}/rematch`);
+      guard();
+      if (!match.rematch_match_id) this.offerCreationReminder(next);
+      return next;
+    },
     recordInviteShare:(id:string,channel:InviteShareChannel)=>this.request('POST',`/matches/${encodeURIComponent(id)}/share`,{channel}).catch(()=>{}),
     searchGames: (query: string) => this.perform(async () => { this.patch({ query, games: [], cursors: { ...this.state.cursors, games: null } }); await this.list('games'); }),
     suggestGames: (query: string) => this.suggestGames(query),

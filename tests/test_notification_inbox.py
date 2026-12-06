@@ -1,5 +1,6 @@
 """Notification delivery preferences, inbox, directed invites and native registration."""
 
+import datetime as dt
 from dataclasses import replace
 
 import pytest
@@ -53,6 +54,18 @@ def test_inbox_works_without_push_and_is_private_and_idempotently_read():
     assert _feed(api, bob)["unread_count"] == 0
     assert _feed(api, bob)["items"] == []
     assert "notifications" not in api.ok("GET", f"/users/{bob}", as_user=other)
+
+
+def test_declining_a_match_reminder_snoozes_the_account_for_seven_days():
+    api = Api()
+    user = api.new_user("Player")
+    path = f"/users/{user}"
+    profile = api.ok("PATCH", path, as_user=user, json={"snooze_notification_reminder": True})
+    expires = dt.datetime.fromisoformat(profile["updated_at"]) + dt.timedelta(days=7)
+    assert api.ok("GET", path, as_user=user)["notification_reminder_after_ms"] == int(expires.timestamp() * 1000)
+    assert profile["notification_prompt_seen"] is True
+    assert profile["notifications_enabled"] is True
+    assert api.ok("GET", path)["notification_reminder_after_ms"] is None
 
 
 def test_profile_opt_out_suppresses_push_but_keeps_inbox():

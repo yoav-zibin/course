@@ -20,6 +20,7 @@ def test_create_and_get_a_guest_user(api: Api) -> None:
         "locale": "",
         "notifications_enabled": True,
         "notification_prompt_seen": False,
+        "notification_reminder_after_ms": 0,
         "deletion_requested_at": None,
         "deletion_scheduled_at": None,
         "deletion_started_at": None,
@@ -47,7 +48,7 @@ def test_create_and_get_a_guest_user(api: Api) -> None:
         **user_without_password,
         "token_balance": None, "last_token_grant_day": None,
         "free_tokens_granted": None, "is_verified": None,
-        "notifications_enabled": None, "notification_prompt_seen": None,
+        "notifications_enabled": None, "notification_prompt_seen": None, "notification_reminder_after_ms": None,
     }
 
 

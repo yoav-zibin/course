@@ -190,9 +190,16 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   }, [p.notifications]);
   useEffect(() => {
     if (matchMenuOpen || account || inbox || !p.notificationPrompt || p.notificationPromptReady || !notificationDelivery.status) return;
-    if (notificationDelivery.status.subscribed || ['denied','unavailable'].includes(notificationDelivery.status.permission)) p.actions.dismissNotificationPrompt();
-    else void p.actions.claimNotificationPrompt().catch(() => p.actions.dismissNotificationPrompt());
-  }, [matchMenuOpen,account,inbox,p.notificationPrompt,p.notificationPromptReady,notificationDelivery.status]);
+    let active = true;
+    void (async () => {
+      const status = await notificationDelivery.checkStatus();
+      if (!active || !status) return;
+      if (status.permission === 'unavailable' || (!p.creationReminder && status.permission === 'denied')) {
+        p.actions.dismissNotificationPrompt();
+      } else await p.actions.claimNotificationPrompt(status.subscribed);
+    })().catch(() => {if (active) p.actions.dismissNotificationPrompt();});
+    return () => {active = false;};
+  }, [matchMenuOpen,account,inbox,p.account?.id,p.baseUrl,p.notificationPrompt,p.creationReminder,p.notificationPromptReady,p.profile?.notifications_enabled,notificationDelivery.status,notificationDelivery.checkStatus]);
 
   const [openingLink,setOpeningLink]=useState(false);
   const [launchLink,setLaunchLink]=useState<{url:string;attributed:boolean}|null>(null);

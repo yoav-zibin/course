@@ -4408,5 +4408,14 @@
     "zh": "合作与叙事游戏",
     "hi": "सहयोग और कहानी के खेल",
     "ar": "الألعاب التعاونية والقصصية"
+  },
+  "Want to enable push notifications? You’ll know when an opponent joins, takes a turn, or the match ends.": {
+    "es": "¿Quieres activar las notificaciones? Te avisaremos cuando un rival se una, haga una jugada o termine la partida.",
+    "fr": "Activer les notifications ? Vous saurez quand un adversaire rejoint la partie, quand il joue et quand la partie se termine.",
+    "de": "Möchtest du Push-Benachrichtigungen aktivieren? Du erfährst, wenn jemand dem Spiel beitritt, einen Zug macht oder das Spiel endet.",
+    "pt": "Quer ativar as notificações? Você saberá quando um adversário entrar, fizer uma jogada ou a partida terminar.",
+    "zh": "要启用推送通知吗？对手加入、走棋或对局结束时，你都会收到通知。",
+    "hi": "क्या आप पुश सूचनाएँ चालू करना चाहते हैं? जब कोई प्रतिद्वंद्वी मैच में शामिल होगा, अपनी चाल चलेगा या मैच खत्म होगा, तो आपको सूचना मिलेगी।",
+    "ar": "هل تريد تفعيل الإشعارات؟ ستعرف متى ينضم منافس إلى المباراة أو يلعب دوره أو تنتهي المباراة."
   }
 }
