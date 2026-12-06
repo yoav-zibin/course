@@ -7,14 +7,16 @@ from unittest.mock import patch
 
 import pytest
 from fastapi.testclient import TestClient
+from google.api_core.exceptions import Aborted
 
 from game_platform.api import create_app
 from game_platform.models import LinkedAccount, Match, Seat, User
-from game_platform.recruitment_history import mark_deleted, mark_merged, record_attribution, record_node
+from game_platform.recruitment_history import NODE_KIND, mark_deleted, mark_merged, record_attribution, record_node
+from game_platform.scaling_service import ScalablePlatform
 from game_platform.service import GamePlatform
 from game_platform.store import InMemoryStore
 from game_platform.student_dashboard import CoursePerson, DashboardCache, build_dashboard, parse_roster
-from game_platform.tests.fake_firestore import query_store
+from game_platform.tests.fake_firestore import Transaction, query_store
 from game_platform.tests.helpers import login_google_admin
 
 
@@ -332,3 +334,34 @@ def test_daily_invitation_score_uses_verified_days_and_transitive_attribution(qu
     visit("grandchild")
     row, = build_dashboard(store, [PERSON], roster_fetched_at="now")["students"]
     assert (row["invitee_days"], row["active_invitees"]) == (8, 2)
+
+
+def test_authenticated_read_retries_contention_recording_verified_day():
+    store = query_store()
+    platform = ScalablePlatform(store=store, clock=lambda: NOW)
+    linked = LinkedAccount(kind="email", identifier="player@example.test", linked_at=NOW)
+    account = user("player", linked_accounts=(linked,))
+    store.put_user(account)
+    client = TestClient(create_app(platform=platform))
+    commit = Transaction._commit
+    attempts = []
+
+    def abort_first_commit(transaction):
+        attempts.append(transaction)
+        if len(attempts) == 1:
+            raise Aborted("another worker updated activity")
+        commit(transaction)
+
+    with patch.object(Transaction, "_commit", abort_first_commit):
+        response = client.get(f"/users/{account.id}", headers={
+            "X-User-Id": account.id,
+            "X-User-Password": account.password,
+        })
+
+    assert response.status_code == 200
+    assert response.json()["is_verified"]
+    assert len(attempts) == 2
+    assert attempts[0] is not attempts[1]
+    day = "2025-12-31"  # New York is still on the preceding day.
+    assert store.get_user(account.id).last_verified_activity_day == day
+    assert store.get_analytics(NODE_KIND, account.id)["verified_activity_days"] == [day]

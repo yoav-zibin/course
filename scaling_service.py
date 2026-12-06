@@ -10,7 +10,7 @@ import threading
 import time
 from dataclasses import replace
 from pydantic import TypeAdapter
-from game_platform.models import Match
+from game_platform.models import Match, User
 from game_platform.push import PushMessage
 
 from game_platform.service import (
@@ -667,12 +667,20 @@ class ScalablePlatform(GamePlatform):
                         )
                         self._store.raw_put(doc.reference, None)
 
+    def authenticate(self, *, user_id: str | None, password: str | None) -> User:
+        authenticate = super().authenticate
+        if user_id is None or password is None:
+            return authenticate(user_id=user_id, password=password)
+        return self._retry_transaction(
+            lambda: authenticate(user_id=user_id, password=password)
+        )
+
     def make_move(self, *, request_id=None, **kwargs):
-        return self._retry_match_transaction(lambda: self._make_move_once(request_id=request_id, **kwargs))
+        return self._retry_transaction(lambda: self._make_move_once(request_id=request_id, **kwargs))
 
     def request_rematch(self, *, caller_id: str, match_id: str) -> Match:
         request_rematch = super().request_rematch
-        return self._retry_match_transaction(
+        return self._retry_transaction(
             lambda: request_rematch(caller_id=caller_id, match_id=match_id)
         )
 
@@ -697,9 +705,9 @@ class ScalablePlatform(GamePlatform):
             })
             return result
 
-        return self._retry_match_transaction(match_once)
+        return self._retry_transaction(match_once)
 
-    def _retry_match_transaction(self, operation):
+    def _retry_transaction(self, operation):
         from google.api_core.exceptions import Aborted
 
         retry_id = None

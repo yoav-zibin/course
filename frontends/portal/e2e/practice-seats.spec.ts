@@ -328,8 +328,7 @@ for(const portable of [false,true])test(`Play again from a finished cloud comput
   });
   page.on('request',request=>{if(request.method()==='POST'&&new URL(request.url()).pathname.endsWith('/rematch'))rematchRequests.push(request.url());});
   await page.goto(`/portal#match=${originalId}`);
-  await ensureMatchMenuOpen(page);
-  await expect(page.getByTestId('match-outcome')).toBeVisible();
+  await expect(page.getByTestId('game-stage')).toBeVisible();
   await expect(page.getByRole('button',{name:'Play again',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Play again',exact:true}).click();
   await expect(page).toHaveURL(/#match=local-/);
