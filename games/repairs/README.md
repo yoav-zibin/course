@@ -14004,3 +14004,10 @@ using sorted two-space UTF-8 JSON with a final LF. Apply
 [the team outcome repair](guandan-v10-team-outcome.patch) with
 `patch -p1 --fuzz=0`. The match result lists both winning seats independently
 of token payouts.
+
+### Monopoly City v15 match randomness
+
+Export `server_code` from [pinned v14](https://buildplay.fun/games/1a94829a-e417-4c3f-b344-c6581412dcb7/versions/14)
+as `server.js` and apply [the match randomness repair](monopoly-city-v14-match-randomness.patch)
+with `patch -p1 --fuzz=0`. Each new match uses its own random stream for the
+opening chance deck and dice seed. The saved state preserves deterministic play.
