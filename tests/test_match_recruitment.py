@@ -164,7 +164,7 @@ def test_recycled_code_does_not_mark_old_account_as_a_new_signup(linked_api):
     api.platform._store.delete_invite(token)
     api.platform._new_invite_token = lambda: token
     next_match, next_token = lobby(api, owner)
-    assert next_token == token
+    assert next_token != token
     api.ok("POST", f"/invites/{next_token}/accept", as_user=user)
     history = api.platform._store.list_analytics("invite_history")
     assert len(history) == 2
@@ -216,12 +216,8 @@ def test_share_play_completion_and_revocation_are_permanent_observed_stages(link
     assert counts["distinct_accounts"]["match_started"] == 2
     assert counts["distinct_accounts"]["match_completed"] == 2
     other_match, other_token = lobby(api, owner)
-    api.ok("POST", f"/invites/{other_token}/revoke", as_user=owner)
-    active = api.platform._store.get_invite(other_token)
-    archived = api.platform._store.get_analytics("invite_history", active.allocation_id)
-    assert archived["revoked"] and archived["revoked_at"]
-    api.platform._store.delete_invite(other_token)
-    assert summary(api.platform._store, match_id=other_match)["events"]["invite_revoked"] == 1
+    assert api.request("POST", f"/invites/{other_token}/revoke", as_user=owner).status_code == 409
+    assert api.ok("GET", f"/invites/{other_token}")["match"]["id"] == other_match
 
 
 def test_first_player_conversion_does_not_read_previous_move_pages():

@@ -295,13 +295,14 @@ def install(app, *, debug_tools):
         stop = min(start + limit, len(match.moves))
         moves = match.moves[start:stop]
         saved_views = (match.single_player_state or {}).get("moves")
+        show_saved = saved_views is None or platform.can_view_saved_history(match, caller_id)
         # Use the same visibility policy for history and current state. Private
         # projections receive their original move count and isolated view seed.
         items = [
             MoveOut.of(
                 replace(
                     move,
-                    new_state=(saved_views[start + offset].get("new_state") if saved_views is not None else platform.view_state(
+                    new_state=(None if not show_saved else saved_views[start + offset].get("new_state") if saved_views is not None else platform.view_state(
                         replace(
                             match,
                             state=move.new_state,
@@ -313,7 +314,7 @@ def install(app, *, debug_tools):
             )
             for offset, move in enumerate(moves)
         ]
-        initial = (match.single_player_state.get("initialState") if match.single_player_state is not None
+        initial = (None if not show_saved else match.single_player_state.get("initialState") if match.single_player_state is not None
                    else platform.view_state(replace(match, state=match.initial_state, moves=()), caller_id))
         return {
             "items": items,

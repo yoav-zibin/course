@@ -80,19 +80,19 @@ def test_short_invite_fields_canonical_urls_and_validation_inputs_are_redacted()
     token = "qzvx"
     value = {
         "match": {"id": "ordinary-match-id", "game_id": "ordinary-game-id", "invite_code": token},
-        "url": f"https://example.invalid/invite/{token}?lang=fr",
+        "url": f"https://example.invalid/match/{token}?lang=fr",
         "legacy_url": f"https://example.invalid/portal#invite={token}",
         "query_url": f"https://example.invalid/portal?invite_code={token}&lang=fr",
         "validation": {"loc": ["body", "invite_code"], "input": token, "msg": "invalid invite"},
     }
     assert redact(value) == {
         "match": {"id": "ordinary-match-id", "game_id": "ordinary-game-id", "invite_code": "<redacted>"},
-        "url": "https://example.invalid/invite/<redacted>?lang=fr",
+        "url": "https://example.invalid/match/<redacted>?lang=fr",
         "legacy_url": "https://example.invalid/portal#invite=<redacted>",
         "query_url": "https://example.invalid/portal?invite_code=<redacted>&lang=fr",
         "validation": {"loc": ["body", "invite_code"], "input": "<redacted>", "msg": "invalid invite"},
     }
-    paths = [f"/invite/{token}", {"path": f"/invites/{token}"}, "/matches/ordinary-match-id"]
+    paths = [f"/match/{token}", {"path": f"/invites/{token}"}, "/matches/ordinary-match-id"]
     assert token not in redact_query("requests=" + json.dumps(paths))["requests"]
     assert redact_query(f"invite_code={token}&game_id=ordinary-game-id") == {
         "invite_code": "<redacted>", "game_id": "ordinary-game-id",

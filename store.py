@@ -325,6 +325,7 @@ class Snapshot:
     invite_history: tuple[dict[str, Any], ...] = ()
     funnel_events: tuple[dict[str, Any], ...] = ()
     funnel_totals: tuple[dict[str, Any], ...] = ()
+    retired_match_codes: tuple[str, ...] = ()
 
 
 class InMemoryStore:
@@ -354,6 +355,7 @@ class InMemoryStore:
         self._push_subscriptions: dict[str, WebPushSubscription] = {}
         # Secondary index, endpoint -> subscription id; endpoints are unique.
         self._push_subscription_ids_by_endpoint: dict[str, str] = {}
+        self._retired_match_codes: set[str] = set()
         self._invites: dict[str, Invite] = {}
         self._game_version_errors: list[GameVersionError] = []
         self._game_server_bugs: dict[str, dict[str, Any]] = {}
@@ -373,6 +375,7 @@ class InMemoryStore:
     @classmethod
     def of_snapshot(cls, snapshot: Snapshot) -> "InMemoryStore":
         store = cls()
+        store._retired_match_codes.update(snapshot.retired_match_codes)
         for kind in ANALYTICS_KINDS:
             for row in getattr(snapshot, kind):
                 store.put_analytics(kind, row["id"], row)
@@ -420,6 +423,7 @@ class InMemoryStore:
     def snapshot(self) -> Snapshot:
         # Records are immutable, so a shallow copy is a consistent snapshot.
         return Snapshot(
+            retired_match_codes=tuple(sorted(self._retired_match_codes)),
             recruitment_nodes=tuple(copy.deepcopy(list(self._analytics["recruitment_nodes"].values()))),
             invite_history=tuple(copy.deepcopy(list(self._analytics["invite_history"].values()))),
             funnel_events=tuple(copy.deepcopy(list(self._analytics["funnel_events"].values()))),
@@ -978,4 +982,8 @@ class InMemoryStore:
         invite = self._invites.get(token)
         if invite is not None:
             archive_invite(self, invite, at=dt.datetime.now(dt.UTC), event="released")
+            self._retired_match_codes.add(token)
         self._invites.pop(token, None)
+
+    def invite_code_is_claimed(self, token: str) -> bool:
+        return token in self._invites or token in self._retired_match_codes

@@ -13,7 +13,7 @@ query_link() {
 }
 
 for host in buildplay.fun www.buildplay.fun; do
-  for route in '' / /portal '/portal#game=tictactoe' /portal/ /static/portal.html /invite/abcd; do
+  for route in '' / /portal '/portal#game=tictactoe' /portal/ /static/portal.html /match/abcd; do
     url="https://$host$route"
     result=$(query_link "$url")
     if [[ "$result" != *"$package_name/"* ]]; then

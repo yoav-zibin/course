@@ -9,8 +9,7 @@
           {"/": "/portal"},
           {"/": "/portal/"},
           {"/": "/static/portal.html"},
-          {"/": "/invite/????"},
-          {"/": "/invite/????/"}
+          {"/": "/match/*"}
         ]
       }
     ]

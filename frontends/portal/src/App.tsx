@@ -109,12 +109,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const routeBase = Platform.OS === 'web' ? window.location.origin : process.env.EXPO_PUBLIC_API_URL || 'https://buildplay.fun';
   const writeRoute = (fragment: string) => { if (Platform.OS === 'web') {const url = new URL(window.location.href); if(url.pathname==='/portal'&&!url.search&&url.hash.slice(1)===fragment)return; url.pathname = '/portal'; url.search = ''; url.hash = fragment; window.history.pushState(null, '', url);}};
   const replaceMatchRoute = (match: Match) => {
-    if(Platform.OS!=='web'||match.cloud_pending||isSinglePlayerMatch(match))return;
-    if(match.random_opponent){
-      if(window.location.pathname!=='/portal'||window.location.search||window.location.hash!=='#matches')
-        window.history.replaceState(null,'','/portal#matches');
-      return;
-    }
+    if(Platform.OS!=='web')return;
     const path=matchInvitePath(match.invite_code||'');
     if(!path)return;
     if(window.location.pathname!==path||window.location.search||window.location.hash)window.history.replaceState(null,'',path);
@@ -123,7 +118,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const navigate = (next: Screen) => {onCloseMatchMenu();history.stopPlayback();clearInvite();if(next==='games')p.actions.clearGame();else p.actions.clearMatch(); setScreen(next); writeRoute(next);};
   backAction.current=()=>navigate('matches');
   const openGame = async (id: string) => {clearInvite();setScreen('games');writeRoute(`game=${encodeURIComponent(id)}`);await p.actions.selectGame(id);};
-  const showSelectedMatch = (id:string,randomOpponent=false) => {clearInvite();setScreen('matches');writeRoute(randomOpponent?'matches':`match=${encodeURIComponent(id)}`);};
+  const showSelectedMatch = (id:string,_randomOpponent=false) => {clearInvite();setScreen('matches');writeRoute(`match=${encodeURIComponent(id)}`);};
   const openMatch = async (id: string, initialMatch?: Match) => {
     const match=initialMatch??(p.selectedMatch?.id===id?p.selectedMatch:p.myMatches.find(item=>item.id===id));
     const code=match?.invite_code;

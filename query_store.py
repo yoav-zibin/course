@@ -72,7 +72,7 @@ INTERNAL_COLLECTIONS = ANALYTICS_KINDS | frozenset(
         "translation_bundles",
         "counters",
         "identities",
-        "invite_expirations",
+        "retired_match_codes",
         "endpoints",
         "requests",
         "verifications",
@@ -384,15 +384,6 @@ class QueryStore:
         self._local.uow["writes"][ref.path] = (ref, data)
         if kind in user_entity_index.INDEXES and ref.path.count("/") == 1:
             user_entity_index.update(self, kind, ref.id, previous, data)
-        if kind == "invites" and ref.path.count("/") == 1:
-            old_key = (previous or {}).get("expiry_index")
-            new_key = (data or {}).get("expiry_index")
-            if old_key != new_key:
-                index = self.collection("invite_expirations")
-                if old_key:
-                    self.raw_put(index.document(old_key), None)
-                if new_key:
-                    self.raw_put(index.document(new_key), {"token": data["expiry_token"]})
         # Write through to the read cache only once the transaction commits
         # (the unit of work runs its after-callbacks solely on success), and
         # drop cached query results for the written document's kind: a cached
@@ -1798,38 +1789,8 @@ class QueryStore:
                 *(a.user_id for a in invite.acceptances),
                 *([invite.recipient_user_id] if invite.recipient_user_id else [])})
             self.assert_account_write_allowed(participants, match_id=invite.match_id)
-            expiry = invite.created_at if invite.revoked else invite.expires_at
             self._put("invites", invite.token, invite, participants=participants,
-                      short_code=bool(re.fullmatch(r"[a-z]{4}", invite.token)),
-                      expiry_index=(self._invite_expiry_prefix(expiry) + "_" + key(invite.token)
-                                    if expiry is not None else None),
-                      expiry_token=invite.token)
-
-    @staticmethod
-    def _invite_expiry_prefix(when):
-        return when.astimezone(dt.UTC).strftime("%Y%m%d%H%M%S%f")
-
-    def expired_invite_candidates(self, now, *, limit, after=None):
-        """Due candidates from persisted storage; reopening checks the live invite by ID."""
-        cutoff = self._invite_expiry_prefix(now)
-        result = []
-        for doc in self._persisted_invite_page("invite_expirations", limit=limit, after=after):
-            if doc.id.split("_", 1)[0] > cutoff:
-                break
-            result.append((doc.id, doc.to_dict()["token"]))
-        return result
-
-    def persisted_invite_repair_page(self, *, limit, after):
-        return list(self._persisted_invite_page("invites", limit=limit, after=after))
-
-    def _persisted_invite_page(self, kind, *, limit, after):
-        collection = self.collection(kind)
-        if hasattr(collection, "persisted"):
-            collection = collection.persisted()
-        query = collection.order_by("__name__")
-        if after is not None:
-            query = query.start_after({"__name__": collection.document(after)})
-        return query.limit(limit).stream()
+                      short_code=bool(re.fullmatch(r"[a-z]+", invite.token)))
 
     def get_invite(self, token):
         return self._get("invites", token)
@@ -1849,14 +1810,16 @@ class QueryStore:
 
     def invite_code_is_claimed(self, token):
         if getattr(self.client, "ram_first", False):
-            return self._registered_key_exists("invites", token)
-        return self.get_invite(token) is not None
+            return (self._registered_key_exists("invites", token)
+                    or self._registered_key_exists("retired_match_codes", token))
+        return self.get_invite(token) is not None or self.raw_get(self.ref("retired_match_codes", token)) is not None
 
     def delete_invite(self, token):
         from game_platform.conversion_funnel import archive_invite
         with self.atomic():
             invite = self.get_invite(token)
             if invite is not None:
+                self.raw_put(self.ref("retired_match_codes", token), {"retired": True})
                 archive_invite(self, invite, at=dt.datetime.now(dt.UTC), event="released")
             self._delete("invites", token)
 

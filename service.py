@@ -265,8 +265,7 @@ def _new_invite_token() -> str:
 
 
 INVITE_CODE_LENGTH: Final = 4
-INVITE_CODE_CAPACITY: Final = 26 ** INVITE_CODE_LENGTH
-INVITE_MAX_AGE: Final = dt.timedelta(days=7)
+INVITE_ATTEMPTS_PER_LENGTH: Final = 5
 
 
 def _new_verification_code() -> str:
@@ -2949,9 +2948,8 @@ class GamePlatform:
                   ensure_invite: bool = False) -> Match:
         with self._lock:
             match = self._get_match(match_id)
-            self._check_match_viewer(match, caller_id)
-            if ensure_invite and match.effective_match_kind == "multiplayer":
-                match = self._ensure_match_invite(match, required=False)
+            if ensure_invite:
+                match = self._ensure_match_invite(match)
             if caller_id is not None:
                 self._attribute_recruitment(self._resolve_replaced(self._require_user(caller_id)), match=match, visitor_id=visitor_id)
             if track_open and match.matchmaking_elo_floor is None:
@@ -3030,6 +3028,7 @@ class GamePlatform:
                 owner_user_id=caller_id, match_kind=snapshot["match_kind"],
                 cloud_revision=(previous.cloud_revision if previous else 0) + 1,
                 single_player_state=snapshot, status=snapshot["status"],
+                invite_code=previous.invite_code if previous else None,
                 seats=save_seats(snapshot), state=snapshot["logicState"],
                 initial_state=snapshot["initialState"],
                 initial_turn_player_indices=(None if snapshot["initialTurn"] is None else
@@ -3042,6 +3041,7 @@ class GamePlatform:
                 moves=save_moves(snapshot, caller_id, created),
                 hidden_for_user_ids=frozenset(), created_at=created, updated_at=self._clock(),
             )
+            match = self._assign_match_invite(match)
             self._store.put_match(match)
             self._record_recent_game_for_user(caller_id, game.id, occurred_at=match.updated_at)
             return match
@@ -3128,7 +3128,6 @@ class GamePlatform:
         """
         with self._lock:
             match = self._get_match(match_id)
-            self._check_match_viewer(match, caller_id)
             game = self._store.get_game_version(match.game_id, match.game_version)
             if game is None or not game.is_declarative:
                 raise NotFoundError("game version not found")
@@ -3450,7 +3449,7 @@ class GamePlatform:
                 self._store.put_match(rematch)
             else:
                 rematch = self._begin_match(rematch, game_version)
-                rematch = self._ensure_match_invite(rematch, required=False)
+                rematch = self._ensure_match_invite(rematch)
                 self.record_match_start(user_id=caller_id, match_id=rematch.id, occurred_at=rematch.updated_at)
             self._save(replace(match, rematch_match_id=rematch.id))
             requester = self._require_user(caller_id)
@@ -4306,9 +4305,7 @@ class GamePlatform:
 
     def view_state(self, match: Match, caller_id: str | None) -> JsonValue:
         """Return public rules state or the projection for this seated player or spectator."""
-        if match.effective_match_kind != "multiplayer" and caller_id != match.owner_user_id:
-            return None
-        if match.single_player_state is not None:
+        if match.single_player_state is not None and caller_id == match.owner_user_id:
             return match.single_player_state.get("state")
         if match.state is None:
             return None
@@ -4345,6 +4342,12 @@ class GamePlatform:
             )
             return None
 
+    def can_view_saved_history(self, match: Match, caller_id: str | None) -> bool:
+        if caller_id == match.owner_user_id:
+            return True
+        game = self._store.get_game_version(match.game_id, match.game_version)
+        return bool(game and uses_public_rules_state(game.all_state_public, game.server_code))
+
     def view_history(
         self, match: Match, caller_id: str | None
     ) -> tuple[JsonValue, list[JsonValue]]:
@@ -4354,7 +4357,9 @@ class GamePlatform:
         caller's seat, including the spectator projection for callers without one.
         """
         if match.single_player_state is not None:
-            self._check_match_viewer(match, caller_id)
+            # Device histories contain seat projections, not full historical rules state.
+            if not self.can_view_saved_history(match, caller_id):
+                return None, [None] * len(match.moves)
             snapshot = match.single_player_state
             return snapshot.get("initialState"), [move.get("new_state") for move in snapshot["moves"]]
         moves = list(match.moves)
@@ -4843,34 +4848,36 @@ class GamePlatform:
             )
             self._remove_match_notifications(match_id, (caller_id,))
 
-    # Each multiplayer match has a short URL code.
+    # Match codes are permanent across status changes.
 
-    def _assign_match_invite(self, match: Match, *, at: dt.datetime | None = None,
-                             required: bool = True) -> Match:
+    def _assign_match_invite(self, match: Match, *, at: dt.datetime | None = None) -> Match:
         """Reserve an unused code inside the match transaction.
 
         QueryStore includes the absent code document in its read set, so two
         processes choosing the same code cannot overwrite one another's match.
         """
-        if (match.effective_match_kind != "multiplayer" or match.invite_code is not None
-                or match.matchmaking_elo_floor is not None):
+        if match.invite_code is not None:
             return match
         at = at if at is not None else match.created_at
         claimed = getattr(self._store, "invite_code_is_claimed", None)
         if claimed is None:
             claimed = lambda code: self._store.get_invite(code) is not None
-        for _ in range(128):
+        collisions = 0
+        while True:
             code = self._new_invite_token()
             if re.fullmatch(r"[a-z]{4}", code) is None:
                 raise InvalidRequestError("invite codes must be four lowercase letters")
+            code += "".join(secrets.choice("abcdefghijklmnopqrstuvwxyz")
+                            for _ in range(collisions // INVITE_ATTEMPTS_PER_LENGTH))
             if claimed(code):
+                collisions += 1
                 continue
             invite = Invite(
                 token=code, allocation_id=self._new_invite_allocation_id(),
                 match_id=match.id,
                 created_by_user_id=match.owner_user_id,
                 created_at=at,
-                expires_at=None if match.status == "ongoing" else at + INVITE_MAX_AGE,
+                expires_at=None,
             )
             self._store.put_invite(invite)
             conversion_funnel.archive_invite(self._store, invite)
@@ -4878,34 +4885,17 @@ class GamePlatform:
                 identity="invite:" + invite.allocation_id, match_id=match.id,
                 owner_user_id=match.owner_user_id, invite_allocation_id=invite.allocation_id)
             return replace(match, invite_code=code)
-        if required:
-            raise ConflictError("invite codes are busy; please try again")
-        return match
 
-    def _ensure_match_invite(self, match: Match, *, required: bool = True) -> Match:
-        """Give older matches and reopened lobbies a usable code on demand."""
-        if match.matchmaking_elo_floor is not None:
-            return match
-        now = self._clock()
+    def _ensure_match_invite(self, match: Match) -> Match:
         if match.invite_code:
             invite = self._store.get_invite(match.invite_code)
-            if (invite is not None and invite.match_id == match.id and not invite.revoked
-                    and (invite.expires_at is None or invite.expires_at > now)):
+            if invite and invite.match_id == match.id and not invite.revoked:
+                if invite.expires_at is not None:
+                    self._store.put_invite(replace(invite, expires_at=None))
                 return match
-        updated = self._assign_match_invite(replace(match, invite_code=None), at=now, required=required)
-        if updated.invite_code != match.invite_code:
-            self._release_match_invite(match)
-            self._store.put_match(updated)
+        updated = self._assign_match_invite(replace(match, invite_code=None), at=self._clock())
+        self._store.put_match(updated)
         return updated
-
-    def _release_match_invite(self, match: Match) -> Match:
-        if match.invite_code is not None:
-            invite = self._store.get_invite(match.invite_code)
-            if invite is not None and invite.match_id == match.id:
-                conversion_funnel.archive_invite(self._store, invite, at=self._clock(), event="released")
-                self._store.delete_invite(invite.token)
-            match = replace(match, invite_code=None)
-        return match
 
     def create_invite(
         self,
@@ -4944,10 +4934,6 @@ class GamePlatform:
                     visitor_id: str | None = None) -> None:
         with self._lock:
             match = self._get_match(match_id)
-            if match.effective_match_kind != "multiplayer":
-                raise ForbiddenError("single-player matches cannot be shared")
-            if match.matchmaking_elo_floor is not None:
-                raise ForbiddenError("random-opponent matches cannot be shared")
             if channel not in {"copy_code", "share_link"}:
                 raise InvalidRequestError("unsupported sharing channel")
             conversion_funnel.record_event(self._store, "invite_shared", at=self._clock(),
@@ -5000,7 +4986,8 @@ class GamePlatform:
             self._attribute_recruitment(self._resolve_replaced(self._require_user(caller_id)), match=match, visitor_id=visitor_id)
             if match.seat_of(caller_id) is not None:
                 return match
-            if (match.awaiting_rematch_confirmation or self.has_match_opponent_invite(match, caller_id)
+            if (match.effective_match_kind != "multiplayer" or match.matchmaking_elo_floor is not None
+                    or match.awaiting_rematch_confirmation or self.has_match_opponent_invite(match, caller_id)
                     or match.invite_code == token and match.status != "waiting_for_players"):
                 return match
             # A valid but full lobby remains viewable, including rematches
@@ -5033,6 +5020,8 @@ class GamePlatform:
                 raise ForbiddenError(
                     "only the invite's creator or the match's owner can revoke it"
                 )
+            if match and match.invite_code == token:
+                raise ConflictError("permanent match links cannot be revoked")
             revoked = replace(invite, revoked=True)
             self._store.put_invite(revoked)
             conversion_funnel.archive_invite(self._store, revoked, at=self._clock(), event="revoked")
@@ -5069,14 +5058,12 @@ class GamePlatform:
         if (invite is None or invite.revoked
                 or (invite.expires_at is not None and self._clock() >= invite.expires_at)):
             raise NotFoundError("invite not found")
-        match = self._store.get_match(invite.match_id)
-        if match is not None and (match.effective_match_kind != "multiplayer"
-                                  or match.matchmaking_elo_floor is not None):
-            raise NotFoundError("invite not found")
         return invite
 
     def _check_invite_usable(self, invite: Invite, match: Match, *, caller_id: str | None = None) -> None:
         """Raises unless someone new could take a seat with [invite] now."""
+        if match.effective_match_kind != "multiplayer" or match.matchmaking_elo_floor is not None:
+            raise ConflictError("this match is view only")
         if invite.revoked:
             raise ConflictError("this invite link was revoked")
         if invite.expires_at is not None and self._clock() >= invite.expires_at:
@@ -5463,7 +5450,7 @@ class GamePlatform:
             return
         game = self._store.get_game_version(match.game_id, match.game_version)
         game_name = game.name if game is not None else ""
-        target_url = url or f"/static/portal.html#match={match.id}"
+        target_url = url or f"/match/{match.invite_code or self._ensure_match_invite(match).invite_code}"
         messages = []
         for user_id in dict.fromkeys(recipient_ids):
             user = self._store.get_user(user_id)
@@ -5514,7 +5501,7 @@ class GamePlatform:
         for key in ("match", "rematch"):
             if values.get(key):
                 return values[key][0]
-        invite_path = re.fullmatch(r"/(?:i|invite)/([^/]+)", target.path)
+        invite_path = re.fullmatch(r"/(?:i|invite|match)/([^/]+)", target.path)
         if invite_path:
             invite = self._store.get_invite(invite_path.group(1))
             return invite.match_id if invite is not None else None
@@ -6270,16 +6257,8 @@ class GamePlatform:
             if previous is not None and previous.status != "over" and match.status == "over":
                 conversion_funnel.record_event(self._store, "match_completed", at=self._clock(),
                     identity="completed:" + match.id, end_reason=match.end_reason, **common)
-        match = replace(match, updated_at=self._clock())
+        match = self._assign_match_invite(replace(match, updated_at=self._clock()))
         if match.effective_match_kind != "multiplayer":
             match = replace(match, cloud_revision=match.cloud_revision + 1)
-            match = self._release_match_invite(match)
-        elif match.invite_code and previous is not None and previous.status != match.status:
-            invite = self._store.get_invite(match.invite_code)
-            if invite is not None and invite.match_id == match.id and not invite.revoked:
-                expiry = None if match.status == "ongoing" else match.updated_at + INVITE_MAX_AGE
-                invite = replace(invite, expires_at=expiry)
-                self._store.put_invite(invite)
-                conversion_funnel.archive_invite(self._store, invite)
         self._store.put_match(match)
         return match

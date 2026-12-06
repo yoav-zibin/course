@@ -111,6 +111,7 @@ export async function syncSinglePlayerMatches(api: PortalApi, repository: Accoun
         options.guard(); const latest = current.local[id]; if (!latest) return;
         // Another tab may already have acknowledged a newer cloud revision.
         if ((latest.cloud_revision || 0) > remote.cloud_revision!) return;
+        latest.invite_code = remote.invite_code;
         latest.cloud_revision = remote.cloud_revision;
         latest.synced_local_revision = Math.max(latest.synced_local_revision || 0, sentRevision);
         latest.local_revision = localRevision(latest);

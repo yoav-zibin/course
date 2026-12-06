@@ -77,37 +77,6 @@ def _log_policy(tier: str, channels: list[str]) -> dict[str, Any]:
     }
 
 
-def invite_code_policy(channels: list[str]) -> dict[str, Any]:
-    """An enabled policy independent of the broad server-alert policy's state."""
-    return {
-        "displayName": INVITE_POLICY_NAME,
-        "enabled": True,
-        "documentation": _documentation(
-            "Match invite codes need attention",
-            "The daily invite cleanup worker found more than 50% of the 456,976 "
-            "four-letter codes reserved, could not finish its sweep, or failed. "
-            "Inspect game-platform-invite-codes.service and the event totals. "
-            "Consider more aggressive cleanup or longer codes. "
-            "Runbook: docs/invite-code-cleanup.md"),
-        "combiner": "OR",
-        "severity": "WARNING",
-        "conditions": [{
-            "displayName": "Invite capacity or cleanup needs attention",
-            "conditionMatchedLog": {
-                "filter": f'log_id("{LOG_ID}") AND '
-                          '(jsonPayload.event="invite_code_capacity_high" OR '
-                          'jsonPayload.event="invite_code_cleanup_incomplete" OR '
-                          'jsonPayload.event="invite_code_cleanup_failed")',
-            },
-        }],
-        "alertStrategy": {
-            "notificationRateLimit": {"period": "3600s"},
-            "autoClose": "86400s",
-        },
-        "notificationChannels": channels,
-    }
-
-
 def _threshold_policy(
     name: str,
     tier: str,

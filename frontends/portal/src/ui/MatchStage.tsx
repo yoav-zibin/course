@@ -94,9 +94,10 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     return()=>{current=false;};
   },[]);
   useEffect(()=>{if(!menuOpen){setHelp(false);setConfirm('');}},[menuOpen]);
-  const inviteUrl=!singlePlayer&&!randomOpponent&&waiting&&!match.cloud_pending&&!awaitingRematch&&match.invite_code?matchInviteUrl(match.invite_code,p.baseUrl):null;
+  const inviteUrl=match.invite_code?matchInviteUrl(match.invite_code,p.baseUrl):null;
   const recordShare=(channel:InviteShareChannel)=>p.account&&currentSharingScope.current===sharingScope?p.actions.recordInviteShare(match.id,channel):Promise.resolve();
   const shareMatch=()=>run(async()=>{if(inviteUrl&&await performInviteShare('share_link',()=>shareInvite(inviteUrl),recordShare)==='copied')notify(copyText('Invite link copied.'));});
+  const shareButton=<Button compact secondary disabled={!inviteUrl} onPress={shareMatch}>{copyText('Share match')}</Button>;
   const toggleGameSounds=()=>{
     if(!soundPreferenceLoaded)return;
     const enabled=!soundEnabled;
@@ -174,22 +175,22 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
         {playAgainButton}
       </Row>
     </Card>}
-    {inviteUrl&&<Card><Title small>{copyText('Invite friends')}</Title><Copy selectable style={{direction:'ltr'}}>{inviteUrl}</Copy><Row><Button onPress={shareMatch}>{copyText('Share link')}</Button></Row><Copy small muted>{copyText('Friends who open this link join an available seat or watch the match.')}</Copy>
+    {!singlePlayer&&!randomOpponent&&waiting&&!awaitingRematch&&inviteUrl&&<Card><Title small>{copyText('Invite friends')}</Title><Copy selectable style={{direction:'ltr'}}>{inviteUrl}</Copy><Row><Button onPress={shareMatch}>{copyText('Share link')}</Button></Row><Copy small muted>{copyText('Friends who open this link join an available seat or watch the match.')}</Copy>
       {owner&&<PreviousOpponents key={sharingScope} match={match}/>}
     </Card>}
     {hasInstructions&&<Row><View style={{flex:1}}/><Button compact secondary onPress={()=>setHelp(true)}>{t('ui.game.rules','How to play')}</Button></Row>}
     </View>;
   if(declined)return <Card><Title>{gameTitle}</Title><Notice>{copyText('Rematch declined. Any stakes were returned.')}</Notice>
-    <Button secondary onPress={()=>navigate('matches')}>{copyText('Matches')}</Button></Card>;
+    <Button secondary onPress={()=>navigate('matches')}>{copyText('Matches')}</Button>{shareButton}</Card>;
   const showBoardOutcome=match.end_reason!=='timed_out'||Boolean(match.outcome);
   return <View style={fittedBoard?{flex:1,minHeight:0,minWidth:0}:{gap:22,minWidth:0}}>
     {waiting&&details}
-    {!singlePlayer&&over&&(showBoardOutcome||playAgainButton)&&
+    {over&&
       <Row style={{paddingHorizontal:14,paddingVertical:6,justifyContent:'space-between',backgroundColor:colors.surface}}>
-        {showBoardOutcome&&<MatchOutcome match={match} testID="finished-board-outcome"/>}
-        {playAgainButton}
+        {!singlePlayer&&showBoardOutcome&&<MatchOutcome match={match} testID="finished-board-outcome"/>}
+        {!singlePlayer&&playAgainButton}{shareButton}
       </Row>}
-    {singlePlayer&&waiting?<Card><Copy muted>{copyText('Private to your account')}</Copy>{owner&&<Button disabled={p.loading||Boolean(match.cloud_pending)||!p.network||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}</Card>
+    {singlePlayer&&waiting?<Card>{owner&&<Button disabled={p.loading||Boolean(match.cloud_pending)||!p.network||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}</Card>
       :awaitingRematch?<Card><Title small>{copyText('Waiting for rematch confirmation')}</Title><Copy muted>{copyText('The match starts once every original player accepts the stake.')}</Copy></Card>
       :!singlePlayer&&waiting?<Card style={randomOpponent?{padding:24,borderColor:colors.accent}:undefined}><Title small={!randomOpponent}>{randomOpponent?copyText("Waiting for opponents"):owner?copyText("Your lobby is ready"):copyText("Waiting for the host")}</Title>
         {targetPlayers!==null&&<Copy muted>{copyText("{joined} of {total} seats filled. The match starts automatically when all seats are filled.",{joined:activePlayers,total:targetPlayers})}</Copy>}
@@ -229,7 +230,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
       <Copy>{confirm==='resolve'?copyText("Your pending branch will be kept in an archive before loading the server board."):over?copyText("This removes the match from your list. Other players can still see it."):waiting&&randomOpponent?copyText("Your seat will become available to another player."):waiting&&owner?copyText("Leaving closes this lobby for everyone and refunds any tokens."):copyText("Your seat will leave the match. The server calculates any token settlement.")}</Copy>
       {confirm==='leave'&&!waiting&&!over&&match.pending_leave_payout!==null&&match.pending_leave_payout!==undefined&&<Copy>{copyText("Your payout:")} {match.pending_leave_payout} {copyText("tokens")}</Copy>}
       <Button danger disabled={sendingMove} onPress={()=>run(async()=>{if(confirm==='resolve')await p.actions.resolveConflict(match.id);else if(waiting||over){await p.actions.leaveMatch();navigate('matches');}else if(match.pending_leave_player_id)await p.actions.leaveMatch();else{await p.actions.matchAction('maybeLeave');return;}setConfirm('');})}>{confirm==='resolve'?copyText("Use server version"):!waiting&&!over&&!match.pending_leave_player_id?copyText("Preview leaving"):copyText("Confirm leaving")}</Button>
-      </>:help&&game?<GameInstructions game={game} summaryFirst/>:<>{menuHeader}{menuExtras}{privateMatchActions}{Platform.OS==='web'&&<View style={{gap:6}}><Button testID="match-sound-toggle" compact secondary selected={soundEnabled} disabled={!soundPreferenceLoaded} onPress={toggleGameSounds}>{soundEnabled?copyText('Sound on'):copyText('Sound off')}</Button><Copy small muted>{copyText('Sound effects are quiet and only play for new moves.')}</Copy></View>}{details}</>}
+      </>:help&&game?<GameInstructions game={game} summaryFirst/>:<>{menuHeader}{menuExtras}{privateMatchActions}{Platform.OS==='web'&&<View style={{gap:6}}><Button testID="match-sound-toggle" compact secondary selected={soundEnabled} disabled={!soundPreferenceLoaded} onPress={toggleGameSounds}>{soundEnabled?copyText('Sound on'):copyText('Sound off')}</Button><Copy small muted>{copyText('Sound effects are quiet and only play for new moves.')}</Copy></View>}{details}{shareButton}</>}
     </Dialog>
   </View>;
 }

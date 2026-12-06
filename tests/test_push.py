@@ -291,7 +291,7 @@ def test_a_move_notifies_the_players_who_gained_the_turn() -> None:
     assert api.move(match_id, as_user=alice, next_turn=1).is_success
     (message,) = _messages_to(notifier, bob)
     assert (message.title, message.body) == ("Poker", "alice moved. Your turn in Poker")
-    assert message.url == f"/static/portal.html#match={match_id}"
+    assert message.url == f"/match/{api.platform._store.get_match(match_id).invite_code}"
     assert message.tag == f"match-{match_id}-turn"
     assert _messages_to(notifier, alice) == []
 

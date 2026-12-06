@@ -6,17 +6,17 @@ from game_platform.tests.helpers import Api
 
 
 def test_short_invite_opens_shared_application_without_a_redirect(api: Api):
-    response = api.request("GET", "/invite/wxyz")
+    response = api.request("GET", "/match/wxyz")
     assert response.status_code == 200
     assert response.headers["content-type"].startswith("text/html")
     assert 'id="root"' in response.text
     assert response.history == []
-    for invalid in ("WXYZ", "abc", "abcde", "1234"):
-        assert api.request("GET", f"/invite/{invalid}").status_code == 404
+    for invalid in ("WXYZ", "abc-de", "1234"):
+        assert api.request("GET", f"/match/{invalid}").status_code == 404
 
 
 def test_stable_match_link_opens_the_portal_without_a_redirect(api: Api):
-    response = api.request("GET", "/invite/match-a_saved-match")
+    response = api.request("GET", "/match/abcdef")
     assert response.status_code == 200
     assert 'id="root"' in response.text
     assert response.history == []
@@ -41,7 +41,7 @@ def test_domain_associations_are_public_json_with_current_signed_apps(api: Api):
     exclusion, *routes = details[0]["components"]
     assert exclusion == {"#": "app-login=*", "exclude": True}
     assert {route["/"] for route in routes} == {
-        "/", "/portal", "/portal/", "/static/portal.html", "/invite/????", "/invite/????/",
+        "/", "/portal", "/portal/", "/static/portal.html", "/match/*",
     }
     assert {entry["target"]["package_name"] for entry in android.json()} == {"fun.buildplay", "fun.buildplay.debug"}
     for entry in android.json():

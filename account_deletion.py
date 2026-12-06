@@ -213,7 +213,7 @@ def _clear_match_inbox(store, user_id, match_id, *, invite_token=None):
     kept = tuple(n for n in user.notifications
                  if n.match_id != match_id and _message_match_id(n.url) != match_id
                  and (not invite_token or urlsplit(n.url).path not in
-                      (f"/i/{invite_token}", f"/invite/{invite_token}")))
+                      (f"/i/{invite_token}", f"/invite/{invite_token}", f"/match/{invite_token}")))
     if kept != user.notifications:
         store.put_user(replace(user, notifications=kept))
 

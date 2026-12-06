@@ -174,7 +174,7 @@ def test_partial_payout_cannot_be_replaced_by_a_player_refund(api):
     assert sum(store.get_user(uid).token_balance for uid in (alice, bob)) == 20
 
 
-@pytest.mark.parametrize("reason", ["revoked", "expired", "started"])
+@pytest.mark.parametrize("reason", ["expired", "started"])
 def test_invite_lifecycle_preserves_private_card_views(api, reason):
     alice, bob, outsider = [api.new_user(name) for name in ("alice", "bob", "outsider")]
     game_id = _create_game(api, alice)

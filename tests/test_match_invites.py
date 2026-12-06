@@ -34,7 +34,7 @@ def test_an_invite_link_seats_someone_in_a_public_match(api: Api) -> None:
     token = invite["token"]
     assert re.fullmatch(r"[a-z]{4}", token)
     assert api.ok("GET", f"/matches/{match_id}")["invite_code"] == token
-    assert invite["url"] == f"http://testserver/invite/{token}"
+    assert invite["url"] == f"http://testserver/match/{token}"
     assert "qr_code_url" not in invite
 
     view = api.ok("GET", f"/invites/{token}")
@@ -89,7 +89,7 @@ def test_links_use_the_configured_public_address() -> None:
     ).model_dump(mode="json")
     match = client.post("/matches", headers=headers, json={"game_id": game["id"]}).json()
     invite = client.post(f"/matches/{match['id']}/invites", headers=headers).json()
-    assert invite["url"] == f"https://play.example.com/invite/{invite['token']}"
+    assert invite["url"] == f"https://play.example.com/match/{invite['token']}"
 
 
 def test_full_match_invite_opens_as_a_viewer_without_adding_a_seat(api: Api) -> None:
@@ -147,14 +147,14 @@ def test_accepting_the_last_seat_starts_the_match(api: Api, query: bool) -> None
     assert api.move(lobby["id"], as_user=erez, next_turn=1).status_code == 201
 
 
-def test_week_old_codes_are_unusable_even_before_daily_cleanup(api: Api) -> None:
+def test_week_old_codes_still_open_and_seat_players(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     match_id = api.new_match(owner=alice, game_id=api.new_game(owner=alice))
     token = api.ok("GET", f"/matches/{match_id}")["invite_code"]
     invite = api.platform._store.get_invite(token)
     api.platform._clock = lambda: invite.created_at + dt.timedelta(days=7)
-    assert api.request("GET", f"/invites/{token}").status_code == 404
-    assert api.request("POST", f"/invites/{token}/accept", as_user=bob).status_code == 404
+    assert api.ok("GET", f"/invites/{token}")["match"]["id"] == match_id
+    assert api.request("POST", f"/invites/{token}/accept", as_user=bob).status_code == 200
 
 
 @pytest.mark.parametrize("query", [False, True])
@@ -185,21 +185,20 @@ def test_codes_are_unique_and_keep_opening_the_same_match_until_expiry(query: bo
     assert api.move(first, as_user=alice, next_turn=None).is_success
     store = api.platform._store
     assert api.ok("GET", "/invites/aaaa")["match"]["id"] == first
-    assert store.get_invite("aaaa").expires_at == store.get_match(first).updated_at + dt.timedelta(days=7)
+    assert store.get_invite("aaaa").expires_at is None
     api.ok("DELETE", f"/matches/{second}", as_user=alice)
     assert api.request("GET", "/invites/bbbb").status_code == 404
     if query:
         assert store.counts()["invites_codes_total"] == 2
-    cutoff = store.get_invite("aaaa").expires_at
-    api.platform._clock = lambda: cutoff
-    assert api.request("GET", "/invites/aaaa").status_code == 404
+    assert store.invite_code_is_claimed("bbbb")
 
 
-def test_solo_matches_do_not_reserve_invite_codes(api: Api) -> None:
+def test_solo_matches_reserve_view_only_codes(api: Api) -> None:
     alice = api.new_user("alice")
     match = api.new_match(owner=alice, game_id=api.new_game(owner=alice, allowed_player_counts=(1,)))
-    assert api.ok("GET", f"/matches/{match}", as_user=alice)["invite_code"] is None
-    assert api.platform._store.list_invites() == []
+    code = api.ok("GET", f"/matches/{match}", as_user=alice)["invite_code"]
+    preview = api.ok("GET", f"/invites/{code}")
+    assert preview["match"]["id"] == match and not preview["usable"]
 
 
 def test_opening_an_older_match_assigns_a_viewable_short_code(api: Api) -> None:
@@ -218,16 +217,16 @@ def test_opening_an_older_match_assigns_a_viewable_short_code(api: Api) -> None:
     assert not preview["usable"]
 
 
-def test_code_allocation_failure_does_not_collect_a_stake(api: Api) -> None:
+def test_colliding_short_codes_grow_to_five_letters(api: Api) -> None:
     alice = api.new_user("alice", tokens=20)
     game = api.new_game(owner=alice)
     api.platform._new_invite_token = lambda: "busy"
     api.new_match(owner=alice, game_id=game)
     response = api.request("POST", "/matches", as_user=alice,
                            json={"game_id": game, "bet_per_player": 5})
-    assert response.status_code == 409
-    assert api.platform._store.get_user(alice).token_balance == 20
-    assert len(api.platform._store.list_matches_involving(alice)) == 1
+    assert response.status_code == 201
+    assert re.fullmatch(r"[a-z]{5}", response.json()["invite_code"])
+    assert api.platform._store.get_user(alice).token_balance == 15
 
 
 def test_only_players_create_invites_and_only_creators_or_owners_revoke(
@@ -246,7 +245,7 @@ def test_only_players_create_invites_and_only_creators_or_owners_revoke(
         "only the invite's creator or the match's owner can revoke it",
     )
     # The match's owner may revoke an invite someone else made.
-    assert api.ok("POST", f"/invites/{bobs}/revoke", as_user=alice)["revoked"] is True
+    assert api.request("POST", f"/invites/{bobs}/revoke", as_user=alice).status_code == 409
     assert error(api.request("GET", "/invites/nope")) == (404, "invite not found")
 
 

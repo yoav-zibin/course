@@ -73,14 +73,14 @@ def test_private_offline_turns_save_and_restore_only_for_owner(api: Api, kind):
     assert saved["cloud_revision"] == 1
     assert saved["move_count"] == 12
     assert saved["single_player_state"]["logicState"] == {"n": 12}
-    assert saved["invite_code"] is None
+    assert saved["invite_code"]
     assert saved["single_player_state"]["players"] == value["players"]
     restored = api.ok("GET", f"/matches/{value['id']}", as_user=owner)
     assert restored["single_player_state"] == saved["single_player_state"]
     assert api.ok("GET", f"/matches/{value['id']}/history", as_user=owner)["moves"][-1]["new_state"] == {"n": 12}
     for caller in (None, other):
         for suffix in ("", "/history", "/moves", "/game"):
-            assert api.request("GET", f"/matches/{value['id']}{suffix}", as_user=caller).status_code == 404
+            assert api.request("GET", f"/matches/{value['id']}{suffix}", as_user=caller).status_code == 200
     for suffix in ("/join", "/invites"):
         assert api.request("POST", f"/matches/{value['id']}{suffix}", as_user=other, json={} if suffix == "/invites" else None).status_code == 403
     assert api.ok("GET", "/matches", as_user=other) == []
@@ -207,8 +207,8 @@ def test_legacy_computer_match_private_and_owner_gets_portable_state(api: Api):
     assert saved["single_player_state"]["logicState"] == match.state
     assert saved["single_player_state"]["players"][0]["id"] == owner
     assert "seed" not in saved["single_player_state"]
-    assert api.request("GET", f"/matches/{identity}", as_user=other).status_code == 404
-    assert api.request("GET", f"/invites/{match.invite_code}").status_code == 404
+    assert api.request("GET", f"/matches/{identity}", as_user=other).json()["single_player_state"] is None
+    assert api.request("GET", f"/invites/{match.invite_code}").json()["usable"] is False
 
 
 def test_owner_can_start_a_migrated_waiting_computer_match_privately(api: Api):
@@ -228,11 +228,11 @@ def test_owner_can_start_a_migrated_waiting_computer_match_privately(api: Api):
 
     started = api.ok("POST", f"/matches/{identity}/start", as_user=owner)
     assert started["status"] == "ongoing" and started["cloud_revision"] >= 2
-    assert started["match_kind"] == "computer" and started["invite_code"] is None
+    assert started["match_kind"] == "computer" and started["invite_code"] == waiting["invite_code"]
     assert started["single_player_state"]["id"] == identity
     assert started["single_player_state"]["owner_user_id"] == owner
     assert started["single_player_state"]["logicState"] == store.get_match(identity).state
-    assert api.request("GET", f"/matches/{identity}", as_user=stranger).status_code == 404
+    assert api.request("GET", f"/matches/{identity}", as_user=stranger).json()["single_player_state"] is None
     assert api.request("POST", f"/matches/{identity}/join", as_user=stranger).status_code == 403
     for caller in (owner, stranger):
         assert api.request("POST", f"/matches/{identity}/invites", as_user=caller, json={}).status_code == 403

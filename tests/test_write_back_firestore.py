@@ -142,20 +142,6 @@ def test_filtered_query_overlays_pending_changes_before_pagination(ram_store):
     assert [row.id for row in query.start_after(first[-1]).limit(2).stream()] == ["d"]
 
 
-def test_expiry_candidates_only_use_persisted_index(ram_store):
-    import datetime as dt
-
-    store, cache, remote = ram_store
-    now = dt.datetime(2026, 12, 4, tzinfo=dt.UTC)
-    ref = store.collection("invite_expirations").document("20261204000000000000_code")
-    store.raw_put(ref, {"token": "abcd"})
-    assert remote.entered_commit.wait(timeout=5)
-    assert store.expired_invite_candidates(now, limit=10) == []
-    remote.allow_commit.set()
-    cache.flush()
-    assert store.expired_invite_candidates(now, limit=10) == [(ref.id, "abcd")]
-
-
 def test_invite_registry_tracks_persisted_and_pending_claims_without_reads():
     remote = PausedFirestore()
     persisted = f"writeback_invites/{key('aaaa')}"

@@ -1,7 +1,7 @@
 import {expect, test, type Route} from '@playwright/test';
 import {createGame, createUser, loginAs, uniqueName} from './helpers';
 
-test('Random opponent plays and rematches in unshareable matches', async ({page, request}) => {
+test('Random opponent plays and rematches in viewable matches', async ({page, request}) => {
   const first = await createUser(request, uniqueName('First player'));
   const second = await createUser(request, uniqueName('Second player'));
   const gameId = await createGame(request, uniqueName('Random opponent game'));
@@ -18,17 +18,17 @@ test('Random opponent plays and rematches in unshareable matches', async ({page,
   await expect(page.getByRole('button', {name: 'Share link', exact: true})).toHaveCount(0);
   await expect(page.getByRole('button', {name: 'Start match', exact: true})).toHaveCount(0);
   await expect(page.getByRole('button', {name: 'Play against the computer', exact: true})).toBeEnabled();
-  await expect(page).toHaveURL(/\/portal#matches$/);
+  await expect(page).toHaveURL(/\/match\/[a-z]+$/);
 
   const started = await request.post('/matches/random-opponent', {
     headers: {'X-User-Id': second.id, 'X-User-Password': second.password},
     data: {game_id: gameId, target_player_count: 2},
   });
   expect(started.ok(), await started.text()).toBeTruthy();
-  expect(await started.json()).toMatchObject({id: lobby.id, status: 'ongoing', invite_code: null});
+  expect(await started.json()).toMatchObject({id: lobby.id, status: 'ongoing', invite_code: lobby.invite_code});
   await expect(page.getByText('Waiting for opponents', {exact: true})).toHaveCount(0);
   await expect(page.getByTestId('match-menu-button')).toBeVisible();
-  await expect(page).toHaveURL(/\/portal#matches$/);
+  await expect(page).toHaveURL(/\/match\/[a-z]+$/);
 
   for (const [index, cell] of [0, 3, 1, 4, 2].entries()) {
     const player = index % 2 ? first : second;
@@ -57,12 +57,12 @@ test('Random opponent plays and rematches in unshareable matches', async ({page,
   const response = await rematched;
   expect(response.ok(), await response.text()).toBeTruthy();
   const next = await response.json();
-  expect(next).toMatchObject({status: 'ongoing', invite_code: null, random_opponent: true});
+  expect(next).toMatchObject({status: 'ongoing', invite_code: expect.stringMatching(/^[a-z]+$/), random_opponent: true});
   expect(next.id).not.toBe(lobby.id);
   await expect(playAgain).toHaveCount(0);
-  await expect(page).toHaveURL(/\/portal#matches$/);
+  await expect(page).toHaveURL(/\/match\/[a-z]+$/);
   await page.unroute(`**/matches/${next.id}`, blockRematchRead);
-  expect((await request.get(`/matches/${next.id}`)).status()).toBe(404);
+  expect((await request.get(`/matches/${next.id}`)).status()).toBe(200);
 });
 
 test('practice leaves an existing random-opponent request waiting', async ({page, request}) => {

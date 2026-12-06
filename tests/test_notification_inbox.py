@@ -41,7 +41,7 @@ def test_inbox_works_without_push_and_is_private_and_idempotently_read():
     assert entry["event"] == "turn"
     assert entry["match_id"] == match
     assert entry["body"] == "alice moved. Your turn in Poker"
-    assert entry["url"].endswith("#match=" + match)
+    assert entry["url"] == "/match/" + api.platform._store.get_match(match).invite_code
     assert entry["read_at"] is None
     assert _feed(api, other)["items"] == []
     assert api.request("GET", "/users/me/notifications").status_code == 401
@@ -152,7 +152,7 @@ def test_rematch_request_only_notifies_once_and_recipient_can_accept():
     first = _feed(api, bob)
     entry = first["items"][0]
     assert entry["event"] == "rematch_request"
-    assert entry["url"].endswith("#match=" + rematch["id"])
+    assert entry["url"] == "/match/" + rematch["invite_code"]
     assert api.ok("POST", path, as_user=alice)["id"] == rematch["id"]
     assert _feed(api, bob) == first
     assert api.ok("POST", path, as_user=bob)["id"] == rematch["id"]

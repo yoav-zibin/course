@@ -41,7 +41,7 @@ const config: ExpoConfig = {
       category: ['BROWSABLE', 'DEFAULT'],
       data: appLinkHosts.flatMap(host => [
         ...['', '/', '/portal', '/portal/', '/static/portal.html'].map(path => ({scheme: 'https', host, path})),
-        {scheme: 'https', host, pathPrefix: '/invite/'},
+        {scheme: 'https', host, pathPrefix: '/match/'},
       ])}],
     ...(googleServicesFile ? {googleServicesFile} : {}),
     adaptiveIcon: { foregroundImage: './assets/icon.png', backgroundColor: '#10141f' }, allowBackup: false, versionCode: androidVersionCode },

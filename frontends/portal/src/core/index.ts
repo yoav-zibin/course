@@ -218,7 +218,7 @@ export class PortalStore {
       const rating = cloudPlayers.find(seat => seat.user_id === player.user_id)?.rating;
       return rating == null ? player : {...player, rating};
     }) : (local || match).players;
-    return {...match, ...(local || {}), players, ...(local ? {match_kind: singlePlayerKind(local)!, cloud_pending: needsCloudSave(local), saving_on_device:this.repository.deviceTurns(this.identity())?.isSaving(local.id)??false, awaitingHandoff: this.awaitingLocalHandoff(local)} : {cloud_pending:!!this.data.creations?.[match.id]}),
+    return {...match, ...(local || {}), players, ...(local ? {invite_code:cloud?.invite_code || local.invite_code, match_kind: singlePlayerKind(local)!, cloud_pending: needsCloudSave(local), saving_on_device:this.repository.deviceTurns(this.identity())?.isSaving(local.id)??false, awaitingHandoff: this.awaitingLocalHandoff(local)} : {cloud_pending:!!this.data.creations?.[match.id]}),
       pending: this.data.queues[match.id]?.length || 0, conflict: this.data.conflicts[match.id] || this.unknownOnlineMoves.get(match.id) || null};
   }
   private publishData(data: AccountData) {

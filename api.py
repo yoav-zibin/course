@@ -1900,18 +1900,19 @@ def maintenance_account_deletions(
     return sweep(platform, limit=limit, max_steps=max_steps, max_seconds=max_seconds)
 
 
-@router.post("/admin/maintenance/invite-codes", dependencies=[MaintenanceAutomation],
+@router.post("/admin/maintenance/match-codes", dependencies=[MaintenanceAutomation],
              include_in_schema=False)
-def maintenance_invite_codes(
-    platform: Platform,
-    page_size: int = Query(100, ge=1, le=100),
-    max_records: int = Query(100_000, ge=1, le=10_000_000),
-    max_seconds: int = Query(1800, ge=1, le=3000),
-):
-    from game_platform.invite_code_cleanup import sweep
-
-    return sweep(_maintenance_store(platform), page_size=page_size, max_records=max_records,
-                 max_seconds=max_seconds)
+def backfill_match_codes(platform: Platform, cursor: str | None = None):
+    store = _maintenance_store(platform)
+    page = store.page("matches", limit=50, cursor=cursor)
+    checked = 0
+    for item in page.items:
+        with platform._lock:
+            match = store.get_match(item.id)
+            if match is not None:
+                platform._ensure_match_invite(match)
+                checked += 1
+    return {"checked": checked, "next_cursor": page.next_cursor}
 
 
 @debug_router.get("/")
@@ -1937,10 +1938,10 @@ def current_portal_entry() -> FileResponse:
     return FileResponse(_STATIC_DIR / "app/entry.json", headers={"Cache-Control": "no-store"})
 
 
-@debug_router.get("/invite/{code}")
+@debug_router.get("/match/{code}")
 def match_invite_link(code: str) -> FileResponse:
     """Keep the invite path intact for browser routing and native app links."""
-    if re.fullmatch(r"(?:[a-z]{4}|match-[A-Za-z0-9_-]{1,128})", code) is None:
+    if re.fullmatch(r"[a-z]+", code) is None:
         raise HTTPException(404, "invite not found")
     return FileResponse(_STATIC_DIR / "app/index.html", headers={"Cache-Control": "no-store"})
 

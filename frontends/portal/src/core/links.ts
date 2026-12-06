@@ -18,10 +18,8 @@ export function trustedPlayerUrl(raw: string, baseUrl: string): URL | null {
 export function playerLink(raw: string, baseUrl: string): PlayerLink | null {
   const url = trustedPlayerUrl(raw, baseUrl);
   if (!url) return null;
-  const path = url.protocol === 'buildplay:' && url.hostname === 'invite' ? `/invite${url.pathname}` : url.pathname;
-  const sharedMatch = /^\/invite\/match-([A-Za-z0-9_-]{1,128})\/?$/.exec(path);
-  if (sharedMatch) return {kind: 'match', id: sharedMatch[1], shared: true};
-  const canonicalInvite = /^\/invite\/([a-z]{4})\/?$/.exec(path);
+  const path = url.protocol === 'buildplay:' && url.hostname === 'match' ? `/match${url.pathname}` : url.pathname;
+  const canonicalInvite = /^\/match\/([a-z]+)\/?$/.exec(path);
   if (canonicalInvite) return {kind: 'invite', id: canonicalInvite[1]};
   const legacyInvite = /^\/i\/([A-Za-z0-9_-]+)$/.exec(path);
   if (legacyInvite) return {kind: 'invite', id: legacyInvite[1]};
@@ -42,7 +40,7 @@ export function playerLink(raw: string, baseUrl: string): PlayerLink | null {
 }
 
 export function matchInvitePath(code: string): string | null {
-  return /^[a-z]{4}$/.test(code) ? `/invite/${code}` : null;
+  return /^[a-z]+$/.test(code) ? `/match/${code}` : null;
 }
 
 export function matchInviteUrl(code: string, baseUrl: string): string | null {

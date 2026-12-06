@@ -8,14 +8,14 @@ import {notificationData} from '../src/platform/notifications-shared';
 
 const base='https://buildplay.fun';
 test('canonical invite URLs work for browser history, universal links and custom scheme events',()=>{
-  for(const raw of [`${base}/invite/abcd`,`${base}/invite/abcd/`,'https://www.buildplay.fun/invite/abcd','buildplay://invite/abcd','buildplay:///invite/abcd'])assert.deepEqual(playerLink(raw,base),{kind:'invite',id:'abcd'},raw);
-  assert.equal(matchInviteUrl('abcd',base),`${base}/invite/abcd`);
+  for(const raw of [`${base}/match/abcd`,`${base}/match/abcd/`,'https://www.buildplay.fun/match/abcd','buildplay://match/abcd','buildplay:///match/abcd'])assert.deepEqual(playerLink(raw,base),{kind:'invite',id:'abcd'},raw);
+  assert.equal(matchInviteUrl('abcd',base),`${base}/match/abcd`);
   assert.deepEqual(playerLink(`${base}/portal#match=match-id`,base),{kind:'match',id:'match-id'});
   assert.deepEqual(playerLink('https://www.buildplay.fun/portal/#game=tictactoe',base),{kind:'game',id:'tictactoe'});
   assert.deepEqual(playerLink(`${base}/static/portal.html#match=match-id`,'https://www.buildplay.fun'),{kind:'match',id:'match-id'});
   assert.equal(playerLink('https://www.buildplay.fun/portal#game=tictactoe','https://local.test'),null);
   assert.equal(playerLink('https://www.buildplay.fun:444/portal#game=tictactoe',base),null);
-  for(const raw of [`${base}/invite/ABCd`,`${base}/invite/abc`,`${base}/invite/abcde`,`${base}/invite/abcd/extra`,'https://other.test/invite/abcd','https://user:password@buildplay.fun/invite/abcd','javascript:alert(1)'])assert.equal(playerLink(raw,base),null,raw);
+  for(const raw of [`${base}/match/ABCd`,`${base}/match/abcd/extra`,'https://other.test/match/abcd','https://user:password@buildplay.fun/match/abcd','javascript:alert(1)'])assert.equal(playerLink(raw,base),null,raw);
   assert.equal(matchInviteUrl('Abcd',base),null);
   assert.deepEqual(playerLink(`${base}/i/legacy-token`,base),{kind:'invite',id:'legacy-token'});
 });
@@ -24,18 +24,18 @@ test('bare and retired Portal routes open games and explicit matches still resol
   for(const fragment of ['settings','invites','removed-screen'])assert.deepEqual(playerLink(`${base}/portal#${fragment}`,base),{kind:'screen',id:'games'},fragment);
   for(const screen of ['games','matches','local'])assert.deepEqual(playerLink(`${base}/portal#${screen}`,base),{kind:'screen',id:screen},screen);
   for(const raw of [base,`${base}/portal`,`${base}/portal#`,`${base}/portal?utm_source=saved`])assert.deepEqual(playerLink(raw,base),{kind:'screen',id:'games'},raw);
-  for(const raw of [`${base}/admin#settings`,`${base}/invite/ABCd#settings`,'https://other.test/portal#settings','https://user:password@buildplay.fun/portal#settings','javascript:alert(1)#settings'])assert.equal(playerLink(raw,base),null,raw);
+  for(const raw of [`${base}/admin#settings`,`${base}/match/ABCd#settings`,'https://other.test/portal#settings','https://user:password@buildplay.fun/portal#settings','javascript:alert(1)#settings'])assert.equal(playerLink(raw,base),null,raw);
   assert.deepEqual(playerLink(`${base}/portal?invite=abcd#settings`,base),{kind:'invite',id:'abcd'});
   assert.deepEqual(playerLink(`${base}/portal#match=match-id`,base),{kind:'match',id:'match-id'});
 });
 
 test('short invite attribution survives navigation and supports notification taps',async()=>{
   const values=new Map<string,string>(),storage={async getItem(key:string){return values.get(key)??null;},async setItem(key:string,value:string){values.set(key,value);},async removeItem(key:string){values.delete(key);}};
-  await rememberUrlAttribution('https://www.buildplay.fun/invite/abcd',base,[],storage);
+  await rememberUrlAttribution('https://www.buildplay.fun/match/abcd',base,[],storage);
   await rememberUrlAttribution(`${base}/portal#games`,base,[],storage);
   assert.deepEqual(await newAccountAttribution([],storage),{invite_token:'abcd'});
-  assert.deepEqual(notificationTarget('/invite/abcd',base),{kind:'invite',id:'abcd'});
-  assert.equal(notificationData({url:'/invite/abcd'},base,'viewer')?.url,`${base}/invite/abcd`);
+  assert.deepEqual(notificationTarget('/match/abcd',base),{kind:'invite',id:'abcd'});
+  assert.equal(notificationData({url:'/match/abcd'},base,'viewer')?.url,`${base}/match/abcd`);
 });
 
 async function fixture(signedIn=false,savedAccount=false){
@@ -129,7 +129,7 @@ for(const kind of ['match','invite'] as const)test(`saved-account login complete
   const f=await fixture(false,true);let release!:()=>void,entered!:()=>void;
   const gate=new Promise<void>(resolve=>{release=resolve;}),started=new Promise<void>(resolve=>{entered=resolve;});
   try{
-    await f.store.actions.rememberAttribution(kind==='match'?`${base}/portal#match=invite-match`:`${base}/invite/abcd`);
+    await f.store.actions.rememberAttribution(kind==='match'?`${base}/portal#match=invite-match`:`${base}/match/abcd`);
     const hold=async()=>{entered();await gate;};if(kind==='match')f.holdMatch(hold);else f.hold(hold);
     const opening=(kind==='match'?f.store.actions.selectMatch('invite-match'):f.store.actions.openInvite('abcd')).catch(error=>error);
     await started;assert.equal(f.store.getSnapshot().selectedMatch,null);
@@ -145,7 +145,7 @@ for(const kind of ['match','invite'] as const)test(`saved-account login complete
 
 test('an explicit watch choice survives saved login without accepting the invitation',async()=>{
   const f=await fixture(false,true);try{
-    await f.store.actions.rememberAttribution(`${base}/invite/abcd`);await f.store.actions.openInvite('abcd');f.store.actions.watchInvite();await f.store.actions.switchAccount('viewer');
+    await f.store.actions.rememberAttribution(`${base}/match/abcd`);await f.store.actions.openInvite('abcd');f.store.actions.watchInvite();await f.store.actions.switchAccount('viewer');
     assert.equal(f.store.getSnapshot().selectedMatch?.id,'invite-match');assert.equal(f.calls.some(call=>call.method==='POST'&&call.url.pathname.endsWith('/accept')),false);
     assert.equal(f.calls.filter(call=>call.url.pathname==='/invites/abcd').length,1);
     assert.equal(f.calls.filter(call=>call.headers['X-Link-Open']==='1').length,1);

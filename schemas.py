@@ -1104,7 +1104,7 @@ class InviteLinks(BaseModel):
     def of(cls, token: str, base_url: str) -> "InviteLinks":
         base_url = base_url.rstrip("/")
         return cls(
-            url=f"{base_url}/invite/{token}",
+            url=f"{base_url}/match/{token}",
         )
 
 

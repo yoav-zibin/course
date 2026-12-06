@@ -6,7 +6,6 @@ from game_platform import example_data
 from game_platform.json_file_store import JsonFileStore, read_snapshot
 from game_platform.models import Match
 from game_platform.store import Snapshot
-from game_platform.service import INVITE_MAX_AGE
 from game_platform.tests.helpers import Api
 
 
@@ -24,7 +23,7 @@ def test_the_example_data_file_is_up_to_date() -> None:
 def test_generated_multiplayer_invites_are_deterministic_and_resolve_their_match() -> None:
     snapshot = _build()
     assert _build() == snapshot
-    multiplayer = {m.id: m for m in snapshot.matches if m.effective_match_kind == "multiplayer"}
+    multiplayer = {m.id: m for m in snapshot.matches}
     assert {invite.match_id for invite in snapshot.invites} == set(multiplayer)
     assert len(snapshot.invites) == len({invite.token for invite in snapshot.invites})
     for invite in snapshot.invites:
@@ -33,13 +32,7 @@ def test_generated_multiplayer_invites_are_deterministic_and_resolve_their_match
         assert len(invite.token) == 4 and invite.token.islower() and invite.token.isalpha()
         assert invite.created_by_user_id == match.owner_user_id
         assert invite.created_at == match.created_at
-        if match.status == "waiting_for_players":
-            assert invite.expires_at == match.created_at + INVITE_MAX_AGE
-        elif match.status == "ongoing":
-            assert invite.expires_at is None
-        else:
-            assert invite.expires_at == match.updated_at + INVITE_MAX_AGE
-    assert all(m.invite_code is None for m in snapshot.matches if m.id not in multiplayer)
+        assert invite.expires_at is None
     # Read the actual generated file through the platform, so an updated JSON
     # fixture cannot merely claim a code without its durable Invite record.
     from game_platform.store import InMemoryStore

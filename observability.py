@@ -261,7 +261,7 @@ _MAX_STRING: Final = 400
 
 def _redact_capability_paths(value: str) -> str:
     """Keep useful routes while hiding bearer invites and login handoff IDs."""
-    value = re.sub(r"(/(?:auth/app-sessions|invites|invite|i)/)[^/?#\s\"'<>]+",
+    value = re.sub(r"(/(?:auth/app-sessions|invites|invite|match|i)/)[^/?#\s\"'<>]+",
                    r"\1<redacted>", value)
     return re.sub(r"([#?&](?:invite(?:[_-]code)?|app-login)=)[^&#\s\"'<>]+",
                   r"\1<redacted>", value)

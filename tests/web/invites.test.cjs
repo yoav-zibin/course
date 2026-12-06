@@ -84,7 +84,7 @@ test('untrusted return URLs and known account credentials never become attributi
 
 for (const [where,hash,search,pathname,expected] of [
   ['on the portal','#invite=abcd','','/portal',{invite_token:'abcd'}],
-  ['on the canonical invite page','','','/invite/abcd',{invite_token:'abcd'}],
+  ['on the canonical invite page','','','/match/abcd',{invite_token:'abcd'}],
   ['on an ordinary match link','#match=m1','','/portal',{invite_match_id:'m1'}],
   ['on the login return URL','','?next='+encodeURIComponent('/static/portal.html#invite=abcd'),'/',{invite_token:'abcd'}],
   ['on a match login return URL','','?next='+encodeURIComponent('/portal#match=m1'),'/',{invite_match_id:'m1'}],

@@ -13,7 +13,7 @@ for(const kind of ['match','invite'] as const)test(`anonymous ${kind} link survi
   const {host,match}=await lobby(request),name=uniqueName('Recruited guest'),calls:{path:string;visitor:string|undefined}[]=[];
   await verifiedSignInFixtures(page,[]);
   page.on('request',request=>{const path=new URL(request.url()).pathname;if(path===`/matches/${match.id}`||path.startsWith('/invites/')||path==='/users')calls.push({path,visitor:request.headers()['x-visitor-id']});});
-  await page.goto(kind==='invite'?`/invite/${match.invite_code}`:`/portal#match=${match.id}`);
+  await page.goto(kind==='invite'?`/match/${match.invite_code}`:`/portal#match=${match.id}`);
   if(kind==='invite')await page.getByRole('button',{name:'Log in to join',exact:true}).click();else await page.getByTestId('header-account').click();
   await page.getByRole('button',{name:'Continue with: Guest',exact:true}).click();await page.getByRole('textbox',{name:/Your name|Display name/}).fill(name);
   const created=page.waitForResponse(response=>response.request().method()==='POST'&&new URL(response.url()).pathname==='/users');
@@ -38,7 +38,7 @@ for(const kind of ['match','invite'] as const)test(`a saved existing account rec
   });
   await page.addInitScript(account=>{localStorage.setItem('game-platform.accounts.v1',JSON.stringify([account]));localStorage.setItem('game-platform.current-account.v1','visitor');},existing);
   try{
-    await page.goto(kind==='invite'?`/invite/${match.invite_code}`:`/portal#match=${match.id}`);await anonymousStarted;
+    await page.goto(kind==='invite'?`/match/${match.invite_code}`:`/portal#match=${match.id}`);await anonymousStarted;
     // The source detail has not returned, so rendered selectedMatch cannot be
     // the account handoff's only source of match/invitation context.
     await page.getByTestId('header-account').click();await page.getByRole('button',{name:`Sign in as ${existing.display_name}`,exact:true}).click();

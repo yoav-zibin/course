@@ -231,8 +231,9 @@ def test_purge_checkpoint_preserves_a_short_code_reused_by_another_match():
     drain(api.platform, due)
     assert store.get_user(target) is None
     assert store.get_match(original) is None
-    assert store.get_match(new_match).invite_code == code
-    assert store.get_invite(code).match_id == new_match
+    new_code = store.get_match(new_match).invite_code
+    assert new_code != code and store.get_invite(new_code).match_id == new_match
+    assert store.invite_code_is_claimed(code)
 
 
 def test_json_store_restart_resumes_an_irreversible_partial_purge(tmp_path):
@@ -332,11 +333,11 @@ def test_invite_inbox_copies_are_erased_even_for_a_recipient_outside_the_match(q
     api.platform._notify_match_event(
         "notify.invite_request", match=store.get_match(match),
         recipient_ids=[recipient], actor_name="Erase inviter", tag_suffix="invite",
-        url=f"/invite/{invite.token}")
+        url=f"/match/{invite.token}")
     user = store.get_user(recipient)
     assert len(user.notifications) == 1
     notification = user.notifications[0]
-    assert notification.url.endswith("/invite/" + invite.token)
+    assert notification.url.endswith("/match/" + invite.token)
     if legacy:
         notification = replace(notification, match_id=None, url=f"/i/{invite.token}")
     keep = replace(notification, id="unrelated", match_id="other-match", url="/i/unrelated-token", body="Keep this")

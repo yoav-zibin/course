@@ -70,7 +70,7 @@ export function hydrateSinglePlayer(data: AccountData, cloud: Match): LocalMatch
   const current = data.local[cloud.id];
   if (current && (needsCloudSave(current) || data.conflicts[cloud.id]
     || (current.cloud_revision || 0) >= cloud.cloud_revision!)) return current;
-  const match: LocalMatch = {...snapshot, id: cloud.id, owner_user_id: cloud.owner_user_id,
+  const match: LocalMatch = {...snapshot, id: cloud.id, invite_code: cloud.invite_code, owner_user_id: cloud.owner_user_id,
     match_kind: cloud.match_kind, localMode: cloud.match_kind === 'computer' ? 'computer' : 'pass',
     cloud_revision: cloud.cloud_revision, local_revision: 1, synced_local_revision: 1, cloud_pending: false};
   data.local[cloud.id] = match;

@@ -169,7 +169,7 @@ const Auth = (() => {
     try {
       const url = new URL(raw, location.origin);
       if (url.origin !== location.origin || url.username || url.password) return null;
-      const pathInvite = /^\/invite\/([a-z]{4})\/?$/.exec(url.pathname) || /^\/i\/([A-Za-z0-9_-]+)$/.exec(url.pathname);
+      const pathInvite = /^\/match\/([a-z]+)\/?$/.exec(url.pathname) || /^\/i\/([A-Za-z0-9_-]+)$/.exec(url.pathname);
       if (pathInvite) return {key: INVITE_KEY, value: pathInvite[1]};
       const hash = new URLSearchParams(url.hash.slice(1));
       for (const [kind, key] of [["invite", INVITE_KEY], ["match", MATCH_KEY]]) {

@@ -409,6 +409,10 @@ class SavingStore:
             self._inner.delete_push_subscription_by_endpoint(endpoint)
             self._set_dirty()
 
+    def invite_code_is_claimed(self, token: str) -> bool:
+        with self._lock:
+            return self._inner.invite_code_is_claimed(token)
+
     def put_invite(self, invite: Invite) -> None:
         with self._lock:
             self._inner.put_invite(invite)

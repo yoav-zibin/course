@@ -8,7 +8,7 @@ test('latest match or invitation replaces the previous target while the first ca
   const store=memory();await rememberUrlAttribution(`${base}/portal?campaign=class-a#invite=first-token`,base,[],store);
   await rememberUrlAttribution(`${base}/portal?campaign=class-b#match=second-match`,base,[],store);await rememberUrlAttribution(`${base}/portal#games`,base,[],store);
   assert.equal(store.values.get(INVITE_KEY),undefined);assert.equal(store.values.get(MATCH_KEY),'second-match');assert.equal(await readCampaignCode(store),'class-a');assert.deepEqual(await newAccountAttribution([],store),{invite_match_id:'second-match'});
-  await rememberUrlAttribution(`${base}/invite/abcd`,base,[],store);assert.equal(store.values.get(MATCH_KEY),undefined);assert.deepEqual(await newAccountAttribution([],store),{invite_token:'abcd'});
+  await rememberUrlAttribution(`${base}/match/abcd`,base,[],store);assert.equal(store.values.get(MATCH_KEY),undefined);assert.deepEqual(await newAccountAttribution([],store),{invite_token:'abcd'});
   await forgetMatchAttribution(store);assert.deepEqual(await newAccountAttribution([],store),{});assert.equal(await readCampaignCode(store),'class-a');
 });
 test('retired personal referrals are ignored and old attribution is purged',async()=>{

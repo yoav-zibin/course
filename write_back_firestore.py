@@ -89,7 +89,7 @@ class WriteBackFirestore:
         if counters in self._complete_documents:
             return
         for kind in (
-            "invites", "invite_expirations", "matches", "account_deletion_fences",
+            "invites", "retired_match_codes", "matches", "account_deletion_fences",
             "match_deletion_fences", "requests", "jobs", "outbox", "token_ledger_pending",
             "invite_history", "funnel_events", "funnel_totals", "push_subscriptions",
             "game_popularity", "matchmaking", "cleanup", "users", "recruitment_nodes",
