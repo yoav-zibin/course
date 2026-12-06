@@ -23,6 +23,7 @@ def index_config(namespace):
             (["deleted", "published"], "search_tokens"),
         ],
         "matches": [
+            (["game_id", "game_version"], None),
             (["game_id", "game_version"], "participants"),
         ],
         "invites": [(["created_by_user_id", "match_id"], None)],
