@@ -42,7 +42,7 @@ self.addEventListener('fetch',event=>{
   if(url.origin!==location.origin)return;
 
   const navigation=request.mode==='navigate';
-  const page=navigation&&(['/','/portal','/static/portal.html','/static/welcome.html','/static/app/','/static/app/index.html'].includes(url.pathname)||new RegExp('^/match/[a-z]+/?$').test(url.pathname));
+  const page=navigation&&(['/','/portal','/static/portal.html','/static/welcome.html','/static/app/','/static/app/index.html'].includes(url.pathname)||new RegExp('^/(?:match/[a-z]+|game/[A-Za-z0-9_-]{1,128})/?$').test(url.pathname));
   if(page&&request.method==='GET'){
     event.respondWith(fetch(request,{cache:'no-cache'}).catch(()=>caches.open(CACHE).then(cache=>cache.match('/static/app/index.html'))));
     return;

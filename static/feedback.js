@@ -11,7 +11,7 @@ let targetFilter = null;
 /** Where an admin can look at a target. */
 function targetLink(type, id, name) {
   if (type === "platform") return el("span", { textContent: name || "Platform" });
-  const href = type === "game" ? `/portal#game=${encodeURIComponent(id)}`
+  const href = type === "game" ? `/game/${encodeURIComponent(id)}`
     : type === "match" ? `/portal#match=${encodeURIComponent(id)}`
     : "/browse"; // the browse page's filter box finds the user by this id
   return el("span", {},

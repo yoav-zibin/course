@@ -117,7 +117,18 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const clearInvite = () => {navigation.current++; acceptingInvite.current=''; setPendingInvite(''); setInvitePreview(null);};
   const navigate = (next: Screen) => {onCloseMatchMenu();history.stopPlayback();clearInvite();if(next==='games')p.actions.clearGame();else p.actions.clearMatch(); setScreen(next); writeRoute(next);};
   backAction.current=()=>navigate('matches');
-  const openGame = async (id: string) => {clearInvite();setScreen('games');writeRoute(`game=${encodeURIComponent(id)}`);await p.actions.selectGame(id);};
+  const openGame = async (id: string, replace = false) => {
+    clearInvite();
+    setScreen('games');
+    if (Platform.OS === 'web') {
+      const path = `/game/${encodeURIComponent(id)}`;
+      if (window.location.pathname !== path || window.location.search || window.location.hash) {
+        if (replace) window.history.replaceState(null, '', path);
+        else window.history.pushState(null, '', path);
+      }
+    }
+    await p.actions.selectGame(id);
+  };
   const showSelectedMatch = (id:string,code?:string|null) => {
     clearInvite();setScreen('matches');
     const path=code&&matchInvitePath(code);
@@ -146,7 +157,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     if(!target)return;
     if(target.kind==='invite')await openInvite(target.id);
     else if(target.kind==='match')await openMatch(target.id);
-    else if(target.kind==='game')await openGame(target.id);
+    else if(target.kind==='game')await openGame(target.id,true);
     else if(target.kind==='rematch')await openMatch(target.id);
     else if(target.kind==='screen') {clearInvite();p.actions.clearGame();setScreen(target.id);}
   };

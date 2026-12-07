@@ -15,6 +15,13 @@ def test_short_invite_opens_shared_application_without_a_redirect(api: Api):
         assert api.request("GET", f"/match/{invalid}").status_code == 404
 
 
+def test_game_link_opens_the_portal_without_a_redirect(api: Api):
+    response = api.request("GET", "/game/bundled-tictactoe")
+    assert response.status_code == 200
+    assert 'id="root"' in response.text
+    assert response.history == []
+
+
 def test_stable_match_link_opens_the_portal_without_a_redirect(api: Api):
     response = api.request("GET", "/match/abcdef")
     assert response.status_code == 200
@@ -41,7 +48,7 @@ def test_domain_associations_are_public_json_with_current_signed_apps(api: Api):
     exclusion, *routes = details[0]["components"]
     assert exclusion == {"#": "app-login=*", "exclude": True}
     assert {route["/"] for route in routes} == {
-        "/", "/portal", "/portal/", "/static/portal.html", "/match/*",
+        "/", "/portal", "/portal/", "/static/portal.html", "/match/*", "/game/*",
     }
     assert {entry["target"]["package_name"] for entry in android.json()} == {"fun.buildplay", "fun.buildplay.debug"}
     for entry in android.json():

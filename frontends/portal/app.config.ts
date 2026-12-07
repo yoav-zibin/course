@@ -42,6 +42,7 @@ const config: ExpoConfig = {
       data: appLinkHosts.flatMap(host => [
         ...['', '/', '/portal', '/portal/', '/static/portal.html'].map(path => ({scheme: 'https', host, path})),
         {scheme: 'https', host, pathPrefix: '/match/'},
+        {scheme: 'https', host, pathPrefix: '/game/'},
       ])}],
     ...(googleServicesFile ? {googleServicesFile} : {}),
     adaptiveIcon: { foregroundImage: './assets/icon.png', backgroundColor: '#10141f' }, allowBackup: false, versionCode: androidVersionCode },

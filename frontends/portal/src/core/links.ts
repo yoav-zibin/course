@@ -19,6 +19,8 @@ export function playerLink(raw: string, baseUrl: string): PlayerLink | null {
   const url = trustedPlayerUrl(raw, baseUrl);
   if (!url) return null;
   const path = url.protocol === 'buildplay:' && url.hostname === 'match' ? `/match${url.pathname}` : url.pathname;
+  const game = /^\/game\/([A-Za-z0-9_-]{1,128})\/?$/.exec(path);
+  if (game) return {kind: 'game', id: game[1]};
   const canonicalInvite = /^\/match\/([a-z]+)\/?$/.exec(path);
   if (canonicalInvite) return {kind: 'invite', id: canonicalInvite[1]};
   const legacyInvite = /^\/i\/([A-Za-z0-9_-]+)$/.exec(path);
