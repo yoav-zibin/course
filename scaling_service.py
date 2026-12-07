@@ -707,6 +707,12 @@ class ScalablePlatform(GamePlatform):
 
         return self._retry_transaction(match_once)
 
+    def subscribe_push(self, **kwargs):
+        subscribe = super().subscribe_push
+        if kwargs.get("delivery") == "expo":
+            return self._retry_transaction(lambda: subscribe(**kwargs))
+        return subscribe(**kwargs)
+
     def _retry_transaction(self, operation):
         from google.api_core.exceptions import Aborted
 

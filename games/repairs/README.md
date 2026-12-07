@@ -14063,3 +14063,19 @@ Export `server_code` from [pinned v2](https://buildplay.fun/games/24bb0fb8-c1f2-
 as `server.js` and apply [the dice repair](catan-explorers-pirates-v2-dice.patch)
 with `patch -p1 --fuzz=0`. The match random stream generates the 64 dice rolls
 at setup. Replaying a match uses the same rolls.
+
+### Natural match outcomes and Scattergories deck shuffle
+
+Export each pinned server source as `server.js` and apply the corresponding patch
+with `patch -p1 --fuzz=0`. The outcome patches expose the winner or draw already
+computed by the rules. Scattergories uses the match random stream for both
+decks and reproduces them with the same seed.
+
+- Sebastopol v10. Export [pinned v9](https://buildplay.fun/games/f06011b5-3444-4a20-af9d-83eac8d9de25/versions/9) and apply [sebastopol-v9-outcome.patch](sebastopol-v9-outcome.patch).
+- All Fives v13. Export [pinned v12](https://buildplay.fun/games/c7d6cbeb-e209-4260-a1b5-fcb0cf14ed0e/versions/12) and apply [all-fives-v12-outcome.patch](all-fives-v12-outcome.patch).
+- King of New York v10. Export [pinned v9](https://buildplay.fun/games/62abade0-90f9-4e59-9673-9c3db6f60a3f/versions/9) and apply [king-of-new-york-v9-outcome.patch](king-of-new-york-v9-outcome.patch).
+- Scattergories v7. Export [pinned v6](https://buildplay.fun/games/ce92cc27-6aa1-4ea3-8432-ce3d9cc89ff9/versions/6) and apply [scattergories-v6-decks.patch](scattergories-v6-decks.patch).
+- Shut the Box v16. Export [pinned v15](https://buildplay.fun/games/6f5251ee-c77b-4273-9c96-3768895698ee/versions/15) and apply [shut-the-box-v15-outcome.patch](shut-the-box-v15-outcome.patch).
+- Texas 42 v10. Export [pinned v9](https://buildplay.fun/games/7b3a7298-e909-4dde-af22-6a57551ab9b9/versions/9) and apply [texas-42-v9-outcome.patch](texas-42-v9-outcome.patch).
+- Quarriors! v11. Export [pinned v10](https://buildplay.fun/games/466f4538-0022-4296-b006-b4a1002b559a/versions/10) and apply [quarriors-v10-outcome.patch](quarriors-v10-outcome.patch).
+- Ingenious v10. Export [pinned v9](https://buildplay.fun/games/fd0d9e26-e912-4777-a13d-d03a30f7ab24/versions/9) and apply [ingenious-v9-outcome.patch](ingenious-v9-outcome.patch).

@@ -4,11 +4,44 @@ import datetime as dt
 from dataclasses import replace
 
 import pytest
+from google.api_core.exceptions import Aborted
 
 from game_platform.config import PushConfig
 from game_platform.models import User, WebPushSubscription
 from game_platform.push import ExpoPushDelivery, PushMessage, RoutedPushNotifier
+from game_platform.scaling_service import ScalablePlatform
 from game_platform.store import InMemoryStore
+from game_platform.tests.fake_firestore import Transaction, query_store
+from game_platform.tests.helpers import Api
+
+
+def test_native_registration_retries_aborted_firestore_commit(monkeypatch):
+    store = query_store("native_registration")
+    api = Api(store=store)
+    platform = ScalablePlatform(store=store)
+    api.client.app.state.platform = platform
+    try:
+        user = api.new_user("Native player")
+        commit = Transaction._commit
+        attempts = 0
+
+        def commit_with_contention(transaction):
+            nonlocal attempts
+            attempts += 1
+            if attempts == 1:
+                raise Aborted("another transaction is writing the same device")
+            return commit(transaction)
+
+        monkeypatch.setattr(Transaction, "_commit", commit_with_contention)
+        response = api.request("POST", "/push/native-subscriptions", as_user=user,
+                               json={"platform": "ios", "token": "ExponentPushToken[test-device]"})
+        assert response.status_code == 201
+        assert attempts == 2
+        assert [item.id for item in store.list_push_subscriptions(user_id=user)] == [response.json()["id"]]
+    finally:
+        platform.close_workers()
+        api.client.close()
+        store.close()
 
 
 def setup_message():
