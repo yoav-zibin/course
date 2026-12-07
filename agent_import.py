@@ -251,6 +251,8 @@ def merge_update(game, patch):
         declarative_ui=package.get('declarative_ui'), language=language,
         rules=package.get('rules_text', ''), ui_instructions=package.get('ui_text', ''),
         tutorial=package.get('tutorial', {}), images=package.get('images', []),
+        walkthrough=(Walkthrough.model_validate(package['walkthrough'])
+                     if package.get('walkthrough') is not None else None),
         unit_tests=package.get('unit_tests', {}),
         translations={locale: GameTranslation.model_construct(**item)
                       for locale, item in translations.items() if locale != language},
@@ -264,15 +266,21 @@ def merge_update(game, patch):
         if not values['images']:
             raise InvalidRequestError('Supply images to add a cover and supporting images')
         supplied['images'] = [supplied.pop('cover'), *values['images'][1:]]
+    current = dict(values)
+    current['translations'] = {locale: item.model_dump()
+                               for locale, item in values['translations'].items()}
+    if values['walkthrough'] is not None:
+        current['walkthrough'] = values['walkthrough'].model_dump()
     changed = {name for name, value in supplied.items()
                if name not in {'game_id', 'game_addition_request_id_and_secret'}
-               and value != (values[name] if name != 'translations' else {
-                   locale: item.model_dump() for locale, item in values[name].items()})}
+               and value != current[name]}
     values.update(supplied)
     if values['all_state_public'] and 'pass_and_play_handoff' not in supplied:
         values['pass_and_play_handoff'] = None
     if 'translations' in supplied:
         values['translations'] = patch.translations
+    if 'walkthrough' in supplied:
+        values['walkthrough'] = patch.walkthrough
     body = GameImport.model_construct(**values)
     body._check_pass_and_play_handoff()
     if 'translations' not in changed:
@@ -710,6 +718,7 @@ def make_router(platform_dependency):
                 'language': 'language', 'translations': 'translations', 'rules_text': 'rules',
                 'ui_text': 'ui_instructions', 'tutorial': 'tutorial', 'images': 'images',
                 'unit_tests': 'unit_tests', 'declarative_ui': 'declarative_ui',
+                'walkthrough': 'walkthrough',
             }.items():
                 if key in package or field in changed:
                     package[key] = verified[key]
@@ -760,6 +769,8 @@ if __name__ == '__main__':
             values = submission['body']
             values['translations'] = {locale: GameTranslation.model_construct(**item)
                                       for locale, item in values['translations'].items()}
+            if values.get('walkthrough') is not None:
+                values['walkthrough'] = Walkthrough.model_validate(values['walkthrough'])
             prepared = prepare(GameImport.model_construct(**values),
                                changed_fields=set(submission['changed_fields']))
         else:

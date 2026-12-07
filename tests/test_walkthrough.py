@@ -188,3 +188,81 @@ def test_prepare_rejects_a_broken_walkthrough():
     ]}
     with pytest.raises(InvalidRequestError, match='Walkthrough validation failed'):
         prepare(GameImport.model_validate(payload(walkthrough=broken)))
+
+
+# --- Phase 3: the update path. A walkthrough can be PATCHed onto a game
+# that was published without one, and it survives unrelated edits. ---
+
+def _create(api, owner, body):
+    result = api.request('POST', '/games', as_user=owner, json=body)
+    assert result.status_code == 201, result.text
+    return result.json()
+
+
+def _patch(api, owner, game_id, secret, **fields):
+    return api.request('PATCH', f'/games/{game_id}', as_user=owner,
+                       json={'game_addition_request_id_and_secret': secret, **fields})
+
+
+def test_patch_adds_a_walkthrough_to_an_existing_game(api):
+    owner = api.new_user('Owner')
+    body = payload(walkthrough=None)
+    game = _create(api, owner, body)
+    assert 'walkthrough' not in game
+    result = _patch(api, owner, game['id'], body['game_addition_request_id_and_secret'],
+                    walkthrough=WALKTHROUGH, translations=payload()['translations'])
+    assert result.status_code == 200, result.text
+    assert result.json()['walkthrough'] == WALKTHROUGH
+    fetched = api.ok('GET', f"/games/{game['id']}")
+    assert fetched['walkthrough'] == WALKTHROUGH
+
+
+def test_patch_walkthrough_and_translations_together(api):
+    # The demo shape: a new script whose blurbs arrive with their translations.
+    second = {'steps': [
+        {'text': 'Watch the counter climb.', 'move': {'add': 1}},
+        {'text': 'Once more, to two.', 'move': {'add': 1}},
+    ]}
+    owner = api.new_user('Owner')
+    body = payload(walkthrough=None)
+    game = _create(api, owner, body)
+    covered = payload(walkthrough=None)
+    covered['walkthrough'] = second
+    result = _patch(api, owner, game['id'], body['game_addition_request_id_and_secret'],
+                    walkthrough=second, translations=translations_for(covered))
+    assert result.status_code == 200, result.text
+    fetched = api.ok('GET', f"/games/{game['id']}")
+    assert fetched['walkthrough'] == second
+    assert fetched['translations']['es']['tutorial_strings']['Watch the counter climb.'] == \
+        '[es] Watch the counter climb.'
+
+
+def test_patch_unrelated_field_keeps_the_walkthrough(api):
+    owner = api.new_user('Owner')
+    body = payload()
+    game = _create(api, owner, body)
+    assert game['walkthrough'] == WALKTHROUGH
+    result = _patch(api, owner, game['id'], body['game_addition_request_id_and_secret'],
+                    description='An updated description.')
+    assert result.status_code == 200, result.text
+    assert result.json()['description'] == 'An updated description.'
+    assert result.json()['walkthrough'] == WALKTHROUGH
+    fetched = api.ok('GET', f"/games/{game['id']}")
+    assert fetched['walkthrough'] == WALKTHROUGH
+
+
+def test_patch_rejects_an_illegal_walkthrough_and_names_the_step(api):
+    owner = api.new_user('Owner')
+    body = payload(walkthrough=None)
+    game = _create(api, owner, body)
+    broken = {'steps': [
+        {'text': 'Add two at once.', 'move': {'add': 2}},
+    ]}
+    covered = payload(walkthrough=None)
+    covered['walkthrough'] = broken
+    result = _patch(api, owner, game['id'], body['game_addition_request_id_and_secret'],
+                    walkthrough=broken, translations=translations_for(covered))
+    assert result.status_code == 422, result.text
+    assert 'step 1' in result.text
+    fetched = api.ok('GET', f"/games/{game['id']}")
+    assert 'walkthrough' not in fetched
