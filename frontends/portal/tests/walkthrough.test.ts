@@ -1,0 +1,236 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {mkdtempSync, readFileSync, rmSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {join, resolve} from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {
+  WalkthroughMachine, walkthroughMessage, walkthroughOf, walkthroughPlayers,
+  type WalkthroughCall, type WalkthroughStep,
+} from '../src/game/walkthrough';
+import {rulesSource} from '../src/game/runtimeSource';
+
+/* A two-seat game in the rules contract's shape: seats alternate, and the
+ * game ends once [movesToEnd] moves have been played. Views are the seat's
+ * own copy of the play log, like a real viewFor projection. */
+function fakeGame(movesToEnd = 2) {
+  const calls: {name: string; args: unknown[]; moveCount: number}[] = [];
+  const call: WalkthroughCall = async (name, args, moveCount) => {
+    calls.push({name, args, moveCount});
+    if (name === 'newMatch') return {state: {plays: [] as string[]}, turn: ['walkthrough-player-1']};
+    if (name === 'applyMove') {
+      const [state, mover, move] = args as any[];
+      const plays = [...state.plays, `${mover}:${(move as any).cell}`];
+      if (plays.length >= movesToEnd) return {state: {plays}, turn: null};
+      return {state: {plays}, turn: [mover === 'walkthrough-player-1' ? 'walkthrough-player-2' : 'walkthrough-player-1']};
+    }
+    if (name === 'viewFor') {
+      const [state, id] = args as any[];
+      return {plays: [...state.plays], viewer: id};
+    }
+    throw new Error(`unexpected call ${name}`);
+  };
+  return {call, calls};
+}
+
+const script: WalkthroughStep[] = [
+  {text: 'Welcome', move: null},
+  {text: 'First move', move: {cell: 0}},
+  {text: 'Second move', move: {cell: 1}},
+  {text: 'That is the game', move: null},
+];
+
+test('walkthroughOf accepts the served shape and rejects anything malformed', () => {
+  assert.deepEqual(walkthroughOf({walkthrough: {steps: script}}), {steps: script});
+  assert.deepEqual(
+    walkthroughOf({walkthrough: {steps: [{text: 'Hi'}]}}),
+    {steps: [{text: 'Hi', move: null}]});
+  for (const bad of [undefined, null, {}, {steps: []}, {steps: [{move: null}]},
+      {steps: [{text: ''}]}, {steps: [{text: 'Hi', move: [1]}]}, {steps: ['Hi']}])
+    assert.equal(walkthroughOf({walkthrough: bad}), null, JSON.stringify(bad));
+  assert.equal(walkthroughOf(null), null);
+  assert.equal(walkthroughOf({}), null);
+});
+
+test('walkthrough players are the gate seats: smallest count, all human', () => {
+  assert.deepEqual(walkthroughPlayers(2), [
+    {id: 'walkthrough-player-1', kind: 'human', name: 'Player 1', player_index: 0},
+    {id: 'walkthrough-player-2', kind: 'human', name: 'Player 2', player_index: 1},
+  ]);
+});
+
+test('a machine with no steps refuses to start', () => {
+  const {call} = fakeGame();
+  assert.throws(() => new WalkthroughMachine([], walkthroughPlayers(2), call), /no steps/);
+});
+
+test('steps play in sequence, following the turn, and narration holds the position', async () => {
+  const {call, calls} = fakeGame();
+  const machine = new WalkthroughMachine(script, walkthroughPlayers(2), call);
+
+  const first = await machine.start();
+  assert.equal(first.index, 0);
+  assert.equal(first.total, 4);
+  assert.equal(first.text, 'Welcome');
+  assert.deepEqual(first.view, {plays: [], viewer: 'walkthrough-player-1'});
+  assert.equal(first.moveCount, 0);
+  assert.equal(first.status, 'ongoing');
+  assert.ok(first.isFirst && !first.isLast);
+
+  const second = await machine.next();
+  assert.deepEqual(second.view.plays, ['walkthrough-player-1:0']);
+  assert.equal(second.moveCount, 1);
+  assert.equal(second.lastMovePlayerIndex, 0);
+
+  const third = await machine.next();
+  // The second scripted move belongs to whoever holds the turn: seat 2.
+  assert.deepEqual(third.view.plays, ['walkthrough-player-1:0', 'walkthrough-player-2:1']);
+  assert.equal(third.lastMovePlayerIndex, 1);
+  assert.equal(third.status, 'over');
+  assert.equal(third.turn, null);
+
+  const last = await machine.next();
+  assert.equal(last.index, 3);
+  assert.ok(last.isLast);
+  assert.deepEqual(last.view, third.view);
+  assert.equal(last.moveCount, 2);
+
+  // Next at the end is a no-op, and every call carried the running move count.
+  assert.equal((await machine.next()).index, 3);
+  assert.deepEqual(calls.filter((entry) => entry.name === 'applyMove').map((entry) => entry.moveCount), [0, 1]);
+});
+
+test('stepping back restores the exact earlier snapshot without replaying moves', async () => {
+  const {call, calls} = fakeGame();
+  const machine = new WalkthroughMachine(script, walkthroughPlayers(2), call);
+  await machine.start();
+  await machine.next();
+  const atSecond = await machine.next();
+  const applied = () => calls.filter((entry) => entry.name === 'applyMove').length;
+  assert.equal(applied(), 2);
+
+  const backOne = await machine.back();
+  assert.equal(backOne.index, 1);
+  assert.deepEqual(backOne.view.plays, ['walkthrough-player-1:0']);
+  const backTwo = await machine.back();
+  assert.equal(backTwo.index, 0);
+  assert.deepEqual(backTwo.view.plays, []);
+  assert.equal((await machine.back()).index, 0);
+
+  // Forward again comes from the kept snapshots: no move is re-run, so a
+  // random draw could never come up different the second time.
+  const forward = await machine.next();
+  assert.equal(forward.index, 1);
+  assert.deepEqual(await machine.next(), atSecond);
+  assert.equal(applied(), 2);
+});
+
+test('a move scripted after the game ends fails, naming its step', async () => {
+  const {call} = fakeGame(2);
+  const machine = new WalkthroughMachine(
+    [{text: 'One', move: {cell: 0}}, {text: 'Two', move: {cell: 1}}, {text: 'Three', move: {cell: 2}}],
+    walkthroughPlayers(2), call);
+  await machine.start();
+  await machine.next();
+  await assert.rejects(() => machine.next(), /step 3.*after the game has ended/);
+  // The machine stays on the last good step.
+  assert.equal(machine.current()?.index, 1);
+});
+
+test('blurbs resolve through the injected translator', async () => {
+  const {call} = fakeGame();
+  const machine = new WalkthroughMachine(script, walkthroughPlayers(2), call,
+    (source) => ({Welcome: 'Bienvenue'} as Record<string, string>)[source] ?? source);
+  assert.equal((await machine.start()).text, 'Bienvenue');
+  assert.equal((await machine.next()).text, 'First move');
+});
+
+test('the presentation message watches seat 0 and never offers a move', async () => {
+  const {call} = fakeGame();
+  const players = walkthroughPlayers(2);
+  const machine = new WalkthroughMachine(script, players, call);
+  await machine.start();
+  const step = await machine.next();
+  const message = walkthroughMessage(players, step, {title: 'Fixture'}, 'en', 'ltr');
+  assert.equal(message.type, 'state_changed');
+  assert.equal(message.my_player_index, 0);
+  assert.equal(message.acting_for_player_index, null);
+  assert.equal(message.status, 'ongoing');
+  assert.equal(message.move_count, 1);
+  assert.equal(message.last_move_player_index, 0);
+  assert.deepEqual(message.turn_of_player_indices, [1]);
+  assert.deepEqual(message.view, step.view);
+  assert.deepEqual((message.players as any[]).map((player) => player.player_id),
+    ['walkthrough-player-1', 'walkthrough-player-2']);
+
+  const end = await machine.next();
+  const finalMessage = walkthroughMessage(players, end, {}, 'ar', 'rtl');
+  assert.equal(finalMessage.status, 'over');
+  assert.equal(finalMessage.end_reason, 'finished');
+  assert.deepEqual(finalMessage.turn_of_player_indices, []);
+});
+
+/* The same call contract the app fills with executeGame, backed here by
+ * the native QuickJS runtime the shared tests compile: the machine steps
+ * the bundled game's real server_code, with the gate's fixed seed and
+ * frozen clock, and the views are the game's own viewFor projections. */
+test('the machine plays a real game package through the native rules runtime', {timeout: 60000}, async () => {
+  if (process.platform === 'win32') return;
+  const temporary = mkdtempSync(join(tmpdir(), 'buildplay-walkthrough-'));
+  try {
+    const base = resolve(import.meta.dirname, '../modules/game-runtime/cpp');
+    const binary = join(temporary, 'runtime');
+    const compilation = spawnSync(process.env.CC || 'cc', ['-O1', '-std=gnu11', '-D_GNU_SOURCE', '-DCONFIG_VERSION="2025-09-13"', '-I', base,
+      resolve(import.meta.dirname, 'native/runtime_cli.c'), join(base, 'buildplay_runtime.c'),
+      ...['quickjs', 'cutils', 'libregexp', 'libunicode', 'dtoa'].map((name) => join(base, `quickjs/${name}.c`)), '-lm', '-o', binary],
+      {encoding: 'utf8', timeout: 45000});
+    assert.equal(compilation.status, 0, compilation.stderr);
+    const run = (source: string): string => {
+      const response = spawnSync(binary, {input: source, encoding: 'utf8', timeout: 5000});
+      assert.equal(response.status, 0, response.stderr);
+      const boundary = response.stdout.indexOf('\n');
+      assert.equal(response.stdout.slice(0, boundary), '0', response.stdout.slice(boundary + 1));
+      return response.stdout.slice(boundary + 1);
+    };
+    const game = JSON.parse(readFileSync(resolve(import.meta.dirname, '../src/core/bundled-tictactoe.json'), 'utf8'));
+    const players = walkthroughPlayers(Math.min(...game.allowed_player_counts));
+    const call: WalkthroughCall = async (name, args, moveCount) => {
+      const value = JSON.parse(run(rulesSource(game, name, args, {
+        players: players.map((player) => ({
+          id: player.id, kind: player.kind, active: true,
+          display_name: player.name, picture_url: '', max_loss: 0,
+        })),
+        pot: 0, move_count: moveCount,
+      }, 0, 0)));
+      if (!value || value.ok !== true) throw new Error(value?.message || 'Local game rules failed');
+      return value.result;
+    };
+    const script: WalkthroughStep[] = [
+      {text: 'Welcome', move: null},
+      {text: 'X opens in a corner', move: {cell: 0}},
+      {text: 'O takes the center', move: {cell: 4}},
+      {text: 'X builds a row', move: {cell: 1}},
+      {text: 'O blocks too late', move: {cell: 3}},
+      {text: 'X completes the row', move: {cell: 2}},
+    ];
+    const machine = new WalkthroughMachine(script, players, call);
+    const empty = await machine.start();
+    assert.deepEqual(empty.view.board, Array(9).fill(-1));
+    await machine.next();
+    const center = await machine.next();
+    assert.deepEqual(center.view.board, [0, -1, -1, -1, 1, -1, -1, -1, -1]);
+    await machine.next();
+    await machine.next();
+    const won = await machine.next();
+    assert.deepEqual(won.view.board, [0, 0, 0, 1, 1, -1, -1, -1, -1]);
+    assert.equal(won.view.winner, 0);
+    assert.equal(won.status, 'over');
+    assert.ok(won.isLast);
+
+    // The fixed seed tells the same story on a second run.
+    const replay = new WalkthroughMachine(script, players, call);
+    await replay.start();
+    for (let index = 0; index < script.length - 1; index++) await replay.next();
+    assert.deepEqual(replay.current()?.view, won.view);
+  } finally { rmSync(temporary, {recursive: true, force: true}); }
+});

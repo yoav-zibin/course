@@ -1,0 +1,217 @@
+import {t} from '../platform/i18n';
+import type {Json, StateMessage} from './types';
+
+/* Guided walkthroughs: a game's optional declared script of blurbs and
+ * moves, played on its real board one step at a time. The script was
+ * already replayed server-side at publication (see game_walkthrough.py),
+ * so every move here is legal in sequence; the local rules runner remains
+ * the authority on each position, exactly as in offline practice. This
+ * module is the pure step machine: it talks to the game's rules only
+ * through an injected async call(name, args, moveCount), the same
+ * contract the practice runner fills. */
+
+export interface WalkthroughStep {
+  text: string;
+  move?: Record<string, Json> | null;
+}
+
+export interface WalkthroughData {
+  steps: WalkthroughStep[];
+}
+
+export interface WalkthroughPlayerInfo {
+  id: string;
+  kind: 'human';
+  name: string;
+  player_index: number;
+}
+
+export type WalkthroughCall = (name: string, args: unknown[], moveCount: number) => Promise<any>;
+
+export interface WalkthroughSnapshot {
+  state: any;
+  turn: string[] | null;
+  moveCount: number;
+  view: any;
+  lastMovePlayerIndex: number | null;
+}
+
+export interface WalkthroughCurrent {
+  index: number;
+  total: number;
+  text: string;
+  view: any;
+  turn: string[] | null;
+  moveCount: number;
+  lastMovePlayerIndex: number | null;
+  status: 'ongoing' | 'over';
+  isFirst: boolean;
+  isLast: boolean;
+}
+
+/* The served game detail carries the walkthrough only for games that
+ * declare one. Anything malformed is treated as absent: the entry point
+ * simply never appears. */
+export function walkthroughOf(game: {walkthrough?: unknown} | null | undefined): WalkthroughData | null {
+  const raw = game?.walkthrough as any;
+  if (!raw || typeof raw !== 'object' || !Array.isArray(raw.steps) || !raw.steps.length) return null;
+  const steps: WalkthroughStep[] = [];
+  for (const step of raw.steps) {
+    if (!step || typeof step !== 'object' || typeof step.text !== 'string' || !step.text) return null;
+    if (step.move !== undefined && step.move !== null && (typeof step.move !== 'object' || Array.isArray(step.move))) return null;
+    steps.push({text: step.text, move: step.move ?? null});
+  }
+  return {steps};
+}
+
+/* The synthetic seats the publication gate replayed against: the smallest
+ * allowed player count, all human, with the same ids. */
+export function walkthroughPlayers(count: number): WalkthroughPlayerInfo[] {
+  return Array.from({length: count}, (_, seat) => ({
+    id: `walkthrough-player-${seat + 1}`,
+    kind: 'human' as const,
+    name: `Player ${seat + 1}`,
+    player_index: seat,
+  }));
+}
+
+export class WalkthroughMachine {
+  private index = -1;
+  private snapshots: (WalkthroughSnapshot | undefined)[] = [];
+
+  constructor(
+    private steps: WalkthroughStep[],
+    private players: WalkthroughPlayerInfo[],
+    private call: WalkthroughCall,
+    private resolveText: (text: string) => string = (text) => text,
+  ) {
+    if (!steps.length) throw new Error(t('ui.walkthrough.no_steps', {}, 'Walkthrough has no steps'));
+  }
+
+  get total(): number {
+    return this.steps.length;
+  }
+
+  /* The position a step shows: the initial state with the moves of steps
+   * 0..index applied in order. Snapshots are computed once, in order, and
+   * kept, so stepping back restores the earlier position exactly and never
+   * re-runs a move (a random draw can never come up different the second
+   * time a step is shown). */
+  private async snapshot(index: number): Promise<WalkthroughSnapshot> {
+    const existing = this.snapshots[index];
+    if (existing) return existing;
+    let state: any, turn: string[] | null, moveCount: number;
+    let lastMovePlayerIndex: number | null = null;
+    if (index === 0) {
+      const result = await this.call('newMatch', [], 0);
+      state = result.state;
+      turn = result.turn ?? null;
+      moveCount = 0;
+    } else {
+      const previous = await this.snapshot(index - 1);
+      state = previous.state;
+      turn = previous.turn;
+      moveCount = previous.moveCount;
+      lastMovePlayerIndex = previous.lastMovePlayerIndex;
+    }
+    const move = this.steps[index].move;
+    if (move != null) {
+      if (!turn || !turn.length)
+        throw new Error(t('ui.walkthrough.move_after_end', {step: index + 1},
+          `Walkthrough step ${index + 1} plays a move after the game has ended`));
+      const mover = turn[0];
+      const result = await this.call('applyMove', [state, mover, move], moveCount);
+      state = result.state;
+      turn = result.turn ?? null;
+      moveCount += 1;
+      lastMovePlayerIndex = this.players.findIndex((player) => player.id === mover);
+      if (lastMovePlayerIndex < 0) lastMovePlayerIndex = null;
+    }
+    const view = await this.call('viewFor', [state, this.players[0].id], moveCount);
+    const snapshot: WalkthroughSnapshot = {state, turn, moveCount, view, lastMovePlayerIndex};
+    this.snapshots[index] = snapshot;
+    return snapshot;
+  }
+
+  async start(): Promise<WalkthroughCurrent> {
+    if (this.index < 0) {
+      await this.snapshot(0);
+      this.index = 0;
+    }
+    return this.current()!;
+  }
+
+  async next(): Promise<WalkthroughCurrent> {
+    if (this.index < this.total - 1) {
+      const index = this.index + 1;
+      await this.snapshot(index);
+      this.index = index;
+    }
+    return this.current()!;
+  }
+
+  async back(): Promise<WalkthroughCurrent> {
+    if (this.index > 0) this.index -= 1;
+    return this.current()!;
+  }
+
+  current(): WalkthroughCurrent | null {
+    const snapshot = this.snapshots[this.index];
+    if (!snapshot) return null;
+    return {
+      index: this.index,
+      total: this.total,
+      text: this.resolveText(this.steps[this.index].text),
+      view: snapshot.view,
+      turn: snapshot.turn,
+      moveCount: snapshot.moveCount,
+      lastMovePlayerIndex: snapshot.lastMovePlayerIndex,
+      status: snapshot.turn && snapshot.turn.length ? 'ongoing' : 'over',
+      isFirst: this.index === 0,
+      isLast: this.index === this.total - 1,
+    };
+  }
+}
+
+/* The presentation message for one walkthrough position: seat 0's view of
+ * the real board, watched rather than played — the acting seat stays null,
+ * so the renderer offers no moves. */
+export function walkthroughMessage(
+  players: WalkthroughPlayerInfo[],
+  current: WalkthroughCurrent,
+  strings: Record<string, string>,
+  locale: string,
+  direction: 'ltr' | 'rtl',
+): StateMessage {
+  const turnIndices = (current.turn ?? [])
+    .map((id) => players.findIndex((player) => player.id === id))
+    .filter((seat) => seat >= 0);
+  return {
+    type: 'state_changed',
+    state: current.view,
+    view: current.view,
+    players: players.map((player) => ({
+      player_index: player.player_index,
+      player_id: player.id,
+      kind: player.kind,
+      active: true,
+      name: player.name,
+      picture_url: '',
+    })),
+    turn_of_player_indices: turnIndices,
+    turn_of_player_index: turnIndices[0] ?? null,
+    my_player_index: 0,
+    acting_for_player_index: null,
+    status: current.status,
+    end_reason: current.status === 'over' ? 'finished' : null,
+    local_play_mode: null,
+    move_count: current.moveCount,
+    last_move_player_index: current.lastMovePlayerIndex,
+    token_pot: 0,
+    replay: null,
+    presentation_history: [],
+    locale,
+    direction,
+    strings,
+  } as StateMessage;
+}

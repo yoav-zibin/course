@@ -9,6 +9,8 @@ import {Button, Card, Choices, Copy, Dialog, Empty, Field, LoadingSpinner, Notic
 import {text, useApp} from './context';
 import {MatchOutcome} from './MatchOutcome';
 import {GameInstructions} from './GameInstructions';
+import {Walkthrough} from './Walkthrough';
+import {walkthroughOf} from '../game/walkthrough';
 import {matchGameName} from './match-game';
 import {GameSearch} from './GameSearch';
 import {GameCover} from './GameCover';
@@ -126,6 +128,7 @@ export function GameDetail() {
   const [starting,setStarting]=useState<PlayMode|null>(null);
   const [ratingBracket,setRatingBracket]=useState<{scope:string;lower:number;upper:number}>();
   const [rulesExpanded,setRulesExpanded]=useState(false);
+  const [walkthroughOpen,setWalkthroughOpen]=useState(false);
   const bracketScope=JSON.stringify([p.baseUrl,p.account?.id,game?.id]);
   const bracketGameId=game?.allowed_player_counts.some(count=>count>1)?game.id:null;
   useEffect(()=>{
@@ -138,7 +141,7 @@ export function GameDetail() {
     }).catch(()=>{});
     return ()=>{current=false;};
   },[p.account?.id,p.network,p.actions,bracketGameId,bracketScope]);
-  useEffect(()=>{setRulesExpanded(false);setSelectedPlayers(null);},[game?.id]);
+  useEffect(()=>{setRulesExpanded(false);setSelectedPlayers(null);setWalkthroughOpen(false);},[game?.id]);
   useEffect(()=>{setOnlineSetup(false);setSetupError('');},[game?.id,p.account?.id]);
   useEffect(()=>{
     if(Platform.OS==='web')return;
@@ -148,6 +151,9 @@ export function GameDetail() {
   if(!game)return <Empty>{copyText("Loading game…")}</Empty>;
   const hasInstructions=[game.tutorial_text,game.game_logic_rules,game.game_ui_rules]
     .some(value=>typeof value==='string'&&value.trim());
+  // A walkthrough needs the full downloaded package: catalog summaries
+  // carry neither the script's board nor the rules it plays through.
+  const hasWalkthrough=Boolean(walkthroughOf(game)&&game.server_code&&game.declarative_ui);
   const counts=game.allowed_player_counts;
   const multiplayerCounts=counts.filter(count=>count>1);
   const defaultPlayers=multiplayerCounts.length?Math.min(...multiplayerCounts):counts[0];
@@ -207,10 +213,12 @@ export function GameDetail() {
         <View style={s.modeAction}><Button disabled={Boolean(starting)||!p.network} onPress={()=>chooseMode('random')}>{starting==='random'?copyText('Finding a match…'):randomLabel}</Button></View>
     </Card>,
   ].filter(Boolean);
+  if(walkthroughOpen&&hasWalkthrough)
+    return <Walkthrough key={`${game.id}:${game.version}`} game={game} onExit={()=>setWalkthroughOpen(false)}/>;
   return <>
     <Card style={{borderTopWidth:3,borderTopColor:colors.purple}}>
       <Title>{game.name}</Title><Copy muted>{game.description}</Copy>
-      <Row><Button secondary compact testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button></Row>
+      <Row><Button secondary compact testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button>{hasWalkthrough&&<Button compact testID="game-detail-walkthrough" onPress={()=>setWalkthroughOpen(true)}>{t('ui.portal.walkthrough','Walkthrough')}</Button>}</Row>
       {rulesExpanded&&(hasInstructions
         ? <GameInstructions game={game}/>
         : <Copy muted accessibilityLiveRegion="polite">{p.selectedGameLoading
