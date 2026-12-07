@@ -707,6 +707,10 @@ class ScalablePlatform(GamePlatform):
 
         return self._retry_transaction(match_once)
 
+    def view_invite(self, token, **kwargs):
+        view = super().view_invite
+        return self._retry_transaction(lambda: view(token, **kwargs))
+
     def subscribe_push(self, **kwargs):
         subscribe = super().subscribe_push
         if kwargs.get("delivery") == "expo":

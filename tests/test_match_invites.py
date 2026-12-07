@@ -109,6 +109,41 @@ def test_full_match_invite_opens_as_a_viewer_without_adding_a_seat(api: Api) -> 
     assert api.platform._store.get_invite(token).acceptances == ()
 
 
+def test_invite_view_retries_aborted_commit_and_counts_once(monkeypatch):
+    from google.api_core.exceptions import Aborted
+    from game_platform.scaling_service import ScalablePlatform
+    from game_platform.tests.fake_firestore import Transaction, query_store
+
+    store = query_store("invite_contention")
+    api = Api(store=store)
+    platform = ScalablePlatform(store=store)
+    api.client.app.state.platform = platform
+    try:
+        owner = api.new_user("Owner")
+        match = api.ok("POST", "/matches", as_user=owner, json={"game_id": api.new_game(owner=owner)})
+        token = match["invite_code"]
+        views = store.get_invite(token).views
+        commit = Transaction._commit
+        attempts = 0
+
+        def commit_with_contention(transaction):
+            nonlocal attempts
+            attempts += 1
+            if attempts == 1:
+                raise Aborted("another transaction is recording an invite view")
+            return commit(transaction)
+
+        monkeypatch.setattr(Transaction, "_commit", commit_with_contention)
+        view = api.ok("GET", f"/invites/{token}")
+        assert view["match"]["id"] == match["id"]
+        assert attempts == 2
+        assert store.get_invite(token).views == views + 1
+    finally:
+        platform.close_workers()
+        api.client.close()
+        store.close()
+
+
 @pytest.mark.parametrize("query", [False, True])
 def test_accepting_the_last_seat_starts_the_match(api: Api, query: bool) -> None:
     from game_platform.scaling_service import ScalablePlatform
