@@ -14114,3 +14114,10 @@ Export [pinned v14](https://buildplay.fun/games/e370e114-3822-4aa3-b760-f84b89f6
 as `server.js` and apply [the outcome repair](riichi-mahjong-v14-outcome.patch)
 with `patch -p1 --fuzz=0`. At a natural finish, the Portal receives the
 top-scoring seat or a draw on tied top scores, including in free matches.
+
+### Hong Kong Mahjong v16
+
+Export [pinned v15](https://buildplay.fun/games/db333716-cdc9-442f-aa4d-6e2f3899ffbd/versions/15)
+as `server.js` and apply [the outcome repair](hong-kong-mahjong-v15-outcome.patch)
+with `patch -p1 --fuzz=0`. The Portal receives the top-scoring seat or a draw
+whether the fourth hand ends in a win or a draw.
