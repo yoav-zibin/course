@@ -14100,3 +14100,10 @@ Export [pinned v11](https://buildplay.fun/games/7ef98cb4-dc49-462e-8141-42d72591
 as `server.js` and apply [the outcome repair](farkle-v11-outcome.patch)
 with `patch -p1 --fuzz=0`. Natural finishes send the existing winner or draw
 to the Portal.
+
+### Sittuyin v15
+
+Export [pinned v14](https://buildplay.fun/games/05029c9d-c266-426e-b96c-b6dac311d90c/versions/14)
+as `server.js` and apply [the outcome repair](sittuyin-v14-outcome.patch)
+with `patch -p1 --fuzz=0`. Natural finishes send the existing winner or draw
+to the Portal.
