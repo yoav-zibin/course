@@ -14093,3 +14093,10 @@ Export [pinned v9](https://buildplay.fun/games/9811c396-3166-4945-9754-a6bc77493
 as `server.js` and apply [the outcome repair](roll-for-the-galaxy-v9-outcome.patch)
 with `patch -p1 --fuzz=0`. Natural finishes send the existing winner or draw
 to the Portal.
+
+### Farkle v12
+
+Export [pinned v11](https://buildplay.fun/games/7ef98cb4-dc49-462e-8141-42d725910de4/versions/11)
+as `server.js` and apply [the outcome repair](farkle-v11-outcome.patch)
+with `patch -p1 --fuzz=0`. Natural finishes send the existing winner or draw
+to the Portal.
