@@ -14079,3 +14079,10 @@ decks and reproduces them with the same seed.
 - Texas 42 v10. Export [pinned v9](https://buildplay.fun/games/7b3a7298-e909-4dde-af22-6a57551ab9b9/versions/9) and apply [texas-42-v9-outcome.patch](texas-42-v9-outcome.patch).
 - Quarriors! v11. Export [pinned v10](https://buildplay.fun/games/466f4538-0022-4296-b006-b4a1002b559a/versions/10) and apply [quarriors-v10-outcome.patch](quarriors-v10-outcome.patch).
 - Ingenious v10. Export [pinned v9](https://buildplay.fun/games/fd0d9e26-e912-4777-a13d-d03a30f7ab24/versions/9) and apply [ingenious-v9-outcome.patch](ingenious-v9-outcome.patch).
+
+### Star Wars: Destiny v11
+
+Export [pinned v10](https://buildplay.fun/games/035dea3e-2234-4b3d-b689-87d253075573/versions/10)
+as `server.js` and apply [the outcome repair](star-wars-destiny-v10-outcome.patch)
+with `patch -p1 --fuzz=0`. Natural finishes send the existing winner or draw
+to the Portal.
