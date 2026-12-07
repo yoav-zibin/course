@@ -79,6 +79,17 @@ Required fields:
 Runtime `game_schemas` are derived from the three unit-test schemas and persisted
 with the game; agents do not submit a second potentially inconsistent copy.
 
+Optional: `walkthrough`: a guided, scripted lesson the portal plays on the
+game's real board — `{steps: [{text, move}, ...]}` with 1–50 steps, starting
+from the game's real initial state. Each step's `text` is a blurb that joins
+the tutorial vocabulary (every translation's `tutorial_strings` must cover
+it, like the tutorial page's own strings); each step's `move` is `null` (the
+step only narrates) or one move in the game's move format, played by whoever
+is to move when the step is reached. Publication replays the steps against
+`server_code` with a fixed seed; an illegal or out-of-sequence move fails
+validation with an error naming the step. See
+[the authoring guide](declarative-games.md#guided-walkthroughs-optional).
+
 The optional `hidden_alternative_names` field follows the same limits as `alternative_names`
 and defaults to `[]`. The catalog returns these aliases for search matching.
 The Portal displays the title for a hidden alias match.
@@ -234,7 +245,8 @@ is inserted. The checks, in order:
    Reads without an ID retain the latest-submission behavior for older callers.
 3. **Translations — all 8 languages.** `translations` must cover exactly the
    7 languages other than the game's own language. Each entry is checked for
-   exact key coverage of the client string table and the tutorial vocabulary,
+   exact key coverage of the client string table and the tutorial vocabulary
+   (the tutorial page's strings plus any walkthrough blurbs),
    non-empty values, and exact `{placeholder}` preservation for
    `display_name`, `short_description`, `game_logic_rules`,
    `game_ui_rules`, tutorial strings and client strings. The source
@@ -298,6 +310,14 @@ is inserted. The checks, in order:
      moves without the game ending is not an error. The whole suite runs
      in a 200 s subprocess; if no walk finishes in the budget the game is
      reported too slow.
+   - **Walkthrough replay.** When the request declares a `walkthrough`, its
+     steps are replayed from a fresh `newMatch` (smallest allowed player
+     count, all seats human, fixed seed and context): every scripted move
+     must be accepted by `applyMove` in sequence, played by the seat whose
+     turn it is, and every resulting state must satisfy the game's schemas
+     (the engine validates each call's result). A move scripted after the
+     game has ended, or one the rules reject, fails the import with an error
+     naming the step.
 9. **Failure reporting.** When verification fails, the 422 response names
    the failing checks and, for each failure, gives the exact reproduction:
    the function and error message (with the JavaScript stack), the walk's

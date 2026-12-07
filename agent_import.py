@@ -58,6 +58,27 @@ class GameTranslation(BaseModel):
     client_strings: dict[str, str]
 
 
+class WalkthroughStep(BaseModel):
+    """One step of a game's optional guided walkthrough: the blurb shown while
+    the step is on screen, and the move the walkthrough plays to reach it.
+    [text] is the blurb's source-language string; like every tutorial string it
+    is its own key in the translations' tutorial_strings table. A null [move]
+    only narrates: the board stays as the previous step left it."""
+    model_config = ConfigDict(extra='forbid', strict=True)
+    text: str = Field(min_length=1, max_length=2000)
+    move: dict | None = None
+
+
+class Walkthrough(BaseModel):
+    """An optional guided walkthrough: a short scripted lesson the portal plays
+    on the game's real board, one step at a time, starting from the game's real
+    initial state. Steps are replayed against the game's server code during
+    validation (see game_walkthrough), so every scripted move must be legal in
+    sequence. Games without one behave exactly as before."""
+    model_config = ConfigDict(extra='forbid', strict=True)
+    steps: list[WalkthroughStep] = Field(min_length=1, max_length=50)
+
+
 GameCategoryId = Literal[tuple(row.id for row in game_categories() if row.id != NEW_GAMES_CATEGORY)]
 
 
@@ -92,6 +113,10 @@ class GameImport(BaseModel):
     rules: str = Field(min_length=1, max_length=20000)
     ui_instructions: str = Field(min_length=1, max_length=20000)
     tutorial: dict
+    # Optional guided walkthrough (see Walkthrough). Stored in the import
+    # package and served with the game detail; the portal offers it next to
+    # How to play. Omit it and the game has no walkthrough.
+    walkthrough: Walkthrough | None = None
     images: list[dict] = Field(min_length=4, max_length=6)
     unit_tests: dict
     # The game's texts translated into every language but the one it is written in:
@@ -358,7 +383,7 @@ def prepare(body, *, changed_fields=None):
     # not machine-translated), and they count toward the package size limit below.
     from game_platform.game_tutorial import vocabulary
     from game_platform.game_text import StringsError, extract_strings
-    translation_fields = {'translations', 'declarative_ui', 'client_code', 'tutorial', 'language'}
+    translation_fields = {'translations', 'declarative_ui', 'client_code', 'tutorial', 'language', 'walkthrough'}
     if creating or changed & translation_fields:
         body._translations_cover_every_other_language()
         try:
@@ -367,7 +392,16 @@ def prepare(body, *, changed_fields=None):
             raise InvalidRequestError(str(exc)) from exc
         if table is None:
             raise InvalidRequestError('Game is missing its translation string table')
-        translations = _validate_translations(body, table, vocabulary(body.tutorial['html']))
+        # Walkthrough blurbs localize through the same tutorial_strings table
+        # as the tutorial page, so they join the tutorial vocabulary: every
+        # supplied translation must cover them exactly, and the synthesized
+        # source-language entry maps each blurb to itself.
+        tutorial_vocab = vocabulary(body.tutorial['html'])
+        if body.walkthrough is not None:
+            for step in body.walkthrough.steps:
+                if step.text not in tutorial_vocab:
+                    tutorial_vocab.append(step.text)
+        translations = _validate_translations(body, table, tutorial_vocab)
     else:
         translations = {locale: item.model_dump() for locale, item in body.translations.items()}
         # Retain supplied translations without making unrelated edits depend on
@@ -382,10 +416,15 @@ def prepare(body, *, changed_fields=None):
                     for item in translations.values():
                         if translation_module.placeholders_of(item[target_field]) != translation_module.placeholders_of(getattr(body, source_field)):
                             raise InvalidRequestError(f'Translations must keep placeholders in {source_field}')
+            source_vocab = vocabulary(body.tutorial.get('html', ''))
+            if body.walkthrough is not None:
+                for step in body.walkthrough.steps:
+                    if step.text not in source_vocab:
+                        source_vocab.append(step.text)
             translations[body.language] = {
                 'display_name': body.name, 'short_description': body.description,
                 'game_logic_rules': body.rules, 'game_ui_rules': body.ui_instructions,
-                'tutorial_strings': {s: s for s in vocabulary(body.tutorial.get('html', ''))},
+                'tutorial_strings': {s: s for s in source_vocab},
                 'client_strings': extract_strings(body.client_code) or {},
             }
     # The import package is the game's durable metadata: translations, the
@@ -402,6 +441,8 @@ def prepare(body, *, changed_fields=None):
         'images': body.images,
         'unit_tests': body.unit_tests,
     }
+    if body.walkthrough is not None:
+        package['walkthrough'] = body.walkthrough.model_dump()
     if public_rules_state:
         package['public_rules_state'] = True
     if body.declarative_ui is not None:
@@ -450,6 +491,16 @@ def prepare(body, *, changed_fields=None):
         raise InvalidRequestError(
             'Game verification failed:\n' + '\n'.join(detail_lines)
         )
+    if body.walkthrough is not None:
+        # A walkthrough is a promise about real play: replay its script
+        # against the game's own rules before the game can be published.
+        from game_platform.game_walkthrough import replay_walkthrough
+        problems = replay_walkthrough(body.server_code, body.game_schemas(),
+                                      body.walkthrough.model_dump(),
+                                      body.allowed_player_counts)
+        if problems:
+            raise InvalidRequestError(
+                'Walkthrough validation failed:\n' + '\n'.join(problems))
     # No approval digests, build status or publication claims are trusted.
     return package
 

@@ -1000,6 +1000,51 @@ and runtime schemas are stored together as a new version when content changes.
 The two POST publication routes create games only and reject existing secrets.
 See [the partial-update contract](agent-game-import.md#updating-a-game).
 
+## Guided walkthroughs (optional)
+
+A game may declare a `walkthrough` in its import request: a short scripted
+lesson the portal plays on the game's real board, one step at a time, next to
+the static How to play page. It is a top-level field of the import request,
+beside `tutorial` — not part of the `declarative_ui` package, because its steps
+carry moves, which are rules-domain data:
+
+```json
+"walkthrough": {
+  "steps": [
+    {"text": "Welcome! Watch how a turn works.", "move": null},
+    {"text": "The lion steps forward.", "move": {"from": "b2", "to": "b3"}},
+    {"text": "That move captures the chick.", "move": null}
+  ]
+}
+```
+
+The contract:
+
+- `steps` holds 1–50 steps. A walkthrough always starts from the game's real
+  initial state (`newMatch` with the game's smallest allowed player count,
+  every seat human); there are no free-form starting positions.
+- Each step's `text` is the blurb shown while that step is on screen. The
+  blurb is a source-language string and, exactly like the tutorial page's
+  strings, it is its own key in the translations' `tutorial_strings` table:
+  every supplied translation must cover every blurb, with placeholders
+  preserved. The portal shows the viewer's locale's translation when one is
+  served, and the source string otherwise.
+- Each step's `move` is either `null` (the step only narrates; the board
+  stays as the previous step left it) or one move in the game's own move
+  format. The move is played by whoever's turn it is when the step is
+  reached, through the ordinary `applyMove`, so a walkthrough can only ever
+  show positions the rules genuinely reach.
+- Publication replays the steps against the game's `server_code` with a
+  fixed seed and context (see `game_walkthrough.py`). An illegal move, a
+  move scripted after the game has ended, or a state the engine rejects
+  fails validation with an error naming the step, exactly like a broken
+  unit-test case fails the approved-examples check.
+- The portal runs the same script locally through the offline-practice
+  rules runner, so a walkthrough works offline once the game is saved on
+  the device. Stepping back restores the earlier step's position.
+- Omit the field and the game has no walkthrough: no button, no replay, no
+  change to any existing behavior.
+
 ## Native host checklist
 
 1. Fetch the pinned game detail and reject unsupported format/version. Validate

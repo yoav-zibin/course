@@ -546,6 +546,9 @@ class GameOut(GameSummaryOut):
     game_ui_rules: str = ""
     tutorial_html: str = ""
     tutorial_text: str = ""
+    # The optional guided walkthrough ({"steps": [{"text", "move"}, ...]}),
+    # present only for games that declare one; omitted entirely otherwise.
+    walkthrough: dict[str, JsonValue] | None = Field(default=None, exclude_if=lambda value: value is None)
     translations: dict[str, JsonValue] = {}
     code: str
     # The two parts of a game: [client_code] is the same code as [code];
@@ -563,6 +566,7 @@ class GameOut(GameSummaryOut):
             game_ui_rules=(game.import_package or {}).get("ui_text", ""),
             tutorial_html=(game.import_package or {}).get("tutorial", {}).get("html", ""),
             tutorial_text=(game.import_package or {}).get("tutorial", {}).get("text", ""),
+            walkthrough=(game.import_package or {}).get("walkthrough"),
             translations=(game.import_package or {}).get("translations", {}),
             code=game.code,
             client_code=game.code,
