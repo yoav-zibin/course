@@ -206,6 +206,7 @@
   "ui.auth.sign_out": "تسجيل الخروج",
   "ui.auth.continue_as_guest": "المتابعة كضيف",
   "ui.auth.display_name": "الاسم المعروض",
+  "ui.auth.google": "Google",
   "ui.auth.email": "البريد الإلكتروني",
   "ui.auth.phone": "رقم الهاتف",
   "ui.auth.code": "رمز التحقق",

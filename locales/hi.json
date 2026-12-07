@@ -206,6 +206,7 @@
   "ui.auth.sign_out": "साइन आउट करें",
   "ui.auth.continue_as_guest": "अतिथि के रूप में जारी रखें",
   "ui.auth.display_name": "प्रदर्शित नाम",
+  "ui.auth.google": "Google",
   "ui.auth.email": "ईमेल",
   "ui.auth.phone": "फ़ोन नंबर",
   "ui.auth.code": "सत्यापन कोड",

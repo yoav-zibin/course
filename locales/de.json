@@ -206,6 +206,7 @@
   "ui.auth.sign_out": "Abmelden",
   "ui.auth.continue_as_guest": "Als Gast fortfahren",
   "ui.auth.display_name": "Anzeigename",
+  "ui.auth.google": "Google",
   "ui.auth.email": "E-Mail",
   "ui.auth.phone": "Telefonnummer",
   "ui.auth.code": "Bestätigungscode",

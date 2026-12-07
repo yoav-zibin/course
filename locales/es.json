@@ -206,6 +206,7 @@
   "ui.auth.sign_out": "Cerrar sesión",
   "ui.auth.continue_as_guest": "Continuar como invitado",
   "ui.auth.display_name": "Nombre para mostrar",
+  "ui.auth.google": "Google",
   "ui.auth.email": "Correo electrónico",
   "ui.auth.phone": "Número de teléfono",
   "ui.auth.code": "Código de verificación",
