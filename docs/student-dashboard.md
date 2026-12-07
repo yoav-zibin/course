@@ -8,6 +8,14 @@ the entire tracking period. One invitee active on seven days contributes seven
 invitee-days and one distinct active invitee. Ties are ordered by distinct
 active invitees and then by name.
 
+For those same active invitees, the match columns count all retained started
+matches, once per row even when two invitees play together. The four kinds sum
+to the total. Random-opponent matchmaking has its own column. The sign-in
+columns count each distinct invitee once for each linked method on their
+retained accounts. A player who linked both email and Google counts in both
+columns. Deleted accounts without retained login information have no method
+to report.
+
 Daily tracking starts with deployment of this leaderboard. Both columns include
 direct and indirect invitees, starting on the day the full invitation chain
 exists. The existing multiplayer invitation rules below determine that chain.

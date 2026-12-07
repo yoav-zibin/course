@@ -331,9 +331,24 @@ def test_daily_invitation_score_uses_verified_days_and_transitive_attribution(qu
         now += dt.timedelta(days=1)
     row, = build_dashboard(store, [PERSON], roster_fetched_at="now")["students"]
     assert (row["invitee_days"], row["active_invitees"]) == (7, 1)
+    store.put_user(replace(store.get_user("friend"), linked_accounts=(*linked,
+        LinkedAccount(kind="google", identifier="subject", linked_at=NOW))))
+    for game in (
+        match("together", "friend", ["grandchild"]),
+        replace(match("paired", "grandchild", ["alice"]), matchmaking_elo_floor=0),
+        match("solo", "friend", kind="computer"),
+        match("local", "grandchild", kind="pass_and_play"),
+        match("lobby", "friend", status="waiting_for_players"),
+        match("inactive", "guest", ["alice"]),
+    ):
+        store.put_match(game)
     visit("grandchild")
     row, = build_dashboard(store, [PERSON], roster_fetched_at="now")["students"]
     assert (row["invitee_days"], row["active_invitees"]) == (8, 2)
+    assert row["active_invitee_matches"] == {
+        "total": 4, "multiplayer": 1, "random_opponent": 1, "computer": 1, "pass_and_play": 1,
+    }
+    assert row["active_invitees_by_sign_in"] == {"email": 2, "google": 1, "phone": 0}
 
 
 def test_authenticated_read_retries_contention_recording_verified_day():

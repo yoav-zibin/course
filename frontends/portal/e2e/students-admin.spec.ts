@@ -12,6 +12,8 @@ function person(id:string,name:string,score:number|null,recruits:number){
       match_reasons:['email','first name'],created_at:'2026-11-01T10:00:00Z'}],
     matches:matches(2,1,3),other_players:4,direct_recruits:2,transitive_recruits:recruits,
     invitee_days:recruits * 2,active_invitees:recruits,
+    active_invitee_matches:{total:9,multiplayer:2,random_opponent:3,pass_and_play:1,computer:3},
+    active_invitees_by_sign_in:{email:1,google:3,phone:2},
     recruits_matches:matches(3,0,4),reports:{total:3,assessed:score===null?0:2,unassessed:score===null?3:1,
       average_score:score,total_score:score===null?0:score*2,status_counts:{open:1,handled:2},top:score===null?[]:[report],lowest:score===null?[]:[report]}};
 }
@@ -41,7 +43,7 @@ test('admin students tab keeps identities, metrics and report examples in one wi
   await expect(dashboard.locator('.student-detail')).toHaveCount(0);
   const invites=dashboard.locator('#invite-rows tr');
   await expect(invites).toHaveCount(3);
-  await expect(invites.first().locator('th,td')).toHaveText(['Bruno Sample','10','5']);
+  await expect(invites.first().locator('th,td')).toHaveText(['Bruno Sample','10','5','9','2','3','1','3','1','3','2']);
   const alice=dashboard.locator('.student-row[data-student-id="course-alice"]');
   await expect(alice.locator('[data-column="institutional_email"]')).toContainText('course-alice@university.example');
   await expect(alice.locator('[data-column="personal_email"]')).toHaveText('Not provided');

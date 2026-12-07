@@ -197,7 +197,11 @@ def build_dashboard(store, roster, *, roster_fetched_at):
                     at = dt.datetime.fromisoformat(node["attributed_at"])
                     attributed_days[user_id] = at.astimezone(COURSE_TIMEZONE).date().isoformat()
 
-    students, cohorts, descendants = [], [], []
+    methods_by_user = defaultdict(set)
+    for user in users.values():
+        methods_by_user[resolve(user.id)].update(account.kind for account in user.linked_accounts)
+
+    students, cohorts, descendants, active_descendants = [], [], [], []
     account_owners = defaultdict(list)
     for person in roster:
         matched = {user.id: match_reasons(person, user) for user in users.values()}
@@ -224,7 +228,9 @@ def build_dashboard(store, roster, *, roster_fetched_at):
         direct = set().union(*(children[root] for root in roots)) - roots if roots else set()
         recruited, seen = set(), set(roots)
         pending = [(uid, "") for uid in direct]
-        invitee_days = active_invitees = 0
+        invitee_days = 0
+        active = set()
+        by_sign_in = dict.fromkeys(("google", "phone", "email"), 0)
         while pending:
             user_id, first_day = pending.pop()
             if user_id in seen:
@@ -234,10 +240,14 @@ def build_dashboard(store, roster, *, roster_fetched_at):
             first_day = max(first_day, attributed_days.get(user_id, ""))
             days = sum(day >= first_day for day in activity_days[user_id])
             invitee_days += days
-            active_invitees += int(days > 0)
+            if days:
+                active.add(user_id)
+                for method in methods_by_user[user_id]:
+                    by_sign_in[method] += 1
             pending.extend((child, first_day) for child in children[user_id] - seen)
         cohorts.append(roots)
         descendants.append(recruited)
+        active_descendants.append(active)
         students.append({
             "id": person.id, "name": person.name, "role": person.role,
             "institutional_email": person.institutional_email,
@@ -246,7 +256,9 @@ def build_dashboard(store, roster, *, roster_fetched_at):
             "canonical_account_count": len(roots),
             "matches": empty_matches(), "other_players": 0,
             "direct_recruits": len(direct), "transitive_recruits": len(recruited),
-            "invitee_days": invitee_days, "active_invitees": active_invitees,
+            "invitee_days": invitee_days, "active_invitees": len(active),
+            "active_invitees_by_sign_in": by_sign_in,
+            "active_invitee_matches": dict.fromkeys(("total", *MATCH_KINDS, "random_opponent"), 0),
             "recruits_matches": empty_matches(),
             "reports": {"total": 0, "manual": 0, "automatic": 0, "assessed": 0, "unassessed": 0,
                         "total_score": 0,
@@ -270,6 +282,11 @@ def build_dashboard(store, roster, *, roster_fetched_at):
                 count_match(student["matches"], match)
                 if match["match_kind"] == "multiplayer" and match["status"] != "waiting_for_players":
                     opponents[index].update(participants - cohorts[index])
+            if match["status"] != "waiting_for_players" and participants & active_descendants[index]:
+                counts = student["active_invitee_matches"]
+                kind = "random_opponent" if match["random_opponent"] else match["match_kind"]
+                counts[kind] += 1
+                counts["total"] += 1
             if participants & descendants[index]:
                 count_match(student["recruits_matches"], match)
     for index, student in enumerate(students):

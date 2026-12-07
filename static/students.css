@@ -14,6 +14,9 @@ p { line-height:1.5; }
 .score-summary-table th,.score-summary-table td { padding:.6rem .75rem; border-bottom:1px solid var(--color-border-2); text-align:end; font-size:.9rem; font-variant-numeric:tabular-nums; }
 .score-summary-table thead th { background:var(--color-bg-2); color:var(--color-text-secondary); font-size:.8rem; font-weight:600; }
 .score-summary-table [data-column="name"] { width:40%; text-align:start; overflow-wrap:anywhere; }
+#invite-summary table { min-width:55rem; }
+#invite-summary [data-column="name"] { width:16%; position:sticky; inset-inline-start:0; background:var(--color-bg-1); }
+#invite-summary [scope="colgroup"] { text-align:center; border-inline-start:1px solid var(--color-border-2); }
 .score-summary-table tbody th { font-weight:600; }
 .score-summary-row:nth-child(odd) { background:var(--color-bg-1); }
 .score-summary-row:last-child th,.score-summary-row:last-child td { border-bottom:0; }

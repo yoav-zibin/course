@@ -758,7 +758,9 @@ class InMemoryStore:
                             if match.effective_match_kind == "multiplayer" else {match.owner_user_id})
             if participants & user_ids:
                 yield {"id": match.id, "status": match.status,
-                       "match_kind": match.effective_match_kind, "participants": participants}
+                       "match_kind": match.effective_match_kind, "participants": participants,
+                       "random_opponent": match.effective_match_kind == "multiplayer"
+                                          and match.matchmaking_elo_floor is not None}
 
     def list_matches_for_game(self, game_id: str) -> list[Match]:
         return [

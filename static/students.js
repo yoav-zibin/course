@@ -225,7 +225,11 @@ function render() {
   $("invite-rows").replaceChildren(...byInvitationScore.map(student => el("tr", {},
     el("th", {scope: "row", "data-column": "name", textContent: student.name}),
     el("td", {textContent: count(student.invitee_days)}),
-    el("td", {textContent: count(student.active_invitees)}))));
+    el("td", {textContent: count(student.active_invitees)}),
+    ...["total", "multiplayer", "random_opponent", "pass_and_play", "computer"].map(kind =>
+      el("td", {textContent: count(student.active_invitee_matches[kind])})),
+    ...["email", "google", "phone"].map(method =>
+      el("td", {textContent: count(student.active_invitees_by_sign_in[method])})))));
   $("invite-summary").hidden = false;
   renderScoreSummary(students);
   renderOverview(students);

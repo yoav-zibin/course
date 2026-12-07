@@ -1407,7 +1407,8 @@ class QueryStore:
                         participants.update(seat["user_id"] for seat in seats
                                             if seat["kind"] == "human" and seat.get("user_id"))
                     yield {"id": raw["id"], "status": raw["status"],
-                           "match_kind": kind, "participants": participants}
+                           "match_kind": kind, "participants": participants,
+                           "random_opponent": kind == "multiplayer" and raw.get("matchmaking_elo_floor") is not None}
                 if len(docs) < 100:
                     break
                 after = docs[-1].id
