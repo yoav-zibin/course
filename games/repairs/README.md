@@ -14086,3 +14086,10 @@ Export [pinned v10](https://buildplay.fun/games/035dea3e-2234-4b3d-b689-87d25307
 as `server.js` and apply [the outcome repair](star-wars-destiny-v10-outcome.patch)
 with `patch -p1 --fuzz=0`. Natural finishes send the existing winner or draw
 to the Portal.
+
+### Roll for the Galaxy v10
+
+Export [pinned v9](https://buildplay.fun/games/9811c396-3166-4945-9754-a6bc7749354d/versions/9)
+as `server.js` and apply [the outcome repair](roll-for-the-galaxy-v9-outcome.patch)
+with `patch -p1 --fuzz=0`. Natural finishes send the existing winner or draw
+to the Portal.
