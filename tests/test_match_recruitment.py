@@ -4,10 +4,11 @@ from dataclasses import replace
 from unittest.mock import patch
 
 import pytest
+from google.api_core.exceptions import Aborted
 
 from game_platform.conversion_funnel import summary
 from game_platform.scaling_service import ScalablePlatform
-from game_platform.tests.fake_firestore import query_store
+from game_platform.tests.fake_firestore import Transaction, query_store
 from game_platform.tests.helpers import Api
 
 
@@ -103,6 +104,42 @@ def test_owner_poll_skips_recruitment_history_and_preserves_link_tracking(linked
     events = summary(store, match_id=match)["events"]
     assert events.get("link_opened", 0) == (1 if match_kind == "multiplayer" else 0)
     assert store.get_user(owner).invited_by_user_id is None
+
+
+def test_match_detail_retries_aborted_commit_and_records_link_open_once(monkeypatch):
+    store = query_store("match_detail_contention")
+    api = Api(store=store)
+    platform = ScalablePlatform(store=store, clock=api.platform._clock)
+    api.client.app.state.platform = platform
+    try:
+        owner = api.new_user("Owner")
+        match, _ = lobby(api, owner)
+        commit = Transaction._commit
+        attempts = 0
+
+        def commit_with_contention(transaction):
+            nonlocal attempts
+            attempts += 1
+            if attempts == 1:
+                raise Aborted("concurrent update during match detail")
+            return commit(transaction)
+
+        monkeypatch.setattr(Transaction, "_commit", commit_with_contention)
+        response = api.client.get(f"/matches/{match}", headers={
+            "X-Visitor-Id": "visitor-example-123",
+            "X-Link-Open": "1",
+        })
+
+        assert response.status_code == 200
+        assert response.json()["id"] == match
+        assert attempts == 2
+        totals = summary(store, match_id=match)
+        assert totals["events"]["link_opened"] == 1
+        assert totals["distinct_visitors"]["link_opened"] == 1
+    finally:
+        platform.close_workers()
+        api.client.close()
+        store.close()
 
 
 def test_personal_referral_routes_fields_and_codes_are_removed(linked_api):

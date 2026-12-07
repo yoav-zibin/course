@@ -707,6 +707,10 @@ class ScalablePlatform(GamePlatform):
 
         return self._retry_transaction(match_once)
 
+    def get_match(self, match_id, **kwargs):
+        get = super().get_match
+        return self._retry_transaction(lambda: get(match_id, **kwargs))
+
     def delete_match(self, *, caller_id: str, match_id: str) -> None:
         delete = super().delete_match
         self._retry_transaction(lambda: delete(caller_id=caller_id, match_id=match_id))
