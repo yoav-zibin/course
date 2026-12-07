@@ -14107,3 +14107,10 @@ Export [pinned v14](https://buildplay.fun/games/05029c9d-c266-426e-b96c-b6dac311
 as `server.js` and apply [the outcome repair](sittuyin-v14-outcome.patch)
 with `patch -p1 --fuzz=0`. Natural finishes send the existing winner or draw
 to the Portal.
+
+### Riichi Mahjong v15
+
+Export [pinned v14](https://buildplay.fun/games/e370e114-3822-4aa3-b760-f84b89f651f5/versions/14)
+as `server.js` and apply [the outcome repair](riichi-mahjong-v14-outcome.patch)
+with `patch -p1 --fuzz=0`. At a natural finish, the Portal receives the
+top-scoring seat or a draw on tied top scores, including in free matches.
