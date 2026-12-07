@@ -364,6 +364,46 @@ def test_a_player_deletes_a_match_for_everyone(api: Api) -> None:
     assert api.ok("GET", "/matches", as_user=bob) == []
 
 
+def test_match_delete_retries_aborted_commit_and_refunds_stake_once(monkeypatch) -> None:
+    from google.api_core.exceptions import Aborted
+    from game_platform.scaling_service import ScalablePlatform
+    from game_platform.tests.fake_firestore import Transaction, query_store
+
+    store = query_store("match_delete_contention")
+    api = Api(store=store)
+    platform = ScalablePlatform(store=store)
+    api.client.app.state.platform = platform
+    try:
+        owner = api.new_user("Owner", tokens=10)
+        game_id = api.new_game(owner=owner, allowed_player_counts=(2,))
+        match = api.ok(
+            "POST", "/matches", as_user=owner,
+            json={"game_id": game_id, "bet_per_player": 3},
+        )
+        assert store.get_user(owner).token_balance == 7
+        commit = Transaction._commit
+        attempts = 0
+
+        def commit_with_contention(transaction):
+            nonlocal attempts
+            attempts += 1
+            if attempts == 1:
+                raise Aborted("concurrent update during match deletion")
+            return commit(transaction)
+
+        monkeypatch.setattr(Transaction, "_commit", commit_with_contention)
+        response = api.request("DELETE", f"/matches/{match['id']}", as_user=owner)
+
+        assert response.status_code == 204
+        assert attempts == 2
+        assert store.get_match(match["id"]) is None
+        assert store.get_user(owner).token_balance == 10
+    finally:
+        platform.close_workers()
+        api.client.close()
+        store.close()
+
+
 def test_bulk_remove_keeps_match_specific_permissions_and_rejects_stale_selections(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     game_id = api.new_game(owner=alice)
