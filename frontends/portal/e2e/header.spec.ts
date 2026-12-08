@@ -94,7 +94,7 @@ test('header icons open inbox, account and the bug form from the match menu with
   await notifications.click();await expect(page.getByRole('heading',{name:'Notifications',exact:true})).toBeVisible();
   await closeTopDialog(page);await openMatchMenu(page);
   await account.focus();await page.keyboard.press('Enter');await expect(page.getByRole('heading',{name:'Your account',exact:true})).toBeVisible();
-  for(const id of ['history-start','history-previous','history-play','history-next','history-end'])await expect(page.getByTestId(id)).toBeDisabled();
+  for(const id of ['history-start','history-previous','history-play','history-next','history-end'])await expect(page.getByTestId(id)).toHaveCount(0);
   await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
   await expect(page.getByText(new RegExp(`${hugeBalance} tokens`))).toBeVisible();
   await page.getByRole('button',{name:'Report a bug or request a feature',exact:true}).click();

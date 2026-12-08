@@ -1,4 +1,4 @@
-import {checkDrawer,ensureMatchMenuOpen,ensureMatchMenuClosed,createUser,loginAs,uniqueName} from './helpers';
+import {selectDrawerItem,checkDrawer,ensureMatchMenuOpen,ensureMatchMenuClosed,createUser,loginAs,uniqueName} from './helpers';
 import {test,expect,type Page} from '@playwright/test';
 
 const cloudByPage=new WeakMap<Page,Map<string,any>>();
@@ -144,7 +144,7 @@ test('clicking a scene action submits edits made in browser text fields',async({
   await page.getByRole('textbox',{name:'Second answer'}).fill('beta');
   await page.getByRole('button',{name:'Send answers'}).click();
   await expect.poll(async()=> (await savedMatch(page,id))?.move_count).toBe(1);
-  await page.getByTestId('match-back-button').click();
+  await selectDrawerItem(page,'matches');
   await expect(page).toHaveURL(/#matches$/);
   expect((await savedMatch(page,id))?.move_count).toBe(1);
 });

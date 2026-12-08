@@ -13,7 +13,7 @@ import {recordDiagnosticEvent} from '../core/diagnostics';
 import {createDragFrames} from '../core/dragFrames';
 /** A manual popover participates in the browser top layer. A z-index alone
  * cannot rise above fullscreen content or a modal dialog. */
-export function BugButton({onMenuPress,menuLabel,onBack,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
+export function BugButton({onMenuPress,menuLabel,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
   const [host,setHost]=useState<HTMLDivElement|null>(null);
   const [modalOpen,setModalOpen]=useState(false);
   const [reportOpen,setReportOpen]=useState(false);
@@ -21,7 +21,7 @@ export function BugButton({onMenuPress,menuLabel,onBack,alignHeader=false,menuEx
   const viewport=()=>({width:Math.min(window.visualViewport?.width??window.innerWidth,document.documentElement.clientWidth||window.innerWidth),height:window.visualViewport?.height??window.innerHeight,
     x:window.visualViewport?.offsetLeft??0,y:window.visualViewport?.offsetTop??0});
   const [screen,setScreen]=useState(viewport);
-  const grouped=Boolean(onToggleFocus),docked=grouped&&!focused;
+  const grouped=Boolean(onToggleFocus)&&(!modalOpen||menuExpanded||focused),docked=grouped&&!focused;
   const compact=matchControlsSize(screen.width,insets);
   const size=docked?matchDockSize(screen.width,insets,Boolean(history)):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
   const {width:controlWidth,height:controlHeight}=size;
@@ -121,14 +121,13 @@ export function BugButton({onMenuPress,menuLabel,onBack,alignHeader=false,menuEx
     },
     onClick:(event:React.MouseEvent<HTMLButtonElement>)=>{if(disabled||suppressClick.current&&event.detail!==0){suppressClick.current=false;event.preventDefault();event.stopPropagation();return;}activate();},
   });
-  const slotWidth=matchDockButtonWidth(controlWidth,buttons.length+2+Number(Boolean(onMenuPress))+Number(Boolean(onBack)));
+  const slotWidth=matchDockButtonWidth(controlWidth,buttons.length+2+Number(Boolean(onMenuPress)));
   const buttonStyle:React.CSSProperties={flex:docked?'0 0 auto':1,width:docked?(split?44:slotWidth):undefined,minWidth:0,height:docked?44:'100%',padding:0,display:'flex',alignItems:'center',justifyContent:'center',background:'var(--press-background, transparent)',border:0,borderRadius:7,cursor:'grab',touchAction:'none',userSelect:'none'};
   return host&&!reportOpen?createPortal(<div ref={control} data-testid={grouped?'match-floating-controls':undefined} data-match-controls={docked?'docked':grouped?'focused':undefined} dir="ltr"
     style={{position:'absolute',top:0,left:0,width:controlWidth,height:controlHeight,boxSizing:'border-box',display:'flex',background:'#171c2a',border:'1px solid #3b4760',borderRadius:8,pointerEvents:'auto',zIndex:2147483647}}>
     {docked&&onMenuPress&&<button type="button" data-testid="match-menu-button" aria-label={(menuLabel??copyText('Match menu'))} title={(menuLabel??copyText('Match menu'))} aria-expanded={menuExpanded} {...pointerHandlers(onMenuPress)} style={buttonStyle}><MenuGlyph/></button>}
     <button type="button" data-testid="bug-report-button" aria-label={bugButtonLabel()} title={bugButtonLabel()} {...pointerHandlers(openBugReport)} style={buttonStyle}><BugGlyph/></button>
-    {onToggleFocus&&<button type="button" data-testid="match-focus-button" aria-label={focusButtonLabel(focused)} title={focusButtonLabel(focused)} {...pointerHandlers(()=>toggleFocusFromButton(focused,onToggleFocus))} style={buttonStyle}><FocusGlyph focused={focused}/></button>}
-    {docked&&onBack&&<button type="button" data-testid="match-back-button" aria-label={copyText('Back to matches')} title={copyText('Back to matches')} disabled={modalOpen} {...pointerHandlers(onBack,modalOpen)} style={buttonStyle}><span aria-hidden="true" style={{fontSize:22,color:'#d7e0ed'}}>‹</span></button>}
+    {grouped&&onToggleFocus&&<button type="button" data-testid="match-focus-button" aria-label={focusButtonLabel(focused)} title={focusButtonLabel(focused)} {...pointerHandlers(()=>toggleFocusFromButton(focused,onToggleFocus))} style={buttonStyle}><FocusGlyph focused={focused}/></button>}
     {buttons.map((control,index)=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} aria-busy={control.busy} disabled={control.disabled}
       {...pointerHandlers(()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();},control.disabled)} style={{...buttonStyle,...(split?{position:'absolute' as const,top:45,left:index*44}:{}),opacity:control.disabled?.35:1,cursor:control.disabled?'default':'grab'}}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</button>)}
     {docked&&!history&&<strong style={{marginInline:12,alignSelf:'center',color:'#eef0f5'}}>BuildPlay</strong>}

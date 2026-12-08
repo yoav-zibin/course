@@ -151,6 +151,7 @@ async function main(){
     }
     const {context,page,errors}=await session();
     for(const [slug,label]of [['catalog','Games'],['matches','Matches'],['local','On this device']]){
+      if(slug!=='local')await page.getByTestId('match-menu-button').click();
       await page.getByRole('button',{name:label,exact:true}).click();await delay(150);
       await capture(page,'page-'+slug);summary.pages.push({name:slug,errorCount:errors.length});
     }

@@ -15,7 +15,7 @@ import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,MATCH_DOCK_HEIGHT,matchCont
 import {recordDiagnosticEvent,recordDiagnosticLog} from '../core/diagnostics';
 import {protectBugControlGesture} from '../platform/legacy';
 import {createBugGestureProtection} from './bugGestureProtection';
-export function BugButton({onMenuPress,menuLabel,onBack,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
+export function BugButton({onMenuPress,menuLabel,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
   const insets=useSafeAreaInsets(),{width,height}=useWindowDimensions(),saved=useBugPosition();
   const grouped=Boolean(onToggleFocus),docked=grouped&&!focused,compact=matchControlsSize(width,insets);
   const size=docked?matchDockSize(width,insets,Boolean(history)):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
@@ -29,7 +29,7 @@ export function BugButton({onMenuPress,menuLabel,onBack,alignHeader=false,menuEx
   const origin=useSharedValue(point);
   const dragging=useSharedValue(false);
   const buttons=docked&&history?historyButtons(history):[];
-  const fixedSlots=grouped?2+Number(docked&&Boolean(onMenuPress))+Number(docked&&Boolean(onBack)):1;
+  const fixedSlots=grouped?2+Number(docked&&Boolean(onMenuPress)):1;
   const slots=fixedSlots+buttons.length;
   const slotWidth=split?44:docked?matchDockButtonWidth(controlWidth,slots):(controlWidth-2)/slots;
   const buttonHeight=split?44:controlHeight-2;
@@ -141,9 +141,6 @@ export function BugButton({onMenuPress,menuLabel,onBack,alignHeader=false,menuEx
       onPress={openBugReport} style={buttonStyle} testID="bug-report-button"><BugGlyph/></Pressable>
     {onToggleFocus&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={focusButtonLabel(focused)}
       onPress={()=>toggleFocusFromButton(focused,onToggleFocus)} style={buttonStyle} testID="match-focus-button"><FocusGlyph focused={focused}/></Pressable>}
-    {docked&&onBack&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={copyText('Back to matches')} onPress={onBack} style={buttonStyle} testID="match-back-button">
-      <Text accessible={false} style={{fontSize:22,color:'#d7e0ed'}}>‹</Text>
-    </Pressable>}
     {buttons.map((control,index)=><Pressable android_ripple={{color:'#465572'}} key={control.id} accessibilityRole="button" accessibilityLabel={control.label} accessibilityState={{disabled:control.disabled,busy:control.busy}} disabled={control.disabled}
       onPress={()=>{if(!control.disabled){recordDiagnosticEvent('press',{label:control.label});control.onPress();}}} style={state=>[buttonStyle(state),split&&{position:'absolute',left:index*slotWidth,top:45},control.disabled&&styles.disabled]} testID={control.id}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</Pressable>)}
     {docked&&!history&&<Text style={{color:'#eef0f5',fontWeight:'700',alignSelf:'center',marginHorizontal:12}}>BuildPlay</Text>}

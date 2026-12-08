@@ -467,9 +467,10 @@ class NativeSmoke:
         # local match cannot be opened accidentally.
         self.tap("1 move", contains=True)
         self.assert_public_board()
-        self.tap("Back to matches", scroll=False)
+        self.open_match_menu()
+        self.tap("Matches", scroll=True)
         self.wait("1 move", contains=True, scroll=True)
-        self.events.append({"assertion": "dock-back-opens-saved-local-match-list"})
+        self.events.append({"assertion": "drawer-opens-saved-local-match-list"})
         self.tap("1 move", contains=True)
         self.assert_public_board()
 

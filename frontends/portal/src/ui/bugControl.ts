@@ -5,7 +5,6 @@ import type {MatchHistoryControls} from './matchHistory';
 export type BugButtonProps={
   menuLabel?:string;
   onMenuPress?:()=>void;
-  onBack?:()=>void;
   alignHeader?:boolean;
   menuExpanded?:boolean;
   history?:MatchHistoryControls;
