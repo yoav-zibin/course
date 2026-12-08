@@ -147,6 +147,7 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
   const me=p.account!.canonical_user_id||p.account!.id,wide=useWindowDimensions().width>=820;
   const inbox=useFeed('/messenger/inbox',scope,true);
   const [room,setRoom]=useState<Room|null>(null),[compose,setCompose]=useState(false),[ids,setIds]=useState(''),[title,setTitle]=useState('');
+  const recipients=[...new Set(ids.split(',').map(id=>id.trim()))].filter(id=>id&&id!==me&&id!==p.account!.id);
   const [people,setPeople]=useState<Person[]>([]),[phones,setPhones]=useState<PhoneContact[]>([]),[imported,setImported]=useState(false),[search,setSearch]=useState('');
   const [inviteLimit,setInviteLimit]=useState(50);
   const [found,setFound]=useState<Person[]>([]);
@@ -184,10 +185,10 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
       <Row><Button compact onPress={()=>{setCompose(!compose);setRoom(null);}}>{compose?'Inbox':'New chat'}</Button>
         {Platform.OS!=='web'&&<Button compact secondary onPress={()=>run(contacts)}>Import contacts</Button>}
         <Button compact secondary onPress={()=>run(()=>shareInvite(invite))}>Invite friends</Button></Row>
-      {compose?<><Field label="Player IDs" hint="Separate IDs with commas for a group." value={ids} autoCapitalize="none" onChangeText={setIds}/>
+      {compose?<><Field label="Player IDs" hint="Enter another player's ID. Separate IDs with commas for a group." value={ids} autoCapitalize="none" onChangeText={setIds}/>
         <Copy small muted selectable>Your player ID · {me}</Copy>
         {ids.includes(',')&&<Field label="Group name" value={title} onChangeText={setTitle}/>}
-        <Button disabled={!ids.trim()} onPress={()=>run(()=>open(ids.split(',').map(i=>i.trim()).filter(Boolean),title))}>Open conversation</Button>
+        <Button disabled={!recipients.length} onPress={()=>run(()=>open(recipients,title))}>Open conversation</Button>
         <Field label="Find a contact" value={search} onChangeText={value=>{setSearch(value);setInviteLimit(50);}}/>
         {peopleList.filter(x=>x.name.toLowerCase().includes(search.toLowerCase())).map(person=><Row key={person.id}><Copy>{person.name}</Copy>
           {!person.blocked&&<Button compact onPress={()=>run(()=>open([person.id]))}>Chat</Button>}
