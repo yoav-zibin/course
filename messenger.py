@@ -81,7 +81,7 @@ def deliver(platform, room, sender, kind, text, nonce, *, notify=True):
             continue
         body = text if kind == "text" else {"audio": "Audio call", "video": "Video call", "match": "Game invitation"}[kind]
         entry = UserNotification(id=platform._new_notification_id(), event=kind, title=author.display_name,
-                                 body=body[:180], url=f"/portal#chat={room['id']}", created_at=platform._clock())
+                                 body=("New message" if kind == "text" else body[:180]), url=f"/portal#chat={room['id']}", created_at=platform._clock())
         store.put_user(replace(user, notifications=(entry, *user.notifications)[:100]))
         if user.notifications_enabled:
             pushes.extend(PushMessage(subscription=sub, title=entry.title, body=entry.body,

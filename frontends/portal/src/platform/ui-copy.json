@@ -4417,5 +4417,32 @@
     "zh": "要启用推送通知吗？对手加入、走棋或对局结束时，你都会收到通知。",
     "hi": "क्या आप पुश सूचनाएँ चालू करना चाहते हैं? जब कोई प्रतिद्वंद्वी मैच में शामिल होगा, अपनी चाल चलेगा या मैच खत्म होगा, तो आपको सूचना मिलेगी।",
     "ar": "هل تريد تفعيل الإشعارات؟ ستعرف متى ينضم منافس إلى المباراة أو يلعب دوره أو تنتهي المباراة."
+  },
+  "Last updated: December 7, 2026.": {
+    "es": "Última actualización: 7 de diciembre de 2026.",
+    "fr": "Dernière mise à jour : 7 décembre 2026.",
+    "de": "Zuletzt aktualisiert: 7. Dezember 2026.",
+    "pt": "Última atualização: 7 de dezembro de 2026.",
+    "zh": "最后更新：2026年12月7日。",
+    "hi": "अंतिम अपडेट: 7 दिसंबर 2026।",
+    "ar": "آخر تحديث: 7 ديسمبر 2026."
+  },
+  "Chats and calls. BuildPlay stores your messages, conversation membership, shared games and block settings to deliver them to the intended accounts. Participants can retain their copies. When you join a call, participants exchange connection information through BuildPlay. Audio and video travel between participants directly or through our relay. We do not record calls.": {
+    "es": "Chats y llamadas. BuildPlay guarda los mensajes, los participantes de cada conversación, las partidas compartidas y los bloqueos para entregar el contenido a las cuentas correspondientes. Los participantes pueden conservar sus copias. Al entrar en una llamada, los participantes intercambian datos de conexión a través de BuildPlay. El audio y el vídeo se transmiten directamente entre ellos o a través de nuestro servidor de retransmisión. No grabamos las llamadas.",
+    "fr": "Discussions et appels. BuildPlay conserve vos messages, les membres des conversations, les parties partagées et les blocages pour transmettre le contenu aux comptes concernés. Les participants peuvent garder leur copie. Lors d’un appel, ils échangent des informations de connexion via BuildPlay. Le son et la vidéo circulent directement entre eux ou via notre relais. Nous n’enregistrons pas les appels.",
+    "de": "Chats und Anrufe. BuildPlay speichert Nachrichten, Gesprächsteilnehmer, geteilte Spiele und Sperreinstellungen, um Inhalte an die vorgesehenen Konten zuzustellen. Teilnehmer können ihre Kopien behalten. Beim Beitritt zu einem Anruf tauschen sie Verbindungsinformationen über BuildPlay aus. Audio und Video werden direkt oder über unseren Relay-Server übertragen. Wir zeichnen Anrufe nicht auf.",
+    "pt": "Conversas e chamadas. O BuildPlay armazena mensagens, participantes das conversas, partidas compartilhadas e bloqueios para entregar o conteúdo às contas correspondentes. Os participantes podem manter suas cópias. Ao entrar em uma chamada, eles trocam informações de conexão pelo BuildPlay. O áudio e o vídeo são transmitidos diretamente entre os participantes ou pelo nosso servidor de retransmissão. Não gravamos chamadas.",
+    "zh": "聊天与通话。BuildPlay 保存您的消息、会话成员、分享的对局和屏蔽设置，以便将内容送达相应账户。参与者可以保留自己的副本。加入通话时，参与者通过 BuildPlay 交换连接信息。音频和视频在参与者之间直接传输或经由我们的中继服务器传输。我们不录制通话。",
+    "hi": "चैट और कॉल। सही खातों तक सामग्री पहुँचाने के लिए BuildPlay आपके संदेश, बातचीत के सदस्य, साझा किए गए खेल और ब्लॉक सेटिंग सहेजता है। सदस्य अपनी प्रतियाँ रख सकते हैं। कॉल में शामिल होने पर सदस्य BuildPlay के ज़रिए कनेक्शन की जानकारी साझा करते हैं। ऑडियो और वीडियो सीधे सदस्यों के बीच या हमारे रिले सर्वर से जाते हैं। हम कॉल रिकॉर्ड नहीं करते।",
+    "ar": "المحادثات والمكالمات. يحفظ BuildPlay رسائلك وعضوية المحادثات والألعاب المشتركة وإعدادات الحظر لإيصال المحتوى إلى الحسابات المقصودة. يمكن للمشاركين الاحتفاظ بنسخهم. عند الانضمام إلى مكالمة، يتبادل المشاركون معلومات الاتصال عبر BuildPlay. ينتقل الصوت والفيديو مباشرة بين المشاركين أو عبر خادم الترحيل لدينا. لا نسجّل المكالمات."
+  },
+  "Contact matching. If you choose Import contacts in the mobile app, we compare phone numbers and email addresses from your selected address book access with linked BuildPlay accounts. Contact names stay on your device. We do not save the uploaded address book. You choose whether to send an invitation in your messaging or email app.": {
+    "es": "Búsqueda de contactos. Si eliges importar contactos en la aplicación móvil, comparamos los números de teléfono y correos a los que das acceso con las cuentas vinculadas a BuildPlay. Los nombres permanecen en tu dispositivo. No guardamos la agenda enviada. Tú decides si envías una invitación desde tu aplicación de mensajes o correo.",
+    "fr": "Recherche de contacts. Si vous choisissez d’importer vos contacts dans l’application mobile, nous comparons les numéros et adresses e-mail auxquels vous donnez accès avec les comptes associés à BuildPlay. Les noms restent sur votre appareil. Nous ne conservons pas le carnet d’adresses transmis. Vous décidez d’envoyer ou non une invitation depuis votre messagerie.",
+    "de": "Kontaktabgleich. Wenn Sie in der mobilen App Kontakte importieren, gleichen wir die freigegebenen Telefonnummern und E-Mail-Adressen mit verknüpften BuildPlay-Konten ab. Kontaktnamen bleiben auf Ihrem Gerät. Das übermittelte Adressbuch wird nicht gespeichert. Sie entscheiden selbst, ob Sie eine Einladung über Ihre Nachrichten- oder E-Mail-App versenden.",
+    "pt": "Busca de contatos. Se você escolher importar contatos no aplicativo móvel, compararemos os telefones e endereços de e-mail autorizados com contas vinculadas ao BuildPlay. Os nomes ficam no dispositivo. Não armazenamos a agenda enviada. Você decide se envia um convite pelo aplicativo de mensagens ou e-mail.",
+    "zh": "联系人匹配。如果您在移动应用中选择导入联系人，我们会将您授权访问的电话号码和电子邮件地址与关联的 BuildPlay 账户进行匹配。联系人姓名保留在设备上。我们不保存上传的通讯录。您可以自行决定是否通过短信或邮件应用发送邀请。",
+    "hi": "संपर्क मिलान। अगर आप मोबाइल ऐप में संपर्क आयात करने का विकल्प चुनते हैं, तो हम आपकी अनुमति वाले फ़ोन नंबरों और ईमेल पतों का मिलान BuildPlay से जुड़े खातों से करते हैं। संपर्कों के नाम आपके डिवाइस पर रहते हैं। हम भेजी गई संपर्क सूची सहेजते नहीं हैं। आप तय करते हैं कि मैसेज या ईमेल ऐप से निमंत्रण भेजना है या नहीं।",
+    "ar": "مطابقة جهات الاتصال. إذا اخترت استيراد جهات الاتصال في تطبيق الهاتف، نقارن أرقام الهواتف وعناوين البريد التي تسمح بالوصول إليها بالحسابات المرتبطة بـ BuildPlay. تبقى الأسماء على جهازك ولا نحفظ دفتر العناوين المرسل. أنت تختار ما إذا كنت سترسل دعوة من تطبيق الرسائل أو البريد الإلكتروني."
   }
 }
