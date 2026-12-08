@@ -61,7 +61,10 @@ class SitePagesMiddleware:
         self.debug_tools = debug_tools
 
     async def __call__(self, scope, receive, send):
-        if scope["type"] != "http" or scope["path"] == "/static/app/analytics-worker/partytown-sandbox-sw.html":
+        if scope["type"] != "http" or scope["path"] in {
+            "/static/app/analytics-worker/partytown-sandbox-sw.html",
+            "/static/call-media.html",  # The parent native portal owns the report button.
+        }:
             await self.app(scope, receive, send)
             return
         original_headers = Headers(scope=scope)
