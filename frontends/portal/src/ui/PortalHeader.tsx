@@ -31,12 +31,12 @@ function amount(value:number,locale:string,compact=false){
 }
 
 type NavigationProps={
-  gamesLabel:string;matchesLabel:string;onGames:()=>void;onMatches:()=>void;selected?:'games'|'matches';narrow?:boolean;gamesOnly?:boolean;
+  gamesLabel:string;matchesLabel:string;onGames:()=>void;onMatches:()=>void;onChats?:()=>void;selected?:'games'|'matches'|'chats';narrow?:boolean;gamesOnly?:boolean;
 };
 
-export function PortalNavigation({gamesLabel,matchesLabel,onGames,onMatches,selected,narrow=false,gamesOnly=false}:NavigationProps){
+export function PortalNavigation({gamesLabel,matchesLabel,onGames,onMatches,onChats,selected,narrow=false,gamesOnly=false}:NavigationProps){
   return <View style={[s.navigation,narrow&&{gap:3}]}>{[
-      {key:'games',label:gamesLabel,onPress:onGames},{key:'matches',label:matchesLabel,onPress:onMatches},
+      ...(onChats?[{key:'chats',label:copyText('Chats'),onPress:onChats}]:[]),{key:'games',label:gamesLabel,onPress:onGames},{key:'matches',label:matchesLabel,onPress:onMatches},
     ].filter(link=>!gamesOnly||link.key==='games').map(link=><Pressable key={link.key} testID={`header-${link.key}`} accessibilityRole="button" accessibilityLabel={link.label} accessibilityState={{selected:selected===link.key}} {...(Platform.OS==='web'&&selected===link.key?{'aria-current':'page' as const}:{})}
       onPress={()=>{recordDiagnosticEvent('press',{label:link.label});link.onPress();}}
       style={({pressed,focused}:any)=>[s.navButton,link.key==='games'&&s.homeButton,narrow&&s.smallNavButton,selected===link.key&&s.selected,pressed&&{opacity:.8},focused&&{outlineColor:colors.blue,outlineStyle:'solid',outlineWidth:2}]}>
@@ -45,9 +45,9 @@ export function PortalNavigation({gamesLabel,matchesLabel,onGames,onMatches,sele
     </Pressable>)}</View>;
 }
 
-export function PortalHeader({width,locale,baseUrl,account,balance,unread,ready,gamesLabel,matchesLabel,selected,onGames,onMatches,onAccount,onNotifications,insideDialog=false,gameDetails=false}:{
-  width:number;locale:string;baseUrl:string;account:Account|null;balance:number;unread:number;ready:boolean;gamesLabel:string;matchesLabel:string;selected:'games'|'matches';
-  onGames:()=>void;onMatches:()=>void;onAccount:()=>void;onNotifications:()=>void;insideDialog?:boolean;gameDetails?:boolean;
+export function PortalHeader({width,locale,baseUrl,account,balance,unread,ready,gamesLabel,matchesLabel,selected,onGames,onMatches,onChats,onAccount,onNotifications,insideDialog=false,gameDetails=false}:{
+  width:number;locale:string;baseUrl:string;account:Account|null;balance:number;unread:number;ready:boolean;gamesLabel:string;matchesLabel:string;selected:'games'|'matches'|'chats';
+  onGames:()=>void;onMatches:()=>void;onChats?:()=>void;onAccount:()=>void;onNotifications:()=>void;insideDialog?:boolean;gameDetails?:boolean;
 }){
   const narrow=width<380,compact=width<600&&Math.abs(balance)>=1000,exactBalance=amount(balance,locale);
   // Short K/M/B/T units keep balances readable in locales whose compact
@@ -59,7 +59,7 @@ export function PortalHeader({width,locale,baseUrl,account,balance,unread,ready,
     {gameDetails&&<HeaderButton narrow={narrow} label={copyText('Back to games')} testID="header-back-to-games" onPress={onGames}>
       <Text accessible={false} style={s.backGlyph}>{getDirection()==='rtl'?'›':'‹'}</Text>
     </HeaderButton>}
-    <PortalNavigation {...{gamesLabel,matchesLabel,onGames,onMatches,selected,narrow}}/>
+    <PortalNavigation {...{gamesLabel,matchesLabel,onGames,onMatches,onChats,selected,narrow}}/>
     <View style={s.spacer}/>
     {account&&<Text testID="header-token-balance" accessibilityLabel={`${exactBalance} ${copyText('tokens')}`} numberOfLines={1} style={[s.balance,narrow&&s.smallBalance]}>{visibleBalance} ✦</Text>}
     {account&&<HeaderButton narrow={narrow} label={copyText('Notifications')} hint={unread>0?copyText('Unread notifications: {v0}',{v0:amount(unread,locale)}):undefined} testID="header-notifications" onPress={onNotifications}>

@@ -2745,6 +2745,8 @@ def create_app(
     app.include_router(router)
     from game_platform.scaling_api import install as install_scaling_api
     install_scaling_api(app, debug_tools=debug_tools)
+    from game_platform.messenger import install as install_messenger
+    install_messenger(app)
     app.include_router(auth_router)
     from game_platform.app_auth import make_router as make_app_auth_router
     app.include_router(make_app_auth_router(_get_platform, _get_caller_id))

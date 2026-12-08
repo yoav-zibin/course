@@ -95,6 +95,7 @@ class User:
     # chosen, so each request's Accept-Language decides. Defaults to empty so older data
     # files load.
     locale: str = ""
+    blocked_user_ids: frozenset[str] = frozenset()
     notifications_enabled: bool = True
     notification_prompt_seen: bool = False
     notification_reminder_after_ms: int = 0

@@ -41,6 +41,7 @@ def install(app, *, debug_tools):
         enabled = getattr(platform._store, "scalable", False)
         return {
             "pagination": enabled,
+            "messenger_delta": enabled,
             "game_carousels": True,
             "catalog_carousels": True,
             "page_size": 50,

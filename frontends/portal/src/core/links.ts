@@ -1,6 +1,6 @@
 export type PlayerLink = {kind: 'match'; id: string}
-  | {kind: 'game' | 'invite' | 'rematch' | 'app-login'; id: string}
-  | {kind: 'screen'; id: 'games' | 'matches' | 'local'};
+  | {kind: 'game' | 'invite' | 'rematch' | 'chat' | 'friend' | 'app-login'; id: string}
+  | {kind: 'screen'; id: 'games' | 'matches' | 'local' | 'chats'};
 
 const productionOrigins = ['https://buildplay.fun', 'https://www.buildplay.fun'];
 
@@ -31,12 +31,12 @@ export function playerLink(raw: string, baseUrl: string): PlayerLink | null {
     return id && /^[A-Za-z0-9_-]{1,128}$/.test(id) ? {kind: 'app-login', id} : null;
   }
   if (!['', '/', '/portal', '/portal/', '/static/portal.html', '/static/app/', '/static/app/index.html'].includes(path)) return null;
-  for (const kind of ['app-login', 'rematch', 'invite', 'match', 'game'] as const) {
+  for (const kind of ['app-login', 'rematch', 'invite', 'match', 'game', 'chat', 'friend'] as const) {
     const id = fragment.get(kind) || (kind !== 'app-login' ? url.searchParams.get(kind) : null);
     if (id && /^[A-Za-z0-9_-]{1,128}$/.test(id)) return {kind, id};
   }
   const screen = url.hash.slice(1);
-  if (['games', 'matches', 'local'].includes(screen)) return {kind: 'screen', id: screen as 'games' | 'matches' | 'local'};
+  if (['games', 'matches', 'local', 'chats'].includes(screen)) return {kind: 'screen', id: screen as 'games' | 'matches' | 'local' | 'chats'};
   // A bare web Portal address and retired destinations open the catalog.
   return screen || url.protocol !== 'buildplay:' ? {kind: 'screen', id: 'games'} : null;
 }

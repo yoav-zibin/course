@@ -116,6 +116,7 @@ export class PortalStore {
   private localOnly = false;
   private accountSelectionWrites: Promise<void> = Promise.resolve();
   private paginated = false;
+  private messengerDelta = false;
   private paginatedCarousels = false;
   private categoryCarousels = false;
   private carouselCapabilitiesKnown = false;
@@ -333,6 +334,11 @@ export class PortalStore {
     if (kind === 'games' || kind === 'savedGames') items = items.map(localizeGame);
     if (kind === 'myMatches') { const archived = hiddenMatchIds(this.data); items = items.filter((m: Match) => !archived.has(m.id)); }
     this.patch({ [kind]: items, cursors: { ...this.state.cursors, [kind]: preserveTail ? this.state.cursors[kind] : result.next_cursor || null } });
+    if (kind === 'myMatches' && more && this.data.responses['/messenger/match-index']) {
+      const checkpoint = this.data.responses['/messenger/match-index'];
+      await this.cache('/matches',this.matchSummaries(items));
+      await this.cache('/messenger/match-index',{...checkpoint,older:result.next_cursor || null});
+    }
     // Stable aliases restore useful lists when the next launch is offline.
     await this.cache(listPaths[kind], kind === 'myMatches' ? this.matchSummaries(items) : items);
   }
@@ -495,7 +501,47 @@ export class PortalStore {
     this.offlineDownloadPromise = pending;
     return this.matchIndexSync;
   }
-  private async syncMatchIndex(guard: () => void) {
+  private async syncMatchIndex(guard: () => void): Promise<Match[]> {
+    if (this.messengerDelta) {
+      const saved = this.data.responses['/messenger/match-index'];
+      const baseline = this.data.responses['/matches'];
+      if (saved && Array.isArray(baseline)) {
+        let cursor = saved.stamp;
+        const all = new Map<string, Match>(baseline.map((m: Match) => [m.id, m]));
+        const removed = new Set<string>();
+        const changed = new Map<string, Match>();
+        for (;;) {
+          const page = await this.request('GET', `/messenger/match-changes?after=${cursor}`);
+          guard();
+          for (const id of page.removed) { all.delete(id); changed.delete(id); removed.add(id); }
+          for (const match of page.items) { all.set(match.id,match); changed.set(match.id,match); removed.delete(match.id); }
+          cursor = page.cursor;
+          if (!page.more) break;
+        }
+        await this.repository.mutate(this.identity(), data => {
+          guard();
+          reconcileMatchCache(data,removed,new Set(all.keys()));
+        });
+        await this.reloadData();guard();
+        await this.saveMatchIndex([...all.values()]);guard();
+        const older = this.data.responses['/messenger/match-index']?.older ?? null;
+        await this.cache('/messenger/match-index',{stamp:cursor,older});guard();
+        this.patch({cursors:{...this.state.cursors,myMatches:older}});
+        return [...changed.values()];
+      }
+      const checkpoint = await this.request('GET','/messenger/match-changes');guard();
+      if (!cachedMatchIds(this.data).size) {
+        await this.list('myMatches');guard();
+        await this.cache('/messenger/match-index',{stamp:checkpoint.latest,older:this.state.cursors.myMatches});guard();
+        return this.state.myMatches;
+      }
+      const matches = await this.fullMatchIndex(guard);guard();
+      await this.cache('/messenger/match-index',{stamp:checkpoint.latest,older:null});
+      return matches;
+    }
+    return this.fullMatchIndex(guard);
+  }
+  private async fullMatchIndex(guard: () => void) {
     const candidates = cachedMatchIds(this.data);
     const selectedAtStart = this.state.selectedMatch?.id;
     const ownSelection = this.state.myMatches.some(row => row.id === selectedAtStart) || !!this.data.local[selectedAtStart || ''];
@@ -625,6 +671,7 @@ export class PortalStore {
       this.paginated = Object.keys(snapshot.responses).some(key=>key.startsWith('/v2/'));
       const capabilities = localOnly ? Promise.resolve() : this.api.request('GET','/storage/capabilities').then(result=>{
         this.paginated=result.pagination===true;
+        this.messengerDelta=result.messenger_delta===true;
         this.paginatedCarousels=result.game_carousels===true;
         this.categoryCarousels=result.catalog_carousels===true;
         if (!this.categoryCarousels) this.patch({gameCategories: [], categoryGames: {}});
@@ -674,7 +721,7 @@ export class PortalStore {
       }
       if (this.state.account) {
         jobs.push(this.refreshNotifications(), this.list('savedGames'), this.refreshProfile());
-        if (!startup) jobs.push(this.list('myMatches'));
+        if (!startup && !this.messengerDelta) jobs.push(this.list('myMatches'));
       }
       const results = await Promise.allSettled(jobs); guard();
       await this.claimDailyLogin().catch(() => {}); guard();

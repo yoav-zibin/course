@@ -9,6 +9,8 @@ import {usePortal} from './core';
 import {nativeLaunch} from './nativeLaunch';
 import {Button, Card, Copy, Notice, Row, Title, colors} from './ui/components';
 import {Context, Screen, text} from './ui/context';
+import {Chats} from './ui/Chats';
+import {CallOverlay,type Call} from './ui/CallOverlay';
 import {Catalog, GameDetail, Matches, LocalMatches} from './ui/screens';
 import {CatalogViewport} from './ui/catalog-viewport';
 import {AccountDialog} from './ui/AccountDialog';
@@ -78,6 +80,10 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const fillBoard=fittedBoard&&fillsMatchLandscape(p.selectedMatch?.game_id,width,height);
   const [localOnly]=useState(readLocalUiTest);
   const [screen, setScreen] = useState<Screen>('games');
+  const [chat,setChat]=useState(''),[friend,setFriend]=useState('');
+  const [call,setCall]=useState<(Call & {owner:string})|null>(null);
+  const chatScope=JSON.stringify([p.baseUrl,p.account?.id]);
+  useEffect(()=>{setCall(null);},[chatScope]);
   const [account, setAccount] = useState<boolean|null>(null);
   const [menuDestination,setMenuDestination]=useState<'account'|'inbox'|null>(null);
   const content = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -159,6 +165,9 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     else if(target.kind==='match')await openMatch(target.id);
     else if(target.kind==='game')await openGame(target.id,true);
     else if(target.kind==='rematch')await openMatch(target.id);
+    else if(target.kind==='chat'||target.kind==='friend') {
+      clearInvite();p.actions.clearGame();setChat(target.kind==='chat'?target.id:'');setFriend(target.kind==='friend'?target.id:'');setScreen('chats');
+    }
     else if(target.kind==='screen') {clearInvite();p.actions.clearGame();setScreen(target.id);}
   };
 
@@ -166,6 +175,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     const scope = notificationScope.current, guard = () => {if (scope !== notificationScope.current) throw new AccountScopeChangedError();};
     const target = notificationTarget(raw, p.baseUrl); if (!target) throw new Error(copyText('This notification link is unavailable.'));
     if (target.kind === 'invite') {await openInvite(target.id); guard();}
+    else if(target.kind==='chat'){navigate('chats');setFriend('');setChat(target.id);writeRoute('chat='+target.id);}
     else await openMatch(target.id);
   };
   const notificationDelivery = useNotificationDelivery(p, openNotificationUrl, setNotice, localOnly);
@@ -347,12 +357,12 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const menuDismissed=()=>{const destination=menuDestination;setMenuDestination(null);if(destination==='account')setAccount(true);else if(destination==='inbox')setInbox(true);};
   const navigationProps={
     gamesLabel:t('ui.portal.nav_games','Games'),matchesLabel:t('ui.portal.nav_matches','Matches'),
-    onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),
+    onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),onChats:()=>{setFriend('');setChat('');navigate('chats');},
   };
   const matchLinks=boardVisible&&navWidth>0&&!matchMenuOpen
     ? <View style={{width:navWidth,alignItems:'center'}}><PortalNavigation {...navigationProps} gamesOnly={navWidth===MATCH_NAVIGATION_BUTTON_WIDTH}/></View> : null;
   const header=<PortalHeader width={boardVisible?Math.min(width-80,700):width} insideDialog={boardVisible} locale={p.locale} baseUrl={p.baseUrl} account={p.account} balance={p.profile?.token_balance??p.account?.token_balance??0} unread={p.unreadNotifications} ready={p.ready}
-        {...navigationProps} selected={screen==='games'?'games':'matches'}
+        {...navigationProps} selected={screen==='local'?'matches':screen}
         gameDetails={gameDetails}
         onAccount={()=>openHeaderDialog('account')} onNotifications={()=>openHeaderDialog('inbox')}/>;
   const extras=<>
@@ -375,6 +385,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     {!p.ready || (openingLink && !p.selectedMatch && !p.error && screen==='matches') ? <View style={s.loading}><ActivityIndicator size="large" color={colors.accent}/><Copy muted>{copyText("Loading BuildPlay…")}</Copy></View>
       : MatchStage ? <MatchStage invitePrompt={Boolean(pendingInvite&&invitePreview?.usable)} menuOpen={matchMenuOpen} onCloseMenu={onCloseMatchMenu} menuHeader={header} menuExtras={extras} history={history} onMenuDismissed={menuDismissed}/>
       : screen==='games' ? p.selectedGameId ? <GameDetail /> : <Catalog viewport={catalogViewport} />
+      : screen==='chats' ? <Chats initialRoom={chat} friend={friend} openInvite={openInvite} onCall={v=>setCall({...v,owner:chatScope})}/>
       : screen==='matches' ? <Matches />
       : <LocalMatches />}
   </>;
@@ -402,6 +413,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
         </ScrollView>}
         {matchFocused&&matchLinks}
       </View>
+      {call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{navigate('chats');setFriend('');setChat(call.room);}}/>}
       {!matchMenuOpen&&!account&&!inbox&&<NotificationPrompt/>}
       {account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}
       {inbox!==null&&<NotificationInbox visible={inbox} onClose={()=>setInbox(false)} onOpen={openNotification}/>}

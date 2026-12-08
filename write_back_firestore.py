@@ -98,6 +98,7 @@ class WriteBackFirestore:
             "invite_history", "funnel_events", "funnel_totals", "push_subscriptions",
             "game_popularity", "matchmaking", "cleanup", "users", "recruitment_nodes",
             "experiments", "experiment_assignments", "experiment_events",
+            "messenger_rooms", "messenger_events", "messenger_receipts",
         )
         paths = [f"{namespace}_{kind}" for kind in kinds] + [retired_matches_path]
         # Finish each collection before its first indexed read or accepted

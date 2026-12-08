@@ -1773,6 +1773,7 @@ class GamePlatform:
         self._record_token_movement(into, source.token_balance, reason="account_merged")
         into = replace(
             into,
+            blocked_user_ids=into.blocked_user_ids | source.blocked_user_ids,
             notifications_enabled=into.notifications_enabled and source.notifications_enabled,
             notification_prompt_seen=into.notification_prompt_seen or source.notification_prompt_seen,
             notification_reminder_after_ms=max(into.notification_reminder_after_ms, source.notification_reminder_after_ms),
@@ -3278,13 +3279,17 @@ class GamePlatform:
             self._record_recent_game_for_user(caller_id, saved.game_id, occurred_at=saved.updated_at)
             self._record_previous_opponents(joined_match.active_human_user_ids, joining_user_id=caller_id)
         joiner = self._store.get_user(caller_id)
+        if (getattr(self._store, "scalable", False) and saved.invite_code
+                and 2 <= len(saved.active_human_user_ids) <= 8):
+            from game_platform.messenger import record_joined_match
+            record_joined_match(self, saved, caller_id)
         self._notify_match_event(
             "notify.random_match_started" if random_opponent and auto_start else "notify.player_joined",
             match=saved,
             recipient_ids=[
                 user_id for user_id in saved.human_user_ids if user_id != caller_id
             ],
-            actor_name=joiner.display_name if joiner is not None else "",
+            actor_id=caller_id, actor_name=joiner.display_name if joiner is not None else "",
             tag_suffix="join",
         )
         conversion_funnel.record_event(self._store, "match_joined", at=self._clock(),
@@ -3378,7 +3383,7 @@ class GamePlatform:
                 match = self._save(replace(match, invited_opponent_ids=match.invited_opponent_ids | {player.id}))
                 event = "notify.opponent_invited"
             self._notify_match_event(event, match=match, recipient_ids=[player.id],
-                                     actor_name=owner.display_name, tag_suffix="opponent-invite")
+                                     actor_id=caller_id, actor_name=owner.display_name, tag_suffix="opponent-invite")
             return match
 
     def request_rematch(self, *, caller_id: str, match_id: str) -> Match:
@@ -3467,7 +3472,7 @@ class GamePlatform:
             self._notify_match_event(
                 "notify.rematch_request" if stake else "notify.rematch_started", match=rematch,
                 recipient_ids=[uid for uid in players if uid != caller_id],
-                actor_name=requester.display_name, tag_suffix="rematch",
+                actor_id=caller_id, actor_name=requester.display_name, tag_suffix="rematch",
             )
             return rematch
 
@@ -4053,7 +4058,7 @@ class GamePlatform:
                     user_id
                     for user_id in saved.human_user_ids
                     if user_id != mover_user_id
-                ],
+                ], actor_id=mover_user_id,
                 tag_suffix="over",
             )
         else:
@@ -4071,7 +4076,7 @@ class GamePlatform:
                     and seat.user_id is not None
                     and seat.user_id != mover_user_id
                 ],
-                actor_name=mover.display_name if mover is not None else "",
+                actor_id=mover_user_id, actor_name=mover.display_name if mover is not None else "",
                 tag_suffix="turn",
             )
 
@@ -4664,7 +4669,7 @@ class GamePlatform:
             self._notify_match_event(
                 "notify.match_over",
                 match=saved,
-                recipient_ids=others,
+                recipient_ids=others, actor_id=caller_id,
                 tag_suffix="over",
             )
         elif saved.status == "ongoing":
@@ -4673,7 +4678,7 @@ class GamePlatform:
                 "notify.player_left",
                 match=saved,
                 recipient_ids=others,
-                actor_name=leaver.display_name if leaver is not None else "",
+                actor_id=caller_id, actor_name=leaver.display_name if leaver is not None else "",
                 tag_suffix="left",
             )
 
@@ -5443,6 +5448,7 @@ class GamePlatform:
         *,
         match: Match,
         recipient_ids: Iterable[str],
+        actor_id: str = "",
         actor_name: str = "",
         tag_suffix: str,
         url: str | None = None,
@@ -5460,7 +5466,7 @@ class GamePlatform:
         messages = []
         for user_id in dict.fromkeys(recipient_ids):
             user = self._store.get_user(user_id)
-            if user is None:
+            if user is None or actor_id in user.blocked_user_ids:
                 continue
             locale = i18n.normalize_locale(user.locale) or i18n.DEFAULT_LOCALE
             name = actor_name

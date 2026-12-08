@@ -99,6 +99,7 @@ INTERNAL_COLLECTIONS = ANALYTICS_KINDS | frozenset(
         "account_deletions",
         "account_deletion_fences",
         "match_deletion_fences",
+        "messenger_rooms", "messenger_events", "messenger_receipts",
     }
 )
 COLLECTIONS = frozenset(TYPES) | INTERNAL_COLLECTIONS
@@ -1121,6 +1122,8 @@ class QueryStore:
                         data[index.field] = user_entity_index.new_index()
                     elif index.field in old:
                         data[index.field] = old[index.field]
+            if kind == "matches":
+                self._journal_match(identity, old, data)
             self._update_counts(kind, identity, old, data)
             self.raw_put(ref, data)
 
@@ -1174,6 +1177,7 @@ class QueryStore:
                     if children:
                         tombstone[index.field] = {"children": children}
             if kind == "matches":
+                self._journal_match(identity, previous, None)
                 # The body is erased now; retain only associations needed to
                 # discover and remove its remaining move children later. The
                 # one-time metadata backfill must not be undone by a deletion.
@@ -1338,6 +1342,12 @@ class QueryStore:
                 == (game_id, player_count, elo_floor)):
             return match
         return None
+
+    def _journal_match(self, match_id, previous, current):
+        from game_platform.messenger_feed import append
+        visible = set((current or {}).get("visible_to", []))
+        for user_id in visible | set((previous or {}).get("visible_to", [])):
+            append(self, f"matches/{user_id}", {"id": match_id, "removed": user_id not in visible})
 
     def delete_match(self, match_id):
         with self.atomic():
