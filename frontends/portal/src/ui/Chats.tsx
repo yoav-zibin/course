@@ -3,6 +3,7 @@ import {Linking,Platform,Pressable,StyleSheet,TextInput,View,useWindowDimensions
 import {randomUUID} from 'expo-crypto';
 import {getItem,setItem} from '../platform/storage';
 import {readContacts,type PhoneContact} from '../platform/contact-book';
+import CloudContactButtons from './CloudContactButtons';
 import {shareInvite} from '../platform/share';
 import {Button,Copy,Field,Notice,Row,Title,colors} from './components';
 import {useApp} from './context';
@@ -158,15 +159,23 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
   useEffect(()=>{void loadPeople().catch(()=>{});},[loadPeople]);
   useEffect(()=>{let live=true;if(initialRoom)void api('GET','/messenger/rooms/'+initialRoom).then(r=>{if(live){setRoom(r.room);setCompose(false);}}).catch(()=>{});
     else if(friend&&friend!==me)void open([friend]).catch(()=>{});return()=>{live=false;};},[initialRoom,friend,me,open,api]);
-  const contacts=async()=>{
-    const book=await readContacts(),identifiers=[...new Set(book.flatMap(p=>p.identifiers))];
+  const [importing, setImporting] = useState(false);
+  const activeInbox = useRef(true);
+  useEffect(() => {activeInbox.current = true; return () => {activeInbox.current = false;};}, []);
+  const contacts=async(read: () => Promise<PhoneContact[]>)=>{
+    const book=await read(),identifiers=[...new Set(book.flatMap(p=>p.identifiers))];
     const hits=new Map<string,Person>(),matched=new Set<string>();
     for(let i=0;i<identifiers.length;i+=100){
+      if (!activeInbox.current) return;
       const result=await api('POST','/messenger/contacts',{identifiers:identifiers.slice(i,i+100)});
       for(const person of result){hits.set(person.id,person);matched.add(person.identifier);}
     }
     setInviteLimit(50);setFound([...hits.values()]);setPhones(book.filter(c=>!c.identifiers.some(i=>matched.has(i))));setImported(true);setCompose(true);
   };
+  const importContacts = (read: () => Promise<PhoneContact[]>) => run(async () => {
+    setImporting(true);
+    try {await contacts(read);} finally {setImporting(false);}
+  });
   const select=(id:string)=>{const selected=new Set(ids.split(',').map(i=>i.trim()).filter(Boolean));if(selected.has(id))selected.delete(id);else selected.add(id);setIds([...selected].join(', '));};
   const peopleList=[...new Map([...found,...people].map(person=>[person.id,person])).values()];
   const invitations=phones.filter(contact=>contact.name.toLowerCase().includes(search.toLowerCase()));
@@ -183,7 +192,9 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
     {(wide||!room||compose)&&<View style={[s.panel,wide&&{width:330,flexGrow:0}]}>
       <Title>Chats</Title>
       <Row><Button compact onPress={()=>{setCompose(!compose);setRoom(null);}}>{compose?'Inbox':'New chat'}</Button>
-        {Platform.OS!=='web'&&<Button compact secondary onPress={()=>run(contacts)}>Import contacts</Button>}
+        {Platform.OS==='web'
+          ? <CloudContactButtons googleId={p.authConfig?.google_client_id} outlookId={p.authConfig?.outlook_contacts_client_id} onImport={importContacts} busy={importing}/>
+          : <Button compact secondary onPress={()=>importContacts(readContacts)}>Import contacts</Button>}
         <Button compact secondary onPress={()=>run(()=>shareInvite(invite))}>Invite friends</Button></Row>
       {compose?<><Field label="Player IDs" hint="Enter another player's ID. Separate IDs with commas for a group." value={ids} autoCapitalize="none" onChangeText={setIds}/>
         <Copy small muted selectable>Your player ID · {me}</Copy>

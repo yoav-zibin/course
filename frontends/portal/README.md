@@ -206,3 +206,17 @@ fun.buildplay` and `adb shell pm get-app-links fun.buildplay` (use
 `fun.buildplay.debug` for the rolling APK). For iOS, tap an invite from Messages
 or Notes after installing the new TestFlight build. The web fallback remains
 available when an app is not installed.
+
+### Web contact import
+
+Chats uses the existing Google web client ID. Enable the People API in the
+same Google Cloud project and include `https://www.googleapis.com/auth/contacts.readonly`
+in Google Auth Platform's data access settings for verification. The portal
+requests it when the user chooses **Import Google contacts**.
+
+For **Import Outlook contacts**, register a Microsoft Entra single-page
+application supporting work, school and personal Microsoft accounts. Register
+`https://buildplay.fun/static/outlook-contacts.html` as its SPA redirect URI
+and grant delegated Microsoft Graph `Contacts.Read` access. Set
+`auth.outlook_contacts_client_id` in the server configuration to its public
+application (client) ID. The button imports the default Outlook Contacts folder.
