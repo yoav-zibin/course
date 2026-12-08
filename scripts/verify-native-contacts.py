@@ -31,7 +31,7 @@ created = False
 try:
     tap("Continue to chats")
     tap("Guest", dialog=True)
-    device.tap_node(device.wait("Your name", editable=True, scroll=True, dialog=True))
+    device.tap_node(device.wait(("Display name", "Your name"), editable=True, scroll=True, dialog=True))
     shell("input", "text", "ContactsVerification")
     shell("input", "keyevent", "KEYCODE_BACK")
     tap("Continue as guest", dialog=True)
