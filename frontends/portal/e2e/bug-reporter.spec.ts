@@ -1,5 +1,5 @@
+import {selectDrawerItem,checkDrawer,createUser,E2E_ADMIN_HEADERS,loginAs,uniqueName} from './helpers';
 import {test,expect} from '@playwright/test';
-import {createUser,E2E_ADMIN_HEADERS,loginAs,uniqueName} from './helpers';
 import {verifiedSignInFixtures,logoutAndSignIn} from './auth-fixtures';
 
 test.beforeEach(async({baseURL})=>{if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Bug reporter tests require a disposable loopback server.');});
@@ -54,7 +54,7 @@ test('Portal unexpected errors silently upload automatic diagnostics with the ac
     return route.fulfill({status:503,json:{detail:'Intentional unavailable-report fixture'}});
   });
   await page.goto('/portal');
-  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(user.display_name);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(user.display_name));
   await expect(page.getByTestId('bug-report-button')).toHaveCount(1);
   await expect(page.locator('#site-bug-button')).toHaveCount(0);
   await page.evaluate(()=>{
@@ -85,7 +85,7 @@ test('switching accounts keeps an earlier private report and diagnostics out of 
     localStorage.setItem('game-platform.current-account.v1',accounts[0].id);
   },[alice,bob]);
   await page.goto('/portal');
-  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(alice.display_name);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(alice.display_name));
   await page.evaluate(()=>console.error('private-account-alice-diagnostic-marker'));
   const bug=page.getByRole('button',{name:label,exact:true});
   const input=page.getByRole('textbox',{name:'Bug or feature request'});
@@ -93,7 +93,7 @@ test('switching accounts keeps an earlier private report and diagnostics out of 
   const earlierScreenshot=await page.getByRole('img',{name:'Screenshot captured before opening this report'}).getAttribute('src');
   await page.getByRole('button',{name:'Close dialog',exact:true}).click();
   await logoutAndSignIn(page,bob);
-  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(bob.display_name);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(bob.display_name));
   await bug.click();await expect(input).toHaveValue('');
   expect(await page.getByRole('img',{name:'Screenshot captured before opening this report'}).getAttribute('src')).not.toBe(earlierScreenshot);
   await input.fill('Bob has a different report for his own session.');
@@ -107,7 +107,7 @@ test('switching accounts keeps an earlier private report and diagnostics out of 
   await expect(page.getByText('Thanks! Your report was sent.')).toBeVisible();
   await page.getByRole('button',{name:'Close',exact:true}).click();
   await logoutAndSignIn(page,alice);
-  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(alice.display_name);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(alice.display_name));
   await bug.click();await expect(input).toHaveValue('Alice private match report must stay with Alice.');
 });
 
@@ -120,7 +120,7 @@ test('an account change cancels a screenshot captured for the previous account',
     localStorage.setItem('game-platform.current-account.v1',accounts[0].id);
   },[alice,bob]);
   await page.goto('/portal');
-  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(alice.display_name);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(alice.display_name));
   await page.evaluate(()=>{
     const decode=HTMLImageElement.prototype.decode;
     HTMLImageElement.prototype.decode=function(){
@@ -133,7 +133,7 @@ test('an account change cancels a screenshot captured for the previous account',
   await page.getByRole('button',{name:label,exact:true}).click();
   await expect.poll(()=>page.evaluate(()=>typeof(window as any).__releasePrivateCapture)).toBe('function');
   await logoutAndSignIn(page,bob);
-  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(bob.display_name);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(bob.display_name));
   await page.evaluate(()=>(window as any).__releasePrivateCapture());
   await expect(page.getByRole('textbox',{name:'Bug or feature request'})).toHaveCount(0);
 });
@@ -147,7 +147,7 @@ test('a rejected capture from a previous account cannot enter the next report di
     localStorage.setItem('game-platform.current-account.v1',accounts[0].id);
   },[alice,bob]);
   await page.goto('/portal');
-  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(alice.display_name);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(alice.display_name));
   await page.evaluate(()=>{
     const decode=HTMLImageElement.prototype.decode;let hold=true;
     HTMLImageElement.prototype.decode=function(){
@@ -162,7 +162,7 @@ test('a rejected capture from a previous account cannot enter the next report di
   const bug=page.getByRole('button',{name:label,exact:true});await bug.click();
   await expect.poll(()=>page.evaluate(()=>typeof(window as any).__rejectPrivateCapture)).toBe('function');
   await logoutAndSignIn(page,bob);
-  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(bob.display_name);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(bob.display_name));
   await page.evaluate(()=>(window as any).__rejectPrivateCapture());
   await bug.click();
   await page.getByRole('textbox',{name:'Bug or feature request'}).fill('Bob report must exclude the old capture failure.');
@@ -199,7 +199,7 @@ test('a late report success preserves a newer reopened draft',async({page})=>{
 
 test('fast draft edits retain their input and survive closing above the account modal without sending',async({page})=>{
   let sent=0;page.on('request',request=>{if(request.method()==='POST'&&new URL(request.url()).pathname==='/bug-reports')sent++;});
-  await page.goto('/portal');await page.getByTestId('header-account').click();
+  await page.goto('/portal');await selectDrawerItem(page,'account');
   await page.getByRole('button',{name:label,exact:true}).click();
   const input=page.getByRole('textbox',{name:'Bug or feature request'}),draft='Local smoke draft with quick edits and no lost characters.';
   await expect(input).toBeVisible();await input.click();
@@ -215,17 +215,17 @@ test('fast draft edits retain their input and survive closing above the account 
 });
 
 test('captures before opening, sends real screenshot with recent diagnostics, and remains above modal and the board-only match',async({page,request})=>{
-  await page.goto('/portal');await page.getByTestId('header-account').click();
+  await page.goto('/portal');await selectDrawerItem(page,'account');
   const bug=page.getByRole('button',{name:label,exact:true});await expect(bug).toBeVisible();
   // A shared account modal must never cover or disable the always-visible icon.
   await expect.poll(()=>bug.evaluate(node=>{const r=node.getBoundingClientRect();return node.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);
   await page.getByRole('button',{name:'Close dialog',exact:true}).click();
   const owner=await request.post('/users',{data:{display_name:'Report owner'}});expect(owner.ok(),await owner.text()).toBeTruthy();const account=await owner.json();await page.addInitScript(account=>{if(window!==window.top)return;localStorage.setItem('game-platform.accounts.v1',JSON.stringify([account]));localStorage.setItem('game-platform.current-account.v1',account.id);},account);
   // A hash-only navigation keeps the running app, so reload to adopt this fixture.
-  await page.goto('/portal#local');await page.reload();await expect(page.getByTestId('header-account')).toHaveAccessibleName('Account menu');
-  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(account.display_name);
+  await page.goto('/portal#local');await page.reload();await checkDrawer(page,()=>expect(page.getByTestId('header-account')).toHaveAccessibleName('Account menu'));
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(account.display_name));
   await page.getByRole('button',{name:'Pass and play',exact:true}).click();
-  await expect(page.getByTestId('game-stage')).toBeVisible();await expect(page.getByTestId('portal-header')).toHaveCount(0);await expect(bug).toBeVisible();
+  await expect(page.getByTestId('game-stage')).toBeVisible();await expect(page.getByTestId('drawer-items')).toHaveCount(0);await expect(bug).toBeVisible();
   const menu=page.getByTestId('match-menu-button');await menu.click();await expect(page.getByText('Saved in the cloud',{exact:true})).toBeVisible();await menu.click();
   await page.evaluate(()=>{const pane=document.createElement('div');pane.id='scroll-screenshot-proof';pane.style.cssText='position:fixed;left:60px;top:100px;width:100px;height:80px;overflow:auto;z-index:2147483646';pane.innerHTML='<div style="height:1000px;background:black"></div><div style="height:80px;background:rgb(255,0,255)"></div>';document.body.appendChild(pane);pane.scrollTop=1000;});
   await page.evaluate(()=>console.error('Visible diagnostic marker password=do-not-copy'));
@@ -251,7 +251,7 @@ test('captures before opening, sends real screenshot with recent diagnostics, an
 test('bug icon works above a browser modal and fullscreen without Array.at',async({page,isMobile})=>{
   await page.addInitScript(()=>{Reflect.deleteProperty(Array.prototype,'at');});
   await page.goto('/portal');
-  await expect(page.getByTestId('portal-header')).toBeVisible();
+  await expect(page.getByTestId('match-menu-button')).toBeVisible();
   const bug=page.getByRole('button',{name:label,exact:true});await expect(bug).toBeVisible();
   await page.evaluate(()=>{const dialog=document.createElement('dialog');dialog.id='blocking-dialog';dialog.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;background:black;';dialog.textContent='Blocking native browser dialog';document.body.appendChild(dialog);dialog.showModal();});
   await expect.poll(()=>bug.evaluate(node=>{const r=node.getBoundingClientRect();return node.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);

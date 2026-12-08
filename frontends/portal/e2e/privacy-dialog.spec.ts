@@ -1,7 +1,7 @@
+import {selectDrawerItem,createUser,loginAs,uniqueName} from './helpers';
 import {test,expect} from '@playwright/test';
 import copy from '../src/platform/ui-copy.json';
 import policy from '../src/platform/privacy-policy.json';
-import {createUser,loginAs,uniqueName} from './helpers';
 const retention=policy.blocks.find(block=>block.text.startsWith('Your account data is kept'))!.text;
 const updated=policy.blocks.find(block=>block.text.startsWith('Last updated:'))!.text;
 
@@ -16,7 +16,7 @@ test('Privacy opens from the bottom of the profile and preserves the profile dra
   await expect(page.getByRole('button',{name:'Privacy',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Preferences',exact:true})).toHaveCount(0);
   const before=page.url(),pages=context.pages().length;
-  await page.getByRole('button',{name:'Account menu',exact:true}).click();
+  await selectDrawerItem(page,'account');
   await page.getByRole('button',{name:'Edit profile',exact:true}).click();
   await page.getByRole('textbox',{name:'Display name',exact:true}).fill('Unsubmitted privacy profile draft');
   await page.getByRole('button',{name:'Privacy',exact:true}).click();
@@ -52,7 +52,7 @@ test('Privacy opens from the bottom of the profile and preserves the profile dra
 test('anonymous visitors can read Privacy offline from the translated account dialog',async({page,context})=>{
   await page.goto('/portal');
   await expect(page.getByRole('button',{name:'Privacy',exact:true})).toHaveCount(0);
-  await page.getByRole('button',{name:'Log in',exact:true}).first().click();
+  await selectDrawerItem(page,'account');
   await page.getByRole('button').filter({hasText:'Français'}).last().click();
   await expect(page.locator('html')).toHaveAttribute('lang','fr');
   await context.setOffline(true);

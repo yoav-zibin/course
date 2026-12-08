@@ -1,8 +1,7 @@
-import {currentMatchId} from './helpers';
+import {selectDrawerItem,checkDrawer,currentMatchId,ensureMatchMenuOpen,ensureMatchMenuClosed,createGame,createUser,loginAs,E2E_ADMIN_HEADERS,uniqueName} from './helpers';
 import {test,expect,Page,APIRequestContext} from '@playwright/test';
 import {readFileSync} from 'node:fs';
 import path from 'node:path';
-import {ensureMatchMenuOpen,ensureMatchMenuClosed,createGame,createUser,loginAs,E2E_ADMIN_HEADERS,uniqueName} from './helpers';
 import sharedCopy from '../src/platform/ui-copy.json';
 
 test.use({serviceWorkers:'allow'});
@@ -68,7 +67,7 @@ test('host controls and the offline starter game retain all eight languages with
   const board=await page.getByTestId('game-stage').locator('svg').first().elementHandle();
   for(const locale of ['es','fr','de','pt','zh','hi','ar','en']){
     await ensureMatchMenuOpen(page);
-    await page.getByRole('button',{name:copy('Account menu',current),exact:true}).click();
+    await selectDrawerItem(page,'account');
     const entry=locales.find((item:any)=>item.code===locale),endonym=entry.native_name||entry.name||locale;
     const language=page.getByRole('button').filter({hasText:endonym});await language.last().click();
     await expect(page.locator('html')).toHaveAttribute('lang',locale);await expect(page.locator('html')).toHaveAttribute('dir',locale==='ar'?'rtl':'ltr');
@@ -295,11 +294,11 @@ test('full localized instructions remain available between public turns, at game
   await detailRules.click();
   await expect(page.getByTestId('game-instructions')).toHaveCount(0);
   await detailRules.click();
-  await page.getByTestId('header-account').click();await page.getByRole('button').filter({hasText:'العربية'}).last().click();
+  await selectDrawerItem(page,'account');await page.getByRole('button').filter({hasText:'العربية'}).last().click();
   await expect(page.locator('html')).toHaveAttribute('lang','ar');await page.getByRole('button',{name:sharedCopy['Close dialog'].ar,exact:true}).click();
   await expect(page.getByTestId('game-instructions')).toContainText(created.translations.ar.game_logic_rules);
   await expect(page.getByTestId('game-instructions')).toContainText(created.translations.ar.game_ui_rules);
-  await page.getByTestId('header-account').click();await page.getByRole('button').filter({hasText:'English'}).last().click();
+  await selectDrawerItem(page,'account');await page.getByRole('button').filter({hasText:'English'}).last().click();
   await expect(page.locator('html')).toHaveAttribute('lang','en');await page.getByRole('button',{name:'Close dialog',exact:true}).click();
   await expect(page.getByTestId('game-instructions')).toContainText(created.game_logic_rules);
   await expect(page.getByTestId('game-instructions')).not.toContainText(created.translations.ar.game_logic_rules);
@@ -339,7 +338,7 @@ test('a delayed browser Back response cannot replace newer Matches navigation',a
   const held=new Promise<void>(resolve=>{release=resolve;}),requested=new Promise<void>(resolve=>{started=resolve;});
   await page.context().route(`**/games/${created.id}`,async route=>{started();await held;await route.continue();});
   await page.goBack();await requested;
-  await page.getByRole('button',{name:'Matches',exact:true}).click();await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
+  await selectDrawerItem(page,'matches');await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
   const response=page.waitForResponse(response=>new URL(response.url()).pathname===`/games/${created.id}`);
   release();await (await response).finished();
   await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
@@ -358,7 +357,7 @@ test('campaign arrival persists before login and attributes the guest signup',as
     await expect.poll(()=>page.evaluate(()=>localStorage.getItem('game-platform.experiment-campaign.v1'))).toBe(key);
     // Drop the query before logging in: attribution must survive navigation.
     await page.goto('/portal');
-    await page.getByRole('button',{name:'Log in',exact:true}).first().click();
+    await selectDrawerItem(page,'account');
     const guestName=uniqueName('Campaign guest');
     await page.getByRole('textbox',{name:/Your name|Display name/}).fill(guestName);
     const signupRequest=page.waitForRequest(request=>request.method()==='POST'&&new URL(request.url()).pathname==='/users');
@@ -366,9 +365,9 @@ test('campaign arrival persists before login and attributes the guest signup',as
     const signup=await signupRequest;
     expect(signup.headers()['x-campaign-code']).toBe(key);
     expect(signup.headers()['authorization']).toBeUndefined();
-    await expect(page.getByRole('button',{name:'Account menu'})).toHaveAccessibleDescription(guestName);
+    await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu'})).toHaveAccessibleDescription(guestName));
     await page.reload();
-    await expect(page.getByRole('button',{name:'Account menu'})).toHaveAccessibleDescription(guestName);
+    await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu'})).toHaveAccessibleDescription(guestName));
     expect(await page.evaluate(()=>localStorage.getItem('game-platform.experiment-campaign.v1'))).toBe(key);
     const stats=await request.get('/admin/experiments',{headers:E2E_ADMIN_HEADERS});
     expect(stats.ok()).toBeTruthy();
@@ -384,12 +383,12 @@ for(const savedLayout of ['hamburger','left'])test(`navigation stays directly ac
   await page.goto('/portal');
   await expect(page.getByRole('button',{name:'Navigation menu',exact:true})).toHaveCount(0);
   await expect(page.getByText('☰',{exact:true})).toHaveCount(0);
-  for(const name of ['Games','Matches'])await expect(page.getByRole('button',{name,exact:true})).toHaveCount(1);
+  await checkDrawer(page,async()=>{for(const name of ['Games','Matches'])await expect(page.getByRole('button',{name,exact:true})).toHaveCount(1);});
   await expect(page.getByRole('button',{name:'On this device',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Invites',exact:true})).toHaveCount(0);
-  await page.getByRole('button',{name:'Matches',exact:true}).click();
+  await selectDrawerItem(page,'matches');
   await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Log in',exact:true}).first().click();
+  await selectDrawerItem(page,'account');
   await expect(page.getByRole('button',{name:'Close dialog',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Close dialog',exact:true}).click();
   await expect(page.getByRole('button',{name:'Preferences',exact:true})).toHaveCount(0);
@@ -398,9 +397,9 @@ for(const savedLayout of ['hamburger','left'])test(`navigation stays directly ac
   await expect(page.getByRole('button',{name:'Navigation layout: Top navigation',exact:true})).toHaveCount(0);
   for(const width of [1200,900,390]){
     await page.setViewportSize({width,height:850});
-    await page.getByRole('button',{name:'Matches',exact:true}).click();
+    await selectDrawerItem(page,'matches');
     await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
-    await page.getByRole('button',{name:'Matches',exact:true}).click();
+    await selectDrawerItem(page,'matches');
     await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
     await expect(page.getByRole('button',{name:'Navigation menu',exact:true})).toHaveCount(0);
     expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
@@ -446,7 +445,7 @@ test('a full legacy browser cache is evicted automatically while durable saves a
   expect(preserved.legacy.unknownRecovery).toEqual({keep:true});
   expect(preserved.saved.responses['/games/preserved/versions/7']).toBeUndefined();
   expect(preserved.credentials).toBe('[]');expect(preserved.selection).toBe('visitor');expect(preserved.other).toBe('protected other account bytes');
-  const owner=await createUser(request,'Player 1');await loginAs(page,owner);await page.reload();await expect(page.getByTestId('header-account')).toHaveAccessibleName('Account menu');await expect(page.getByRole('heading',{name:created.name,exact:true})).toBeVisible();
+  const owner=await createUser(request,'Player 1');await loginAs(page,owner);await page.reload();await checkDrawer(page,()=>expect(page.getByTestId('header-account')).toHaveAccessibleName('Account menu'));await expect(page.getByRole('heading',{name:created.name,exact:true})).toBeVisible();
   await page.evaluate(async()=>{if('serviceWorker'in navigator)await navigator.serviceWorker.ready;});await context.setOffline(true);
   await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();
   await page.getByRole('button',{name:'Cell 1',exact:true}).click();
@@ -458,18 +457,18 @@ test('a full legacy browser cache is evicted automatically while durable saves a
 
 test('guest identity survives reload, shared navigation stays responsive, and bug reporting works',async({page})=>{
   const errors:string[]=[];page.on('pageerror',error=>errors.push(error.message));
-  await page.goto('/portal');await page.getByRole('button',{name:'Log in',exact:true}).first().click();
+  await page.goto('/portal');await selectDrawerItem(page,'account');
   await page.getByRole('textbox',{name:/Your name|Display name/}).fill('Shared guest');
   await page.getByRole('button',{name:/Continue as guest/}).click();
-  await expect(page.getByRole('button',{name:'Account menu'})).toHaveAccessibleDescription('Shared guest');
-  await page.reload();await expect(page.getByRole('button',{name:'Account menu'})).toHaveAccessibleDescription('Shared guest');
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu'})).toHaveAccessibleDescription('Shared guest'));
+  await page.reload();await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu'})).toHaveAccessibleDescription('Shared guest'));
   await page.getByRole('button',{name:'Report a bug or request a feature',exact:true}).click();
   await page.getByRole('textbox',{name:'Bug or feature request'}).fill('The shared portal feedback acceptance check.');
   await page.getByRole('button',{name:'Send report',exact:true}).click();await expect(page.getByText('Thanks! Your report was sent.')).toBeVisible();
   await page.getByRole('button',{name:'Close',exact:true}).click();
-  await page.getByRole('button',{name:'Matches',exact:true}).click();
+  await selectDrawerItem(page,'matches');
   await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
-  await page.getByRole('button',{name:'Account menu',exact:true}).click();
+  await selectDrawerItem(page,'account');
   await expect(page.getByRole('button',{name:'Privacy',exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Close dialog',exact:true}).click();
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBeTruthy();
@@ -482,7 +481,7 @@ test('bundled public-state game is playable offline without handoffs, persists, 
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   // Account preferences stay reachable through the match menu.
   await ensureMatchMenuOpen(page);
-  await page.getByRole('button',{name:'Account menu',exact:true}).click();await expect(page.getByRole('button',{name:/Language:.*English/})).toBeVisible();await page.getByRole('button',{name:'Close dialog'}).click();await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+  await selectDrawerItem(page,'account');await expect(page.getByRole('button',{name:/Language:.*English/})).toBeVisible();await page.getByRole('button',{name:'Close dialog'}).click();await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   // Install/cache the universal shell before taking the device offline.
   await page.evaluate(async()=>{if('serviceWorker'in navigator)await navigator.serviceWorker.ready;});
   await context.setOffline(true);
@@ -512,7 +511,7 @@ test('a genuinely finished local draw stays translated offline in detail and mat
   await expect(page.getByTestId('match-outcome')).toHaveText('Draw');
   // Spanish has never been downloaded in this fresh browser context.
   await context.setOffline(true);
-  await page.getByRole('button',{name:'Account menu',exact:true}).click();
+  await selectDrawerItem(page,'account');
   await page.getByRole('button',{name:/Language:.*Español/}).click();
   await expect(page.locator('html')).toHaveAttribute('lang','es');
   await page.getByRole('button',{name:'Cerrar diálogo',exact:true}).click();

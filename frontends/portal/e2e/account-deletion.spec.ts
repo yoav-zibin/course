@@ -1,6 +1,6 @@
+import {selectDrawerItem,createUser,loginAs,uniqueName} from './helpers';
 import {verifiedSignInFixtures,logoutAndSignIn} from './auth-fixtures';
 import {test,expect,type APIRequestContext,type Page} from '@playwright/test';
-import {createUser,loginAs,uniqueName} from './helpers';
 import copy from '../src/platform/ui-copy.json';
 
 test.beforeEach(async({baseURL})=>{
@@ -8,7 +8,7 @@ test.beforeEach(async({baseURL})=>{
 });
 const headers=(user:any)=>({'X-User-Id':user.id,'X-User-Password':user.password});
 async function profile(request:APIRequestContext,user:any){const response=await request.get(`/users/${user.id}`,{headers:headers(user)});expect(response.ok()).toBeTruthy();return response.json();}
-async function openAccount(page:Page){await page.getByRole('button',{name:'Account menu',exact:true}).click();return page.getByRole('dialog');}
+async function openAccount(page:Page){await selectDrawerItem(page,'account');return page.getByRole('dialog');}
 const deletionResponse=(page:Page,method:string)=>page.waitForResponse(response=>response.request().method()===method&&new URL(response.url()).pathname==='/users/me/deletion-request');
 
 test('public deletion instructions explain login, profile, confirmation and the undo window',async({page})=>{

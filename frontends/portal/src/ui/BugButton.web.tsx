@@ -8,12 +8,12 @@ import {FocusGlyph} from './FocusGlyph';
 import {HistoryGlyph,historyButtons} from './HistoryGlyph';
 import {copyText} from '../platform/i18n';
 import {bugButtonLabel,focusButtonLabel,openBugReport,toggleFocusFromButton,type BugButtonProps} from './bugControl';
-import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,isBugDrag,matchControlsSize,matchDockButtonWidth,matchDockSize,normalizedBugPoint,resolveBugPoint,setBugPosition,useBugPosition,type BugPoint} from './bugPosition';
+import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,isBugDrag,MATCH_DOCK_HEIGHT,matchControlsSize,matchDockButtonWidth,matchDockSize,normalizedBugPoint,resolveBugPoint,setBugPosition,useBugPosition,type BugPoint} from './bugPosition';
 import {recordDiagnosticEvent} from '../core/diagnostics';
 import {createDragFrames} from '../core/dragFrames';
 /** A manual popover participates in the browser top layer. A z-index alone
  * cannot rise above fullscreen content or a modal dialog. */
-export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
+export function BugButton({onMenuPress,menuLabel,onBack,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
   const [host,setHost]=useState<HTMLDivElement|null>(null);
   const [modalOpen,setModalOpen]=useState(false);
   const [reportOpen,setReportOpen]=useState(false);
@@ -23,8 +23,9 @@ export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=fal
   const [screen,setScreen]=useState(viewport);
   const grouped=Boolean(onToggleFocus),docked=grouped&&!focused;
   const compact=matchControlsSize(screen.width,insets);
-  const size=docked?matchDockSize(screen.width,insets):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
+  const size=docked?matchDockSize(screen.width,insets,Boolean(history)):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
   const {width:controlWidth,height:controlHeight}=size;
+  const split=docked&&size.height>MATCH_DOCK_HEIGHT;
   const bounds=bugBounds(screen.width,screen.height,insets,screen,size);
   const defaultHeaderPoint={x:bounds.left,y:Math.min(bounds.bottom,bounds.top+14)};
   const point=alignHeader&&!grouped&&!saved?defaultHeaderPoint:resolveBugPoint(docked?null:saved,bounds);
@@ -37,7 +38,8 @@ export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=fal
     if(control.current)control.current.style.transform=`translate3d(${value.x}px,${value.y}px,0)`;
   }
   function placeControl(value:BugPoint){
-    const bounds=current.current.bounds,placed=clampBugPoint(value,bounds);
+    const split=docked&&size.height>MATCH_DOCK_HEIGHT;
+  const bounds=current.current.bounds,placed=clampBugPoint(value,bounds);
     moveControl(placed);
     setBugPosition(normalizedBugPoint(placed,bounds));
     return placed;
@@ -120,16 +122,17 @@ export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=fal
     onClick:(event:React.MouseEvent<HTMLButtonElement>)=>{if(disabled||suppressClick.current&&event.detail!==0){suppressClick.current=false;event.preventDefault();event.stopPropagation();return;}activate();},
   });
   const slotWidth=matchDockButtonWidth(controlWidth,buttons.length+2+Number(Boolean(onMenuPress))+Number(Boolean(onBack)));
-  const buttonStyle:React.CSSProperties={flex:docked?'0 0 auto':1,width:docked?slotWidth:undefined,minWidth:0,height:'100%',padding:0,display:'flex',alignItems:'center',justifyContent:'center',background:'var(--press-background, transparent)',border:0,borderRadius:7,cursor:'grab',touchAction:'none',userSelect:'none'};
+  const buttonStyle:React.CSSProperties={flex:docked?'0 0 auto':1,width:docked?(split?44:slotWidth):undefined,minWidth:0,height:docked?44:'100%',padding:0,display:'flex',alignItems:'center',justifyContent:'center',background:'var(--press-background, transparent)',border:0,borderRadius:7,cursor:'grab',touchAction:'none',userSelect:'none'};
   return host&&!reportOpen?createPortal(<div ref={control} data-testid={grouped?'match-floating-controls':undefined} data-match-controls={docked?'docked':grouped?'focused':undefined} dir="ltr"
     style={{position:'absolute',top:0,left:0,width:controlWidth,height:controlHeight,boxSizing:'border-box',display:'flex',background:'#171c2a',border:'1px solid #3b4760',borderRadius:8,pointerEvents:'auto',zIndex:2147483647}}>
+    {docked&&onMenuPress&&<button type="button" data-testid="match-menu-button" aria-label={(menuLabel??copyText('Match menu'))} title={(menuLabel??copyText('Match menu'))} aria-expanded={menuExpanded} {...pointerHandlers(onMenuPress)} style={buttonStyle}><MenuGlyph/></button>}
     <button type="button" data-testid="bug-report-button" aria-label={bugButtonLabel()} title={bugButtonLabel()} {...pointerHandlers(openBugReport)} style={buttonStyle}><BugGlyph/></button>
     {onToggleFocus&&<button type="button" data-testid="match-focus-button" aria-label={focusButtonLabel(focused)} title={focusButtonLabel(focused)} {...pointerHandlers(()=>toggleFocusFromButton(focused,onToggleFocus))} style={buttonStyle}><FocusGlyph focused={focused}/></button>}
-    {docked&&onMenuPress&&<button type="button" data-testid="match-menu-button" aria-label={copyText('Match menu')} title={copyText('Match menu')} aria-expanded={menuExpanded} {...pointerHandlers(onMenuPress)} style={buttonStyle}><MenuGlyph/></button>}
     {docked&&onBack&&<button type="button" data-testid="match-back-button" aria-label={copyText('Back to matches')} title={copyText('Back to matches')} disabled={modalOpen} {...pointerHandlers(onBack,modalOpen)} style={buttonStyle}><span aria-hidden="true" style={{fontSize:22,color:'#d7e0ed'}}>‹</span></button>}
-    {buttons.map(control=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} aria-busy={control.busy} disabled={control.disabled}
-      {...pointerHandlers(()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();},control.disabled)} style={{...buttonStyle,opacity:control.disabled?.35:1,cursor:control.disabled?'default':'grab'}}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</button>)}
-    {docked&&(matchStatus||matchClock)&&<div style={{flex:1,alignSelf:'center',minWidth:0,marginInline:6,textAlign:'right'}}>
+    {buttons.map((control,index)=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} aria-busy={control.busy} disabled={control.disabled}
+      {...pointerHandlers(()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();},control.disabled)} style={{...buttonStyle,...(split?{position:'absolute' as const,top:45,left:index*44}:{}),opacity:control.disabled?.35:1,cursor:control.disabled?'default':'grab'}}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</button>)}
+    {docked&&!history&&<strong style={{marginInline:12,alignSelf:'center',color:'#eef0f5'}}>BuildPlay</strong>}
+    {docked&&(matchStatus||matchClock)&&<div style={{flex:1,alignSelf:split?'flex-start':'center',marginTop:split?6:0,minWidth:0,marginInline:6,textAlign:'right'}}>
       {matchStatus&&<span data-testid="history-status" aria-live="polite" title={matchStatus} dir="auto" style={{fontSize:13,lineHeight:'16px',color:'#d7e0ed',display:'-webkit-box',WebkitLineClamp:matchClock?1:2,WebkitBoxOrient:'vertical',overflow:'hidden',overflowWrap:'anywhere'}}>{matchStatus}</span>}
       {matchClock}
     </div>}

@@ -17,7 +17,7 @@ const translated=(source:string,locale:string)=>locale==='en'?source:(copy as Re
 test.beforeEach(async({baseURL})=>{if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Header checks require a disposable loopback server.');});
 
 async function closeTopDialog(page:Page,label='Close dialog'){await page.getByRole('dialog').last().getByRole('button',{name:label,exact:true}).click();}
-async function openMatchMenu(page:Page){const menu=page.getByTestId('match-menu-button');if(await menu.getAttribute('aria-expanded')!=='true')await menu.click();await expect(page.getByTestId('portal-header')).toBeVisible();}
+async function openMatchMenu(page:Page){const menu=page.getByTestId('match-menu-button');if(await menu.getAttribute('aria-expanded')!=='true')await menu.click();await expect(page.getByTestId('drawer-items')).toBeVisible();}
 
 async function menuControlsFit(page:Page){
   await expect(page.getByRole('dialog')).toBeVisible();
@@ -66,9 +66,9 @@ for(const locale of ['en','ar'])test(`menu header keeps controls readable with l
     await expect(page.getByTestId('header-token-balance')).toHaveAttribute('aria-label',`${exact} ${translated('tokens',locale)}`);
     for(const width of [320,390,799,800,1024,1279,1280,1440]){
       await page.setViewportSize({width,height:844});
-      await expect(page.getByTestId('portal-header')).toBeVisible();
+      await expect(page.getByTestId('drawer-items')).toBeVisible();
       const boxes=await menuControlsFit(page);
-      if(locale==='ar')expect(boxes[0].x).toBeGreaterThan(boxes[1].x);
+      expect(boxes[0].y).toBeLessThan(boxes[1].y);
       if(width===320&&balance===hugeBalance)await page.screenshot({path:info.outputPath(`compact-header-${locale}.png`)});
     }
   }
@@ -106,46 +106,29 @@ test('header icons open inbox, account and the bug form from the match menu with
   await expect(page.getByTestId('history-play')).toBeEnabled();
   await openMatchMenu(page);
   const menu=page.getByTestId('match-menu-button');await menu.focus();await page.keyboard.press('Space');
-  await expect(page.getByTestId('portal-header')).toHaveCount(0);
+  await expect(page.getByTestId('drawer-items')).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Report a bug or request a feature',exact:true})).toBeVisible();
   await menu.click();await expect(account).toBeVisible();
-  await page.getByRole('button',{name:'Games',exact:true}).click();await expect(menu).toHaveCount(0);
+  await page.getByRole('button',{name:'Games',exact:true}).click();await expect(menu).toHaveAttribute('aria-expanded','false');
   await page.screenshot({path:info.outputPath('header-avatar-actions.png')});
 });
 
-test('game details offer a back control beside the Games and Matches tabs',async({page,request})=>{
-  const name=uniqueName('Compact navigation game'),id=await createGame(request,name);
-  await loginAs(page,await createUser(request,uniqueName('Game navigation player')));
+test('game details and browsing share the left drawer and compact full-screen controls',async({page,request})=>{
+  const name=uniqueName('Navigation game'),id=await createGame(request,name);
+  await loginAs(page,await createUser(request,uniqueName('Navigation player')));
   for(const width of [320,390,1440]){
     await page.setViewportSize({width,height:844});await page.goto(`/portal#game=${id}`);
     await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
-    const header=page.getByTestId('portal-header');
-    await expect(header.getByRole('button',{name:'Games',exact:true})).toHaveCount(1);
-    await expect(header.getByRole('button',{name:'Matches',exact:true})).toHaveCount(1);
-    const back=header.getByRole('button',{name:'Back to games',exact:true});
-    await expect(back).toBeVisible();
-    await expect(header.getByRole('button',{name:'Invites',exact:true})).toHaveCount(0);
-    await expect(page.getByRole('link',{name:'BuildPlay home',exact:true})).toHaveCount(0);
-    await expect(page.getByRole('button',{name:/←.*(?:All games|Games)/})).toHaveCount(0);
-    const games=(await page.getByTestId('header-games').boundingBox())!,matches=(await page.getByTestId('header-matches').boundingBox())!;
-    const backBox=(await back.boundingBox())!;
-    expect(backBox.x+backBox.width).toBeLessThanOrEqual(games.x);
-    expect(Math.abs(backBox.y-games.y)).toBeLessThan(1);
-    expect(Math.abs(games.y-matches.y)).toBeLessThan(1);
-    expect((await header.boundingBox())!.height).toBeLessThanOrEqual(65);
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
-    await back.click();
-    await expect(page).toHaveURL(/#games$/);await expect(page.getByRole('combobox',{name:'Search games',exact:true})).toBeVisible();
-    await expect(back).toHaveCount(0);
-    await page.goBack();await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
-    await page.getByTestId('header-matches').click();
-    await expect(page).toHaveURL(/#matches$/);await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
-    await expect(page.getByRole('button',{name:'Invites',exact:true})).toHaveCount(0);
-    await expect(page.getByRole('textbox',{name:'Open a match or invite link',exact:true})).toHaveCount(0);
-    await expect(page.getByTestId('header-matches')).toHaveAttribute('aria-current','page');
-    expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
-    await header.getByTestId('header-games-logo').click();
-    await expect(page).toHaveURL(/#games$/);
-    await expect(page.getByRole('combobox',{name:'Search games',exact:true})).toBeVisible();
+    const menu=page.getByTestId('match-menu-button'),focus=page.getByTestId('match-focus-button');
+    await expect(page.getByTestId('header-games')).toHaveCount(0);
+    await focus.click();
+    await expect(page.getByTestId('match-floating-controls').getByRole('button')).toHaveCount(2);
+    await focus.click();await menu.click();
+    const games=page.getByTestId('header-games'),matches=page.getByTestId('header-matches');
+    const box=(await games.boundingBox())!;expect(box.x).toBeLessThan(60);
+    expect(box.y+box.height).toBeLessThanOrEqual((await matches.boundingBox())!.y);
+    await matches.click();await expect(page).toHaveURL(/#matches$/);
+    await menu.click();await expect(matches).toHaveAttribute('aria-current','page');
+    await games.click();await expect(page.getByRole('combobox',{name:'Search games',exact:true})).toBeVisible();
   }
 });

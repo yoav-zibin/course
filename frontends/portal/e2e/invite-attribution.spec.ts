@@ -1,5 +1,5 @@
+import {selectDrawerItem,checkDrawer,createGame,createUser,E2E_ADMIN_HEADERS,uniqueName} from './helpers';
 import {test,expect,type APIRequestContext} from '@playwright/test';
-import {createGame,createUser,E2E_ADMIN_HEADERS,uniqueName} from './helpers';
 import {verifiedSignInFixtures} from './auth-fixtures';
 
 test.beforeEach(async({baseURL})=>{if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Invite attribution checks require a disposable loopback server.');});
@@ -14,11 +14,11 @@ for(const kind of ['match','invite'] as const)test(`anonymous ${kind} link survi
   await verifiedSignInFixtures(page,[]);
   page.on('request',request=>{const path=new URL(request.url()).pathname;if(path===`/matches/${match.id}`||path.startsWith('/invites/')||path==='/users')calls.push({path,visitor:request.headers()['x-visitor-id']});});
   await page.goto(kind==='invite'?`/match/${match.invite_code}`:`/portal#match=${match.id}`);
-  if(kind==='invite')await page.getByRole('button',{name:'Log in to join',exact:true}).click();else await page.getByTestId('header-account').click();
+  if(kind==='invite')await page.getByRole('button',{name:'Log in to join',exact:true}).click();else await selectDrawerItem(page,'account');
   await page.getByRole('button',{name:'Continue with: Guest',exact:true}).click();await page.getByRole('textbox',{name:/Your name|Display name/}).fill(name);
   const created=page.waitForResponse(response=>response.request().method()==='POST'&&new URL(response.url()).pathname==='/users');
   await page.getByRole('button',{name:'Continue as guest',exact:true}).click();const user=await(await created).json();
-  await expect(page.getByTestId('header-account')).toHaveAccessibleDescription(name);
+  await checkDrawer(page,()=>expect(page.getByTestId('header-account')).toHaveAccessibleDescription(name));
   await expect.poll(()=>inviter(request,user.id)).toBe(host.id);
   const storedMatch=await request.get(`/matches/${match.id}`);const players=(await storedMatch.json()).players;
   if(kind==='invite')await expect.poll(async()=>{const response=await request.get(`/matches/${match.id}`);return(await response.json()).players.some((player:any)=>player.user_id===user.id);}).toBe(true);
@@ -41,8 +41,8 @@ for(const kind of ['match','invite'] as const)test(`a saved existing account rec
     await page.goto(kind==='invite'?`/match/${match.invite_code}`:`/portal#match=${match.id}`);await anonymousStarted;
     // The source detail has not returned, so rendered selectedMatch cannot be
     // the account handoff's only source of match/invitation context.
-    await page.getByTestId('header-account').click();await page.getByRole('button',{name:`Sign in as ${existing.display_name}`,exact:true}).click();
-    await expect(page.getByTestId('header-account')).toHaveAccessibleDescription(existing.display_name);
+    await selectDrawerItem(page,'account');await page.getByRole('button',{name:`Sign in as ${existing.display_name}`,exact:true}).click();
+    await checkDrawer(page,()=>expect(page.getByTestId('header-account')).toHaveAccessibleDescription(existing.display_name));
     await expect.poll(()=>inviter(request,existing.id)).toBe(host.id);
     await expect.poll(()=>page.evaluate(()=>localStorage.getItem('game-platform.invite-match.v1')||localStorage.getItem('game-platform.invite-token.v1'))).toBeNull();
     release();

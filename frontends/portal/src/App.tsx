@@ -7,7 +7,7 @@ import {SafeAreaProvider, SafeAreaView, useSafeAreaInsets} from 'react-native-sa
 import {StatusBar} from 'expo-status-bar';
 import {usePortal} from './core';
 import {nativeLaunch} from './nativeLaunch';
-import {Button, Card, Copy, Notice, Row, Title, colors} from './ui/components';
+import {Button, Card, Copy, Dialog, Notice, Row, Title, colors} from './ui/components';
 import {Context, Screen, text} from './ui/context';
 import type {Call} from './ui/CallOverlay';
 import {Catalog, GameDetail, Matches, LocalMatches} from './ui/screens';
@@ -18,7 +18,7 @@ import {BugReporter} from './ui/BugReporter';
 import {TurnClock} from './ui/TurnClock';
 import {BugButton} from './ui/BugButton';
 import {NativeGestureRoot} from './ui/NativeGestureRoot';
-import {MATCH_DOCK_CLEARANCE,MATCH_NAVIGATION_BUTTON_WIDTH,matchNavigationWidth} from './ui/bugPosition';
+import {matchDockSize} from './ui/bugPosition';
 import {diagnosticPath,recordDiagnosticPage,recordDiagnosticEvent,rememberDiagnosticSecrets} from './core/diagnostics';
 import {installWebApp,updatePortalAnalytics} from './ui/webApp';
 import {BACKGAMMON_GAME_ID} from './game/backgammonMatchPresentation';
@@ -35,7 +35,7 @@ import type {InAppNotification,Match} from './core/types';
 import {isSinglePlayerMatch} from './ui/match-kind';
 import {useNotificationDelivery} from './ui/useNotificationDelivery';
 import {NotificationInbox, NotificationItem, NotificationPrompt} from './ui/Notifications';
-import {PortalHeader,PortalNavigation} from './ui/PortalHeader';
+import {PortalDrawerItems} from './ui/PortalHeader';
 import {useMatchHistory,type MatchHistoryController} from './ui/matchHistory';
 
 function AppLoginHandoff({session, accountName, onLogin, complete}: {
@@ -73,7 +73,7 @@ function AppLoginHandoff({session, accountName, onLogin, complete}: {
 function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,history,backAction}: {p:ReturnType<typeof usePortal>;boardVisible:boolean;matchFocused:boolean;matchMenuOpen:boolean;onCloseMatchMenu:()=>void;history:MatchHistoryController;backAction:React.RefObject<()=>void>}) {
   const {width,height} = useWindowDimensions();
   const insets=useSafeAreaInsets();
-  const navWidth=matchNavigationWidth(width-insets.left-insets.right);
+  const headerHeight=matchDockSize(width,insets,boardVisible).height+4;
   const fittedBoard=boardVisible&&!p.selectedMatch?.awaitingHandoff;
   const backgammonStage=fittedBoard&&p.selectedMatch?.game_id===BACKGAMMON_GAME_ID;
   const fillBoard=fittedBoard&&fillsMatchLandscape(p.selectedMatch?.game_id,width,height);
@@ -362,11 +362,8 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     gamesLabel:t('ui.portal.nav_games','Games'),matchesLabel:t('ui.portal.nav_matches','Matches'),
     onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),onChats:()=>{setFriend('');setChat('');navigate('chats');},
   };
-  const matchLinks=boardVisible&&navWidth>0&&!matchMenuOpen
-    ? <View style={{width:navWidth,alignItems:'center'}}><PortalNavigation {...navigationProps} onChats={undefined} gamesOnly={navWidth===MATCH_NAVIGATION_BUTTON_WIDTH}/></View> : null;
-  const header=<PortalHeader width={boardVisible?Math.min(width-80,700):width} insideDialog={boardVisible} locale={p.locale} baseUrl={p.baseUrl} account={p.account} balance={p.profile?.token_balance??p.account?.token_balance??0} unread={p.unreadNotifications} ready={p.ready}
-        {...navigationProps} selected={screen==='local'?'matches':screen}
-        gameDetails={gameDetails}
+  const drawerItems=<PortalDrawerItems width={Math.min(width,360)} locale={p.locale} baseUrl={p.baseUrl} account={p.account} balance={p.profile?.token_balance??p.account?.token_balance??0} unread={p.unreadNotifications} ready={p.ready}
+        {...navigationProps} selected={gameVisible||screen==='local'?'matches':screen}
         onAccount={()=>openHeaderDialog('account')} onNotifications={()=>openHeaderDialog('inbox')}/>;
   const extras=<>
     <AccountDeletionBanner/>
@@ -390,7 +387,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     {showDetails&&extras}
     {pendingInvite&&!p.account&&invitePreview?.usable&&<Card><Title small>{copyText('You’re invited to play')}</Title><Copy muted>{copyText('Log in or continue as a guest to join this match.')}</Copy><Row><Button onPress={()=>setAccount(true)}>{copyText('Log in to join')}</Button><Button secondary onPress={()=>{p.actions.watchInvite();clearInvite();replaceMatchRoute(invitePreview.match);}}>{copyText('Watch match')}</Button></Row></Card>}
     {!p.ready || (openingLink && !p.selectedMatch && !p.error && screen==='matches') ? <View style={s.loading}><ActivityIndicator size="large" color={colors.accent}/><Copy muted>{copyText("Loading BuildPlay…")}</Copy></View>
-      : MatchStage ? <MatchStage invitePrompt={Boolean(pendingInvite&&invitePreview?.usable)} menuOpen={matchMenuOpen} onCloseMenu={onCloseMatchMenu} menuHeader={header} menuExtras={extras} history={history} onMenuDismissed={menuDismissed}/>
+      : MatchStage ? <MatchStage invitePrompt={Boolean(pendingInvite&&invitePreview?.usable)} menuOpen={boardVisible&&matchMenuOpen} onCloseMenu={onCloseMatchMenu} menuHeader={drawerItems} menuExtras={extras} history={history} onMenuDismissed={menuDismissed}/>
       : screen==='games' ? p.selectedGameId ? <GameDetail /> : <>{chatHome&&chatView}<Catalog viewport={catalogViewport} /></>
       : screen==='chats' ? chatView
       : screen==='matches' ? <Matches />
@@ -399,8 +396,8 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   return <Context.Provider value={{p,notificationDelivery,notify:setNotice,run,openAccount:()=>openHeaderDialog('account'),navigate,openGame,openMatch,showSelectedMatch}}>
     <SafeAreaView style={[s.safe,{direction:getDirection()}]} edges={['top','bottom','left','right']}>
       <StatusBar style="light" />
-      {showDetails&&header}
-      {boardVisible&&!matchFocused&&<View style={s.matchDockSpace}>{matchLinks}</View>}
+      {!matchFocused&&<View style={{height:headerHeight}}/>}
+      {!boardVisible&&<Dialog drawer instant visible={matchMenuOpen} title={copyText('Menu')} onClose={onCloseMatchMenu} onDismiss={menuDismissed}>{drawerItems}</Dialog>}
       <View style={{flex:1,flexDirection:'row',minHeight:0}}>
         {backgammonStage||fillBoard?<View style={s.boardFrame}>{contentBody}</View>:
         <ScrollView ref={content} key={contentKey} testID={gameDetails?'game-detail-scroll':undefined} style={{flex:1,minWidth:0}} scrollEnabled={!fittedBoard}
@@ -418,7 +415,6 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
           scrollEventThrottle={32}>
           {gameDetails?<View style={[s.content,s.detailContent,{padding:width<600?14:28}]}>{contentBody}</View>:contentBody}
         </ScrollView>}
-        {matchFocused&&matchLinks}
       </View>
       {CallOverlay&&call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{setPickGame(v=>v+1);navigate('chats');setFriend('');setChat(call.room);}}/>}
       {!matchMenuOpen&&!account&&!inbox&&<NotificationPrompt/>}
@@ -454,8 +450,8 @@ export default function App() {
     const seats=applied.turn_of_player_indices??null;
     setPaintedTurn(previous=>previous?.key===matchKey&&String(previous.seats)===String(seats)?previous:{key:matchKey,seats});
   },[history.onScene,matchKey]);
-  const matchMenuOpen=boardVisible&&menuMatch===matchKey;
-  const matchFocused=boardVisible&&focusedMatch===matchKey;
+  const matchMenuOpen=menuMatch===matchKey;
+  const matchFocused=focusedMatch===matchKey;
   useEffect(()=>{setMenuMatch(null);setFocusedMatch(null);},[matchKey]);
   const toggleMatchMenu=()=>{if(!matchMenuOpen)history.stopPlayback();setMenuMatch(matchMenuOpen?null:matchKey);recordDiagnosticEvent('match_menu',{expanded:!matchMenuOpen});};
   const toggleMatchFocus=useCallback(()=>{
@@ -481,19 +477,19 @@ export default function App() {
           <PortalApp p={p} boardVisible={boardVisible} matchFocused={matchFocused} matchMenuOpen={matchMenuOpen} onCloseMatchMenu={()=>setMenuMatch(null)} history={{...history,onScene}} backAction={backAction}/>}
       </ErrorBoundary>
       <BugReporter key={JSON.stringify([p.baseUrl,p.account?.id??'visitor'])} p={p} screen={p.selectedMatch?'match':p.selectedGameId?'game':'portal'}/>
-      <BugButton alignHeader={!boardVisible&&!embedded} onMenuPress={boardVisible&&!embedded?toggleMatchMenu:undefined} menuExpanded={matchMenuOpen}
+      <BugButton alignHeader={!boardVisible&&!embedded} menuLabel={copyText(boardVisible?'Match menu':'Menu')} onMenuPress={p.ready&&!embedded?toggleMatchMenu:undefined} menuExpanded={matchMenuOpen}
         onBack={boardVisible&&!embedded?()=>backAction.current():undefined}
-        focused={matchFocused} matchStatus={matchStatus}
+        focused={matchFocused} matchStatus={boardVisible?matchStatus:undefined}
         matchClock={p.replayIndex===null&&match?.status==='ongoing'&&match.turn_deadline?
           <TurnClock deadline={match.turn_deadline} serverTime={match.server_time} compact/>:undefined}
-        onToggleFocus={boardVisible&&!embedded?toggleMatchFocus:undefined}
+        onToggleFocus={!embedded?toggleMatchFocus:undefined}
         history={boardVisible&&!embedded?{...history.controls,disabled:history.controls.disabled||matchMenuOpen}:undefined}/>
     </SafeAreaProvider>
   </NativeGestureRoot>;
 }
 const s = StyleSheet.create({
   safe:{flex:1,backgroundColor:colors.background},
-  boardFrame:{flex:1,minWidth:0,minHeight:0},matchDockSpace:{height:MATCH_DOCK_CLEARANCE,alignItems:'flex-end',justifyContent:'center'},
+  boardFrame:{flex:1,minWidth:0,minHeight:0},
   fittedBoard:{height:'100%',maxWidth:'100%',gap:0},
   detailScrollContent:{alignItems:'center'},
   detailContent:{flexGrow:0,flexShrink:0},

@@ -1,5 +1,5 @@
+import {checkDrawer,ensureMatchMenuOpen,ensureMatchMenuClosed,createUser,loginAs,uniqueName} from './helpers';
 import {test,expect,type Page} from '@playwright/test';
-import {ensureMatchMenuOpen,ensureMatchMenuClosed,createUser,loginAs,uniqueName} from './helpers';
 
 const cloudByPage=new WeakMap<Page,Map<string,any>>();
 
@@ -56,7 +56,7 @@ async function reloadMatch(page:Page,id:string){
     &&new URL(response.url()).pathname===`/matches/${id}`&&response.ok()&&++reads===2);
   await page.reload();await (await refreshed).finished();
   await ensureMatchMenuOpen(page);
-  await expect(page.getByTestId('header-matches')).toHaveAttribute('aria-current','page');
+  await checkDrawer(page,()=>expect(page.getByTestId('header-matches')).toHaveAttribute('aria-current','page'));
   await ensureMatchMenuClosed(page);
 }
 

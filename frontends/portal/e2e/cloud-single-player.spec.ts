@@ -1,6 +1,5 @@
-import {currentMatchId} from './helpers';
+import {currentMatchId,ensureMatchMenuClosed,ensureMatchMenuOpen,createGame,createUser,loginAs,uniqueName} from './helpers';
 import {test,expect} from '@playwright/test';
-import {ensureMatchMenuClosed,ensureMatchMenuOpen,createGame,createUser,loginAs,uniqueName} from './helpers';
 
 test.use({serviceWorkers:'allow'});
 

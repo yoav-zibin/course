@@ -1,8 +1,7 @@
-import {currentMatchId} from './helpers';
+import {currentMatchId,createGame,createUser,loginAs,uniqueName} from './helpers';
 import fs from 'node:fs';
 import path from 'node:path';
 import {test,expect,type Page,type APIRequestContext} from '@playwright/test';
-import {createGame,createUser,loginAs,uniqueName} from './helpers';
 
 test.beforeEach(async({baseURL})=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Match menu checks require a disposable loopback server.');
@@ -35,7 +34,7 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   const menu=page.getByTestId('match-menu-button'),group=page.getByTestId('match-floating-controls');
   const title=page.getByRole('heading',{name:game.name,exact:true});
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
-  for(const destination of ['games','matches'])await expect(page.getByTestId('header-'+destination)).toHaveCount(width===1440?1:0);
+  for(const destination of ['games','matches'])await expect(page.getByTestId('header-'+destination)).toHaveCount(0);
   await expect(group).toHaveCount(1);await expect(group.getByRole('button')).toHaveCount(9);
   await expect(group.getByRole('button',{name:'Back to matches',exact:true})).toBeVisible();
   await expect(group.getByTestId('history-status')).toHaveCSS('overflow-wrap','anywhere');
@@ -43,7 +42,7 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   await expect(page.getByText('Your turn',{exact:true})).toHaveCount(0);
   await expect(page.getByText('Game in progress',{exact:true})).toHaveCount(0);
   await expect(menu).toHaveAccessibleName('Match menu');await expect(menu).toHaveAttribute('aria-expanded','false');
-  await expect(page.getByTestId('portal-header')).toHaveCount(0);await expect(title).toHaveCount(0);
+  await expect(page.getByTestId('drawer-items')).toHaveCount(0);await expect(title).toHaveCount(0);
   await expect(page.getByRole('button',{name:'How to play',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:/^(?:Focus mode|Exit focus mode|← Previous|Next →|Live board)$/})).toHaveCount(0);
   await page.getByRole('button',{name:'Cell 1',exact:true}).click();
@@ -54,7 +53,7 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   await menu.focus();await page.keyboard.press('Enter');
   await expect(menu).toHaveAttribute('aria-expanded','true');await expect(matchMenu(page)).toBeVisible();
   await expect(matchMenu(page).getByTestId('portal-dialog-scroll')).toHaveCSS('scrollbar-gutter','stable');
-  await expect(title).toBeVisible();await expect(matchMenu(page).getByTestId('portal-header')).toBeVisible();
+  await expect(title).toBeVisible();await expect(matchMenu(page).getByTestId('drawer-items')).toBeVisible();
   await assertBoardUnchanged(page);
   await expect(matchMenu(page).getByTestId('match-details').getByText(owner.display_name,{exact:true})).toBeVisible();
   await expect(matchMenu(page).getByText('Player 2',{exact:true})).toBeVisible();
@@ -73,7 +72,7 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   await expect(matchMenu(page).getByRole('button',{name:'How to play',exact:true})).toBeVisible();
   await matchMenu(page).getByRole('button',{name:'Close dialog',exact:true}).click();
   await expect(matchMenu(page)).toHaveCount(0);await expect(menu).toHaveAttribute('aria-expanded','false');
-  await expect(title).toHaveCount(0);await expect(page.getByTestId('portal-header')).toHaveCount(0);
+  await expect(title).toHaveCount(0);await expect(page.getByTestId('drawer-items')).toHaveCount(0);
   await assertBoardUnchanged(page);await expect(page.getByTestId('history-play')).toBeEnabled();
   await menu.click();await expect(matchMenu(page)).toBeVisible();
   await menu.focus();await page.keyboard.press('Space');
@@ -85,20 +84,14 @@ for(const width of [390,1440])test(`match keeps its fitted board unchanged benea
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
   await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
   if(width===1440){
-    await page.setViewportSize({width:390,height:900});
-    await expect(page.getByTestId('header-games')).toHaveCount(0);
-    await page.setViewportSize({width:650,height:900});
-    await expect(page.getByTestId('header-games')).toBeVisible();
-    await expect(page.getByTestId('header-matches')).toHaveCount(0);
-    await page.setViewportSize({width:768,height:1024});
-    await expect(page.getByTestId('header-games')).toBeVisible();
-    const matchesShortcut=page.getByTestId('header-matches');
-    await expect(matchesShortcut).toBeVisible();
-    const shortcutBox=(await matchesShortcut.boundingBox())!,dockBox=(await group.boundingBox())!;
-    expect(shortcutBox.x>=dockBox.x+dockBox.width-1||shortcutBox.x+shortcutBox.width<=dockBox.x+1).toBe(true);
-    await page.setViewportSize({width,height:900});
-    await page.getByTestId('header-matches').click();
-    await expect(page.getByTestId('portal-header')).toBeVisible();
+    for(const remoteWidth of [390,650,768]){
+      await page.setViewportSize({width:remoteWidth,height:900});
+      await expect(page.getByTestId('header-games')).toHaveCount(0);
+      const menuBox=(await menu.boundingBox())!,remote=(await page.getByTestId('history-start').boundingBox())!;
+      expect(remote.y>=menuBox.y+menuBox.height).toBe(remoteWidth===390);
+    }
+    await menu.click();await page.getByTestId('header-matches').click();
+    await menu.click();
     await expect(page.getByTestId('header-matches')).toHaveAttribute('aria-current','page');
   }
 });
@@ -269,14 +262,14 @@ test('a multiplayer lobby starts on the final join and exposes names, navigation
   expect(response.ok(),await response.text()).toBeTruthy();const match=await response.json();
   expect(match.target_player_count).toBe(2);
   await expect(page.getByText('1 of 2 seats filled. The match starts automatically when all seats are filled.',{exact:true})).toBeVisible();
-  await expect(page.getByTestId('portal-header')).toBeVisible();await expect(page.getByRole('button',{name:'Start match',exact:true})).toBeDisabled();
-  await expect(page.getByTestId('match-menu-button')).toHaveCount(0);
+  await expect(page.getByTestId('match-menu-button')).toBeVisible();await expect(page.getByRole('button',{name:'Start match',exact:true})).toBeDisabled();
+  await expect(page.getByTestId('match-menu-button')).toHaveAccessibleName('Menu');
   const guestContext=await browser.newContext({baseURL});
   try{
     const guestPage=await guestContext.newPage();await loginAs(guestPage,guest);await guestPage.goto(`/portal#match=${match.id}`);
-    await expect(guestPage.getByTestId('portal-header')).toBeVisible();await guestPage.getByRole('button',{name:'Join match',exact:true}).click();
+    await expect(guestPage.getByTestId('match-menu-button')).toBeVisible();await guestPage.getByRole('button',{name:'Join match',exact:true}).click();
     for(const playerPage of [page,guestPage]){
-      await expect(playerPage.getByTestId('game-stage')).toBeVisible();await expect(playerPage.getByTestId('portal-header')).toHaveCount(0);
+      await expect(playerPage.getByTestId('game-stage')).toBeVisible();await expect(playerPage.getByTestId('drawer-items')).toHaveCount(0);
       await expect(playerPage.getByTestId('match-menu-button')).toHaveAttribute('aria-expanded','false');
     }
     await page.getByTestId('match-menu-button').click();await expect(matchMenu(page)).toBeVisible();
@@ -289,9 +282,9 @@ test('a multiplayer lobby starts on the final join and exposes names, navigation
     const heading=page.getByText('Leave this match?',{exact:true});
     await heading.click();
     await expect(heading).toBeVisible();
-    await page.mouse.click(4,4);
+    await page.mouse.click(385,450);
     await expect(matchMenu(page).getByRole('button',{name:'Leave match',exact:true})).toBeVisible();
-    await page.mouse.click(4,4);
+    await page.mouse.click(385,450);
     await expect(matchMenu(page)).toHaveCount(0);
     await page.getByTestId('match-menu-button').click();await matchMenu(page).getByTestId('header-matches').click();
     await expect(page).toHaveURL(/#matches$/);

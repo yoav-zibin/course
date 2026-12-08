@@ -11,15 +11,16 @@ import {FocusGlyph} from './FocusGlyph';
 import {HistoryGlyph,historyButtons} from './HistoryGlyph';
 import {copyText} from '../platform/i18n';
 import {bugButtonLabel,focusButtonLabel,openBugReport,toggleFocusFromButton,type BugButtonProps} from './bugControl';
-import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,matchControlsSize,matchDockButtonWidth,matchDockSize,normalizedBugPoint,resolveBugPoint,setBugPosition,useBugPosition,type BugBounds,type BugPoint} from './bugPosition';
+import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,MATCH_DOCK_HEIGHT,matchControlsSize,matchDockButtonWidth,matchDockSize,normalizedBugPoint,resolveBugPoint,setBugPosition,useBugPosition,type BugBounds,type BugPoint} from './bugPosition';
 import {recordDiagnosticEvent,recordDiagnosticLog} from '../core/diagnostics';
 import {protectBugControlGesture} from '../platform/legacy';
 import {createBugGestureProtection} from './bugGestureProtection';
-export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
+export function BugButton({onMenuPress,menuLabel,onBack,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
   const insets=useSafeAreaInsets(),{width,height}=useWindowDimensions(),saved=useBugPosition();
   const grouped=Boolean(onToggleFocus),docked=grouped&&!focused,compact=matchControlsSize(width,insets);
-  const size=docked?matchDockSize(width,insets):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
+  const size=docked?matchDockSize(width,insets,Boolean(history)):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
   const {width:controlWidth,height:controlHeight}=size;
+  const split=docked&&size.height>MATCH_DOCK_HEIGHT;
   const bounds=bugBounds(width,height,insets,undefined,size);
   const defaultHeaderPoint={x:bounds.left,y:Math.min(bounds.bottom,bounds.top+14)};
   const point=alignHeader&&!grouped&&!saved?defaultHeaderPoint:resolveBugPoint(docked?null:saved,bounds);
@@ -30,8 +31,8 @@ export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=fal
   const buttons=docked&&history?historyButtons(history):[];
   const fixedSlots=grouped?2+Number(docked&&Boolean(onMenuPress))+Number(docked&&Boolean(onBack)):1;
   const slots=fixedSlots+buttons.length;
-  const slotWidth=docked?matchDockButtonWidth(controlWidth,slots):(controlWidth-2)/slots;
-  const buttonHeight=controlHeight-2;
+  const slotWidth=split?44:docked?matchDockButtonWidth(controlWidth,slots):(controlWidth-2)/slots;
+  const buttonHeight=split?44:controlHeight-2;
   const disabledSlots=buttons.reduce((mask,button,i)=>button.disabled?mask|(1<<(i+fixedSlots)):mask,0);
   const pressedSlot=useSharedValue(0),pressedOpacity=useSharedValue(0);
   const pressedStyle=useAnimatedStyle(()=>({opacity:pressedOpacity.value,transform:[{translateX:pressedSlot.value*slotWidth}]}));
@@ -101,7 +102,7 @@ export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=fal
       const y=touch.y>=0&&touch.y<=controlHeight?touch.y:touch.absoluteY-translation.value.y;
       const slot=Math.min(slots-1,Math.max(0,Math.floor((x-1)/slotWidth)));
       pressedSlot.value=slot;
-      pressedOpacity.value=x>=0 && x<slots*slotWidth && y>=0 && y<=buttonHeight && !(disabledSlots&(1<<slot))?1:0;
+      pressedOpacity.value=!split&&x>=0 && x<slots*slotWidth && y>=0 && y<=buttonHeight && !(disabledSlots&(1<<slot))?1:0;
     })
     .onTouchesUp(()=>{
       'worklet';
@@ -130,22 +131,23 @@ export function BugButton({onMenuPress,onBack,alignHeader=false,menuExpanded=fal
       else if(docked)translation.value=origin.value;
       dragging.value=false;
       scheduleOnRN(commitDrag,translation.value,limits.value,timing.value,Date.now(),!success,{x:event.absoluteX,y:event.absoluteY});
-    }),[buttonHeight,commitDrag,controlHeight,controlWidth,disabledSlots,docked,dragging,limits,move,origin,pressedOpacity,pressedSlot,slots,slotWidth,timing,translation]);
+    }),[split,buttonHeight,commitDrag,controlHeight,controlWidth,disabledSlots,docked,dragging,limits,move,origin,pressedOpacity,pressedSlot,slots,slotWidth,timing,translation]);
   const buttonStyle=({pressed,focused}:any)=>[styles.button,{height:buttonHeight},docked&&{flex:0,width:slotWidth},pressed&&{backgroundColor:'#465572'},focused&&{outlineColor:'#70d5ff',outlineStyle:'solid',outlineWidth:2}];
   return <GestureDetector gesture={pan}><Animated.View ref={nativeView} collapsable={false} onLayout={protectGesture} testID={grouped?'match-floating-controls':undefined} style={[styles.position,{left:0,top:0,width:controlWidth,height:controlHeight},style]}>
     <Animated.View pointerEvents="none" accessible={false} style={[styles.pressHighlight,{width:slotWidth,height:buttonHeight},pressedStyle]}/>
+    {docked&&onMenuPress&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={(menuLabel??copyText('Match menu'))} accessibilityState={{expanded:menuExpanded}}
+      onPress={onMenuPress} style={buttonStyle} testID="match-menu-button"><MenuGlyph/></Pressable>}
     <Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={bugButtonLabel()}
       onPress={openBugReport} style={buttonStyle} testID="bug-report-button"><BugGlyph/></Pressable>
     {onToggleFocus&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={focusButtonLabel(focused)}
       onPress={()=>toggleFocusFromButton(focused,onToggleFocus)} style={buttonStyle} testID="match-focus-button"><FocusGlyph focused={focused}/></Pressable>}
-    {docked&&onMenuPress&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={copyText('Match menu')} accessibilityState={{expanded:menuExpanded}}
-      onPress={onMenuPress} style={buttonStyle} testID="match-menu-button"><MenuGlyph/></Pressable>}
     {docked&&onBack&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={copyText('Back to matches')} onPress={onBack} style={buttonStyle} testID="match-back-button">
       <Text accessible={false} style={{fontSize:22,color:'#d7e0ed'}}>‹</Text>
     </Pressable>}
-    {buttons.map(control=><Pressable android_ripple={{color:'#465572'}} key={control.id} accessibilityRole="button" accessibilityLabel={control.label} accessibilityState={{disabled:control.disabled,busy:control.busy}} disabled={control.disabled}
-      onPress={()=>{if(!control.disabled){recordDiagnosticEvent('press',{label:control.label});control.onPress();}}} style={state=>[buttonStyle(state),control.disabled&&styles.disabled]} testID={control.id}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</Pressable>)}
-    {docked&&(matchStatus||matchClock)&&<View pointerEvents="none" style={styles.historySummary}>
+    {buttons.map((control,index)=><Pressable android_ripple={{color:'#465572'}} key={control.id} accessibilityRole="button" accessibilityLabel={control.label} accessibilityState={{disabled:control.disabled,busy:control.busy}} disabled={control.disabled}
+      onPress={()=>{if(!control.disabled){recordDiagnosticEvent('press',{label:control.label});control.onPress();}}} style={state=>[buttonStyle(state),split&&{position:'absolute',left:index*slotWidth,top:45},control.disabled&&styles.disabled]} testID={control.id}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</Pressable>)}
+    {docked&&!history&&<Text style={{color:'#eef0f5',fontWeight:'700',alignSelf:'center',marginHorizontal:12}}>BuildPlay</Text>}
+    {docked&&(matchStatus||matchClock)&&<View pointerEvents="none" style={[styles.historySummary,split&&{alignSelf:'flex-start',marginTop:6}]}>
       {matchStatus&&<Text testID="history-status" accessibilityLiveRegion="polite" numberOfLines={matchClock?1:2} style={styles.historyStatus}>{matchStatus}</Text>}
       {matchClock}
     </View>}

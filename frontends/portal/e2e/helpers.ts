@@ -47,6 +47,17 @@ export async function ensureMatchMenuClosed(page:Page){
   await expect(menu).toHaveAttribute('aria-expanded','false');
 }
 
+export async function selectDrawerItem(page:Page,id:string){
+  await ensureMatchMenuOpen(page);
+  await page.getByTestId('header-'+id).click();
+}
+
+export async function checkDrawer(page:Page,check:()=>Promise<void>){
+  await ensureMatchMenuOpen(page);
+  await check();
+  await ensureMatchMenuClosed(page);
+}
+
 export async function currentMatchId(page:Page):Promise<string>{
   const url=new URL(page.url());
   const pending=new URLSearchParams(url.hash.slice(1)).get('match');

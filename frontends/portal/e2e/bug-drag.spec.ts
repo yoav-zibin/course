@@ -1,5 +1,5 @@
+import {selectDrawerItem,createUser,loginAs,uniqueName} from './helpers';
 import {test,expect,type Page,type Locator} from '@playwright/test';
-import {createUser,loginAs,uniqueName} from './helpers';
 
 test.beforeEach(async({baseURL})=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Bug drag checks require a disposable loopback server.');
@@ -23,18 +23,19 @@ async function drag(page:Page,control:Locator,x:number,y:number,touch:boolean) {
 test('floating bug control drags without reporting and keeps its position over dialogs',async({page,isMobile})=>{
   await page.goto('/portal');
   const control=page.getByRole('button',{name:label,exact:true});await expect(control).toBeVisible();
-  const initial=(await control.boundingBox())!,games=(await page.getByTestId('header-games').boundingBox())!;
+  const initial=(await control.boundingBox())!,games=(await page.getByTestId('match-menu-button').boundingBox())!;
   expect(games.y).toBeLessThan(initial.y+initial.height);
-  expect(games.x).toBeGreaterThanOrEqual(initial.x+initial.width);
+  expect(games.x+games.width).toBeLessThanOrEqual(initial.x);
   await drag(page,control,240,270,isMobile);
   await expect(page.getByRole('textbox',{name:'Bug or feature request',exact:true})).toHaveCount(0);
   await expect.poll(async()=>(await control.boundingBox())!.x).toBeGreaterThan(150);
   const moved=(await control.boundingBox())!;
   expect(moved.x).toBeGreaterThan(150);expect(moved.y).toBeGreaterThan(180);
 
-  await page.getByRole('button',{name:'Log in',exact:true}).first().click();
+  await page.getByTestId('match-focus-button').click();
+  await selectDrawerItem(page,'account');
   await expect(page.getByRole('button',{name:'Close dialog',exact:true})).toBeVisible();
-  await expect.poll(async()=>Math.abs((await control.boundingBox())!.x-moved.x)).toBeLessThan(1);
+  await expect(control).toBeVisible();
   await expect.poll(()=>control.evaluate(node=>{const r=node.getBoundingClientRect();return node.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);
   await drag(page,control,140,175,isMobile);
   await expect(page.getByRole('textbox',{name:'Bug or feature request',exact:true})).toHaveCount(0);
@@ -154,10 +155,10 @@ test('the docked match remote frees the board in focus mode and its compact cont
     if(isMobile)await focus.tap();else await focus.click();
     await expect(group).toHaveAttribute('data-match-controls','docked');
     if(isMobile)await menu.tap();else await menu.click();
-    await expect(menu).toHaveAttribute('aria-expanded','true');await expect(page.getByRole('dialog',{name:'Match menu',exact:true})).toBeVisible();await expect(page.getByTestId('portal-header')).toBeVisible();
+    await expect(menu).toHaveAttribute('aria-expanded','true');await expect(page.getByRole('dialog',{name:'Match menu',exact:true})).toBeVisible();await expect(page.getByTestId('drawer-items')).toBeVisible();
     for(const id of ['history-start','history-previous','history-play','history-next','history-end'])await expect(page.getByTestId(id)).toBeDisabled();
     if(isMobile)await menu.tap();else await menu.click();
-    await expect(menu).toHaveAttribute('aria-expanded','false');await expect(page.getByTestId('portal-header')).toHaveCount(0);
+    await expect(menu).toHaveAttribute('aria-expanded','false');await expect(page.getByTestId('drawer-items')).toHaveCount(0);
     const dock=(await group.boundingBox())!;
     if(isMobile)await focus.tap();else await focus.click();
     await expect(group.getByRole('button')).toHaveCount(2);

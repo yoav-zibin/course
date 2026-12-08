@@ -3,6 +3,7 @@ import {copyText} from '../platform/i18n';
 import {setBugPosition} from './bugPosition';
 import type {MatchHistoryControls} from './matchHistory';
 export type BugButtonProps={
+  menuLabel?:string;
   onMenuPress?:()=>void;
   onBack?:()=>void;
   alignHeader?:boolean;

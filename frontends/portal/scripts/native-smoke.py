@@ -225,15 +225,15 @@ class NativeSmoke:
         if clear_navigation:
             if box[0] > self.width * .2 or box[1] > self.height * .2:
                 raise RuntimeError("Default bug control is not at the top left")
-            navigation = self.find(self.dump(), "Games")
+            navigation = self.find(self.dump(), "Menu")
             navigation_box = bounds(navigation) if navigation is not None else None
             if navigation_box is None or intersection(box, navigation_box) is not None:
-                raise RuntimeError("Bug control covers the Games navigation")
+                raise RuntimeError("Bug control covers the navigation menu")
             if navigation_box[1] >= box[3]:
                 raise RuntimeError("Bug control still reserves a separate header row")
         elif docked:
             menu_box = bounds(self.wait("Match menu", clickable=True, scroll=False))
-            if menu_box is None or abs(menu_box[1] - box[1]) > self.height * .01 or box[2] > menu_box[0]:
+            if menu_box is None or abs(menu_box[1] - box[1]) > self.height * .01 or intersection(box, menu_box) is not None:
                 raise RuntimeError("Bug control is not in the match dock")
         elif dock_anchor is not None:
             if abs(box[0] - dock_anchor[0]) > self.width * .01 or abs(box[1] - dock_anchor[1]) > self.height * .01:
@@ -249,7 +249,7 @@ class NativeSmoke:
         if original is None:
             raise RuntimeError("Bug control has no physical drag bounds")
         x, y = (original[0] + original[2]) // 2, (original[1] + original[3]) // 2
-        self.command("shell", "input", "swipe", str(x), str(y), str(round(self.width * .25)), str(round(self.height * .15)), "700")
+        self.command("shell", "input", "swipe", str(x), str(y), str(round(self.width * .6)), str(round(self.height * .15)), "700")
         moved = None
         # A mistaken press can finish screenshot capture asynchronously. Watch
         # beyond its eight-second timeout so a drag cannot secretly open it.
@@ -279,6 +279,8 @@ class NativeSmoke:
         """
         self.assert_bug_control("home", clear_navigation=True)
         self.drag_bug_control()
+        self.tap("Exit full screen", scroll=False)
+        self.tap("Menu", scroll=False)
         self.tap_node(self.wait(("Account menu", "Log in"), clickable=True))
         self.wait("Close dialog")
         self.wait("Language", scroll=True, dialog=True)
@@ -430,7 +432,8 @@ class NativeSmoke:
             self.wait("Single-player matches")
         self.bug_report_from_account()
         self.tap("Pass and play")
-        dock_box = self.assert_bug_control("game-dock", docked=True)
+        self.assert_bug_control("game-dock", docked=True)
+        dock_box = bounds(self.wait("Match menu", clickable=True, scroll=False))
         self.tap("Full screen", scroll=False)
         self.wait("Exit full screen", clickable=True, scroll=False)
         self.assert_bug_control("game-full-screen", dock_anchor=(dock_box[0], dock_box[1]))

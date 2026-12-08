@@ -1,5 +1,5 @@
+import {selectDrawerItem,ensureMatchMenuClosed,ensureMatchMenuOpen,createGame,createUser,loginAs,uniqueName} from './helpers';
 import {test,expect,type APIRequestContext,type Page} from '@playwright/test';
-import {ensureMatchMenuClosed,ensureMatchMenuOpen,createGame,createUser,loginAs,uniqueName} from './helpers';
 import {logoutAndSignIn,seedAccounts,verifiedSignInFixtures} from './auth-fixtures';
 
 const headers=(user:any)=>({'X-User-Id':user.id,'X-User-Password':user.password});
@@ -48,7 +48,7 @@ test('a current account still sees a failed notification enrollment',async({page
   const alice=await createUser(request,uniqueName('Current enrollment'));
   await fakeWebPush(page);await loginAs(page,alice);
   await page.route('**/push/subscriptions',route=>route.fulfill(route.request().method()==='POST'?{status:503,json:{detail:'Current device enrollment failed.'}}:{json:[]}));
-  await page.goto('/portal');await page.getByRole('button',{name:'Account menu',exact:true}).click();
+  await page.goto('/portal');await selectDrawerItem(page,'account');
   await page.getByRole('button',{name:'Enable on this device',exact:true}).click();
   await expect(page.getByText('Not enabled on this device',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Close dialog',exact:true}).click();
@@ -70,14 +70,14 @@ test('a rejected enrollment from the previous account stays out of the next acco
     }
     return route.fulfill({json:subscriptions.has(id)?[subscriptions.get(id)]:[]});
   });
-  await page.goto('/portal');await page.getByRole('button',{name:'Account menu',exact:true}).click();
+  await page.goto('/portal');await selectDrawerItem(page,'account');
   await page.getByRole('button',{name:'Enable on this device',exact:true}).click();await requested;
   await logoutAndSignIn(page,bob);
   const failed=page.waitForResponse(response=>response.url().endsWith('/push/subscriptions')&&response.request().method()==='POST'&&response.status()===403);
   release();await failed;
   // A completed current-account enrollment proves that the old operation has
   // finished and the controller queue advanced, without a timing-only wait.
-  await page.getByRole('button',{name:'Account menu',exact:true}).click();
+  await selectDrawerItem(page,'account');
   await expect(page.getByText('Enabled on this device',{exact:true})).toBeVisible();
   await page.getByRole('button',{name:'Close dialog',exact:true}).click();
   await expect(page.getByText(marker,{exact:false})).toHaveCount(0);
@@ -98,7 +98,7 @@ test('a turn update appears in-app with push disabled and opens its match',async
   await loginAs(page,bob);await page.goto('/portal');
   await move(request,alice,match.id,0,0);
   const entry=(await inbox(request,bob)).items.find((item:any)=>item.event==='turn');expect(entry).toBeTruthy();
-  await page.getByRole('button',{name:'Notifications',exact:true}).click();
+  await selectDrawerItem(page,'notifications');
   const notification=page.getByTestId(`notification-${entry.id}`);await expect(notification).toBeVisible();await notification.click();
   await expect(page).toHaveURL(new RegExp(`/match/${match.invite_code}$`));
   await expect(page.getByRole('heading',{name:'Notifications',exact:true})).toHaveCount(0);
@@ -124,7 +124,7 @@ test('a free rematch starts with both players and the opponent can open it from 
   await expect(requester).toHaveURL(new RegExp(`/match/${next.invite_code}$`));
   await requester.close();
   const entry=(await inbox(request,bob)).items.find((item:any)=>item.event==='rematch_started');expect(entry).toBeTruthy();
-  await loginAs(page,bob);await page.goto('/portal');await page.getByRole('button',{name:'Notifications',exact:true}).click();
+  await loginAs(page,bob);await page.goto('/portal');await selectDrawerItem(page,'notifications');
   await page.getByTestId(`notification-${entry.id}`).click();
   await expect(page).toHaveURL(new RegExp(`/match/${next.invite_code}$`));
   await expect(page.getByTestId('game-stage')).toBeVisible();
@@ -150,7 +150,7 @@ test('opening a paid rematch request leaves the stake untouched until the oppone
   const entry=(await inbox(request,bob)).items.find((item:any)=>item.event==='rematch_request'&&item.match_id===next.id);
   expect(entry).toBeTruthy();
   await loginAs(page,{...before,...bob});await page.goto('/portal#matches');
-  await page.getByRole('button',{name:'Notifications',exact:true}).click();
+  await selectDrawerItem(page,'notifications');
   await page.getByTestId(`notification-${entry.id}`).click();
   await expect(page).toHaveURL(new RegExp(`/match/${next.invite_code}$`));
   await page.reload();
@@ -170,7 +170,7 @@ test('the inbox updates automatically, keeps one named opponent update per match
   const joined=(await inbox(request,bob)).items.find((item:any)=>item.event==='player_joined');
   const read=await request.post(`/users/me/notifications/${joined.id}/read`,{headers:headers(bob)});
   expect(read.ok()).toBeTruthy();
-  await loginAs(page,bob);await page.goto('/portal');await page.getByRole('button',{name:'Notifications',exact:true}).click();
+  await loginAs(page,bob);await page.goto('/portal');await selectDrawerItem(page,'notifications');
   const dialog=page.getByRole('dialog'),rows=dialog.locator('[data-testid^="notification-"]');
   await expect(page.getByText('No notifications yet.',{exact:true})).toBeVisible();
   for(const name of ['Refresh','Open','Mark read'])await expect(dialog.getByRole('button',{name,exact:true})).toHaveCount(0);
@@ -199,10 +199,10 @@ test('the inbox updates automatically, keeps one named opponent update per match
   await expect(page.getByRole('heading',{name:'Notifications',exact:true})).toHaveCount(0);
   expect((await inbox(request,bob)).items).toEqual([]);
   await ensureMatchMenuOpen(page);
-  await page.getByRole('button',{name:'Notifications',exact:true}).click();
+  await selectDrawerItem(page,'notifications');
   await expect(page.getByText('No notifications yet.',{exact:true})).toBeVisible();await expect(rows).toHaveCount(0);
   await page.getByRole('button',{name:'Close dialog',exact:true}).click();await page.reload();await ensureMatchMenuOpen(page);
-  await page.getByRole('button',{name:'Notifications',exact:true}).click();
+  await selectDrawerItem(page,'notifications');
   await expect(page.getByText('No notifications yet.',{exact:true})).toBeVisible();
 
   await move(request,bob,match.id,4,3);await move(request,alice,match.id,8,4);
@@ -231,7 +231,7 @@ test('first confirmed turn handoff asks once and profile controls register and d
   await playCell('Cell 2');
   await expect(page.getByRole('heading',{name:'Know when it’s your turn',exact:true})).toHaveCount(0);
   await ensureMatchMenuOpen(page);
-  await page.getByRole('button',{name:'Account menu',exact:true}).click();
+  await selectDrawerItem(page,'account');
   const toggle=page.getByRole('switch',{name:'Push notifications',exact:true});await expect(toggle).toBeChecked();
   await toggle.click();await expect(toggle).not.toBeChecked();
   await expect.poll(async()=>(await (await request.get(`/users/${alice.id}`,{headers:headers(alice)})).json()).notifications_enabled).toBe(false);
@@ -257,7 +257,7 @@ test('a late refresh of the previous match cannot undo opening a turn notificati
   await loginAs(page,owner);
   await page.goto('/portal#match='+waiting.id);
   await expect(page).toHaveURL(new RegExp('/match/'+waiting.invite_code+'$'));
-  await page.getByRole('button',{name:'Notifications',exact:true}).click();
+  await selectDrawerItem(page,'notifications');
   let releaseNew!:()=>void,releaseOld!:()=>void;
   const opening=new Promise<void>(resolve=>{releaseNew=resolve;});
   const polling=new Promise<void>(resolve=>{releaseOld=resolve;});

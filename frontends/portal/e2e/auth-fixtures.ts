@@ -1,3 +1,4 @@
+import {selectDrawerItem,checkDrawer} from './helpers';
 import {expect,type Page} from '@playwright/test';
 
 /** Disposable-loopback provider fixture; no Google, email or SMS service runs. */
@@ -29,15 +30,15 @@ export async function seedAccounts(page:Page,accounts:any[]){
 export async function signInWithGoogleFixture(page:Page,account:any){
   await page.evaluate(id=>{(window as any).__testGoogle.token=id;},account.id);
   await page.getByRole('button',{name:'Test Google sign-in',exact:true}).click();
-  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(account.display_name);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(account.display_name));
   await expect(page.getByRole('button',{name:'Test Google sign-in',exact:true})).toHaveCount(0);
 }
 
 export async function logoutAndSignIn(page:Page,account:any){
   const logout=page.getByRole('button',{name:'Log out',exact:true});
-  if(!await logout.isVisible())await page.getByRole('button',{name:'Account menu',exact:true}).click();
+  if(!await logout.isVisible())await selectDrawerItem(page,'account');
   await logout.click();
-  await expect(page.getByRole('button',{name:'Log in',exact:true}).first()).toBeEnabled();
-  await page.getByRole('button',{name:'Log in',exact:true}).first().click();
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Log in',exact:true}).first()).toBeEnabled());
+  await selectDrawerItem(page,'account');
   await signInWithGoogleFixture(page,account);
 }

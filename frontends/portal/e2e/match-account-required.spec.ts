@@ -1,5 +1,5 @@
+import {checkDrawer,createGame,uniqueName} from './helpers';
 import {test,expect} from '@playwright/test';
-import {createGame,uniqueName} from './helpers';
 
 test('all three match kinds require choosing an account before creation',async({page,request,baseURL})=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Account checks require a disposable loopback server.');
@@ -18,7 +18,7 @@ test('all three match kinds require choosing an account before creation',async({
   await dialog.getByRole('textbox').fill('Guest player');
   await dialog.getByRole('button',{name:'Continue as guest',exact:true}).click();
   await expect(dialog).toBeHidden();
-  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toBeVisible();
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toBeVisible());
   await page.getByTestId('play-pass').getByRole('button').click();
   await expect(page.getByTestId('game-stage')).toBeVisible();
 });

@@ -1,6 +1,6 @@
+import {selectDrawerItem,checkDrawer,createGame,createUser,loginAs,uniqueName} from './helpers';
 import {expect,test,type APIRequestContext,type Locator,type Page,type Request} from '@playwright/test';
 import {setTimeout as delay} from 'node:timers/promises';
-import {createGame,createUser,loginAs,uniqueName} from './helpers';
 import {verifiedSignInFixtures} from './auth-fixtures';
 
 test.use({serviceWorkers:'block'});
@@ -88,7 +88,7 @@ test('toggling push notifications shows immediate feedback and restores the cont
   const owner=await createUser(request,uniqueName('Slow notification settings owner'));
   await loginAs(page,owner);
   await page.goto('/portal');
-  await page.getByRole('button',{name:'Account menu',exact:true}).click();
+  await selectDrawerItem(page,'account');
   const toggle=page.getByRole('switch',{name:'Push notifications',exact:true});
   await expect(toggle).toBeChecked();
   const writes=await slowRequest(page,request=>request.method()==='PATCH'&&path(request)===`/users/${owner.id}`);
@@ -126,12 +126,12 @@ test('Google sign-in shows immediate feedback and ignores duplicate provider cal
   const account=await createUser(request,uniqueName('Slow Google sign-in'));
   await verifiedSignInFixtures(page,[account]);
   await page.goto('/portal');
-  await page.getByRole('button',{name:'Log in',exact:true}).first().click();
+  await selectDrawerItem(page,'account');
   const posts=await slowRequest(page,request=>path(request)==='/auth/google');
   await page.evaluate(id=>{(window as any).__testGoogle.token=id;},account.id);
   await page.getByRole('button',{name:'Test Google sign-in',exact:true}).click();
   await expect(page.getByRole('progressbar',{name:'Loading…',exact:true})).toBeVisible({timeout:1000});
   await page.evaluate(id=>(window as any).__testGoogle.current({credential:id}),account.id);
-  await expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(account.display_name);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(account.display_name));
   expect(posts()).toBe(1);
 });

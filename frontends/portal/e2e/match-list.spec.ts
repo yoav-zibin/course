@@ -1,6 +1,5 @@
-import {currentMatchId} from './helpers';
+import {selectDrawerItem,currentMatchId,ensureMatchMenuOpen,createGame,createUser,loginAs,uniqueName} from './helpers';
 import {test,expect,type APIRequestContext,type Page} from '@playwright/test';
-import {ensureMatchMenuOpen,createGame,createUser,loginAs,uniqueName} from './helpers';
 
 const headers=(user:any)=>({'X-User-Id':user.id,'X-User-Password':user.password});
 async function profile(request:APIRequestContext,user:any){const response=await request.get(`/users/${user.id}`,{headers:headers(user)});expect(response.ok(),await response.text()).toBeTruthy();return response.json();}
@@ -78,7 +77,7 @@ test('local carousels are newest first, show opponent labels and disappear indep
     await expect(target).toHaveCount(0);
   }
   await ensureMatchMenuOpen(page);
-  await expect(page.getByTestId('match-outcome')).toContainText('won');await page.getByTestId('header-matches').click();
+  await expect(page.getByTestId('match-outcome')).toContainText('won');await selectDrawerItem(page,'matches');
   const computers=page.getByTestId('computer-local-matches'),passes=page.getByTestId('pass-local-matches');
   await expect(computers).toBeVisible();await expect(passes).toBeVisible();
   const multiplayer=page.getByRole('heading',{name:'Multiplayer',exact:true});
@@ -139,7 +138,7 @@ test('every multiplayer category scrolls horizontally and keeps its match state 
     await expect(page).toHaveURL(new RegExp(`/match/${matches.find(match=>match.id===targetId)!.invite_code}$`));
     await expect(page.getByRole('button',{name:/^←\s+Matches$/})).toHaveCount(0);
     if(group.status!=='waiting_for_players')await ensureMatchMenuOpen(page);
-    await page.getByTestId('header-matches').click();await expect(carousel).toBeVisible();
+    await selectDrawerItem(page,'matches');await expect(carousel).toBeVisible();
     for(const before of matches){
       const after=await matchDetail(request,before.id,owner);
       expect(after).toMatchObject({status:before.status,move_count:before.move_count,turn_of_player_indices:before.turn_of_player_indices,players:before.players,state:before.state});

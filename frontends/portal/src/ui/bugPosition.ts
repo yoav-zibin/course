@@ -13,17 +13,13 @@ export function matchControlsSize(width:number,insets:Insets) {
     height:MATCH_CONTROLS_HEIGHT};
 }
 
-export const MATCH_NAVIGATION_BUTTON_WIDTH=100;
-
-// Reserve 500 points for the dock, its outer margin, and the turn status.
-export function matchNavigationWidth(safeWidth:number) {
-  const available=safeWidth-500;
-  return MATCH_NAVIGATION_BUTTON_WIDTH*Math.max(0,Math.min(2,Math.floor(available/MATCH_NAVIGATION_BUTTON_WIDTH)));
+export function splitMatchRemote(safeWidth:number) {
+  return safeWidth < 560;
 }
 
-export function matchDockSize(width:number,insets:Insets) {
+export function matchDockSize(width:number,insets:Insets,hasRemote=false) {
   const safeWidth=width-insets.left-insets.right;
-  return {width:Math.max(0,safeWidth-10-matchNavigationWidth(safeWidth)),height:MATCH_DOCK_HEIGHT};
+  return {width:Math.max(0,safeWidth-10),height:MATCH_DOCK_HEIGHT*(hasRemote&&splitMatchRemote(safeWidth)?2:1)};
 }
 
 export function matchDockButtonWidth(width:number,slots:number) {

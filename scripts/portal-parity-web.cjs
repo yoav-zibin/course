@@ -68,7 +68,7 @@ async function main(){
     await page.addInitScript({content:storageSource+'\n;('+preparePage.toString()+')('+JSON.stringify(seed)+');'});
     await page.goto(base+'/portal',{waitUntil:'domcontentloaded'});
     const version=await (await page.request.get(base+'/static/app/version.json')).json();assert.equal(version.commit,fixture.sourceSha,'The web export must match the audited source');
-    await expect(page.getByRole('button',{name:'Log in',exact:true}).first()).toBeEnabled({timeout:20000});
+    await expect(page.getByTestId('match-menu-button')).toBeEnabled({timeout:20000});
     await expect(page.getByRole('button',{name:'Navigation menu',exact:true})).toHaveCount(0);
     return {context,page,errors};
   }
@@ -114,7 +114,8 @@ async function main(){
     await expect(page.getByRole('button',{name:'Navigation layout: Top navigation',exact:true})).toBeInViewport({ratio:1});
     record.afterScrollingUp={scroll:await scrollState(page),headingBox:await heading.boundingBox(),headingViewportRatio:await viewportRatio(heading),layoutViewportRatio:await viewportRatio(layout)};
     await capture(page,'page-preferences');save('page-refresh.json',{...record,phase:'Preferences capture complete; account pending'});
-    await page.getByRole('button',{name:'Log in',exact:true}).first().click();
+    await page.getByTestId('match-menu-button').click();
+    await page.getByTestId('header-account').click();
     const dialog=page.getByRole('dialog'),close=dialog.getByRole('button',{name:'Close dialog',exact:true}),english=dialog.getByRole('button',{name:'Language: English',exact:true});
     await expect(dialog.getByRole('button',{name:/^Language: /})).toHaveCount(8);
     await expect(dialog.getByRole('button',{name:'Language: 中文',exact:true})).toBeVisible();

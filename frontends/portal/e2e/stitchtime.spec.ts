@@ -1,8 +1,7 @@
-import {currentMatchId} from './helpers';
+import {currentMatchId,ensureMatchMenuOpen,createUser,loginAs,submitGameFixture,uniqueName} from './helpers';
 import fs from 'node:fs';
 import path from 'node:path';
 import {test,expect,type Page} from '@playwright/test';
-import {ensureMatchMenuOpen,createUser,loginAs,submitGameFixture,uniqueName} from './helpers';
 
 // Stitch & Time (based on Patchwork): a full game against the computer, played
 // only through the visible board: buying patches (turned with the host's

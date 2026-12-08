@@ -1,5 +1,5 @@
+import {selectDrawerItem,ensureMatchMenuClosed,ensureMatchMenuOpen,createGame,createUser,E2E_ADMIN_CREDENTIALS,loginAs,uniqueName} from './helpers';
 import {test,expect,type Page} from '@playwright/test';
-import {ensureMatchMenuClosed,ensureMatchMenuOpen,createGame,createUser,E2E_ADMIN_CREDENTIALS,loginAs,uniqueName} from './helpers';
 
 test.beforeEach(async({baseURL})=>{
   if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Player copy checks require a disposable loopback server.');
@@ -21,7 +21,7 @@ test('account settings omit the player code while profile editing and notificati
   const response=await request.get(`/users/${user.id}`,{headers});expect(response.ok()).toBeTruthy();
   const profile=await response.json();expect(profile).not.toHaveProperty('referral_code');
   await loginAs(page,user);await page.goto('/portal');
-  await page.getByTestId('header-account').click();
+  await selectDrawerItem(page,'account');
   const dialog=page.getByRole('dialog');
   await expect(dialog.getByRole('heading',{name:'Your account',exact:true})).toBeVisible();
   await expect(dialog.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
