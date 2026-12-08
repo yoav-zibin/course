@@ -140,10 +140,21 @@ def check_play(run, credentials):
     return current, f"published {names}, expected {expected_name}"
 
 
+def testflight_version(run):
+    upload = delivery_job(run, "BuildPlay iOS (TestFlight upload)")
+    started = datetime.fromisoformat(upload["started_at"])
+    attempt = run["run_attempt"]
+    # A partial rerun relabels carried-over jobs but preserves their execution times.
+    while started < datetime.fromisoformat(run["run_started_at"]):
+        if attempt == 1:
+            raise RuntimeError("TestFlight upload predates the first workflow attempt")
+        attempt -= 1
+        run = github(f"actions/runs/{run['id']}/attempts/{attempt}")
+    return f"{run['run_number']}.{attempt}"
+
+
 def check_testflight(run, credentials):
-    upload = job(run, "BuildPlay iOS (TestFlight upload)")
-    attempt = upload["run_attempt"] if upload and upload["conclusion"] == "success" else run["run_attempt"]
-    version = f"{run['run_number']}.{attempt}"
+    version = testflight_version(run)
     account = json.loads((credentials / "credentials.json").read_text())
     now = int(datetime.now(ET).timestamp())
     token = jwt.encode({
