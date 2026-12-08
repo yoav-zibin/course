@@ -4462,5 +4462,95 @@
     "zh": "导入后，联系人姓名、电子邮件和电话号码将保存到您的 BuildPlay 帐户。在 BuildPlay 上找到联系人时，您会收到通知。",
     "hi": "आयात करने पर संपर्कों के नाम, ईमेल और फ़ोन नंबर आपके BuildPlay खाते में सहेजे जाएंगे। BuildPlay पर कोई संपर्क मिलने पर आपको सूचना मिलेगी।",
     "ar": "يؤدي الاستيراد إلى حفظ الأسماء وعناوين البريد الإلكتروني وأرقام الهواتف في حسابك على BuildPlay. سنبلغك عند العثور على جهة اتصال على BuildPlay."
+  },
+  "Calls": {
+    "es": "Llamadas",
+    "fr": "Appels",
+    "de": "Anrufe",
+    "pt": "Chamadas",
+    "zh": "通话",
+    "hi": "कॉल",
+    "ar": "المكالمات"
+  },
+  "New call": {
+    "es": "Nueva llamada",
+    "fr": "Nouvel appel",
+    "de": "Neuer Anruf",
+    "pt": "Nova chamada",
+    "zh": "新通话",
+    "hi": "नई कॉल",
+    "ar": "مكالمة جديدة"
+  },
+  "No recent calls": {
+    "es": "No hay llamadas recientes",
+    "fr": "Aucun appel récent",
+    "de": "Keine letzten Anrufe",
+    "pt": "Nenhuma chamada recente",
+    "zh": "暂无最近通话",
+    "hi": "हाल की कोई कॉल नहीं",
+    "ar": "لا توجد مكالمات حديثة"
+  },
+  "Outgoing": {
+    "es": "Saliente",
+    "fr": "Sortant",
+    "de": "Ausgehend",
+    "pt": "Efetuada",
+    "zh": "呼出",
+    "hi": "आउटगोइंग",
+    "ar": "صادرة"
+  },
+  "Incoming": {
+    "es": "Entrante",
+    "fr": "Entrant",
+    "de": "Eingehend",
+    "pt": "Recebida",
+    "zh": "呼入",
+    "hi": "इनकमिंग",
+    "ar": "واردة"
+  },
+  "Call {name}": {
+    "es": "Llamar a {name}",
+    "fr": "Appeler {name}",
+    "de": "{name} anrufen",
+    "pt": "Ligar para {name}",
+    "zh": "呼叫{name}",
+    "hi": "{name} को कॉल करें",
+    "ar": "الاتصال بـ {name}"
+  },
+  "Earlier activity": {
+    "es": "Actividad anterior",
+    "fr": "Activité antérieure",
+    "de": "Frühere Aktivitäten",
+    "pt": "Atividade anterior",
+    "zh": "更早的动态",
+    "hi": "पिछली गतिविधि",
+    "ar": "النشاط السابق"
+  },
+  "Audio call": {
+    "es": "Llamada de audio",
+    "fr": "Appel audio",
+    "de": "Sprachanruf",
+    "pt": "Chamada de áudio",
+    "zh": "语音通话",
+    "hi": "ऑडियो कॉल",
+    "ar": "مكالمة صوتية"
+  },
+  "Video call": {
+    "es": "Videollamada",
+    "fr": "Appel vidéo",
+    "de": "Videoanruf",
+    "pt": "Videochamada",
+    "zh": "视频通话",
+    "hi": "वीडियो कॉल",
+    "ar": "مكالمة فيديو"
+  },
+  "Player ID": {
+    "es": "ID del jugador",
+    "fr": "Identifiant du joueur",
+    "de": "Spieler-ID",
+    "pt": "ID do jogador",
+    "zh": "玩家 ID",
+    "hi": "खिलाड़ी आईडी",
+    "ar": "معرّف اللاعب"
   }
 }

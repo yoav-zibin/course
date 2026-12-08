@@ -6,6 +6,8 @@ import {readContacts,type PhoneContact} from '../platform/contact-book';
 import GoogleContactsButton from './GoogleContactsButton';
 import {shareInvite} from '../platform/share';
 import {Button,Copy,Field,Notice,Row,Title,colors} from './components';
+import {NavigationGlyph} from './PortalHeader';
+import {copyText} from '../platform/i18n';
 import {useApp} from './context';
 import type {Call} from './CallOverlay';
 import type {Match} from '../core/types';
@@ -143,6 +145,39 @@ export function Chats({initialRoom,friend,onCall,openInvite,pickGame=0}:{pickGam
   if(!p.account)return <View style={s.panel}><Title>Chats</Title><Copy>Message friends, make a call, or play a game together.</Copy><Button onPress={openAccount}>Continue to chats</Button></View>;
   return <Inbox key={JSON.stringify([p.baseUrl,p.account.id])} {...{initialRoom,friend,onCall,openInvite,pickGame}}/>;
 }
+export function Calls({onCall}:{onCall:(call:Call)=>void}){
+  const {p,openAccount}=useApp();
+  if(!p.account)return <View style={s.panel}><Title>{copyText('Calls')}</Title><Button secondary icon={<NavigationGlyph kind="account"/>} onPress={openAccount}>{copyText('Log in')}</Button></View>;
+  return <CallList onCall={onCall}/>;
+}
+function CallList({onCall}:{onCall:(call:Call)=>void}){
+  const {p,run}=useApp(),account=p.account!,me=account.canonical_user_id||account.id;
+  // The Calls view needs every invitation, including several from the same room.
+  const feed=useFeed('/messenger/inbox',JSON.stringify([p.baseUrl,account.id,'calls']));
+  const calls=feed.page.items.filter(i=>i.kind==='audio'||i.kind==='video').reverse();
+  const [compose,setCompose]=useState(false),[recipient,setRecipient]=useState('');
+  const start=async(video:boolean,room?:Room)=>{
+    const api=p.actions.messengerRequest;
+    const target:Room=room??await api('POST','/messenger/rooms',{members:[recipient.trim()]});
+    const id=randomUUID();
+    await api('POST','/messenger/rooms/'+target.id,{nonce:id,kind:video?'video':'audio',text:''});
+    setCompose(false);onCall({room:target.id,id,video,members:target.members});
+    await feed.refresh();
+  };
+  return <View style={s.panel}>
+    <Row><View style={{flex:1}}><Title>{copyText('Calls')}</Title></View><Button compact secondary icon={<NavigationGlyph kind={compose?'close':'plus'}/>} onPress={()=>setCompose(!compose)}>{copyText(compose?'Cancel':'New call')}</Button></Row>
+    {compose&&<><Field label={copyText('Player ID')} value={recipient} onChangeText={setRecipient} autoCapitalize="none"/>
+      <Row>{[false,true].map(video=><Button key={String(video)} secondary icon={<NavigationGlyph kind={video?'video':'calls'}/>} compact disabled={!recipient.trim()||recipient.trim()===me} onPress={()=>run(()=>start(video))}>{copyText(video?'Video call':'Audio call')}</Button>)}</Row></>}
+    {feed.error&&<Notice error>{feed.error}</Notice>}
+    {!calls.length&&<Copy muted>{copyText('No recent calls')}</Copy>}
+    {calls.map(item=><View key={item.id} style={s.thread}><Avatar label={name(item.room,me)}/>
+      <View style={{flex:1}}><Copy style={{fontWeight:'700'}}>{name(item.room,me)}</Copy>
+        <Copy muted small>{copyText(item.sender===me?'Outgoing':'Incoming')} · {copyText(summary(item))} · {new Date(item.stamp).toLocaleString(p.locale)}</Copy></View>
+      <Pressable style={s.callButton} accessibilityRole="button" accessibilityLabel={copyText('Call {name}',{name:name(item.room,me)})} onPress={()=>run(()=>start(item.kind==='video',item.room))}><NavigationGlyph kind="calls"/></Pressable>
+    </View>)}
+    {!!feed.page.older&&<Button compact secondary icon={<NavigationGlyph kind="earlier"/>} onPress={()=>run(feed.older)}>{copyText('Earlier activity')}</Button>}
+  </View>;
+}
 function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<typeof Chats>[0]){
   const {p,run}=useApp(),scope=JSON.stringify([p.baseUrl,p.account!.id]);
   const me=p.account!.canonical_user_id||p.account!.id,wide=useWindowDimensions().width>=820;
@@ -218,6 +253,7 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
   </View>;
 }
 const s=StyleSheet.create({
+  callButton:{width:44,height:44,alignItems:'center',justifyContent:'center',borderRadius:22,backgroundColor:colors.raised},
   layout:{gap:14,alignItems:'stretch'},panel:{flexGrow:1,flexShrink:1,minWidth:0,backgroundColor:colors.surface,borderWidth:1,borderColor:colors.border,borderRadius:20,padding:16,gap:14},
   thread:{flexDirection:'row',alignItems:'center',padding:10,gap:12,borderRadius:12},active:{backgroundColor:colors.raised},
   avatar:{width:40,height:40,borderRadius:20,alignItems:'center',justifyContent:'center'},empty:{alignItems:'center',justifyContent:'center',minHeight:320},

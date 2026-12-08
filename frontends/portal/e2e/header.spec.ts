@@ -21,7 +21,7 @@ async function openMatchMenu(page:Page){const menu=page.getByTestId('match-menu-
 
 async function menuControlsFit(page:Page){
   await expect(page.getByRole('dialog')).toBeVisible();
-  const controls=[page.getByTestId('header-games'),page.getByTestId('header-matches'),page.getByTestId('header-token-balance'),page.getByTestId('header-notifications'),page.getByTestId('header-account')];
+  const controls=[page.getByTestId('header-games'),page.getByTestId('header-matches'),page.getByTestId('header-calls'),page.getByTestId('header-notifications'),page.getByTestId('header-account')];
   const boxes=[];
   for(const control of controls){
     await expect(control).toBeVisible();const box=(await control.boundingBox())!;boxes.push(box);
@@ -32,8 +32,8 @@ async function menuControlsFit(page:Page){
   }
   const bug=(await page.getByTestId('bug-report-button').boundingBox())!;
   for(const box of boxes)expect(box.x+box.width<=bug.x||bug.x+bug.width<=box.x||box.y+box.height<=bug.y||bug.y+bug.height<=box.y).toBe(true);
-  for(const control of [page.getByTestId('header-games'),page.getByTestId('header-matches')])expect(await control.evaluate(node=>{const text=node.firstElementChild as HTMLElement;return text.scrollWidth<=text.clientWidth+1;})).toBe(true);
-  expect(await page.getByTestId('header-token-balance').evaluate(node=>node.scrollWidth<=node.clientWidth+1)).toBe(true);
+  for(const control of [page.getByTestId('header-games'),page.getByTestId('header-matches')])expect(await control.evaluate(node=>{const text=node.lastElementChild as HTMLElement;return text.scrollWidth<=text.clientWidth+1;})).toBe(true);
+  await expect(page.getByTestId('header-token-balance')).toHaveCount(0);
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1)).toBe(true);
   return boxes;
 }
@@ -62,8 +62,6 @@ for(const locale of ['en','ar'])test(`menu header keeps controls readable with l
     await page.getByTestId('header-notifications').click();
     await expect(page.getByRole('heading',{name:translated('Notifications',locale),exact:true})).toBeVisible();
     await closeTopDialog(page,translated('Close dialog',locale));await openMatchMenu(page);
-    const exact=new Intl.NumberFormat(locale).format(balance);
-    await expect(page.getByTestId('header-token-balance')).toHaveAttribute('aria-label',`${exact} ${translated('tokens',locale)}`);
     for(const width of [320,390,799,800,1024,1279,1280,1440]){
       await page.setViewportSize({width,height:844});
       await expect(page.getByTestId('drawer-items')).toBeVisible();
@@ -129,6 +127,10 @@ test('game details and browsing share the left drawer and compact full-screen co
     expect(box.y+box.height).toBeLessThanOrEqual((await matches.boundingBox())!.y);
     await matches.click();await expect(page).toHaveURL(/#matches$/);
     await menu.click();await expect(matches).toHaveAttribute('aria-current','page');
-    await games.click();await expect(page.getByRole('combobox',{name:'Search games',exact:true})).toBeVisible();
+    await page.getByTestId('header-calls').click();await expect(page).toHaveURL(/#calls$/);
+    await expect(page.getByRole('heading',{name:'Calls',exact:true})).toBeVisible();
+    await page.getByTestId('toolbar-notifications').click();await closeTopDialog(page);
+    await page.getByTestId('toolbar-account').click();await closeTopDialog(page);
+    await page.getByTestId('toolbar-brand').click();await expect(page.getByRole('combobox',{name:'Search games',exact:true})).toBeVisible();
   }
 });

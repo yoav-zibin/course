@@ -15,7 +15,7 @@ import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,MATCH_DOCK_HEIGHT,matchCont
 import {recordDiagnosticEvent,recordDiagnosticLog} from '../core/diagnostics';
 import {protectBugControlGesture} from '../platform/legacy';
 import {createBugGestureProtection} from './bugGestureProtection';
-export function BugButton({onMenuPress,menuLabel,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
+export function BugButton({toolbarLinks,onMenuPress,menuLabel,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
   const insets=useSafeAreaInsets(),{width,height}=useWindowDimensions(),saved=useBugPosition();
   const grouped=Boolean(onToggleFocus),docked=grouped&&!focused,compact=matchControlsSize(width,insets);
   const size=docked?matchDockSize(width,insets,Boolean(history)):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
@@ -143,11 +143,11 @@ export function BugButton({onMenuPress,menuLabel,alignHeader=false,menuExpanded=
       onPress={()=>toggleFocusFromButton(focused,onToggleFocus)} style={buttonStyle} testID="match-focus-button"><FocusGlyph focused={focused}/></Pressable>}
     {buttons.map((control,index)=><Pressable android_ripple={{color:'#465572'}} key={control.id} accessibilityRole="button" accessibilityLabel={control.label} accessibilityState={{disabled:control.disabled,busy:control.busy}} disabled={control.disabled}
       onPress={()=>{if(!control.disabled){recordDiagnosticEvent('press',{label:control.label});control.onPress();}}} style={state=>[buttonStyle(state),split&&{position:'absolute',left:index*slotWidth,top:45},control.disabled&&styles.disabled]} testID={control.id}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</Pressable>)}
-    {docked&&!history&&<Text style={{color:'#eef0f5',fontWeight:'700',alignSelf:'center',marginHorizontal:12}}>BuildPlay</Text>}
-    {docked&&(matchStatus||matchClock)&&<View pointerEvents="none" style={[styles.historySummary,split&&{alignSelf:'flex-start',marginTop:6}]}>
+    {docked&&(matchStatus||matchClock)&&<View pointerEvents="none" style={[styles.historySummary,split&&{position:'absolute',left:220,right:0,top:47}]}>
       {matchStatus&&<Text testID="history-status" accessibilityLiveRegion="polite" numberOfLines={matchClock?1:2} style={styles.historyStatus}>{matchStatus}</Text>}
       {matchClock}
     </View>}
+    {docked&&!menuExpanded&&toolbarLinks}
   </Animated.View></GestureDetector>;
 }
 const styles=StyleSheet.create({position:{position:'absolute',flexDirection:'row',direction:'ltr',backgroundColor:'#171c2a',borderWidth:1,borderColor:'#3b4760',borderRadius:8,zIndex:2147483647,elevation:100},

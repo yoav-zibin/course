@@ -14,7 +14,7 @@ export function matchControlsSize(width:number,insets:Insets) {
 }
 
 export function splitMatchRemote(safeWidth:number) {
-  return safeWidth < 560;
+  return safeWidth < 640;
 }
 
 export function matchDockSize(width:number,insets:Insets,hasRemote=false) {

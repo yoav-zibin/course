@@ -1,10 +1,16 @@
-import {checkDrawer,createUser,loginAs,uniqueName} from './helpers';
-import {test,expect,type APIRequestContext} from '@playwright/test';
+import {createUser,loginAs,uniqueName} from './helpers';
+import {test,expect,type Page,type APIRequestContext} from '@playwright/test';
 
 const headers=(user:any)=>({'X-User-Id':user.id,'X-User-Password':user.password});
 async function profile(request:APIRequestContext,user:any){
   const response=await request.get(`/users/${user.id}`,{headers:headers(user)});
   expect(response.ok(),await response.text()).toBeTruthy();return response.json();
+}
+
+async function expectBalance(page:Page,amount:number){
+  await page.getByTestId('toolbar-account').click();
+  await expect(page.getByRole('dialog').getByText(new RegExp(' · '+amount+' tokens$'))).toBeVisible();
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();
 }
 
 test.beforeEach(async({baseURL})=>{
@@ -20,10 +26,10 @@ test('a retained verified session claims a real daily reward once and retains it
   const granted=page.waitForResponse(response=>response.request().method()==='POST'&&new URL(response.url()).pathname==='/auth/daily-login');
   await page.goto('/portal');const response=await granted;expect(response.ok()).toBeTruthy();
   expect(await response.json()).toMatchObject({token_balance:20,free_tokens_granted:20,is_verified:true});
-  await checkDrawer(page,()=>expect(page.getByTestId('header-token-balance')).toHaveAttribute('aria-label','20 tokens'));
-  await page.reload();await checkDrawer(page,()=>expect(page.getByTestId('header-token-balance')).toHaveAttribute('aria-label','20 tokens'));
+  await expectBalance(page,20);
+  await page.reload();await expectBalance(page,20);
   await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
-  await page.reload();await checkDrawer(page,()=>expect(page.getByTestId('header-token-balance')).toHaveAttribute('aria-label','20 tokens'));
+  await page.reload();await expectBalance(page,20);
   expect(claims).toHaveLength(1);
   expect(await profile(request,user)).toMatchObject({token_balance:20,free_tokens_granted:20,last_token_grant_day:new Date().toISOString().slice(0,10)});
 });
@@ -31,8 +37,8 @@ test('a retained verified session claims a real daily reward once and retains it
 test('a retained guest session receives no daily reward or daily claim requests',async({page,request})=>{
   const user=await createUser(request,uniqueName('Daily reward guest'));
   const claims:string[]=[];page.on('request',request=>{if(request.method()==='POST'&&new URL(request.url()).pathname==='/auth/daily-login')claims.push(request.url());});
-  await loginAs(page,user);await page.goto('/portal');await checkDrawer(page,()=>expect(page.getByTestId('header-token-balance')).toHaveAttribute('aria-label','0 tokens'));
-  await page.reload();await checkDrawer(page,()=>expect(page.getByTestId('header-token-balance')).toHaveAttribute('aria-label','0 tokens'));
-  await page.reload();await checkDrawer(page,()=>expect(page.getByTestId('header-token-balance')).toHaveAttribute('aria-label','0 tokens'));expect(claims).toHaveLength(0);
+  await loginAs(page,user);await page.goto('/portal');await expectBalance(page,0);
+  await page.reload();await expectBalance(page,0);
+  await page.reload();await expectBalance(page,0);expect(claims).toHaveLength(0);
   expect(await profile(request,user)).toMatchObject({token_balance:0,free_tokens_granted:0,is_verified:false});
 });

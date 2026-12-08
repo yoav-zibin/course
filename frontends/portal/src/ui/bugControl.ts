@@ -3,6 +3,7 @@ import {copyText} from '../platform/i18n';
 import {setBugPosition} from './bugPosition';
 import type {MatchHistoryControls} from './matchHistory';
 export type BugButtonProps={
+  toolbarLinks?:ReactNode;
   menuLabel?:string;
   onMenuPress?:()=>void;
   alignHeader?:boolean;

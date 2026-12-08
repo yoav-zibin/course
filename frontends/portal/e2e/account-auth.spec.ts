@@ -45,9 +45,9 @@ for(const method of ['email','phone'] as const)test(`linking ${method} confirms 
     await page.getByRole('button',{name:'Verify',exact:true}).click();
     await expect(page.getByRole('button',{name:'Confirm link',exact:true})).toHaveCount(0);
     await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(user.display_name));
-    await checkDrawer(page,()=>expect(page.getByTestId('header-token-balance')).toHaveAttribute('aria-label','10 tokens'));
     expect(authCalls.filter(call=>call.path.endsWith('/verify')).at(-1)?.caller).toBe(user.id);
     await selectDrawerItem(page,'account');
+    await expect(page.getByRole('dialog').getByText(/ · 10 tokens$/)).toBeVisible();
     await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
   }
   await page.screenshot({path:info.outputPath(`linked-${method}-same-account.png`)});

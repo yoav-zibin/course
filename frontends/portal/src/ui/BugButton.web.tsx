@@ -13,7 +13,7 @@ import {recordDiagnosticEvent} from '../core/diagnostics';
 import {createDragFrames} from '../core/dragFrames';
 /** A manual popover participates in the browser top layer. A z-index alone
  * cannot rise above fullscreen content or a modal dialog. */
-export function BugButton({onMenuPress,menuLabel,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
+export function BugButton({toolbarLinks,onMenuPress,menuLabel,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
   const [host,setHost]=useState<HTMLDivElement|null>(null);
   const [modalOpen,setModalOpen]=useState(false);
   const [reportOpen,setReportOpen]=useState(false);
@@ -130,10 +130,10 @@ export function BugButton({onMenuPress,menuLabel,alignHeader=false,menuExpanded=
     {grouped&&onToggleFocus&&<button type="button" data-testid="match-focus-button" aria-label={focusButtonLabel(focused)} title={focusButtonLabel(focused)} {...pointerHandlers(()=>toggleFocusFromButton(focused,onToggleFocus))} style={buttonStyle}><FocusGlyph focused={focused}/></button>}
     {buttons.map((control,index)=><button key={control.id} type="button" data-testid={control.id} aria-label={control.label} title={control.label} aria-busy={control.busy} disabled={control.disabled}
       {...pointerHandlers(()=>{recordDiagnosticEvent('press',{label:control.label});control.onPress();},control.disabled)} style={{...buttonStyle,...(split?{position:'absolute' as const,top:45,left:index*44}:{}),opacity:control.disabled?.35:1,cursor:control.disabled?'default':'grab'}}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</button>)}
-    {docked&&!history&&<strong style={{marginInline:12,alignSelf:'center',color:'#eef0f5'}}>BuildPlay</strong>}
-    {docked&&(matchStatus||matchClock)&&<div style={{flex:1,alignSelf:split?'flex-start':'center',marginTop:split?6:0,minWidth:0,marginInline:6,textAlign:'right'}}>
+    {docked&&(matchStatus||matchClock)&&<div style={{flex:1,alignSelf:'center',...(split?{position:'absolute',left:220,right:0,top:47}:{}),minWidth:0,marginInline:6,textAlign:'right'}}>
       {matchStatus&&<span data-testid="history-status" aria-live="polite" title={matchStatus} dir="auto" style={{fontSize:13,lineHeight:'16px',color:'#d7e0ed',display:'-webkit-box',WebkitLineClamp:matchClock?1:2,WebkitBoxOrient:'vertical',overflow:'hidden',overflowWrap:'anywhere'}}>{matchStatus}</span>}
       {matchClock}
     </div>}
+    {docked&&!menuExpanded&&toolbarLinks}
   </div>,host):null;
 }

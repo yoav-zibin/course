@@ -49,8 +49,8 @@ export function usePendingAction() {
   return {pending, perform};
 }
 
-export function Button({children, onPress, secondary, danger, disabled, busy, label, testID, compact, selected, expanded}: {
-  children: ReactNode; onPress?: () => void | Promise<unknown>; secondary?: boolean; danger?: boolean; disabled?: boolean; busy?: boolean; label?: string; testID?: string; compact?: boolean; selected?: boolean; expanded?: boolean;
+export function Button({children, icon, onPress, secondary, danger, disabled, busy, label, testID, compact, selected, expanded}: {
+  children: ReactNode; icon?:ReactNode; onPress?: () => void | Promise<unknown>; secondary?: boolean; danger?: boolean; disabled?: boolean; busy?: boolean; label?: string; testID?: string; compact?: boolean; selected?: boolean; expanded?: boolean;
 }) {
   const {pending:working, perform} = usePendingAction();
   const pending = busy || working;
@@ -60,7 +60,7 @@ export function Button({children, onPress, secondary, danger, disabled, busy, la
       return perform(() => {recordDiagnosticEvent('press',{label:label||textContent(children)}); return onPress();});
     }}
     style={({pressed, focused}: any) => [styles.button, secondary && styles.secondary, danger && styles.danger, selected && styles.selected, compact && {paddingVertical: 8, paddingHorizontal: 12, minHeight: 40}, (disabled || pending) && {opacity: 0.5}, pressed && {opacity: 0.8}, focused && {outlineColor: colors.blue, outlineStyle: 'solid', outlineWidth: 2}]}>
-    {pending && <LoadingSpinner decorative color={secondary || danger ? colors.accent : colors.ink} />}
+    {pending ? <LoadingSpinner decorative color={secondary || danger ? colors.accent : colors.ink} /> : icon}
     <Text style={[styles.buttonText, secondary && {color: colors.text}, danger && {color: colors.error}, selected && {color: colors.accent}]}>{playerCopy(children)}</Text>
   </Pressable>;
 }
