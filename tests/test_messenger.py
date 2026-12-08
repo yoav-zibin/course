@@ -68,8 +68,9 @@ def test_saved_contacts_are_private_and_notify_once_when_a_contact_joins():
     refresh = "/messenger/contacts/refresh"
     assert api.ok("POST", refresh, as_user=owner) == {"contacts": [contact], "matches": [], "next": None}
     assert api.ok("POST", refresh, as_user=other)["contacts"] == []
-    friend, password = api.platform.login_with_linked_account(kind="email", identifier=contact["identifiers"][0], display_name="Player")
-    api.passwords_by_user_id[friend.id] = password
+    player_id = api.new_user("Player")
+    friend, _ = api.platform.login_with_linked_account(kind="email", identifier=contact["identifiers"][0],
+                                                      display_name="Player", as_user_id=player_id)
     for _ in range(2):
         assert api.ok("POST", refresh, as_user=owner)["matches"][0]["id"] == friend.id
     items = api.ok("GET", "/users/me/notifications", as_user=owner)["items"]
