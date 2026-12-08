@@ -677,6 +677,7 @@ export class PortalStore {
       const capabilities = localOnly ? Promise.resolve() : this.api.request('GET','/storage/capabilities').then(result=>{
         this.paginated=result.pagination===true;
         this.messengerDelta=result.messenger_delta===true;
+        this.patch({messengerAvailable:this.messengerDelta});
         this.paginatedCarousels=result.game_carousels===true;
         this.categoryCarousels=result.catalog_carousels===true;
         if (!this.categoryCarousels) this.patch({gameCategories: [], categoryGames: {}});

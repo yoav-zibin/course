@@ -9,8 +9,7 @@ import {usePortal} from './core';
 import {nativeLaunch} from './nativeLaunch';
 import {Button, Card, Copy, Notice, Row, Title, colors} from './ui/components';
 import {Context, Screen, text} from './ui/context';
-import {Chats} from './ui/Chats';
-import {CallOverlay,type Call} from './ui/CallOverlay';
+import type {Call} from './ui/CallOverlay';
 import {Catalog, GameDetail, Matches, LocalMatches} from './ui/screens';
 import {CatalogViewport} from './ui/catalog-viewport';
 import {AccountDialog} from './ui/AccountDialog';
@@ -80,6 +79,8 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const fillBoard=fittedBoard&&fillsMatchLandscape(p.selectedMatch?.game_id,width,height);
   const [localOnly]=useState(readLocalUiTest);
   const [screen, setScreen] = useState<Screen>('games');
+  const [home,setHome]=useState(!localOnly&&(Platform.OS!=='web'||(!window.location.hash&&!window.location.search)));
+  const [pickGame,setPickGame]=useState(0);
   const [chat,setChat]=useState(''),[friend,setFriend]=useState('');
   const [call,setCall]=useState<(Call & {owner:string})|null>(null);
   const chatScope=JSON.stringify([p.baseUrl,p.account?.id]);
@@ -121,7 +122,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     if(window.location.pathname!==path||window.location.search||window.location.hash)window.history.replaceState(null,'',path);
   };
   const clearInvite = () => {navigation.current++; acceptingInvite.current=''; setPendingInvite(''); setInvitePreview(null);};
-  const navigate = (next: Screen) => {onCloseMatchMenu();history.stopPlayback();clearInvite();if(next==='games')p.actions.clearGame();else p.actions.clearMatch(); setScreen(next); writeRoute(next);};
+  const navigate = (next: Screen) => {setHome(false);onCloseMatchMenu();history.stopPlayback();clearInvite();if(next==='games')p.actions.clearGame();else p.actions.clearMatch(); setScreen(next); writeRoute(next);};
   backAction.current=()=>navigate('matches');
   const openGame = async (id: string, replace = false) => {
     clearInvite();
@@ -158,6 +159,8 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
   const receiveLink = async (raw: string | null, attributed=false) => {
     if(!raw)return;
     const target=playerLink(raw,routeBase);
+    const homeUrl=new URL(raw,routeBase);
+    setHome(!localOnly&&['/','/portal','/portal/'].includes(homeUrl.pathname)&&!homeUrl.search&&!homeUrl.hash);
     if (Platform.OS === 'web' && target?.kind === 'app-login') { setAppSession(target.id); return; }
     if(!attributed)await p.actions.rememberAttribution(raw);
     if(!target)return;
@@ -370,6 +373,10 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     {(!p.network || p.pending>0) && <Notice>{p.network ? t('ui.offline.online','Online') : t('ui.offline.offline','Offline')} · {p.pending} {copyText('pending saves')}. {p.localMatches.some(match=>match.saving_on_device)?copyText('Saving on this device…'):p.pending ? copyText('Your progress is saved locally and will sync to the cloud when connected.') : copyText('Downloaded single-player games keep working offline; progress syncs when you reconnect.')}</Notice>}
           {notificationBanner&&!inbox&&<View style={{gap:10}}><NotificationItem item={notificationBanner} onOpen={openNotification}/>{!gameVisible&&<Button compact secondary onPress={()=>setNotificationBanner(null)}>{copyText('Dismiss')}</Button>}</View>}
   </>;
+  const chatHome=p.messengerAvailable&&home&&screen==='games'&&!p.selectedGameId&&!gameVisible;
+  const Chats=(chatHome||screen==='chats')?(require('./ui/Chats') as typeof import('./ui/Chats')).Chats:null;
+  const chatView=Chats&&<Chats pickGame={pickGame} initialRoom={chat} friend={friend} openInvite={openInvite} onCall={v=>setCall({...v,owner:chatScope})}/>;
+  const CallOverlay=call?(require('./ui/CallOverlay') as typeof import('./ui/CallOverlay')).CallOverlay:null;
   const contentBody=<>
     {(notice || p.error) && <Notice error onDismiss={()=>{setNotice('');p.actions.clearError();}}>{notice || p.error}</Notice>}
     {p.storageError && <Notice error>{p.storageError}</Notice>}
@@ -384,8 +391,8 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     {pendingInvite&&!p.account&&invitePreview?.usable&&<Card><Title small>{copyText('You’re invited to play')}</Title><Copy muted>{copyText('Log in or continue as a guest to join this match.')}</Copy><Row><Button onPress={()=>setAccount(true)}>{copyText('Log in to join')}</Button><Button secondary onPress={()=>{p.actions.watchInvite();clearInvite();replaceMatchRoute(invitePreview.match);}}>{copyText('Watch match')}</Button></Row></Card>}
     {!p.ready || (openingLink && !p.selectedMatch && !p.error && screen==='matches') ? <View style={s.loading}><ActivityIndicator size="large" color={colors.accent}/><Copy muted>{copyText("Loading BuildPlay…")}</Copy></View>
       : MatchStage ? <MatchStage invitePrompt={Boolean(pendingInvite&&invitePreview?.usable)} menuOpen={matchMenuOpen} onCloseMenu={onCloseMatchMenu} menuHeader={header} menuExtras={extras} history={history} onMenuDismissed={menuDismissed}/>
-      : screen==='games' ? p.selectedGameId ? <GameDetail /> : <Catalog viewport={catalogViewport} />
-      : screen==='chats' ? <Chats initialRoom={chat} friend={friend} openInvite={openInvite} onCall={v=>setCall({...v,owner:chatScope})}/>
+      : screen==='games' ? p.selectedGameId ? <GameDetail /> : <>{chatHome&&chatView}<Catalog viewport={catalogViewport} /></>
+      : screen==='chats' ? chatView
       : screen==='matches' ? <Matches />
       : <LocalMatches />}
   </>;
@@ -413,7 +420,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
         </ScrollView>}
         {matchFocused&&matchLinks}
       </View>
-      {call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{navigate('chats');setFriend('');setChat(call.room);}}/>}
+      {CallOverlay&&call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{setPickGame(v=>v+1);navigate('chats');setFriend('');setChat(call.room);}}/>}
       {!matchMenuOpen&&!account&&!inbox&&<NotificationPrompt/>}
       {account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}
       {inbox!==null&&<NotificationInbox visible={inbox} onClose={()=>setInbox(false)} onOpen={openNotification}/>}

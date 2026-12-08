@@ -19,14 +19,14 @@ class Signal(BaseModel):
 
 
 def ice_servers(user):
-    servers = [{"urls": ["stun:stun.l.google.com:19302", "stun:buildplay.fun:3478"]}]
+    servers = [{"urls": ["stun:stun.l.google.com:19302"]}]
     try:
         secret = Path("/etc/buildplay/turn-secret").read_bytes().strip()
     except FileNotFoundError:
         return servers
     username = f"{int(time.time()) + 3600}:{user}"
     credential = base64.b64encode(hmac.digest(secret, username.encode(), hashlib.sha1)).decode()
-    return [*servers, {"urls": ["turn:buildplay.fun:3478?transport=udp", "turn:buildplay.fun:3478?transport=tcp"],
+    return [*servers, {"urls": ["stun:buildplay.fun:3478"]}, {"urls": ["turn:buildplay.fun:3478?transport=udp", "turn:buildplay.fun:3478?transport=tcp"],
                        "username": username, "credential": credential}]
 
 
