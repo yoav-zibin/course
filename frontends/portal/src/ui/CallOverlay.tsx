@@ -37,7 +37,7 @@ export function CallOverlay({call,hangup,play}:{call:Call;hangup:()=>void;play:(
     const path=`/messenger/rooms/${call.room}/calls/${call.id}`;
     let gone=false,local:any,timer:ReturnType<typeof setTimeout>,seq=0,joined=false;
     const peers=new Map<string,any>(),waiting=new Map<string,any[]>();
-    const api=p.actions.request;
+    const api=p.actions.messengerRequest;
     const send=(peer:string,kind:string,data:any)=>api('POST',path,{peer,kind,data:JSON.stringify(data)});
     function peerFor(id:string,ice:any[]){
       if(peers.has(id))return peers.get(id);

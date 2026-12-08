@@ -25,7 +25,7 @@ function useFeed(path:string,scope:string,inbox=false){
     const cache='buildplay.chat.'+JSON.stringify([scope,path]);
     let state:Page={items:[],older:null},initialized=false;
     setPage(state);setError('');
-    const api=p.actions.request;
+    const api=p.actions.messengerRequest;
     const merge=(items:Item[])=>{
       const sorted=Array.from(new Map(items.map(i=>[i.id,i])).values()).sort((a,b)=>a.stamp-b.stamp);
       return inbox?recent(sorted):sorted;
@@ -34,6 +34,7 @@ function useFeed(path:string,scope:string,inbox=false){
       do {
         const next=await api('GET',path+(initialized?'?after='+cursor:''));
         if(!alive)return;
+        if(initialized && next.items.length===0){setError('');return;}
         const items=merge([...state.items,...next.items]);
         state={items,room:next.room,older:initialized?state.older:next.older};
         cursor=next.items.at(-1)?.stamp??cursor;initialized=true;
@@ -72,9 +73,9 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople}:{room:Room;me:st
   const [draft,setDraft]=useState(''),[games,setGames]=useState(false),[query,setQuery]=useState('');
   const [results,setResults]=useState<{id:string;name:string;allowed_player_counts?:number[]}[]>([]);
   const [settings,setSettings]=useState(false);
-  useEffect(()=>{if(!games)return;let live=true;const timer=setTimeout(()=>void p.actions.request('GET','/v2/games?limit=12&q='+encodeURIComponent(query)).then(r=>{if(live)setResults(r.items);}).catch(()=>{}),180);return()=>{live=false;clearTimeout(timer);};},[query,games,p.actions]);
+  useEffect(()=>{if(!games)return;let live=true;const timer=setTimeout(()=>void p.actions.messengerRequest('GET','/v2/games?limit=12&q='+encodeURIComponent(query)).then(r=>{if(live)setResults(r.items);}).catch(()=>{}),180);return()=>{live=false;clearTimeout(timer);};},[query,games,p.actions]);
   const send=async(kind:Item['kind'],text='')=>{
-    const id=randomUUID();await p.actions.request('POST',path,{nonce:id,kind,text});
+    const id=randomUUID();await p.actions.messengerRequest('POST',path,{nonce:id,kind,text});
     if(kind==='audio'||kind==='video')onCall({room:room.id,id,video:kind==='video',members:room.members});
     await feed.refresh();
   };
@@ -84,13 +85,13 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople}:{room:Room;me:st
     <Row><Button compact secondary onPress={()=>run(()=>send('audio'))}>Audio call</Button><Button compact secondary onPress={()=>run(()=>send('video'))}>Video call</Button>
       <Button compact secondary onPress={()=>setGames(!games)}>Play</Button><Button compact secondary onPress={()=>setSettings(!settings)}>People</Button></Row>
     {settings&&Object.entries(room.members).filter(([id])=>id!==me).map(([id,n])=><Row key={id}><Copy>{n}</Copy>
-      <Button compact secondary onPress={()=>run(async()=>{await p.actions.request('PUT','/messenger/blocks/'+encodeURIComponent(id));onPeople();})}>Block</Button></Row>)}
+      <Button compact secondary onPress={()=>run(async()=>{await p.actions.messengerRequest('PUT','/messenger/blocks/'+encodeURIComponent(id));onPeople();})}>Block</Button></Row>)}
     {games&&<View style={s.section}><Field label="Find a game" value={query} onChangeText={setQuery}/>
       {results.filter(g=>g.allowed_player_counts?.some(n=>n>=2)??true).map(game=><Button key={game.id} compact secondary onPress={()=>run(async()=>{
         const count=Object.keys(room.members).length;
         const allowed=game.allowed_player_counts||[2];
         const target=allowed.find(n=>n>=count)??Math.max(...allowed);
-        const match=await p.actions.request('POST','/matches',{game_id:game.id,target_player_count:target,client_match_id:randomUUID()});
+        const match=await p.actions.messengerRequest('POST','/matches',{game_id:game.id,target_player_count:target,client_match_id:randomUUID()});
         await send('match',match.id);await openMatch(match.id,match);
       })}>{game.name}</Button>)}
       {p.myMatches.filter(m=>m.match_kind==='multiplayer'&&!m.cloud_pending&&m.status!=='over').map(m=><Button key={m.id} secondary compact onPress={()=>run(()=>send('match',m.id))}>Share {p.matchGames[m.game_id]?.name||m.game_id} match</Button>)}</View>}
@@ -119,7 +120,7 @@ function Inbox({initialRoom,friend,onCall,openInvite}:Parameters<typeof Chats>[0
   const [room,setRoom]=useState<Room|null>(null),[compose,setCompose]=useState(false),[ids,setIds]=useState(''),[title,setTitle]=useState('');
   const [people,setPeople]=useState<Person[]>([]),[phones,setPhones]=useState<PhoneContact[]>([]),[imported,setImported]=useState(false),[search,setSearch]=useState('');
   const [found,setFound]=useState<Person[]>([]);
-  const api=p.actions.request;
+  const api=p.actions.messengerRequest;
   const invite=p.baseUrl+'/portal#friend='+encodeURIComponent(me);
   const open=useCallback(async(members:string[],group='')=>{const r=await api('POST','/messenger/rooms',{members,title:group});setRoom(r);setCompose(false);},[api]);
   const loadPeople=useCallback(async()=>{setPeople(await api('GET','/messenger/people'));},[api]);

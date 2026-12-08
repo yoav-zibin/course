@@ -7,7 +7,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Last updated: November 22, 2026."
+      "text": "Last updated: December 7, 2026."
     },
     {
       "kind": "paragraph",
@@ -27,6 +27,14 @@
     {
       "kind": "bullet",
       "text": "Account information. When you log in, we receive a unique identifier from the login method you choose (Google, phone number, or email address), plus the profile details your provider shares — currently your name and, for Google logins, your email address and profile picture. If you log in with a phone number or email address, we store that number or address so we can send you login codes."
+    },
+    {
+      "kind": "bullet",
+      "text": "Chats and calls. BuildPlay stores your messages, conversation membership, shared games and block settings to deliver them to the intended accounts. Participants can retain their copies. When you join a call, participants exchange connection information through BuildPlay. Audio and video travel between participants directly or through our relay. We do not record calls."
+    },
+    {
+      "kind": "bullet",
+      "text": "Contact matching. If you choose Import contacts in the mobile app, we compare phone numbers and email addresses from your selected address book access with linked BuildPlay accounts. Contact names stay on your device. We do not save the uploaded address book. You choose whether to send an invitation in your messaging or email app."
     },
     {
       "kind": "bullet",

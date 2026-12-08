@@ -518,9 +518,14 @@ export class PortalStore {
           cursor = page.cursor;
           if (!page.more) break;
         }
+        if (cursor===saved.stamp) {
+          this.patch({cursors:{...this.state.cursors,myMatches:saved.older??null}});
+          return [];
+        }
         await this.repository.mutate(this.identity(), data => {
           guard();
-          reconcileMatchCache(data,removed,new Set(all.keys()));
+          const retained = new Set([...all.keys(), ...data.archivedMatches.map(m=>m.id).filter(id=>!removed.has(id))]);
+          reconcileMatchCache(data,removed,retained);
         });
         await this.reloadData();guard();
         await this.saveMatchIndex([...all.values()]);guard();
@@ -1965,6 +1970,7 @@ export class PortalStore {
     refreshLocalMatchFromStorage: (key?:string|null) => this.refreshLocalMatchFromStorage(key),
     rememberAttribution:(url:string)=>this.rememberAttribution(url),
     watchInvite:()=>{if(this.requestedLink?.kind==='invite')this.requestedLink=this.state.selectedMatch?{kind:'match',id:this.state.selectedMatch.id}:null;},
+    messengerRequest: (method: string,path:string,body?:unknown) => this.request(method,path,body),
     request: (method: string, path: string, body?: any) => this.perform(() => this.request(method, path, body), false),
     listPreviousOpponents: (matchId: string) => this.request('GET', `/matches/${encodeURIComponent(matchId)}/previous-opponents`),
     requestRematch: async (match: Match) => {

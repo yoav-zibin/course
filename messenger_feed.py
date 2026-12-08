@@ -25,6 +25,9 @@ def read(store, stream, after=None, before=None):
     def page(i):
         return head if i == head["page"] else store.raw_get(ref(store, stream, i))
     lo, hi = 0, head["page"]
+    if after is not None and (not head["items"] or after >= head["items"][-1]["stamp"]):
+        return {"items": [], "older": None, "more": False,
+                "latest": head["items"][-1]["stamp"] if head["items"] else 0}
     if after is not None:
         while lo < hi:
             mid = (lo + hi) // 2
