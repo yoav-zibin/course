@@ -7,8 +7,8 @@ import path from 'node:path';
 const reportingAssets=[
   '/static/shared/device-storage.js?v=1',
   '/static/shared/bug-report-outbox.js?v=3',
-  '/static/site-bug-report.js?v=7',
-  '/static/site-bug-report.css?v=7',
+  '/static/site-bug-report.js?v=8',
+  '/static/site-bug-report.css?v=8',
   '/static/app/site-bug-capture.js?v=1',
 ];
 const filesIn=directory=>readdirSync(directory,{withFileTypes:true}).flatMap(item=>item.isDirectory()
@@ -65,7 +65,7 @@ self.addEventListener('fetch',event=>{
 
   event.respondWith(response);
   if(observe)event.waitUntil(response.then(async result=>{
-    if(cacheHit||result.status<400||result.status>=600)return;
+    if(cacheHit||result.status<400||result.status===404||result.status>=600)return;
     const client=await self.clients.get(event.clientId);
     const path=url.pathname.replace(/(\\/(?:invites|match|app-sessions)\\/)\\S+/g,'$1[redacted]');
     client?.postMessage({type:'buildplay-http-error',method:request.method,path,status:result.status});

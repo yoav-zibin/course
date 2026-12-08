@@ -46,15 +46,17 @@ test('automatic queue failures are swallowed without opening a user flow',async(
   assert.equal(calls,10,'at most five telemetry events and five automatic reports');
 });
 
-test('native fetch reports HTTP failures without consuming the response or reporting offline failures',async()=>{
+test('native fetch reports HTTP failures other than 404 without consuming the response',async()=>{
   const reports:BugReportBody[]=[];
-  configureReporter(createReporter('',()=>[],async()=>{},{
+  const telemetry:string[]=[];
+  configureReporter(createReporter('',()=>[],async(_url,options)=>{telemetry.push(JSON.parse(String(options.body)).message);},{
     submit:async body=>{reports.push(body);},
   }));
   try{
     const failure=new Response('server detail',{status:503});
     const observed=observeHttpResponses(async input=>{
       const url=String(input);
+      if(url.endsWith('/not-found'))return new Response('missing',{status:404});
       if(url.endsWith('/offline'))throw new Error('offline');
       if(url.endsWith('/ok'))return new Response(null,{status:204});
       return failure;
@@ -65,7 +67,11 @@ test('native fetch reports HTTP failures without consuming the response or repor
     await observed('https://example.test/bug-reports',{method:'POST'});
     await observed('https://example.test/client-errors',{method:'POST'});
     await observed('https://example.test/ok');
+    const notFound=await observed('https://example.test/not-found');
+    assert.equal(notFound.status,404);
+    assert.equal(await notFound.text(),'missing');
     await assert.rejects(observed('https://example.test/offline'),/offline/);
     assert.deepEqual(reports.map(body=>body.text),['Automatic client error (http_error): HTTP 503 POST /missing']);
+    assert.deepEqual(telemetry,['HTTP 503 POST /missing']);
   }finally{configureReporter(()=>{});}
 });

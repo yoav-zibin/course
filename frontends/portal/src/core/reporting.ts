@@ -39,7 +39,7 @@ export function configureReporter(next:Reporter){
 export function reportClientIssue(kind:string,error:unknown){recordDiagnosticLog('error',kind,error);report?.(kind,error);}
 
 export function reportHttpError(method:string,url:string,status:number) {
-  if(!Number.isInteger(status)||status<400||status>=600)return;
+  if(!Number.isInteger(status)||status<400||status===404||status>=600)return;
   const path=diagnosticPath(url);
   if(/^\/(?:bug-reports|client-errors)\/?$/.test(path))return;
   const message=`HTTP ${status} ${method.toUpperCase()} ${path}`;

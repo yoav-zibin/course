@@ -7,7 +7,7 @@ const label='Report a bug or request a feature';
 
 test.describe('HTTP error reporting with an active service worker',()=>{
   test.use({serviceWorkers:'allow'});
-  test('the active service worker reports script HTTP errors but skips offline requests and navigation',async({page,context})=>{
+  test('the active service worker skips 404s and reports other script HTTP errors',async({page,context})=>{
     const sent:any[]=[];
     await page.route('**/bug-reports',route=>{
       sent.push(route.request().postDataJSON());
@@ -31,9 +31,9 @@ test.describe('HTTP error reporting with an active service worker',()=>{
     },missing);
     expect(result).toEqual([404,404]);
     expect((await workerResponse).status()).toBe(404);
+    expect(await page.evaluate(()=>fetch('/health?private=fixture-query-value',{method:'POST'}).then(response=>response.status))).toBe(405);
     await expect.poll(()=>sent.filter(body=>body.diagnostics.automatic_error.kind==='http_error').map(body=>body.text).sort()).toEqual([
-      `Automatic client error (http_error): HTTP 404 GET ${missing}`,
-      `Automatic client error (http_error): HTTP 404 POST ${missing}`,
+      'Automatic client error (http_error): HTTP 405 POST /health',
     ]);
     expect(JSON.stringify(sent)).not.toContain('fixture-query-value');
 

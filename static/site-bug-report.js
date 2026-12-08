@@ -169,7 +169,7 @@
   }
   function ownEndpoint(url) {return /^\/(?:bug-reports|client-errors)\/?$/.test(path(url));}
   function reportHttpError(method, url, status) {
-    if (!Number.isInteger(status) || status < 400 || status >= 600 || ownEndpoint(url)) return;
+    if (!Number.isInteger(status) || status < 400 || status === 404 || status >= 600 || ownEndpoint(url)) return;
     const safePath = path(url);
     if (claimed) portalHttpError?.(method, safePath, status);
     else reportIssue("http_error", {message: `HTTP ${status} ${method} ${safePath}`, url: safePath});

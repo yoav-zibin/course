@@ -73,6 +73,7 @@ and unhandled promise rejections, automatically submit recent diagnostics and
 the authenticated account identity when available. Native Fetch and
 XMLHttpRequest also report HTTP 4xx and 5xx responses. The web service worker
 reports same-origin Fetch and XMLHttpRequest failures from controlled pages.
+Both web and native reporting skip HTTP 404 responses.
 The page recorder covers requests made before the worker takes control and
 cross-origin responses whose status is accessible to JavaScript. These HTTP
 reports include the method, sanitized URL path and status. Browser navigations,
