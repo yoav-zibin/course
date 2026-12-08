@@ -155,7 +155,7 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
   const open=useCallback(async(members:string[],group='')=>{const r=await api('POST','/messenger/rooms',{members,title:group});setRoom(r);setCompose(false);},[api]);
   const loadPeople=useCallback(async()=>{setPeople(await api('GET','/messenger/people'));},[api]);
   useEffect(()=>{void loadPeople().catch(()=>{});},[loadPeople]);
-  useEffect(()=>{let live=true;if(initialRoom)void api('GET','/messenger/rooms/'+initialRoom).then(r=>{if(live)setRoom(r.room);}).catch(()=>{});
+  useEffect(()=>{let live=true;if(initialRoom)void api('GET','/messenger/rooms/'+initialRoom).then(r=>{if(live){setRoom(r.room);setCompose(false);}}).catch(()=>{});
     else if(friend&&friend!==me)void open([friend]).catch(()=>{});return()=>{live=false;};},[initialRoom,friend,me,open,api]);
   const contacts=async()=>{
     const book=await readContacts(),identifiers=[...new Set(book.flatMap(p=>p.identifiers))];
