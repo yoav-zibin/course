@@ -113,6 +113,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     try {
       if(!singlePlayer){
         const next=await p.actions.requestRematch(match);
+        onCloseMenu();
         await openMatch(next.id,next);return;
       }
       const computers=match.players.filter(player=>player.kind==='computer').length;
@@ -120,6 +121,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
       const next=await p.actions.startPractice(match.game_id,{humans:match.players.length-computers,computers,humanSeat,
         gameVersion:match.game_version,sourceMatchId:local?undefined:match.id,presentOpening:true,
         ...(computers?{}:{names:match.players.map(player=>player.name||copyText('Player'))})});
+      onCloseMenu();
       showSelectedMatch(next.id,next.invite_code);
       const previousHuman=match.players.find(player=>player.kind==='human');
       const opener=next.players.find(player=>player.player_index===next.initialTurn?.[0]);

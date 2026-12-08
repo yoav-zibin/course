@@ -180,14 +180,14 @@ def test_native_draft_must_keep_keyboard_focus_after_controlled_updates():
 
 def test_default_bug_control_floats_beside_navigation_without_covering_it_or_reserving_a_row():
     value = driver()
-    bug = ET.Element("node", {"bounds": "[15,70][123,166]"})
+    bug = ET.Element("node", {"bounds": "[150,70][258,166]"})
     value.wait = lambda *args, **options: bug
-    value.dump = lambda: ET.fromstring('''<hierarchy><node content-desc="Games" bounds="[150,110][570,210]"/></hierarchy>''')
+    value.dump = lambda: ET.fromstring('''<hierarchy><node content-desc="Menu" bounds="[15,70][123,166]"/></hierarchy>''')
     value.assert_bug_control("home", clear_navigation=True)
-    value.dump = lambda: ET.fromstring('''<hierarchy><node content-desc="Games" bounds="[60,110][500,210]"/></hierarchy>''')
+    value.dump = lambda: ET.fromstring('''<hierarchy><node content-desc="Menu" bounds="[100,70][208,166]"/></hierarchy>''')
     with pytest.raises(RuntimeError, match="covers"):
         value.assert_bug_control("home", clear_navigation=True)
-    value.dump = lambda: ET.fromstring('''<hierarchy><node content-desc="Games" bounds="[150,180][570,280]"/></hierarchy>''')
+    value.dump = lambda: ET.fromstring('''<hierarchy><node content-desc="Menu" bounds="[15,180][123,276]"/></hierarchy>''')
     with pytest.raises(RuntimeError, match="separate header row"):
         value.assert_bug_control("home", clear_navigation=True)
     bug.set("bounds", "[400,70][508,166]")
