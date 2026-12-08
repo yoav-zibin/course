@@ -2082,7 +2082,7 @@ class GamePlatform:
 
     def get_game_version(
         self, game_id: str, version: int, *, caller_id: str | None = None,
-        include_code: bool = True,
+        include_code: bool = True, allow_stale_public_cover: bool = False,
     ) -> Game:
         """Old versions stay available, even after the game is deleted, because matches
         created with them still need their code. Covers can skip code loading and
@@ -2093,6 +2093,12 @@ class GamePlatform:
 
         def read() -> Game:
             game = reader(game_id, version)
+            if game is None and allow_stale_public_cover and version > 0:
+                current_reader = getattr(self._store, "get_game_without_code", self._store.get_game)
+                current = current_reader(game_id)
+                if (current and current.is_declarative and current.published and not current.deleted
+                        and version < current.version and current.cover_digest):
+                    return current
             if game is None or not game.is_declarative:
                 raise NotFoundError("game version not found")
             if not game.published:

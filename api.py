@@ -1186,7 +1186,16 @@ def get_game_cover(
 ) -> Response:
     """The game's cover image (the first image of its import package), as SVG.
     Imported games always carry their cover in the package."""
-    game = platform.get_game_version(game_id, version, caller_id=caller_id, include_code=False)
+    game = platform.get_game_version(
+        game_id, version, caller_id=caller_id, include_code=False, allow_stale_public_cover=True,
+    )
+    if game.version != version:
+        # Cached catalog cards can outlive an unpinned version. Redirect to the
+        # current public cover without caching that choice under the old URL.
+        return RedirectResponse(
+            GameSummaryOut.of(game, include_schemas=False).cover_url,
+            headers={"Cache-Control": "private, no-store"},
+        )
     images = (game.import_package or {}).get("images") or []
     if not images:
         raise HTTPException(404, "No approved cover")

@@ -142,6 +142,27 @@ def test_new_versions_have_distinct_urls_and_validators(cover_api):
     assert api.request("GET", old_url).text == before.text
 
 
+def test_retired_cover_redirects_to_current_public_cover(cover_api):
+    api = cover_api
+    owner, game_id, old_url = create_cover(api)
+    store = api.platform._store
+    game = store.get_game_version(game_id, 1)
+    updated_svg = SVG.replace("blue", "red")
+    store.add_game_version(replace(game, version=2, import_package={**game.import_package,
+        "images": [{"caption": "New cover", "svg": updated_svg}]}))
+    store.delete_game_version(game_id, 1)
+
+    response = api.client.get(old_url, follow_redirects=False)
+    assert response.status_code == 307
+    assert response.headers["cache-control"] == "private, no-store"
+    assert response.headers["location"].startswith(f"/games/{game_id}/versions/2/cover?v=")
+    assert api.client.get(response.headers["location"]).text == updated_svg
+    assert api.client.get(f"/games/{game_id}/versions/1").status_code == 404
+
+    api.ok("POST", f"/games/{game_id}/unpublish", as_user=owner)
+    assert api.client.get(old_url, follow_redirects=False).status_code == 404
+
+
 def test_query_cover_reads_two_metadata_documents_and_reuses_the_read_cache():
     store = query_store()
     api = Api(store=store)
