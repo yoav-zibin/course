@@ -79,7 +79,6 @@ class EmailAuthConfig(_Section):
 
 
 class AuthConfig(_Section):
-    outlook_contacts_client_id: str = ""
     google: GoogleAuthConfig = GoogleAuthConfig()
     sms: SmsAuthConfig = SmsAuthConfig()
     email: EmailAuthConfig = EmailAuthConfig()

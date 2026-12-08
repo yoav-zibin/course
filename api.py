@@ -751,7 +751,6 @@ def auth_config(request: Request) -> AuthConfigOut:
     config = _auth_config_of(request)
     return AuthConfigOut(
         google_client_id=config.google.client_id,
-        outlook_contacts_client_id=config.outlook_contacts_client_id,
         phone_login_enabled=config.sms.provider != "log",
         phone_call_enabled=config.sms.provider == "verify" or (config.sms.provider == "twilio" and config.sms.twilio_voice_enabled),
         email_login_enabled=config.email.provider != "log",

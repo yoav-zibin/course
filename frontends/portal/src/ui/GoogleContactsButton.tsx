@@ -1,10 +1,9 @@
 import type {PhoneContact} from '../platform/contact-book';
 
-export type CloudContactProps = {
+export type GoogleContactProps = {
   googleId?: string;
-  outlookId?: string;
   onImport: (read: () => Promise<PhoneContact[]>) => Promise<void>;
   busy: boolean;
 };
 
-export default function CloudContactButtons(_props: CloudContactProps) { return null; }
+export default function GoogleContactsButton(_props: GoogleContactProps) { return null; }

@@ -1,9 +1,8 @@
 import React, {useEffect, useState} from 'react';
-import {BrowserCacheLocation, PublicClientApplication} from '@azure/msal-browser';
 import {loadGoogleIdentity} from '../platform/google-identity';
-import {readCloudContacts} from '../platform/cloud-contacts';
+import {readGoogleContacts} from '../platform/google-contacts';
 import {Button, Notice} from './components';
-import type {CloudContactProps} from './CloudContactButtons';
+import type {GoogleContactProps} from './GoogleContactsButton';
 
 const googleScope = 'https://www.googleapis.com/auth/contacts.readonly';
 
@@ -21,37 +20,22 @@ function googleToken(clientId: string): Promise<string> {
   });
 }
 
-export default function CloudContactButtons({googleId, outlookId, onImport, busy}: CloudContactProps) {
+export default function GoogleContactsButton({googleId, onImport, busy}: GoogleContactProps) {
   const [googleReady, setGoogleReady] = useState(false);
-  const [outlook, setOutlook] = useState<PublicClientApplication>();
   const [failed, setFailed] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
     let active = true;
     setGoogleReady(false);
-    setOutlook(undefined);
     setFailed(false);
     const onError = () => { if (active) setFailed(true); };
     if (googleId) void loadGoogleIdentity('oauth2').then(() => active && setGoogleReady(true)).catch(onError);
-    if (outlookId) {
-      const client = new PublicClientApplication({
-        auth: {clientId: outlookId, authority: 'https://login.microsoftonline.com/common',
-          redirectUri: location.origin + '/static/outlook-contacts.html'},
-        cache: {cacheLocation: BrowserCacheLocation.MemoryStorage},
-      });
-      void client.initialize().then(() => active && setOutlook(client)).catch(onError);
-    }
     return () => {active = false;};
-  }, [googleId, outlookId, attempt]);
+  }, [googleId, attempt]);
 
   return <>
     {googleId && <Button compact secondary disabled={busy || !googleReady} onPress={() => onImport(async () =>
-      readCloudContacts('Google', await googleToken(googleId)))}>Import Google contacts</Button>}
-    {outlookId && <Button compact secondary disabled={busy || !outlook} onPress={() => onImport(async () => {
-      const result = await outlook!.acquireTokenPopup({scopes: ['https://graph.microsoft.com/Contacts.Read'], prompt: 'select_account'});
-      try {return await readCloudContacts('Outlook', result.accessToken);}
-      finally {await outlook!.clearCache();}
-    })}>Import Outlook contacts</Button>}
+      readGoogleContacts(await googleToken(googleId)))}>Import Google contacts</Button>}
     {failed && <><Notice error>Could not load contact import.</Notice><Button compact secondary onPress={() => setAttempt(n => n + 1)}>Retry</Button></>}
   </>;
 }

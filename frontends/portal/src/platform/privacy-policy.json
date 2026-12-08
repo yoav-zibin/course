@@ -34,7 +34,7 @@
     },
     {
       "kind": "bullet",
-      "text": "Contact matching. If you choose Import contacts in the mobile app, we compare phone numbers and email addresses from your selected address book access with linked BuildPlay accounts. Contact names stay on your device. We do not save the uploaded address book. You choose whether to send an invitation in your messaging or email app. On the web, you can authorize read-only access to Google or Outlook contacts for the same matching process."
+      "text": "Contact matching. If you choose Import contacts in the mobile app, we compare phone numbers and email addresses from your selected address book access with linked BuildPlay accounts. Contact names stay on your device. We do not save the uploaded address book. You choose whether to send an invitation in your messaging or email app. On the web, you can authorize read-only access to Google contacts for the same matching process."
     },
     {
       "kind": "bullet",

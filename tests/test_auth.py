@@ -85,14 +85,12 @@ def test_auth_config_reports_the_enabled_login_methods() -> None:
     api = Api(
         auth_config=AuthConfig(
             google=GoogleAuthConfig(client_id="g-client"),
-            outlook_contacts_client_id="outlook-client",
             sms=SmsAuthConfig(provider="twilio"),
             email=EmailAuthConfig(provider="smtp"),
         )
     )
     assert api.ok("GET", "/auth/config") == {
         "google_client_id": "g-client",
-        "outlook_contacts_client_id": "outlook-client",
         "phone_login_enabled": True,
         "phone_call_enabled": False,
         "email_login_enabled": True,
@@ -102,7 +100,6 @@ def test_auth_config_reports_the_enabled_login_methods() -> None:
 def test_auth_config_is_all_disabled_by_default() -> None:
     assert Api().ok("GET", "/auth/config") == {
         "google_client_id": "",
-        "outlook_contacts_client_id": "",
         "phone_login_enabled": False,
         "phone_call_enabled": False,
         "email_login_enabled": False,

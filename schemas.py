@@ -345,7 +345,6 @@ class AuthConfigOut(BaseModel):
     """Which login methods the website should offer. Public information."""
 
     google_client_id: str
-    outlook_contacts_client_id: str = ""
     phone_login_enabled: bool
     phone_call_enabled: bool = False
     email_login_enabled: bool

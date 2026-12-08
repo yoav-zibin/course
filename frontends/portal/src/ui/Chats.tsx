@@ -3,7 +3,7 @@ import {Linking,Platform,Pressable,StyleSheet,TextInput,View,useWindowDimensions
 import {randomUUID} from 'expo-crypto';
 import {getItem,setItem} from '../platform/storage';
 import {readContacts,type PhoneContact} from '../platform/contact-book';
-import CloudContactButtons from './CloudContactButtons';
+import GoogleContactsButton from './GoogleContactsButton';
 import {shareInvite} from '../platform/share';
 import {Button,Copy,Field,Notice,Row,Title,colors} from './components';
 import {useApp} from './context';
@@ -193,7 +193,7 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
       <Title>Chats</Title>
       <Row><Button compact onPress={()=>{setCompose(!compose);setRoom(null);}}>{compose?'Inbox':'New chat'}</Button>
         {Platform.OS==='web'
-          ? <CloudContactButtons googleId={p.authConfig?.google_client_id} outlookId={p.authConfig?.outlook_contacts_client_id} onImport={importContacts} busy={importing}/>
+          ? <GoogleContactsButton googleId={p.authConfig?.google_client_id} onImport={importContacts} busy={importing}/>
           : <Button compact secondary onPress={()=>importContacts(readContacts)}>Import contacts</Button>}
         <Button compact secondary onPress={()=>run(()=>shareInvite(invite))}>Invite friends</Button></Row>
       {compose?<><Field label="Player IDs" hint="Enter another player's ID. Separate IDs with commas for a group." value={ids} autoCapitalize="none" onChangeText={setIds}/>
