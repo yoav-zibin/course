@@ -25,3 +25,36 @@ test('chat creation requires another player and sends each recipient once',async
   ]);
   expect(submitted.postDataJSON().members).toEqual(['other-player']);
 });
+
+test('Google contacts are requested on click and only identifiers go to matching',async({page,request})=>{
+  const account=await createUser(request,uniqueName('Contact importer'));
+  await loginAs(page,account);
+  await page.route('**/auth/config',route=>route.fulfill({json:{google_client_id:'fixture-client'}}));
+  await page.addInitScript(()=>{
+    (window as any).google={accounts:{oauth2:{
+      initTokenClient:({callback,scope}:any)=>({requestAccessToken:()=>{
+        if(scope!=='https://www.googleapis.com/auth/contacts.readonly')throw Error('Unexpected permission');
+        callback({access_token:'fixture-token'});
+      }}),
+      hasGrantedAllScopes:()=>true,
+    }}};
+  });
+  let reads=0, matches=0;
+  await page.route('https://people.googleapis.com/**',route=>{
+    reads++;
+    return route.fulfill({json:{connections:[{names:[{displayName:'Private contact name'}],emailAddresses:[{value:'Friend@Example.org'}]}]}});
+  });
+  await page.route('**/messenger/contacts',route=>{
+    matches++;
+    expect(route.request().postDataJSON()).toEqual({identifiers:['friend@example.org']});
+    return route.fulfill({json:[{id:'friend',name:'BuildPlay friend',identifier:'friend@example.org'}]});
+  });
+  await page.goto('/portal#chats');
+  const button=page.getByRole('button',{name:'Import Google contacts',exact:true});
+  await expect(button).toBeEnabled();
+  expect([reads,matches]).toEqual([0,0]);
+  await button.click();
+  await expect(page.getByText('BuildPlay friend',{exact:true})).toBeVisible();
+  await expect(page.getByText('1 on BuildPlay · 0 to invite')).toBeVisible();
+  expect([reads,matches]).toEqual([1,1]);
+});
