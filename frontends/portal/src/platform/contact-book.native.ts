@@ -15,8 +15,13 @@ export async function readContacts(): Promise<PhoneContact[]> {
       pageSize:250,pageOffset:offset});
     for (const contact of page.data) {
       const emails = (contact.emails || []).map(e => e.email?.trim().toLowerCase());
-      const phones = (contact.phoneNumbers || []).map(p => parsePhoneNumberFromString(p.number || '',
-        (p.countryCode?.toUpperCase() as CountryCode | undefined) || region)?.number);
+      const phones = (contact.phoneNumbers || []).map(phone => {
+        if (!phone.number) return;
+        const country = (phone.countryCode?.toUpperCase() as CountryCode | undefined) || region;
+        const parsed = parsePhoneNumberFromString(phone.number, country);
+        if (parsed || country === 'US') return parsed?.number;
+        return parsePhoneNumberFromString(phone.number, 'US')?.number;
+      });
       const identifiers = [...emails,...phones].filter((id):id is string => !!id);
       if (identifiers.length) rows.push({name:contact.name,identifiers});
     }
