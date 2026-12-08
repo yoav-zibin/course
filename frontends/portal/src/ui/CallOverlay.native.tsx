@@ -22,7 +22,7 @@ function DragTarget({label,point,move}:{label:string;point:Point;move:(p:Point)=
 
 export function CallOverlay({call,hangup,play}:Props){
   const {p,notify}=useApp(),account=p.account!,me=account.canonical_user_id||account.id;
-  const browser=useRef<WebView>(null),disposed=useRef(false),started=useRef(false);
+  const browser=useRef<WebView<object>>(null),disposed=useRef(false),started=useRef(false);
   const path=`/messenger/rooms/${call.room}/calls/${call.id}`;
   const api=React.useMemo(()=>new PortalApi(p.baseUrl),[p.baseUrl]);
   const url=p.baseUrl+'/static/call-media.html';
@@ -77,7 +77,7 @@ export function CallOverlay({call,hangup,play}:Props){
     onLayout={({nativeEvent:{layout}})=>setArea({width:layout.width,height:layout.height})}
     style={{position:'absolute',top:0,bottom:0,left:0,right:0,zIndex:5,backgroundColor:compact?'transparent':colors.background}}>
     <View pointerEvents="none" style={{position:'absolute',top:0,bottom:0,left:0,right:0}}>
-      <WebView ref={browser} source={{uri:url}} originWhitelist={[p.baseUrl]} onShouldStartLoadWithRequest={r=>r.url===url}
+      <WebView<object> ref={browser} source={{uri:url}} originWhitelist={[p.baseUrl]} onShouldStartLoadWithRequest={r=>r.url===url}
         setSupportMultipleWindows={false} incognito allowsInlineMediaPlayback mediaPlaybackRequiresUserAction={false}
         mediaCapturePermissionGrantType="grantIfSameHostElseDeny" scrollEnabled={false} bounces={false}
         style={{backgroundColor:'transparent'}} containerStyle={{backgroundColor:'transparent'}}
