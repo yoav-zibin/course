@@ -5,7 +5,9 @@ import type {PhoneContact} from './contact-book';
 export async function readContacts(): Promise<PhoneContact[]> {
   const permission = await Contacts.requestPermissionsAsync();
   if (!permission.granted) throw new Error('Allow contact access in Settings to find your friends.');
-  const region=new Intl.Locale(Intl.DateTimeFormat().resolvedOptions().locale).maximize().region as CountryCode|undefined;
+  const locale=Intl.DateTimeFormat().resolvedOptions().locale;
+  const region=(typeof Intl.Locale==='function' ? new Intl.Locale(locale).maximize().region
+    : locale.split(/[-_]/).slice(1).find(part=>/^[a-z]{2}$/i.test(part))?.toUpperCase()) as CountryCode|undefined;
   let offset = 0;
   const rows: PhoneContact[] = [];
   for (;;) {

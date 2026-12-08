@@ -43,7 +43,8 @@ function useFeed(path:string,scope:string,inbox=false){
         cursor=next.items.at(-1)?.stamp??cursor;initialized=true;
         setPage(state);setError('');
         // Keep the corresponding history boundary with the cached page.
-        if(items.length<=120)await setItem(cache,JSON.stringify({state,cursor})).catch(()=>{});
+        const saved=items.length<=120?state:{...state,items:items.slice(-120),older:next.older};
+        await setItem(cache,JSON.stringify({state:saved,cursor})).catch(()=>{});
         if(!next.more)break;
       } while(alive);
     }
@@ -147,6 +148,7 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
   const inbox=useFeed('/messenger/inbox',scope,true);
   const [room,setRoom]=useState<Room|null>(null),[compose,setCompose]=useState(false),[ids,setIds]=useState(''),[title,setTitle]=useState('');
   const [people,setPeople]=useState<Person[]>([]),[phones,setPhones]=useState<PhoneContact[]>([]),[imported,setImported]=useState(false),[search,setSearch]=useState('');
+  const [inviteLimit,setInviteLimit]=useState(50);
   const [found,setFound]=useState<Person[]>([]);
   const api=p.actions.messengerRequest;
   const invite=p.baseUrl+'/portal#friend='+encodeURIComponent(me);
@@ -162,10 +164,11 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
       const result=await api('POST','/messenger/contacts',{identifiers:identifiers.slice(i,i+100)});
       for(const person of result){hits.set(person.id,person);matched.add(person.identifier);}
     }
-    setFound([...hits.values()]);setPhones(book.filter(c=>!c.identifiers.some(i=>matched.has(i))));setImported(true);setCompose(true);
+    setInviteLimit(50);setFound([...hits.values()]);setPhones(book.filter(c=>!c.identifiers.some(i=>matched.has(i))));setImported(true);setCompose(true);
   };
   const select=(id:string)=>{const selected=new Set(ids.split(',').map(i=>i.trim()).filter(Boolean));if(selected.has(id))selected.delete(id);else selected.add(id);setIds([...selected].join(', '));};
   const peopleList=[...new Map([...found,...people].map(person=>[person.id,person])).values()];
+  const invitations=phones.filter(contact=>contact.name.toLowerCase().includes(search.toLowerCase()));
   const rosters=new Set(inbox.page.items.map(i=>Object.keys(i.room.members).sort().join(',')));
   const existing:{id:string;title:string;ids:string[];game:string}[]=[];
   for(const m of p.myMatches){
@@ -185,15 +188,17 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
         <Copy small muted selectable>Your player ID · {me}</Copy>
         {ids.includes(',')&&<Field label="Group name" value={title} onChangeText={setTitle}/>}
         <Button disabled={!ids.trim()} onPress={()=>run(()=>open(ids.split(',').map(i=>i.trim()).filter(Boolean),title))}>Open conversation</Button>
-        <Field label="Find a contact" value={search} onChangeText={setSearch}/>
+        <Field label="Find a contact" value={search} onChangeText={value=>{setSearch(value);setInviteLimit(50);}}/>
         {peopleList.filter(x=>x.name.toLowerCase().includes(search.toLowerCase())).map(person=><Row key={person.id}><Copy>{person.name}</Copy>
+          {!person.blocked&&<Button compact onPress={()=>run(()=>open([person.id]))}>Chat</Button>}
           {person.blocked?<Button compact secondary onPress={()=>run(async()=>{await api('PUT','/messenger/blocks/'+encodeURIComponent(person.id)+'?blocked=false');await loadPeople();})}>Unblock</Button>:
             <Button compact secondary onPress={()=>select(person.id)}>{ids.split(',').map(i=>i.trim()).includes(person.id)?'Remove':'Select'}</Button>}</Row>)}
         {imported&&<Copy muted>{found.length} on BuildPlay · {phones.length} to invite</Copy>}
-        {phones.filter(x=>x.name.toLowerCase().includes(search.toLowerCase())).slice(0,50).map((c,i)=><Row key={i}><Copy>{c.name}</Copy><Button compact secondary onPress={()=>run(async()=>{
+        {invitations.slice(0,inviteLimit).map((c,i)=><Row key={i}><Copy>{c.name}</Copy><Button compact secondary onPress={()=>run(async()=>{
           const address=c.identifiers[0],body=encodeURIComponent('Chat and play with me on BuildPlay '+invite);
           await Linking.openURL(address.includes('@')?'mailto:'+encodeURIComponent(address)+'?body='+body:'sms:'+address+(Platform.OS==='ios'?'&':'?')+'body='+body);
-        })}>Invite</Button></Row>)}</>:<>
+        })}>Invite</Button></Row>)}
+        {invitations.length>inviteLimit&&<Button compact secondary onPress={()=>setInviteLimit(n=>n+50)}>More contacts</Button>}</>:<>
         {inbox.error&&<Notice error>{inbox.error}</Notice>}
         {!existing.length&&!inbox.page.items.length&&<Copy muted>Your conversations will appear here.</Copy>}
         {[...inbox.page.items].reverse().map((i,j)=><Pressable key={i.room.id} accessibilityRole="button" onPress={()=>setRoom(i.room)} style={[s.thread,i.room.id===room?.id&&s.active]}>
