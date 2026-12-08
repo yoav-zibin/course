@@ -45,3 +45,15 @@ def test_timestamp_page_boundaries():
     cursor = middle["items"][-1]["stamp"]
     assert read(store, "inbox/player", after=cursor)["items"] == latest["items"]
     assert read(store, "inbox/player", after=latest["latest"])["items"] == []
+
+
+def test_contact_import_returns_only_matched_verified_identifiers():
+    api = Api(store=query_store("contacts"))
+    me = api.new_user("Guest")
+    friend, _ = api.platform.login_with_linked_account(kind="phone", identifier="+12125550123", display_name="Friend")
+    api.platform.login_with_linked_account(kind="email", identifier="friend@example.test",
+                                          display_name="Friend", as_user_id=friend.id)
+    body = {"identifiers": ["+12125550123", "FRIEND@example.test", "unregistered@example.test"]}
+    rows = api.ok("POST", "/messenger/contacts", as_user=me, json=body)
+    assert {r["identifier"] for r in rows} == {"+12125550123", "friend@example.test"}
+    assert {r["id"] for r in rows} == {friend.id}
