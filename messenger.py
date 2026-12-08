@@ -3,6 +3,7 @@ import hashlib
 import json
 import time
 import uuid
+import datetime as dt
 from dataclasses import replace
 from typing import Literal
 
@@ -25,8 +26,29 @@ class Message(BaseModel):
     text: str = Field(default="", max_length=2000)
 
 
+class CachedMatches(BaseModel):
+    versions: dict[str, dt.datetime | None] = Field(max_length=50)
+
+
 class Contacts(BaseModel):
     identifiers: list[str] = Field(max_length=100)
+
+
+def update_google_contact(platform, uid, subject, email):
+    store = platform._store
+    email = email.strip().lower()
+    with platform._lock:
+        subject_ref = store.ref("messenger_discovery", "subject/" + subject)
+        previous = store.raw_get(subject_ref) or {}
+        if previous.get("email") == email and previous.get("owner") == uid:
+            return
+        if previous.get("email"):
+            old_ref = store.ref("messenger_discovery", "email/" + previous["email"])
+            if (store.raw_get(old_ref) or {}).get("subject") == subject:
+                store.raw_put(old_ref, None)
+        store.raw_put(subject_ref, {"owner": uid, "email": email} if email else None)
+        if email:
+            store.raw_put(store.ref("messenger_discovery", "email/" + email), {"owner": uid, "subject": subject})
 
 
 def room_for(platform, caller, room_id):
@@ -62,15 +84,15 @@ def deliver(platform, room, sender, kind, text, nonce, *, notify=True):
     previous = store.ref("messenger_receipts", json.dumps([room["id"], sender, str(nonce)]))
     if store.raw_get(previous):
         return
-    users = [platform._require_user(i) for i in room["members"]]
+    users = [u for i in room["members"] if (u := platform._store.get_user(i)) and not u.deletion_started_at]
     author = next(u for u in users if u.id == sender)
     if len(users) == 2 and any(sender in u.blocked_user_ids or u.id in author.blocked_user_ids for u in users):
         raise HTTPException(403, "Conversation unavailable")
     event = {"id": str(nonce), "room": room, "sender": sender, "kind": kind, "text": text}
-    store.raw_put(previous, {"sent": True})
+    store.raw_put(previous, {"sent": True, "owner": sender})
     if kind in ("audio", "video"):
         store.raw_put(store.ref("messenger_receipts", json.dumps([room["id"], str(nonce)])),
-                      {"sender": sender, "expires": int(time.time()) + 180})
+                      {"sender": sender, "owner": sender, "expires": int(time.time()) + 180})
     pushes = []
     for user in users:
         if sender in user.blocked_user_ids or user.id in author.blocked_user_ids:
@@ -169,13 +191,37 @@ def install(app):
             if len(value) > 254:
                 continue
             user = platform._find_by_linked_account("email" if "@" in value else "phone", value)
-            if user and user.id != caller_id and caller_id not in user.blocked_user_ids:
+            if not user and "@" in value and getattr(platform._store, "scalable", False):
+                ref = platform._store.ref("messenger_discovery", "email/" + value)
+                verified = platform._store.raw_get(ref)
+                if verified:
+                    user = platform._opponent_account(verified["owner"])
+                    if user and not any(a.kind == "google" and a.identifier == verified["subject"] for a in user.linked_accounts):
+                        user = None
+            if user and not user.deletion_started_at and user.id != caller_id and caller_id not in user.blocked_user_ids:
                 found[value] = {"id": user.id, "name": user.display_name, "identifier": value}
         return list(found.values())
 
+    @app.post("/messenger/match-changes")
+    def compare_cached(body: CachedMatches, platform: Platform, caller_id: CallerId):
+        """Upgrade a pre-journal cache without fetching the account's full history."""
+        from game_platform.api import _match_summary_out
+        store = ensure_store(platform)
+        items, removed = [], []
+        with platform._lock:
+            refs = [store.ref("matches", mid) for mid in body.versions]
+            for mid, ref, raw in zip(body.versions, refs, store._get_all(refs)):
+                if not raw or caller_id not in raw.get("visible_to", []):
+                    removed.append(mid)
+                    continue
+                record = store._decode("matches", raw, ref, detail=False)
+                if record and record.updated_at != body.versions[mid]:
+                    items.append(_match_summary_out(platform, record))
+        return {"items": items, "removed": removed}
+
     @app.get("/messenger/match-changes")
     def changes(platform: Platform, caller_id: CallerId, after: int | None = None):
-        from game_platform.api import _match_out
+        from game_platform.api import _match_summary_out
         store = ensure_store(platform)
         result = feed.read(store, f"matches/{caller_id}", after)
         if after is None:
@@ -188,7 +234,7 @@ def install(app):
         for mid, deleted in changes.items():
             record = None if deleted else store._get("matches", mid, detail=False)
             if record and caller_id in {record.owner_user_id, *record.human_user_ids} and caller_id not in record.hidden_for_user_ids:
-                matches.append(_match_out(platform, record, caller_id, include_ratings=False))
+                matches.append(_match_summary_out(platform, record))
             else:
                 removed.append(mid)
         return {"items": matches, "removed": removed, "more": result["more"],

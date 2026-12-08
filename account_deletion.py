@@ -308,6 +308,12 @@ def _query_step(platform, ref):
         final_index = job.get("final_index", 0)
         ordered = [*accounts[1:], accounts[0]]
         account_id = ordered[final_index]
+        for kind in ("messenger_events", "messenger_receipts", "messenger_discovery"):
+            rows = store._query(kind, [("owner", "==", account_id)], limit=25)
+            if rows:
+                for row in rows:
+                    store.raw_put(row.reference, None)
+                return True
         user = store.get_user(account_id)
         store.raw_put(store.ref("account_deletion_fences", account_id), {"deleted": True})
         if user is not None:

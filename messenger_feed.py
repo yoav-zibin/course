@@ -17,7 +17,7 @@ def append(store, stream, item):
         store.raw_put(ref(store, stream, number), head)
         number += 1
         rows = []
-    store.raw_put(ref(store, stream), {"page": number, "items": [*rows, dict(item, stamp=stamp)]})
+    store.raw_put(ref(store, stream), {"owner": stream.split("/")[1], "page": number, "items": [*rows, dict(item, stamp=stamp)]})
 
 
 def read(store, stream, after=None, before=None):

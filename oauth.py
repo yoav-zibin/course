@@ -77,4 +77,7 @@ def verify_google_id_token(id_token: str, client_id: str) -> tuple[str, str, str
     Existing portal profiles may omit email; the additional fresh-email policy
     belongs to admin sign-in. Both paths verify the signed Google identity.
     """
-    return _profile(_verified_google_claims(id_token, client_id))
+    claims = _verified_google_claims(id_token, client_id)
+    subject, name, email, picture = _profile(claims)
+    verified = claims.get("email_verified") in (True, "true")
+    return subject, name, email if verified else "", picture

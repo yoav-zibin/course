@@ -7,6 +7,9 @@ import {shareInvite} from '../platform/share';
 import {Button,Copy,Field,Notice,Row,Title,colors} from './components';
 import {useApp} from './context';
 import type {Call} from './CallOverlay';
+import type {Match} from '../core/types';
+import {matchGameName} from './match-game';
+import {isSinglePlayerMatch} from './match-kind';
 
 type Room={id:string;title:string;members:Record<string,string>};
 type Item={id:string;stamp:number;room:Room;sender:string;kind:'text'|'match'|'audio'|'video';text:string};
@@ -63,6 +66,10 @@ function useFeed(path:string,scope:string,inbox=false){
   },[path,scope,p.actions,inbox]);
   return {page,error,refresh:()=>refresh.current(),older:()=>history.current()};
 }
+function playersOf(match:Match) {
+  if(isSinglePlayerMatch(match))return [];
+  return [...new Set(match.players.map(p=>p.user_id).filter((id):id is string=>!!id))].sort();
+}
 function Avatar({label,index=0}:{label:string;index?:number}){
   return <View style={[s.avatar,{backgroundColor:['#bacbff','#b3eddf','#efc5e9','#f5d4a1'][index%4]}]}>
     <Copy style={{color:'#192438',fontWeight:'800'}}>{label.trim().slice(0,1).toUpperCase()}</Copy></View>;
@@ -81,6 +88,10 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGa
     await feed.refresh();
   };
   const heading=name(room,me);
+  const membership=Object.keys(room.members).sort().join(',');
+  const sharedCodes=new Set(feed.page.items.filter(i=>i.kind==='match').map(i=>i.text));
+  const earlierMatches=p.myMatches.filter(m=>playersOf(m).join(',')===membership && !sharedCodes.has(m.invite_code||''));
+
   return <View style={s.panel}>
     <Row><Button compact secondary onPress={back}>Chats</Button><Avatar label={heading}/><View style={{flex:1}}><Title small>{heading}</Title><Copy small muted>{Object.keys(room.members).length} participants</Copy></View></Row>
     <Row><Button compact secondary onPress={()=>run(()=>send('audio'))}>Audio call</Button><Button compact secondary onPress={()=>run(()=>send('video'))}>Video call</Button>
@@ -95,10 +106,13 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGa
         const match=await p.actions.messengerRequest('POST','/matches',{game_id:game.id,target_player_count:target,client_match_id:randomUUID()});
         await send('match',match.id);await openMatch(match.id,match);
       })}>{game.name}</Button>)}
-      {p.myMatches.filter(m=>m.match_kind==='multiplayer'&&!m.cloud_pending&&m.status!=='over').map(m=><Button key={m.id} secondary compact onPress={()=>run(()=>send('match',m.id))}>Share {p.matchGames[m.game_id]?.name||m.game_id} match</Button>)}</View>}
+      {p.myMatches.filter(m=>m.match_kind==='multiplayer'&&!m.cloud_pending&&m.status!=='over').map(m=><Button key={m.id} secondary compact onPress={()=>run(()=>send('match',m.id))}>Share {matchGameName(m,p)||m.game_id} match</Button>)}</View>}
     {feed.error&&<Notice error>{feed.error}</Notice>}
     {feed.page.older!==null&&<Button compact secondary onPress={()=>run(feed.older)}>Earlier messages</Button>}
-    <View style={s.timeline}>{!feed.page.items.length&&<Copy muted>Send the first message or invite the group to a game.</Copy>}
+    <View style={s.timeline}>{earlierMatches.map(m=><View key={m.id} style={[s.bubble,s.theirs]}>
+      <Copy small muted>{new Date(m.created_at).toLocaleDateString()}</Copy>
+      <Button compact secondary onPress={()=>run(()=>openMatch(m.id,m))}>{matchGameName(m,p)||'Multiplayer game'} · Open match</Button></View>)}
+      {!earlierMatches.length&&!feed.page.items.length&&<Copy muted>Send the first message or invite the group to a game.</Copy>}
       {feed.page.items.map(i=><View key={i.id} style={[s.bubble,i.sender===me?s.mine:s.theirs]}>
         <Copy small muted>{room.members[i.sender]} · {new Date(i.stamp).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</Copy>
         {i.kind==='text'?<Copy selectable>{i.text}</Copy>:i.kind==='match'?<Button compact onPress={()=>run(()=>openInvite(i.text))}>Open game invitation</Button>:
@@ -139,6 +153,15 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
   };
   const select=(id:string)=>{const selected=new Set(ids.split(',').map(i=>i.trim()).filter(Boolean));if(selected.has(id))selected.delete(id);else selected.add(id);setIds([...selected].join(', '));};
   const peopleList=[...new Map([...found,...people].map(person=>[person.id,person])).values()];
+  const rosters=new Set(inbox.page.items.map(i=>Object.keys(i.room.members).sort().join(',')));
+  const existing:{id:string;title:string;ids:string[];game:string}[]=[];
+  for(const m of p.myMatches){
+    const ids=playersOf(m),key=ids.join(',');
+    if(ids.length<2||ids.length>8||!ids.includes(me)||rosters.has(key))continue;
+    rosters.add(key);
+    const title=m.players.filter(seat=>seat.user_id&&seat.user_id!==me).map(seat=>p.profiles[seat.user_id!]?.display_name||seat.name||'Player').join(', ');
+    existing.push({id:key,ids:ids.filter(id=>id!==me),title,game:matchGameName(m,p)||'Multiplayer game'});
+  }
   return <View style={[s.layout,wide&&{flexDirection:'row'}]}>
     {(wide||!room||compose)&&<View style={[s.panel,wide&&{width:330,flexGrow:0}]}>
       <Title>Chats</Title>
@@ -159,9 +182,11 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
           await Linking.openURL(address.includes('@')?'mailto:'+encodeURIComponent(address)+'?body='+body:'sms:'+address+(Platform.OS==='ios'?'&':'?')+'body='+body);
         })}>Invite</Button></Row>)}</>:<>
         {inbox.error&&<Notice error>{inbox.error}</Notice>}
-        {!inbox.page.items.length&&<Copy muted>Your conversations will appear here.</Copy>}
+        {!existing.length&&!inbox.page.items.length&&<Copy muted>Your conversations will appear here.</Copy>}
         {[...inbox.page.items].reverse().map((i,j)=><Pressable key={i.room.id} accessibilityRole="button" onPress={()=>setRoom(i.room)} style={[s.thread,i.room.id===room?.id&&s.active]}>
           <Avatar label={name(i.room,me)} index={j}/><View style={{flex:1}}><Copy style={{fontWeight:'700'}}>{name(i.room,me)}</Copy><Copy muted small numberOfLines={1}>{summary(i)}</Copy></View></Pressable>)}
+        {existing.map((r,j)=><Pressable key={r.id} accessibilityRole="button" onPress={()=>void run(()=>open(r.ids))} style={s.thread}>
+          <Avatar label={r.title} index={j}/><View style={{flex:1}}><Copy style={{fontWeight:'700'}}>{r.title}</Copy><Copy muted small>{r.game}</Copy></View></Pressable>)}
         {!!inbox.page.older&&<Button compact secondary onPress={()=>run(inbox.older)}>Earlier conversations</Button>}</>}
     </View>}
     {room&&!compose?<Thread key={room.id} {...{room,me,scope,onCall,openInvite,pickGame}} back={()=>setRoom(null)} onPeople={()=>{setCompose(true);void loadPeople();}}/>:

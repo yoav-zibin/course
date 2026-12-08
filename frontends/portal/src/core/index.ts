@@ -535,14 +535,26 @@ export class PortalStore {
         return [...changed.values()];
       }
       const checkpoint = await this.request('GET','/messenger/match-changes');guard();
-      if (!cachedMatchIds(this.data).size) {
-        await this.list('myMatches');guard();
-        await this.cache('/messenger/match-index',{stamp:checkpoint.latest,older:this.state.cursors.myMatches});guard();
-        return this.state.myMatches;
+      const owner=this.identity(),ids=[...cachedMatchIds(this.data)];
+      const page=await this.request('GET','/v2/matches?limit=50');guard();
+      const all=new Map<string,Match>((Array.isArray(baseline)?baseline:[]).map((m:Match)=>[m.id,m]));
+      const changed=new Map<string,Match>(),removed=new Set<string>();
+      for(const match of page.items){all.set(match.id,match);changed.set(match.id,match);}
+      const olderIds=ids.filter(id=>!changed.has(id));
+      for(let offset=0;offset<olderIds.length;offset+=50){
+        const versions=Object.fromEntries(olderIds.slice(offset,offset+50).map(id=>[id,all.get(id)?.updated_at??null]));
+        const diff=await this.request('POST','/messenger/match-changes',{versions});guard();
+        for(const match of diff.items){all.set(match.id,match);changed.set(match.id,match);}
+        for(const id of diff.removed){removed.add(id);all.delete(id);}
       }
-      const matches = await this.fullMatchIndex(guard);guard();
-      await this.cache('/messenger/match-index',{stamp:checkpoint.latest,older:null});
-      return matches;
+      if(removed.size){
+        await this.repository.mutate(owner,data=>{guard();reconcileMatchCache(data,removed,new Set([...all.keys(),...data.archivedMatches.map(m=>m.id).filter(id=>!removed.has(id))]));});
+        await this.reloadData();guard();
+      }
+      await this.saveMatchIndex([...all.values()]);guard();
+      await this.cache('/messenger/match-index',{stamp:checkpoint.latest,older:page.next_cursor});guard();
+      this.patch({cursors:{...this.state.cursors,myMatches:page.next_cursor}});
+      return [...changed.values()];
     }
     return this.fullMatchIndex(guard);
   }

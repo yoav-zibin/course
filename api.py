@@ -795,6 +795,9 @@ def _login_or_link(
         campaign_code=campaign_code,
         visitor_id=visitor_id,
     )
+    if kind == "google" and getattr(platform._store, "scalable", False):
+        from game_platform.messenger import update_google_contact
+        update_google_contact(platform, user.id, identifier, email)
     return AuthResponse.of(user, merged_from_user_id=merged_from)
 
 

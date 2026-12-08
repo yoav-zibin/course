@@ -363,7 +363,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),onChats:()=>{setFriend('');setChat('');navigate('chats');},
   };
   const matchLinks=boardVisible&&navWidth>0&&!matchMenuOpen
-    ? <View style={{width:navWidth,alignItems:'center'}}><PortalNavigation {...navigationProps} gamesOnly={navWidth===MATCH_NAVIGATION_BUTTON_WIDTH}/></View> : null;
+    ? <View style={{width:navWidth,alignItems:'center'}}><PortalNavigation {...navigationProps} onChats={undefined} gamesOnly={navWidth===MATCH_NAVIGATION_BUTTON_WIDTH}/></View> : null;
   const header=<PortalHeader width={boardVisible?Math.min(width-80,700):width} insideDialog={boardVisible} locale={p.locale} baseUrl={p.baseUrl} account={p.account} balance={p.profile?.token_balance??p.account?.token_balance??0} unread={p.unreadNotifications} ready={p.ready}
         {...navigationProps} selected={screen==='local'?'matches':screen}
         gameDetails={gameDetails}
