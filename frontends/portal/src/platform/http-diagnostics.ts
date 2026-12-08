@@ -1,20 +1,35 @@
 import {reportHttpError} from '../core/reporting';
+import {recordDiagnosticEvent} from '../core/diagnostics';
 
-export function observeHttpResponses(transport:typeof fetch):typeof fetch {
-  return (input,options)=>transport(input,options).then(response=>{
+const publicRead=/^https:\/\/buildplay\.fun\/(?:auth\/config|i18n\/bundle\/[a-z0-9-]+|games\/[a-f0-9-]{36}\/versions\/\d+\/cover)(?:[?#]|$)/i;
+
+export function observeHttpResponses(transport:typeof fetch,retryGatewayTimeout=false):typeof fetch {
+  return async(input,options)=>{
+    let response=await transport(input,options);
     try {
       if(response.status>=400&&response.status<600){
         const url=typeof input==='string'||input instanceof URL?String(input):input.url;
         const method=options?.method||(typeof input==='object'&&'method' in input?input.method:'GET');
-        reportHttpError(method,url,response.status);
+        if(retryGatewayTimeout&&response.status===504&&method.toUpperCase()==='GET'){
+          const signal=options?.signal??(typeof input==='object'&&'signal' in input?input.signal:null);
+          if(publicRead.test(url)&&!signal?.aborted){
+            await new Promise(resolve=>setTimeout(resolve,150));
+            if(!signal?.aborted){
+              try {response=await transport(input,options);}
+              catch {/* Retain the original gateway response if the retry cannot connect. */}
+              recordDiagnosticEvent('public_read_gateway_retry',{status:response.status});
+            }
+          }
+        }
+        if(response.status>=400&&response.status<600)reportHttpError(method,url,response.status);
       }
     }catch{/* Diagnostics must not change the outcome of the request. */}
     return response;
-  });
+  };
 }
 
-export function installNativeHttpDiagnostics() {
-  globalThis.fetch=observeHttpResponses(globalThis.fetch);
+export function installNativeHttpDiagnostics(retryGatewayTimeout=false) {
+  globalThis.fetch=observeHttpResponses(globalThis.fetch,retryGatewayTimeout);
 
   const open=XMLHttpRequest.prototype.open;
   const send=XMLHttpRequest.prototype.send;

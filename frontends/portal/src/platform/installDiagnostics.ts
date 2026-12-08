@@ -21,7 +21,7 @@ if(Platform.OS==='web') {
     recordDiagnosticEvent('press',{label:label.slice(0,120)});
   },true);
 } else {
-  installNativeHttpDiagnostics();
+  installNativeHttpDiagnostics(Platform.OS==='android');
   const errors=(globalThis as any).ErrorUtils, previous=errors?.getGlobalHandler?.();
   if(previous)errors.setGlobalHandler((error:Error,fatal:boolean)=>{recordDiagnosticLog('error',error);previous(error,fatal);});
 }
