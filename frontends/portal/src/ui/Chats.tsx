@@ -81,7 +81,19 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGa
   const [results,setResults]=useState<{id:string;name:string;allowed_player_counts?:number[]}[]>([]);
   useEffect(()=>{if(pickGame)setGames(true);},[pickGame]);
   const [settings,setSettings]=useState(false);
-  useEffect(()=>{if(!games)return;let live=true;const timer=setTimeout(()=>void p.actions.messengerRequest('GET','/v2/games?limit=12&q='+encodeURIComponent(query)).then(r=>{if(live)setResults(r.items);}).catch(()=>{}),180);return()=>{live=false;clearTimeout(timer);};},[query,games,p.actions]);
+  const [gameError,setGameError]=useState('');
+  useEffect(()=>{
+    if(!games)return;
+    let live=true;
+    const timer=setTimeout(async()=>{
+      try {
+        const options=query.trim()?await p.actions.suggestGames(query):
+          (await p.actions.messengerRequest('GET','/v2/games/popular?limit=12')).items;
+        if(live){setResults(options);setGameError('');}
+      } catch(error){if(live){setResults([]);setGameError(error instanceof Error?error.message:'Unable to load games');}}
+    },180);
+    return()=>{live=false;clearTimeout(timer);};
+  },[query,games,p.actions]);
   const send=async(kind:Item['kind'],text='')=>{
     const id=randomUUID();await p.actions.messengerRequest('POST',path,{nonce:id,kind,text});
     if(kind==='audio'||kind==='video')onCall({room:room.id,id,video:kind==='video',members:room.members});
@@ -99,6 +111,7 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGa
     {settings&&Object.entries(room.members).filter(([id])=>id!==me).map(([id,n])=><Row key={id}><Copy>{n}</Copy>
       <Button compact secondary onPress={()=>run(async()=>{await p.actions.messengerRequest('PUT','/messenger/blocks/'+encodeURIComponent(id));onPeople();})}>Block</Button></Row>)}
     {games&&<View style={s.section}><Field label="Find a game" value={query} onChangeText={setQuery}/>
+      {gameError&&<Notice error>{gameError}</Notice>}
       {results.filter(g=>g.allowed_player_counts?.some(n=>n>=2)??true).map(game=><Button key={game.id} compact secondary onPress={()=>run(async()=>{
         const count=Object.keys(room.members).length;
         const allowed=game.allowed_player_counts||[2];
