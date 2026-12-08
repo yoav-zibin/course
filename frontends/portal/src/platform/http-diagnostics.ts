@@ -3,6 +3,16 @@ import {recordDiagnosticEvent} from '../core/diagnostics';
 
 const publicRead=/^https:\/\/buildplay\.fun\/(?:auth\/config|i18n\/bundle\/[a-z0-9-]+|games\/[a-f0-9-]{36}\/versions\/\d+\/cover)(?:[?#]|$)/i;
 
+function gatewayResponse(response:Response){
+  const requestId=response.headers.get('x-request-id');
+  return {
+    status:response.status,
+    requestId:requestId&&/^[a-f0-9]{16}$/i.test(requestId)?requestId:undefined,
+    caddy:/\bCaddy\b/i.test(response.headers.get('via')||''),
+    cacheOnly:/\bonly-if-cached\b/i.test(response.statusText),
+  };
+}
+
 export function observeHttpResponses(transport:typeof fetch,retryGatewayTimeout=false):typeof fetch {
   return async(input,options)=>{
     let response=await transport(input,options);
@@ -15,9 +25,13 @@ export function observeHttpResponses(transport:typeof fetch,retryGatewayTimeout=
           if(publicRead.test(url)&&!signal?.aborted){
             await new Promise(resolve=>setTimeout(resolve,150));
             if(!signal?.aborted){
-              try {response=await transport(input,options);}
+              const first=response;
+              let retryResponse:Response|null=null;
+              try {retryResponse=await transport(input,options);response=retryResponse;}
               catch {/* Retain the original gateway response if the retry cannot connect. */}
-              recordDiagnosticEvent('public_read_gateway_retry',{status:response.status});
+              recordDiagnosticEvent('public_read_gateway_retry',{
+                status:response.status,first:gatewayResponse(first),retry:retryResponse?gatewayResponse(retryResponse):null,
+              });
             }
           }
         }

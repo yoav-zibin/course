@@ -1,6 +1,27 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {observeHttpResponses} from '../src/platform/http-diagnostics';
+import {diagnosticSnapshot} from '../src/core/diagnostics';
+
+test('Android reports gateway response signals without saving raw headers or status text',async()=>{
+  const responses=[
+    new Response(null,{status:504,statusText:'Unsatisfiable Request (only-if-cached)',headers:{'x-request-id':'arbitrary-private-value'}}),
+    new Response(null,{status:504,statusText:'Gateway Timeout',headers:{
+      'x-request-id':'0123456789abcdef',via:'1.1 Caddy, 1.1 private-upstream',authorization:'private-authorization',
+    }}),
+  ];
+  const fetcher=observeHttpResponses(async()=>responses.shift()!,true);
+  assert.equal((await fetcher('https://buildplay.fun/auth/config')).status,504);
+  const event=diagnosticSnapshot().events.at(-1);
+  assert.deepEqual(JSON.parse(JSON.stringify(event)),{
+    at:(event as {at:string}).at,
+    name:'public_read_gateway_retry',
+    metadata:{
+      status:504,first:{status:504,caddy:false,cacheOnly:true},
+      retry:{status:504,requestId:'0123456789abcdef',caddy:true,cacheOnly:false},
+    },
+  });
+});
 
 test('Android retries a 504 once for affected public reads',async()=>{
   for(const path of [
