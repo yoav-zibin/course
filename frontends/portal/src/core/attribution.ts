@@ -13,6 +13,19 @@ const identifierPattern=/^[A-Za-z0-9_-]{1,128}$/;
 const validIdentifier=(value:string|null):value is string=>!!value&&identifierPattern.test(value);
 export const validCampaign=(value:unknown):value is string=>typeof value==='string'&&campaignPattern.test(value);
 const knownCredential=(value:string,accounts:readonly Account[])=>accounts.some(account=>account.password===value);
+// The app login fragment is scoped to this browser tab and is never written to
+// browser storage, where it could affect a subsequent, unrelated signup.
+export function appLoginAttribution(raw:string,base:string,accounts:readonly Account[]):MatchAttribution|null {
+  const url=trustedPlayerUrl(raw,base);
+  if(!url||url.protocol==='buildplay:'||!['/auth/app-login','/portal'].includes(url.pathname))return null;
+  const fragment=new URLSearchParams(url.hash.slice(1));
+  const session=fragment.get('app-login');
+  if(!session||!/^[A-Za-z0-9_-]{43,128}$/.test(session))return null;
+  const invite=fragment.get('invite'),match=fragment.get('match');
+  if(validIdentifier(invite)&&!knownCredential(invite,accounts))return {invite_token:invite};
+  if(validIdentifier(match)&&!knownCredential(match,accounts))return {invite_match_id:match};
+  return null;
+}
 export async function purgePersonalAttribution(storage:AttributionStorage=deviceStorage):Promise<void>{try{await storage.removeItem(LEGACY_INVITER_KEY);}catch{}}
 export async function rememberUrlAttribution(raw:string,base:string,accounts:readonly Account[]=[],storage:AttributionStorage=deviceStorage):Promise<void> {
   await purgePersonalAttribution(storage);

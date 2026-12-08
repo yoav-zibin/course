@@ -29,7 +29,7 @@ import bundledV1 from './bundled-tictactoe.json';
 import bundledUpdate from './bundled-tictactoe-outcome.json';
 import bundledPublic from './bundled-tictactoe-public.json';
 import { browserLogin } from '../platform/browser-login';
-import { rememberUrlAttribution, newAccountAttribution, forgetMatchAttribution, purgePersonalAttribution,type MatchAttribution } from './attribution';
+import { rememberUrlAttribution, newAccountAttribution, appLoginAttribution, forgetMatchAttribution, purgePersonalAttribution,type MatchAttribution } from './attribution';
 import type {PhoneContact} from '../platform/contact-book';
 import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCategory, Match, LocalMatch, ListKind, PortalState, PracticeOptions, InAppNotification } from './types';
 export * from './types';
@@ -103,7 +103,7 @@ function isMatchNotFound(error: unknown): boolean {
 }
 
 export class PortalStore {
-  constructor(private rulesExecutor: (game: { server_code: string; game_schemas?: unknown }, name: string, args: unknown[], ctx: unknown, seed: number | string, now: number) => Promise<any> = async (...args) => (await import('../game/runtime')).executeGame(...args), private loginBrowser: (baseUrl: string) => Promise<any> = browserLogin, private writeCurrentAccount: (id: string, base?: string) => Promise<void> = saveCurrentAccount) {}
+  constructor(private rulesExecutor: (game: { server_code: string; game_schemas?: unknown }, name: string, args: unknown[], ctx: unknown, seed: number | string, now: number) => Promise<any> = async (...args) => (await import('../game/runtime')).executeGame(...args), private loginBrowser: (baseUrl: string, attribution?: MatchAttribution) => Promise<any> = browserLogin, private writeCurrentAccount: (id: string, base?: string) => Promise<void> = saveCurrentAccount) {}
   private state = initial();
   private listeners = new Set<() => void>();
   private data = emptyAccountData();
@@ -1263,15 +1263,20 @@ export class PortalStore {
     this.unknownOnlineMoves.clear(); this.sendingMoves.clear();
     this.data = emptyAccountData(); this.patch({ ...initial(), ready, baseUrl, accounts,authConfig, locale,storageError, network: !this.localOnly && isOnline() }); await this.reloadData();guard();this.patch(cachedCarousels(this.data.responses, false));await this.refresh();guard();
   }
-  private async attribution(): Promise<any> {if(this.bootstrapPromise&&!this.state.ready)await this.bootstrapPromise;return newAccountAttribution(this.state.accounts);}
-  async guest(name: string,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.(); const attribution = await this.attribution(); guard();intentGuard?.(); const result = await this.api.request('POST', '/users', { display_name: name.trim() || 'Player', locale: getLocale(), ...attribution }); guard();intentGuard?.(); await this.saveLogin(result,[],intentGuard); }
+  private async attribution(): Promise<MatchAttribution> {if(this.bootstrapPromise&&!this.state.ready)await this.bootstrapPromise;return newAccountAttribution(this.state.accounts);}
+  private async signupAttribution():Promise<MatchAttribution> {
+    const saved=await this.attribution();
+    return (typeof location!=='undefined'&&appLoginAttribution(location.href,this.state.baseUrl,this.state.accounts))||saved;
+  }
+  async guest(name: string,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.(); const attribution = await this.signupAttribution(); guard();intentGuard?.(); const result = await this.api.request('POST', '/users', { display_name: name.trim() || 'Player', locale: getLocale(), ...attribution }); guard();intentGuard?.(); await this.saveLogin(result,[],intentGuard); }
   async requestCode(method: 'email' | 'phone', value: string, delivery = 'sms') { return this.api.request('POST', `/auth/${method}/start`, method === 'email' ? { email: value } : { phone_number: value, delivery_method: delivery }); }
-  async verifyCode(method: 'email' | 'phone', verificationId: string, code: string, name?: string, link = false,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.();const account = this.state.account; const attribution = await this.attribution(); guard();intentGuard?.(); const result = await this.api.request('POST', `/auth/${method}/verify`, { verification_id: verificationId, code, ...(name ? { display_name: name } : {}), ...attribution }, link ? account : null); guard();intentGuard?.(); await this.saveLogin(result,[],intentGuard); }
-  async google(idToken: string, link = false,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.(); const account = this.state.account; const attribution = await this.attribution(); guard();intentGuard?.(); const result = await this.api.request('POST', '/auth/google', { id_token: idToken, ...attribution }, link ? account : null); guard();intentGuard?.(); await this.saveLogin(result,[],intentGuard); }
+  async verifyCode(method: 'email' | 'phone', verificationId: string, code: string, name?: string, link = false,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.();const account = this.state.account; const attribution = await this.signupAttribution(); guard();intentGuard?.(); const result = await this.api.request('POST', `/auth/${method}/verify`, { verification_id: verificationId, code, ...(name ? { display_name: name } : {}), ...attribution }, link ? account : null); guard();intentGuard?.(); await this.saveLogin(result,[],intentGuard); }
+  async google(idToken: string, link = false,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.(); const account = this.state.account; const attribution = await this.signupAttribution(); guard();intentGuard?.(); const result = await this.api.request('POST', '/auth/google', { id_token: idToken, ...attribution }, link ? account : null); guard();intentGuard?.(); await this.saveLogin(result,[],intentGuard); }
   async browserLogin(link = false,intentGuard?:()=>void,verifiedOnly=false) {
     if (this.localOnly) throw new Error('This test launch runs entirely on this device.');
     const guard = this.capture();intentGuard?.(); const previous = this.state.account;
-    let response = await this.loginBrowser(this.state.baseUrl); guard();intentGuard?.();
+    const attribution = await this.attribution(); guard();intentGuard?.();
+    let response = await this.loginBrowser(this.state.baseUrl, attribution); guard();intentGuard?.();
     const id = response.user_id || response.id;
     if (!id || typeof response.password !== 'string' || !response.password) throw new Error('Invalid browser account response');
     const linked=response.linked_accounts??response.linked;

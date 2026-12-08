@@ -113,10 +113,13 @@ test('app login confirms the selected account and leaves a direct return link', 
   });
 
   const login = new URL(loginUrl);
+  login.hash += '&invite=app-login-match-invite';
   await page.goto(login.pathname + login.hash);
   await page.getByRole('button', {name: 'Log in to continue', exact: true}).click();
   await page.evaluate(id => { (window as any).__testGoogle.token = id; }, user.id);
+  const signup = page.waitForRequest(req => req.method()==='POST' && new URL(req.url()).pathname==='/auth/google');
   await page.getByRole('button', {name: 'Test Google sign-in', exact: true}).click();
+  expect((await signup).postDataJSON().invite_token).toBe('app-login-match-invite');
   const confirm = page.getByRole('button', {name: `Continue as ${user.display_name}`, exact: true});
   await expect(confirm).toBeVisible();
   expect(confirmations).toBe(0);

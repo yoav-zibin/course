@@ -9,6 +9,17 @@ test('native login opens only the exact configured server portal session',()=>{
   }
   for(const target of [`https://evil.test/portal#app-login=${session}`,`https://buildplay.fun.evil.test/portal#app-login=${session}`,`https://buildplay.fun/elsewhere#app-login=${session}`,`https://buildplay.fun/portal#app-login=${'x'.repeat(43)}`,`https://buildplay.fun/portal?redirect=evil#app-login=${session}`,`https://attacker@buildplay.fun/portal#app-login=${session}`])assert.throws(()=>loginSession('https://buildplay.fun',{session_id:session,login_url:target}));
 });
+test('native browser handoff carries match attribution only in the validated fragment',()=>{
+  const original=`https://buildplay.fun/auth/app-login#app-login=${session}`;
+  const response={session_id:session,login_url:original};
+  for(const [attribution,fragment] of [
+    [{invite_token:'invite-code'},'invite=invite-code'],
+    [{invite_match_id:'match-id'},'match=match-id'],
+  ] as const){
+    assert.equal(loginSession('https://buildplay.fun',response,attribution).loginUrl,`${original}&${fragment}`);
+  }
+  assert.throws(()=>loginSession('https://buildplay.fun',{...response,login_url:`${original}&invite=unexpected`},{invite_token:'invite-code'}));
+});
 test('callback must deliver a fresh authorization code for the exact initiating session',()=>{
   assert.equal(callbackCode(session,`buildplay://auth?session=${session}&code=${code}`),code);
   for(const callback of [`buildplay://auth?session=${session}`,`buildplay://auth?session=${session}&code=short`,`buildplay://auth?session=${'x'.repeat(43)}&code=${code}`,`https://buildplay.fun/auth?session=${session}&code=${code}`,`buildplay://attacker@auth?session=${session}&code=${code}`,`buildplay://auth?session=${session}&code=${code}&code=${code}`,`buildplay://auth?session=${session}&code=${code}&verifier=never-in-url`])assert.throws(()=>callbackCode(session,callback));
