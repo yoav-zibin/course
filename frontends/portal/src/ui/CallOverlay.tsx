@@ -1,6 +1,7 @@
 import React,{useEffect,useRef,useState} from 'react';
 import {Animated,PanResponder,View,useWindowDimensions} from 'react-native';
-import {capture,connection,Video} from '../platform/call-media';
+import {Video} from '../platform/call-media';
+import {PortalApi} from '../core/api';
 import {useApp} from './context';
 import {Button,Copy,Title,Row,colors} from './components';
 
@@ -34,70 +35,15 @@ export function CallOverlay({call,hangup,play}:{call:Call;hangup:()=>void;play:(
   const [muted,setMuted]=useState(false),[camera,setCamera]=useState(call.video);
   const finish=useRef(hangup);finish.current=hangup;
   const alert=useRef(notify);alert.current=notify;
+  const session=useRef<{close:()=>void;mute:(v:boolean)=>void;camera:(v:boolean)=>void}|null>(null);
   useEffect(()=>{
-    const path=`/messenger/rooms/${call.room}/calls/${call.id}`;
-    let gone=false,local:any,timer:ReturnType<typeof setTimeout>,seq=0,joined=false;
-    const started=new Map<string,number>(),relayed=new Set<string>();
-    const peers=new Map<string,any>(),waiting=new Map<string,any[]>();
-    const api=p.actions.messengerRequest;
-    const send=(peer:string,kind:string,data:any)=>api('POST',path,{peer,kind,data:JSON.stringify(data)});
-    function peerFor(id:string,ice:any[]){
-      if(peers.has(id))return peers.get(id);
-      const pc=connection(ice.slice(0,1));peers.set(id,pc);started.set(id,Date.now());
-      local.getTracks().forEach((track:any)=>pc.addTrack(track,local));
-      pc.ontrack=(e:any)=>{if(!gone&&e.streams[0])setStreams(s=>({...s,[id]:e.streams[0]}));};
-      pc.onicecandidate=(e:any)=>{if(!gone&&e.candidate)void send(id,'candidate',e.candidate.toJSON()).catch(()=>{});};
-      return pc;
-    }
-    async function start(){
-      local=await capture(call.video);
-      if(gone){local.getTracks().forEach((t:any)=>t.stop());return;}
-      setStreams({[me]:local});
-      const room=await api('POST',path+'/join');
-      joined=true;
-      if(gone){await api('DELETE',path);return;}
-      async function poll(){
-        const page=await api('GET',path+'?after='+seq);
-        if(gone)return;
-        for(const id of page.peers as string[]){
-          if(id===me||peers.has(id))continue;
-          const pc=peerFor(id,room.iceServers);
-          if(me<id){await pc.setLocalDescription(await pc.createOffer());await send(id,'offer',pc.localDescription);}
-        }
-        for(const [id,pc] of peers){
-          if(!page.peers.includes(id)||me>=id||relayed.has(id)||room.iceServers.length<2)continue;
-          if(pc.connectionState==='connected'||pc.iceConnectionState==='connected'||pc.iceConnectionState==='completed')continue;
-          if(pc.signalingState==='stable' && Date.now()-(started.get(id)??Date.now())>=7500){
-            relayed.add(id);pc.setConfiguration({iceServers:room.iceServers});
-            await pc.setLocalDescription(await pc.createOffer({iceRestart:true}));
-            await send(id,'offer',pc.localDescription);
-          }
-        }
-        for(const event of page.events){
-          seq=event.seq;
-          if(!page.peers.includes(event.peer))continue;
-          const pc=peerFor(event.peer,room.iceServers),data=JSON.parse(event.data);
-          if(event.kind==='candidate'){
-            if(pc.remoteDescription)await pc.addIceCandidate(data);else waiting.set(event.peer,[...(waiting.get(event.peer)||[]),data]);
-          }else{
-            if(event.kind==='offer'&&pc.remoteDescription)pc.setConfiguration({iceServers:room.iceServers});
-            await pc.setRemoteDescription(data);
-            for(const candidate of waiting.get(event.peer)||[])await pc.addIceCandidate(candidate);
-            waiting.delete(event.peer);
-            if(event.kind==='offer'){await pc.setLocalDescription(await pc.createAnswer());await send(event.peer,'answer',pc.localDescription);}
-          }
-        }
-        for(const [id,pc] of peers)if(!page.peers.includes(id)){
-          pc.close();peers.delete(id);waiting.delete(id);relayed.delete(id);started.delete(id);setStreams(s=>{const next={...s};delete next[id];return next;});
-        }
-        if(!gone)timer=setTimeout(()=>void poll().catch(fail),900);
-      }
-      await poll();
-    }
-    function fail(error:unknown){if(!gone){alert.current(error instanceof Error?error.message:'Call disconnected');finish.current();}}
-    void start().catch(fail);
-    return ()=>{gone=true;clearTimeout(timer);peers.forEach(pc=>pc.close());local?.getTracks().forEach((t:any)=>t.stop());if(joined)void api('DELETE',path).catch(()=>{});};
-  },[call.id,me,p.actions]);
+    const path=`/messenger/rooms/${call.room}/calls/${call.id}`,api=new PortalApi(p.baseUrl),account=p.account;
+    const engine=require('../../../../static/shared/call-engine.js');
+    const live=engine.start({me,video:call.video,changed:setStreams,ended:(message:string)=>{alert.current(message);finish.current();},
+      request:(method:string,suffix:string,body?:unknown)=>api.request(method,path+suffix,body,account)});
+    session.current=live;
+    return ()=>{live.close();session.current=null;};
+  },[call.id,me,p.baseUrl,p.account?.id]);
   const local=streams[me],entries=Object.entries(streams);
   const compact=minimized||!!p.selectedMatch;
   const title=Object.entries(call.members).filter(([id])=>id!==me).map(([,n])=>n).join(', ');
@@ -115,8 +61,8 @@ export function CallOverlay({call,hangup,play}:{call:Call;hangup:()=>void;play:(
 
     {compact&&entries.map(([id,stream],i)=><Tile key={id} stream={stream} local={id===me} label={id===me?'You':call.members[id]||'Participant'} index={i}/>)}
     <View style={{position:'absolute',bottom:8,alignSelf:'center',padding:6,borderRadius:14,backgroundColor:colors.surface}}>
-      <Row><Button compact secondary onPress={()=>{local?.getAudioTracks().forEach((t:any)=>t.enabled=muted);setMuted(!muted);}}>{muted?'Unmute':'Mute'}</Button>
-      {call.video&&<Button compact secondary onPress={()=>{local?.getVideoTracks().forEach((t:any)=>t.enabled=!camera);setCamera(!camera);}}>{camera?'Camera off':'Camera on'}</Button>}
+      <Row><Button compact secondary onPress={()=>{session.current?.mute(!muted);setMuted(!muted);}}>{muted?'Unmute':'Mute'}</Button>
+      {call.video&&<Button compact secondary onPress={()=>{session.current?.camera(!camera);setCamera(!camera);}}>{camera?'Camera off':'Camera on'}</Button>}
       <Button compact secondary onPress={()=>{setMinimized(true);play();}}>Play a game</Button>
       {!p.selectedMatch&&<Button compact secondary onPress={()=>setMinimized(!minimized)}>{compact?'Expand':'Minimize'}</Button>}<Button compact danger onPress={hangup}>End call</Button></Row>
     </View>
