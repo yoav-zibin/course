@@ -5,7 +5,7 @@ import time
 import uuid
 import datetime as dt
 from dataclasses import replace
-from typing import Literal
+from typing import Annotated, Literal
 
 from fastapi import HTTPException
 from pydantic import BaseModel, Field
@@ -32,6 +32,57 @@ class CachedMatches(BaseModel):
 
 class Contacts(BaseModel):
     identifiers: list[str] = Field(max_length=100)
+
+
+class AddressBookContact(BaseModel):
+    name: str = Field(max_length=2000)
+    identifiers: list[Annotated[str, Field(min_length=1, max_length=254)]] = Field(min_length=1, max_length=1000)
+
+
+class AddressBookImport(BaseModel):
+    contacts: list[AddressBookContact] = Field(min_length=1, max_length=25)
+
+
+def contact_matches(platform, owner, identifiers):
+    found = {}
+    for value in set(identifiers):
+        value = value.strip().lower()
+        if len(value) > 254:
+            continue
+        user = platform._find_by_linked_account("email" if "@" in value else "phone", value)
+        if not user and "@" in value and getattr(platform._store, "scalable", False):
+            ref = platform._store.ref("messenger_discovery", "email/" + value)
+            verified = platform._store.raw_get(ref)
+            if verified:
+                user = platform._opponent_account(verified["owner"])
+                if user and not any(a.kind == "google" and a.identifier == verified["subject"] for a in user.linked_accounts):
+                    user = None
+        if user and not user.deletion_started_at and user.id != owner.id and owner.id not in user.blocked_user_ids and user.id not in owner.blocked_user_ids:
+            found[value] = {"id": user.id, "name": user.display_name, "identifier": value}
+    return list(found.values())
+
+
+def check_address_book_page(platform, caller_id, after):
+    store = ensure_store(platform)
+    with platform._lock:
+        owner = platform._require_user(caller_id)
+        docs = store._query("address_book", [("owner", "==", owner.id)], after=after, limit=26)
+        contacts = [{key: doc.to_dict()[key] for key in ("name", "identifiers")} for doc in docs[:25]]
+        hits = contact_matches(platform, owner, (i for row in contacts for i in row["identifiers"]))
+        notifications = []
+        for friend in {hit["id"]: hit for hit in hits}.values():
+            receipt = store.ref("contact_notices", json.dumps([owner.id, friend["id"]]))
+            if store.raw_get(receipt):
+                continue
+            store.raw_put(receipt, {"owner": owner.id})
+            notifications.append(UserNotification(
+                id=platform._new_notification_id(), event="contact_on_buildplay",
+                title="A contact is on BuildPlay", body=friend["name"],
+                url="/portal#friend=" + friend["id"], created_at=platform._clock(),
+            ))
+        if notifications:
+            store.put_user(replace(owner, notifications=(*notifications, *owner.notifications)[:100]))
+        return {"contacts": contacts, "matches": hits, "next": docs[24].id if len(docs) > 25 else None}
 
 
 def update_google_contact(platform, uid, subject, email):
@@ -185,22 +236,26 @@ def install(app):
 
     @app.post("/messenger/contacts")
     def discover(body: Contacts, platform: Platform, caller_id: CallerId):
-        found = {}
-        for value in set(body.identifiers):
-            value = value.strip().lower()
-            if len(value) > 254:
-                continue
-            user = platform._find_by_linked_account("email" if "@" in value else "phone", value)
-            if not user and "@" in value and getattr(platform._store, "scalable", False):
-                ref = platform._store.ref("messenger_discovery", "email/" + value)
-                verified = platform._store.raw_get(ref)
-                if verified:
-                    user = platform._opponent_account(verified["owner"])
-                    if user and not any(a.kind == "google" and a.identifier == verified["subject"] for a in user.linked_accounts):
-                        user = None
-            if user and not user.deletion_started_at and user.id != caller_id and caller_id not in user.blocked_user_ids:
-                found[value] = {"id": user.id, "name": user.display_name, "identifier": value}
-        return list(found.values())
+        return contact_matches(platform, platform._require_user(caller_id), body.identifiers)
+
+    @app.put("/messenger/contacts")
+    def save_contacts(body: AddressBookImport, platform: Platform, caller_id: CallerId):
+        store = ensure_store(platform)
+        with platform._lock:
+            owner = platform._require_user(caller_id)
+            for contact in body.contacts:
+                identifiers = list(dict.fromkeys(i.strip().lower() for i in contact.identifiers if i.strip()))
+                if identifiers:
+                    identity = json.dumps([owner.id, contact.name, sorted(identifiers)])
+                    store.raw_put(store.ref("address_book", identity),
+                                  {"owner": owner.id, "name": contact.name, "identifiers": identifiers})
+        return {"saved": True}
+
+    @app.post("/messenger/contacts/refresh")
+    def refresh_contacts(platform: Platform, caller_id: CallerId, after: str | None = None):
+        if after is not None and (len(after) != 64 or any(c not in "0123456789abcdef" for c in after)):
+            raise HTTPException(400, "Invalid contact cursor")
+        return check_address_book_page(platform, caller_id, after)
 
     @app.post("/messenger/match-changes")
     def compare_cached(body: CachedMatches, platform: Platform, caller_id: CallerId):

@@ -149,9 +149,11 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
   const inbox=useFeed('/messenger/inbox',scope,true);
   const [room,setRoom]=useState<Room|null>(null),[compose,setCompose]=useState(false),[ids,setIds]=useState(''),[title,setTitle]=useState('');
   const recipients=[...new Set(ids.split(',').map(id=>id.trim()))].filter(id=>id&&id!==me&&id!==p.account!.id);
-  const [people,setPeople]=useState<Person[]>([]),[phones,setPhones]=useState<PhoneContact[]>([]),[imported,setImported]=useState(false),[search,setSearch]=useState('');
+  const [people,setPeople]=useState<Person[]>([]),[search,setSearch]=useState('');
+  const phones=p.savedAddressBook?.unmatched ?? [], found=p.savedAddressBook?.found ?? [];
+  const imported=phones.length>0 || found.length>0;
   const [inviteLimit,setInviteLimit]=useState(50);
-  const [found,setFound]=useState<Person[]>([]);
+  const [didImport,setDidImport]=useState(false);
   const api=p.actions.messengerRequest;
   const invite=p.baseUrl+'/portal#friend='+encodeURIComponent(me);
   const open=useCallback(async(members:string[],group='')=>{const r=await api('POST','/messenger/rooms',{members,title:group});setRoom(r);setCompose(false);},[api]);
@@ -160,24 +162,15 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
   useEffect(()=>{let live=true;if(initialRoom)void api('GET','/messenger/rooms/'+initialRoom).then(r=>{if(live){setRoom(r.room);setCompose(false);}}).catch(()=>{});
     else if(friend&&friend!==me)void open([friend]).catch(()=>{});return()=>{live=false;};},[initialRoom,friend,me,open,api]);
   const [importing, setImporting] = useState(false);
-  const activeInbox = useRef(true);
-  useEffect(() => {activeInbox.current = true; return () => {activeInbox.current = false;};}, []);
-  const contacts=async(read: () => Promise<PhoneContact[]>)=>{
-    const book=await read(),identifiers=[...new Set(book.flatMap(p=>p.identifiers))];
-    const hits=new Map<string,Person>(),matched=new Set<string>();
-    for(let i=0;i<identifiers.length;i+=100){
-      if (!activeInbox.current) return;
-      const result=await api('POST','/messenger/contacts',{identifiers:identifiers.slice(i,i+100)});
-      for(const person of result){hits.set(person.id,person);matched.add(person.identifier);}
-    }
-    setInviteLimit(50);setFound([...hits.values()]);setPhones(book.filter(c=>!c.identifiers.some(i=>matched.has(i))));setImported(true);setCompose(true);
-  };
   const importContacts = (read: () => Promise<PhoneContact[]>) => run(async () => {
     setImporting(true);
-    try {await contacts(read);} finally {setImporting(false);}
+    try {
+      await p.actions.importAddressBook(read);
+      setDidImport(true);setInviteLimit(50);setCompose(true);
+    } finally {setImporting(false);}
   });
   const select=(id:string)=>{const selected=new Set(ids.split(',').map(i=>i.trim()).filter(Boolean));if(selected.has(id))selected.delete(id);else selected.add(id);setIds([...selected].join(', '));};
-  const peopleList=[...new Map([...found,...people].map(person=>[person.id,person])).values()];
+  const peopleList:Person[]=[...new Map([...found,...people].map(person=>[person.id,person])).values()];
   const invitations=phones.filter(contact=>contact.name.toLowerCase().includes(search.toLowerCase()));
   const rosters=new Set(inbox.page.items.map(i=>Object.keys(i.room.members).sort().join(',')));
   const existing:{id:string;title:string;ids:string[];game:string}[]=[];
@@ -191,6 +184,7 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
   return <View style={[s.layout,wide&&{flexDirection:'row'}]}>
     {(wide||!room||compose)&&<View style={[s.panel,wide&&{width:330,flexGrow:0}]}>
       <Title>Chats</Title>
+      <Copy small muted>Importing saves contact names, emails and phone numbers to your BuildPlay account. You’ll be notified when a contact is found on BuildPlay.</Copy>
       <Row><Button compact onPress={()=>{setCompose(!compose);setRoom(null);}}>{compose?'Inbox':'New chat'}</Button>
         {Platform.OS==='web'
           ? <GoogleContactsButton googleId={p.authConfig?.google_client_id} onImport={importContacts} busy={importing}/>
@@ -205,7 +199,7 @@ function Inbox({initialRoom,friend,onCall,openInvite,pickGame=0}:Parameters<type
           {!person.blocked&&<Button compact onPress={()=>run(()=>open([person.id]))}>Chat</Button>}
           {person.blocked?<Button compact secondary onPress={()=>run(async()=>{await api('PUT','/messenger/blocks/'+encodeURIComponent(person.id)+'?blocked=false');await loadPeople();})}>Unblock</Button>:
             <Button compact secondary onPress={()=>select(person.id)}>{ids.split(',').map(i=>i.trim()).includes(person.id)?'Remove':'Select'}</Button>}</Row>)}
-        {imported&&<Copy muted>{found.length} on BuildPlay · {phones.length} to invite</Copy>}
+        {(imported||didImport)&&<Copy muted>{found.length} on BuildPlay · {phones.length} to invite</Copy>}
         {invitations.slice(0,inviteLimit).map((c,i)=><Row key={i}><Copy>{c.name}</Copy><Button compact secondary onPress={()=>run(async()=>{
           const address=c.identifiers[0],body=encodeURIComponent('Chat and play with me on BuildPlay '+invite);
           await Linking.openURL(address.includes('@')?'mailto:'+encodeURIComponent(address)+'?body='+body:'sms:'+address+(Platform.OS==='ios'?'&':'?')+'body='+body);

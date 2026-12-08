@@ -42,6 +42,7 @@ def install(app, *, debug_tools):
         return {
             "pagination": enabled,
             "messenger_delta": enabled,
+            "saved_contacts": enabled,
             "game_carousels": True,
             "catalog_carousels": True,
             "page_size": 50,

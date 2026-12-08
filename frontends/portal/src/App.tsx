@@ -178,6 +178,7 @@ function PortalApp({p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,h
     const scope = notificationScope.current, guard = () => {if (scope !== notificationScope.current) throw new AccountScopeChangedError();};
     const target = notificationTarget(raw, p.baseUrl); if (!target) throw new Error(copyText('This notification link is unavailable.'));
     if (target.kind === 'invite') {await openInvite(target.id); guard();}
+    else if(target.kind==='friend'){navigate('chats');setChat('');setFriend(target.id);writeRoute('friend='+encodeURIComponent(target.id));}
     else if(target.kind==='chat'){navigate('chats');setFriend('');setChat(target.id);writeRoute('chat='+target.id);}
     else await openMatch(target.id);
   };

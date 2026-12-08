@@ -57,3 +57,22 @@ def test_contact_import_returns_only_matched_verified_identifiers():
     rows = api.ok("POST", "/messenger/contacts", as_user=me, json=body)
     assert {r["identifier"] for r in rows} == {"+12125550123", "friend@example.test"}
     assert {r["id"] for r in rows} == {friend.id}
+
+
+def test_saved_contacts_are_private_and_notify_once_when_a_contact_joins():
+    api = Api(store=query_store("saved_contacts"))
+    owner, other = [api.new_user(name) for name in ("Owner", "Other")]
+    contact = {"name": "Private nickname", "identifiers": ["later@example.test"]}
+    for _ in range(2):
+        api.ok("PUT", "/messenger/contacts", as_user=owner, json={"contacts": [contact]})
+    refresh = "/messenger/contacts/refresh"
+    assert api.ok("POST", refresh, as_user=owner) == {"contacts": [contact], "matches": [], "next": None}
+    assert api.ok("POST", refresh, as_user=other)["contacts"] == []
+    friend, password = api.platform.login_with_linked_account(kind="email", identifier=contact["identifiers"][0], display_name="Player")
+    api.passwords_by_user_id[friend.id] = password
+    for _ in range(2):
+        assert api.ok("POST", refresh, as_user=owner)["matches"][0]["id"] == friend.id
+    items = api.ok("GET", "/users/me/notifications", as_user=owner)["items"]
+    notices = [n for n in items if n["event"] == "contact_on_buildplay"]
+    assert [n["body"] for n in notices] == ["Player"]
+    assert all(n["event"] != "contact_on_buildplay" for n in api.ok("GET", "/users/me/notifications", as_user=friend.id)["items"])

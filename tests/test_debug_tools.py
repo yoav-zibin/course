@@ -139,6 +139,7 @@ def test_debug_endpoints_are_not_in_the_api_schema(api: Api) -> None:
         "/matches/{match_id}/start",
         "/messenger/blocks/{user_id}",
         "/messenger/contacts",
+        "/messenger/contacts/refresh",
         "/messenger/inbox",
         "/messenger/match-changes",
         "/messenger/people",

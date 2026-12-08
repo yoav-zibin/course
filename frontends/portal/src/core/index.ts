@@ -30,11 +30,12 @@ import bundledUpdate from './bundled-tictactoe-outcome.json';
 import bundledPublic from './bundled-tictactoe-public.json';
 import { browserLogin } from '../platform/browser-login';
 import { rememberUrlAttribution, newAccountAttribution, forgetMatchAttribution, purgePersonalAttribution,type MatchAttribution } from './attribution';
+import type {PhoneContact} from '../platform/contact-book';
 import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCategory, Match, LocalMatch, ListKind, PortalState, PracticeOptions, InAppNotification } from './types';
 export * from './types';
 export { t } from '../platform/i18n';
 
-const initial = (): PortalState => ({ sendingMoveIds: [], creatingMatchIds: [], matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, creationReminder: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
+const initial = (): PortalState => ({ savedAddressBook: undefined, sendingMoveIds: [], creatingMatchIds: [], matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, creationReminder: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
 const listPaths: Record<ListKind, string> = { games: '/games', myMatches: '/matches', savedGames: '/users/me/saved-games' };
 const legacyCarouselPaths = {
   popularGames: '/games/popular',
@@ -117,6 +118,8 @@ export class PortalStore {
   private accountSelectionWrites: Promise<void> = Promise.resolve();
   private paginated = false;
   private messengerDelta = false;
+  private supportsSavedContacts = false;
+  private addressBookRevision = 0;
   private paginatedCarousels = false;
   private categoryCarousels = false;
   private carouselCapabilitiesKnown = false;
@@ -689,6 +692,7 @@ export class PortalStore {
       const capabilities = localOnly ? Promise.resolve() : this.api.request('GET','/storage/capabilities').then(result=>{
         this.paginated=result.pagination===true;
         this.messengerDelta=result.messenger_delta===true;
+        this.supportsSavedContacts=result.saved_contacts===true;
         this.patch({messengerAvailable:this.messengerDelta});
         this.paginatedCarousels=result.game_carousels===true;
         this.categoryCarousels=result.catalog_carousels===true;
@@ -779,6 +783,39 @@ export class PortalStore {
     })().finally(()=>{if(this.dailyLoginPromise?.promise===pending)this.dailyLoginPromise=null;});
     this.dailyLoginPromise={key,promise:pending};return pending;
   }
+  private async loadAddressBook() {
+    const guard = this.capture(), revision = ++this.addressBookRevision;
+    const found = new Map<string, {id:string; name:string}>();
+    const unmatched: PhoneContact[] = [];
+    let after: string | null = null;
+    do {
+      const page = await this.request('POST', '/messenger/contacts/refresh' + (after ? '?after=' + encodeURIComponent(after) : ''));
+      guard();
+      if (revision !== this.addressBookRevision) return;
+      const matched = new Set<string>();
+      for (const person of page.matches) {
+        found.set(person.id, {id: person.id, name: person.name});
+        matched.add(person.identifier);
+      }
+      for (const row of page.contacts as PhoneContact[]) {
+        if (!row.identifiers.some(id => matched.has(id))) unmatched.push(row);
+      }
+      after = page.next;
+    } while (after);
+    this.patch({savedAddressBook: {found: [...found.values()], unmatched}});
+  }
+
+  private async saveAddressBook(book: PhoneContact[], guard: () => void) {
+    for (let i = 0; i < book.length; i += 25) {
+      guard();
+      await this.request('PUT', '/messenger/contacts', {contacts: book.slice(i, i + 25)});
+    }
+    guard();
+    await this.loadAddressBook();
+    guard();
+    await this.refreshNotifications();
+  }
+
   async refreshNotifications(more = false): Promise<void> {
     if (!this.state.account || this.localOnly || !isOnline()) return;
     if (this.notificationPromise) return this.notificationPromise;
@@ -788,6 +825,9 @@ export class PortalStore {
     // old tail loses entries shifted across page 50 and retains evicted ones.
     const query = new URLSearchParams({limit: !more && this.state.notifications.length > 50 ? '100' : '50'}); if (cursor) query.set('cursor', cursor);
     const pending = (async () => {
+      if (!more && this.supportsSavedContacts && !this.state.savedAddressBook) {
+        await this.loadAddressBook().catch(() => {}); guard();
+      }
       const result = await this.request('GET', `/users/me/notifications?${query}`); guard();
       if (!more) await this.refreshProfile().catch(() => {}); guard();
       if (!Array.isArray(result.items)) return;
@@ -1983,6 +2023,12 @@ export class PortalStore {
     refreshLocalMatchFromStorage: (key?:string|null) => this.refreshLocalMatchFromStorage(key),
     rememberAttribution:(url:string)=>this.rememberAttribution(url),
     watchInvite:()=>{if(this.requestedLink?.kind==='invite')this.requestedLink=this.state.selectedMatch?{kind:'match',id:this.state.selectedMatch.id}:null;},
+    importAddressBook: async (read: () => Promise<PhoneContact[]>) => {
+      const guard = this.capture();
+      const book = await read();
+      guard();
+      await this.saveAddressBook(book, guard);
+    },
     messengerRequest: (method: string,path:string,body?:unknown) => this.request(method,path,body),
     request: (method: string, path: string, body?: any) => this.perform(() => this.request(method, path, body), false),
     listPreviousOpponents: (matchId: string) => this.request('GET', `/matches/${encodeURIComponent(matchId)}/previous-opponents`),

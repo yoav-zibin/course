@@ -308,7 +308,7 @@ def _query_step(platform, ref):
         final_index = job.get("final_index", 0)
         ordered = [*accounts[1:], accounts[0]]
         account_id = ordered[final_index]
-        for kind in ("messenger_events", "messenger_receipts", "messenger_discovery"):
+        for kind in ("messenger_events", "messenger_receipts", "messenger_discovery", "address_book", "contact_notices"):
             rows = store._query(kind, [("owner", "==", account_id)], limit=25)
             if rows:
                 for row in rows:
