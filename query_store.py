@@ -100,6 +100,7 @@ INTERNAL_COLLECTIONS = ANALYTICS_KINDS | frozenset(
         "account_deletion_fences",
         "match_deletion_fences",
         "messenger_rooms", "messenger_events", "messenger_receipts", "messenger_discovery",
+        "address_book", "contact_notices",
     }
 )
 COLLECTIONS = frozenset(TYPES) | INTERNAL_COLLECTIONS
@@ -379,6 +380,8 @@ class QueryStore:
             if kind in ("jobs", "failed_jobs", "requests", "outbox", "push_receipts", "matchmaking"):
                 self.assert_account_write_allowed(
                     [data.get("user_id")], match_id=data.get("match_id"))
+            elif kind in ("address_book", "contact_notices"):
+                self.assert_account_write_allowed([data.get("owner")])
             elif kind in ("feedback", "bug_reports"):
                 self.assert_account_write_allowed([data.get("reporter_user_id")])
         previous = self.raw_get(ref)  # Includes absent documents in the transaction read set.
