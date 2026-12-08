@@ -6,22 +6,7 @@ import {recordDiagnosticEvent} from '../core/diagnostics';
 import {copyText} from '../platform/i18n';
 import {colors} from './components';
 
-const paths={
-  plus:'M12 5v14M5 12h14',
-  close:'m6 6 12 12M18 6 6 18',
-  video:'M3 6h12v12H3ZM15 10l6-4v12l-6-4Z',
-  earlier:'M3 10a9 9 0 1 1 1 7M3 4v6h6m3-3v6l3 2',
-  chats:'M20.5 11a7.8 7.8 0 0 1-8 7.5 9 9 0 0 1-3.5-.7L4 20l1-4.5A7 7 0 0 1 3.5 11a8.5 8.5 0 0 1 17 0Z',
-  calls:'M6 3 9 2.8l2 5-2.5 2a14 14 0 0 0 5.7 5.7l2-2.5 5 2-.2 3c-.2 2-1.8 3-3.6 2.8C10.8 20 4 13.2 3.2 6.6 3 4.8 4 3.2 6 3Z',
-  games:'M7 6h10c2 0 3 2 3.5 4.5l1 5c.5 3-1.7 4.3-3.6 2.5L15 15H9l-2.9 3c-1.9 1.8-4.1.5-3.6-2.5l1-5C4 8 5 6 7 6ZM8 9v4m-2-2h4m6-1h.1m2 2h.1',
-  matches:'M3 4l4 1 11 11-2 2L5 7 3 4Zm18 0-4 1-4 4m-4 4-3 3 2 2 3-3m2 3 5-5m-12 0 5 5m6-1 4 4M7 17l-4 4',
-  notifications:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4',
-  account:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2',
-};
-type Icon=keyof typeof paths;
-export function NavigationGlyph({kind,color=colors.text}:{kind:Icon;color?:string}){
-  return <Svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden><Path d={paths[kind]}/></Svg>;
-}
+import {NavigationGlyph} from './NavigationGlyph';
 
 // Two stacked tiles form a B, with a play arrow cut into the lower tile.
 function BrandMark(){

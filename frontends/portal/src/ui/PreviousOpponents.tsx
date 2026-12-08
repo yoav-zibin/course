@@ -1,3 +1,4 @@
+import {NavigationGlyph} from './NavigationGlyph';
 import React, {useEffect, useState} from 'react';
 import {Image, View} from 'react-native';
 import type {Match} from '../core/types';
@@ -47,7 +48,7 @@ export function PreviousOpponents({match}: {match: Match}) {
 
   if (failed) return <Row>
     <Notice error>{copyText('Could not load previous opponents.')}</Notice>
-    <Button compact secondary busy={retrying} disabled={!p.network} onPress={() => {setRetrying(true);setAttempt(attempt => attempt + 1);}}>{copyText('Retry')}</Button>
+    <Button icon={<NavigationGlyph kind="earlier"/>} compact secondary busy={retrying} disabled={!p.network} onPress={() => {setRetrying(true);setAttempt(attempt => attempt + 1);}}>{copyText('Retry')}</Button>
   </Row>;
   if (!available.length) return null;
   return <View style={{gap: 8}}>
@@ -60,7 +61,7 @@ export function PreviousOpponents({match}: {match: Match}) {
         <Copy small muted>{copyText('{v0} Elo', {v0: opponent.rating})}</Copy>
       </View>
       {opponent.invited ? <Copy small muted>{copyText('Invited')}</Copy>
-        : <Button compact secondary disabled={sending || !p.network || p.loading} onPress={() => invite(opponent.user_id)}>
+        : <Button icon={<NavigationGlyph kind="plus"/>} compact secondary disabled={sending || !p.network || p.loading} onPress={() => invite(opponent.user_id)}>
           {autoAccept ? copyText('Add to match') : copyText('Send invite')}
         </Button>}
     </Row>)}

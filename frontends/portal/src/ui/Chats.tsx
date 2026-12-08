@@ -5,8 +5,8 @@ import {getItem,setItem} from '../platform/storage';
 import {readContacts,type PhoneContact} from '../platform/contact-book';
 import GoogleContactsButton from './GoogleContactsButton';
 import {shareInvite} from '../platform/share';
-import {Button,Copy,Field,Notice,Row,Title,colors} from './components';
-import {NavigationGlyph} from './PortalHeader';
+import {Button,Copy,Field,Notice,Row,Title,colors,usePendingAction} from './components';
+import {NavigationGlyph} from './NavigationGlyph';
 import {copyText} from '../platform/i18n';
 import {useApp} from './context';
 import type {Call} from './CallOverlay';
@@ -156,6 +156,7 @@ function CallList({onCall}:{onCall:(call:Call)=>void}){
   const feed=useFeed('/messenger/inbox',JSON.stringify([p.baseUrl,account.id,'calls']));
   const calls=feed.page.items.filter(i=>i.kind==='audio'||i.kind==='video').reverse();
   const [compose,setCompose]=useState(false),[recipient,setRecipient]=useState('');
+  const {pending,perform}=usePendingAction();
   const start=async(video:boolean,room?:Room)=>{
     const api=p.actions.messengerRequest;
     const target:Room=room??await api('POST','/messenger/rooms',{members:[recipient.trim()]});
@@ -167,13 +168,13 @@ function CallList({onCall}:{onCall:(call:Call)=>void}){
   return <View style={s.panel}>
     <Row><View style={{flex:1}}><Title>{copyText('Calls')}</Title></View><Button compact secondary icon={<NavigationGlyph kind={compose?'close':'plus'}/>} onPress={()=>setCompose(!compose)}>{copyText(compose?'Cancel':'New call')}</Button></Row>
     {compose&&<><Field label={copyText('Player ID')} value={recipient} onChangeText={setRecipient} autoCapitalize="none"/>
-      <Row>{[false,true].map(video=><Button key={String(video)} secondary icon={<NavigationGlyph kind={video?'video':'calls'}/>} compact disabled={!recipient.trim()||recipient.trim()===me} onPress={()=>run(()=>start(video))}>{copyText(video?'Video call':'Audio call')}</Button>)}</Row></>}
+      <Row>{[false,true].map(video=><Button key={String(video)} secondary icon={<NavigationGlyph kind={video?'video':'calls'}/>} compact disabled={pending||!recipient.trim()||recipient.trim()===me} onPress={()=>perform(()=>run(()=>start(video)))}>{copyText(video?'Video call':'Audio call')}</Button>)}</Row></>}
     {feed.error&&<Notice error>{feed.error}</Notice>}
     {!calls.length&&<Copy muted>{copyText('No recent calls')}</Copy>}
     {calls.map(item=><View key={item.id} style={s.thread}><Avatar label={name(item.room,me)}/>
       <View style={{flex:1}}><Copy style={{fontWeight:'700'}}>{name(item.room,me)}</Copy>
         <Copy muted small>{copyText(item.sender===me?'Outgoing':'Incoming')} · {copyText(summary(item))} · {new Date(item.stamp).toLocaleString(p.locale)}</Copy></View>
-      <Pressable style={s.callButton} accessibilityRole="button" accessibilityLabel={copyText('Call {name}',{name:name(item.room,me)})} onPress={()=>run(()=>start(item.kind==='video',item.room))}><NavigationGlyph kind="calls"/></Pressable>
+      <Pressable style={s.callButton} accessibilityRole="button" accessibilityLabel={copyText('Call {name}',{name:name(item.room,me)})} disabled={pending} onPress={()=>perform(()=>run(()=>start(item.kind==='video',item.room)))}><NavigationGlyph kind="calls"/></Pressable>
     </View>)}
     {!!feed.page.older&&<Button compact secondary icon={<NavigationGlyph kind="earlier"/>} onPress={()=>run(feed.older)}>{copyText('Earlier activity')}</Button>}
   </View>;
