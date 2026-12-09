@@ -36,8 +36,11 @@ const GAME_CARD_GAP = 14;
 const gameCardLayout = (_: ArrayLike<Game> | null | undefined, index: number) =>
   ({length: GAME_CARD_WIDTH, offset: index * (GAME_CARD_WIDTH + GAME_CARD_GAP), index});
 
-function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; kind: GameCarousel; title: string; viewport: CatalogViewport}) {
+type GameRowKind = GameCarousel | 'savedGames';
+
+function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; kind: GameRowKind; title: string; viewport: CatalogViewport}) {
   const {p}=useApp();
+  const savedGamesRow = kind === 'savedGames';
   const element = useRef<React.ComponentRef<typeof View>>(null);
   const covers = useContext(CoversContext)!;
   const screen = useWindowDimensions();
@@ -65,9 +68,10 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
     return viewport.subscribe(updateVisibility);
   }, [viewport, observesElement, reportVisibility, updateVisibility]);
   useEffect(() => {
-    if (near && p.network) return p.actions.observeGamesCarousel(kind);
-  }, [near, p.network, p.account?.id, p.actions, kind]);
-  const games = kind === 'recentGames' || kind === 'popularGames' ? p[kind] : p.categoryGames[kind] ?? [];
+    if (kind !== 'savedGames' && near && p.network) return p.actions.observeGamesCarousel(kind);
+  }, [near, p.network, p.account?.id, p.actions, kind, savedGamesRow]);
+  const games = kind === 'savedGames' ? p.savedGames
+    : kind === 'recentGames' || kind === 'popularGames' ? p[kind] : p.categoryGames[kind] ?? [];
   const uris = useMemo(() => games.map(game => game.cover_url ? new URL(game.cover_url,p.baseUrl).href : null),
     [games,p.baseUrl]);
   useEffect(() => covers.row(kind, () => {
@@ -76,9 +80,9 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
     const width = measured?.width || Math.min(screen.width,1240) - (screen.width < 600 ? 28 : 56);
     // Each row starts with a heading. The cover is the first 132 points of its card.
     const visible = viewport.intersectsCover(top + 56, screen.height);
-    if (!games.length && p.network && p.cursors[kind] === undefined) {
+    if (!savedGamesRow && !games.length && p.network && p.cursors[kind] === undefined) {
       return [{key:`summary:${kind}:${p.loading}`, visible,
-        load: () => p.actions.prefetchGamesCarousel(kind)}];
+        load: () => p.actions.prefetchGamesCarousel(kind as GameCarousel)}];
     }
     const left = horizontalOffset.current;
     const tasks = uris.flatMap((uri,index) => {
@@ -87,12 +91,12 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
         load:(signal:AbortSignal) => covers.load(uri,signal)}] : [];
     });
     const cursor = p.cursors[kind];
-    if (cursor && p.network) tasks.push({key:`page:${kind}:${cursor}`, visible:false,
-      load:() => p.actions.loadMoreGames(kind)});
+    if (cursor && p.network && !savedGamesRow) tasks.push({key:`page:${kind}:${cursor}`, visible:false,
+      load:() => p.actions.loadMoreGames(kind as GameCarousel)});
     return tasks;
-  }), [covers,kind,p.actions,p.network,p.cursors,p.loading,p.account,rowIndex,screen.width,screen.height,
+  }), [covers,kind,savedGamesRow,p.actions,p.network,p.cursors,p.loading,p.account,rowIndex,screen.width,screen.height,
     games.length,uris,viewport]);
-  const loadMore = () => {if (near) void p.actions.loadMoreGames(kind).catch(()=>{});};
+  const loadMore = () => {if (near) void (savedGamesRow ? p.actions.loadMore('savedGames') : p.actions.loadMoreGames(kind as GameCarousel)).catch(()=>{});};
   const prefetch = useRef({loadMore, index: 0});
   prefetch.current = {loadMore, index: games.length >= CAROUSEL_PAGE_SIZE ? games.length - CAROUSEL_PAGE_SIZE / 2 - 1 : Infinity};
   const onViewableItemsChanged = useRef(({viewableItems}: {viewableItems: {index?: number | null}[]}) => {
@@ -122,6 +126,7 @@ function GameCardSeparator() {return <View style={{width:GAME_CARD_GAP}}/>;}
 
 export function Catalog({viewport}: {viewport: CatalogViewport}) {
   const {p,run,openAccount} = useApp(), t=useText();
+  const personalRowCount=(p.account?1:0)+(p.account&&p.savedGames.length?1:0);
   const covers=useMemo(()=>new CatalogCovers(),[p.baseUrl,p.account?.id,p.network,p.locale]);
   useEffect(()=>()=>covers.close(),[covers]);
   useEffect(()=>viewport.subscribe(covers.schedule),[viewport,covers]);
@@ -132,10 +137,11 @@ export function Catalog({viewport}: {viewport: CatalogViewport}) {
     {!p.account && <Card><Title small>{t('ui.auth.welcome','Make yourself at home')}</Title><Copy muted>{t('ui.portal.login_note','Log in or continue as a guest to create and join matches.')}</Copy><Row><Button onPress={openAccount}>{t('ui.auth.log_in','Log in / continue as guest')}</Button><Copy small muted>{copyText('Your account keeps every match saved in the cloud.')}</Copy></Row></Card>}
     {Platform.OS === 'web' && <a href="/privacy" style={{color:colors.blue,alignSelf:'flex-start'}}>{copyText('Privacy')}</a>}
     <GameSearch/>
-    {p.account&&<GameCarouselRow viewport={viewport} rowIndex={0} kind="recentGames" title={t('ui.games.recent','Recently played')}/>}
+    {p.account&&p.savedGames.length>0&&<GameCarouselRow viewport={viewport} rowIndex={0} kind="savedGames" title={t('ui.games.favorites','Favorites')}/>}
+    {p.account&&<GameCarouselRow viewport={viewport} rowIndex={p.savedGames.length?1:0} kind="recentGames" title={t('ui.games.recent','Recently played')}/>}
     {p.gameCategories.length ? p.gameCategories.map((row,index) =>
-      <GameCarouselRow viewport={viewport} key={row.id} rowIndex={index+(p.account?1:0)} kind={categoryKey(row.id)} title={t(`ui.games.category.${row.id}`,row.title)}/>)
-      : <GameCarouselRow viewport={viewport} rowIndex={p.account?1:0} kind="popularGames" title={t('ui.games.popular','Popular games')}/>}
+      <GameCarouselRow viewport={viewport} key={row.id} rowIndex={index+personalRowCount} kind={categoryKey(row.id)} title={t(`ui.games.category.${row.id}`,row.title)}/>)
+      : <GameCarouselRow viewport={viewport} rowIndex={personalRowCount} kind="popularGames" title={t('ui.games.popular','Popular games')}/>}
     <Card><Title small>{t('ui.proposal.title','Missing a game? Propose it')}</Title><Copy muted>{t('ui.proposal.explainer','Tell us which game you would like to play here. Our AI agents will review your proposal and create the game within 24 hours.')}</Copy><Row><Button secondary onPress={()=>setProposal(true)}>{t('ui.proposal.submit','Propose a game')}</Button></Row></Card>
     <Dialog visible={proposal} title={t('ui.proposal.title','Propose a game')} onClose={()=>setProposal(false)}>
       <Field label={t('ui.proposal.name_label','Game name')} value={name} onChangeText={setName} maxLength={120}/><Field label={t('ui.proposal.description_label','Why this game?')} multiline value={description} onChangeText={setDescription} maxLength={2000}/><Field label={t('ui.proposal.rules_label','Link to the rules (optional)')} value={rules} onChangeText={setRules} autoCapitalize="none" keyboardType="url"/>
@@ -155,6 +161,8 @@ export function GameDetail() {
     .map(games=>games.find(item=>item.id===p.selectedGameId)).find(item=>item?.renderer_type==='declarative'&&item.allowed_player_counts?.length);
   const game=p.selectedGame||summary||null;
   const creating=useRef(false);
+  const favoriteWorking=useRef(false);
+  const [favoriteSaving,setFavoriteSaving]=useState(false);
   const [stake,setStake]=useState(0),[speed,setSpeed]=useState(0);
   const [selectedPlayers,setSelectedPlayers]=useState<number|null>(null);
   const [onlineSetup,setOnlineSetup]=useState(false);
@@ -183,6 +191,18 @@ export function GameDetail() {
     return ()=>cancelIdleCallback(idle);
   },[]);
   if(!game)return <Empty>{copyText("Loading game…")}</Empty>;
+  const isFavorite=p.savedGames.some(saved=>saved.id===game.id);
+  const favoriteLabel=isFavorite?t('ui.games.remove_from_favorites','Remove from favorites'):t('ui.games.add_to_favorites','Add to favorites');
+  const toggleFavorite=()=>{
+    if(!p.account){openAccount();return;}
+    if(favoriteWorking.current)return;
+    favoriteWorking.current=true;
+    setFavoriteSaving(true);
+    void run(async()=>{
+      try { await p.actions.saveGame(game.id,!isFavorite); }
+      finally { favoriteWorking.current=false; setFavoriteSaving(false); }
+    });
+  };
   const hasInstructions=[game.tutorial_text,game.game_logic_rules,game.game_ui_rules]
     .some(value=>typeof value==='string'&&value.trim());
   // A walkthrough needs the full downloaded package: catalog summaries
@@ -251,7 +271,7 @@ export function GameDetail() {
     return <Walkthrough key={`${game.id}:${game.version}`} game={game} onExit={()=>setWalkthroughOpen(false)}/>;
   return <>
     <Card style={{borderTopWidth:3,borderTopColor:colors.purple}}>
-      <Title>{game.name}</Title><Copy muted>{game.description}</Copy>
+      <Row style={{justifyContent:'space-between',flexWrap:'nowrap'}}><View style={{flex:1,minWidth:0}}><Title>{game.name}</Title></View><Pressable testID="game-favorite-toggle" accessibilityRole="button" accessibilityLabel={favoriteLabel} accessibilityState={{checked:isFavorite,busy:favoriteSaving,disabled:favoriteSaving}} disabled={favoriteSaving} onPress={toggleFavorite} style={({pressed})=>[s.favoriteButton,pressed&&{opacity:0.7}]}><Copy style={{fontSize:32,lineHeight:38,fontWeight:'700',color:isFavorite?'#ffd43b':'#fff',textShadowColor:'#000',textShadowOffset:{width:0,height:1},textShadowRadius:2}}>{isFavorite?'★':'☆'}</Copy></Pressable></Row><Copy muted>{game.description}</Copy>
       <Row><Button secondary compact testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button>{hasWalkthrough&&<Button compact testID="game-detail-walkthrough" onPress={()=>setWalkthroughOpen(true)}>{t('ui.portal.walkthrough','Walkthrough')}</Button>}</Row>
       {rulesExpanded&&(hasInstructions
         ? <GameInstructions game={game}/>
@@ -416,4 +436,4 @@ export function LocalMatches() {
   </>;
 }
 
-const s=StyleSheet.create({eyebrow:{fontSize:12,letterSpacing:2,fontWeight:'700',color:colors.accent},grid:{flexDirection:'row',flexWrap:'wrap',gap:16},gameCard:{width:GAME_CARD_WIDTH,flexGrow:1,maxWidth:380,padding:18},modeStack:{gap:18},modeRow:{flexDirection:'row',gap:18},modeCard:{flexGrow:1,flexBasis:0,minWidth:0,padding:16,gap:10},modeAction:{marginTop:'auto'}});
+const s=StyleSheet.create({eyebrow:{fontSize:12,letterSpacing:2,fontWeight:'700',color:colors.accent},grid:{flexDirection:'row',flexWrap:'wrap',gap:16},gameCard:{width:GAME_CARD_WIDTH,flexGrow:1,maxWidth:380,padding:18},favoriteButton:{width:48,height:48,flexShrink:0,borderRadius:24,alignItems:'center',justifyContent:'center'},modeStack:{gap:18},modeRow:{flexDirection:'row',gap:18},modeCard:{flexGrow:1,flexBasis:0,minWidth:0,padding:16,gap:10},modeAction:{marginTop:'auto'}});

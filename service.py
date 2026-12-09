@@ -5392,7 +5392,6 @@ class GamePlatform:
             game
             for game in games
             if game is not None
-            and game.is_declarative
             and not game.deleted
             and game.published
         ]
