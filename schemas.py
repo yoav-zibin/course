@@ -37,6 +37,13 @@ from game_platform.models import (
     User,
     WebPushSubscription,
 )
+from game_platform.cosmetics import (
+    COSMETICS,
+    Cosmetic,
+    display_picture,
+    worn_frame_id,
+    worn_name_color,
+)
 from game_platform.game_testing import GameTestReport, TestFailure
 from game_platform.i18n import LOCALE_CODES, Locale, normalize_locale
 from game_platform.service import AllData
@@ -149,6 +156,10 @@ class UserOut(BaseModel):
     updated_at: dt.datetime
     token_balance: int = 0
     last_token_grant_day: str | None = None
+    # The store cosmetics the user wears, for everyone to see: the frame id and the
+    # name color ("" for none). The picture above already shows a worn avatar.
+    frame: str = ""
+    name_color: str = ""
     # The user's own short invite code (links look like /r/<code>). Only in responses
     # about the caller's own account; None for other users.
     referral_code: str | None = None
@@ -159,10 +170,12 @@ class UserOut(BaseModel):
             id=user.id,
             referral_code=user.referral_code if own else None,
             display_name=user.display_name,
-            picture_url=user.picture_url,
+            picture_url=display_picture(user),
             locale=user.locale,
             token_balance=user.token_balance,
             last_token_grant_day=user.last_token_grant_day,
+            frame=worn_frame_id(user),
+            name_color=worn_name_color(user),
             replaced_by_user_id=user.replaced_by_user_id,
             replaced_user_ids=list(user.replaced_user_ids),
             created_at=user.created_at,
@@ -183,6 +196,47 @@ class UserWithPasswordOut(UserOut):
             **UserOut.of(user, own=True).model_dump(),
             password=user.password,
             linked_accounts=[LinkedAccountOut.of(a) for a in user.linked_accounts],
+        )
+
+
+class CosmeticOut(BaseModel):
+    id: str
+    kind: str
+    name: str
+    price: int
+    color: str
+    picture: str
+
+    @classmethod
+    def of(cls, cosmetic: Cosmetic) -> "CosmeticOut":
+        return cls(
+            id=cosmetic.id,
+            kind=cosmetic.kind,
+            name=cosmetic.name,
+            price=cosmetic.price,
+            color=cosmetic.color,
+            picture=cosmetic.picture,
+        )
+
+
+def cosmetics_catalog() -> list[CosmeticOut]:
+    return [CosmeticOut.of(cosmetic) for cosmetic in COSMETICS]
+
+
+class StoreOut(BaseModel):
+    """The caller's token store: the balance and what they own and wear. The catalog
+    itself is public (see cosmetics_catalog)."""
+
+    token_balance: int
+    owned_cosmetic_ids: list[str]
+    equipped_cosmetic_ids: list[str]
+
+    @classmethod
+    def of(cls, user: User) -> "StoreOut":
+        return cls(
+            token_balance=user.token_balance,
+            owned_cosmetic_ids=list(user.owned_cosmetic_ids),
+            equipped_cosmetic_ids=list(user.equipped_cosmetic_ids),
         )
 
 
@@ -224,7 +278,7 @@ class AuthResponse(BaseModel):
             user_id=user.id,
             display_name=user.display_name,
             email=user.email,
-            picture_url=user.picture_url,
+            picture_url=display_picture(user),
             password=user.password,
             linked_accounts=[LinkedAccountOut.of(a) for a in user.linked_accounts],
             merged_from_user_id=merged_from_user_id,

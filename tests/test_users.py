@@ -22,6 +22,8 @@ def test_create_and_get_a_guest_user(api: Api) -> None:
         "linked_accounts": [],
         "token_balance": 0,
         "last_token_grant_day": None,
+        "frame": "",
+        "name_color": "",
         "referral_code": user["referral_code"],
         "created_at": "2026-01-01T00:01:00Z",
         "updated_at": "2026-01-01T00:01:00Z",

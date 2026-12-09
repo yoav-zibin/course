@@ -20,6 +20,7 @@ from pydantic import JsonValue
 
 from game_platform import i18n
 from game_platform.avatars import random_user_avatar, computer_avatar
+from game_platform.cosmetics import Cosmetic, display_picture, find_cosmetic
 from game_platform.models import (
     AgentConversation,
     AgentConversationEntry,
@@ -209,6 +210,11 @@ def _dedupe(ids: tuple[str, ...]) -> tuple[str, ...]:
             seen.add(i)
             out.append(i)
     return tuple(out)
+
+
+def _cosmetic_kind(cosmetic_id: str) -> str | None:
+    cosmetic = find_cosmetic(cosmetic_id)
+    return cosmetic.kind if cosmetic is not None else None
 
 
 def _normalize_identifier(*, kind: str, identifier: str) -> str:
@@ -872,6 +878,30 @@ class GamePlatform:
             linked_accounts=(*into.linked_accounts, *moved),
             replaced_user_ids=replaced_ids,
             saved_game_ids=_dedupe((*into.saved_game_ids, *source.saved_game_ids)),
+            owned_cosmetic_ids=_dedupe(
+                (*into.owned_cosmetic_ids, *source.owned_cosmetic_ids)
+            ),
+            equipped_cosmetic_ids=_dedupe(
+                (
+                    *into.equipped_cosmetic_ids,
+                    *(
+                        worn
+                        for worn in source.equipped_cosmetic_ids
+                        if _cosmetic_kind(worn)
+                        not in {_cosmetic_kind(i) for i in into.equipped_cosmetic_ids}
+                    ),
+                )
+            ),
+            # The source's tokens move to the survivor. A cosmetic both accounts
+            # bought is refunded, since the survivor can only own it once.
+            token_balance=into.token_balance
+            + source.token_balance
+            + sum(
+                cosmetic.price
+                for cosmetic_id in source.owned_cosmetic_ids
+                if cosmetic_id in into.owned_cosmetic_ids
+                and (cosmetic := find_cosmetic(cosmetic_id)) is not None
+            ),
             invited_by_user_id=invited_by,
             invited_via_invite_token=into.invited_via_invite_token
             or source.invited_via_invite_token,
@@ -891,6 +921,9 @@ class GamePlatform:
                     replaced_by_user_id=into_user_id,
                     linked_accounts=(),
                     replaced_user_ids=(),
+                    token_balance=0,
+                    owned_cosmetic_ids=(),
+                    equipped_cosmetic_ids=(),
                     updated_at=self._clock(),
                 )
             else:
@@ -1516,16 +1549,18 @@ class GamePlatform:
         user = self._store.get_user(user_id)
         if user is None:
             raise NotFoundError("player not found")
-        day = self._clock().astimezone(dt.timezone.utc).date().isoformat()
-        grant = 10 if user.last_token_grant_day != day else 0
-        if user.token_balance + grant < amount:
+        user = self._with_daily_grant(user)
+        if user.token_balance < amount:
             raise ConflictError("a player has insufficient tokens")
-        self._store.put_user(
-            replace(
-                user,
-                token_balance=user.token_balance + grant - amount,
-                last_token_grant_day=day if grant else user.last_token_grant_day,
-            )
+        self._store.put_user(replace(user, token_balance=user.token_balance - amount))
+
+    def _with_daily_grant(self, user: User) -> User:
+        """[user] with today's daily token grant applied, if it hasn't been yet."""
+        day = self._clock().astimezone(dt.timezone.utc).date().isoformat()
+        if user.last_token_grant_day == day:
+            return user
+        return replace(
+            user, token_balance=user.token_balance + 10, last_token_grant_day=day
         )
 
     def _credit_tokens(self, user_id: str, amount: int) -> None:
@@ -1813,7 +1848,7 @@ class GamePlatform:
                         "id": player_id,
                         "kind": "human",
                         "display_name": user.display_name if user else "",
-                        "picture_url": user.picture_url if user else "",
+                        "picture_url": display_picture(user) if user else "",
                         "max_loss": match.bet_per_player,
                     }
                 )
@@ -3007,6 +3042,69 @@ class GamePlatform:
             and not game.deleted
             and (game.published or game.owner_user_id == user.id)
         ]
+
+    # The token store
+
+    def purchase_cosmetic(self, *, caller_id: str, cosmetic_id: str) -> User:
+        """Spends tokens on a cosmetic. Like a stake, the daily grant counts first."""
+        cosmetic = self._get_cosmetic(cosmetic_id)
+        with self._lock:
+            user = self._with_daily_grant(self._require_user(caller_id))
+            if cosmetic.id in user.owned_cosmetic_ids:
+                raise ConflictError("you already own this cosmetic")
+            if user.token_balance < cosmetic.price:
+                raise ConflictError("you don't have enough tokens")
+            user = replace(
+                user,
+                token_balance=user.token_balance - cosmetic.price,
+                owned_cosmetic_ids=(*user.owned_cosmetic_ids, cosmetic.id),
+                updated_at=self._clock(),
+            )
+            self._store.put_user(user)
+            return user
+
+    def equip_cosmetic(self, *, caller_id: str, cosmetic_id: str) -> User:
+        """Wears an owned cosmetic in place of any other cosmetic of its kind."""
+        cosmetic = self._get_cosmetic(cosmetic_id)
+        with self._lock:
+            user = self._require_user(caller_id)
+            if cosmetic.id not in user.owned_cosmetic_ids:
+                raise ConflictError("you don't own this cosmetic")
+            user = replace(
+                user,
+                equipped_cosmetic_ids=(
+                    *(
+                        worn
+                        for worn in user.equipped_cosmetic_ids
+                        if _cosmetic_kind(worn) != cosmetic.kind
+                    ),
+                    cosmetic.id,
+                ),
+                updated_at=self._clock(),
+            )
+            self._store.put_user(user)
+            return user
+
+    def unequip_cosmetic(self, *, caller_id: str, cosmetic_id: str) -> User:
+        """Takes off a cosmetic (idempotent)."""
+        with self._lock:
+            user = self._require_user(caller_id)
+            if cosmetic_id in user.equipped_cosmetic_ids:
+                user = replace(
+                    user,
+                    equipped_cosmetic_ids=tuple(
+                        worn for worn in user.equipped_cosmetic_ids if worn != cosmetic_id
+                    ),
+                    updated_at=self._clock(),
+                )
+                self._store.put_user(user)
+            return user
+
+    def _get_cosmetic(self, cosmetic_id: str) -> Cosmetic:
+        cosmetic = find_cosmetic(cosmetic_id)
+        if cosmetic is None:
+            raise NotFoundError("cosmetic not found")
+        return cosmetic
 
     # Web push notifications
 

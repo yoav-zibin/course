@@ -80,6 +80,12 @@ class User:
     saved_game_ids: tuple[str, ...] = ()
     token_balance: int = 0
     last_token_grant_day: str | None = None
+    # The store cosmetics (see cosmetics.py) the user has bought, oldest first.
+    # Defaults to empty so older data files load.
+    owned_cosmetic_ids: tuple[str, ...] = ()
+    # The cosmetics the user is wearing: at most one per kind. Defaults to empty so
+    # older data files load.
+    equipped_cosmetic_ids: tuple[str, ...] = ()
     created_at: dt.datetime
     updated_at: dt.datetime
 

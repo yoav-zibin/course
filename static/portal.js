@@ -89,6 +89,7 @@ const state = {
   games: [], // latest versions, from GET /games
   gameCache: new Map(), // "game_id@version" -> game (null when gone)
   pictureCache: new Map(),
+  lookCache: new Map(), // user id -> {frame, nameColor}: the store cosmetics they wear
   nameCache: new Map(), // user id -> display name
   myMatches: [],
   openMatches: [],
@@ -171,6 +172,7 @@ async function updateTokenWallet(user) {
     if (me()?.id !== user.id) return;
     // Accounts saved before short invite links learn their referral code here.
     state.pictureCache.set(user.id, record.picture_url);
+    state.lookCache.set(user.id, { frame: record.frame, nameColor: record.name_color });
     state.nameCache.set(user.id, record.display_name);
     if (record.referral_code) Auth.setReferralCode?.(user.id, record.referral_code);
     if (Auth.setPicture?.(user.id, record.picture_url)) Auth.renderMenu($("account-menu"));
@@ -314,6 +316,7 @@ async function ensureDetails() {
           const profile = await portalRequest("GET", `/users/${id}`);
           state.nameCache.set(id, profile.display_name);
           state.pictureCache.set(id, profile.picture_url);
+          state.lookCache.set(id, { frame: profile.frame, nameColor: profile.name_color });
         } catch {
           state.nameCache.set(id, shortId(id));
         }
@@ -838,15 +841,18 @@ function renderMatch() {
   const mySeat = user ? seatOf(match, user.id) : null;
   const turn = match.turn_of_player_indices ?? [];
   $("seats").replaceChildren(
-    ...match.players.map((player) =>
-      el("span", {
+    ...match.players.map((player) => {
+      const look = state.lookCache.get(player.user_id) ?? {};
+      return el("span", {
         class: `seat-chip${turn.includes(player.player_index) ? " turn" : ""}`,
       }, el("img", {class: "player-avatar", src: playerPicture(player), alt: "", width: 44, height: 44,
-        onerror: event => { event.target.hidden = true; }}), el("span", {textContent:
+        "data-frame": look.frame || undefined,
+        onerror: event => { event.target.hidden = true; }}), el("span", {
+          style: look.nameColor ? `color: ${look.nameColor}` : undefined, textContent:
           `${playerName(player)}${player === mySeat ? " · You" : ""}` +
           `${turn.includes(player.player_index) ? " — to move" : ""}`,
-      })),
-    ),
+      }));
+    }),
   );
 
   const actions = [];
@@ -1381,6 +1387,7 @@ async function main() {
     state.gameCache.clear();
     state.nameCache.clear();
     state.pictureCache.clear();
+    state.lookCache.clear();
     frame.unload();
     state.loaded = null;
     history.replaceState(null, "", state.detailGameId ? `#game=${encodeURIComponent(state.detailGameId)}` : "#");
@@ -1468,7 +1475,7 @@ async function main() {
     const game = /^\/games\/([^/]+)\/versions\/(\d+)$/.exec(path);
     if (game) state.gameCache.set(`${game[1]}@${game[2]}`, value);
     const user = /^\/users\/([^/]+)$/.exec(path);
-    if (user) { state.nameCache.set(user[1], value.display_name); state.pictureCache.set(user[1], value.picture_url); }
+    if (user) { state.nameCache.set(user[1], value.display_name); state.pictureCache.set(user[1], value.picture_url); state.lookCache.set(user[1], { frame: value.frame, nameColor: value.name_color }); }
   }
   state.match =
     cached.local[state.selectedId] ||

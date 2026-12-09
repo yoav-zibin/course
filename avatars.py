@@ -4,7 +4,26 @@ import secrets
 from pathlib import Path
 
 _CATALOG = json.loads((Path(__file__).parent / "static/avatars/manifest.json").read_text())
-USER_AVATARS = tuple("/static/avatars/" + item["file"] for item in _CATALOG if item["kind"] == "user")
+
+# Profile pictures kept back for the token store: they are never handed out at random,
+# and the store is the only way to get them (see cosmetics.py).
+STORE_AVATAR_IDS = (
+    "puppy-natural-classic-happy",
+    "bird-ocean-party-hat-happy",
+    "cat-lilac-flower-happy",
+    "bunny-sage-bow-tie-happy",
+    "fox-apricot-head-bow-happy",
+    "bear-natural-classic-open",
+    "panda-ocean-party-hat-open",
+    "frog-lilac-flower-open",
+    "penguin-sage-bow-tie-open",
+    "otter-apricot-head-bow-open",
+)
+USER_AVATARS = tuple(
+    "/static/avatars/" + item["file"]
+    for item in _CATALOG
+    if item["kind"] == "user" and item["id"] not in STORE_AVATAR_IDS
+)
 COMPUTER_AVATARS = tuple("/static/avatars/" + item["file"] for item in _CATALOG if item["kind"] == "computer")
 
 def random_user_avatar() -> str:

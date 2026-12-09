@@ -1,19 +1,34 @@
+import json
 from pathlib import Path
 import struct
 from dataclasses import replace
-from game_platform.avatars import USER_AVATARS, COMPUTER_AVATARS, computer_avatar
+from game_platform.avatars import (
+    STORE_AVATAR_IDS,
+    USER_AVATARS,
+    COMPUTER_AVATARS,
+    computer_avatar,
+)
 from game_platform.service import GamePlatform
 from game_platform.store import InMemoryStore
 
 
 def test_catalog_has_1010_distinct_existing_images():
     root = Path(__file__).resolve().parents[1]
-    assert len(set(USER_AVATARS)) == 1000
+    assert len(set(USER_AVATARS)) == 990
+    assert len(STORE_AVATAR_IDS) == 10
     assert len(set(COMPUTER_AVATARS)) == 10
     for url in (*USER_AVATARS, *COMPUTER_AVATARS):
         data = (root / url.lstrip('/')).read_bytes()
         assert data.startswith(b'\x89PNG')
         assert struct.unpack('>II', data[16:24]) == (96, 96)
+
+
+def test_store_avatars_are_never_assigned_at_random():
+    manifest = json.loads((Path(__file__).resolve().parents[1] / "static/avatars/manifest.json").read_text())
+    pictures = {item["id"]: "/static/avatars/" + item["file"] for item in manifest}
+    store_pictures = {pictures[item_id] for item_id in STORE_AVATAR_IDS}
+    assert len(store_pictures) == 10
+    assert not store_pictures & set(USER_AVATARS)
 
 
 def test_assignment_persists_and_provider_photo_is_preserved():

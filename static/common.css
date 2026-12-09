@@ -836,3 +836,16 @@ body.match-page > .topbar .sidebar-toggle { display:none; }
   font-size: var(--font-size-sm);
   color: var(--color-text-secondary);
 }
+
+/* Store frames: a ring around any avatar with data-frame set to a frame id. */
+[data-frame="frame-bronze"] {
+  box-shadow: 0 0 0 4px #cd7f32;
+}
+
+[data-frame="frame-silver"] {
+  box-shadow: 0 0 0 4px #c0c7cf;
+}
+
+[data-frame="frame-gold"] {
+  box-shadow: 0 0 0 4px #ffd700, 0 0 14px #ffd70088;
+}

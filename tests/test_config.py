@@ -39,7 +39,8 @@ def test_data_file_path_is_relative_to_the_config_file(tmp_path: Path) -> None:
         return load_config(_write_config(config_dir, config)).data_file.path
 
     assert data_file("data/game.json") == config_dir / "data" / "game.json"
-    assert data_file("/abs/game.json") == Path("/abs/game.json")
+    absolute = tmp_path / "abs" / "game.json"
+    assert data_file(str(absolute)) == absolute.resolve()
     assert data_file("~/game.json") == Path.home() / "game.json"
 
 

@@ -4,7 +4,7 @@ import ipaddress
 from pathlib import Path
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, field_serializer, model_validator
 
 LogLevel = Literal["DEBUG", "INFO", "WARNING", "ERROR"]
 
@@ -36,6 +36,11 @@ class ServerConfig(_Section):
 class DataFileConfig(_Section):
     # "~" is expanded; relative paths are relative to the config file's directory.
     path: Path = Path("~/.local/share/game-platform/data.json")
+
+    @field_serializer("path")
+    def _serialize_path(self, path: Path) -> str:
+        # Forward slashes on every OS, so config.example.json matches the defaults.
+        return path.as_posix()
     # After a change, the file is rewritten at most once per this many seconds.
     save_interval_seconds: Annotated[float, Field(ge=0)] = 1.0
     # Timestamped copies of the data file, in "<path>.backups/", so a corrupted or

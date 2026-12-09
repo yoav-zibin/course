@@ -73,14 +73,17 @@ from game_platform.schemas import (
     PushConfigOut,
     PushSubscribe,
     PushSubscriptionOut,
+    CosmeticOut,
     QuickMatchRequest,
     ReferralsOut,
+    StoreOut,
     UserCreate,
     UserOut,
     UserUpdate,
     UserWithPasswordOut,
     VerificationStarted,
     VerifyCode,
+    cosmetics_catalog,
 )
 from game_platform.service import (
     UNSET,
@@ -218,6 +221,36 @@ def unsave_game(platform: Platform, caller_id: CallerId, game_id: str) -> list[G
         GameOut.of(g)
         for g in platform.unsave_game(caller_id=caller_id, game_id=game_id)
     ]
+
+
+@router.get("/store/cosmetics")
+def list_cosmetics() -> list[CosmeticOut]:
+    """Everything sold in the token store."""
+    return cosmetics_catalog()
+
+
+@router.get("/users/me/store")
+def get_store(platform: Platform, caller_id: CallerId) -> StoreOut:
+    """The token store: the caller's balance, and which cosmetics they own and wear."""
+    return StoreOut.of(platform.get_user(caller_id))
+
+
+@router.post("/users/me/cosmetics/{cosmetic_id}")
+def buy_cosmetic(platform: Platform, caller_id: CallerId, cosmetic_id: str) -> StoreOut:
+    """Buys a cosmetic with tokens."""
+    return StoreOut.of(platform.purchase_cosmetic(caller_id=caller_id, cosmetic_id=cosmetic_id))
+
+
+@router.put("/users/me/equipped/{cosmetic_id}")
+def equip_cosmetic(platform: Platform, caller_id: CallerId, cosmetic_id: str) -> StoreOut:
+    """Wears an owned cosmetic, replacing any other cosmetic of its kind."""
+    return StoreOut.of(platform.equip_cosmetic(caller_id=caller_id, cosmetic_id=cosmetic_id))
+
+
+@router.delete("/users/me/equipped/{cosmetic_id}")
+def unequip_cosmetic(platform: Platform, caller_id: CallerId, cosmetic_id: str) -> StoreOut:
+    """Takes off a cosmetic (idempotent)."""
+    return StoreOut.of(platform.unequip_cosmetic(caller_id=caller_id, cosmetic_id=cosmetic_id))
 
 
 @router.get("/users/me/referrals")
