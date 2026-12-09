@@ -26,7 +26,7 @@ from game_platform.models import Game, GameRules
 from game_platform.query_store import QueryStore
 from game_platform.scaling_service import ScalablePlatform
 from game_platform.declarative_ui import client_document
-from google.cloud import firestore
+from game_platform.firestore_logging import LoggedFirestoreClient
 
 
 class MonthClock:
@@ -122,7 +122,7 @@ def main():
         parser.error("requires loopback binding and an explicit named Firestore database")
     clock = MonthClock(args.month)
     store = QueryStore.initialize(
-        firestore.Client(
+        LoggedFirestoreClient(
             project=config.firestore.project_id, database=config.firestore.database
         ),
         namespace=config.firestore.namespace,

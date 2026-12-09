@@ -158,6 +158,20 @@ assets and the docs pages are excluded. Fields:
   response, outside any request.
 
 
+### Counting Firestore operations
+
+The SDK queues a structured `firestore_read` or `firestore_write` event when it
+dispatches a native read or write. Filter by the event timestamp to count attempts
+during a burst. The `rpc` field distinguishes point reads, queries and commits.
+Batch gets and commits include `document_count`, the number of requested keys or
+write mutations. A query event represents one query attempt. Retries produce new
+events, so these counts measure attempted traffic and cannot determine billed reads
+or successful writes. Transaction begin and rollback use `firestore_transaction`.
+
+A background thread writes the events. They include the originating HTTP
+`request_id` when available, including for deferred write-back commits. Background
+maintenance can generate events between requests. Cache hits generate no RPC event.
+
 ## Set it up
 
 1. **The server's config.** In `config.json` on the VM:

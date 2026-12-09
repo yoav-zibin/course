@@ -26,7 +26,7 @@ from google.api_core.retry import Retry, if_exception_type
 from google.cloud import firestore
 from google.cloud.firestore_v1.field_path import get_nested_value
 
-from game_platform.observability import timed_external
+from game_platform.observability import REQUEST_ID, timed_external
 from game_platform.read_cache import estimate_size
 
 logger = logging.getLogger(__name__)
@@ -39,6 +39,7 @@ class _Pending:
     size: int
     flushed: Future
     queued_at: float
+    request_id: str | None
 
 
 class WriteBackFirestore:
@@ -250,7 +251,11 @@ class WriteBackFirestore:
                             batch.delete(ref)
                         else:
                             batch.set(ref, value)
-                    batch.commit(**self._rpc)
+                    token = REQUEST_ID.set(pending.request_id)
+                    try:
+                        batch.commit(**self._rpc)
+                    finally:
+                        REQUEST_ID.reset(token)
                 except Exception as error:
                     logger.warning("RAM write-back retry after %s", type(error).__name__)
                     self._stopping.wait(delay)
@@ -353,7 +358,7 @@ class WriteBackFirestore:
         size = sum(len(path) + estimate_size(value) for path, (_, value) in writes.items())
         if self._pending_bytes + size > self._max_pending_bytes:
             raise ServiceUnavailable("Firestore write-back queue is full")
-        item = _Pending(writes, size, Future(), time.monotonic())
+        item = _Pending(writes, size, Future(), time.monotonic(), REQUEST_ID.get())
         collections = {path.rsplit("/", 1)[0] for path in writes}
         for collection in collections:
             self._finish_keys(collection)

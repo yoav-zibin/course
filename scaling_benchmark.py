@@ -12,7 +12,7 @@ import statistics
 import time
 import tracemalloc
 
-from google.cloud import firestore
+from game_platform.firestore_logging import LoggedFirestoreClient
 
 from game_platform.query_store import QueryStore
 from game_platform.scaling_service import ScalablePlatform
@@ -56,7 +56,7 @@ if __name__ == "__main__":
     if args.database == "(default)" and not os.environ.get("FIRESTORE_EMULATOR_HOST"):
         parser.error("benchmark requires an isolated named database")
     store = QueryStore.initialize(
-        firestore.Client(project=args.project, database=args.database),
+        LoggedFirestoreClient(project=args.project, database=args.database),
         namespace=args.namespace,
     )
     seed(

@@ -13,7 +13,7 @@ import json
 import os
 from dataclasses import replace
 
-from google.cloud import firestore
+from game_platform.firestore_logging import LoggedFirestoreClient
 from game_platform.models import (
     Game,
     GameRules,
@@ -269,7 +269,7 @@ def main():
             parser.error(
                 "default-database maintenance requires --allow-production; fake-data generation is forbidden"
             )
-    client = firestore.Client(project=args.project, database=args.database)
+    client = LoggedFirestoreClient(project=args.project, database=args.database)
     store = (
         QueryStore.initialize(client, namespace=args.namespace)
         if args.command == "init"

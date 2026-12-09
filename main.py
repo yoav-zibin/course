@@ -188,10 +188,10 @@ def main() -> None:
             raise ValueError(
                 "Firestore in the default database requires explicit production opt-in after migration"
             )
-        from google.cloud import firestore
+        from game_platform.firestore_logging import LoggedFirestoreClient
         from game_platform.query_store import QueryStore
 
-        client = firestore.Client(
+        client = LoggedFirestoreClient(
             project=config.firestore.project_id or None,
             database=config.firestore.database,
         )

@@ -76,7 +76,7 @@ def test_firestore_in_default_database_needs_deliberate_opt_in(
 
     with (
         patch("sys.argv", ["game_platform.main", "--config", str(config)]),
-        patch("google.cloud.firestore.Client") as client,
+        patch("game_platform.firestore_logging.LoggedFirestoreClient") as client,
         patch("game_platform.query_store.QueryStore", return_value=store) as query,
         patch("game_platform.write_back_firestore.WriteBackFirestore") as write_back,
         patch.object(main.GamePlatform, "game_catalog", side_effect=warm_catalog),

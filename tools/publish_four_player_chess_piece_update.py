@@ -75,7 +75,7 @@ def require_expected_game(game: dict) -> None:
 
 def read_live_package(config_path: Path):
     """Read the exact published package from its production Firestore namespace."""
-    from google.cloud import firestore
+    from game_platform.firestore_logging import LoggedFirestoreClient
     from game_platform.config import load_config
     from game_platform.query_store import QueryStore
 
@@ -83,7 +83,7 @@ def read_live_package(config_path: Path):
     if not config.firestore.enabled:
         raise RuntimeError("Production Firestore is not enabled in the server configuration")
     store = QueryStore(
-        firestore.Client(
+        LoggedFirestoreClient(
             project=config.firestore.project_id or None,
             database=config.firestore.database,
         ),

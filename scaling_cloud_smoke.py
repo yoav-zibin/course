@@ -10,7 +10,7 @@ import json
 import os
 
 from google.api_core.exceptions import PermissionDenied
-from google.cloud import firestore
+from game_platform.firestore_logging import LoggedFirestoreClient
 
 from game_platform.query_store import QueryStore
 from game_platform.scaling_benchmark import measure
@@ -24,7 +24,7 @@ def run(project, database):
     if database == "(default)" or os.environ.get("FIRESTORE_EMULATOR_HOST"):
         raise ValueError("requires an explicit named cloud test database")
     try:
-        firestore.Client(project=project).collection(
+        LoggedFirestoreClient(project=project).collection(
             "scaling_permission_probe"
         ).document("probe").get(timeout=10)
     except PermissionDenied:
@@ -33,7 +33,7 @@ def run(project, database):
         raise RuntimeError(
             "test VM can read the default database; fix IAM before continuing"
         )
-    client = firestore.Client(project=project, database=database)
+    client = LoggedFirestoreClient(project=project, database=database)
     store = QueryStore.initialize(client, namespace="scaling_v1")
     api = api_for(store)
     alice, bob = (

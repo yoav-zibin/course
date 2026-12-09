@@ -1957,3 +1957,40 @@ def test_invite_lifecycle_keeps_public_spectator_view_on_query_backend(store, re
     api = api_for(store)
     api.platform = api.client.app.state.platform
     test_invite_lifecycle_preserves_private_card_views(api, reason)
+
+
+def test_native_firestore_attempts_are_logged_asynchronously(monkeypatch):
+    import queue
+    import threading
+
+    from game_platform import firestore_logging
+    from game_platform.observability import REQUEST_ID
+
+    emitted = queue.Queue()
+    monkeypatch.setattr(firestore_logging.logger, "handle",
+                        lambda record: emitted.put((record, threading.get_ident())))
+    client = firestore_logging.LoggedFirestoreClient(project="demo-game-platform")
+    collection = client.collection("logging_" + uuid.uuid4().hex)
+    documents = [collection.document("first"), collection.document("second")]
+    token = REQUEST_ID.set("firestore-correlation")
+    try:
+        batch = client.batch()
+        for ref in documents:
+            batch.set(ref, {"value": "private"})
+        batch.commit()
+        assert len(list(client.get_all(documents))) == 2
+        assert len(list(collection.stream())) == 2
+    finally:
+        REQUEST_ID.reset(token)
+        client.close()
+
+    for event, rpc, count in [("firestore_write", "Commit", 2),
+                              ("firestore_read", "BatchGetDocuments", 2),
+                              ("firestore_read", "RunQuery", None)]:
+        record, thread = emitted.get(timeout=5)
+        assert thread != threading.get_ident()
+        assert record._event == event
+        expected = {"rpc": rpc, "request_id": "firestore-correlation"}
+        if count is not None:
+            expected["document_count"] = count
+        assert record._fields == expected
