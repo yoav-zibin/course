@@ -24,19 +24,22 @@ test('chat creation requires another player and sends each recipient once',async
   for (const code of ['kymf','hnak']) await expect(page.getByText(code,{exact:true})).toHaveCount(0);
   await page.getByRole('button',{name:'Invite friends',exact:true}).click();
   await expect(page.locator('html')).toHaveAttribute('data-shared-url',new URL('/user/'+account.user_code,page.url()).href);
-  const ids=page.getByLabel('User codes',{exact:true});
+  await expect(page.getByText('Your user code · '+account.user_code,{exact:true})).toBeVisible();
+  await expect(page.getByLabel('User codes',{exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Share code',exact:true})).toHaveCount(0);
   const open=page.getByRole('button',{name:'Open conversation',exact:true});
-  for(const value of [', ,',account.user_code,`${account.user_code}, ${account.user_code}`]){
-    await ids.fill(value);
-    await expect(open).toBeDisabled();
-  }
-  await ids.fill(`${account.user_code}, alpha, alpha`);
+  await expect(open).toBeDisabled();
+  const search=page.getByLabel('Search people',{exact:true});
+  await search.fill('My friend');
+  await page.getByRole('button',{name:'Select',exact:true}).click();
+  await search.fill('Previous player');
+  await page.getByRole('button',{name:'Select',exact:true}).click();
   await expect(open).toBeEnabled();
   const [submitted]=await Promise.all([
     page.waitForRequest(request=>new URL(request.url()).pathname==='/messenger/rooms'&&request.method()==='POST'),
     open.click(),
   ]);
-  expect(submitted.postDataJSON().member_codes).toEqual(['alpha']);
+  expect(submitted.postDataJSON().members).toEqual(['friend','opponent']);
 });
 
 test('Google contacts are saved on click and matched contacts are shown',async({page,request})=>{

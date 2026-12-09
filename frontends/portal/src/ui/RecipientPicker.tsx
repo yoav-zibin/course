@@ -4,8 +4,8 @@ import {Linking, Platform, View} from 'react-native';
 import {Button, Copy, Field, Notice, Row, Title} from './components';
 import {useApp} from './context';
 
-export type Recipients = {members: string[]; member_codes: string[]};
-type Person = {id: string; name: string; user_code?: string; blocked?: boolean; is_friend?: boolean};
+export type Recipients = {members: string[]};
+type Person = {id: string; name: string; blocked?: boolean; is_friend?: boolean};
 
 export function RecipientPicker({actions}: {
   actions: (recipients: Recipients, disabled: boolean) => React.ReactNode;
@@ -16,7 +16,6 @@ export function RecipientPicker({actions}: {
   const [error, setError] = useState('');
   const [revision, reload] = useState(0);
   const [selected, setSelected] = useState<Person[]>([]);
-  const [input, setInput] = useState('');
   const [search, setSearch] = useState('');
   const [limit, setLimit] = useState(50);
   useEffect(() => {
@@ -29,11 +28,9 @@ export function RecipientPicker({actions}: {
 
   const ownCode = p.profile?.user_code || p.account?.user_code;
   const inviteUrl = friendInviteUrl(ownCode, p.baseUrl);
-  const codes = [...new Set(input.toLowerCase().split(',').map(value => value.trim()).filter(Boolean))]
-    .filter(code => code !== ownCode && !selected.some(person => person.user_code === code));
-  const recipients = {members: selected.map(person => person.id), member_codes: codes};
-  const count = selected.length + codes.length;
-  const disabled = !p.network || !count || count > 7 || codes.some(code => !/^[a-z]{4,}$/.test(code));
+  const recipients = {members: selected.map(person => person.id)};
+  const count = selected.length;
+  const disabled = !p.network || !count || count > 7;
   const term = search.trim().toLowerCase();
   const matches = (value: string) => value.toLowerCase().includes(term);
   const found = p.savedAddressBook?.found ?? [];
@@ -55,15 +52,13 @@ export function RecipientPicker({actions}: {
       : 'sms:'+destination+(Platform.OS==='ios'?'&':'?')+'body='+body);
   };
   return <View style={{gap: 12}}>
-    <Field label="User codes" hint="Separate codes with commas to invite multiple people." value={input}
-      autoCapitalize="none" onChangeText={setInput}/>
     <Field label="Search people" value={search} onChangeText={value => {setSearch(value); setLimit(50);}}/>
     {!!selected.length && <Copy>Selected · {selected.map(person => person.name).join(', ')}</Copy>}
     {count > 7 && <Notice error>Choose up to seven other players.</Notice>}
     {actions(recipients, disabled)}
     {!!error && <Row><Notice error>{error}</Notice><Button compact secondary onPress={() => reload(n => n+1)}>Retry</Button></Row>}
     {groups.map(([label, rows]) => {
-      const visible = rows.filter(person => matches(person.name) || matches(person.user_code ?? ''));
+      const visible = rows.filter(person => matches(person.name));
       return visible.length > 0 && <View key={label} style={{gap: 6}}>
         <Title small>{label}</Title>
         {visible.map(person => <Row key={person.id}>
