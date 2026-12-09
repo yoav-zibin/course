@@ -16,7 +16,7 @@ export function NotificationPreferences() {
   const enabled = (p.profile?.notifications_enabled ?? p.account?.notifications_enabled) !== false;
   return <Card style={{padding:16}}>
     <Row><Title small>{copyText('Push notifications')}</Title><View style={{flex:1}}/>{updating&&<LoadingSpinner color={colors.accent}/>}<Switch accessibilityLabel={copyText('Push notifications')} accessibilityState={{busy:updating}} value={enabled} disabled={updating || !p.network} trackColor={{true:colors.accent,false:colors.border}} onValueChange={value => {if (!updating) void toggle.perform(() => run(() => setEnabled(value)));}}/></Row>
-    <Copy small muted>{copyText('Turn alerts, invitations, rematch requests, and match results. In-app notifications remain available when push is off.')}</Copy>
+    <Copy small muted>{copyText('Get chat messages, incoming calls, invitations, and match updates.')}</Copy>
     <Copy small>{!enabled ? copyText('Push notifications are off for your account.') : status?.subscribed && status.permission === 'granted' ? copyText('Enabled on this device') : status?.permission === 'denied' ? copyText('Notifications are blocked. Allow them in your browser or device settings.') : status?.reason ? copyText(status.reason) : status?.permission === 'unavailable' ? copyText('Push notifications are unavailable on this device.') : copyText('Not enabled on this device')}</Copy>
     {enabled && (!status?.subscribed || status.permission !== 'granted') && <Button secondary disabled={busy || !p.network || !status || status.permission === 'unavailable'} onPress={() => run(enableDevice)}>{copyText('Enable on this device')}</Button>}
   </Card>;
@@ -25,7 +25,7 @@ export function NotificationPreferences() {
 export function NotificationInbox({visible, onClose, onOpen}: {visible:boolean; onClose:()=>void; onOpen:(notification:InAppNotification)=>Promise<void>}) {
   const {p,run} = useApp();
   return <Dialog visible={visible} title={copyText('Notifications')} onClose={onClose}>
-    <Copy small muted>{copyText('Your match updates and requests appear here, even when push notifications are off.')}</Copy>
+    <Copy small muted>{copyText('Your messages, calls, and match updates appear here.')}</Copy>
     {!p.notifications.length && <Empty>{copyText('No notifications yet.')}</Empty>}
     {p.notifications.map(item => <NotificationItem key={item.id} item={item} onOpen={onOpen}/>)}
     {p.notificationCursor && <Button secondary onPress={() => run(() => p.actions.refreshNotifications(true))}>{copyText('Load more notifications')}</Button>}

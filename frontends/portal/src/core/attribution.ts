@@ -55,6 +55,11 @@ export async function rememberUrlAttribution(raw:string,base:string,accounts:rea
 export async function readCampaignCode(storage:AttributionStorage=deviceStorage):Promise<string|null> {try{const code=await storage.getItem(CAMPAIGN_KEY);return validCampaign(code)?code:null;}catch{return null;}}
 export async function newAccountAttribution(accounts:readonly Account[]=[],storage:AttributionStorage=deviceStorage):Promise<MatchAttribution> {
   await purgePersonalAttribution(storage);
-  try {const invite=await storage.getItem(INVITE_KEY),match=await storage.getItem(MATCH_KEY);if(validIdentifier(invite)&&!knownCredential(invite,accounts))return {invite_token:invite};const code=await storage.getItem(CHAT_KEY);if(code&&/^[a-z]{4,128}$/.test(code)&&!knownCredential(code,accounts))return {invite_user_code:code};return validIdentifier(match)&&!knownCredential(match,accounts)?{invite_match_id:match}:{};}catch{return {};}
+  try {
+    const [invite,match,code]=await Promise.all([INVITE_KEY,MATCH_KEY,CHAT_KEY].map(key=>storage.getItem(key)));
+    if(validIdentifier(invite)&&!knownCredential(invite,accounts))return {invite_token:invite};
+    if(code&&/^[a-z]{4,128}$/.test(code)&&!knownCredential(code,accounts))return {invite_user_code:code};
+    return validIdentifier(match)&&!knownCredential(match,accounts)?{invite_match_id:match}:{};
+  }catch{return {};}
 }
 export async function forgetMatchAttribution(storage:AttributionStorage=deviceStorage):Promise<void>{await Promise.all([purgePersonalAttribution(storage),storage.removeItem(CHAT_KEY).catch(()=>{}),storage.removeItem(INVITE_KEY).catch(()=>{}),storage.removeItem(MATCH_KEY).catch(()=>{})]);}

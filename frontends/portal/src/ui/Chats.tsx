@@ -18,7 +18,7 @@ import {matchGameName} from './match-game';
 import {isSinglePlayerMatch} from './match-kind';
 
 type Room={id:string;title:string;members:Record<string,string>};
-type Item={id:string;stamp:number;room:Room;sender:string;kind:'text'|'match'|'audio'|'video';text:string;status?:'delivered'|'read'|'pending'|'sent'};
+type Item={id:string;stamp:number;room:Room;sender:string;kind:'text'|'match'|'audio'|'video';text:string;pageIndex?:number;status?:'delivered'|'read'|'pending'|'sent'};
 type Page={items:Item[];older:number|null;room?:Room};
 const summary=(i:Item)=>i.kind==='text'?i.text:i.kind==='match'?'Game invitation':i.kind==='video'?'Video call':'Audio call';
 const name=(room:Room,me:string)=>room.title||Object.entries(room.members).filter(([id])=>id!==me).map(([,n])=>n).join(', ');
@@ -45,7 +45,19 @@ function useFeed(path:string,scope:string,inbox=false){
       const messages=items.filter(i=>i.sender!==own).map(i=>({room:i.room.id,sender:i.sender,id:i.id}));
       if(messages.length)await api('POST','/messenger/acknowledge',{state:'delivered',messages});
     };
-    const persist=()=>setItem(cache,JSON.stringify({state,cursor,statusCursor})).catch(()=>{});
+    const persist=()=>{
+      // Retain complete recent pages, so Earlier messages can resume at their exact boundary.
+      let saved=state;
+      if(state.items.length>120){
+        const skipped=state.items[state.items.length-121].pageIndex;
+        if(skipped!==undefined){
+          const start=state.items.findIndex(item=>(item.pageIndex??-1)>skipped);
+          if(start>0)saved={...state,items:state.items.slice(start),older:state.items[start].pageIndex??state.older};
+        }
+      }
+      return setItem(cache,JSON.stringify({state:saved,cursor,statusCursor})).catch(()=>{});
+    };
+    const pageItems=(response:{items:Item[];older:number|null})=>response.items.map(i=>({...i,pageIndex:response.older??0}));
     async function update(){
       do {
         const next=await api('GET',path+(initialized?'?after='+cursor+(inbox||!path.includes('/rooms/')?'':'&status_after='+statusCursor):''));
@@ -53,9 +65,9 @@ function useFeed(path:string,scope:string,inbox=false){
         await delivered(next.items);if(!alive)return;
         const changes=new Map<string,Item['status']>((next.receipts?.items??[]).map((row:Item)=>[row.id,row.status]));
         if(initialized && next.items.length===0 && !changes.size){setError('');return;}
-        const items=merge([...state.items,...next.items]).map(item=>item.sender===(p.account?.canonical_user_id||p.account?.id)&&changes.has(item.id)&&item.status!=='read'?{...item,status:changes.get(item.id)}:item);
+        const items=merge([...state.items,...pageItems(next)]).map(item=>item.sender===(p.account?.canonical_user_id||p.account?.id)&&changes.has(item.id)&&item.status!=='read'?{...item,status:changes.get(item.id)}:item);
         statusCursor=next.receipts?.items.at(-1)?.stamp??statusCursor;
-        state={items,room:next.room,older:initialized?state.older:next.older};
+        state={items,room:next.room??state.room,older:initialized?state.older:next.older};
         cursor=next.items.at(-1)?.stamp??cursor;initialized=true;
         setPage(state);setError('');
         await persist();
@@ -79,7 +91,7 @@ function useFeed(path:string,scope:string,inbox=false){
       if(!alive||!state.older)return;
       const previous=await api('GET',path+'?before='+state.older);
       if(alive)await delivered(previous.items);
-      if(alive){state={...state,older:previous.older,items:merge([...previous.items,...state.items])};setPage(state);await persist();}
+      if(alive){state={...state,older:previous.older,items:merge([...pageItems(previous),...state.items])};setPage(state);await persist();}
     };
     async function poll(){if(AppState.currentState==='active'&&(Platform.OS!=='web'||!document.hidden))await sync();if(alive)timer=setTimeout(()=>void poll(),inbox?4000:2000);}
     void restored.then(()=>{if(alive)void poll();});

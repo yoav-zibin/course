@@ -280,6 +280,7 @@ def install(app):
 
     @app.get("/messenger/rooms/{room_id}/info")
     def room_info(room_id: str, platform: Platform, caller_id: CallerId):
+        ensure_store(platform)
         return room_for(platform, caller_id, room_id)
 
     @app.post("/messenger/rooms")
@@ -305,10 +306,15 @@ def install(app):
                  after: int | None = None, before: int | None = None, status_after: int | None = None):
         store = ensure_store(platform)
         room = room_for(platform, caller_id, room_id)
+        receipts = None
+        if before is None and (after is None or status_after is not None):
+            receipts = feed.read(store, f"status/{caller_id}/{room_id}", status_after)
         page = feed.read(store, f"thread/{caller_id}/{room_id}", after, before)
-        if before is None:
-            page["receipts"] = feed.read(store, f"status/{caller_id}/{room_id}", status_after)
-        return dict(page, room=room)
+        if receipts is not None:
+            page["receipts"] = receipts
+        if status_after is None:
+            page["room"] = room
+        return page
 
     @app.post("/messenger/rooms/{room_id}")
     def send(room_id: str, body: Message, platform: Platform, caller_id: CallerId):
