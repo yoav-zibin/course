@@ -9,6 +9,7 @@ import {usePortal} from './core';
 import {nativeLaunch} from './nativeLaunch';
 import {Button, Card, Copy, Dialog, Notice, Row, Title, colors} from './ui/components';
 import {Context, Screen, text} from './ui/context';
+import {PresenceProvider} from './ui/Presence';
 import type {Call} from './ui/CallOverlay';
 import {Catalog, GameDetail, Matches, LocalMatches} from './ui/screens';
 import {CatalogViewport} from './ui/catalog-viewport';
@@ -28,7 +29,7 @@ import {configureReporter,createReporter,reportClientIssue,reportHttpError} from
 import {portalBugReports} from './core/bug-report-outbox';
 import {ErrorBoundary} from './ui/ErrorBoundary';
 import {readLocalUiTest} from './platform/legacy';
-import {notificationTarget} from './core/notifications';
+import {chatReceipt,notificationTarget} from './core/notifications';
 import {playerLink,matchInvitePath} from './core/links';
 import {callbackCode} from './platform/browser-login-protocol';
 import type {InAppNotification,Match} from './core/types';
@@ -83,9 +84,10 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   const [home,setHome]=useState(!localOnly&&(Platform.OS!=='web'||(!window.location.hash&&!window.location.search)));
   const [pickGame,setPickGame]=useState(0);
   const [chat,setChat]=useState(''),[friend,setFriend]=useState(''),[friendCode,setFriendCode]=useState('');
+  const [incomingCall,setIncomingCall]=useState<(Call & {owner:string; caller:string})|null>(null);
   const [call,setCall]=useState<(Call & {owner:string})|null>(null);
   const chatScope=JSON.stringify([p.baseUrl,p.account?.id]);
-  useEffect(()=>{setCall(null);},[chatScope]);
+  useEffect(()=>{setCall(null);setIncomingCall(null);},[chatScope]);
   const [account, setAccount] = useState<boolean|null>(null);
   const [menuDestination,setMenuDestination]=useState<'account'|'inbox'|null>(null);
   const content = useRef<React.ComponentRef<typeof ScrollView>>(null);
@@ -156,6 +158,16 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     if(!preview.usable){replaceMatchRoute(preview.match);return;}
     setPendingInvite(token);setInvitePreview(preview);
   };
+  const openChatMessage=async(raw:string)=>{
+    const message=chatReceipt(raw,routeBase);
+    if(!message||!p.account)return;
+    const mode=new URLSearchParams(new URL(raw,routeBase).hash.slice(1)).get('call');
+    if(mode==='audio'||mode==='video'){
+      const room=await p.actions.messengerRequest('GET','/messenger/rooms/'+message.room+'/info');
+      setIncomingCall({room:room.id,id:message.id,video:mode==='video',members:room.members,caller:room.members[message.sender],owner:chatScope});
+    }
+    await p.actions.messengerRequest('POST','/messenger/acknowledge',{state:'read',messages:[message]});
+  };
   const receiveLink = async (raw: string | null, attributed=false) => {
     if(!raw)return;
     onCloseMatchMenu();
@@ -172,6 +184,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     else if(target.kind==='chat'||target.kind==='friend'||target.kind==='user') {
       setFriendCode(target.kind==='user'?target.id:'');
       clearInvite();p.actions.clearGame();setChat(target.kind==='chat'?target.id:'');setFriend(target.kind==='friend'?target.id:'');setScreen('chats');
+      if(target.kind==='chat')await openChatMessage(raw);
     }
     else if(target.kind==='screen') {clearInvite();p.actions.clearGame();setScreen(target.id);}
   };
@@ -181,7 +194,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     const target = notificationTarget(raw, p.baseUrl); if (!target) throw new Error(copyText('This notification link is unavailable.'));
     if (target.kind === 'invite') {await openInvite(target.id); guard();}
     else if(target.kind==='friend'){navigate('chats');setChat('');setFriendCode('');setFriend(target.id);writeRoute('friend='+encodeURIComponent(target.id));}
-    else if(target.kind==='chat'){navigate('chats');setFriendCode('');setFriend('');setChat(target.id);writeRoute('chat='+target.id);}
+    else if(target.kind==='chat'){navigate('chats');setFriendCode('');setFriend('');setChat(target.id);writeRoute('chat='+target.id);await openChatMessage(raw);}
     else await openMatch(target.id);
   };
   const notificationDelivery = useNotificationDelivery(p, openNotificationUrl, setNotice, localOnly);
@@ -399,7 +412,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
       : screen==='matches' ? <Matches />
       : <LocalMatches />}
   </>;
-  return <Context.Provider value={{p,notificationDelivery,notify:setNotice,run,openAccount:()=>openHeaderDialog('account'),navigate,openGame,openMatch,showSelectedMatch}}>
+  return <Context.Provider value={{p,notificationDelivery,notify:setNotice,run,openAccount:()=>openHeaderDialog('account'),navigate,openGame,openMatch,showSelectedMatch}}><PresenceProvider enabled={!!p.messengerAvailable&&!localOnly}>
     <SafeAreaView style={[s.safe,{direction:getDirection()}]} edges={['top','bottom','left','right']}>
       <StatusBar style="light" />
       {!matchFocused&&<View style={{height:headerHeight}}/>}
@@ -422,12 +435,15 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
           {gameDetails?<View style={[s.content,s.detailContent,{padding:width<600?14:28}]}>{contentBody}</View>:contentBody}
         </ScrollView>}
       </View>
+      {incomingCall?.owner===chatScope&&<Dialog visible title={incomingCall.video?'Incoming video call':'Incoming audio call'} onClose={()=>setIncomingCall(null)}>
+        <Copy>{incomingCall.caller}</Copy><Row><Button onPress={()=>{setCall(incomingCall);setIncomingCall(null);}}>Answer</Button><Button secondary onPress={()=>setIncomingCall(null)}>Dismiss</Button></Row>
+      </Dialog>}
       {CallOverlay&&call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{setPickGame(v=>v+1);navigate('chats');setFriendCode('');setFriend('');setChat(call.room);}}/>}
       {!matchMenuOpen&&!account&&!inbox&&<NotificationPrompt/>}
       {account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}
       {inbox!==null&&<NotificationInbox visible={inbox} onClose={()=>setInbox(false)} onOpen={openNotification}/>}
     </SafeAreaView>
-  </Context.Provider>;
+  </PresenceProvider></Context.Provider>;
 }
 export default function App() {
   const p=usePortal();

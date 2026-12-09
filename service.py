@@ -1012,15 +1012,16 @@ class GamePlatform:
         picture_url: str = "",
         linked_accounts: tuple[LinkedAccount, ...] = (),
         locale: str = "",
+        invite_user_code: str | None = None,
         invite_match_id: str | None = None,
         invite_token: str | None = None,
         campaign_code: str | None = None,
         visitor_id: str | None = None,
     ) -> User:
-        """Create an account, optionally recruited by a shared match URL.
+        """Create an account, optionally recruited by a shared match or chat URL.
 
-        Unknown/dead links never block signup. Personal inviter IDs and referral
-        codes are not accepted: the server resolves the match's owner itself.
+        Unknown links never block signup. The server resolves the match owner
+        or the account registered to the shared chat code.
         """
         with self._lock:
             now = self._clock()
@@ -1040,10 +1041,10 @@ class GamePlatform:
             self._store.put_user(user)
             recruitment_history.record_node(self._store, user.id, created_at=user.created_at)
             user = self._attribute_recruitment(
-                user, invite_token=invite_token, invite_match_id=invite_match_id, signup=True, visitor_id=visitor_id)
+                user, invite_token=invite_token, invite_match_id=invite_match_id, invite_user_code=invite_user_code, signup=True, visitor_id=visitor_id)
             conversion_funnel.record_event(self._store, "account_created", at=now,
                 identity="signup:" + user.id, user_id=user.id, visitor_id=visitor_id,
-                match_id=user.invited_via_match_id, owner_user_id=user.invited_by_user_id,
+                invite_source=user.invite_source, match_id=user.invited_via_match_id, owner_user_id=user.invited_by_user_id,
                 invite_allocation_id=self._allocation_for_token(invite_token))
             observability.current().note_signup(user.id)
             self.record_new_user(
@@ -1289,6 +1290,7 @@ class GamePlatform:
 
     def _attribute_recruitment(self, user: User, *, match: Match | None = None,
                                invite_token: str | None = None,
+                               invite_user_code: str | None = None,
                                invite_match_id: str | None = None,
                                signup: bool = False, visitor_id: str | None = None) -> User:
         """Persist the first match owner only; never make self-referrals or cycles.
@@ -1310,22 +1312,30 @@ class GamePlatform:
             return user
         match = match or self._recruitment_match(
             invite_token=invite_token, invite_match_id=invite_match_id)
-        if match is None or match.effective_match_kind != "multiplayer":
+        if match:
+            owner_id = self._existing_user_id(match.owner_user_id)
+            source = recruitment_history.MATCH_INVITE
+        elif signup and invite_user_code and re.fullmatch(r"[a-z]{4,128}", invite_user_code):
+            uid = self._store.user_id_for_code(invite_user_code)
+            inviter = self._opponent_account(uid) if uid else None
+            owner_id = inviter.id if inviter and not inviter.deletion_started_at else None
+            source = recruitment_history.CHAT_INVITE
+        else:
             return user
-        owner_id = self._existing_user_id(match.owner_user_id)
+        match_id = match.id if match else None
         if (owner_id is None or self._invited_by_descendant(inviter_id=owner_id, user_id=user.id)
                 or user.id in recruitment_history.inviter_chain(self._store, owner_id)):
             return user
         user = replace(user, invited_by_user_id=owner_id,
-                       invited_via_match_id=match.id,
-                       invited_via_invite_token=(invite_token or match.invite_code) if signup else None,
+                       invited_via_match_id=match_id, invite_source=source,
+                       invited_via_invite_token=(invite_token or match.invite_code) if signup and match else None,
                        updated_at=self._clock())
         self._store.put_user(user)
         recruitment_history.record_attribution(self._store, user.id, owner_id,
-            via_match_id=match.id, at=user.updated_at, created_at=user.created_at)
+            via_match_id=match_id, invite_source=source, at=user.updated_at, created_at=user.created_at)
         conversion_funnel.record_event(self._store, "recruited", at=user.updated_at,
             identity="recruited:" + user.id, user_id=user.id, owner_user_id=owner_id,
-            match_id=match.id, visitor_id=visitor_id, on_signup=signup,
+            match_id=match_id, invite_source=source, visitor_id=visitor_id, on_signup=signup,
             invite_allocation_id=self._allocation_for_token(invite_token))
         return user
 
@@ -1432,6 +1442,7 @@ class GamePlatform:
         self, verification_id: str, *, approved: bool,
         display_name: str | None = None,
         as_user_id: str | None = None,
+        invite_user_code: str | None = None,
         invite_match_id: str | None = None,
         invite_token: str | None = None,
         campaign_code: str | None = None,
@@ -1448,6 +1459,7 @@ class GamePlatform:
                 identifier=entry.identifier,
                 display_name=display_name or entry.identifier,
                 as_user_id=as_user_id,
+                invite_user_code=invite_user_code,
                 invite_match_id=invite_match_id,
                 invite_token=invite_token,
                 campaign_code=campaign_code,
@@ -1461,6 +1473,7 @@ class GamePlatform:
         code: str,
         display_name: str | None = None,
         as_user_id: str | None = None,
+        invite_user_code: str | None = None,
         invite_match_id: str | None = None,
         invite_token: str | None = None,
         campaign_code: str | None = None,
@@ -1498,6 +1511,7 @@ class GamePlatform:
                 identifier=verification.identifier,
                 display_name=name,
                 as_user_id=as_user_id,
+                invite_user_code=invite_user_code,
                 invite_match_id=invite_match_id,
                 invite_token=invite_token,
                 campaign_code=campaign_code,
@@ -1513,6 +1527,7 @@ class GamePlatform:
         email: str = "",
         picture_url: str = "",
         as_user_id: str | None = None,
+        invite_user_code: str | None = None,
         invite_match_id: str | None = None,
         invite_token: str | None = None,
         campaign_code: str | None = None,
@@ -1547,6 +1562,7 @@ class GamePlatform:
                         email=email.strip(),
                         picture_url=picture_url.strip(),
                         linked_accounts=(linked,),
+                        invite_user_code=invite_user_code,
                         invite_match_id=invite_match_id,
                         invite_token=invite_token,
                         campaign_code=campaign_code,
@@ -1853,7 +1869,7 @@ class GamePlatform:
             recent_games_backfilled=into.recent_games_backfilled and source.recent_games_backfilled,
             invited_by_user_id=invited_by,
             invited_via_invite_token=attribution.invited_via_invite_token,
-            invited_via_match_id=attribution.invited_via_match_id,
+            invited_via_match_id=attribution.invited_via_match_id, invite_source=attribution.invite_source,
             updated_at=self._clock(),
         )
         self._store.put_user(into)
@@ -1866,7 +1882,7 @@ class GamePlatform:
             token = next((account.invited_via_invite_token for account in (into, source)
                           if account.invited_by_user_id == parent and account.invited_via_match_id == via), None)
             into = replace(into, invited_by_user_id=parent,
-                           invited_via_match_id=via, invited_via_invite_token=token)
+                           invited_via_match_id=via, invited_via_invite_token=token, invite_source=node.get("invite_source") or (1 if via else None))
             self._store.put_user(into)
         # Never delete the source: mark it as replaced so its old credentials
         # keep authenticating, resolving to the survivor on every use. It keeps
@@ -5627,6 +5643,12 @@ class GamePlatform:
             if index is None:
                 raise NotFoundError("notification not found")
             item = entries[index]
+            if item.event in ("text", "audio", "video", "match") and getattr(self._store, "scalable", False):
+                from urllib.parse import parse_qs, urlsplit
+                from game_platform.messenger import acknowledge
+                fields = parse_qs(urlsplit(item.url).fragment)
+                if all(key in fields for key in ("chat", "sender", "message")):
+                    acknowledge(self._store, caller_id, fields["chat"][0], fields["sender"][0], fields["message"][0], "read")
             dismissed_ids = tuple(
                 entry.id for entry in entries[index:]
                 if entry.id == item.id or item.match_id is not None
@@ -5830,6 +5852,7 @@ class GamePlatform:
                     "display_name": user.display_name,
                     "picture_url": user.picture_url,
                     "invited_by_user_id": parent[user.id],
+                    "invite_source": user.invite_source or (1 if user.invited_via_match_id else None),
                     "invited_by_name": names.get(parent[user.id] or "", ""),
                     "direct_invites": len(children[user.id]),
                     "total_invites": total[user.id],

@@ -9,6 +9,7 @@ export function loginSession(baseUrl: string, response: any, attribution: MatchA
   const fragment = new URLSearchParams(target.hash.slice(1));
   if (attribution.invite_token) fragment.set('invite', attribution.invite_token);
   else if (attribution.invite_match_id) fragment.set('match', attribution.invite_match_id);
+  else if (attribution.invite_user_code) fragment.set('user', attribution.invite_user_code);
   target.hash = fragment.toString();
   return { sessionId: response.session_id, loginUrl: target.href };
 }

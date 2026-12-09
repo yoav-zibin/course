@@ -27,6 +27,40 @@ class Message(BaseModel):
     text: str = Field(default="", max_length=2000)
 
 
+class Receipt(BaseModel):
+    room: str = Field(max_length=128)
+    sender: str = Field(max_length=128)
+    id: uuid.UUID
+
+
+class Acknowledgement(BaseModel):
+    state: Literal["delivered", "read"]
+    messages: list[Receipt] = Field(max_length=100)
+
+
+class PresenceQuery(BaseModel):
+    players: list[Annotated[str, Field(max_length=128)]] = Field(max_length=100)
+
+
+def acknowledge(store, caller, room, sender, nonce, state):
+    ref = store.ref("messenger_receipts", json.dumps([room, sender, str(nonce)]))
+    receipt = store.raw_get(ref)
+    if not receipt or caller not in receipt.get("recipients", ()):
+        return
+    if receipt.get("state") in ("read", state):
+        return
+    stream = f"thread/{sender}/{room}"
+    head = feed.ref(store, stream)
+    page = store.raw_get(head)
+    target = head if page["page"] == receipt["page"] else feed.ref(store, stream, receipt["page"])
+    if target != head:
+        page = store.raw_get(target)
+    rows = [dict(row, status=state) if row["id"] == str(nonce) and row["sender"] == sender else row for row in page["items"]]
+    store.raw_put(target, dict(page, items=rows))
+    store.raw_put(ref, dict(receipt, state=state))
+    feed.append(store, f"status/{sender}/{room}", {"id": str(nonce), "status": state})
+
+
 class CachedMatches(BaseModel):
     versions: dict[str, dt.datetime | None] = Field(max_length=50)
 
@@ -141,7 +175,8 @@ def deliver(platform, room, sender, kind, text, nonce, *, notify=True):
     if len(users) == 2 and any(sender in u.blocked_user_ids or u.id in author.blocked_user_ids for u in users):
         raise HTTPException(403, "Conversation unavailable")
     event = {"id": str(nonce), "room": room, "sender": sender, "kind": kind, "text": text}
-    store.raw_put(previous, {"sent": True, "owner": sender})
+    recipients = []
+    sender_page = None
     if kind in ("audio", "video"):
         store.raw_put(store.ref("messenger_receipts", json.dumps([room["id"], str(nonce)])),
                       {"sender": sender, "owner": sender, "expires": int(time.time()) + 180})
@@ -150,19 +185,33 @@ def deliver(platform, room, sender, kind, text, nonce, *, notify=True):
         if sender in user.blocked_user_ids or user.id in author.blocked_user_ids:
             continue
         feed.append(store, f"inbox/{user.id}", event)
-        feed.append(store, f"thread/{user.id}/{room['id']}", event)
-        if user.id == sender or not notify:
+        page = feed.append(store, f"thread/{user.id}/{room['id']}", event)
+        if user.id == sender:
+            sender_page = page
             continue
-        body = text if kind == "text" else {"audio": "Audio call", "video": "Video call", "match": "Game invitation"}[kind]
-        entry = UserNotification(id=platform._new_notification_id(), event=kind, title=author.display_name,
-                                 body=("New message" if kind == "text" else body[:180]), url=f"/portal#chat={room['id']}", created_at=platform._clock())
+        recipients.append(user.id)
+        if not notify:
+            continue
+        title = author.display_name[:80]
+        if len(room["members"]) > 2:
+            title += " · " + (room["title"] or "Group chat")
+        body = text[:180] + ("…" if len(text) > 180 else "") if kind == "text" else {"audio": "Incoming audio call · Tap to respond", "video": "Incoming video call · Tap to respond", "match": "Game invitation"}[kind]
+        entry = UserNotification(id=platform._new_notification_id(), event=kind, title=title,
+                                 body=body, url=f"/portal#chat={room['id']}&sender={sender}&message={nonce}", created_at=platform._clock())
+        if kind in ("audio", "video"):
+            entry = replace(entry, url=entry.url + "&call=" + kind)
         store.put_user(replace(user, notifications=(entry, *user.notifications)[:100]))
         if user.notifications_enabled:
             pushes.extend(PushMessage(subscription=sub, title=entry.title, body=entry.body,
-                          url=entry.url, tag=f"chat-{room['id']}", notification_id=entry.id)
+                          url=entry.url, tag=f"chat-{entry.id}", notification_id=entry.id)
                           for sub in store.list_push_subscriptions(user_id=user.id))
+    store.raw_put(previous, {"sent": True, "owner": sender, "page": sender_page, "recipients": recipients})
     if pushes:
-        store._local.uow["after"].append(lambda: platform._push_notifier.enqueue(pushes))
+        from game_platform.scaling_service import OutboxNotifier
+        if isinstance(platform._push_notifier, OutboxNotifier):
+            platform._push_notifier.enqueue(pushes)
+        else:
+            store._local.uow["after"].append(lambda: platform._push_notifier.enqueue(pushes))
 
 
 def record_joined_match(platform, match, sender):
@@ -179,6 +228,31 @@ def record_joined_match(platform, match, sender):
 
 def install(app):
     from game_platform.api import CallerId, Platform
+
+    @app.post("/messenger/presence")
+    def presence(body: PresenceQuery, platform: Platform, caller_id: CallerId):
+        store = ensure_store(platform)
+        ids = list(dict.fromkeys([caller_id, *body.players]))
+        refs = [store.ref("messenger_discovery", "presence/" + uid) for uid in ids]
+        now = int(time.time())
+        with platform._lock:
+            rows = store._get_all(refs)
+            if not rows[0] or rows[0]["seen"] <= now - 20:
+                store.raw_put(refs[0], {"owner": caller_id, "seen": now})
+            return {"online": [caller_id, *(uid for uid, row in zip(ids[1:], rows[1:])
+                                            if row and row["seen"] > now - 65)]}
+
+    @app.post("/messenger/acknowledge")
+    def acknowledge_messages(body: Acknowledgement, platform: Platform, caller_id: CallerId):
+        store = ensure_store(platform)
+        with platform._lock:
+            for msg in body.messages:
+                acknowledge(store, caller_id, msg.room, msg.sender, msg.id, body.state)
+        return {"ok": True}
+
+    @app.get("/messenger/rooms/{room_id}/info")
+    def room_info(room_id: str, platform: Platform, caller_id: CallerId):
+        return room_for(platform, caller_id, room_id)
 
     @app.post("/messenger/rooms")
     def create_room(body: Conversation, platform: Platform, caller_id: CallerId):
@@ -200,10 +274,13 @@ def install(app):
 
     @app.get("/messenger/rooms/{room_id}")
     def messages(room_id: str, platform: Platform, caller_id: CallerId,
-                 after: int | None = None, before: int | None = None):
+                 after: int | None = None, before: int | None = None, status_after: int | None = None):
         store = ensure_store(platform)
         room = room_for(platform, caller_id, room_id)
-        return dict(feed.read(store, f"thread/{caller_id}/{room_id}", after, before), room=room)
+        page = feed.read(store, f"thread/{caller_id}/{room_id}", after, before)
+        if before is None:
+            page["receipts"] = feed.read(store, f"status/{caller_id}/{room_id}", status_after)
+        return dict(page, room=room)
 
     @app.post("/messenger/rooms/{room_id}")
     def send(room_id: str, body: Message, platform: Platform, caller_id: CallerId):

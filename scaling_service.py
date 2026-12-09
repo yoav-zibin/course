@@ -858,7 +858,7 @@ class ScalablePlatform(GamePlatform):
 
     def finish_external_phone(
         self, verification_id, *, approved, display_name=None, as_user_id=None,
-        invite_match_id=None, invite_token=None, campaign_code=None, visitor_id=None,
+        invite_user_code=None, invite_match_id=None, invite_token=None, campaign_code=None, visitor_id=None,
     ):
         # The provider check happens outside the transaction. Re-read the durable
         # challenge before consuming it, so retries/other instances cannot reuse it.
@@ -871,7 +871,7 @@ class ScalablePlatform(GamePlatform):
                 result = self.login_with_linked_account(
                     kind="phone", identifier=record["identifier"],
                     display_name=display_name or record["identifier"],
-                    as_user_id=as_user_id, invite_match_id=invite_match_id,
+                    as_user_id=as_user_id, invite_user_code=invite_user_code, invite_match_id=invite_match_id,
                     invite_token=invite_token, campaign_code=campaign_code, visitor_id=visitor_id,
                 )
                 self._store.raw_put(ref, None)
@@ -886,7 +886,7 @@ class ScalablePlatform(GamePlatform):
         code,
         display_name=None,
         as_user_id=None,
-        invite_match_id=None,
+        invite_user_code=None, invite_match_id=None,
         invite_token=None,
         campaign_code=None,
         visitor_id=None,
@@ -914,6 +914,7 @@ class ScalablePlatform(GamePlatform):
                     identifier=record["identifier"],
                     display_name=display_name or record["identifier"].split("@")[0],
                     as_user_id=as_user_id,
+                    invite_user_code=invite_user_code,
                     invite_match_id=invite_match_id,
                     invite_token=invite_token,
                     campaign_code=campaign_code,

@@ -135,6 +135,7 @@ class UserCreate(_Request):
     locale: LocaleCode = ""
     # A shared match or lobby URL. The server derives its owner; personal
     # inviter IDs are never accepted. Unknown links do not block signup.
+    invite_user_code: str | None = None
     invite_match_id: str | None = None
     invite_token: str | None = None
 
@@ -296,6 +297,7 @@ class GoogleLogin(_Request):
     # The ID token from the website's Sign in with Google button.
     id_token: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
     # Shared match links can recruit new or existing accounts with no inviter.
+    invite_user_code: str | None = None
     invite_match_id: str | None = None
     invite_token: str | None = None
 
@@ -327,6 +329,7 @@ class VerifyCode(_Request):
     # The new account's display name, used only on first login with this credential.
     display_name: Name | None = None
     # Shared match links can recruit new or existing accounts with no inviter.
+    invite_user_code: str | None = None
     invite_match_id: str | None = None
     invite_token: str | None = None
 

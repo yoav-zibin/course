@@ -93,3 +93,41 @@ def test_group_picker_combines_selected_people_and_user_codes():
     for uid in (typed, selected):
         inbox = api.ok("GET", "/messenger/inbox", as_user=uid)
         assert {row["kind"] for row in inbox["items"]} == {"audio", "video"}
+
+
+def test_group_receipts_follow_first_recipient_and_only_sync_changes():
+    api = Api(store=query_store("group_receipts"))
+    sender, first, second, outsider = [api.new_user(n) for n in ("Sender", "First", "Second", "Other")]
+    room = api.ok("POST", "/messenger/rooms", as_user=sender, json={"members": [first, second], "title": "Friday"})
+    path = "/messenger/rooms/" + room["id"]
+    nonce = str(uuid.uuid4())
+    api.ok("POST", path, as_user=sender, json={"nonce": nonce, "text": "See you soon"})
+    message = {"room": room["id"], "sender": sender, "id": nonce}
+    cursor = api.ok("GET", path, as_user=sender)["latest"]
+    delta = path + f"?after={cursor}&status_after=0"
+    def ack(user, state):
+        api.ok("POST", "/messenger/acknowledge", as_user=user, json={"messages": [message], "state": state})
+    ack(sender, "read")
+    ack(outsider, "read")
+    assert api.ok("GET", delta, as_user=sender)["receipts"]["items"] == []
+    ack(first, "delivered")
+    notice = api.ok("GET", "/users/me/notifications", as_user=second)["items"][0]
+    assert notice["body"] == "See you soon" and "Friday" in notice["title"]
+    api.ok("POST", f"/users/me/notifications/{notice['id']}/read", as_user=second)
+    ack(first, "delivered")
+    changes = api.ok("GET", delta, as_user=sender)
+    assert changes["items"] == []
+    assert [r["status"] for r in changes["receipts"]["items"]] == ["delivered", "read"]
+    assert api.ok("GET", path, as_user=sender)["items"][0]["status"] == "read"
+
+
+def test_user_code_recruits_only_a_new_account():
+    api = Api(store=query_store("chat_recruitment"))
+    inviter = api.new_user("Host")
+    code = api.platform.get_user(inviter).user_code
+    guest = api.ok("POST", "/users", json={"display_name": "New", "invite_user_code": code})
+    recruited = api.platform.get_user(guest["id"])
+    assert (recruited.invited_by_user_id, recruited.invite_source, recruited.invited_via_match_id) == (inviter, 2, None)
+    existing, _ = api.platform.login_with_linked_account(kind="email", identifier="existing@example.test", display_name="Existing")
+    again, _ = api.platform.login_with_linked_account(kind="email", identifier="existing@example.test", display_name="Existing", invite_user_code=code)
+    assert existing.id == again.id and again.invited_by_user_id is None

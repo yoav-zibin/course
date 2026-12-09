@@ -1,3 +1,4 @@
+import {PresenceDot} from './Presence';
 import React,{useId,useState} from 'react';
 import {Image,Platform,Pressable,StyleSheet,Text,View} from 'react-native';
 import Svg,{Path} from 'react-native-svg';
@@ -28,7 +29,7 @@ function AccountActions({account,baseUrl,unread,ready,onAccount,onNotifications,
       {...(Platform.OS==='web'&&hint?{'aria-describedby':description+kind}:{})} disabled={!ready} onPress={bell&&account?onNotifications:onAccount}
       style={({pressed})=>[compact?s.iconButton:s.row,pressed&&s.pressed]}>
       <View style={s.icon}>{!bell&&picture&&failed!==picture?<Image source={{uri:picture}} onError={()=>setFailed(picture)} accessible={false} style={s.avatar}/>:<NavigationGlyph kind={kind}/>}
-        {bell&&unread>0&&<Text accessible={false} style={s.badge}>{unread>99?'99+':unread}</Text>}</View>
+        {!bell&&<PresenceDot id={account?.canonical_user_id||account?.id} overlay/>}{bell&&unread>0&&<Text accessible={false} style={s.badge}>{unread>99?'99+':unread}</Text>}</View>
       {!compact&&<Text style={s.text}>{label}</Text>}
       {Platform.OS==='web'&&hint&&<Text nativeID={description+kind} style={s.description}>{hint}</Text>}
     </Pressable>;

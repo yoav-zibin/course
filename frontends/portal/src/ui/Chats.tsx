@@ -1,6 +1,7 @@
+import {PresenceDot} from './Presence';
 import {friendInviteUrl} from '../core/links';
 import React,{useCallback,useEffect,useRef,useState} from 'react';
-import {Platform,Pressable,StyleSheet,TextInput,View,useWindowDimensions} from 'react-native';
+import {AppState,Dimensions,Platform,Pressable,StyleSheet,TextInput,View,useWindowDimensions} from 'react-native';
 import {randomUUID} from 'expo-crypto';
 import {getItem,setItem} from '../platform/storage';
 import {readContacts,type PhoneContact} from '../platform/contact-book';
@@ -17,10 +18,11 @@ import {matchGameName} from './match-game';
 import {isSinglePlayerMatch} from './match-kind';
 
 type Room={id:string;title:string;members:Record<string,string>};
-type Item={id:string;stamp:number;room:Room;sender:string;kind:'text'|'match'|'audio'|'video';text:string};
+type Item={id:string;stamp:number;room:Room;sender:string;kind:'text'|'match'|'audio'|'video';text:string;status?:'delivered'|'read'|'pending'|'sent'};
 type Page={items:Item[];older:number|null;room?:Room};
 const summary=(i:Item)=>i.kind==='text'?i.text:i.kind==='match'?'Game invitation':i.kind==='video'?'Video call':'Audio call';
 const name=(room:Room,me:string)=>room.title||Object.entries(room.members).filter(([id])=>id!==me).map(([,n])=>n).join(', ');
+const peer=(room:Room,me:string)=>Object.keys(room.members).length===2?Object.keys(room.members).find(id=>id!==me):undefined;
 const recent=(items:Item[])=>Array.from(new Map(items.map(i=>[i.room.id,i])).values()).sort((a,b)=>a.stamp-b.stamp);
 
 function useFeed(path:string,scope:string,inbox=false){
@@ -28,7 +30,7 @@ function useFeed(path:string,scope:string,inbox=false){
   const [page,setPage]=useState<Page>({items:[],older:null}),[error,setError]=useState('');
   const refresh=useRef<()=>Promise<void>>(async()=>{}), history=useRef<()=>Promise<void>>(async()=>{});
   useEffect(()=>{
-    let alive=true,timer:ReturnType<typeof setTimeout>,busy:Promise<void>|undefined,cursor=0;
+    let alive=true,timer:ReturnType<typeof setTimeout>,busy:Promise<void>|undefined,cursor=0,statusCursor=0;
     const cache='buildplay.chat.'+JSON.stringify([scope,path]);
     let state:Page={items:[],older:null},initialized=false;
     setPage(state);setError('');
@@ -37,19 +39,26 @@ function useFeed(path:string,scope:string,inbox=false){
       const sorted=Array.from(new Map(items.map(i=>[i.id,i])).values()).sort((a,b)=>a.stamp-b.stamp);
       return inbox?recent(sorted):sorted;
     };
+    const delivered=async(items:Item[])=>{
+      const own=p.account?.canonical_user_id||p.account?.id;
+      const messages=items.filter(i=>i.sender!==own).map(i=>({room:i.room.id,sender:i.sender,id:i.id}));
+      if(messages.length)await api('POST','/messenger/acknowledge',{state:'delivered',messages});
+    };
+    const persist=()=>setItem(cache,JSON.stringify({state,cursor,statusCursor})).catch(()=>{});
     async function update(){
       do {
-        const next=await api('GET',path+(initialized?'?after='+cursor:''));
+        const next=await api('GET',path+(initialized?'?after='+cursor+(inbox||!path.includes('/rooms/')?'':'&status_after='+statusCursor):''));
         if(!alive)return;
-        if(initialized && next.items.length===0){setError('');return;}
-        const items=merge([...state.items,...next.items]);
+        await delivered(next.items);if(!alive)return;
+        const changes=new Map<string,Item['status']>((next.receipts?.items??[]).map((row:Item)=>[row.id,row.status]));
+        if(initialized && next.items.length===0 && !changes.size){setError('');return;}
+        const items=merge([...state.items,...next.items]).map(item=>item.sender===(p.account?.canonical_user_id||p.account?.id)&&changes.has(item.id)&&item.status!=='read'?{...item,status:changes.get(item.id)}:item);
+        statusCursor=next.receipts?.items.at(-1)?.stamp??statusCursor;
         state={items,room:next.room,older:initialized?state.older:next.older};
         cursor=next.items.at(-1)?.stamp??cursor;initialized=true;
         setPage(state);setError('');
-        // Keep the corresponding history boundary with the cached page.
-        const saved=items.length<=120?state:{...state,items:items.slice(-120),older:next.older};
-        await setItem(cache,JSON.stringify({state:saved,cursor})).catch(()=>{});
-        if(!next.more)break;
+        await persist();
+        if(!next.more&&!next.receipts?.more)break;
       } while(alive);
     }
     const sync=()=>busy??(busy=update().catch(e=>{if(alive)setError(e.message);}).finally(()=>{busy=undefined;}));
@@ -58,13 +67,14 @@ function useFeed(path:string,scope:string,inbox=false){
       await sync();
       if(!alive||!state.older)return;
       const previous=await api('GET',path+'?before='+state.older);
-      if(alive){state={...state,older:previous.older,items:merge([...previous.items,...state.items])};setPage(state);}
+      if(alive)await delivered(previous.items);
+      if(alive){state={...state,older:previous.older,items:merge([...previous.items,...state.items])};setPage(state);await persist();}
     };
-    async function poll(){await sync();if(alive)timer=setTimeout(()=>void poll(),inbox?4000:2000);}
+    async function poll(){if(AppState.currentState==='active'&&(Platform.OS!=='web'||!document.hidden))await sync();if(alive)timer=setTimeout(()=>void poll(),inbox?4000:2000);}
     void (async()=>{
       const raw=await getItem(cache).catch(()=>null);
       if(!alive)return;
-      if(raw)try{const saved=JSON.parse(raw);state=saved.state;cursor=saved.cursor;initialized=true;setPage(state);}catch{}
+      if(raw)try{const saved=JSON.parse(raw);state=saved.state;cursor=saved.cursor;statusCursor=saved.statusCursor??0;initialized=true;setPage(state);}catch{}
       await poll();
     })();
     return ()=>{alive=false;clearTimeout(timer);};
@@ -75,9 +85,9 @@ function playersOf(match:Match) {
   if(isSinglePlayerMatch(match))return [];
   return [...new Set(match.players.map(p=>p.user_id).filter((id):id is string=>!!id))].sort();
 }
-function Avatar({label,index=0}:{label:string;index?:number}){
+function Avatar({label,index=0,id}:{label:string;index?:number;id?:string}){
   return <View style={[s.avatar,{backgroundColor:['#bacbff','#b3eddf','#efc5e9','#f5d4a1'][index%4]}]}>
-    <Copy style={{color:'#192438',fontWeight:'800'}}>{label.trim().slice(0,1).toUpperCase()}</Copy></View>;
+    <Copy style={{color:'#192438',fontWeight:'800'}}>{label.trim().slice(0,1).toUpperCase()}</Copy><PresenceDot id={id} overlay/></View>;
 }
 function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGame:number;room:Room;me:string;scope:string;onCall:(v:Call)=>void;openInvite:(code:string)=>Promise<void>;back:()=>void;onPeople:()=>void}){
   const {p,run,openMatch}=useApp();
@@ -99,21 +109,54 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGa
     },180);
     return()=>{live=false;clearTimeout(timer);};
   },[query,games,p.actions]);
+  const {pending:sendingText,perform:sendText}=usePendingAction();
+  const [outgoing,setOutgoing]=useState<Item[]>([]);
+  const bubbles=useRef(new Map<string,View>());
+  const seen=useRef(new Set<string>());
+  useEffect(()=>{
+    let live=true,timer:ReturnType<typeof setTimeout>;
+    const check=async()=>{
+      if(AppState.currentState==='active'&&(Platform.OS!=='web'||!document.hidden)){
+        const visible=await Promise.all(feed.page.items.filter(i=>i.sender!==me&&!seen.current.has(i.id)).map(async i=>{
+          const view=bubbles.current.get(i.id);
+          if(!view)return null;
+          const size=Dimensions.get('window');
+          return new Promise<Item|null>(resolve=>view.measureInWindow((x,y,w,h)=>
+            resolve(w>0&&h>0&&x+w>0&&x<size.width&&y+h>0&&y<size.height?i:null)));
+        }));
+        const messages=visible.filter((i):i is Item=>!!i);
+        for(let start=0;live&&start<messages.length;start+=50){
+          const batch=messages.slice(start,start+50);
+          await p.actions.messengerRequest('POST','/messenger/acknowledge',{state:'read',messages:batch.map(i=>({id:i.id,room:room.id,sender:i.sender}))});
+          batch.forEach(i=>seen.current.add(i.id));
+        }
+      }
+    };
+    const poll=async()=>{try{await check();}catch{}finally{if(live)timer=setTimeout(poll,1200);}};
+    void poll();
+    return()=>{live=false;clearTimeout(timer);};
+  },[feed.page.items,me,p.actions,room.id]);
   const send=async(kind:Item['kind'],text='')=>{
-    const id=randomUUID();await p.actions.messengerRequest('POST',path,{nonce:id,kind,text});
+    const id=randomUUID();
+    setOutgoing(items=>[...items,{id,stamp:Date.now(),room,sender:me,kind,text,status:'pending'}]);
+    try{await p.actions.messengerRequest('POST',path,{nonce:id,kind,text});}
+    catch(error){setOutgoing(items=>items.filter(i=>i.id!==id));throw error;}
+    setOutgoing(items=>items.map(i=>i.id===id?{...i,status:'sent'}:i));
     if(kind==='audio'||kind==='video')onCall({room:room.id,id,video:kind==='video',members:room.members});
     await feed.refresh();
   };
+  useEffect(()=>{const saved=new Set(feed.page.items.map(i=>i.id));setOutgoing(items=>items.filter(i=>!saved.has(i.id)));},[feed.page.items]);
+  const timeline=[...feed.page.items,...outgoing.filter(item=>!feed.page.items.some(i=>i.id===item.id))];
   const heading=name(room,me);
   const membership=Object.keys(room.members).sort().join(',');
   const sharedCodes=new Set(feed.page.items.filter(i=>i.kind==='match').map(i=>i.text));
   const earlierMatches=p.myMatches.filter(m=>playersOf(m).join(',')===membership && !sharedCodes.has(m.invite_code||''));
 
   return <View style={s.panel}>
-    <Row><Button compact secondary onPress={back}>Chats</Button><Avatar label={heading}/><View style={{flex:1}}><Title small>{heading}</Title><Copy small muted>{Object.keys(room.members).length} participants</Copy></View></Row>
+    <Row><Button compact secondary onPress={back}>Chats</Button><Avatar id={peer(room,me)} label={heading}/><View style={{flex:1}}><Title small>{heading}</Title><Copy small muted>{Object.keys(room.members).length} participants</Copy></View></Row>
     <Row><Button compact secondary onPress={()=>run(()=>send('audio'))}>Audio call</Button><Button compact secondary onPress={()=>run(()=>send('video'))}>Video call</Button>
       <Button compact secondary onPress={()=>setGames(!games)}>Play</Button><Button compact secondary onPress={()=>setSettings(!settings)}>People</Button></Row>
-    {settings&&Object.entries(room.members).filter(([id])=>id!==me).map(([id,n])=><Row key={id}><Copy>{n}</Copy>
+    {settings&&Object.entries(room.members).filter(([id])=>id!==me).map(([id,n])=><Row key={id}><PresenceDot id={id}/><Copy>{n}</Copy>
       <Button compact secondary onPress={()=>run(async()=>{await p.actions.messengerRequest('PUT','/messenger/blocks/'+encodeURIComponent(id));onPeople();})}>Block</Button></Row>)}
     {games&&<View style={s.section}><Field label="Find a game" value={query} onChangeText={setQuery}/>
       {gameError&&<Notice error>{gameError}</Notice>}
@@ -130,14 +173,15 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGa
     <View style={s.timeline}>{earlierMatches.map(m=><View key={m.id} style={[s.bubble,s.theirs]}>
       <Copy small muted>{new Date(m.created_at).toLocaleDateString()}</Copy>
       <Button compact secondary onPress={()=>run(()=>openMatch(m.id,m))}>{matchGameName(m,p)||'Multiplayer game'} · Open match</Button></View>)}
-      {!earlierMatches.length&&!feed.page.items.length&&<Copy muted>Send the first message or invite the group to a game.</Copy>}
-      {feed.page.items.map(i=><View key={i.id} style={[s.bubble,i.sender===me?s.mine:s.theirs]}>
-        <Copy small muted>{room.members[i.sender]} · {new Date(i.stamp).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</Copy>
+      {!earlierMatches.length&&!timeline.length&&<Copy muted>Send the first message or invite the group to a game.</Copy>}
+      {timeline.map(i=><View key={i.id} collapsable={false} ref={view=>{if(view)bubbles.current.set(i.id,view);else bubbles.current.delete(i.id);}} style={[s.bubble,i.sender===me?s.mine:s.theirs]}>
+        <Row><PresenceDot id={i.sender}/><Copy small muted>{room.members[i.sender]} · {new Date(i.stamp).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</Copy></Row>
         {i.kind==='text'?<Copy selectable>{i.text}</Copy>:i.kind==='match'?<Button compact onPress={()=>run(()=>openInvite(i.text))}>Open game invitation</Button>:
         <Button compact secondary onPress={()=>onCall({room:room.id,id:i.id,video:i.kind==='video',members:room.members})}>Join {summary(i).toLowerCase()}</Button>}
+        {i.sender===me&&i.status!=='pending'&&<View accessible accessibilityLabel={i.status==='read'?'Read':i.status==='delivered'?'Delivered':'Sent'}><Copy small style={{color:i.status==='read'?'#69bbff':'#b1b7bc'}}>{i.status==='read'||i.status==='delivered'?'✓✓':'✓'}</Copy></View>}
       </View>)}</View>
     <Row><TextInput accessibilityLabel="Message" placeholder="Message" placeholderTextColor={colors.muted} style={s.composer} value={draft} maxLength={2000} onChangeText={setDraft}/>
-      <Button compact disabled={!draft.trim()} onPress={()=>run(async()=>{const value=draft;await send('text',value);setDraft(current=>current===value?'':current);})}>Send</Button></Row>
+      <Button compact disabled={sendingText||!draft.trim()} onPress={()=>sendText(()=>run(async()=>{const value=draft;await send('text',value);setDraft(current=>current===value?'':current);} ))}>Send</Button></Row>
   </View>;
 }
 
@@ -175,7 +219,7 @@ function CallList({onCall}:{onCall:(call:Call)=>void}){
     </Row>}/>}
     {feed.error&&<Notice error>{feed.error}</Notice>}
     {!calls.length&&<Copy muted>{copyText('No recent calls')}</Copy>}
-    {calls.map(item=><View key={item.id} style={s.thread}><Avatar label={name(item.room,me)}/>
+    {calls.map(item=><View key={item.id} style={s.thread}><Avatar id={peer(item.room,me)} label={name(item.room,me)}/>
       <View style={{flex:1}}><Copy style={{fontWeight:'700'}}>{name(item.room,me)}</Copy>
         <Copy muted small>{copyText(item.sender===me?'Outgoing':'Incoming')} · {copyText(summary(item))} · {new Date(item.stamp).toLocaleString(p.locale)}</Copy></View>
       <Pressable style={s.callButton} accessibilityRole="button" accessibilityLabel={copyText('Call {name}',{name:name(item.room,me)})} disabled={pending} onPress={()=>perform(()=>run(()=>start(item.kind==='video',item.room)))}><NavigationGlyph kind="calls"/></Pressable>
@@ -199,8 +243,8 @@ function Inbox({initialRoom,friend,friendCode,onCall,openInvite,pickGame=0}:Para
     let live=true;
     if(initialRoom||friend||friendCode)void run(async()=>{
       if(initialRoom){
-        const result=await api('GET','/messenger/rooms/'+initialRoom);
-        if(live){setRoom(result.room);setCompose(false);}
+        const result=await api('GET','/messenger/rooms/'+initialRoom+'/info');
+        if(live){setRoom(result);setCompose(false);}
       } else {
         const id=friendCode?(await api('PUT','/friends/'+encodeURIComponent(friendCode))).id:friend;
         if(live&&id!==me)await open([id]);
@@ -242,9 +286,9 @@ function Inbox({initialRoom,friend,friendCode,onCall,openInvite,pickGame=0}:Para
         {inbox.error&&<Notice error>{inbox.error}</Notice>}
         {!existing.length&&!inbox.page.items.length&&<Copy muted>Your conversations will appear here.</Copy>}
         {[...inbox.page.items].reverse().map((i,j)=><Pressable key={i.room.id} accessibilityRole="button" onPress={()=>setRoom(i.room)} style={[s.thread,i.room.id===room?.id&&s.active]}>
-          <Avatar label={name(i.room,me)} index={j}/><View style={{flex:1}}><Copy style={{fontWeight:'700'}}>{name(i.room,me)}</Copy><Copy muted small numberOfLines={1}>{summary(i)}</Copy></View></Pressable>)}
+          <Avatar id={peer(i.room,me)} label={name(i.room,me)} index={j}/><View style={{flex:1}}><Copy style={{fontWeight:'700'}}>{name(i.room,me)}</Copy><Copy muted small numberOfLines={1}>{summary(i)}</Copy></View></Pressable>)}
         {existing.map((r,j)=><Pressable key={r.id} accessibilityRole="button" onPress={()=>void run(()=>open(r.ids))} style={s.thread}>
-          <Avatar label={r.title} index={j}/><View style={{flex:1}}><Copy style={{fontWeight:'700'}}>{r.title}</Copy><Copy muted small>{r.game}</Copy></View></Pressable>)}
+          <Avatar id={r.ids.length===1?r.ids[0]:undefined} label={r.title} index={j}/><View style={{flex:1}}><Copy style={{fontWeight:'700'}}>{r.title}</Copy><Copy muted small>{r.game}</Copy></View></Pressable>)}
         {!!inbox.page.older&&<Button compact secondary onPress={()=>run(inbox.older)}>Earlier conversations</Button>}</>}
     </View>}
     {room&&!compose?<Thread key={room.id} {...{room,me,scope,onCall,openInvite,pickGame}} back={()=>setRoom(null)} onPeople={()=>setCompose(true)}/>:

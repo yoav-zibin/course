@@ -1,3 +1,4 @@
+import {PresenceDot} from './Presence';
 import {friendInviteUrl} from '../core/links';
 import React, {useEffect, useState} from 'react';
 import {Linking, Platform, View} from 'react-native';
@@ -62,7 +63,7 @@ export function RecipientPicker({actions}: {
       return visible.length > 0 && <View key={label} style={{gap: 6}}>
         <Title small>{label}</Title>
         {visible.map(person => <Row key={person.id}>
-          <Copy>{person.name}</Copy>
+          <PresenceDot id={person.id}/><Copy>{person.name}</Copy>
           {person.blocked ? <Button compact secondary onPress={() => run(async () => {
             await api('PUT','/messenger/blocks/'+encodeURIComponent(person.id)+'?blocked=false'); reload(n => n+1);
           })}>Unblock</Button> : <Button compact secondary onPress={() => toggle(person)}>

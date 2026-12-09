@@ -19,7 +19,7 @@ import {reportCacheFailure} from '../platform/cache-diagnostics';
 import { syncAccount } from './sync';
 import {RetryableSyncCompatibilityError} from './sync-compatibility';
 import {hiddenMatchIds, hydrateSinglePlayer, localRevision, needsCloudSave, REMOVED_SAVED_MATCH, removedSavedMatch, savedMatchBranch, singlePlayerKind} from './single-player';
-import {handsTurnToOpponent, pendingNotifications} from './notifications';
+import {chatReceipt,handsTurnToOpponent, pendingNotifications} from './notifications';
 import {cachedMatchIds, cachedMatchId, reconcileMatchCache, removeCachedMatches} from './match-cache';
 import * as storage from '../platform/storage';
 import { loadAccounts, saveAccounts, loadCurrentAccount, saveCurrentAccount } from '../platform/credentials';
@@ -137,6 +137,7 @@ export class PortalStore {
   private offlineDownloadAfter = 0;
   private syncPromise: Promise<void> | null = null;
   private notificationPromise: Promise<void> | null = null;
+  private deliveredChatNotifications=new Set<string>();
   private dismissedNotificationIds = new Set<string>();
   private dailyLoginPromise: {key:string; promise:Promise<void>} | null = null;
   private dailyLoginDays = new Map<string,string>();
@@ -848,6 +849,17 @@ export class PortalStore {
       if (!more) await this.refreshProfile().catch(() => {}); guard();
       if (!Array.isArray(result.items)) return;
       const pendingItems = pendingNotifications(result.items, this.state.baseUrl);
+      const delivered=pendingItems.filter(item=>!this.deliveredChatNotifications.has(item.id)).flatMap(item=>{
+        const message=chatReceipt(item.url,this.state.baseUrl);
+        return message?[{message,notification:item.id}]:[];
+      });
+      if(delivered.length){
+        try{
+          await this.request('POST','/messenger/acknowledge',{state:'delivered',messages:delivered.map(row=>row.message)});
+          guard();
+          this.deliveredChatNotifications=new Set([...this.deliveredChatNotifications,...delivered.map(row=>row.notification)].slice(-200));
+        }catch{guard();}
+      }
       const incoming = pendingItems.filter(item => !this.dismissedNotificationIds.has(item.id));
       const notifications = pendingNotifications(more ? [...this.state.notifications, ...incoming] : incoming, this.state.baseUrl).filter(item => !this.dismissedNotificationIds.has(item.id));
       const complete = !more && !result.next_cursor;
@@ -1101,7 +1113,7 @@ export class PortalStore {
       if (token === this.selection) this.patch({ selectedGameLoading: false });
     }
   }
-  private async rememberAttribution(url:string){const target=playerLink(url,this.state.baseUrl);this.requestedLink=target&&(target.kind==='match'||target.kind==='invite')?{kind:target.kind,id:target.id}:null;await rememberUrlAttribution(url,this.state.baseUrl,this.state.accounts);}
+  private async rememberAttribution(url:string){const target=playerLink(url,this.state.baseUrl);this.requestedLink=target&&(target.kind==='match'||target.kind==='invite')?{kind:target.kind,id:target.id}:null;if(target?.kind!=='user'||!this.state.account)await rememberUrlAttribution(url,this.state.baseUrl,this.state.accounts);}
   async openInvite(token: string) {
     this.requestedLink={kind:'invite',id:token};
     const guard = this.capture(), selection = ++this.selection;
@@ -1229,7 +1241,7 @@ export class PortalStore {
     intentGuard?.();
     const account = this.state.accounts.find(a => a.id === id); if (!account) throw new Error('Account not found on this device');
     const gameLink=!this.state.account&&this.requestedLink?.kind==='game'?this.requestedLink:null;
-    const transition = ++this.generation; ++this.selection; this.refreshPromise = null; this.syncPromise = null; this.notificationPromise = null; this.dismissedNotificationIds.clear(); this.notificationPromptClaim = null; this.observations.clear();
+    const transition = ++this.generation; ++this.selection; this.refreshPromise = null; this.syncPromise = null; this.notificationPromise = null; this.dismissedNotificationIds.clear(); this.deliveredChatNotifications.clear(); this.notificationPromptClaim = null; this.observations.clear();
     const current=()=>{if(transition!==this.generation)throw new AccountScopeChangedError();intentGuard?.();};
     await this.writeSelection(id,current).catch(()=>{});current();
     const target=loginAttribution??await newAccountAttribution(this.state.accounts);current();
@@ -1270,7 +1282,7 @@ export class PortalStore {
   async logout(id = this.state.account?.id) {
     const accounts = this.state.accounts.filter(a => a.id !== id);
     if(id!==this.state.account?.id){const guard=this.capture();await saveAccounts(accounts,this.state.baseUrl);guard();this.patch({accounts});return;}
-    const transition = ++this.generation; ++this.selection; this.refreshPromise = null; this.syncPromise = null; this.notificationPromise = null; this.dismissedNotificationIds.clear(); this.notificationPromptClaim = null; this.observations.clear();
+    const transition = ++this.generation; ++this.selection; this.refreshPromise = null; this.syncPromise = null; this.notificationPromise = null; this.dismissedNotificationIds.clear(); this.deliveredChatNotifications.clear(); this.notificationPromptClaim = null; this.observations.clear();
     const guard=()=>{if(transition!==this.generation)throw new AccountScopeChangedError();};
     const warning=()=>{guard();this.patch({storageError:'Device storage could not be updated. This session was logged out; saved credentials may remain on this device.'});};
     await saveAccounts(accounts,this.state.baseUrl).catch(warning);guard();
