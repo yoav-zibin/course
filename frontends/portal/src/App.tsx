@@ -71,7 +71,7 @@ function AppLoginHandoff({session, accountName, onLogin, complete}: {
   </Card>;
 }
 
-type HeaderNavigation={games:()=>void;account:()=>void;notifications:()=>void};
+type HeaderNavigation={games:()=>void;account:()=>void;notifications:()=>void;store:()=>void};
 function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,history}: {headerNavigation:React.RefObject<HeaderNavigation|null>;p:ReturnType<typeof usePortal>;boardVisible:boolean;matchFocused:boolean;matchMenuOpen:boolean;onCloseMatchMenu:()=>void;history:MatchHistoryController}) {
   const {width,height} = useWindowDimensions();
   const insets=useSafeAreaInsets();
@@ -374,14 +374,14 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     onCloseMatchMenu();if(destination==='account')setAccount(true);else setInbox(true);
   };
   const menuDismissed=()=>{const destination=menuDestination;setMenuDestination(null);if(destination==='account')setAccount(true);else if(destination==='inbox')setInbox(true);};
-  React.useImperativeHandle(headerNavigation,()=>({games:()=>navigate('games'),account:()=>openHeaderDialog('account'),notifications:()=>openHeaderDialog('inbox')}));
+  React.useImperativeHandle(headerNavigation,()=>({games:()=>navigate('games'),account:()=>openHeaderDialog('account'),notifications:()=>openHeaderDialog('inbox'),store:()=>navigate('store')}));
   const navigationProps={
     gamesLabel:t('ui.portal.nav_games','Games'),matchesLabel:t('ui.portal.nav_matches','Matches'),
     onCalls:()=>navigate('calls'),onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),onChats:()=>{setFriendCode('');setFriend('');setChat('');navigate('chats');},
   };
   const drawerItems=<PortalDrawerItems baseUrl={p.baseUrl} account={p.account} unread={p.unreadNotifications} ready={p.ready}
         {...navigationProps} selected={gameVisible||screen==='local'?'matches':screen}
-        onAccount={()=>openHeaderDialog('account')} onNotifications={()=>openHeaderDialog('inbox')}/>;
+        onAccount={()=>openHeaderDialog('account')} onNotifications={()=>openHeaderDialog('inbox')} onStore={()=>navigate('store')}/>;
   const chatBanner=notificationBanner&&chatReceipt(notificationBanner.url,p.baseUrl);
   const banner=notificationBanner&&!inbox&&<View style={{gap:6}}><NotificationItem item={notificationBanner} onOpen={openNotification}/>
     {(!gameVisible||chatBanner)&&<Button compact secondary onPress={()=>setNotificationBanner(null)}>{copyText('Dismiss')}</Button>}</View>;
@@ -394,6 +394,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   const Chats=(chatHome||screen==='chats')?(require('./ui/Chats') as typeof import('./ui/Chats')).Chats:null;
   const chatView=Chats&&<Chats readable={!account&&!inbox&&!matchMenuOpen&&!call&&!incomingCall&&!p.notificationPromptReady} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={v=>setCall({...v,owner:chatScope})}/>;
   const Calls=screen==='calls'?(require('./ui/Chats') as typeof import('./ui/Chats')).Calls:null;
+  const Store=screen==='store'?(require('./ui/Store') as typeof import('./ui/Store')).Store:null;
   const CallOverlay=call?(require('./ui/CallOverlay') as typeof import('./ui/CallOverlay')).CallOverlay:null;
   const contentBody=<>
     {(notice || p.error) && <Notice error onDismiss={()=>{setNotice('');p.actions.clearError();}}>{notice || p.error}</Notice>}
@@ -411,6 +412,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
       : MatchStage ? <MatchStage invitePrompt={Boolean(pendingInvite&&invitePreview?.usable)} menuOpen={boardVisible&&matchMenuOpen} onCloseMenu={onCloseMatchMenu} menuHeader={drawerItems} menuExtras={extras} history={history} onMenuDismissed={menuDismissed}/>
       : screen==='games' ? p.selectedGameId ? <GameDetail /> : <>{chatHome&&chatView}<Catalog viewport={catalogViewport} /></>
       : Calls ? <Calls key={chatScope} onCall={v=>setCall({...v,owner:chatScope})}/>
+      : Store ? <Store/>
       : screen==='chats' ? chatView
       : screen==='matches' ? <Matches />
       : <LocalMatches />}
@@ -505,7 +507,7 @@ export default function App() {
       <BugReporter key={JSON.stringify([p.baseUrl,p.account?.id??'visitor'])} p={p} screen={p.selectedMatch?'match':p.selectedGameId?'game':'portal'}/>
       <BugButton toolbarLinks={<ToolbarLinks account={p.account} baseUrl={p.baseUrl} ready={p.ready} unread={p.unreadNotifications}
         short={width<350||(boardVisible&&width>=640&&width<720)} onGames={()=>headerNavigation.current?.games()}
-        onAccount={()=>headerNavigation.current?.account()} onNotifications={()=>headerNavigation.current?.notifications()}/>} alignHeader={!boardVisible&&!embedded} menuLabel={copyText(boardVisible?'Match menu':'Menu')} onMenuPress={p.ready&&!embedded?toggleMatchMenu:undefined} menuExpanded={matchMenuOpen}
+        onAccount={()=>headerNavigation.current?.account()} onNotifications={()=>headerNavigation.current?.notifications()} onStore={()=>headerNavigation.current?.store()}/>} alignHeader={!boardVisible&&!embedded} menuLabel={copyText(boardVisible?'Match menu':'Menu')} onMenuPress={p.ready&&!embedded?toggleMatchMenu:undefined} menuExpanded={matchMenuOpen}
         focused={matchFocused} matchStatus={boardVisible?matchStatus:undefined}
         matchClock={p.replayIndex===null&&match?.status==='ongoing'&&match.turn_deadline?
           <TurnClock deadline={match.turn_deadline} serverTime={match.server_time} compact/>:undefined}

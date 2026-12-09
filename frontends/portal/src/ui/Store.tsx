@@ -1,0 +1,143 @@
+import React, {useEffect, useState} from 'react';
+import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
+import {Button, Card, Copy, Notice, Title, colors} from './components';
+import {useApp} from './context';
+import {copyText,t} from '../platform/i18n';
+
+// The token store: spend tokens on frames, name colors and profile pictures, then
+// wear them. The server decides what is bought and worn; this screen shows the answers.
+type Kind = 'frame' | 'name_color' | 'avatar';
+type Cosmetic = {id: string; kind: Kind; name: string; price: number; color: string; picture: string};
+type Wallet = {token_balance: number; owned_cosmetic_ids: string[]; equipped_cosmetic_ids: string[]};
+type Profile = {display_name: string; picture_url: string; frame: string; name_color: string};
+
+const SECTIONS: [Kind, string, string][] = [
+  ['frame', 'ui.store.kind_frame', 'Frames'],
+  ['name_color', 'ui.store.kind_name_color', 'Name colors'],
+  ['avatar', 'ui.store.kind_avatar', 'Profile pictures'],
+];
+const FRAME_RING: Record<string, string> = {'frame-bronze': '#cd7f32', 'frame-silver': '#c0c7cf', 'frame-gold': '#ffd700'};
+
+function absolute(path: string, base: string): string {
+  try {
+    return path ? new URL(path, base).href : '';
+  } catch {
+    return '';
+  }
+}
+
+export function Store() {
+  const {p, run, openAccount} = useApp();
+  const account = p.account;
+  const me = account?.canonical_user_id || account?.id;
+  const [catalog, setCatalog] = useState<Cosmetic[]>([]);
+  const [wallet, setWallet] = useState<Wallet | null>(null);
+  const [profile, setProfile] = useState<Profile | null>(null);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    let current = true;
+    (async () => {
+      try {
+        const items: Cosmetic[] = await p.actions.request('GET', '/store/cosmetics');
+        const [owned, record] = me
+          ? await Promise.all([p.actions.request('GET', '/users/me/store'), p.actions.request('GET', `/users/${encodeURIComponent(me)}`)])
+          : [null, null];
+        if (!current) return;
+        setCatalog(items);
+        setWallet(owned);
+        setProfile(record);
+        setError('');
+      } catch (failure) {
+        if (current) setError(failure instanceof Error ? failure.message : String(failure));
+      }
+    })();
+    return () => {
+      current = false;
+    };
+  }, [me, p.baseUrl]);
+
+  // Buy, wear or take off. The profile is reloaded too, so the preview shows the change.
+  const change = (method: 'POST' | 'PUT' | 'DELETE', id: string) => run(async () => {
+    const path = method === 'POST' ? `/users/me/cosmetics/${id}` : `/users/me/equipped/${id}`;
+    setWallet(await p.actions.request(method, path));
+    if (me) setProfile(await p.actions.request('GET', `/users/${encodeURIComponent(me)}`));
+  });
+
+  if (!account) {
+    return <View style={s.panel}>
+      <Title>{t('ui.nav.store', {}, 'Store')}</Title>
+      <Copy muted>{t('ui.store.login_note', {}, 'Log in to spend your tokens.')}</Copy>
+      <Button secondary onPress={openAccount}>{copyText('Log in')}</Button>
+    </View>;
+  }
+
+  const owned = new Set(wallet?.owned_cosmetic_ids ?? []);
+  const worn = new Set(wallet?.equipped_cosmetic_ids ?? []);
+  const frame = catalog.find(item => item.kind === 'frame' && worn.has(item.id));
+  const nameColor = catalog.find(item => item.kind === 'name_color' && worn.has(item.id));
+  const picture = absolute(profile?.picture_url ?? account.picture_url ?? '', p.baseUrl);
+  const balance = wallet?.token_balance ?? 0;
+
+  const renderSample = (item: Cosmetic) => {
+    if (item.kind === 'frame') return <View style={[s.frameSample, {borderColor: FRAME_RING[item.id]}]}/>;
+    if (item.kind === 'name_color') return <Text style={[s.colorSample, {color: item.color}]}>Aa</Text>;
+    return <Image source={{uri: absolute(item.picture, p.baseUrl)}} accessibilityLabel={item.name} style={s.picture}/>;
+  };
+
+  const renderItem = (item: Cosmetic) => {
+    const isOwned = owned.has(item.id);
+    const isWorn = worn.has(item.id);
+    const status = isWorn
+      ? t('ui.store.worn', {}, 'Wearing')
+      : isOwned
+        ? t('ui.store.owned', {}, 'Owned')
+        : balance >= item.price ? '' : t('ui.store.not_enough', {}, 'Not enough tokens yet');
+    const action = !isOwned
+      ? <Button disabled={!wallet} onPress={() => change('POST', item.id)}>
+          {t('ui.store.buy_price', {price: item.price}, `Buy · ${item.price} tokens`)}
+        </Button>
+      : isWorn
+        ? <Button secondary onPress={() => change('DELETE', item.id)}>{t('ui.store.take_off', {}, 'Take off')}</Button>
+        : <Button onPress={() => change('PUT', item.id)}>{t('ui.store.wear', {}, 'Wear')}</Button>;
+    return <Card key={item.id} testID={`store-item-${item.id}`} style={isWorn ? [s.item, s.worn] : s.item}>
+      {renderSample(item)}
+      <Text style={s.itemName}>{item.name}</Text>
+      {status ? <Copy muted small>{status}</Copy> : null}
+      {action}
+    </Card>;
+  };
+
+  return <ScrollView contentContainerStyle={s.page}>
+    {error ? <Notice error>{error}</Notice> : null}
+    <Card testID="store-preview" style={s.preview}>
+      <Title small>{t('ui.store.your_look', {}, 'Your look')}</Title>
+      <View style={[s.avatar, frame && {borderWidth: 4, borderColor: FRAME_RING[frame.id]}]}>
+        {picture ? <Image source={{uri: picture}} accessibilityLabel={profile?.display_name ?? account.display_name} style={s.avatarImage}/> : null}
+      </View>
+      <Text style={[s.name, nameColor && {color: nameColor.color}]}>{profile?.display_name ?? account.display_name}</Text>
+      <Copy muted>{`${t('ui.store.balance', {}, 'Your tokens')}: ${balance}`}</Copy>
+    </Card>
+    {SECTIONS.map(([kind, key, fallback]) => <View key={kind} style={s.section}>
+      <Title small>{t(key, {}, fallback)}</Title>
+      <View style={s.grid}>{catalog.filter(item => item.kind === kind).map(renderItem)}</View>
+    </View>)}
+  </ScrollView>;
+}
+
+const s = StyleSheet.create({
+  panel: {padding: 16, gap: 12},
+  page: {padding: 16, gap: 20, width: '100%', maxWidth: 960, alignSelf: 'center'},
+  preview: {alignItems: 'center', gap: 8},
+  avatar: {width: 128, height: 128, borderRadius: 64, overflow: 'hidden', backgroundColor: '#26321c', marginVertical: 8},
+  avatarImage: {width: '100%', height: '100%'},
+  name: {fontSize: 18, fontWeight: '700', color: colors.text},
+  section: {gap: 10},
+  grid: {flexDirection: 'row', flexWrap: 'wrap', gap: 12},
+  item: {flexBasis: 170, flexGrow: 1, minWidth: 150, alignItems: 'center', gap: 8, padding: 14},
+  worn: {borderColor: colors.accent},
+  itemName: {fontWeight: '700', color: colors.text, textAlign: 'center'},
+  frameSample: {width: 56, height: 56, borderRadius: 28, borderWidth: 4, backgroundColor: '#26321c'},
+  colorSample: {fontSize: 26, fontWeight: '800'},
+  picture: {width: 72, height: 72, borderRadius: 36, backgroundColor: '#26321c'},
+});

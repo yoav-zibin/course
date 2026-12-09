@@ -4,7 +4,7 @@ import {Image,Platform,Pressable,StyleSheet,Text,View} from 'react-native';
 import Svg,{Path} from 'react-native-svg';
 import type {Account} from '../core/types';
 import {recordDiagnosticEvent} from '../core/diagnostics';
-import {copyText} from '../platform/i18n';
+import {copyText,t} from '../platform/i18n';
 import {colors} from './components';
 
 import {NavigationGlyph} from './NavigationGlyph';
@@ -16,20 +16,20 @@ function BrandMark(){
     <Path fill="#c6f432" fillRule="evenodd" d="M4 14h16a8 8 0 0 1 0 16H7a3 3 0 0 1-3-3Zm10 3v10l8-5Z"/>
   </Svg>;
 }
-type Actions={account:Account|null;baseUrl:string;unread:number;ready:boolean;onAccount:()=>void;onNotifications:()=>void};
-function AccountActions({account,baseUrl,unread,ready,onAccount,onNotifications,compact=false}:{compact?:boolean}&Actions){
+type Actions={account:Account|null;baseUrl:string;unread:number;ready:boolean;onAccount:()=>void;onNotifications:()=>void;onStore:()=>void};
+function AccountActions({account,baseUrl,unread,ready,onAccount,onNotifications,onStore,compact=false}:{compact?:boolean}&Actions){
   const description=useId();
   const [failed,setFailed]=useState('');
   let picture='';
   try{if(account?.picture_url)picture=new URL(account.picture_url,baseUrl).href;}catch{}
-  return <>{(['notifications','account'] as const).map(kind=>{
-    const bell=kind==='notifications',label=copyText(bell?'Notifications':account?'Account menu':'Log in');
-    const hint=bell?(unread?copyText('Unread notifications: {v0}',{v0:unread}):undefined):account?.display_name;
+  return <>{(['notifications','store','account'] as const).map(kind=>{
+    const bell=kind==='notifications',store=kind==='store',label=bell?copyText('Notifications'):store?t('ui.nav.store',{},'Store'):copyText(account?'Account menu':'Log in');
+    const hint=bell?(unread?copyText('Unread notifications: {v0}',{v0:unread}):undefined):store?undefined:account?.display_name;
     return <Pressable key={kind} testID={`${compact?'toolbar':'header'}-${kind}`} accessibilityRole="button" accessibilityLabel={label} accessibilityHint={hint}
-      {...(Platform.OS==='web'&&hint?{'aria-describedby':description+kind}:{})} disabled={!ready} onPress={bell&&account?onNotifications:onAccount}
+      {...(Platform.OS==='web'&&hint?{'aria-describedby':description+kind}:{})} disabled={!ready} onPress={bell&&account?onNotifications:store?onStore:onAccount}
       style={({pressed})=>[compact?s.iconButton:s.row,pressed&&s.pressed]}>
-      <View style={s.icon}>{!bell&&picture&&failed!==picture?<Image source={{uri:picture}} onError={()=>setFailed(picture)} accessible={false} style={s.avatar}/>:<NavigationGlyph kind={kind}/>}
-        {!bell&&<PresenceDot id={account?.canonical_user_id||account?.id} overlay/>}{bell&&unread>0&&<Text accessible={false} style={s.badge}>{unread>99?'99+':unread}</Text>}</View>
+      <View style={s.icon}>{!bell&&!store&&picture&&failed!==picture?<Image source={{uri:picture}} onError={()=>setFailed(picture)} accessible={false} style={s.avatar}/>:<NavigationGlyph kind={kind}/>}
+        {kind==='account'&&<PresenceDot id={account?.canonical_user_id||account?.id} overlay/>}{bell&&unread>0&&<Text accessible={false} style={s.badge}>{unread>99?'99+':unread}</Text>}</View>
       {!compact&&<Text style={s.text}>{label}</Text>}
       {Platform.OS==='web'&&hint&&<Text nativeID={description+kind} style={s.description}>{hint}</Text>}
     </Pressable>;
@@ -43,7 +43,7 @@ export function ToolbarLinks({onGames,short,...actions}:Actions&{onGames:()=>voi
     <View style={{flex:1}}/><AccountActions {...actions} compact/>
   </View>;
 }
-type Destination='games'|'matches'|'chats'|'calls';
+type Destination='games'|'matches'|'chats'|'calls'|'store';
 export function PortalDrawerItems({gamesLabel,matchesLabel,onGames,onMatches,onChats,onCalls,selected,...actions}:Actions&{
   gamesLabel:string;matchesLabel:string;onGames:()=>void;onMatches:()=>void;onChats:()=>void;onCalls:()=>void;selected:Destination;
 }){

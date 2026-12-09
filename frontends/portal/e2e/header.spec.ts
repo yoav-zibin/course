@@ -21,7 +21,7 @@ async function openMatchMenu(page:Page){const menu=page.getByTestId('match-menu-
 
 async function menuControlsFit(page:Page){
   await expect(page.getByRole('dialog')).toBeVisible();
-  const controls=[page.getByTestId('header-games'),page.getByTestId('header-matches'),page.getByTestId('header-calls'),page.getByTestId('header-notifications'),page.getByTestId('header-account')];
+  const controls=[page.getByTestId('header-games'),page.getByTestId('header-matches'),page.getByTestId('header-calls'),page.getByTestId('header-notifications'),page.getByTestId('header-store'),page.getByTestId('header-account')];
   const boxes=[];
   for(const control of controls){
     await expect(control).toBeVisible();const box=(await control.boundingBox())!;boxes.push(box);

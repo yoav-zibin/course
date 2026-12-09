@@ -26,6 +26,7 @@ const paths={
   matches:'M3 4l4 1 11 11-2 2L5 7 3 4Zm18 0-4 1-4 4m-4 4-3 3 2 2 3-3m2 3 5-5m-12 0 5 5m6-1 4 4M7 17l-4 4',
   notifications:'M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4',
   account:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2',
+  store:'M4 8h16l-1.5 12h-13L4 8Zm4 0a4 4 0 0 1 8 0',
 };
 type Icon=keyof typeof paths;
 export function NavigationGlyph({kind,color=colors.text,size=22}:{kind:Icon;color?:string;size?:number}){
