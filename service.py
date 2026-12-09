@@ -1207,7 +1207,8 @@ class GamePlatform:
             ):
                 raise UnauthorizedError("missing or invalid X-User-Id / X-User-Password headers")
             try:
-                return self._record_verified_activity(self._resolve_replaced(user))
+                survivor = self.ensure_user_code(self._resolve_replaced(user))
+                return self._record_verified_activity(survivor)
             except NotFoundError:
                 raise UnauthorizedError("missing or invalid X-User-Id / X-User-Password headers") from None
 

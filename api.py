@@ -686,7 +686,7 @@ def list_users(
     if len(wanted) > 200:
         raise InvalidRequestError("at most 200 user ids per request")
     return [
-        UserOut.of(platform.ensure_user_code(user) if caller_id == user.id else user, own=caller_id == user.id)
+        UserOut.of(user, own=caller_id is not None and caller_id == user.id)
         for user in platform.get_users(wanted)
     ]
 
@@ -695,8 +695,6 @@ def list_users(
 def get_user(platform: Platform, user_id: str, caller_id: OptionalCallerId) -> UserOut:
     """Private profile details are included only for the caller."""
     user = platform.get_user(user_id)
-    if caller_id == user.id:
-        user = platform.ensure_user_code(user)
     return UserOut.of(user, own=caller_id is not None and caller_id == user.id)
 
 

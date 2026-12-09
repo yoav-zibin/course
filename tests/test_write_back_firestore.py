@@ -195,6 +195,27 @@ def test_invite_registry_tracks_persisted_and_pending_claims_without_reads():
         cache.close()
 
 
+def test_user_code_allocation_checks_cold_and_pending_reservations_in_ram():
+    from game_platform.service import GamePlatform
+
+    remote = PausedFirestore()
+    remote.docs[f"writeback_user_codes/{key('aaaa')}"] = {"user_id": "existing"}
+    remote.docs[f"writeback_user_codes/{key('bbbb')}"] = {"retired": True}
+    cache = WriteBackFirestore(remote, max_cache_bytes=0)
+    store = QueryStore(cache, namespace="writeback")
+    try:
+        candidates = iter(("aaaa", "bbbb", "cccc", "cccc", "dddd"))
+        platform = GamePlatform(store=store, new_user_code=lambda: next(candidates))
+        remote.read_paths.clear()
+        assert platform.create_user(display_name="First").user_code == "cccc"
+        assert platform.create_user(display_name="Second").user_code == "dddd"
+        assert not any(path.startswith("writeback_user_codes/") for path in remote.read_paths)
+    finally:
+        remote.allow_commit.set()
+        store.close()
+        cache.close()
+
+
 def test_create_match_uses_no_point_reads_with_warm_dependencies():
     from game_platform.conversion_funnel import summary
     from game_platform.tests.helpers import Api

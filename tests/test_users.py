@@ -1,4 +1,5 @@
 import json
+import re
 import threading
 from pathlib import Path
 
@@ -13,8 +14,10 @@ def test_create_and_get_a_guest_user(api: Api) -> None:
     response = api.request("POST", "/users", json={"display_name": "  alice  "})
     assert response.status_code == 201
     user = response.json()
+    assert re.fullmatch(r"[a-z]{4}", user["user_code"])
     assert user == {
         "id": user["id"],
+        "user_code": user["user_code"],
         "display_name": "alice",
         "picture_url": user["picture_url"],
         "locale": "",

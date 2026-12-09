@@ -375,6 +375,7 @@ def test_authenticated_read_retries_contention_recording_verified_day():
 
     assert response.status_code == 200
     assert response.json()["is_verified"]
+    assert store.user_id_for_code(response.json()["user_code"]) == account.id
     assert len(attempts) == 2
     assert attempts[0] is not attempts[1]
     day = "2025-12-31"  # New York is still on the preceding day.
