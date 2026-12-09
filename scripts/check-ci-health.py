@@ -114,9 +114,26 @@ def delivery_job(run, name):
     return result
 
 
+def delivery_attempt(run, name):
+    delivered = delivery_job(run, name)
+    started = datetime.fromisoformat(delivered["started_at"])
+    attempt = run["run_attempt"]
+    # A partial rerun relabels carried-over jobs but preserves their execution times.
+    while started < datetime.fromisoformat(run["run_started_at"]):
+        if attempt == 1:
+            raise RuntimeError(f"{name} predates the first workflow attempt")
+        attempt -= 1
+        run = github(f"actions/runs/{run['id']}/attempts/{attempt}")
+    return attempt
+
+
+def play_version_code(run):
+    attempt = delivery_attempt(run, "BuildPlay Android (Play AAB)")
+    return run["run_number"] * 100 + attempt
+
+
 def check_play(run, credentials):
-    build = delivery_job(run, "BuildPlay Android (Play AAB)")
-    code = run["run_number"] * 100 + build["run_attempt"]
+    code = play_version_code(run)
     account = json.loads((credentials / "google-play-service-account.json").read_text())
     now = int(datetime.now(ET).timestamp())
     oauth = "https://oauth2.googleapis.com/token"
@@ -141,15 +158,7 @@ def check_play(run, credentials):
 
 
 def testflight_version(run):
-    upload = delivery_job(run, "BuildPlay iOS (TestFlight upload)")
-    started = datetime.fromisoformat(upload["started_at"])
-    attempt = run["run_attempt"]
-    # A partial rerun relabels carried-over jobs but preserves their execution times.
-    while started < datetime.fromisoformat(run["run_started_at"]):
-        if attempt == 1:
-            raise RuntimeError("TestFlight upload predates the first workflow attempt")
-        attempt -= 1
-        run = github(f"actions/runs/{run['id']}/attempts/{attempt}")
+    attempt = delivery_attempt(run, "BuildPlay iOS (TestFlight upload)")
     return f"{run['run_number']}.{attempt}"
 
 
