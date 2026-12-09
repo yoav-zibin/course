@@ -327,7 +327,7 @@ export class PortalStore {
       if (matchId && unknown && this.unknownOnlineMoves.get(matchId) === unknown && result?.id === matchId &&
         (result.move_count > unknown.moveCount || result.status === 'over')) this.unknownOnlineMoves.delete(matchId);
       let saved = await this.cache(path, this.preserveOwnDeletion(path,result,revision)); guard(); const latest=this.preserveOwnDeletion(path,saved,revision); if(!equal(saved,latest)){saved=await this.cache(path,latest);guard();} return ownProfile && revision !== this.profileRevision && this.state.profile ? this.state.profile : saved; }
-    catch (error) { guard(); if (error instanceof ApiError && error.status < 500) throw error; if (Date.now() >= this.retryAfter) this.retryAfter = Date.now() + 10000; this.patch({ network: false }); if (allowCached && Object.hasOwn(this.data.responses, path)) return this.cached(path); throw error; }
+    catch (error) { guard(); if ((retryTimeout&&!retryTimeout())||(error instanceof ApiError&&error.status<500)) throw error; if (Date.now() >= this.retryAfter) this.retryAfter = Date.now() + 10000; this.patch({ network: false }); if (allowCached && Object.hasOwn(this.data.responses, path)) return this.cached(path); throw error; }
   }
   private async list(kind: ListKind, more = false): Promise<void> {
     const guard = this.capture(); const search = this.state.query; const query = new URLSearchParams(); query.set('limit', '50');
@@ -1997,9 +1997,17 @@ export class PortalStore {
     if (local) history = this.localHistory(local);
     else if (this.paginated) {
       const offset=Math.max(0,wanted-1);
-      const result=await this.read(`/v2/matches/${encodeURIComponent(match.id)}/history?start=${offset}&limit=1`,
-        true,undefined,true,()=>token===this.selection&&replayToken===this.replaySelection);
-      history={...result,moves:result.items,offset,total:result.total};
+      const current=()=>token===this.selection&&replayToken===this.replaySelection;
+      try {
+        const result=await this.read(`/v2/matches/${encodeURIComponent(match.id)}/history?start=${offset}&limit=1`,
+          true,undefined,true,current);
+        history={...result,moves:result.items,offset,total:result.total};
+      } catch(error) {
+        guard();
+        if(!current())return;
+        if(error instanceof ApiTimeoutError)throw new ApiTimeoutError(copyText('Match history took too long to load. Try again.'));
+        throw error;
+      }
     } else if (!history) history = await this.loadHistory();
     guard(); if (token !== this.selection || replayToken !== this.replaySelection) return;
     if (wanted === 0 && match.move_count > 0 && history?.initial_turn_player_indices === null) wanted = 1;
