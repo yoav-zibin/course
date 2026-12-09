@@ -230,6 +230,7 @@ def install(app, *, debug_tools):
             game = store._decode("games", store.raw_get(ref), ref, detail=False)
             if (
                 game
+                and game.is_declarative
                 and not game.deleted
                 and game.published
             ):
