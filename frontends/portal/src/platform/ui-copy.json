@@ -4427,14 +4427,41 @@
     "hi": "चैट और कॉल। सही खातों तक सामग्री पहुँचाने के लिए BuildPlay आपके संदेश, बातचीत के सदस्य, साझा किए गए खेल और ब्लॉक सेटिंग सहेजता है। सदस्य अपनी प्रतियाँ रख सकते हैं। कॉल में शामिल होने पर सदस्य BuildPlay के ज़रिए कनेक्शन की जानकारी साझा करते हैं। ऑडियो और वीडियो सीधे सदस्यों के बीच या हमारे रिले सर्वर से जाते हैं। हम कॉल रिकॉर्ड नहीं करते।",
     "ar": "المحادثات والمكالمات. يحفظ BuildPlay رسائلك وعضوية المحادثات والألعاب المشتركة وإعدادات الحظر لإيصال المحتوى إلى الحسابات المقصودة. يمكن للمشاركين الاحتفاظ بنسخهم. عند الانضمام إلى مكالمة، يتبادل المشاركون معلومات الاتصال عبر BuildPlay. ينتقل الصوت والفيديو مباشرة بين المشاركين أو عبر خادم الترحيل لدينا. لا نسجّل المكالمات."
   },
-  "Last updated: December 8, 2026.": {
-    "es": "Última actualización: 8 de diciembre de 2026.",
-    "fr": "Dernière mise à jour : 8 décembre 2026.",
-    "de": "Zuletzt aktualisiert: 8. Dezember 2026.",
-    "pt": "Última atualização: 8 de dezembro de 2026.",
-    "zh": "最后更新：2026年12月8日。",
-    "hi": "अंतिम अपडेट: 8 दिसंबर 2026।",
-    "ar": "آخر تحديث: 8 ديسمبر 2026."
+  "Last updated: December 9, 2026.": {
+    "es": "Última actualización: 9 de diciembre de 2026.",
+    "fr": "Dernière mise à jour : 9 décembre 2026.",
+    "de": "Zuletzt aktualisiert: 9. Dezember 2026.",
+    "pt": "Última atualização: 9 de dezembro de 2026.",
+    "zh": "最后更新：2026年12月9日。",
+    "hi": "अंतिम अपडेट: 9 दिसंबर 2026।",
+    "ar": "آخر تحديث: 9 ديسمبر 2026."
+  },
+  "Data protection": {
+    "es": "Protección de datos",
+    "fr": "Protection des données",
+    "de": "Datenschutz",
+    "pt": "Proteção de dados",
+    "zh": "数据保护",
+    "hi": "डेटा सुरक्षा",
+    "ar": "حماية البيانات"
+  },
+  "Limited Use: the Google user data BuildPlay accesses (your imported Google Contacts) is used only to provide the contact-matching feature described above. It is not used to develop, improve, or train AI/ML models, and it is not transferred to any third-party AI/ML service.": {
+    "es": "Uso limitado: los datos de usuario de Google a los que accede BuildPlay (sus contactos de Google importados) se utilizan únicamente para proporcionar la función de coincidencia de contactos descrita anteriormente. No se utilizan para desarrollar, mejorar ni entrenar modelos de IA/ML, ni se transfieren a ningún servicio de IA/ML de terceros.",
+    "fr": "Utilisation limitée : les données utilisateur Google auxquelles BuildPlay accède (vos contacts Google importés) sont utilisées uniquement pour fournir la fonctionnalité de mise en correspondance des contacts décrite ci-dessus. Elles ne sont pas utilisées pour développer, améliorer ou entraîner des modèles d'IA/ML, et ne sont pas transférées à un service d'IA/ML tiers.",
+    "de": "Eingeschränkte Verwendung: Die Google-Nutzerdaten, auf die BuildPlay zugreift (Ihre importierten Google-Kontakte), werden nur zur Bereitstellung der oben beschriebenen Kontaktabgleichsfunktion verwendet. Sie werden nicht zur Entwicklung, Verbesserung oder zum Training von KI-/ML-Modellen verwendet und nicht an KI-/ML-Dienste Dritter übertragen.",
+    "pt": "Uso limitado: os dados de usuário do Google aos quais o BuildPlay acessa (seus contatos do Google importados) são usados apenas para fornecer o recurso de correspondência de contatos descrito acima. Não são usados para desenvolver, melhorar ou treinar modelos de IA/ML, nem transferidos para nenhum serviço de IA/ML de terceiros.",
+    "zh": "有限使用：BuildPlay 访问的 Google 用户数据（您导入的 Google 联系人）仅用于提供上述联系人匹配功能。不会用于开发、改进或训练 AI/ML 模型，也不会传输给任何第三方 AI/ML 服务。",
+    "hi": "सीमित उपयोग: BuildPlay जिन Google उपयोगकर्ता डेटा तक पहुँचता है (आपके आयातित Google संपर्क), उसका उपयोग केवल ऊपर वर्णित संपर्क-मिलान सुविधा प्रदान करने के लिए किया जाता है। इसका उपयोग AI/ML मॉडल विकसित करने, सुधारने या प्रशिक्षित करने के लिए नहीं किया जाता, और इसे किसी तृतीय-पक्ष AI/ML सेवा को हस्तांतरित नहीं किया जाता।",
+    "ar": "الاستخدام المحدود: تُستخدم بيانات مستخدم Google التي يصل إليها BuildPlay (جهات اتصال Google المستوردة الخاصة بك) فقط لتوفير ميزة مطابقة جهات الاتصال الموضحة أعلاه. ولا تُستخدم لتطوير نماذج الذكاء الاصطناعي/تعلم الآلة أو تحسينها أو تدريبها، ولا تُنقل إلى أي خدمة ذكاء اصطناعي/تعلم آلة تابعة لجهة خارجية."
+  },
+  "We protect the Google user data we access: it is sent over encrypted connections (HTTPS) and stored in our database under your BuildPlay account, accessible only to you. Other players never see your imported contacts — only the match result the feature is for. We do not sell this data, use it for advertising, or share it beyond the providers listed above.": {
+    "es": "Protegemos los datos de usuario de Google a los que accedemos: se envían a través de conexiones cifradas (HTTPS) y se almacenan en nuestra base de datos bajo su cuenta de BuildPlay, accesible solo para usted. Otros jugadores nunca ven sus contactos importados, solo el resultado de coincidencia para el que está prevista la función. No vendemos estos datos, no los usamos para publicidad ni los compartimos más allá de los proveedores indicados arriba.",
+    "fr": "Nous protégeons les données utilisateur Google auxquelles nous accédons : elles sont transmises via des connexions chiffrées (HTTPS) et stockées dans notre base de données sous votre compte BuildPlay, accessible uniquement par vous. Les autres joueurs ne voient jamais vos contacts importés — seulement le résultat de correspondance pour lequel la fonctionnalité est prévue. Nous ne vendons pas ces données, ne les utilisons pas à des fins publicitaires et ne les partageons pas au-delà des fournisseurs indiqués ci-dessus.",
+    "de": "Wir schützen die Google-Nutzerdaten, auf die wir zugreifen: Sie werden über verschlüsselte Verbindungen (HTTPS) übertragen und in unserer Datenbank unter Ihrem BuildPlay-Konto gespeichert, auf das nur Sie zugreifen können. Andere Spieler sehen Ihre importierten Kontakte nie — nur das Übereinstimmungsergebnis, für das die Funktion gedacht ist. Wir verkaufen diese Daten nicht, verwenden sie nicht für Werbung und geben sie nicht über die oben genannten Anbieter hinaus weiter.",
+    "pt": "Protegemos os dados de usuário do Google aos quais acessamos: eles são enviados por conexões criptografadas (HTTPS) e armazenados em nosso banco de dados sob sua conta BuildPlay, acessível apenas por você. Outros jogadores nunca veem seus contatos importados — apenas o resultado de correspondência para o qual o recurso foi criado. Não vendemos esses dados, não os usamos para publicidade nem os compartilhamos além dos provedores listados acima.",
+    "zh": "我们会保护我们访问的 Google 用户数据：这些数据通过加密连接 (HTTPS) 传输，并存储在我们数据库中您的 BuildPlay 帐户下，仅您本人可以访问。其他玩家永远看不到您导入的联系人，只能看到该功能对应的匹配结果。我们不会出售这些数据，不会将其用于广告，也不会与上述提供商以外的任何方共享。",
+    "hi": "हम जिन Google उपयोगकर्ता डेटा तक पहुँचते हैं, उसकी सुरक्षा करते हैं: यह एन्क्रिप्टेड कनेक्शन (HTTPS) से भेजा जाता है और हमारे डेटाबेस में आपके BuildPlay खाते के अंतर्गत संग्रहीत होता है, जिस तक केवल आप पहुँच सकते हैं। अन्य खिलाड़ी आपके आयातित संपर्क कभी नहीं देखते — केवल वह मिलान परिणाम देखते हैं जिसके लिए यह सुविधा है। हम यह डेटा न बेचते हैं, न विज्ञापन के लिए उपयोग करते हैं, और न ही इसे ऊपर सूचीबद्ध प्रदाताओं के अलावा किसी के साथ साझा करते हैं।",
+    "ar": "نحمي بيانات مستخدم Google التي نصل إليها: تُرسل عبر اتصالات مشفّرة (HTTPS) وتُخزّن في قاعدة بياناتنا ضمن حسابك في BuildPlay، ولا يمكن لأحد غيرك الوصول إليها. لا يرى اللاعبون الآخرون جهات اتصالك المستوردة أبداً — بل يرون فقط نتيجة المطابقة التي صُممت الميزة من أجلها. لا نبيع هذه البيانات، ولا نستخدمها في الإعلانات، ولا نشاركها مع أي جهة غير المزوّدين المذكورين أعلاه."
   },
   "Import Google contacts": {
     "es": "Importar contactos de Google",
