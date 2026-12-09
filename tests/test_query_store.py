@@ -1960,6 +1960,7 @@ def test_invite_lifecycle_keeps_public_spectator_view_on_query_backend(store, re
 
 
 def test_native_firestore_attempts_are_logged_asynchronously(monkeypatch):
+    import hashlib
     import queue
     import threading
 
@@ -1993,4 +1994,14 @@ def test_native_firestore_attempts_are_logged_asynchronously(monkeypatch):
         expected = {"rpc": rpc, "request_id": "firestore-correlation"}
         if count is not None:
             expected["document_count"] = count
-        assert record._fields == expected
+            expected["documents"] = [
+                {"collection": collection.id, "path_sha256": hashlib.sha256(ref.path.encode()).hexdigest()}
+                for ref in documents
+            ]
+            expected["documents"].sort(key=lambda item: item["path_sha256"])
+            fields = dict(record._fields, documents=sorted(record._fields["documents"],
+                                                            key=lambda item: item["path_sha256"]))
+        else:
+            expected["collections"] = [collection.id]
+            fields = record._fields
+        assert fields == expected

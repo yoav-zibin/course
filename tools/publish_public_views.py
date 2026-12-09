@@ -38,7 +38,7 @@ def current_metadata(game_id, token):
     path = f'projects/{PROJECT}/databases/(default)/documents/production_v3_games/{digest(game_id)}'
     query = Request('https://firestore.googleapis.com/v1/' + path,
                     headers={'Authorization': 'Bearer ' + token})
-    log_firestore_attempt('GetDocument')
+    log_firestore_attempt('GetDocument', document_name=path)
     with urlopen(query, timeout=45) as response:
         return json.loads(json.load(response)['fields']['json']['stringValue'])
 

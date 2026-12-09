@@ -1,6 +1,7 @@
 """Record native Firestore RPC attempts, including SDK retries and background I/O."""
 
 import atexit
+import hashlib
 import logging
 from logging.handlers import QueueListener
 from queue import SimpleQueue
@@ -32,7 +33,29 @@ _listener.start()
 atexit.register(_listener.stop)
 
 
-def log_firestore_attempt(method, request=None):
+def _document_target(name):
+    path = name.partition("/documents/")[2]
+    parent, _, _ = path.rpartition("/")
+    collection = parent.rsplit("/", 1)[-1]
+    return {"collection": collection, "path_sha256": hashlib.sha256(path.encode()).hexdigest()}
+
+
+def _targets(method, request):
+    if method == "BatchGetDocuments":
+        return [_document_target(name) for name in request.documents]
+    if method in {"Commit", "BatchWrite", "Write"}:
+        return [_document_target(name) for write in request.writes
+                if (name := write.update.name or write.delete or write.transform.document)]
+    if method in {"GetDocument", "DeleteDocument"}:
+        return [_document_target(request.name)]
+    if method == "CreateDocument" and request.document_id:
+        return [_document_target(f"{request.parent}/{request.collection_id}/{request.document_id}")]
+    if method == "UpdateDocument":
+        return [_document_target(request.document.name)]
+    return []
+
+
+def log_firestore_attempt(method, request=None, *, document_name=None):
     method = method.rsplit("/", 1)[-1]
     fields = {"rpc": method}
     if request_id := REQUEST_ID.get():
@@ -48,6 +71,14 @@ def log_firestore_attempt(method, request=None):
             fields["document_count"] = len(request.documents)
         elif method == "GetDocument":
             fields["document_count"] = 1
+    documents = [_document_target(document_name)] if document_name else _targets(method, request)
+    if documents:
+        fields["documents"] = documents
+    if method in {"RunQuery", "PartitionQuery", "RunAggregationQuery"}:
+        query = request.structured_aggregation_query if method == "RunAggregationQuery" else request
+        fields["collections"] = [item.collection_id for item in query.structured_query.from_]
+    elif method in {"CreateDocument", "ListDocuments"}:
+        fields["collections"] = [request.collection_id]
     event = "firestore_" + kind
     # Create the record on the calling thread to preserve dispatch time.
     # The listener owns all formatting, file, and journal I/O.

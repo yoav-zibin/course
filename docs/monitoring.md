@@ -168,6 +168,11 @@ write mutations. A query event represents one query attempt. Retries produce new
 events, so these counts measure attempted traffic and cannot determine billed reads
 or successful writes. Transaction begin and rollback use `firestore_transaction`.
 
+Document reads and commit mutations include their collection and the SHA-256
+fingerprint of the database-relative document path (for example,
+`production_v3_games/<document-id>`). Query attempts identify their target
+collections. Document contents and credentials are excluded.
+
 A background thread writes the events. They include the originating HTTP
 `request_id` when available, including for deferred write-back commits. Background
 maintenance can generate events between requests. Cache hits generate no RPC event.
