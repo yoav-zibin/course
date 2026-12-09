@@ -19,6 +19,7 @@ SOURCE = ROOT / "game_platform"
 CADDY = Path("/etc/caddy/Caddyfile")
 SLOTS = ROOT / "server-slots"
 UNIT = "game-platform.service"
+PROXY_DRAIN_SECONDS = 3
 DIRECTIVE = re.compile(r"(?m)^(\s*reverse_proxy 127\.0\.0\.1:)(800[012])(?= [\{]|$)")
 LOCAL = "\nhttp://127.0.0.1:8000 {\n    bind 127.0.0.1\n    reverse_proxy 127.0.0.1:%d {\n        lb_try_duration 15s\n    }\n}\n"
 
@@ -144,6 +145,10 @@ def reload(old_pid):
             change_route(next_config)
             routed = True
             started = time.monotonic()
+            # Some existing client connections can still route through Caddy's
+            # previous configuration briefly after reload returns. Keep their
+            # upstream available while they drain. The standby is still fenced.
+            time.sleep(PROXY_DRAIN_SECONDS)
             draining = True
             signal.pidfd_send_signal(old_fd, signal.SIGINT if old_port == 8000 else signal.SIGTERM)
             poll.poll()  # Includes HTTP drain, worker shutdown and write-back flush.
