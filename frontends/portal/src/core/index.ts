@@ -124,7 +124,7 @@ export class PortalStore {
   private categoryCarousels = false;
   private carouselCapabilitiesKnown = false;
   private categoryRefresh: {generation: number; after: number} | undefined;
-  private carouselRequests = new Map<string, {more: boolean; load: Promise<void>}>();
+  private carouselRequests = new Map<string, {cursor: string | null; load: Promise<void>}>();
   private visibleCarousels = new Set<GameCarousel>();
   private carouselRefresh = new Map<GameCarousel, {generation: number; after: number}>();
   private expandedCarouselGeneration: Partial<Record<GameCarousel, number>> = {};
@@ -386,14 +386,18 @@ export class PortalStore {
   private loadCarousel(kind: GameCarousel, more = false): Promise<void> {
     if (more && (!this.state.cursors[kind] || !this.state.network)) return Promise.resolve();
     const key = `${this.generation}:${kind}`;
+    const cursor = more ? this.state.cursors[kind] ?? null : null;
     const pending = this.carouselRequests.get(key);
     if (pending) {
-      if (!more || pending.more) return pending.load;
+      if (!more || pending.cursor === cursor) return pending.load;
       const guard = this.capture();
-      return pending.load.then(() => {guard(); return this.loadCarousel(kind, true);});
+      return pending.load.then(() => {
+        guard();
+        if (this.state.cursors[kind] === cursor) return this.loadCarousel(kind, true);
+      });
     }
     const load = this.readCarousel(kind, more).finally(() => this.carouselRequests.delete(key));
-    this.carouselRequests.set(key, {more, load});
+    this.carouselRequests.set(key, {cursor, load});
     return load;
   }
 
