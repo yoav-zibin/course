@@ -115,6 +115,28 @@ def test_notification_opt_out_history_and_directed_invites_survive_query_merge(s
     assert page == api.ok("GET", "/users/me/notifications", as_user=alice)
 
 
+def test_store_cosmetics_and_refunds_survive_query_merge(store):
+    api = api_for(store)
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    store.put_user(replace(store.get_user(alice), token_balance=100))
+    store.put_user(replace(store.get_user(bob), token_balance=100))
+    for user in (alice, bob):
+        api.ok("POST", "/users/me/cosmetics/frame-silver", as_user=user)
+    api.ok("POST", "/users/me/cosmetics/name-aqua", as_user=bob)
+    api.ok("PUT", "/users/me/equipped/name-aqua", as_user=bob)
+    api.ok("POST", f"/users/{bob}/merge", as_user=bob,
+           json={"into_user_id": alice, "into_password": api.passwords_by_user_id[alice]})
+    # Alice: 100 - 50 (silver) = 50. Bob: 100 - 50 - 30 (aqua) = 20. The silver both
+    # bought is refunded, so the survivor holds 50 + 20 + 50.
+    survivor = api.ok("GET", "/users/me/store", as_user=alice)
+    assert survivor["token_balance"] == 120
+    assert survivor["owned_cosmetic_ids"] == ["frame-silver", "name-aqua"]
+    assert survivor["equipped_cosmetic_ids"] == ["name-aqua"]
+    cold = QueryStore(store.client, namespace=store.namespace)
+    assert cold.get_user(bob).owned_cosmetic_ids == ()
+    assert cold.get_user(bob).equipped_cosmetic_ids == ()
+
+
 def test_native_delivery_receipt_survives_restart_and_removes_invalid_token(store, monkeypatch):
     import datetime as dt
     from game_platform.config import PushConfig

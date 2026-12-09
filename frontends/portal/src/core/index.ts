@@ -1325,7 +1325,7 @@ export class PortalStore {
     } else await this.saveLogin(response,[],intentGuard);
   }
   async updateProfile(patch: any) { const guard = this.capture(); const account = this.state.account; if (!account) throw new Error('Log in first'); const profile = await this.request('PATCH', `/users/${encodeURIComponent(account.id)}`, patch); const accounts = this.state.accounts.map(a => a.id === account.id ? { ...a, ...profile, id: a.id, password: a.password, canonical_user_id: profile.id } : a); await saveAccounts(accounts, this.state.baseUrl); guard(); this.patch({ account: accounts.find(a => a.id === account.id)!, accounts, profile }); }
-  private async refreshProfile() { const account = this.state.account; if (!account) return; const guard = this.capture(), revision = this.profileRevision; const profile = await this.read(`/users/${encodeURIComponent(account.id)}`); guard(); if (revision === this.profileRevision) this.patch({ profile, account: {...this.state.account!, canonical_user_id: profile?.id} }); }
+  private async refreshProfile() { const account = this.state.account; if (!account) return; const guard = this.capture(), revision = this.profileRevision; const profile = await this.read(`/users/${encodeURIComponent(account.id)}`); guard(); if (revision === this.profileRevision) this.patch({ profile, account: {...this.state.account!, canonical_user_id: profile?.id, picture_url: profile?.picture_url ?? this.state.account!.picture_url} }); }
   async changeAccountDeletion(schedule: boolean) {
     const account = this.state.account, guard = this.capture(), canonicalId = this.state.profile?.id || this.state.account?.canonical_user_id || this.state.account?.id;
     if (!account) throw new Error('Log in first');
@@ -2068,7 +2068,7 @@ export class PortalStore {
   actions = {
     flushDeviceTurns: () => this.flushDeviceTurns(),
     refreshNotifications: (more = false) => this.refreshNotifications(more), readNotification: (id: string) => this.perform(() => this.readNotification(id), false), snoozeNotificationReminder: () => this.snoozeNotificationReminder(), claimNotificationPrompt: (subscribed = false) => this.claimNotificationPrompt(subscribed), dismissNotificationPrompt: () => this.patch({notificationPrompt: false, notificationPromptReady: false, creationReminder: false}),
-    bootstrap: (baseUrl?: string, localOnly = false,initialUrl?:string) => this.bootstrap(baseUrl, localOnly,initialUrl), refresh: () => this.refresh(), refreshMatch: () => this.refreshMatch(),
+    bootstrap: (baseUrl?: string, localOnly = false,initialUrl?:string) => this.bootstrap(baseUrl, localOnly,initialUrl), refresh: () => this.refresh(), refreshProfile: () => this.refreshProfile(), refreshMatch: () => this.refreshMatch(),
     refreshLocalMatchFromStorage: (key?:string|null) => this.refreshLocalMatchFromStorage(key),
     rememberAttribution:(url:string)=>this.rememberAttribution(url),
     watchInvite:()=>{if(this.requestedLink?.kind==='invite')this.requestedLink=this.state.selectedMatch?{kind:'match',id:this.state.selectedMatch.id}:null;},

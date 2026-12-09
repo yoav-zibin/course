@@ -1,5 +1,6 @@
 import {PresenceDot} from './Presence';
 import {NavigationGlyph} from './NavigationGlyph';
+import {FRAME_RING} from './cosmetics';
 import {matchPlayerLabel} from '../core/player-label';
 import {copyText,moveCountLabel,playerCountLabel} from '../platform/i18n';
 import React,{useCallback,useEffect,useRef,useState,type ReactNode} from 'react';
@@ -160,8 +161,8 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     {singlePlayer&&<Copy small muted>{match.saving_on_device?copyText('Saving on this device…'):match.cloud_pending?copyText('Saved locally · waiting to sync'):copyText('Saved in the cloud')}</Copy>}
     {(singlePlayer||(!participant&&!canLeave))&&<Button icon={<NavigationGlyph kind="back"/>} secondary onPress={()=>navigate('matches')}>{t('ui.match.leave','Leave match')}</Button>}
     {local&&matchKind(match)==='computer'&&!over&&!waiting&&<Button icon={<NavigationGlyph kind="flag"/>} danger onPress={()=>setConfirm('resign')}>{copyText('Resign')}</Button>}
-    <Row>{match.players.map(player=>{const profile=player.user_id?p.profiles[player.user_id]:null;const label=matchPlayerLabel(player,p);return <Card key={player.player_index} style={{padding:12,flexGrow:1,flexBasis:150,borderColor:turns.includes(player.player_index)?colors.accent:colors.border}}>
-      <Row><PresenceDot id={player.user_id}/>{profile?.picture_url&&<Image source={{uri:new URL(profile.picture_url,p.baseUrl).href}} style={{width:32,height:32,borderRadius:16}}/>}<Copy style={{fontWeight:'600'}}>{player.kind==='computer'?'◈ ':''}{label}</Copy>{player.rating!=null&&<Copy small muted>{copyText('{v0} Elo',{v0:player.rating})}</Copy>}{player.active===false&&<Copy small muted>{copyText("Left")}</Copy>}</Row>
+    <Row>{match.players.map(player=>{const profile=player.user_id?p.profiles[player.user_id]:null;const label=matchPlayerLabel(player,p);const ring=profile?.frame?FRAME_RING[profile.frame]:undefined;return <Card key={player.player_index} style={{padding:12,flexGrow:1,flexBasis:150,borderColor:turns.includes(player.player_index)?colors.accent:colors.border}}>
+      <Row><PresenceDot id={player.user_id}/>{profile?.picture_url&&<Image source={{uri:new URL(profile.picture_url,p.baseUrl).href}} style={{width:32,height:32,borderRadius:16,borderWidth:ring?3:0,borderColor:ring}}/>}<Copy style={{fontWeight:'600',color:profile?.name_color||undefined}}>{player.kind==='computer'?'◈ ':''}{label}</Copy>{player.rating!=null&&<Copy small muted>{copyText('{v0} Elo',{v0:player.rating})}</Copy>}{player.active===false&&<Copy small muted>{copyText("Left")}</Copy>}</Row>
       {turns.includes(player.player_index)&&!waiting&&!over&&<Copy small style={{color:colors.accent,fontWeight:'700'}}>{copyText('Current turn')}</Copy>}
       {!singlePlayer&&player.user_id&&player.user_id!==p.account?.id&&<Row>{owner&&waiting&&!awaitingRematch&&!randomOpponent&&<Button icon={<NavigationGlyph kind="trash"/>} danger compact onPress={()=>run(()=>p.actions.removePlayer(player.user_id!))}>{copyText("Remove")}</Button>}</Row>}
     </Card>;})}</Row>

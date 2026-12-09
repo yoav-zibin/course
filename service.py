@@ -32,7 +32,7 @@ import logging
 
 from game_platform import game_messages, game_text, i18n, observability
 from game_platform.avatars import user_avatar, USER_AVATARS, computer_avatar
-from game_platform.cosmetics import Cosmetic, display_picture, find_cosmetic
+from game_platform.cosmetics import Cosmetic, display_picture, find_cosmetic, merged_cosmetics
 from game_platform.models import (
     Experiment,
     ExperimentEvent,
@@ -1837,14 +1837,8 @@ class GamePlatform:
             ):
                 invited_by = source_inviter
                 attribution = source
+        owned_cosmetics, worn_cosmetics, refund = merged_cosmetics(into, source)
         self._record_token_movement(into, source.token_balance, reason="account_merged")
-        # A cosmetic both accounts bought is refunded: the survivor can own it once.
-        refund = sum(
-            cosmetic.price
-            for cosmetic_id in source.owned_cosmetic_ids
-            if cosmetic_id in into.owned_cosmetic_ids
-            and (cosmetic := find_cosmetic(cosmetic_id)) is not None
-        )
         self._record_token_movement(into, refund, reason="account_merged")
         into = replace(
             into,
@@ -1881,20 +1875,8 @@ class GamePlatform:
                 (*into.recent_game_ids, *source.recent_game_ids)
             ),
             recent_games_backfilled=into.recent_games_backfilled and source.recent_games_backfilled,
-            owned_cosmetic_ids=_dedupe(
-                (*into.owned_cosmetic_ids, *source.owned_cosmetic_ids)
-            ),
-            equipped_cosmetic_ids=_dedupe(
-                (
-                    *into.equipped_cosmetic_ids,
-                    *(
-                        worn
-                        for worn in source.equipped_cosmetic_ids
-                        if _cosmetic_kind(worn)
-                        not in {_cosmetic_kind(i) for i in into.equipped_cosmetic_ids}
-                    ),
-                )
-            ),
+            owned_cosmetic_ids=owned_cosmetics,
+            equipped_cosmetic_ids=worn_cosmetics,
             invited_by_user_id=invited_by,
             invited_via_invite_token=attribution.invited_via_invite_token,
             invited_via_match_id=attribution.invited_via_match_id, invite_source=attribution.invite_source,

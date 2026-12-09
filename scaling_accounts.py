@@ -39,6 +39,7 @@ import datetime as dt
 import json
 from dataclasses import replace
 
+from game_platform.cosmetics import merged_cosmetics
 from game_platform.move_history import MoveHistory
 from game_platform.models import TokenMovement
 from game_platform.query_store import MOVE_ADAPTER
@@ -427,6 +428,7 @@ def _merge_finalize(store, job):
     source, into = _check_merge_lifecycle(store, job["source_id"], job["into_id"])
     if source.id == into.id:
         raise ValueError("cannot merge a user into itself")
+    owned, worn, refund = merged_cosmetics(into, source)
     if source.token_balance:
         now = _now()
         for user, amount, direction in (
@@ -438,6 +440,13 @@ def _merge_finalize(store, job):
                 user_id=user.id, amount=amount, balance_before=user.token_balance,
                 reason="account_merged", match_id=None, created_at=now,
             ))
+    if refund:
+        store.append_token_movement(TokenMovement(
+            id=f"merge:{source.id}:{into.id}:refund",
+            user_id=into.id, amount=refund,
+            balance_before=into.token_balance + source.token_balance,
+            reason="account_merged", match_id=None, created_at=_now(),
+        ))
     # Re-point linked-account reservations at the survivor before the source
     # record drops them, so a login can never resolve to the emptied source.
     for account in source.linked_accounts:
@@ -468,7 +477,9 @@ def _merge_finalize(store, job):
             {item.id: item for item in (*source.notifications, *into.notifications)}.values(),
             key=lambda item: (item.created_at, item.id), reverse=True,
         ))[:100],
-        token_balance=into.token_balance + source.token_balance,
+        token_balance=into.token_balance + source.token_balance + refund,
+        owned_cosmetic_ids=owned,
+        equipped_cosmetic_ids=worn,
         game_ratings=merge_ratings(into.game_ratings, source.game_ratings),
         friend_ids=(into.friend_ids | source.friend_ids) - {into.id, *into.replaced_user_ids, *absorbed},
         previous_opponent_ids=(into.previous_opponent_ids | source.previous_opponent_ids)
@@ -511,6 +522,8 @@ def _merge_finalize(store, job):
                 linked_accounts=(),
                 replaced_user_ids=(),
                 token_balance=0,
+                owned_cosmetic_ids=(),
+                equipped_cosmetic_ids=(),
                 game_ratings={},
                 friend_ids=frozenset(),
                 previous_opponent_ids=frozenset(),

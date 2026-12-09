@@ -3,6 +3,7 @@ import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {Button, Card, Copy, Notice, Title, colors} from './components';
 import {useApp} from './context';
 import {copyText,t} from '../platform/i18n';
+import {FRAME_RING} from './cosmetics';
 
 // The token store: spend tokens on frames, name colors and profile pictures, then
 // wear them. The server decides what is bought and worn; this screen shows the answers.
@@ -16,7 +17,6 @@ const SECTIONS: [Kind, string, string][] = [
   ['name_color', 'ui.store.kind_name_color', 'Name colors'],
   ['avatar', 'ui.store.kind_avatar', 'Profile pictures'],
 ];
-const FRAME_RING: Record<string, string> = {'frame-bronze': '#cd7f32', 'frame-silver': '#c0c7cf', 'frame-gold': '#ffd700'};
 
 function absolute(path: string, base: string): string {
   try {
@@ -58,10 +58,12 @@ export function Store() {
   }, [me, p.baseUrl]);
 
   // Buy, wear or take off. The profile is reloaded too, so the preview shows the change.
+  // The header's account picture follows the worn avatar, so the portal profile is refreshed.
   const change = (method: 'POST' | 'PUT' | 'DELETE', id: string) => run(async () => {
     const path = method === 'POST' ? `/users/me/cosmetics/${id}` : `/users/me/equipped/${id}`;
     setWallet(await p.actions.request(method, path));
     if (me) setProfile(await p.actions.request('GET', `/users/${encodeURIComponent(me)}`));
+    await p.actions.refreshProfile();
   });
 
   if (!account) {

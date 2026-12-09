@@ -86,6 +86,30 @@ def display_picture(user: User) -> str:
     return avatar.picture if avatar is not None else user.picture_url
 
 
+def merged_cosmetics(into: User, source: User) -> tuple[tuple[str, ...], tuple[str, ...], int]:
+    """What the surviving account [into] holds once [source] is merged into it: the
+    cosmetics it owns, the cosmetics it wears (its own wear wins for each kind), and the
+    tokens refunded for a cosmetic both accounts bought, since the survivor can own it once."""
+    owned = tuple(dict.fromkeys((*into.owned_cosmetic_ids, *source.owned_cosmetic_ids)))
+    taken = {_kind_of(worn) for worn in into.equipped_cosmetic_ids}
+    worn = tuple(dict.fromkeys((
+        *into.equipped_cosmetic_ids,
+        *(item for item in source.equipped_cosmetic_ids if _kind_of(item) not in taken),
+    )))
+    refund = sum(
+        cosmetic.price
+        for cosmetic_id in source.owned_cosmetic_ids
+        if cosmetic_id in into.owned_cosmetic_ids
+        and (cosmetic := find_cosmetic(cosmetic_id)) is not None
+    )
+    return owned, worn, refund
+
+
+def _kind_of(cosmetic_id: str) -> str | None:
+    cosmetic = find_cosmetic(cosmetic_id)
+    return cosmetic.kind if cosmetic is not None else None
+
+
 def worn_frame_id(user: User) -> str:
     frame = worn_cosmetic(user, "frame")
     return frame.id if frame is not None else ""
