@@ -1925,10 +1925,12 @@ class QueryStore:
             raise ValueError("bug report evidence is incomplete")
         return {**header, **json.loads(payload["json"])}
 
-    def list_bug_reports(self, *, status, limit, after=None):
+    def list_bug_reports(self, *, status, limit, after=None, mail_stage=None):
         from game_platform.paging import page_size
         page_size(limit)
         filters = () if status is None else (("status", "==", status),)
+        if mail_stage:
+            filters += (("mail_stage", "==", mail_stage),)
         docs = self._run_query("bug_reports", filters, limit=limit + 1,
                                after=key(after) if after is not None else None, transaction=None)
         rows = [doc.to_dict() for doc in docs[:limit]]

@@ -177,9 +177,9 @@ class SavingStore:
         with self._lock:
             return self._inner.get_bug_report(report_id)
 
-    def list_bug_reports(self, *, status, limit, after=None):
+    def list_bug_reports(self, *, status, limit, after=None, mail_stage=None):
         with self._lock:
-            return self._inner.list_bug_reports(status=status, limit=limit, after=after)
+            return self._inner.list_bug_reports(status=status, limit=limit, after=after, mail_stage=mail_stage)
 
     def set_bug_report_status(self, report_id, change, *, changed_by, now):
         with self._lock:

@@ -183,6 +183,8 @@ def with_review_policy(config, report, authorization=None):
     owner = owner_suggestion_authorized(config, report)
     student = student_suggestion_authorized(config, report)
     consistent, identifier = reporter_identity(report)
+    trusted = consistent and identifier is not None and (
+        report.get("trusted_reporter") is True or (report.get("trusted_reporter") is None and student))
     approval = authorization["approved"].get(report["id"], {})
     stored = stored_decision(config, report)
     explicit = stored == "approved" or (stored is None and consistent and bool(approval)
@@ -198,12 +200,13 @@ def with_review_policy(config, report, authorization=None):
     return {**report, "_review_policy": {
         "owner_suggestion_authorized": owner,
         "student_suggestion_authorized": student,
-        "preauthorized": owner or student,
+        "trusted_reporter": trusted,
+        "preauthorized": owner or trusted,
         "explicitly_authorized": explicit,
         "database_authorization": stored,
         "authorization_required": declined or student_concern
         or bool(pending and pending["report_id"] == report["id"])
-        or not (owner or student or explicit),
+        or not (owner or trusted or explicit),
         "student_experience_concern": student_concern,
         "authorization_declined": declined,
         "authorization_pending": bool(pending and pending["report_id"] == report["id"]),
@@ -466,6 +469,16 @@ class BugAPI:
                 raise RuntimeError("Invalid or repeated bug-report cursor")
             seen.add(cursor)
 
+    def mail_queue(self, stage):
+        cursor = None
+        while True:
+            suffix = "?" + urllib.parse.urlencode({"cursor": cursor}) if cursor else ""
+            page = self.request("/admin/report-mail/" + stage + suffix)
+            yield from (report_id(identifier) for identifier in page["ids"])
+            cursor = page["cursor"]
+            if not cursor:
+                return
+
     def pending_ids(self):
         # Escalated reports wait for the user's decision; the hourly job cannot reopen them.
         return {report_id(row.get("id"))
@@ -703,6 +716,13 @@ def watch(state_dir, *, dry_run=False, now=None):
     if not dry_run:
         identifiers -= close_array_at_duplicates(state_dir, config, api, identifiers)
     identifiers = actionable_review_ids(state_dir, config, api, authorizations(state_dir, config), identifiers)
+    if config.get("reporter_mail"):
+        identifiers.update(api.mail_queue("release"))
+        # Include unresolved conversations even when an evidence checkpoint
+        # suppressed their unchanged report. Email replies arrive independently.
+        for status in ("open", "handling", "escalated"):
+            for page in api.pages(status=status):
+                identifiers.update(report_id(row["id"]) for row in page if row.get("contact_email"))
     receipt = state_dir / "pending.json"
     if not identifiers:
         if not dry_run:

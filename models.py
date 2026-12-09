@@ -96,6 +96,7 @@ class User:
     # files load.
     locale: str = ""
     blocked_user_ids: frozenset[str] = frozenset()
+    trusted_reporter: bool | None = None
     notifications_enabled: bool = True
     notification_prompt_seen: bool = False
     notification_reminder_after_ms: int = 0

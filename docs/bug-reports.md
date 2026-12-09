@@ -477,3 +477,24 @@ guard against concurrent edits that kept the same status. Incomplete repairs,
 failed checks, failed publication or unavailable APIs leave reports pending.
 To disable future checks, run
 `systemctl --user disable --now buildplay-bug-reports.timer`.
+
+## Reporter correspondence and trust
+
+New manual reports from a Google or verified email account with an email address
+queue an acceptance email when the report is saved. The VM checks for receipts
+every minute, including after a restart. Replies and an admin copy go to
+admin@buildplay.fun. The hourly reviewer checks that mailbox for replies.
+A question leaves the report open. A release reply requires a verified live
+revision, a player-facing explanation, and a screenshot of the fix on the website.
+
+Change standing bug-report approval for a canonical account on the review VM:
+
+```sh
+python3 ops/bug-reports/reporter_mail.py trust USER_UUID on
+python3 ops/bug-reports/reporter_mail.py trust USER_UUID off
+```
+
+The admin-only setting applies to existing open reports on their next review.
+The existing private student roster provides the default until an account has
+an explicit setting. Trust affects review only. It grants no site administration
+permissions and does not change submission quotas.

@@ -13,6 +13,7 @@ import hashlib
 import json
 import re
 import uuid
+from dataclasses import replace
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request
@@ -193,6 +194,12 @@ def changed_report(row, change, *, changed_by, now):
             or (change.get("expected_updated_at") is not None and row["updated_at"] != change["expected_updated_at"])):
         from game_platform.service import ConflictError
         raise ConflictError("this bug report changed; reload it before updating")
+    if "mail_delivered" in change:
+        stage = change["mail_delivered"]
+        if stage == row.get("mail_stage") and stage in ("receipt", "release"):
+            next_stage = "release" if stage == "receipt" and row.get("rolled_out_at") else "sent"
+            return {**row, "mail_stage": next_stage}
+        return row
     if "decision" in change:
         from game_platform.service import ConflictError
         decision = BugReportAuthorizationChange.model_validate(change)
@@ -221,6 +228,8 @@ def changed_report(row, change, *, changed_by, now):
                 updates.update(release_commit=change["commit"], released_at=now, rolled_out_at=None)
         elif change["status"] == "handled" and change.get("rollout_verified"):
             released_at = row.get("released_at") if row.get("release_commit") == change["commit"] else None
+            if row.get("mail_stage") == "sent" and not row.get("rolled_out_at"):
+                updates["mail_stage"] = "release"
             updates.update(release_commit=change["commit"], released_at=released_at or now,
                            rolled_out_at=now)
         elif row["status"] == "handled" and change["status"] != "handled":
@@ -359,6 +368,12 @@ def make_router(platform_dependency, master_dependency, caller_dependency, autom
                        "reporter_user_id": caller_id, "status": "open", "created_at": now,
                        "updated_at": now, "resolution": "", "commit": None, "changed_by": None,
                        "score": None, "score_rationale": "", "changes_summary": ""}
+                if not report.automatic and user and user.id == caller_id and not user.replaced_by_user_id:
+                    address = next((account.identifier for account in user.linked_accounts if account.kind == "email"), "")
+                    if not address and any(account.kind == "google" for account in user.linked_accounts):
+                        address = user.email
+                    if address:
+                        row.update(contact_email=address, mail_stage="receipt")
                 created = platform._store.create_bug_report(row, rate_keys=rate_keys, idempotent=key is not None)
                 if created is False:
                     return JSONResponse(status_code=200, content={"status": "duplicate"})
@@ -393,7 +408,37 @@ def make_router(platform_dependency, master_dependency, caller_dependency, autom
         row = platform._store.get_bug_report(report_id)
         if row is None:
             raise HTTPException(404, "no bug report with that id")
-        return reviewed_report(row)
+        user = platform._store.get_user(row["reporter_user_id"]) if row.get("reporter_user_id") else None
+        return {**reviewed_report(row), "trusted_reporter": user.trusted_reporter if user else False}
+
+    @private.put("/admin/report-trust/{user_id}", dependencies=[Depends(automation_dependency)])
+    def set_trust(user_id: uuid.UUID, trusted: bool, platform=Depends(platform_dependency)):
+        with platform._lock:
+            user = platform._store.get_user(str(user_id))
+            if not user or user.replaced_by_user_id:
+                raise HTTPException(404, "canonical user not found")
+            platform._store.put_user(replace(user, trusted_reporter=trusted))
+        return {"trusted": trusted}
+
+    @private.get("/admin/report-mail/{stage}")
+    def pending_mail(stage: Literal["receipt", "release"], cursor: str | None = None,
+                     platform=Depends(platform_dependency)):
+        store = platform._store
+        scope = [getattr(store, "namespace", "local"), "report-mail", stage]
+        try:
+            after = decode_cursor(scope, cursor)
+        except ValueError as error:
+            raise HTTPException(400, str(error)) from error
+        rows, after = store.list_bug_reports(status=None, mail_stage=stage, limit=50, after=after)
+        return {"ids": [row["id"] for row in rows], "cursor": encode_cursor(scope, after) if after else None}
+
+    @private.post("/admin/bug-reports/{report_id}/mail/{stage}", dependencies=[Depends(automation_dependency)])
+    def mail_delivered(report_id: str, stage: Literal["receipt", "release"], platform=Depends(platform_dependency)):
+        row = platform._store.set_bug_report_status(report_id, {"mail_delivered": stage},
+                                                     changed_by="report-mail", now=dt.datetime.now(dt.UTC).isoformat())
+        if row is None:
+            raise HTTPException(404, "report not found")
+        return {"stage": row.get("mail_stage")}
 
     def reviewer_name(request):
         import binascii

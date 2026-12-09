@@ -87,7 +87,7 @@ class Store(Protocol):
 
     def get_bug_report(self, report_id: str) -> dict[str, Any] | None: ...
 
-    def list_bug_reports(self, *, status: str | None, limit: int, after: str | None = None) -> tuple[list[dict[str, Any]], str | None]: ...
+    def list_bug_reports(self, *, status: str | None, limit: int, after: str | None = None, mail_stage: str | None = None) -> tuple[list[dict[str, Any]], str | None]: ...
 
     def set_bug_report_status(self, report_id: str, change: dict[str, Any], *, changed_by: str, now: str) -> dict[str, Any] | None: ...
 
@@ -833,7 +833,7 @@ class InMemoryStore:
         with self._bug_report_lock:
             return copy.deepcopy(self._bug_reports.get(report_id))
 
-    def list_bug_reports(self, *, status, limit, after=None):
+    def list_bug_reports(self, *, status, limit, after=None, mail_stage=None):
         from game_platform.bug_reports import report_summary
         from game_platform.paging import page_size
         page_size(limit)
@@ -841,7 +841,8 @@ class InMemoryStore:
         with self._bug_report_lock:
             rows = [row for report_id, row in sorted(self._bug_reports.items(), key=lambda item: order(item[0]))
                     if (after is None or order(report_id) > order(after))
-                    and (status is None or row["status"] == status)]
+                    and (status is None or row["status"] == status)
+                    and (mail_stage is None or row.get("mail_stage") == mail_stage)]
             selected = rows[:limit]
             return [copy.deepcopy(report_summary(row)) for row in selected], selected[-1]["id"] if len(rows) > limit else None
 
