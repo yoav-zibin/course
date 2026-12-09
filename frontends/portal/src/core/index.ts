@@ -8,7 +8,7 @@ import {deleteMatchesBulk, type BulkTarget} from '../ui/match-bulk-delete';
 import type {InviteShareChannel} from './invite-sharing';
 import {withoutPersonalReferral} from './account-data';
 import { useSyncExternalStore } from 'react';
-import { PortalApi, ApiError,InactiveSignInError } from './api';
+import { PortalApi, ApiError, ApiTimeoutError, InactiveSignInError } from './api';
 import {recordDiagnosticEvent,recordDiagnosticLog,setDiagnosticScope} from './diagnostics';
 import { AccountRepository, emptyAccountData, equal, requestId } from './repository';
 import {protectedResponsePaths, matchRetentionPriority} from './cache-policy';
@@ -304,13 +304,25 @@ export class PortalStore {
     const fields = {deletion_requested_at: own.deletion_requested_at ?? null, deletion_scheduled_at: own.deletion_scheduled_at ?? null, deletion_started_at: own.deletion_started_at ?? null};
     return Array.isArray(value) ? value.map(item => ids.has(item?.id) ? {...item,...fields} : item) : ids.has(value?.id) ? {...value,...fields} : value;
   }
-  private async read(path: string, allowCached = true,linkOpen?:boolean, save = true): Promise<any> {
+  private async read(path: string, allowCached = true,linkOpen?:boolean, save = true, retryTimeout?:()=>boolean): Promise<any> {
     const guard = this.capture(), ownProfile = !!this.state.account && path === `/users/${encodeURIComponent(this.state.account.id)}`, revision = this.profileRevision;
     const matchPath = /^\/matches\/([^/]+)$/.exec(path);
     const matchId = matchPath && decodeURIComponent(matchPath[1]);
     const unknown = matchId ? this.unknownOnlineMoves.get(matchId) : undefined;
     if (this.localOnly) { if (allowCached && Object.hasOwn(this.data.responses, path)) return this.cached(path); throw new TypeError('This device launch is offline.'); }
-    try { if (!isOnline() || Date.now() < this.retryAfter) throw new TypeError('Offline'); const result = await this.api.request('GET', path, undefined, this.state.account,undefined,linkOpen); guard(); if (ownProfile && revision !== this.profileRevision && this.state.profile) return this.state.profile; this.retryAfter = 0; this.patch({ network: isOnline() }); if (!save) return result;
+    try {
+      if (!isOnline() || Date.now() < this.retryAfter) throw new TypeError('Offline');
+      let result;
+      try {
+        result=await this.api.request('GET',path,undefined,this.state.account,undefined,linkOpen,retryTimeout?8000:undefined);
+      } catch(error) {
+        guard();
+        // Only replay opts in. A timed-out read can be retried within the
+        // regular 20-second budget without sending a stale request after a seek.
+        if(!(error instanceof ApiTimeoutError)||!retryTimeout?.()||!isOnline())throw error;
+        result=await this.api.request('GET',path,undefined,this.state.account,undefined,linkOpen,12000);
+      }
+      guard(); if (ownProfile && revision !== this.profileRevision && this.state.profile) return this.state.profile; this.retryAfter = 0; this.patch({ network: isOnline() }); if (!save) return result;
       // An unchanged board may have been read before the move reached the server.
       if (matchId && unknown && this.unknownOnlineMoves.get(matchId) === unknown && result?.id === matchId &&
         (result.move_count > unknown.moveCount || result.status === 'over')) this.unknownOnlineMoves.delete(matchId);
@@ -1269,7 +1281,12 @@ export class PortalStore {
     return (typeof location!=='undefined'&&appLoginAttribution(location.href,this.state.baseUrl,this.state.accounts))||saved;
   }
   async guest(name: string,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.(); const attribution = await this.signupAttribution(); guard();intentGuard?.(); const result = await this.api.request('POST', '/users', { display_name: name.trim() || 'Player', locale: getLocale(), ...attribution }); guard();intentGuard?.(); await this.saveLogin(result,[],intentGuard); }
-  async requestCode(method: 'email' | 'phone', value: string, delivery = 'sms') { return this.api.request('POST', `/auth/${method}/start`, method === 'email' ? { email: value } : { phone_number: value, delivery_method: delivery }); }
+  async requestCode(method: 'email' | 'phone', value: string, delivery = 'sms') {
+    if(method==='email')return this.api.request('POST','/auth/email/start',{email:value});
+    const number=value.replace(/[\s().-]/g,'');
+    if(!/^\+[0-9]{7,15}$/.test(number))throw new Error(copyText('Enter your phone number with + and the country code.'));
+    return this.api.request('POST','/auth/phone/start',{phone_number:number,delivery_method:delivery});
+  }
   async verifyCode(method: 'email' | 'phone', verificationId: string, code: string, name?: string, link = false,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.();const account = this.state.account; const attribution = await this.signupAttribution(); guard();intentGuard?.(); const result = await this.api.request('POST', `/auth/${method}/verify`, { verification_id: verificationId, code, ...(name ? { display_name: name } : {}), ...attribution }, link ? account : null); guard();intentGuard?.(); await this.saveLogin(result,[],intentGuard); }
   async google(idToken: string, link = false,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.(); const account = this.state.account; const attribution = await this.signupAttribution(); guard();intentGuard?.(); const result = await this.api.request('POST', '/auth/google', { id_token: idToken, ...attribution }, link ? account : null); guard();intentGuard?.(); await this.saveLogin(result,[],intentGuard); }
   async browserLogin(link = false,intentGuard?:()=>void,verifiedOnly=false) {
@@ -1979,7 +1996,10 @@ export class PortalStore {
     // Returning live keeps the last replay snapshot, even as new moves are saved.
     if (local) history = this.localHistory(local);
     else if (this.paginated) {
-      const result = await this.read(`/v2/matches/${encodeURIComponent(match.id)}/history?start=${Math.max(0, wanted - 1)}&limit=1`); history = { ...result, moves: result.items, offset: Math.max(0, wanted - 1), total: result.total };
+      const offset=Math.max(0,wanted-1);
+      const result=await this.read(`/v2/matches/${encodeURIComponent(match.id)}/history?start=${offset}&limit=1`,
+        true,undefined,true,()=>token===this.selection&&replayToken===this.replaySelection);
+      history={...result,moves:result.items,offset,total:result.total};
     } else if (!history) history = await this.loadHistory();
     guard(); if (token !== this.selection || replayToken !== this.replaySelection) return;
     if (wanted === 0 && match.move_count > 0 && history?.initial_turn_player_indices === null) wanted = 1;

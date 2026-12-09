@@ -1,3 +1,4 @@
+import {ApiTimeoutError} from '../core/api';
 import {AccountScopeChangedError} from '../core/account-scope';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import type {usePortal} from '../core';
@@ -49,7 +50,8 @@ export function createMatchHistoryController(options:HistoryOptions){
   const recordError=(reason:unknown,expectedScope:string)=>{
     if(reason instanceof AccountScopeChangedError||disposed||scope!==expectedScope||options.snapshot().scope!==expectedScope)return;
     const failure=reason instanceof Error?reason:new Error(String(reason));
-    error=failure.message;options.onError?.(failure);changed();
+    error=failure instanceof ApiTimeoutError?copyText('Match history took too long to load. Try again.'):failure.message;
+    options.onError?.(failure);changed();
   };
   async function show(index:number|null,expectedScope:string,token:number,action:HistoryAction){
     if(!valid(expectedScope,token)||pendingAction||!options.snapshot().ready)return null;
@@ -78,7 +80,7 @@ export function createMatchHistoryController(options:HistoryOptions){
       // Some older histories have no playable initial frame and promote zero
       // to move one. That frame may already be the latest position.
       if(shown&&shown.index!==null&&shown.index>=options.snapshot().total)await show(null,expectedScope,token,target);
-    }catch(reason){recordError(reason,expectedScope);}
+    }catch(reason){if(valid(expectedScope,token))recordError(reason,expectedScope);}
   }
   async function playPause(){
     synchronize();if(playing){stopPlayback();return;}

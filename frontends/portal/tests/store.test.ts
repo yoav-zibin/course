@@ -938,15 +938,43 @@ test('bootstrap removes retired personal codes from cached accounts while retain
   try{const store=new PortalStore(testRuntime());await store.bootstrap('https://local.test');assert.equal(store.getSnapshot().account?.id,'saved-account');assert.equal(Object.hasOwn(store.getSnapshot().account!,'referral_code'),false);assert.equal(JSON.parse(saved['game-platform.accounts.v1'])[0].referral_code,undefined);assert.equal(saved['game-platform.invited-by.v1'],undefined);}finally{restore();}
 });
 
-test('rapid remote replay choices discard late responses and preserve the historical actor', async () => {
+test('phone verification validates locally and sends a normalized number for voice delivery',async()=>{
+  browserStorage();
+  const requests:unknown[]=[];
+  const restore=mockedFetch((url,init)=>{
+    if(url.pathname==='/auth/phone/start'){
+      requests.push(JSON.parse(init.body as string));
+      return {verification_id:'synthetic-code'};
+    }
+  });
+  try{
+    const store=new PortalStore(testRuntime());
+    await store.bootstrap('https://local.test');
+    await assert.rejects(store.actions.requestCode('phone','555 123 4567'),/country code/);
+    assert.deepEqual(requests,[]);
+    await store.actions.requestCode('phone','+1 (555) 123-4567','call');
+    assert.deepEqual(requests,[{phone_number:'+15551234567',delivery_method:'call'}]);
+  }finally{restore();}
+});
+
+test('rapid remote replay choices discard late responses, preserve the historical actor, and retry a timeout', async t => {
   browserStorage(); const bundled=JSON.parse(readFileSync(new URL('../src/core/bundled-tictactoe.json',import.meta.url),'utf8'));
   const match={id:'remote',game_id:bundled.id,game_version:1,owner_user_id:'alice',players:[{id:'alice',user_id:'alice',kind:'human',player_index:0},{id:'bob',user_id:'bob',kind:'human',player_index:1}],status:'ongoing',state:{step:2},turn_of_player_indices:[0],move_count:2,created_at:'2026-01-01T00:00:00Z'};
   const moves=[{move_number:1,player_index:0,new_state:{step:1},next_turn_player_indices:[1]},{move_number:2,player_index:1,new_state:{step:2},next_turn_player_indices:[0]}];
   const gates=new Map<string,{promise:Promise<unknown>;resolve:(value:any)=>void}>(); const addGate=(key:string)=>{let resolve!:(value:any)=>void;const promise=new Promise(value=>{resolve=value;});gates.set(key,{promise,resolve});}; addGate('0');addGate('1');
-  const restore=mockedFetch(url=>{
+  let fetchTimedOut=false,attempts=0,started!:()=>void;
+  const restore=mockedFetch((url,init)=>{
     if(url.pathname==='/storage/capabilities')return {pagination:true};
     if(url.pathname==='/matches/remote')return match;
-    if(url.pathname==='/v2/matches/remote/history')return url.searchParams.get('limit')==='1'?gates.get(url.searchParams.get('start')!)!.promise:{items:moves,total:2,initial_state:{step:0},initial_turn_player_indices:[0]};
+    if(url.pathname==='/v2/matches/remote/history'){
+      if(url.searchParams.get('limit')!=='1')return {items:moves,total:2,initial_state:{step:0},initial_turn_player_indices:[0]};
+      if(!fetchTimedOut)return gates.get(url.searchParams.get('start')!)!.promise;
+      if(++attempts>1)return response(1);
+      return new Promise((_resolve,reject)=>{
+        init.signal!.addEventListener('abort',()=>reject(new Error('Fetch request has been canceled')),{once:true});
+        started();
+      });
+    }
     if(url.pathname.startsWith('/v2/'))return {items:[],next_cursor:null};
   });
   const response=(index:number)=>({items:[moves[index]],total:2,initial_state:{step:0},initial_turn_player_indices:[0]});
@@ -955,7 +983,15 @@ test('rapid remote replay choices discard late responses and preserve the histor
     const old=store.actions.replay(1),latest=store.actions.replay(2);gates.get('1')!.resolve(response(1));await latest;gates.get('0')!.resolve(response(0));await old;
     assert.equal(store.getSnapshot().replayIndex,2);assert.equal(store.actions.presentationMessage().state.step,2);assert.equal(store.actions.presentationMessage().last_move_player_index,1);
     addGate('0');const pending=store.actions.replay(1);await store.actions.replay(null);gates.get('0')!.resolve(response(0));await pending;assert.equal(store.getSnapshot().replayIndex,null);
-  } finally {restore();}
+    fetchTimedOut=true;
+    t.mock.timers.enable({apis:['setTimeout']});
+    const firstRead=new Promise<void>(resolve=>{started=resolve;});
+    const replay=store.actions.replay(2);
+    await firstRead;
+    t.mock.timers.tick(8000);
+    assert.equal(await replay,2);
+    assert.equal(attempts,2);
+  } finally {t.mock.timers.reset();restore();}
 });
 test('history begun during a delayed account-storage transition never enters the new account cache', async () => {
   const saved=browserStorage();saved['game-platform.accounts.v1']=JSON.stringify([{id:'alice',password:'alice-secret',display_name:'Alice'},{id:'bob',password:'bob-secret',display_name:'Bob'}]);saved['game-platform.current-account.v1']='alice';
