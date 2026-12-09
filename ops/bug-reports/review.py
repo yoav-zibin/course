@@ -183,7 +183,7 @@ def with_review_policy(config, report, authorization=None):
     owner = owner_suggestion_authorized(config, report)
     student = student_suggestion_authorized(config, report)
     consistent, identifier = reporter_identity(report)
-    trusted = consistent and identifier is not None and (
+    trusted = consistent and identifier is not None and identifier != config.get("owner_google_user_id") and (
         report.get("trusted_reporter") is True or (report.get("trusted_reporter") is None and student))
     approval = authorization["approved"].get(report["id"], {})
     stored = stored_decision(config, report)
@@ -271,7 +271,8 @@ def request_authorization(state_dir, identifier, *, summary_file, student_experi
                     or report["score"] != 0 or not isinstance(report.get("score_rationale"), str)
                     or not report["score_rationale"].strip()):
                 raise ValueError("Student experience concerns require a fresh pinned student report with score 0 and rationale")
-        elif not policy["authorization_required"] and (not substantial_change or policy["explicitly_authorized"]):
+        elif not policy["authorization_required"] and (not substantial_change or policy["explicitly_authorized"]
+                                                   or report.get("trusted_reporter") is True):
             raise ValueError("This report is already authorized")
         if policy["authorization_declined"]:
             raise ValueError("Yoav already declined this report; await his explicit decision to reconsider")

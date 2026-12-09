@@ -1,0 +1,54 @@
+"""Exercise mail eligibility and the review delivery guards without sending email."""
+from importlib import import_module
+from pathlib import Path
+from unittest.mock import Mock
+
+import pytest
+
+from game_platform.tests.test_bug_report_quotas import verified_user
+from game_platform.tests.test_bug_reports import AUTH, api, payload, store
+
+
+def test_only_verified_manual_reports_queue_receipts_and_trust_is_private(api):
+    verified = verified_user(api, "Reporter", "email")
+    for identity, automatic in ((None, False), (api.new_user("Guest"), False),
+                                (verified, True), (verified, False)):
+        result = api.request("POST", "/bug-reports", as_user=identity,
+                             json={**payload(), "automatic": automatic})
+        assert result.status_code == 201
+    identifier = result.json()["id"]
+    path = "/admin/bug-reports/" + identifier
+    pending = "/admin/report-mail/receipt"
+    assert api.client.get(pending, auth=AUTH).json()["ids"] == [identifier]
+    trust = f"/admin/report-trust/{verified}?trusted=true"
+    assert api.client.put(trust).status_code == 401
+    assert api.client.put(trust, auth=AUTH).json() == {"trusted": True}
+    assert api.client.get(path, auth=AUTH).json()["trusted_reporter"] is True
+    assert api.client.post(path + "/mail/receipt", auth=AUTH).is_success
+    assert api.client.get(pending, auth=AUTH).json()["ids"] == []
+
+
+def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    mail = import_module("reporter_mail")
+    api = Mock()
+    row = {"id": "one", "reporter_user_id": "user", "user": {"id": "user", "is_guest": False,
+           "linked_account_kinds": ["email"]}, "contact_email": "example@example.test",
+           "automatic": False, "status": "open", "mail_stage": "receipt"}
+    api.get.return_value = row
+    delivered = Mock(return_value="provider-id")
+    monkeypatch.setattr(mail, "deliver", delivered)
+    api.request.side_effect = [RuntimeError("Lost receipt confirmation"), {}]
+    with pytest.raises(RuntimeError):
+        mail.send(tmp_path, {}, api, "one", "receipt")
+    mail.send(tmp_path, {}, api, "one", "receipt")
+    assert delivered.call_count == 1
+    body = tmp_path / "message.txt"
+    body.write_text("We fixed the dialog.")
+    row.update(status="handling", mail_stage="sent")
+    with pytest.raises(ValueError, match="live website"):
+        mail.send(tmp_path, {}, api, "one", "release", body=body, parent="<copy@example.test>")
+    row["automatic"] = True
+    with pytest.raises(ValueError, match="ineligible"):
+        mail.send(tmp_path, {}, api, "one", "question", body=body, parent="<copy@example.test>")
+    assert delivered.call_count == 1

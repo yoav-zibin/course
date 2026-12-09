@@ -327,8 +327,7 @@ routine fix still needs verified rollout before closure.
 
 Ask only for a proposal that materially changes the Portal experience or
 significantly changes a game's rules, balance, or gameplay. Use
-`request-authorization --substantial-change` for these proposals, including
-when the reporter has an identity pin. Reuse an existing explicit decision
+`request-authorization --substantial-change` for these proposals unless the reporter has standing trusted-reporter approval. Reuse an existing explicit decision
 that covers the same scope.
 
 If investigation shows that a student's requested change would materially

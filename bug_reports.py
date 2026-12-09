@@ -232,7 +232,10 @@ def changed_report(row, change, *, changed_by, now):
                 updates["mail_stage"] = "release"
             updates.update(release_commit=change["commit"], released_at=released_at or now,
                            rolled_out_at=now)
-        elif row["status"] == "handled" and change["status"] != "handled":
+        if row["status"] == "handled" and change["status"] != "handled":
+            if row.get("mail_stage") == "release":
+                updates["mail_stage"] = "sent"
+        if row["status"] == "handled" and change["status"] != "handled" and not change.get("commit"):
             updates.update(release_commit=None, released_at=None, rolled_out_at=None)
         if change.get("changes_summary") is not None:
             updates["changes_summary"] = change["changes_summary"]
