@@ -1,7 +1,7 @@
 import {visibleErrorMessage} from '../core/account-scope';
 import {ApiError} from '../core/api';
 import {copyText,moveCountLabel,playerCountLabel,playerText} from '../platform/i18n';
-import React, {createContext, useCallback, useContext, useEffect, useRef, useState} from 'react';
+import React, {createContext, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
 import {FlatList, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions} from 'react-native';
 import {categoryKey, CAROUSEL_PAGE_SIZE} from '../core';
 import type {Game, GameCarousel, Match} from '../core/types';
@@ -13,7 +13,7 @@ import {Walkthrough} from './Walkthrough';
 import {walkthroughOf} from '../game/walkthrough';
 import {matchGameName} from './match-game';
 import {GameSearch} from './GameSearch';
-import {GameCover} from './GameCover';
+import {CatalogCovers, CoversContext, GameCover} from './GameCover';
 import {isSinglePlayerMatch, matchKind, singlePlayerMatches} from './match-kind';
 import {breakdownByKind, bulkIdentity, eligibleBulkTargets, matchBulkEligible, type BulkTarget} from './match-bulk-delete';
 import {readLocalUiTest} from '../platform/legacy';
@@ -35,10 +35,13 @@ const GAME_CARD_GAP = 14;
 const gameCardLayout = (_: ArrayLike<Game> | null | undefined, index: number) =>
   ({length: GAME_CARD_WIDTH, offset: index * (GAME_CARD_WIDTH + GAME_CARD_GAP), index});
 
-function GameCarouselRow({kind, title, viewport}: {kind: GameCarousel; title: string; viewport: CatalogViewport}) {
+function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; kind: GameCarousel; title: string; viewport: CatalogViewport}) {
   const {p}=useApp();
   const element = useRef<React.ComponentRef<typeof View>>(null);
-  const layout = useRef<{y:number; height:number} | null>(null);
+  const covers = useContext(CoversContext)!;
+  const screen = useWindowDimensions();
+  const horizontalOffset = useRef(0);
+  const layout = useRef<{y:number; height:number; width:number} | null>(null);
   const visible = useRef(false);
   const [near, setNear] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -64,6 +67,30 @@ function GameCarouselRow({kind, title, viewport}: {kind: GameCarousel; title: st
     if (near && p.network) return p.actions.observeGamesCarousel(kind);
   }, [near, p.network, p.account?.id, p.actions, kind]);
   const games = kind === 'recentGames' || kind === 'popularGames' ? p[kind] : p.categoryGames[kind] ?? [];
+  const uris = useMemo(() => games.map(game => game.cover_url ? new URL(game.cover_url,p.baseUrl).href : null),
+    [games,p.baseUrl]);
+  useEffect(() => covers.row(kind, () => {
+    const measured = layout.current;
+    const top = measured?.y ?? (p.account ? 210 : 390) + rowIndex * 340;
+    const width = measured?.width || Math.min(screen.width,1240) - (screen.width < 600 ? 28 : 56);
+    // Each row starts with a heading. The cover is the first 132 points of its card.
+    const visible = viewport.intersectsCover(top + 56, screen.height);
+    if (!games.length && p.network && p.cursors[kind] === undefined) {
+      return [{key:`summary:${kind}:${p.loading}`, visible,
+        load: () => p.actions.prefetchGamesCarousel(kind)}];
+    }
+    const left = horizontalOffset.current;
+    const tasks = uris.flatMap((uri,index) => {
+      const x = index * (GAME_CARD_WIDTH + GAME_CARD_GAP);
+      return uri ? [{key:uri, visible:visible && x < left + width && x + GAME_CARD_WIDTH > left,
+        load:(signal:AbortSignal) => covers.load(uri,signal)}] : [];
+    });
+    const cursor = p.cursors[kind];
+    if (cursor && p.network) tasks.push({key:`page:${kind}:${cursor}`, visible:false,
+      load:() => p.actions.loadMoreGames(kind)});
+    return tasks;
+  }), [covers,kind,p.actions,p.network,p.cursors,p.loading,p.account,rowIndex,screen.width,screen.height,
+    games.length,uris,viewport]);
   const loadMore = () => {if (near) void p.actions.loadMoreGames(kind).catch(()=>{});};
   const prefetch = useRef({loadMore, index: 0});
   prefetch.current = {loadMore, index: games.length >= CAROUSEL_PAGE_SIZE ? games.length - CAROUSEL_PAGE_SIZE / 2 - 1 : Infinity};
@@ -73,12 +100,14 @@ function GameCarouselRow({kind, title, viewport}: {kind: GameCarousel; title: st
   }).current;
   const viewabilityConfig = useRef({itemVisiblePercentThreshold: 50}).current;
   const hidden = !games.length && (p.cursors[kind] !== undefined || !p.network);
-  return <View ref={element} style={hidden ? {height:1,marginBottom:-23} : {gap:22}} onLayout={observesElement ? undefined : event=>{
+  return <View ref={element} style={hidden ? {height:1,marginBottom:-23} : {gap:22}} onLayout={event=>{
     layout.current=event.nativeEvent.layout;
-    updateVisibility();
+    covers.schedule();
+    if (!observesElement) updateVisibility();
   }}>
     {!hidden && <><Title small>{title}</Title>
     {revealed && games.length ? <FlatList testID={kind} horizontal keyboardShouldPersistTaps="handled"
+      scrollEventThrottle={32} onScroll={event=>{horizontalOffset.current=Math.abs(event.nativeEvent.contentOffset.x);covers.schedule();}}
       data={games} keyExtractor={game=>game.id}
       renderItem={({item})=><GameCard game={item}/>}
       ItemSeparatorComponent={GameCardSeparator} getItemLayout={gameCardLayout}
@@ -92,23 +121,26 @@ function GameCardSeparator() {return <View style={{width:GAME_CARD_GAP}}/>;}
 
 export function Catalog({viewport}: {viewport: CatalogViewport}) {
   const {p,run,openAccount} = useApp(), t=useText();
+  const covers=useMemo(()=>new CatalogCovers(),[p.baseUrl,p.account?.id,p.network,p.locale]);
+  useEffect(()=>()=>covers.close(),[covers]);
+  useEffect(()=>viewport.subscribe(covers.schedule),[viewport,covers]);
   const [proposal,setProposal]=useState(false);
   const [name,setName]=useState(''),[description,setDescription]=useState(''),[rules,setRules]=useState('');
-  return <>
+  return <CoversContext.Provider value={covers}>
     <View style={{gap:10}}><Copy small style={s.eyebrow}>{copyText("YOUR NEXT GOOD GAME")}</Copy><Title>{t('ui.games.title','Let’s play.')}</Title><Copy muted>{copyText('Play against computers, pass the device, or invite friends. All matches save to your account across web, iPhone, and Android.')}</Copy></View>
     {!p.account && <Card><Title small>{t('ui.auth.welcome','Make yourself at home')}</Title><Copy muted>{t('ui.portal.login_note','Log in or continue as a guest to create and join matches.')}</Copy><Row><Button onPress={openAccount}>{t('ui.auth.log_in','Log in / continue as guest')}</Button><Copy small muted>{copyText('Your account keeps every match saved in the cloud.')}</Copy></Row></Card>}
     {Platform.OS === 'web' && <a href="/privacy" style={{color:colors.blue,alignSelf:'flex-start'}}>{copyText('Privacy')}</a>}
     <GameSearch/>
-    {p.account&&<GameCarouselRow viewport={viewport} kind="recentGames" title={t('ui.games.recent','Recently played')}/>}
-    {p.gameCategories.length ? p.gameCategories.map(row =>
-      <GameCarouselRow viewport={viewport} key={row.id} kind={categoryKey(row.id)} title={t(`ui.games.category.${row.id}`,row.title)}/>)
-      : <GameCarouselRow viewport={viewport} kind="popularGames" title={t('ui.games.popular','Popular games')}/>}
+    {p.account&&<GameCarouselRow viewport={viewport} rowIndex={0} kind="recentGames" title={t('ui.games.recent','Recently played')}/>}
+    {p.gameCategories.length ? p.gameCategories.map((row,index) =>
+      <GameCarouselRow viewport={viewport} key={row.id} rowIndex={index+(p.account?1:0)} kind={categoryKey(row.id)} title={t(`ui.games.category.${row.id}`,row.title)}/>)
+      : <GameCarouselRow viewport={viewport} rowIndex={p.account?1:0} kind="popularGames" title={t('ui.games.popular','Popular games')}/>}
     <Card><Title small>{t('ui.proposal.title','Missing a game? Propose it')}</Title><Copy muted>{t('ui.proposal.explainer','Tell us which game you would like to play here. Our AI agents will review your proposal and create the game within 24 hours.')}</Copy><Row><Button secondary onPress={()=>setProposal(true)}>{t('ui.proposal.submit','Propose a game')}</Button></Row></Card>
     <Dialog visible={proposal} title={t('ui.proposal.title','Propose a game')} onClose={()=>setProposal(false)}>
       <Field label={t('ui.proposal.name_label','Game name')} value={name} onChangeText={setName} maxLength={120}/><Field label={t('ui.proposal.description_label','Why this game?')} multiline value={description} onChangeText={setDescription} maxLength={2000}/><Field label={t('ui.proposal.rules_label','Link to the rules (optional)')} value={rules} onChangeText={setRules} autoCapitalize="none" keyboardType="url"/>
       <Button disabled={!name.trim()} onPress={()=>run(async()=>{await p.actions.request('POST','/game-proposals',{game_name:name.trim(),description:description.trim(),rules_url:rules.trim(),proposer_name:p.account?.display_name||''});setProposal(false);setName('');})}>{t('ui.proposal.submit','Submit proposal')}</Button>
     </Dialog>
-  </>;
+  </CoversContext.Provider>;
 }
 
 type PlayMode = 'computer' | 'online' | 'pass' | 'random';

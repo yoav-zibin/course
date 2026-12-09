@@ -2075,6 +2075,7 @@ export class PortalStore {
     recordInviteShare:(id:string,channel:InviteShareChannel)=>this.request('POST',`/matches/${encodeURIComponent(id)}/share`,{channel}).catch(()=>{}),
     searchGames: (query: string) => this.perform(async () => { this.patch({ query, games: [], cursors: { ...this.state.cursors, games: null } }); await this.list('games'); }),
     suggestGames: (query: string) => this.suggestGames(query),
+    prefetchGamesCarousel: (kind: GameCarousel) => this.refreshCarousel(kind),
     observeGamesCarousel: (kind: GameCarousel) => {
       this.visibleCarousels.add(kind);
       void this.refreshCarousel(kind).catch(()=>{});

@@ -20,6 +20,10 @@ export class CatalogViewport {
     this.update(this.top, height);
   }
 
+  intersectsCover(y: number, screenHeight: number) {
+    return y + 132 > this.top && y < this.top + (this.height || screenHeight);
+  }
+
   includes(y: number, height: number) {
     return this.height > 0 && y + height > this.top - CAROUSEL_LOOKAHEAD &&
       y < this.top + this.height + CAROUSEL_LOOKAHEAD;
