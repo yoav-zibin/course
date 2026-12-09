@@ -354,6 +354,8 @@ class QueryStore:
                 with self._time_firestore():
                     uow["reads"][ref.path] = ref.get(transaction=uow["tx"]).to_dict()
             return uow["reads"][ref.path]
+        if getattr(self.client, "ram_first", False):
+            return self._read_doc(ref)
         return self._cache.get_or_fetch(("doc", ref.path), lambda: self._read_doc(ref))
 
     def _read_doc(self, ref):
@@ -422,7 +424,8 @@ class QueryStore:
             self._game_catalog_cache.update_if_present("catalog", remove)
 
     def _cache_committed(self, path, data):
-        self._cache.put(("doc", path), data)
+        if not getattr(self.client, "ram_first", False):
+            self._cache.put(("doc", path), data)
         kind = self._kind_for_path(path)
         # Ordinary publications/edits may appear in the shared public catalog
         # on its next background refresh. Clearing it for every game write
@@ -1216,16 +1219,7 @@ class QueryStore:
         if uow is None:
             # Moves are immutable once written, so the read cache serves them
             # in one batch; only cache misses reach Firestore (one get_all).
-            by_path = {r.path: r for r in refs}
-            values = self._cache.get_or_fetch_many(
-                [("doc", r.path) for r in refs],
-                lambda keys: {
-                    ("doc", snap.reference.path): snap.to_dict()
-                    for snap in self.client.get_all(
-                        [by_path[path] for _, path in keys]
-                    )
-                },
-            )
+            values = self._prefetch_refs(refs)
             result = []
             for move_ref in refs:
                 data = values[("doc", move_ref.path)]
@@ -1698,6 +1692,8 @@ class QueryStore:
                         found[("doc", snapshot.reference.path)] = snapshot.to_dict()
             return {key: found.get(key) for key in keys}
 
+        if getattr(self.client, "ram_first", False):
+            return fetch(list(refs_by_key))
         return self._cache.get_or_fetch_many(refs_by_key, fetch)
 
     def get_game_version_without_code(self, game_id, version):

@@ -133,7 +133,7 @@ def reload(old_pid):
         moved = routed = draining = activated = False
         try:
             Path(f"/run/buildplay-handoff/drained-{old_pid}").unlink(missing_ok=True)
-            parent.settimeout(180)
+            parent.settimeout(900)  # The active server keeps serving during full game/code warm-up.
             if parent.recv(1) != b"R":
                 raise RuntimeError("Standby exited before it was ready")
             # The new port already has a listen backlog. Switch Caddy before

@@ -158,6 +158,20 @@ assets and the docs pages are excluded. Fields:
   response, outside any request.
 
 
+### Firestore ownership and warm-up
+
+The serving process owns one RAM-first Firestore adapter. Accepted updates are
+visible immediately. The background writer combines queued transactions up to
+its batch limits and sends the latest mutation per document in each batch.
+An already dispatched commit can be followed by a newer commit. A process crash
+can lose accepted writes awaiting persistence.
+
+Before serving, the adapter loads current games, historical versions, their
+code chunks, popularity and translation bundles. It retains these documents
+and serves game metadata queries locally. A standby warms while the previous
+server serves traffic, then reconciles document paths changed during staging
+after the old writer drains. The health check probes the persisted schema.
+
 ### Counting Firestore operations
 
 The SDK queues a structured `firestore_read` or `firestore_write` event when it

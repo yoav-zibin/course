@@ -323,3 +323,45 @@ def test_prepared_start_can_serve_while_first_invite_write_joins_its_index(monke
     finally:
         release.set()
         cache.close()
+
+
+def test_queued_entity_replacements_flush_only_the_latest_value(ram_store):
+    store, cache, remote = ram_store
+    gate = store.ref("meta", "gate")
+    gate.set({"gate": True})
+    assert remote.entered_commit.wait(5)
+    target = store.ref("matches", "queued")
+    target.set({"turn": 1})
+    target.delete()
+    target.set({"turn": 3})
+    assert target.get().to_dict() == {"turn": 3}
+    before = remote.writes
+    remote.allow_commit.set()
+    cache.flush()
+    assert remote.writes - before == 2  # Gate and final match.
+    assert remote.docs[target.path] == {"turn": 3}
+
+
+def test_standby_warms_game_headers_and_code_then_reconciles_live_edits():
+    remote = PausedFirestore()
+    headers = ["writeback_games/current", "writeback_game_versions/older"]
+    for path in headers:
+        remote.docs[path] = {"body_chunks": 1, "rules": "rules", "cover": "svg"}
+        remote.docs[path + "/body/000000"] = {"text": "code"}
+    cache = WriteBackFirestore(remote, max_cache_bytes=0)
+    try:
+        cache.warm_namespace("writeback", "retired/run/matches")
+        changed = headers[0] + "/body/000000"
+        remote.docs[changed] = {"text": "updated"}
+        cache.reconcile_indexes([changed])
+        reads, queries = remote.reads, remote.queries
+        for path in headers:
+            collection, name = path.split("/")
+            header = cache.collection(collection).document(name)
+            assert header.get().to_dict()["cover"] == "svg"
+            assert list(cache.collection(collection).stream())[0].to_dict()["rules"] == "rules"
+            body = header.collection("body").document("000000")
+            assert list(cache.get_all([body]))[0].to_dict() == remote.docs[body.path]
+        assert (remote.reads, remote.queries) == (reads, queries)
+    finally:
+        cache.close()

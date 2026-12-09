@@ -89,8 +89,11 @@ def log_firestore_attempt(method, request=None, *, document_name=None):
 
 class _Interceptor(grpc.UnaryUnaryClientInterceptor, grpc.UnaryStreamClientInterceptor,
                    grpc.StreamStreamClientInterceptor):
+    def __init__(self, record):
+        self.record = record
+
     def intercept_unary_unary(self, continuation, details, request):
-        log_firestore_attempt(details.method, request)
+        self.record(details.method, request)
         return continuation(details, request)
 
     intercept_unary_stream = intercept_unary_unary
@@ -98,7 +101,7 @@ class _Interceptor(grpc.UnaryUnaryClientInterceptor, grpc.UnaryStreamClientInter
     def intercept_stream_stream(self, continuation, details, requests):
         def logged_requests():
             for request in requests:
-                log_firestore_attempt(details.method, request)
+                self.record(details.method, request)
                 yield request
 
         return continuation(details, logged_requests())
@@ -106,11 +109,24 @@ class _Interceptor(grpc.UnaryUnaryClientInterceptor, grpc.UnaryStreamClientInter
 
 class _Transport(FirestoreGrpcTransport):
     def __init__(self, *, channel, **kwargs):
-        super().__init__(channel=grpc.intercept_channel(channel, _Interceptor()), **kwargs)
+        super().__init__(channel=grpc.intercept_channel(channel, _Interceptor(self.record)), **kwargs)
 
 
 class LoggedFirestoreClient(firestore.Client):
+    operation_logger = staticmethod(log_firestore_attempt)
+
     @property
     def _firestore_api(self):
         # Keep the SDK's emulator, credentials, channel options and lazy initialization.
-        return self._firestore_api_helper(_Transport, firestore_service.FirestoreClient, firestore_service)
+        if self._firestore_api_internal is None:
+            class Transport(_Transport):
+                record = staticmethod(lambda method, request: self.operation_logger(method, request))
+
+            self._firestore_api_helper(Transport, firestore_service.FirestoreClient, firestore_service)
+        return self._firestore_api_internal
+
+
+def drain_firestore_logs():
+    """Flush queued events before the slot worker uses os._exit."""
+    _listener.stop()
+    atexit.unregister(_listener.stop)
