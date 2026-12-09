@@ -27,6 +27,7 @@ test('Android retries a 504 once for affected public reads',async()=>{
   for(const path of [
     '/auth/config','/i18n/bundle/en','/games/00000000-0000-0000-0000-000000000001/versions/3/cover',
     '/storage/capabilities','/games','/games?q=chess','/games/popular?limit=8',
+    '/v2/games/carousels','/v2/games/carousels/paper-and-pencil','/v2/games/carousels/trick-taking?cursor=next',
   ]){
     let attempts=0;
     const fetcher=observeHttpResponses(async()=>new Response(null,{status:++attempts===1?504:200}),true);
@@ -53,5 +54,6 @@ test('Android keeps the error after a second 504 and leaves other requests alone
   const abort=new AbortController();
   abort.abort();
   await fetcher(config,{signal:abort.signal});
-  assert.equal(attempts,9);
+  await fetcher('https://buildplay.fun/v2/games/carousels/trick-taking/extra');
+  assert.equal(attempts,10);
 });
