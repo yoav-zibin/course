@@ -197,6 +197,7 @@ class WriteBackFirestore:
     def reconcile_indexes(self, paths):
         """Repair changed membership/counters after the previous writer's flush."""
         def reconcile():
+            self._portal_queries.clear()
             refs = []
             for path in paths:
                 collection, name = path.rsplit("/", 1)
@@ -566,6 +567,10 @@ class WriteBackFirestore:
     def flush(self):
         self._run(self._drain)
 
+    def persisted_schema(self, namespace):
+        """The health probe deliberately checks connectivity to the backing store."""
+        return self.native.collection(namespace + "_meta").document("schema").get(**self._rpc)
+
     def write_back_health(self):
         def check():
             self._reap()
@@ -819,8 +824,6 @@ class _Collection(_Query):
     def document(self, name):
         return _Document(self.cache, self.native.document(name))
 
-    def persisted(self):
-        return self.native
 
 
 class _Transaction:

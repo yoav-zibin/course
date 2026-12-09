@@ -317,6 +317,8 @@ def main() -> None:
                         ram_client.warm_namespace(db.namespace, store._retired_matches_path())
                     else:
                         ram_client.reconcile_indexes(changes)
+                    if changes is None or changes:
+                        store.clear_query_results()
                     ram_client.activate_writes()
                     ram_client.track_handoffs()
                     store.client = ram_client

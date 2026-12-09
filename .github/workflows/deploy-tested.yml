@@ -14,7 +14,6 @@ on:
         options:
           - keep
           - ram-first
-          - synchronous
 
 concurrency:
   group: workflow-deploy-tested
@@ -99,7 +98,7 @@ jobs:
           FIRESTORE_WRITE_MODE: ${{ inputs.firestore_write_mode }}
         run: |
           set -Eeuo pipefail
-          case "$FIRESTORE_WRITE_MODE" in keep|ram-first|synchronous) ;; *) exit 1 ;; esac
+          case "$FIRESTORE_WRITE_MODE" in keep|ram-first) ;; *) exit 1 ;; esac
           umask 077
           install -m 700 -d ~/.ssh
           key="$RUNNER_TEMP/deploy-tested-key"
@@ -113,7 +112,7 @@ jobs:
             "sudo bash -s -- '$TESTED_SHA' '$ARCHIVE_SHA' '$CI_RUN_ID' '$staging' '$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT' '$FIRESTORE_WRITE_MODE'" <<'REMOTE'
           set -Eeuo pipefail
           sha=$1; archive_sha=$2; ci_run=$3; staging=$4; deployment=$5; write_mode=$6
-          case "$write_mode" in keep|ram-first|synchronous) ;; *) exit 1 ;; esac
+          case "$write_mode" in keep|ram-first) ;; *) exit 1 ;; esac
           mode_marker=/opt/game-platform/ram-write-back.enabled
           previous_ram_first=false
           if [ -f "$mode_marker" ]; then previous_ram_first=true; fi
@@ -203,7 +202,6 @@ jobs:
           git -c core.hooksPath=/dev/null checkout --quiet --detach "$sha"
           case "$write_mode" in
             ram-first) install -m 644 /dev/null "$mode_marker" ;;
-            synchronous) rm -f "$mode_marker" ;;
           esac
           ln -s "$release/app" "static/.app-tested-$deployment"
           mv -Tf "static/.app-tested-$deployment" static/app

@@ -408,6 +408,9 @@ class QueryStore:
         self._public_game_payloads.clear()
         self._invalidate_game_catalog()
 
+    def clear_query_results(self):
+        self._cache.clear()
+
     def _invalidate_game_catalog(self):
         with self._game_catalog_lock:
             self._game_catalog_cache.clear()
@@ -1576,13 +1579,13 @@ class QueryStore:
     def health(self):
         """Check the live schema and whether accepted RAM writes are draining."""
         try:
-            collection = self.collection("meta")
             if getattr(self.client, "ram_first", False):
                 error = self.client.write_back_health()
                 if error:
                     return error
-                collection = collection.persisted()
-            marker = collection.document("schema").get(timeout=5)
+                marker = self.client.persisted_schema(self.namespace)
+            else:
+                marker = self.collection("meta").document("schema").get(timeout=5)
             return (
                 None
                 if marker.exists and marker.to_dict().get("version") == SCHEMA
