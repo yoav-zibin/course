@@ -1,4 +1,4 @@
-"""A partial Actions rerun can carry forward a successful TestFlight upload."""
+"""A partial Actions rerun can carry forward a successful mobile delivery job."""
 import importlib.util
 from pathlib import Path
 import sys
@@ -8,7 +8,7 @@ import pytest
 
 
 @pytest.mark.parametrize("upload_hour, expected", [(10, "426.1"), (11, "426.2"), (12, "426.3")])
-def test_version_uses_attempt_that_executed_upload(monkeypatch, upload_hour, expected):
+def test_versions_use_attempt_that_executed_job(monkeypatch, upload_hour, expected):
     path = Path(__file__).resolve().parents[1] / "scripts/check-ci-health.py"
     spec = importlib.util.spec_from_file_location("ci_health", path)
     monitor = importlib.util.module_from_spec(spec)
@@ -25,8 +25,11 @@ def test_version_uses_attempt_that_executed_upload(monkeypatch, upload_hour, exp
         }
         for n in (1, 2, 3)
     }
-    jobs = [{"name": "BuildPlay iOS (TestFlight upload)", "conclusion": "success",
-             "run_attempt": 3, "started_at": timestamp(upload_hour)}]
+    jobs = [{"name": name, "conclusion": "success",
+             "run_attempt": 3, "started_at": timestamp(upload_hour)}
+            for name in ("BuildPlay iOS (TestFlight upload)", "BuildPlay Android (Play AAB)")]
     responses = {**attempts, "actions/runs/42/jobs": {"jobs": jobs}}
     monkeypatch.setattr(monitor, "github", lambda path, **query: responses[path])
-    assert monitor.testflight_version(attempts["actions/runs/42/attempts/3"]) == expected
+    run = attempts["actions/runs/42/attempts/3"]
+    assert monitor.testflight_version(run) == expected
+    assert monitor.play_version_code(run) == 42600 + upload_hour - 9

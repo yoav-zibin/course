@@ -15,12 +15,12 @@ from game_platform.store import Store
 
 def _open_store(config) -> Store:
     if config.firestore.enabled:
-        from google.cloud import firestore
+        from game_platform.firestore_logging import LoggedFirestoreClient
 
         from game_platform.query_store import QueryStore
 
         return QueryStore(
-            firestore.Client(
+            LoggedFirestoreClient(
                 project=config.firestore.project_id or None,
                 database=config.firestore.database,
             ),

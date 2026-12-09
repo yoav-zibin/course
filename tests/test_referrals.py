@@ -61,5 +61,6 @@ def test_match_and_invite_urls_credit_the_same_owner(api: Api) -> None:
     tree = {row["id"]: row for row in api.ok("GET", "/admin/invites")["users"]}
     assert tree[via_invite["id"]]["invited_by_user_id"] == alice
     assert tree[via_match["id"]]["invited_by_user_id"] == alice
+    assert tree[via_invite["id"]]["invite_source"] == tree[via_match["id"]]["invite_source"] == 1
     assert {user["id"] for user in api.ok("GET", "/users/me/referrals", as_user=alice)["referred_users"]} == {
         via_invite["id"], via_match["id"]}

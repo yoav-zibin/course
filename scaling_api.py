@@ -337,7 +337,15 @@ def install(app, *, debug_tools):
             from game_platform.scaling_referrals import report
 
             try:
-                _, job, _ = report(store_of(platform))
+                store = store_of(platform)
+                if getattr(store.client, "ram_first", False):
+                    snapshot = platform.current_referral_snapshot()
+                    return {
+                        "summary": snapshot["summary"],
+                        "generated_at": snapshot["generated_at"],
+                        "consistency": "recent live snapshot",
+                    }
+                _, job, _ = report(store)
                 return {
                     "summary": job["summary"],
                     "generated_at": job["generated_at"],
@@ -358,11 +366,17 @@ def install(app, *, debug_tools):
             limit: int = Query(50, ge=1, le=100),
             cursor: str | None = None,
         ):
-            from game_platform.scaling_referrals import users
+            from game_platform.scaling_referrals import live_users, users
 
             try:
+                store = store_of(platform)
+                if getattr(store.client, "ram_first", False):
+                    return live_users(
+                        platform.current_referral_snapshot(), namespace=store.namespace,
+                        parent_id=parent_id, q=q, limit=limit, cursor=cursor,
+                    )
                 return users(
-                    store_of(platform),
+                    store,
                     parent_id=parent_id,
                     q=q,
                     limit=limit,

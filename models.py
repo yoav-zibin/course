@@ -132,6 +132,7 @@ class User:
     invited_via_invite_token: str | None = None
     # The shared match which first recruited this account. Survives release/reuse
     # of the lobby's short invite code and records attribution for existing users.
+    invite_source: int | None = None
     invited_via_match_id: str | None = None
     # Games the user saved to their library, most recently saved last. Defaults to
     # empty so older data files load.

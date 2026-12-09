@@ -8,7 +8,7 @@ import {deleteMatchesBulk, type BulkTarget} from '../ui/match-bulk-delete';
 import type {InviteShareChannel} from './invite-sharing';
 import {withoutPersonalReferral} from './account-data';
 import { useSyncExternalStore } from 'react';
-import { PortalApi, ApiError,InactiveSignInError } from './api';
+import { PortalApi, ApiError, ApiTimeoutError, InactiveSignInError } from './api';
 import {recordDiagnosticEvent,recordDiagnosticLog,setDiagnosticScope} from './diagnostics';
 import { AccountRepository, emptyAccountData, equal, requestId } from './repository';
 import {protectedResponsePaths, matchRetentionPriority} from './cache-policy';
@@ -19,7 +19,7 @@ import {reportCacheFailure} from '../platform/cache-diagnostics';
 import { syncAccount } from './sync';
 import {RetryableSyncCompatibilityError} from './sync-compatibility';
 import {hiddenMatchIds, hydrateSinglePlayer, localRevision, needsCloudSave, REMOVED_SAVED_MATCH, removedSavedMatch, savedMatchBranch, singlePlayerKind} from './single-player';
-import {handsTurnToOpponent, pendingNotifications} from './notifications';
+import {chatReceipt,handsTurnToOpponent, pendingNotifications} from './notifications';
 import {cachedMatchIds, cachedMatchId, reconcileMatchCache, removeCachedMatches} from './match-cache';
 import * as storage from '../platform/storage';
 import { loadAccounts, saveAccounts, loadCurrentAccount, saveCurrentAccount } from '../platform/credentials';
@@ -124,7 +124,7 @@ export class PortalStore {
   private categoryCarousels = false;
   private carouselCapabilitiesKnown = false;
   private categoryRefresh: {generation: number; after: number} | undefined;
-  private carouselRequests = new Map<string, {more: boolean; load: Promise<void>}>();
+  private carouselRequests = new Map<string, {cursor: string | null; load: Promise<void>}>();
   private visibleCarousels = new Set<GameCarousel>();
   private carouselRefresh = new Map<GameCarousel, {generation: number; after: number}>();
   private expandedCarouselGeneration: Partial<Record<GameCarousel, number>> = {};
@@ -137,6 +137,7 @@ export class PortalStore {
   private offlineDownloadAfter = 0;
   private syncPromise: Promise<void> | null = null;
   private notificationPromise: Promise<void> | null = null;
+  private deliveredChatNotifications=new Set<string>();
   private dismissedNotificationIds = new Set<string>();
   private dailyLoginPromise: {key:string; promise:Promise<void>} | null = null;
   private dailyLoginDays = new Map<string,string>();
@@ -304,18 +305,30 @@ export class PortalStore {
     const fields = {deletion_requested_at: own.deletion_requested_at ?? null, deletion_scheduled_at: own.deletion_scheduled_at ?? null, deletion_started_at: own.deletion_started_at ?? null};
     return Array.isArray(value) ? value.map(item => ids.has(item?.id) ? {...item,...fields} : item) : ids.has(value?.id) ? {...value,...fields} : value;
   }
-  private async read(path: string, allowCached = true,linkOpen?:boolean, save = true): Promise<any> {
+  private async read(path: string, allowCached = true,linkOpen?:boolean, save = true, retryTimeout?:()=>boolean): Promise<any> {
     const guard = this.capture(), ownProfile = !!this.state.account && path === `/users/${encodeURIComponent(this.state.account.id)}`, revision = this.profileRevision;
     const matchPath = /^\/matches\/([^/]+)$/.exec(path);
     const matchId = matchPath && decodeURIComponent(matchPath[1]);
     const unknown = matchId ? this.unknownOnlineMoves.get(matchId) : undefined;
     if (this.localOnly) { if (allowCached && Object.hasOwn(this.data.responses, path)) return this.cached(path); throw new TypeError('This device launch is offline.'); }
-    try { if (!isOnline() || Date.now() < this.retryAfter) throw new TypeError('Offline'); const result = await this.api.request('GET', path, undefined, this.state.account,undefined,linkOpen); guard(); if (ownProfile && revision !== this.profileRevision && this.state.profile) return this.state.profile; this.retryAfter = 0; this.patch({ network: isOnline() }); if (!save) return result;
+    try {
+      if (!isOnline() || Date.now() < this.retryAfter) throw new TypeError('Offline');
+      let result;
+      try {
+        result=await this.api.request('GET',path,undefined,this.state.account,undefined,linkOpen,retryTimeout?8000:undefined);
+      } catch(error) {
+        guard();
+        // Only replay opts in. A timed-out read can be retried within the
+        // regular 20-second budget without sending a stale request after a seek.
+        if(!(error instanceof ApiTimeoutError)||!retryTimeout?.()||!isOnline())throw error;
+        result=await this.api.request('GET',path,undefined,this.state.account,undefined,linkOpen,12000);
+      }
+      guard(); if (ownProfile && revision !== this.profileRevision && this.state.profile) return this.state.profile; this.retryAfter = 0; this.patch({ network: isOnline() }); if (!save) return result;
       // An unchanged board may have been read before the move reached the server.
       if (matchId && unknown && this.unknownOnlineMoves.get(matchId) === unknown && result?.id === matchId &&
         (result.move_count > unknown.moveCount || result.status === 'over')) this.unknownOnlineMoves.delete(matchId);
       let saved = await this.cache(path, this.preserveOwnDeletion(path,result,revision)); guard(); const latest=this.preserveOwnDeletion(path,saved,revision); if(!equal(saved,latest)){saved=await this.cache(path,latest);guard();} return ownProfile && revision !== this.profileRevision && this.state.profile ? this.state.profile : saved; }
-    catch (error) { guard(); if (error instanceof ApiError && error.status < 500) throw error; if (Date.now() >= this.retryAfter) this.retryAfter = Date.now() + 10000; this.patch({ network: false }); if (allowCached && Object.hasOwn(this.data.responses, path)) return this.cached(path); throw error; }
+    catch (error) { guard(); if ((retryTimeout&&!retryTimeout())||(error instanceof ApiError&&error.status<500)) throw error; if (Date.now() >= this.retryAfter) this.retryAfter = Date.now() + 10000; this.patch({ network: false }); if (allowCached && Object.hasOwn(this.data.responses, path)) return this.cached(path); throw error; }
   }
   private async list(kind: ListKind, more = false): Promise<void> {
     const guard = this.capture(); const search = this.state.query; const query = new URLSearchParams(); query.set('limit', '50');
@@ -374,14 +387,18 @@ export class PortalStore {
   private loadCarousel(kind: GameCarousel, more = false): Promise<void> {
     if (more && (!this.state.cursors[kind] || !this.state.network)) return Promise.resolve();
     const key = `${this.generation}:${kind}`;
+    const cursor = more ? this.state.cursors[kind] ?? null : null;
     const pending = this.carouselRequests.get(key);
     if (pending) {
-      if (!more || pending.more) return pending.load;
+      if (!more || pending.cursor === cursor) return pending.load;
       const guard = this.capture();
-      return pending.load.then(() => {guard(); return this.loadCarousel(kind, true);});
+      return pending.load.then(() => {
+        guard();
+        if (this.state.cursors[kind] === cursor) return this.loadCarousel(kind, true);
+      });
     }
     const load = this.readCarousel(kind, more).finally(() => this.carouselRequests.delete(key));
-    this.carouselRequests.set(key, {more, load});
+    this.carouselRequests.set(key, {cursor, load});
     return load;
   }
 
@@ -832,6 +849,17 @@ export class PortalStore {
       if (!more) await this.refreshProfile().catch(() => {}); guard();
       if (!Array.isArray(result.items)) return;
       const pendingItems = pendingNotifications(result.items, this.state.baseUrl);
+      const delivered=pendingItems.filter(item=>!this.deliveredChatNotifications.has(item.id)).flatMap(item=>{
+        const message=chatReceipt(item.url,this.state.baseUrl);
+        return message?[{message,notification:item.id}]:[];
+      });
+      if(delivered.length){
+        try{
+          await this.request('POST','/messenger/acknowledge',{state:'delivered',messages:delivered.map(row=>row.message)});
+          guard();
+          this.deliveredChatNotifications=new Set([...this.deliveredChatNotifications,...delivered.map(row=>row.notification)].slice(-200));
+        }catch{guard();}
+      }
       const incoming = pendingItems.filter(item => !this.dismissedNotificationIds.has(item.id));
       const notifications = pendingNotifications(more ? [...this.state.notifications, ...incoming] : incoming, this.state.baseUrl).filter(item => !this.dismissedNotificationIds.has(item.id));
       const complete = !more && !result.next_cursor;
@@ -1085,7 +1113,7 @@ export class PortalStore {
       if (token === this.selection) this.patch({ selectedGameLoading: false });
     }
   }
-  private async rememberAttribution(url:string){const target=playerLink(url,this.state.baseUrl);this.requestedLink=target&&(target.kind==='match'||target.kind==='invite')?{kind:target.kind,id:target.id}:null;await rememberUrlAttribution(url,this.state.baseUrl,this.state.accounts);}
+  private async rememberAttribution(url:string){const target=playerLink(url,this.state.baseUrl);this.requestedLink=target&&(target.kind==='match'||target.kind==='invite')?{kind:target.kind,id:target.id}:null;if(target?.kind!=='user'||!this.state.account)await rememberUrlAttribution(url,this.state.baseUrl,this.state.accounts);}
   async openInvite(token: string) {
     this.requestedLink={kind:'invite',id:token};
     const guard = this.capture(), selection = ++this.selection;
@@ -1213,7 +1241,7 @@ export class PortalStore {
     intentGuard?.();
     const account = this.state.accounts.find(a => a.id === id); if (!account) throw new Error('Account not found on this device');
     const gameLink=!this.state.account&&this.requestedLink?.kind==='game'?this.requestedLink:null;
-    const transition = ++this.generation; ++this.selection; this.refreshPromise = null; this.syncPromise = null; this.notificationPromise = null; this.dismissedNotificationIds.clear(); this.notificationPromptClaim = null; this.observations.clear();
+    const transition = ++this.generation; ++this.selection; this.refreshPromise = null; this.syncPromise = null; this.notificationPromise = null; this.dismissedNotificationIds.clear(); this.deliveredChatNotifications.clear(); this.notificationPromptClaim = null; this.observations.clear();
     const current=()=>{if(transition!==this.generation)throw new AccountScopeChangedError();intentGuard?.();};
     await this.writeSelection(id,current).catch(()=>{});current();
     const target=loginAttribution??await newAccountAttribution(this.state.accounts);current();
@@ -1254,7 +1282,7 @@ export class PortalStore {
   async logout(id = this.state.account?.id) {
     const accounts = this.state.accounts.filter(a => a.id !== id);
     if(id!==this.state.account?.id){const guard=this.capture();await saveAccounts(accounts,this.state.baseUrl);guard();this.patch({accounts});return;}
-    const transition = ++this.generation; ++this.selection; this.refreshPromise = null; this.syncPromise = null; this.notificationPromise = null; this.dismissedNotificationIds.clear(); this.notificationPromptClaim = null; this.observations.clear();
+    const transition = ++this.generation; ++this.selection; this.refreshPromise = null; this.syncPromise = null; this.notificationPromise = null; this.dismissedNotificationIds.clear(); this.deliveredChatNotifications.clear(); this.notificationPromptClaim = null; this.observations.clear();
     const guard=()=>{if(transition!==this.generation)throw new AccountScopeChangedError();};
     const warning=()=>{guard();this.patch({storageError:'Device storage could not be updated. This session was logged out; saved credentials may remain on this device.'});};
     await saveAccounts(accounts,this.state.baseUrl).catch(warning);guard();
@@ -1269,7 +1297,12 @@ export class PortalStore {
     return (typeof location!=='undefined'&&appLoginAttribution(location.href,this.state.baseUrl,this.state.accounts))||saved;
   }
   async guest(name: string,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.(); const attribution = await this.signupAttribution(); guard();intentGuard?.(); const result = await this.api.request('POST', '/users', { display_name: name.trim() || 'Player', locale: getLocale(), ...attribution }); guard();intentGuard?.(); await this.saveLogin(result,[],intentGuard); }
-  async requestCode(method: 'email' | 'phone', value: string, delivery = 'sms') { return this.api.request('POST', `/auth/${method}/start`, method === 'email' ? { email: value } : { phone_number: value, delivery_method: delivery }); }
+  async requestCode(method: 'email' | 'phone', value: string, delivery = 'sms') {
+    if(method==='email')return this.api.request('POST','/auth/email/start',{email:value});
+    const number=value.replace(/[\s().-]/g,'');
+    if(!/^\+[0-9]{7,15}$/.test(number))throw new Error(copyText('Enter your phone number with + and the country code.'));
+    return this.api.request('POST','/auth/phone/start',{phone_number:number,delivery_method:delivery});
+  }
   async verifyCode(method: 'email' | 'phone', verificationId: string, code: string, name?: string, link = false,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.();const account = this.state.account; const attribution = await this.signupAttribution(); guard();intentGuard?.(); const result = await this.api.request('POST', `/auth/${method}/verify`, { verification_id: verificationId, code, ...(name ? { display_name: name } : {}), ...attribution }, link ? account : null); guard();intentGuard?.(); await this.saveLogin(result,[],intentGuard); }
   async google(idToken: string, link = false,intentGuard?:()=>void) { const guard = this.capture();intentGuard?.(); const account = this.state.account; const attribution = await this.signupAttribution(); guard();intentGuard?.(); const result = await this.api.request('POST', '/auth/google', { id_token: idToken, ...attribution }, link ? account : null); guard();intentGuard?.(); await this.saveLogin(result,[],intentGuard); }
   async browserLogin(link = false,intentGuard?:()=>void,verifiedOnly=false) {
@@ -1979,7 +2012,18 @@ export class PortalStore {
     // Returning live keeps the last replay snapshot, even as new moves are saved.
     if (local) history = this.localHistory(local);
     else if (this.paginated) {
-      const result = await this.read(`/v2/matches/${encodeURIComponent(match.id)}/history?start=${Math.max(0, wanted - 1)}&limit=1`); history = { ...result, moves: result.items, offset: Math.max(0, wanted - 1), total: result.total };
+      const offset=Math.max(0,wanted-1);
+      const current=()=>token===this.selection&&replayToken===this.replaySelection;
+      try {
+        const result=await this.read(`/v2/matches/${encodeURIComponent(match.id)}/history?start=${offset}&limit=1`,
+          true,undefined,true,current);
+        history={...result,moves:result.items,offset,total:result.total};
+      } catch(error) {
+        guard();
+        if(!current())return;
+        if(error instanceof ApiTimeoutError)throw new ApiTimeoutError(copyText('Match history took too long to load. Try again.'));
+        throw error;
+      }
     } else if (!history) history = await this.loadHistory();
     guard(); if (token !== this.selection || replayToken !== this.replaySelection) return;
     if (wanted === 0 && match.move_count > 0 && history?.initial_turn_player_indices === null) wanted = 1;
@@ -2047,6 +2091,7 @@ export class PortalStore {
     recordInviteShare:(id:string,channel:InviteShareChannel)=>this.request('POST',`/matches/${encodeURIComponent(id)}/share`,{channel}).catch(()=>{}),
     searchGames: (query: string) => this.perform(async () => { this.patch({ query, games: [], cursors: { ...this.state.cursors, games: null } }); await this.list('games'); }),
     suggestGames: (query: string) => this.suggestGames(query),
+    prefetchGamesCarousel: (kind: GameCarousel) => this.refreshCarousel(kind),
     observeGamesCarousel: (kind: GameCarousel) => {
       this.visibleCarousels.add(kind);
       void this.refreshCarousel(kind).catch(()=>{});

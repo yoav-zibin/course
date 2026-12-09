@@ -1,3 +1,4 @@
+import {PresenceDot} from './Presence';
 import React,{useEffect,useRef,useState} from 'react';
 import {Animated,PanResponder,View,useWindowDimensions} from 'react-native';
 import {Video} from '../platform/call-media';
@@ -56,7 +57,7 @@ export function CallOverlay({call,hangup,play}:{call:Call;hangup:()=>void;play:(
         minHeight:84,backgroundColor:colors.raised,borderRadius:18,overflow:'hidden'}}>
         {call.video?<View style={{flex:1}}><Video stream={stream} local={id===me}/></View>:<View style={{flex:1,alignItems:'center',justifyContent:'center'}}><Title>{call.members[id]?.slice(0,1)}</Title>
           <View style={{position:'absolute',width:1,height:1,opacity:0}}><Video stream={stream} local={id===me}/></View></View>}
-        <Copy style={{paddingHorizontal:10,paddingVertical:4}}>{id===me?'You':call.members[id]}</Copy></View>)}
+        <Row><PresenceDot id={id}/><Copy style={{paddingHorizontal:10,paddingVertical:4}}>{id===me?'You':call.members[id]}</Copy></Row></View>)}
       </View></>}
 
     {compact&&entries.map(([id,stream],i)=><Tile key={id} stream={stream} local={id===me} label={id===me?'You':call.members[id]||'Participant'} index={i}/>)}

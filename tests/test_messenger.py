@@ -93,3 +93,122 @@ def test_group_picker_combines_selected_people_and_user_codes():
     for uid in (typed, selected):
         inbox = api.ok("GET", "/messenger/inbox", as_user=uid)
         assert {row["kind"] for row in inbox["items"]} == {"audio", "video"}
+
+
+def test_group_receipts_follow_first_recipient_and_only_sync_changes():
+    api = Api(store=query_store("group_receipts"))
+    sender, first, second, outsider = [api.new_user(n) for n in ("Sender", "First", "Second", "Other")]
+    room = api.ok("POST", "/messenger/rooms", as_user=sender, json={"members": [first, second], "title": "Friday"})
+    path = "/messenger/rooms/" + room["id"]
+    nonce = str(uuid.uuid4())
+    api.ok("POST", path, as_user=sender, json={"nonce": nonce, "text": "See you soon"})
+    message = {"room": room["id"], "sender": sender, "id": nonce}
+    cursor = api.ok("GET", path, as_user=sender)["latest"]
+    delta = path + f"?after={cursor}&status_after=0"
+    def ack(user, state):
+        api.ok("POST", "/messenger/acknowledge", as_user=user, json={"messages": [message], "state": state})
+    ack(sender, "read")
+    ack(outsider, "read")
+    assert api.ok("GET", delta, as_user=sender)["receipts"]["items"] == []
+    ack(first, "delivered")
+    notice = api.ok("GET", "/users/me/notifications", as_user=second)["items"][0]
+    assert notice["body"] == "See you soon" and "Friday" in notice["title"]
+    api.ok("POST", f"/users/me/notifications/{notice['id']}/read", as_user=second)
+    ack(first, "delivered")
+    changes = api.ok("GET", delta, as_user=sender)
+    assert changes["items"] == []
+    assert [r["status"] for r in changes["receipts"]["items"]] == ["delivered", "read"]
+    assert api.ok("GET", path, as_user=sender)["items"][0]["status"] == "read"
+
+
+def test_user_code_recruits_only_a_new_account():
+    api = Api(store=query_store("chat_recruitment"))
+    inviter = api.new_user("Host")
+    code = api.platform.get_user(inviter).user_code
+    guest = api.ok("POST", "/users", json={"display_name": "New", "invite_user_code": code})
+    recruited = api.platform.get_user(guest["id"])
+    assert (recruited.invited_by_user_id, recruited.invite_source, recruited.invited_via_match_id) == (inviter, 2, None)
+    existing, _ = api.platform.login_with_linked_account(kind="email", identifier="existing@example.test", display_name="Existing")
+    again, _ = api.platform.login_with_linked_account(kind="email", identifier="existing@example.test", display_name="Existing", invite_user_code=code)
+    assert existing.id == again.id and again.invited_by_user_id is None
+
+
+def test_presence_expires_without_a_foreground_heartbeat():
+    store = query_store("presence")
+    api = Api(store=store)
+    me, friend = [api.new_user(n) for n in ("Me", "Friend")]
+    def online(viewer, players):
+        return api.ok("POST", "/messenger/presence", as_user=viewer, json={"players": players})["online"]
+    assert online(me, [friend]) == [me]
+    online(friend, [])
+    assert friend in online(me, [friend])
+    store.raw_put(store.ref("messenger_discovery", "presence/" + friend), {"owner": friend, "seen": 0})
+    assert friend not in online(me, [friend])
+
+
+def test_chat_push_preview_and_browser_display_receipt():
+    from game_platform.tests.test_push import FakeNotifier, _subscribe_ok
+    notifier = FakeNotifier()
+    api = Api(store=query_store("chat_push"), push_notifier=notifier)
+    sender, recipient = [api.new_user(n) for n in ("Writer", "Reader")]
+    _subscribe_ok(api, recipient, "https://push.example.com/chat-reader")
+    room = api.ok("POST", "/messenger/rooms", as_user=sender, json={"members": [recipient]})
+    path = "/messenger/rooms/" + room["id"]
+    for kind in ("text", "audio", "video"):
+        nonce = str(uuid.uuid4())
+        api.ok("POST", path, as_user=sender, json={"kind": kind, "nonce": nonce, "text": "Hello from chat"})
+        push = notifier.messages[-1]
+        assert push.subscription.user_id == recipient and push.title == "Writer"
+        assert push.body == "Hello from chat" if kind == "text" else "Incoming " + kind + " call" in push.body
+        receipt = {"room": room["id"], "sender": sender, "id": nonce, "recipient": recipient}
+        api.ok("POST", "/messenger/push-delivered", json={**receipt, "proof": "x" * 43})
+        assert "status" not in api.ok("GET", path, as_user=sender)["items"][-1]
+        api.ok("POST", "/messenger/push-delivered", json={**receipt, "proof": push.delivery_proof})
+        assert api.ok("GET", path, as_user=sender)["items"][-1]["status"] == "delivered"
+    assert len({msg.tag for msg in notifier.messages}) == 3
+
+
+def test_list_previews_keep_private_unread_counts_and_mute_calls():
+    from game_platform.tests.test_push import FakeNotifier, _subscribe_ok
+    notifier = FakeNotifier()
+    api = Api(store=query_store("list_previews"), push_notifier=notifier)
+    sender, first, second, other = [api.new_user(n) for n in ("S", "A", "B", "Outside")]
+    room = api.ok("POST", "/messenger/rooms", as_user=sender, json={"members": [first, second]})["id"]
+    path = "/messenger/rooms/" + room
+    for uid in (first, second):
+        _subscribe_ok(api, uid, "https://push.example.com/" + uid)
+    def snapshot(uid):
+        return api.ok("GET", "/messenger/inbox?summary_after=-1", as_user=uid)
+    def send(kind):
+        msg = {"id": str(uuid.uuid4()), "room": room, "sender": sender}
+        payload = {"nonce": msg["id"], "kind": kind, "text": "Hello"}
+        for _ in range(2):
+            api.ok("POST", path, as_user=sender, json=payload)
+        return msg
+    def read(uid, msg):
+        api.ok("POST", "/messenger/acknowledge", as_user=uid, json={"state": "read", "messages": [msg]})
+    def summary(uid):
+        return snapshot(uid)["summaries"]["rooms"][room]
+    first_message = send("text")
+    assert api.request("PUT", path + "/mute?muted=true", as_user=other).status_code == 404
+    api.ok("PUT", path + "/mute?muted=true", as_user=first)
+    second_message = send("video")
+    saved = snapshot(sender)
+    assert len(notifier.messages) == 3 and notifier.messages[-1].subscription.user_id == second
+    assert summary(first)["muted"] and summary(first)["unread"] == summary(second)["unread"] == 2
+    assert summary(sender)["unread"] == 0
+    read(second, second_message)
+    read(second, second_message)
+    assert summary(second)["unread"] == 1 and summary(first)["unread"] == 2
+    # The sender receives new checks without downloading a message or moving the room.
+    query = f"?after={saved['latest']}&summary_after={saved['summaries']['cursor']}"
+    delta = api.ok("GET", "/messenger/inbox" + query, as_user=sender)
+    assert delta["items"] == []
+    assert delta["summaries"]["rooms"][room]["status"] == "read"
+    read(first, second_message)
+    read(first, first_message)
+    assert summary(first)["unread"] == 0
+    api.ok("PUT", path + "/mute?muted=false", as_user=first)
+    send("audio")
+    assert len(notifier.messages) == 5
+    assert [i["kind"] for i in api.ok("GET", path, as_user=first)["items"]] == ["text", "video", "audio"]

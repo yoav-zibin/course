@@ -2,7 +2,7 @@
 
 One executor owns cache and transaction state. A separate worker persists
 accepted batches in order. Pending writes are visible to reads and queries and
-are pinned until they flush. This opt-in adapter intentionally loses pending
+are pinned until they flush. This adapter intentionally loses pending
 writes on a crash and requires all writers for its namespace to use the same
 adapter.
 """
@@ -26,7 +26,8 @@ from google.api_core.retry import Retry, if_exception_type
 from google.cloud import firestore
 from google.cloud.firestore_v1.field_path import get_nested_value
 
-from game_platform.observability import timed_external
+from game_platform.firestore_logging import log_firestore_attempt
+from game_platform.observability import REQUEST_ID, timed_external
 from game_platform.read_cache import estimate_size
 
 logger = logging.getLogger(__name__)
@@ -39,6 +40,7 @@ class _Pending:
     size: int
     flushed: Future
     queued_at: float
+    request_id: str | None
 
 
 class WriteBackFirestore:
@@ -46,9 +48,11 @@ class WriteBackFirestore:
 
     ram_first = True
 
-    def __init__(self, client, *, max_cache_bytes=64 * 1024 * 1024,
+    def __init__(self, client, *, max_cache_bytes=None,
                  max_pending_bytes=64 * 1024 * 1024, flush_timeout=10, background_indexes=False):
         self.native = client
+        if isinstance(client, firestore.Client) and hasattr(client, "operation_logger"):
+            client.operation_logger = self.log_operation
         self._rpc = {"timeout": 5, "retry": None} if isinstance(client, firestore.Client) else {}
         # Query.stream() consults the retry predicate if the response stream
         # fails, even when the caller passed None to disable SDK retries.
@@ -76,10 +80,15 @@ class WriteBackFirestore:
         self._transactions = threading.local()
         self._flush_timeout = flush_timeout
         self._owner = ThreadPoolExecutor(max_workers=1, thread_name_prefix="firestore-cache")
+        self._batch_lock = threading.Lock()
+        self._open_batch = None
+        self._game_collections = set()
         self._flush_queue = queue.SimpleQueue()
         self._stopping = threading.Event()
         self._writer = threading.Thread(target=self._write, name="firestore-write-back", daemon=True)
         self._writer.start()
+
+    log_operation = staticmethod(log_firestore_attempt)
 
     def _run(self, operation, *args):
         return self._owner.submit(copy_context().run, operation, *args).result()
@@ -118,6 +127,41 @@ class WriteBackFirestore:
             for row in self.native.collection(counters).stream(**self._stream_rpc)
         }
 
+        self._warm_games(namespace)
+
+    def _warm_games(self, namespace):
+        """Keep every current and historical game header and its code chunks resident."""
+        self._game_collections = {f"{namespace}_games", f"{namespace}_game_versions"}
+        for collection in sorted(self._game_collections | {f"{namespace}_game_popularity",
+                                                            f"{namespace}_translation_bundles"}):
+            documents = self._complete_documents.setdefault(collection, {})
+            page = self.native.collection(collection).order_by("__name__").limit(32)
+            query = page
+            while True:
+                rows = list(query.stream(**self._stream_rpc))
+                bodies = []
+                for row in rows:
+                    data = row.to_dict()
+                    documents[row.id] = data
+                    if collection not in self._game_collections:
+                        continue
+                    body = row.reference.collection("body")
+                    self._complete_documents.setdefault(row.reference.path + "/body", {})
+                    bodies.extend(body.document(f"{i:06}") for i in range(data.get("body_chunks", 0)))
+                for offset in range(0, len(bodies), 32):
+                    for chunk in self.native.get_all(bodies[offset:offset + 32], **self._rpc):
+                        parent, name = chunk.reference.path.rsplit("/", 1)
+                        if chunk.exists:
+                            self._complete_documents[parent][name] = chunk.to_dict()
+                if len(rows) < 32:
+                    break
+                query = page.start_after({"__name__": rows[-1].reference})
+            logger.info("Warmed %d documents in %s and their code chunks", len(documents), collection)
+
+    def _is_game_body(self, collection):
+        parts = collection.split("/")
+        return len(parts) == 3 and parts[0] in self._game_collections and parts[2] == "body"
+
     def _finish_keys(self, path):
         pending = self._loading_keys.get(path)
         if pending is None:
@@ -132,25 +176,37 @@ class WriteBackFirestore:
             self._update_invite_match(path, invite, match_id)
         del self._loading_keys[path]
 
+    def pause_writes(self):
+        self._sealed = True
+
+    def activate_writes(self):
+        self._sealed = False
+
     def track_handoffs(self):
         # Record durable commit times, including writes already pending when
         # the standby began reading. Only document paths are retained.
-        self.handoff_commits = deque(maxlen=4096)
+        self.handoff_commits = {}
 
     def changes_since(self, started):
-        # Called after the writer is sealed and joined. A truncated interval
-        # requires fresh indexes instead of a partial replay.
+        # Called after the writer is sealed and joined.
         log = self.handoff_commits
-        if log is None or len(log) == log.maxlen and started <= log[0][0]:
+        if log is None:
             return None
-        return sorted({path for stamp, path in log if stamp >= started})
+        return sorted(path for path, stamp in log.items() if stamp >= started)
 
     def reconcile_indexes(self, paths):
         """Repair changed membership/counters after the previous writer's flush."""
         def reconcile():
+            self._portal_queries.clear()
             refs = []
             for path in paths:
                 collection, name = path.rsplit("/", 1)
+                self._finish_keys(collection)
+                if self._is_game_body(collection):
+                    self._complete_documents.setdefault(collection, {})
+                if path in self._cache:
+                    _, size = self._cache.pop(path)
+                    self._cache_bytes -= size
                 if collection in self._complete_keys or collection in self._complete_documents:
                     refs.append(self.native.collection(collection).document(name))
             for offset in range(0, len(refs), 100):
@@ -241,6 +297,11 @@ class WriteBackFirestore:
             pending = self._flush_queue.get()
             if pending is None:
                 return
+            # Give concurrent publishers one brief window to replace queued values.
+            self._stopping.wait(0.01)
+            with self._batch_lock:
+                if self._open_batch is pending:
+                    self._open_batch = None
             delay = 0.1
             while not self._stopping.is_set():
                 try:
@@ -250,7 +311,11 @@ class WriteBackFirestore:
                             batch.delete(ref)
                         else:
                             batch.set(ref, value)
-                    batch.commit(**self._rpc)
+                    token = REQUEST_ID.set(pending.request_id)
+                    try:
+                        batch.commit(**self._rpc)
+                    finally:
+                        REQUEST_ID.reset(token)
                 except Exception as error:
                     logger.warning("RAM write-back retry after %s", type(error).__name__)
                     self._stopping.wait(delay)
@@ -258,11 +323,16 @@ class WriteBackFirestore:
                 else:
                     if self.handoff_commits is not None:
                         stamp = time.monotonic_ns()
-                        self.handoff_commits.extend((stamp, path) for path in pending.writes)
+                        self.handoff_commits.update(dict.fromkeys(pending.writes, stamp))
                     pending.flushed.set_result(None)
                     break
 
     def _remember(self, path, value):
+        if path.rsplit("/", 1)[0] in self._complete_documents:
+            return
+        if self._max_cache_bytes is None:
+            self._cache[path] = (value, 0)
+            return
         size = len(path) + estimate_size(value)
         if path in self._cache:
             self._cache_bytes -= self._cache.pop(path)[1]
@@ -350,20 +420,12 @@ class WriteBackFirestore:
         if transaction is not None and transaction.changed:
             raise Aborted("Another operation changed the in-memory store")
         self._reap()
+        if not writes:
+            return
         size = sum(len(path) + estimate_size(value) for path, (_, value) in writes.items())
-        if self._pending_bytes + size > self._max_pending_bytes:
-            raise ServiceUnavailable("Firestore write-back queue is full")
-        item = _Pending(writes, size, Future(), time.monotonic())
         collections = {path.rsplit("/", 1)[0] for path in writes}
         for collection in collections:
             self._finish_keys(collection)
-        for other in self._active:
-            if other is not transaction and (
-                not other.reads.isdisjoint(writes) or not other.queries.isdisjoint(collections)
-            ):
-                other.changed = True
-        self._pending_bytes += size
-        self._pending.append(item)
         invalidated = set()
         for path, (_, value) in writes.items():
             collection = path.rsplit("/", 1)[0]
@@ -376,6 +438,35 @@ class WriteBackFirestore:
                     invalidated.add(collection)
             elif kind is not None:
                 invalidated.add(collection)
+        with self._batch_lock:
+            item = self._open_batch
+            replaced = 0
+            if item is not None:
+                replaced = sum(len(path) + estimate_size(item.writes[path][1])
+                               for path in writes.keys() & item.writes.keys())
+                if (len(item.writes.keys() | writes.keys()) > 450
+                        or item.size + size - replaced > 2 * 1024 * 1024):
+                    item = None
+                    replaced = 0
+            growth = size - replaced
+            if self._pending_bytes + growth > self._max_pending_bytes:
+                raise ServiceUnavailable("Firestore write-back queue is full")
+            if item is None:
+                item = _Pending(dict(writes), size, Future(), time.monotonic(), REQUEST_ID.get())
+                self._pending.append(item)
+                self._open_batch = item
+                self._flush_queue.put(item)
+            else:
+                item.writes.update(writes)
+                item.size += growth
+                if item.request_id != REQUEST_ID.get():
+                    item.request_id = None
+            self._pending_bytes += growth
+        for other in self._active:
+            if other is not transaction and (
+                not other.reads.isdisjoint(writes) or not other.queries.isdisjoint(collections)
+            ):
+                other.changed = True
         self._dirty.update(dict.fromkeys(writes, item))
         for path, (_, value) in writes.items():
             collection, name = path.rsplit("/", 1)
@@ -387,6 +478,8 @@ class WriteBackFirestore:
                     keys[name] = not (collection.endswith("_invites") and value.get("tombstone"))
             if collection.endswith("_invites"):
                 self._update_invite_match(collection, name, (value or {}).get("match_id"))
+            if self._is_game_body(collection):
+                self._complete_documents.setdefault(collection, {})
             if collection in self._complete_documents:
                 documents = self._complete_documents[collection]
                 if value is None:
@@ -397,7 +490,6 @@ class WriteBackFirestore:
             for key in list(self._portal_queries):
                 if key[0] in invalidated:
                     del self._portal_queries[key]
-        self._flush_queue.put(item)
 
     def _wait_for(self, pending):
         try:
@@ -416,6 +508,12 @@ class WriteBackFirestore:
         if transaction is not None:
             transaction.queries.add(collection_path)
         spec = query.spec
+        if collection_path in self._complete_documents:
+            collection = self.collection(collection_path)
+            snapshots = (_Snapshot(collection.document(name), value)
+                         for name, value in self._complete_documents[collection_path].items())
+            rows = (row for row in snapshots if spec.includes(row))
+            return sorted(rows, key=cmp_to_key(spec.compare))[:spec.limit]
         kind = self._portal_query_kinds.get(collection_path)
         if kind is None or kind == "experiment_events" and not any(
             f.field_path == "kind" and _operator(f) == "==" and f.value == "signup"
@@ -443,6 +541,8 @@ class WriteBackFirestore:
         with timed_external("firestore"):
             rows = [_Snapshot(_Document(self, row.reference), row.to_dict())
                     for row in native.stream(**self._stream_rpc) if row.reference.path not in pending]
+        for row in rows:
+            self._remember(row.reference.path, row.value)
         if not pending:
             return rows
         for ref, value in pending.values():
@@ -466,6 +566,10 @@ class WriteBackFirestore:
 
     def flush(self):
         self._run(self._drain)
+
+    def persisted_schema(self, namespace):
+        """The health probe deliberately checks connectivity to the backing store."""
+        return self.native.collection(namespace + "_meta").document("schema").get(**self._rpc)
 
     def write_back_health(self):
         def check():
@@ -720,8 +824,6 @@ class _Collection(_Query):
     def document(self, name):
         return _Document(self.cache, self.native.document(name))
 
-    def persisted(self):
-        return self.native
 
 
 class _Transaction:

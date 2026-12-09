@@ -228,3 +228,75 @@ def test_disabled_native_receipts_do_not_reschedule_the_durable_worker(monkeypat
     finally:
         notifier.close()
         store.close()
+
+
+@pytest.mark.parametrize(("native_results", "receipts", "fallback"), [
+    (["ticket-1", "ticket-2"], {"ticket-1": "ok", "ticket-2": "error"}, False),
+    (["rejected", "ticket-2"], {"ticket-2": "ok"}, False),
+    (["ticket-1", "ticket-2"], {"ticket-1": "error", "ticket-2": "error"}, True),
+    (["rejected", "unavailable"], {}, True),
+])
+def test_outbox_prefers_all_native_devices_per_recipient(monkeypatch, native_results, receipts, fallback):
+    from unittest.mock import Mock
+
+    store = query_store("native_first_delivery")
+    memory, template = setup_message()
+    browser = Mock()
+    notifier = RoutedPushNotifier(config=PushConfig(), store=store, browser=browser)
+    platform = ScalablePlatform(store=store, push_notifier=notifier)
+    sent_native = []
+    checked_receipts = []
+    token_names = ["ExponentPushToken[one]", "ExponentPushToken[two]"]
+
+    def gateway(action, payload):
+        if action == "getReceipts":
+            checked_receipts.append(payload["ids"])
+            if len(checked_receipts) == 1:
+                return {}
+            return {key: {"status": status, "details": {"error": "MessageRateExceeded"}}
+                    for key, status in receipts.items()}
+        sent_native.append(payload["to"])
+        result = native_results[len(sent_native) - 1]
+        if result == "unavailable":
+            raise RuntimeError("gateway unavailable")
+        if result == "rejected":
+            return {"status": "error", "details": {"error": "DeviceNotRegistered"}}
+        return {"status": "ok", "id": result}
+
+    monkeypatch.setattr(notifier.native, "_post", gateway)
+    try:
+        alice = memory.get_user("alice")
+        store.put_user(alice)
+        store.put_user(replace(alice, id="bob"))
+        messages = []
+        for token in token_names:
+            sub = replace(template.subscription, id=token, endpoint="expo:" + token)
+            messages.append(replace(template, subscription=sub))
+        for user_id, device in [("alice", "desktop"), ("bob", "tablet"), ("alice", "laptop")]:
+            sub = replace(template.subscription, id=device, user_id=user_id, delivery="webpush",
+                          endpoint="https://fcm.googleapis.com/" + device)
+            messages.append(replace(template, subscription=sub, delivery_proof=device))
+        for message in messages:
+            store.put_push_subscription(message.subscription)
+
+        platform._push_notifier.enqueue(messages)
+        for _ in range(8):
+            rows = list(store.collection("outbox").stream())
+            if not rows:
+                break
+            for doc in rows:
+                row = doc.to_dict()
+                store.raw_put(doc.reference, {**row, "due_at": dt.datetime.now(dt.timezone.utc)})
+            platform.run_outbox()
+            if receipts and len(checked_receipts) < 2:
+                assert all(call.args[0].subscription.user_id == "bob"
+                           for call in browser.deliver.call_args_list)
+        assert not list(store.collection("outbox").stream())
+        assert sent_native == token_names
+        expected = ["desktop", "laptop", "tablet"] if fallback else ["tablet"]
+        assert sorted(call.args[0].delivery_proof for call in browser.deliver.call_args_list) == expected
+        assert checked_receipts == ([list(receipts)] * 2 if receipts else [])
+    finally:
+        platform.close_workers()
+        notifier.close()
+        store.close()

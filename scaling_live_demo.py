@@ -26,7 +26,7 @@ from game_platform.scaling_live_budget import (
     protect_client,
 )
 from game_platform.scaling_service import ScalablePlatform
-from google.cloud import firestore
+from game_platform.firestore_logging import LoggedFirestoreClient
 
 logger = logging.getLogger(__name__)
 
@@ -40,7 +40,7 @@ def connection(config):
         expires_at=config["expires_at"],
     )
     client = protect_client(
-        firestore.Client(project=config["project"], database=config["database"]),
+        LoggedFirestoreClient(project=config["project"], database=config["database"]),
         budget,
         namespace=config["namespace"],
     )

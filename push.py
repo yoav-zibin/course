@@ -16,11 +16,13 @@ annoying, not corrupting, so failures are logged, not raised.
 
 import base64
 import datetime as dt
+import heapq
+import itertools
 import json
 import logging
 import queue
 import threading
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 import requests
 from collections.abc import Sequence
@@ -63,6 +65,38 @@ class PushMessage:
     # Browsers replace a showing notification that has the same tag.
     tag: str
     notification_id: str = ""
+    delivery_proof: str = ""
+
+
+@dataclass(frozen=True)
+class NativeTicket:
+    id: str
+    subscription: WebPushSubscription
+    created_at: dt.datetime
+
+
+@dataclass(frozen=True)
+class NativeFirstPush:
+    """One recipient's mixed-channel notification, checkpointed between gateway calls."""
+
+    native: tuple[PushMessage, ...]
+    web: tuple[PushMessage, ...]
+    tickets: tuple[NativeTicket, ...] = ()
+
+
+def route_pushes(messages: Sequence[PushMessage]):
+    groups = {}
+    for message in messages:
+        key = (message.subscription.user_id, message.notification_id, message.tag,
+               message.url, message.title, message.body)
+        groups.setdefault(key, []).append(message)
+    for group in groups.values():
+        native = tuple(m for m in group if m.subscription.delivery == "expo")
+        web = tuple(m for m in group if m.subscription.delivery != "expo")
+        if native and web:
+            yield NativeFirstPush(native, web)
+        else:
+            yield from group
 
 
 class PushNotifier(Protocol):
@@ -220,7 +254,8 @@ class WebPushNotifier:
                     "tag": message.tag,
                     "user_id": subscription.user_id,
                     "notification_id": message.notification_id,
-                }
+                    **({"delivery_proof": message.delivery_proof} if message.delivery_proof else {}),
+                }, ensure_ascii=False
             ),
             vapid_private_key=self._private_key,
             vapid_claims={"sub": self._subject},
@@ -266,7 +301,7 @@ class ExpoPushDelivery:
             raise RuntimeError(f"Expo push {action} returned an invalid response")
         return result["data"]
 
-    def deliver(self, message: PushMessage) -> None:
+    def send(self, message: PushMessage) -> NativeTicket | None:
         token = message.subscription.endpoint.removeprefix("expo:")
         ticket = self._post("send", {
             "to": token, "title": message.title, "body": message.body,
@@ -279,11 +314,18 @@ class ExpoPushDelivery:
             raise RuntimeError("Expo push returned an invalid ticket")
         if ticket.get("status") != "ok":
             self._handle_error(ticket, _subscription_identity(message.subscription))
-            return
+            return None
         receipt_id = ticket.get("id")
         if not isinstance(receipt_id, str) or not receipt_id or "/" in receipt_id or len(receipt_id) > 128:
             raise RuntimeError("Expo push returned an invalid receipt ID")
         now = dt.datetime.now(dt.timezone.utc)
+        return NativeTicket(receipt_id, message.subscription, now)
+
+    def deliver(self, message: PushMessage) -> None:
+        ticket = self.send(message)
+        if ticket is None:
+            return
+        receipt_id, now = ticket.id, ticket.created_at
         record = {"receipt_id": receipt_id, **_subscription_identity(message.subscription),
                   "created_at": now, "due_at": now + dt.timedelta(minutes=15)}
         if getattr(self.store, "scalable", False):
@@ -293,12 +335,13 @@ class ExpoPushDelivery:
             with self._lock:
                 self._pending[receipt_id] = record
 
-    def _handle_error(self, result: dict, subscription_identity: dict) -> None:
+    def _handle_error(self, result: dict, subscription_identity: dict, *, retry=True) -> None:
         error = (result.get("details") or {}).get("error", "UnknownError")
         if error == "DeviceNotRegistered":
             _delete_subscription_if_current(self.store, subscription_identity)
         elif error in {"MessageRateExceeded", "ExpoServerError", "InternalServerError", "UnknownError"}:
-            raise RuntimeError("Expo push delivery temporarily failed")
+            if retry:
+                raise RuntimeError("Expo push delivery temporarily failed")
         else:
             # Gateway-controlled details can echo device credentials or payloads.
             logger.warning("Expo push rejected a notification")
@@ -354,15 +397,15 @@ class RoutedPushNotifier:
     def __init__(self, *, config: PushConfig, store: Store, browser) -> None:
         self.config, self.store, self.browser = config, store, browser
         self.native = ExpoPushDelivery(config=config, store=store)
-        self._queue: queue.Queue[PushMessage | None] = queue.Queue()
+        self._queue: queue.Queue[PushMessage | NativeFirstPush | None] = queue.Queue()
         self._worker = threading.Thread(target=self._work, name="push-router", daemon=True)
         self._worker.start()
 
     def enqueue(self, messages: Sequence[PushMessage]) -> None:
-        for message in messages:
+        for message in route_pushes(messages):
             self._queue.put(message)
 
-    def deliver(self, message: PushMessage) -> None:
+    def _current(self, message: PushMessage) -> PushMessage | None:
         # A queued push must not survive opt-out, logout, or endpoint reassignment.
         # Transactional point reads bypass the query store's stale read cache.
         with self.store.operation_lock:
@@ -372,17 +415,70 @@ class RoutedPushNotifier:
             user = self.store.get_user(subscription.user_id)
             if user is None or not user.notifications_enabled:
                 return
+            room = parse_qs(urlsplit(message.url).fragment).get("chat")
+            if room and getattr(self.store, "scalable", False):
+                from game_platform.messenger_inbox import reference
+                summary = self.store.raw_get(reference(self.store, user.id, room[0]))
+                if summary and summary["muted"]:
+                    return
         expiration = subscription.expiration_time
         if expiration is not None and expiration.tzinfo is None:
             expiration = expiration.replace(tzinfo=dt.timezone.utc)
         if expiration is not None and expiration <= dt.datetime.now(dt.timezone.utc):
             _delete_subscription_if_current(self.store, _subscription_identity(subscription))
             return
-        if subscription.delivery == "expo":
+        return replace(message, subscription=subscription)
+
+    def deliver(self, message: PushMessage) -> None:
+        current = self._current(message)
+        if current is None:
+            return
+        if current.subscription.delivery == "expo":
             if self.config.native_enabled:
-                self.native.deliver(replace(message, subscription=subscription))
+                self.native.deliver(current)
         else:
-            self.browser.deliver(replace(message, subscription=subscription))
+            self.browser.deliver(current)
+
+    def advance(self, group: NativeFirstPush):
+        """Perform one send or receipt lookup. Return remaining work and its delay."""
+        if group.native:
+            message, *remaining = group.native
+            current = self._current(message)
+            tickets = group.tickets
+            if current and self.config.native_enabled:
+                try:
+                    ticket = self.native.send(current)
+                except (RuntimeError, requests.RequestException, ValueError):
+                    logger.warning("native push attempt failed")
+                else:
+                    if ticket:
+                        tickets += (ticket,)
+            group = replace(group, native=tuple(remaining), tickets=tickets)
+        else:
+            now = dt.datetime.now(dt.timezone.utc)
+            results = self.native._post("getReceipts", {"ids": [t.id for t in group.tickets]})
+            if not isinstance(results, dict):
+                raise RuntimeError("Expo push returned invalid receipts")
+            pending = []
+            web = group.web
+            for ticket in group.tickets:
+                receipt = results.get(ticket.id)
+                status = receipt.get("status") if isinstance(receipt, dict) else None
+                if status == "error":
+                    self.native._handle_error(receipt, _subscription_identity(ticket.subscription), retry=False)
+                elif status == "ok" or now - ticket.created_at >= dt.timedelta(hours=24):
+                    # An expired, unconfirmed ticket may already have reached the device.
+                    web = ()
+                else:
+                    pending.append(ticket)
+            group = replace(group, web=web, tickets=tuple(pending))
+            if pending:
+                return (group,), 60
+        if group.native:
+            return (group,), 0
+        if group.tickets:
+            return (group,), 15 * 60
+        return group.web, 0
 
     @property
     def receipts_enabled(self) -> bool:
@@ -393,24 +489,36 @@ class RoutedPushNotifier:
             self.native.run_receipts(limit)
 
     def _work(self) -> None:
+        delayed = []
+        sequence = itertools.count()
         while True:
-            try:
-                message = self._queue.get(timeout=30)
-            except queue.Empty:
-                if not getattr(self.store, "scalable", False):
-                    try:
-                        self.run_receipts()
-                    except Exception:
-                        logger.warning("native push receipt check failed")
-                continue
-            try:
+            now = dt.datetime.now(dt.timezone.utc).timestamp()
+            if delayed and delayed[0][0] <= now:
+                _, _, message = heapq.heappop(delayed)
+            else:
+                timeout = min(30, delayed[0][0] - now) if delayed else 30
+                try:
+                    message = self._queue.get(timeout=timeout)
+                except queue.Empty:
+                    if not getattr(self.store, "scalable", False):
+                        try:
+                            self.run_receipts()
+                        except Exception:
+                            logger.warning("native push receipt check failed")
+                    continue
                 if message is None:
                     return
-                self.deliver(message)
+            try:
+                if isinstance(message, NativeFirstPush):
+                    work, delay = self.advance(message)
+                    for item in work:
+                        heapq.heappush(delayed, (now + delay, next(sequence), item))
+                else:
+                    self.deliver(message)
             except Exception:
                 logger.warning("push delivery failed")
-            finally:
-                self._queue.task_done()
+                if isinstance(message, NativeFirstPush):
+                    heapq.heappush(delayed, (now + 60, next(sequence), message))
 
     def close(self) -> None:
         self._queue.put(None)

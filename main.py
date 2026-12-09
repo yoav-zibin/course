@@ -11,7 +11,7 @@ from pathlib import Path
 
 import uvicorn
 
-from game_platform import firestore_write_mode, metrics, observability
+from game_platform import metrics, observability
 from game_platform.api import create_app, preload_language_bundles, preload_legacy_catalog
 from game_platform.config import Config, load_config
 from game_platform.json_file_store import JsonFileStore
@@ -155,10 +155,8 @@ def main() -> None:
         config.firestore.enabled and os.environ.get("FIRESTORE_EMULATOR_HOST")
     ):
         parser.error("--ram-write-back requires an isolated Firestore emulator")
-    ram_write_back = args.ram_write_back or firestore_write_mode.ram_first_enabled(args.config)
-    if ram_write_back and not config.firestore.enabled:
-        parser.error("RAM-first writes require Firestore")
-    if ram_write_back and args.purge_example_data:
+    ram_write_back = config.firestore.enabled and not args.purge_example_data
+    if args.ram_write_back and args.purge_example_data:
         parser.error("The offline data purge requires synchronous mode")
     if args.print_config:
         print(config.model_dump_json(indent=2))
@@ -188,10 +186,10 @@ def main() -> None:
             raise ValueError(
                 "Firestore in the default database requires explicit production opt-in after migration"
             )
-        from google.cloud import firestore
+        from game_platform.firestore_logging import LoggedFirestoreClient
         from game_platform.query_store import QueryStore
 
-        client = firestore.Client(
+        client = LoggedFirestoreClient(
             project=config.firestore.project_id or None,
             database=config.firestore.database,
         )
@@ -202,9 +200,11 @@ def main() -> None:
             raise RuntimeError("Standby requires a prepared cache for this revision")
         if ram_write_back:
             from game_platform.write_back_firestore import WriteBackFirestore
-        if ram_write_back and not standby:
-            ram_client = WriteBackFirestore(client, background_indexes=prepared is not None)
-            if args.slot_port:
+
+            ram_client = WriteBackFirestore(client, background_indexes=prepared is not None and not standby)
+            if standby:
+                ram_client.pause_writes()
+            elif args.slot_port:
                 ram_client.track_handoffs()
         try:
             store = QueryStore(ram_client or client, namespace=config.firestore.namespace)
@@ -292,11 +292,6 @@ def main() -> None:
             if standby:
                 if not restored:
                     raise RuntimeError("Public data changed during staging; retry preparation")
-                if ram_write_back:
-                    # Build the candidate's indexes read-only. The adapter is
-                    # attached to the application only after the old writer exits.
-                    ram_client = WriteBackFirestore(client)
-                    ram_client.warm_namespace(config.firestore.namespace, store._retired_matches_path())
                 # No HTTP handlers or durable application workers have run.
                 # The kernel can queue connections on the new port during the drain.
                 listener = socket.create_server(("127.0.0.1", args.slot_port), backlog=2048)
@@ -322,6 +317,9 @@ def main() -> None:
                         ram_client.warm_namespace(db.namespace, store._retired_matches_path())
                     else:
                         ram_client.reconcile_indexes(changes)
+                    if changes is None or changes:
+                        store.clear_query_results()
+                    ram_client.activate_writes()
                     ram_client.track_handoffs()
                     store.client = ram_client
                 retire_html_matches(platform)
@@ -403,6 +401,8 @@ def main() -> None:
             report = {"started": started, "database": [db.project_id, db.database, db.namespace],
                       "paths": ram_client.changes_since(started)}
         (directory / f"drained-{os.getpid()}").write_text(json.dumps(report))
+        from game_platform.firestore_logging import drain_firestore_logs
+        drain_firestore_logs()
         os._exit(0)
 
 

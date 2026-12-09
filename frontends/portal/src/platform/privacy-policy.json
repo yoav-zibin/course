@@ -7,7 +7,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Last updated: December 8, 2026."
+      "text": "Last updated: December 9, 2026."
     },
     {
       "kind": "paragraph",
@@ -66,6 +66,18 @@
     {
       "kind": "paragraph",
       "text": "We use this information only to operate BuildPlay: to keep you logged in, to show you available games and your matches, and to let you play with others. Usage analytics help us understand and improve the site. We do not sell your personal information, and we do not share it with third parties except the login and messaging providers needed to verify you (Google, Twilio, or our email provider), Google Analytics for usage measurement, and OpenAI Codex for reviewing and repairing submitted bug reports, and only for those purposes. Bug reports are available to platform administrators and the authorized repair workflow, rather than other players."
+    },
+    {
+      "kind": "paragraph",
+      "text": "Limited Use: the Google user data BuildPlay accesses (your imported Google Contacts) is used only to provide the contact-matching feature described above. It is not used to develop, improve, or train AI/ML models, and it is not transferred to any third-party AI/ML service."
+    },
+    {
+      "kind": "heading",
+      "text": "Data protection"
+    },
+    {
+      "kind": "paragraph",
+      "text": "We protect the Google user data we access: it is sent over encrypted connections (HTTPS) and stored in our database under your BuildPlay account, accessible only to you. Other players never see your imported contacts — only the match result the feature is for. We do not sell this data, use it for advertising, or share it beyond the providers listed above."
     },
     {
       "kind": "heading",

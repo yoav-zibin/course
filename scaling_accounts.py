@@ -493,6 +493,7 @@ def _merge_finalize(store, job):
         saved_game_ids=_dedupe((*into.saved_game_ids, *source.saved_game_ids)),
         invited_by_user_id=invited_by,
         invited_via_invite_token=attribution.invited_via_invite_token,
+        invite_source=attribution.invite_source,
         invited_via_match_id=attribution.invited_via_match_id,
         updated_at=_now(),
     )
@@ -529,6 +530,7 @@ def _merge_finalize(store, job):
                      if graph_inviter == source.invited_by_user_id and graph_match == source.invited_via_match_id
                      else None)
         store.put_user(replace(into, invited_by_user_id=graph_inviter,
+                               invite_source=target_node.get("invite_source") or (1 if graph_match else None),
                                invited_via_match_id=graph_match, invited_via_invite_token=token))
 
 

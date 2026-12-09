@@ -1,7 +1,8 @@
+import {PresenceDot} from './Presence';
 import {visibleErrorMessage} from '../core/account-scope';
 import {ApiError} from '../core/api';
 import {copyText,moveCountLabel,playerCountLabel,playerText} from '../platform/i18n';
-import React, {createContext, useCallback, useContext, useEffect, useRef, useState} from 'react';
+import React, {createContext, useCallback, useContext, useEffect, useMemo, useRef, useState} from 'react';
 import {FlatList, Platform, Pressable, ScrollView, StyleSheet, View, useWindowDimensions} from 'react-native';
 import {categoryKey, CAROUSEL_PAGE_SIZE} from '../core';
 import type {Game, GameCarousel, Match} from '../core/types';
@@ -13,7 +14,7 @@ import {Walkthrough} from './Walkthrough';
 import {walkthroughOf} from '../game/walkthrough';
 import {matchGameName} from './match-game';
 import {GameSearch} from './GameSearch';
-import {GameCover} from './GameCover';
+import {CatalogCovers, CoversContext, GameCover} from './GameCover';
 import {isSinglePlayerMatch, matchKind, singlePlayerMatches} from './match-kind';
 import {breakdownByKind, bulkIdentity, eligibleBulkTargets, matchBulkEligible, type BulkTarget} from './match-bulk-delete';
 import {readLocalUiTest} from '../platform/legacy';
@@ -35,10 +36,16 @@ const GAME_CARD_GAP = 14;
 const gameCardLayout = (_: ArrayLike<Game> | null | undefined, index: number) =>
   ({length: GAME_CARD_WIDTH, offset: index * (GAME_CARD_WIDTH + GAME_CARD_GAP), index});
 
-function GameCarouselRow({kind, title, viewport}: {kind: GameCarousel; title: string; viewport: CatalogViewport}) {
+type GameRowKind = GameCarousel | 'savedGames';
+
+function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; kind: GameRowKind; title: string; viewport: CatalogViewport}) {
   const {p}=useApp();
+  const savedGamesRow = kind === 'savedGames';
   const element = useRef<React.ComponentRef<typeof View>>(null);
-  const layout = useRef<{y:number; height:number} | null>(null);
+  const covers = useContext(CoversContext)!;
+  const screen = useWindowDimensions();
+  const horizontalOffset = useRef(0);
+  const layout = useRef<{y:number; height:number; width:number} | null>(null);
   const visible = useRef(false);
   const [near, setNear] = useState(false);
   const [revealed, setRevealed] = useState(false);
@@ -61,10 +68,35 @@ function GameCarouselRow({kind, title, viewport}: {kind: GameCarousel; title: st
     return viewport.subscribe(updateVisibility);
   }, [viewport, observesElement, reportVisibility, updateVisibility]);
   useEffect(() => {
-    if (near && p.network) return p.actions.observeGamesCarousel(kind);
-  }, [near, p.network, p.account?.id, p.actions, kind]);
-  const games = kind === 'recentGames' || kind === 'popularGames' ? p[kind] : p.categoryGames[kind] ?? [];
-  const loadMore = () => {if (near) void p.actions.loadMoreGames(kind).catch(()=>{});};
+    if (kind !== 'savedGames' && near && p.network) return p.actions.observeGamesCarousel(kind);
+  }, [near, p.network, p.account?.id, p.actions, kind, savedGamesRow]);
+  const games = kind === 'savedGames' ? p.savedGames
+    : kind === 'recentGames' || kind === 'popularGames' ? p[kind] : p.categoryGames[kind] ?? [];
+  const uris = useMemo(() => games.map(game => game.cover_url ? new URL(game.cover_url,p.baseUrl).href : null),
+    [games,p.baseUrl]);
+  useEffect(() => covers.row(kind, () => {
+    const measured = layout.current;
+    const top = measured?.y ?? (p.account ? 210 : 390) + rowIndex * 340;
+    const width = measured?.width || Math.min(screen.width,1240) - (screen.width < 600 ? 28 : 56);
+    // Each row starts with a heading. The cover is the first 132 points of its card.
+    const visible = viewport.intersectsCover(top + 56, screen.height);
+    if (!savedGamesRow && !games.length && p.network && p.cursors[kind] === undefined) {
+      return [{key:`summary:${kind}:${p.loading}`, visible,
+        load: () => p.actions.prefetchGamesCarousel(kind as GameCarousel)}];
+    }
+    const left = horizontalOffset.current;
+    const tasks = uris.flatMap((uri,index) => {
+      const x = index * (GAME_CARD_WIDTH + GAME_CARD_GAP);
+      return uri ? [{key:uri, visible:visible && x < left + width && x + GAME_CARD_WIDTH > left,
+        load:(signal:AbortSignal) => covers.load(uri,signal)}] : [];
+    });
+    const cursor = p.cursors[kind];
+    if (cursor && p.network && !savedGamesRow) tasks.push({key:`page:${kind}:${cursor}`, visible:false,
+      load:() => p.actions.loadMoreGames(kind as GameCarousel)});
+    return tasks;
+  }), [covers,kind,savedGamesRow,p.actions,p.network,p.cursors,p.loading,p.account,rowIndex,screen.width,screen.height,
+    games.length,uris,viewport]);
+  const loadMore = () => {if (near) void (savedGamesRow ? p.actions.loadMore('savedGames') : p.actions.loadMoreGames(kind as GameCarousel)).catch(()=>{});};
   const prefetch = useRef({loadMore, index: 0});
   prefetch.current = {loadMore, index: games.length >= CAROUSEL_PAGE_SIZE ? games.length - CAROUSEL_PAGE_SIZE / 2 - 1 : Infinity};
   const onViewableItemsChanged = useRef(({viewableItems}: {viewableItems: {index?: number | null}[]}) => {
@@ -73,12 +105,14 @@ function GameCarouselRow({kind, title, viewport}: {kind: GameCarousel; title: st
   }).current;
   const viewabilityConfig = useRef({itemVisiblePercentThreshold: 50}).current;
   const hidden = !games.length && (p.cursors[kind] !== undefined || !p.network);
-  return <View ref={element} style={hidden ? {height:1,marginBottom:-23} : {gap:22}} onLayout={observesElement ? undefined : event=>{
+  return <View ref={element} style={hidden ? {height:1,marginBottom:-23} : {gap:22}} onLayout={event=>{
     layout.current=event.nativeEvent.layout;
-    updateVisibility();
+    covers.schedule();
+    if (!observesElement) updateVisibility();
   }}>
     {!hidden && <><Title small>{title}</Title>
     {revealed && games.length ? <FlatList testID={kind} horizontal keyboardShouldPersistTaps="handled"
+      scrollEventThrottle={32} onScroll={event=>{horizontalOffset.current=Math.abs(event.nativeEvent.contentOffset.x);covers.schedule();}}
       data={games} keyExtractor={game=>game.id}
       renderItem={({item})=><GameCard game={item}/>}
       ItemSeparatorComponent={GameCardSeparator} getItemLayout={gameCardLayout}
@@ -92,23 +126,28 @@ function GameCardSeparator() {return <View style={{width:GAME_CARD_GAP}}/>;}
 
 export function Catalog({viewport}: {viewport: CatalogViewport}) {
   const {p,run,openAccount} = useApp(), t=useText();
+  const personalRowCount=(p.account?1:0)+(p.account&&p.savedGames.length?1:0);
+  const covers=useMemo(()=>new CatalogCovers(),[p.baseUrl,p.account?.id,p.network,p.locale]);
+  useEffect(()=>()=>covers.close(),[covers]);
+  useEffect(()=>viewport.subscribe(covers.schedule),[viewport,covers]);
   const [proposal,setProposal]=useState(false);
   const [name,setName]=useState(''),[description,setDescription]=useState(''),[rules,setRules]=useState('');
-  return <>
+  return <CoversContext.Provider value={covers}>
     <View style={{gap:10}}><Copy small style={s.eyebrow}>{copyText("YOUR NEXT GOOD GAME")}</Copy><Title>{t('ui.games.title','Let’s play.')}</Title><Copy muted>{copyText('Play against computers, pass the device, or invite friends. All matches save to your account across web, iPhone, and Android.')}</Copy></View>
     {!p.account && <Card><Title small>{t('ui.auth.welcome','Make yourself at home')}</Title><Copy muted>{t('ui.portal.login_note','Log in or continue as a guest to create and join matches.')}</Copy><Row><Button onPress={openAccount}>{t('ui.auth.log_in','Log in / continue as guest')}</Button><Copy small muted>{copyText('Your account keeps every match saved in the cloud.')}</Copy></Row></Card>}
     {Platform.OS === 'web' && <a href="/privacy" style={{color:colors.blue,alignSelf:'flex-start'}}>{copyText('Privacy')}</a>}
     <GameSearch/>
-    {p.account&&<GameCarouselRow viewport={viewport} kind="recentGames" title={t('ui.games.recent','Recently played')}/>}
-    {p.gameCategories.length ? p.gameCategories.map(row =>
-      <GameCarouselRow viewport={viewport} key={row.id} kind={categoryKey(row.id)} title={t(`ui.games.category.${row.id}`,row.title)}/>)
-      : <GameCarouselRow viewport={viewport} kind="popularGames" title={t('ui.games.popular','Popular games')}/>}
+    {p.account&&p.savedGames.length>0&&<GameCarouselRow viewport={viewport} rowIndex={0} kind="savedGames" title={t('ui.games.favorites','Favorites')}/>}
+    {p.account&&<GameCarouselRow viewport={viewport} rowIndex={p.savedGames.length?1:0} kind="recentGames" title={t('ui.games.recent','Recently played')}/>}
+    {p.gameCategories.length ? p.gameCategories.map((row,index) =>
+      <GameCarouselRow viewport={viewport} key={row.id} rowIndex={index+personalRowCount} kind={categoryKey(row.id)} title={t(`ui.games.category.${row.id}`,row.title)}/>)
+      : <GameCarouselRow viewport={viewport} rowIndex={personalRowCount} kind="popularGames" title={t('ui.games.popular','Popular games')}/>}
     <Card><Title small>{t('ui.proposal.title','Missing a game? Propose it')}</Title><Copy muted>{t('ui.proposal.explainer','Tell us which game you would like to play here. Our AI agents will review your proposal and create the game within 24 hours.')}</Copy><Row><Button secondary onPress={()=>setProposal(true)}>{t('ui.proposal.submit','Propose a game')}</Button></Row></Card>
     <Dialog visible={proposal} title={t('ui.proposal.title','Propose a game')} onClose={()=>setProposal(false)}>
       <Field label={t('ui.proposal.name_label','Game name')} value={name} onChangeText={setName} maxLength={120}/><Field label={t('ui.proposal.description_label','Why this game?')} multiline value={description} onChangeText={setDescription} maxLength={2000}/><Field label={t('ui.proposal.rules_label','Link to the rules (optional)')} value={rules} onChangeText={setRules} autoCapitalize="none" keyboardType="url"/>
       <Button disabled={!name.trim()} onPress={()=>run(async()=>{await p.actions.request('POST','/game-proposals',{game_name:name.trim(),description:description.trim(),rules_url:rules.trim(),proposer_name:p.account?.display_name||''});setProposal(false);setName('');})}>{t('ui.proposal.submit','Submit proposal')}</Button>
     </Dialog>
-  </>;
+  </CoversContext.Provider>;
 }
 
 type PlayMode = 'computer' | 'online' | 'pass' | 'random';
@@ -122,6 +161,8 @@ export function GameDetail() {
     .map(games=>games.find(item=>item.id===p.selectedGameId)).find(item=>item?.renderer_type==='declarative'&&item.allowed_player_counts?.length);
   const game=p.selectedGame||summary||null;
   const creating=useRef(false);
+  const favoriteWorking=useRef(false);
+  const [favoriteSaving,setFavoriteSaving]=useState(false);
   const [stake,setStake]=useState(0),[speed,setSpeed]=useState(0);
   const [selectedPlayers,setSelectedPlayers]=useState<number|null>(null);
   const [onlineSetup,setOnlineSetup]=useState(false);
@@ -150,6 +191,18 @@ export function GameDetail() {
     return ()=>cancelIdleCallback(idle);
   },[]);
   if(!game)return <Empty>{copyText("Loading game…")}</Empty>;
+  const isFavorite=p.savedGames.some(saved=>saved.id===game.id);
+  const favoriteLabel=isFavorite?t('ui.games.remove_from_favorites','Remove from favorites'):t('ui.games.add_to_favorites','Add to favorites');
+  const toggleFavorite=()=>{
+    if(!p.account){openAccount();return;}
+    if(favoriteWorking.current)return;
+    favoriteWorking.current=true;
+    setFavoriteSaving(true);
+    void run(async()=>{
+      try { await p.actions.saveGame(game.id,!isFavorite); }
+      finally { favoriteWorking.current=false; setFavoriteSaving(false); }
+    });
+  };
   const hasInstructions=[game.tutorial_text,game.game_logic_rules,game.game_ui_rules]
     .some(value=>typeof value==='string'&&value.trim());
   // A walkthrough needs the full downloaded package: catalog summaries
@@ -218,16 +271,14 @@ export function GameDetail() {
     return <Walkthrough key={`${game.id}:${game.version}`} game={game} onExit={()=>setWalkthroughOpen(false)}/>;
   return <>
     <Card style={{borderTopWidth:3,borderTopColor:colors.purple}}>
-      <Title>{game.name}</Title><Copy muted>{game.description}</Copy>
+      <Row style={{justifyContent:'space-between',alignItems:'flex-start',flexWrap:'nowrap'}}><View style={{flex:1,minWidth:0,gap:8}}><Title>{game.name}</Title><Copy muted>{game.description}</Copy>{counts.length===1&&<Copy small style={{color:colors.blue}}>{playerCountLabel(counts[0])}</Copy>}</View>{game.renderer_type!=='html'&&<Pressable testID="game-favorite-toggle" accessibilityRole="button" accessibilityLabel={favoriteLabel} accessibilityState={{checked:isFavorite,busy:favoriteSaving,disabled:favoriteSaving}} disabled={favoriteSaving} onPress={toggleFavorite} style={({pressed})=>[s.favoriteButton,pressed&&{opacity:0.7}]}><Copy style={{fontSize:32,lineHeight:38,fontWeight:'700',color:isFavorite?'#ffd43b':'#fff',textShadowColor:'#000',textShadowOffset:{width:0,height:1},textShadowRadius:2}}>{isFavorite?'★':'☆'}</Copy></Pressable>}</Row>
       <Row><Button secondary compact testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button>{hasWalkthrough&&<Button compact testID="game-detail-walkthrough" onPress={()=>setWalkthroughOpen(true)}>{t('ui.portal.walkthrough','Walkthrough')}</Button>}</Row>
       {rulesExpanded&&(hasInstructions
         ? <GameInstructions game={game}/>
         : <Copy muted accessibilityLiveRegion="polite">{p.selectedGameLoading
           ? t('ui.state.loading','Loading…')
           : copyText('Game instructions are unavailable.')}</Copy>)}
-      {counts.length>1
-        ? <Choices label={t('ui.match.players','Players')} value={players} options={counts.map(value=>({value,label:String(value)}))} onChange={setSelectedPlayers}/>
-        : <Copy small style={{color:colors.blue}}>{playerCountLabel(counts[0])}</Copy>}
+      {counts.length>1&&<Choices label={t('ui.match.players','Players')} value={players} options={counts.map(value=>({value,label:String(value)}))} onChange={setSelectedPlayers}/>}
     </Card>
     <Title small>{t('ui.portal.choose_play_mode','How would you like to play?')}</Title>
     <View style={s.modeStack}>
@@ -297,7 +348,7 @@ function MatchCard({match,local=false,carousel=false}: {match: Match;local?: boo
   const close=()=>{intent.current++;setConfirmation(null);setPreview(null);setError('');};
   const pending=Boolean(match.cloud_pending||match.pending||match.conflict),ended=match.status==='over',canLeave=local||Boolean(seat&&seat.active!==false);
   const bulkEligible=matchBulkEligible(match,local,identity),bulkChecked=Boolean(selection?.selected.has(match.id));
-  return <Card testID={`match-card-${match.id}`} style={{padding:16,...(carousel?{width:300,flexShrink:0}:{})}}><Pressable accessibilityRole="link" accessibilityState={{busy:opening,disabled:opening}} disabled={opening} onPress={()=>{if(selection?.selecting){if(bulkEligible)selection.toggle(match.id);}else return open();}} style={{gap:7}}><Row><Title small>{title}</Title><View style={{flex:1}}/>{opening&&<LoadingSpinner decorative color={colors.accent}/>}<Copy small style={{color:turn?colors.accent:colors.blue}}>{turn?copyText("Your turn"):ended?copyText("Finished"):seat?.active===false?copyText('Left'):match.status==='waiting_for_players'?copyText("Waiting for players"):copyText("Ongoing")}</Copy></Row><Copy small muted>{matchKind(match)==='computer'?copyText('Against computers'):matchKind(match)==='pass_and_play'?copyText('Pass and play'):copyText('Multiplayer')}{' · '}{playerCountLabel(match.players.length)}{' · '}{moveCountLabel(match.move_count)}{match.turn_seconds?copyText(" · {v0} min per move",{v0:match.turn_seconds/60}):''}</Copy>{local&&<Copy small muted>{match.saving_on_device?copyText('Saving on this device…'):match.cloud_pending?copyText('Saved locally · waiting to sync'):copyText('Saved in the cloud')}</Copy>}<MatchOutcome match={match}/></Pressable><Row>{selection&&<View style={{width:30,alignItems:'center'}}>{selection.selecting&&bulkEligible&&<Pressable accessibilityRole="checkbox" accessibilityState={{checked:bulkChecked}} accessibilityLabel={copyText('Select match')} onPress={()=>selection.toggle(match.id)} style={{width:24,height:24,borderRadius:6,borderWidth:2,borderColor:bulkChecked?colors.accent:colors.border,backgroundColor:bulkChecked?colors.accent:'transparent',alignItems:'center',justifyContent:'center'}}>{bulkChecked&&<Copy small style={{color:colors.ink,fontWeight:'800',lineHeight:15}}>✓</Copy>}</Pressable>}</View>}<Button secondary compact busy={opening} onPress={open}>{t('ui.action.open','Open match')}</Button>{(ended||canLeave)&&(!local||!pending)&&<Button secondary compact disabled={pending||!p.network} onPress={begin}>{local||ended?t('ui.action.delete','Delete'):t('ui.action.leave','Leave')}</Button>}{local&&<RemoveSavedMatch match={match}/>}</Row>{pending&&!local&&<Copy small muted>{copyText('Sync or resolve pending actions before leaving or deleting this match.')}</Copy>}
+  return <Card testID={`match-card-${match.id}`} style={{padding:16,...(carousel?{width:300,flexShrink:0}:{})}}><Pressable accessibilityRole="link" accessibilityState={{busy:opening,disabled:opening}} disabled={opening} onPress={()=>{if(selection?.selecting){if(bulkEligible)selection.toggle(match.id);}else return open();}} style={{gap:7}}><Row>{match.players.filter(player=>player.user_id&&player.user_id!==identity).map(player=><PresenceDot key={player.player_index} id={player.user_id}/>)}<Title small>{title}</Title><View style={{flex:1}}/>{opening&&<LoadingSpinner decorative color={colors.accent}/>}<Copy small style={{color:turn?colors.accent:colors.blue}}>{turn?copyText("Your turn"):ended?copyText("Finished"):seat?.active===false?copyText('Left'):match.status==='waiting_for_players'?copyText("Waiting for players"):copyText("Ongoing")}</Copy></Row><Copy small muted>{matchKind(match)==='computer'?copyText('Against computers'):matchKind(match)==='pass_and_play'?copyText('Pass and play'):copyText('Multiplayer')}{' · '}{playerCountLabel(match.players.length)}{' · '}{moveCountLabel(match.move_count)}{match.turn_seconds?copyText(" · {v0} min per move",{v0:match.turn_seconds/60}):''}</Copy>{local&&<Copy small muted>{match.saving_on_device?copyText('Saving on this device…'):match.cloud_pending?copyText('Saved locally · waiting to sync'):copyText('Saved in the cloud')}</Copy>}<MatchOutcome match={match}/></Pressable><Row>{selection&&<View style={{width:30,alignItems:'center'}}>{selection.selecting&&bulkEligible&&<Pressable accessibilityRole="checkbox" accessibilityState={{checked:bulkChecked}} accessibilityLabel={copyText('Select match')} onPress={()=>selection.toggle(match.id)} style={{width:24,height:24,borderRadius:6,borderWidth:2,borderColor:bulkChecked?colors.accent:colors.border,backgroundColor:bulkChecked?colors.accent:'transparent',alignItems:'center',justifyContent:'center'}}>{bulkChecked&&<Copy small style={{color:colors.ink,fontWeight:'800',lineHeight:15}}>✓</Copy>}</Pressable>}</View>}<Button secondary compact busy={opening} onPress={open}>{t('ui.action.open','Open match')}</Button>{(ended||canLeave)&&(!local||!pending)&&<Button secondary compact disabled={pending||!p.network} onPress={begin}>{local||ended?t('ui.action.delete','Delete'):t('ui.action.leave','Leave')}</Button>}{local&&<RemoveSavedMatch match={match}/>}</Row>{pending&&!local&&<Copy small muted>{copyText('Sync or resolve pending actions before leaving or deleting this match.')}</Copy>}
     {confirmation&&<Dialog visible title={local||confirmation.status==='over'?copyText('Delete this match?'):copyText('Leave this match?')} onClose={close}>
       <Copy>{local?copyText('This deletes your match from your account and this device.'):confirmation.status==='over'?copyText('This removes the match from your list. Other players can still see it.'):confirmation.status==='waiting_for_players'&&confirmation.owner_user_id===identity?copyText('Leaving closes this lobby for everyone and refunds any tokens.'):copyText('Your seat will leave the match. The server calculates any token settlement.')}</Copy>
       {preview&&<Copy>{copyText('Your payout:')} {preview.pending_leave_payout??0} {copyText('tokens')}</Copy>}
@@ -383,4 +434,4 @@ export function LocalMatches() {
   </>;
 }
 
-const s=StyleSheet.create({eyebrow:{fontSize:12,letterSpacing:2,fontWeight:'700',color:colors.accent},grid:{flexDirection:'row',flexWrap:'wrap',gap:16},gameCard:{width:GAME_CARD_WIDTH,flexGrow:1,maxWidth:380,padding:18},modeStack:{gap:18},modeRow:{flexDirection:'row',gap:18},modeCard:{flexGrow:1,flexBasis:0,minWidth:0,padding:16,gap:10},modeAction:{marginTop:'auto'}});
+const s=StyleSheet.create({eyebrow:{fontSize:12,letterSpacing:2,fontWeight:'700',color:colors.accent},grid:{flexDirection:'row',flexWrap:'wrap',gap:16},gameCard:{width:GAME_CARD_WIDTH,flexGrow:1,maxWidth:380,padding:18},favoriteButton:{width:48,height:48,flexShrink:0,borderRadius:24,alignItems:'center',justifyContent:'center'},modeStack:{gap:18},modeRow:{flexDirection:'row',gap:18},modeCard:{flexGrow:1,flexBasis:0,minWidth:0,padding:16,gap:10},modeAction:{marginTop:'auto'}});

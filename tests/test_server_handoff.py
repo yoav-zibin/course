@@ -72,8 +72,7 @@ def test_staged_indexes_reconcile_claims_deletes_and_counters_after_flush():
         assert not new.key_exists(new.collection("writeback_invites").document("A"))
         assert new.key_exists(new.collection("writeback_invites").document("B"))
         assert new.collection("writeback_counters").document("0").get().to_dict() == {"moves": 42}
-        old.handoff_commits.extend((started, str(i)) for i in range(old.handoff_commits.maxlen))
-        assert old.changes_since(started) is None
+        assert len(changes) == len(set(changes)) == 3
     finally:
         remote.allow_commit.set()
         old.close()

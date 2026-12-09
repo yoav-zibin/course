@@ -5,9 +5,10 @@ import {CAMPAIGN_KEY} from '../platform/request-storage-keys';
 const LEGACY_INVITER_KEY='game-platform.invited-by.v1';
 export {CAMPAIGN_KEY};
 export const INVITE_KEY='game-platform.invite-token.v1';
+const CHAT_KEY='game-platform.chat-invite.v1';
 export const MATCH_KEY='game-platform.invite-match.v1';
 type AttributionStorage=Pick<typeof deviceStorage,'getItem'|'setItem'|'removeItem'> & {exclusive?:typeof deviceStorage.exclusive};
-export type MatchAttribution={invite_token?:string;invite_match_id?:string};
+export type MatchAttribution={invite_token?:string;invite_match_id?:string;invite_user_code?:string};
 const campaignPattern=/^[a-z0-9][a-z0-9-]{0,49}$/;
 const identifierPattern=/^[A-Za-z0-9_-]{1,128}$/;
 const validIdentifier=(value:string|null):value is string=>!!value&&identifierPattern.test(value);
@@ -24,7 +25,8 @@ export function appLoginAttribution(raw:string,base:string,accounts:readonly Acc
   const invite=fragment.get('invite'),match=fragment.get('match');
   if(validIdentifier(invite)&&!knownCredential(invite,accounts))return {invite_token:invite};
   if(validIdentifier(match)&&!knownCredential(match,accounts))return {invite_match_id:match};
-  return null;
+  const code=fragment.get('user');
+  return code && /^[a-z]{4,128}$/.test(code) && !knownCredential(code,accounts) ? {invite_user_code:code} : null;
 }
 export async function purgePersonalAttribution(storage:AttributionStorage=deviceStorage):Promise<void>{try{await storage.removeItem(LEGACY_INVITER_KEY);}catch{}}
 export async function rememberUrlAttribution(raw:string,base:string,accounts:readonly Account[]=[],storage:AttributionStorage=deviceStorage):Promise<void> {
@@ -33,7 +35,7 @@ export async function rememberUrlAttribution(raw:string,base:string,accounts:rea
   const hash=new URLSearchParams(url.hash.slice(1)),query=url.searchParams;
   const campaign=query.get('campaign')||hash.get('campaign');
   let target=playerLink(raw,base);
-  if(!target||!['invite','match'].includes(target.kind)){
+  if(!target||!['invite','match','user'].includes(target.kind)){
     const next=query.get('next'),nextUrl=next?trustedPlayerUrl(next,base):null;
     if(nextUrl)target=playerLink(nextUrl.href,base);
   }
@@ -42,9 +44,10 @@ export async function rememberUrlAttribution(raw:string,base:string,accounts:rea
     if(!validCampaign(previousCampaign)&&validCampaign(campaign)&&!knownCredential(campaign,accounts))await storage.setItem(CAMPAIGN_KEY,campaign);
     // Match links and invite codes identify one latest target, independent of
     // campaign attribution, and survive navigation until authentication.
-    if(target&&(target.kind==='invite'||target.kind==='match')&&validIdentifier(target.id)&&!knownCredential(target.id,accounts)){
-      await storage.removeItem(target.kind==='invite'?MATCH_KEY:INVITE_KEY);
-      await storage.setItem(target.kind==='invite'?INVITE_KEY:MATCH_KEY,target.id);
+    if(target&&(target.kind==='invite'||target.kind==='match'||target.kind==='user')&&validIdentifier(target.id)&&!knownCredential(target.id,accounts)){
+      const key=target.kind==='invite'?INVITE_KEY:target.kind==='match'?MATCH_KEY:CHAT_KEY;
+      for(const other of [INVITE_KEY,MATCH_KEY,CHAT_KEY])if(other!==key)await storage.removeItem(other);
+      await storage.setItem(key,target.id);
     }
   };
   try {if(storage.exclusive)await storage.exclusive('url-attribution',remember);else await remember();}catch{/* Denied storage must not prevent login or opening a match. */}
@@ -52,6 +55,11 @@ export async function rememberUrlAttribution(raw:string,base:string,accounts:rea
 export async function readCampaignCode(storage:AttributionStorage=deviceStorage):Promise<string|null> {try{const code=await storage.getItem(CAMPAIGN_KEY);return validCampaign(code)?code:null;}catch{return null;}}
 export async function newAccountAttribution(accounts:readonly Account[]=[],storage:AttributionStorage=deviceStorage):Promise<MatchAttribution> {
   await purgePersonalAttribution(storage);
-  try {const invite=await storage.getItem(INVITE_KEY),match=await storage.getItem(MATCH_KEY);if(validIdentifier(invite)&&!knownCredential(invite,accounts))return {invite_token:invite};return validIdentifier(match)&&!knownCredential(match,accounts)?{invite_match_id:match}:{};}catch{return {};}
+  try {
+    const [invite,match,code]=await Promise.all([INVITE_KEY,MATCH_KEY,CHAT_KEY].map(key=>storage.getItem(key)));
+    if(validIdentifier(invite)&&!knownCredential(invite,accounts))return {invite_token:invite};
+    if(code&&/^[a-z]{4,128}$/.test(code)&&!knownCredential(code,accounts))return {invite_user_code:code};
+    return validIdentifier(match)&&!knownCredential(match,accounts)?{invite_match_id:match}:{};
+  }catch{return {};}
 }
-export async function forgetMatchAttribution(storage:AttributionStorage=deviceStorage):Promise<void>{await Promise.all([purgePersonalAttribution(storage),storage.removeItem(INVITE_KEY).catch(()=>{}),storage.removeItem(MATCH_KEY).catch(()=>{})]);}
+export async function forgetMatchAttribution(storage:AttributionStorage=deviceStorage):Promise<void>{await Promise.all([purgePersonalAttribution(storage),storage.removeItem(CHAT_KEY).catch(()=>{}),storage.removeItem(INVITE_KEY).catch(()=>{}),storage.removeItem(MATCH_KEY).catch(()=>{})]);}

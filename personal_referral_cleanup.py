@@ -29,7 +29,7 @@ def without_personal_attribution(user):
     """Keep unknown user fields and durable match-origin recruitment markers."""
     result = {name: value for name, value in user.items() if name != "referral_code"}
     if (result.get("invited_by_user_id")
-            and not (result.get("invited_via_invite_token") or result.get("invited_via_match_id"))):
+            and not (result.get("invited_via_invite_token") or result.get("invited_via_match_id") or result.get("invite_source") == 2)):
         result["invited_by_user_id"] = None
     return result
 
@@ -46,7 +46,7 @@ def clean_user(row):
     updated = without_personal_attribution(user)
     if updated != user:
         result["json"] = json.dumps(updated, ensure_ascii=False, separators=(",", ":"))
-    if not (user.get("invited_via_invite_token") or user.get("invited_via_match_id")):
+    if not (user.get("invited_via_invite_token") or user.get("invited_via_match_id") or user.get("invite_source") == 2):
         if result.get("invited_by_user_id") or user.get("invited_by_user_id"):
             result["invited_by_user_id"] = None
     return result

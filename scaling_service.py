@@ -11,7 +11,7 @@ import time
 from dataclasses import replace
 from pydantic import TypeAdapter
 from game_platform.models import Match, User
-from game_platform.push import PushMessage
+from game_platform.push import NativeFirstPush, PushMessage, RoutedPushNotifier, route_pushes
 
 from game_platform.service import (
     GamePlatform,
@@ -53,11 +53,15 @@ class OutboxNotifier:
         if self.target is None:
             return
         with self.store.atomic():
-            for message in messages:
+            work = route_pushes(messages) if isinstance(self.target, RoutedPushNotifier) else messages
+            for item in work:
+                grouped = isinstance(item, NativeFirstPush)
+                message = item.native[0] if grouped else item
                 self.store.raw_put(
                     self.store.ref("outbox", secrets.token_hex(16)),
                     {
-                        "json": TypeAdapter(PushMessage).dump_json(message).decode(),
+                        "json": TypeAdapter(type(item)).dump_json(item).decode(),
+                        "native_first": grouped,
                         "user_id": message.subscription.user_id,
                         "match_id": _message_match_id(message.url),
                         "due_at": dt.datetime.now(dt.timezone.utc),
@@ -77,6 +81,9 @@ class ScalablePlatform(GamePlatform):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._cache_lock = threading.Lock()
+        self._referral_snapshot_lock = threading.Lock()
+        self._referral_snapshot = None
+        self._referral_snapshot_until = 0.0
         self._delivery = self._push_notifier
         self._stop_workers = threading.Event()
         self._worker_event = threading.Event()
@@ -308,6 +315,15 @@ class ScalablePlatform(GamePlatform):
         return self._invite_stats_for(
             [user for user in users if user.replaced_by_user_id is None]
         )
+
+    def current_referral_snapshot(self):
+        # Summary and branch requests share the same short-lived in-memory
+        # tree. This scan is available only on the warmed RAM-first store.
+        with self._referral_snapshot_lock:
+            if time.monotonic() >= self._referral_snapshot_until:
+                self._referral_snapshot = self.invite_stats()
+                self._referral_snapshot_until = time.monotonic() + 30
+            return self._referral_snapshot
 
     def _merge_locked(self, *, source, into):
         from game_platform import scaling_accounts as jobs
@@ -551,19 +567,33 @@ class ScalablePlatform(GamePlatform):
                     row = {
                         **row,
                         "lease": token,
-                        "due_at": now + dt.timedelta(seconds=60),
+                        "due_at": dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=60),
                         "attempts": row.get("attempts", 0) + 1,
                     }
                     self._store.raw_put(doc.reference, row)
-                message = TypeAdapter(PushMessage).validate_json(row["json"])
-                if hasattr(self._delivery, "deliver"):
-                    self._delivery.deliver(message)
+                if row.get("native_first"):
+                    group = TypeAdapter(NativeFirstPush).validate_json(row["json"])
+                    remaining, delay = self._delivery.advance(group)
                 else:
-                    self._delivery.enqueue([message])
+                    message = TypeAdapter(PushMessage).validate_json(row["json"])
+                    if hasattr(self._delivery, "deliver"):
+                        self._delivery.deliver(message)
+                    else:
+                        self._delivery.enqueue([message])
+                    remaining, delay = (), 0
                 with self._store.atomic():
                     current = self._store.raw_get(doc.reference)
                     if current and current.get("lease") == token:
-                        self._store.raw_put(doc.reference, None)
+                        if remaining and isinstance(remaining[0], NativeFirstPush):
+                            self._store.raw_put(doc.reference, {
+                                **row, "json": TypeAdapter(NativeFirstPush).dump_json(remaining[0]).decode(),
+                                "due_at": dt.datetime.now(dt.timezone.utc) + dt.timedelta(seconds=delay),
+                            })
+                        else:
+                            if remaining:
+                                # Commit all browser fallback jobs with completion of the native group.
+                                self._push_notifier.enqueue(remaining)
+                            self._store.raw_put(doc.reference, None)
             except ConflictError:
                 continue
             except Exception:
@@ -858,7 +888,7 @@ class ScalablePlatform(GamePlatform):
 
     def finish_external_phone(
         self, verification_id, *, approved, display_name=None, as_user_id=None,
-        invite_match_id=None, invite_token=None, campaign_code=None, visitor_id=None,
+        invite_user_code=None, invite_match_id=None, invite_token=None, campaign_code=None, visitor_id=None,
     ):
         # The provider check happens outside the transaction. Re-read the durable
         # challenge before consuming it, so retries/other instances cannot reuse it.
@@ -871,7 +901,7 @@ class ScalablePlatform(GamePlatform):
                 result = self.login_with_linked_account(
                     kind="phone", identifier=record["identifier"],
                     display_name=display_name or record["identifier"],
-                    as_user_id=as_user_id, invite_match_id=invite_match_id,
+                    as_user_id=as_user_id, invite_user_code=invite_user_code, invite_match_id=invite_match_id,
                     invite_token=invite_token, campaign_code=campaign_code, visitor_id=visitor_id,
                 )
                 self._store.raw_put(ref, None)
@@ -886,7 +916,7 @@ class ScalablePlatform(GamePlatform):
         code,
         display_name=None,
         as_user_id=None,
-        invite_match_id=None,
+        invite_user_code=None, invite_match_id=None,
         invite_token=None,
         campaign_code=None,
         visitor_id=None,
@@ -914,6 +944,7 @@ class ScalablePlatform(GamePlatform):
                     identifier=record["identifier"],
                     display_name=display_name or record["identifier"].split("@")[0],
                     as_user_id=as_user_id,
+                    invite_user_code=invite_user_code,
                     invite_match_id=invite_match_id,
                     invite_token=invite_token,
                     campaign_code=campaign_code,

@@ -3,10 +3,11 @@ import {rememberDiagnosticSecrets,startDiagnosticRequest} from './diagnostics';
 import type { Account } from './types';
 import { readCampaignCode } from './attribution';
 export class ApiError extends Error { constructor(public status: number, message: string, public detail?: any) { super(message); } }
+export class ApiTimeoutError extends Error { name='ApiTimeoutError'; }
 export class InactiveSignInError extends Error { name='InactiveSignInError'; }
 export class PortalApi {
   constructor(public baseUrl: string, private locale: () => string = () => 'en', public fetcher: typeof fetch = fetch) {}
-  async request<T = any>(method: string, path: string, body?: any, account?: Account | null, requestId?: string, linkOpen?:boolean): Promise<T> {
+  async request<T = any>(method: string, path: string, body?: any, account?: Account | null, requestId?: string, linkOpen?:boolean, timeoutMs=20000): Promise<T> {
     if (!path.startsWith('/') || path.startsWith('//') || /[\r\n]/.test(path)) throw new Error('Invalid API path');
     if(account)rememberDiagnosticSecrets([account.password]);
     const started=performance.now();
@@ -19,7 +20,7 @@ export class PortalApi {
       fetchMs:fetchStarted===undefined?undefined:Math.round((responseResolved??finished)-fetchStarted),
       readMs:responseResolved===undefined?undefined:Math.round(finished-responseResolved),
     });
-    const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), 20000);
+    const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), timeoutMs);
     try {
       const headers: Record<string, string> = { 'Accept-Language': this.locale(), 'X-Visitor-Id': await visitorId() };
       const campaign=await readCampaignCode();
@@ -39,6 +40,12 @@ export class PortalApi {
       try { value = text ? JSON.parse(text) : null; } catch { throw new ApiError(response.status || 502, 'Invalid server response'); }
       if (!response.ok) { const detail = value?.detail; throw new ApiError(response.status, typeof detail === 'string' ? detail : detail?.message || response.statusText || 'Request failed', detail); }
       return value;
-    } catch(error) {if(!received)finish(null,{...timings(performance.now()),error:error instanceof Error?error.name:'RequestError'});throw error;} finally { clearTimeout(timeout); }
+    } catch(error) {
+      const failure=controller.signal.aborted&&!received
+        ? new ApiTimeoutError('The server did not respond in time. Try again.')
+        : error;
+      if(!received)finish(null,{...timings(performance.now()),error:failure instanceof Error?failure.name:'RequestError'});
+      throw failure;
+    } finally { clearTimeout(timeout); }
   }
 }

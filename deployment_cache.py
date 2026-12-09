@@ -11,7 +11,7 @@ import tempfile
 import time
 from zipfile import ZipFile
 
-from google.cloud import firestore
+from game_platform.firestore_logging import LoggedFirestoreClient
 from pydantic import TypeAdapter
 
 from game_platform import i18n
@@ -47,7 +47,7 @@ def prepare(config_path, revision):
     if not config.firestore.enabled:
         return
     db = config.firestore
-    client = firestore.Client(project=db.project_id or None, database=db.database)
+    client = LoggedFirestoreClient(project=db.project_id or None, database=db.database)
     store = QueryStore(client, namespace=db.namespace)
     path = config_path.with_suffix(".startup.zip")
     try:

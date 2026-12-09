@@ -64,9 +64,9 @@ def main() -> None:
     parser.add_argument("--namespace", required=True)
     parser.add_argument("--dry-run", action="store_true", help="only count, change nothing")
     args = parser.parse_args()
-    from google.cloud import firestore
+    from game_platform.firestore_logging import LoggedFirestoreClient
 
-    client = firestore.Client(project=args.project or None, database=args.database)
+    client = LoggedFirestoreClient(project=args.project or None, database=args.database)
     for name, value in migrate(client, args.namespace, dry_run=args.dry_run).items():
         print(f"{name}: {value}")
     print("dry run: nothing was changed" if args.dry_run else "done")

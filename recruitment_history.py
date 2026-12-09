@@ -12,16 +12,20 @@ from game_platform.conversion_funnel import record_event
 
 
 COURSE_TIMEZONE = ZoneInfo("America/New_York")
+MATCH_INVITE = 1
+CHAT_INVITE = 2
 NODE_KIND = "recruitment_nodes"
 NODE_FIELDS = (
     "user_id", "inviter_user_id", "via_match_id", "created_at", "attributed_at",
     "deleted_at", "merged_into_user_id", "original_inviter_user_id",
-    "original_via_match_id", "original_attributed_at",
+    "invite_source", "original_invite_source", "original_via_match_id", "original_attributed_at",
 )
 
 
 def _node_fields(row):
     node = {field: row.get(field) for field in NODE_FIELDS}
+    if node["invite_source"] is None and node["via_match_id"]:
+        node["invite_source"] = MATCH_INVITE
     if "verified_activity_days" in row:
         node["verified_activity_days"] = row["verified_activity_days"]
     return node
@@ -44,9 +48,10 @@ def _read(store, user_id):
     # The personal-referral cleanup must run before backfill. Even without it,
     # never copy an inviter without recorded match/invitation provenance.
     if user.invited_by_user_id and (
-        user.invited_via_invite_token or user.invited_via_match_id
+        user.invited_via_invite_token or user.invited_via_match_id or user.invite_source == CHAT_INVITE
     ):
         node["inviter_user_id"] = user.invited_by_user_id
+        node["invite_source"] = user.invite_source or MATCH_INVITE
         node["via_match_id"] = user.invited_via_match_id
         node["attributed_at"] = _time(user.created_at)
     if user.replaced_by_user_id:
@@ -117,7 +122,7 @@ def inviter_chain(store, user_id):
     return chain
 
 
-def record_attribution(store, user_id, inviter_user_id, *, via_match_id, at, created_at=None):
+def record_attribution(store, user_id, inviter_user_id, *, via_match_id, at, created_at=None, invite_source=MATCH_INVITE):
     """Assign the first historical inviter, excluding self-links and cycles."""
     canonical = canonical_user_id(store, user_id)
     parent = canonical_user_id(store, inviter_user_id)
@@ -132,7 +137,7 @@ def record_attribution(store, user_id, inviter_user_id, *, via_match_id, at, cre
     # Preserve a minimal ancestor even if its live account has already gone.
     if _read(store, parent) is None:
         record_node(store, parent)
-    node.update(inviter_user_id=parent, via_match_id=via_match_id,
+    node.update(invite_source=invite_source, inviter_user_id=parent, via_match_id=via_match_id,
                 attributed_at=_time(at))
     store.put_analytics(NODE_KIND, canonical, node)
     return node
@@ -165,18 +170,19 @@ def mark_merged(store, user_id, into_user_id, at=None):
         if target_node["original_inviter_user_id"] is None:
             target_node.update(
                 original_inviter_user_id=target_node["inviter_user_id"],
+                original_invite_source=target_node["invite_source"],
                 original_via_match_id=target_node["via_match_id"],
                 original_attributed_at=target_node["attributed_at"],
             )
         target_node.update(
             inviter_user_id=source_node["inviter_user_id"],
-            via_match_id=source_node["via_match_id"],
+            invite_source=source_node["invite_source"], via_match_id=source_node["via_match_id"],
             attributed_at=source_node["attributed_at"],
         )
         store.put_analytics(NODE_KIND, target, target_node)
     elif source_node and source_node["inviter_user_id"]:
         record_attribution(store, target, source_node["inviter_user_id"],
-                           via_match_id=source_node["via_match_id"], at=source_node["attributed_at"])
+                           invite_source=source_node["invite_source"], via_match_id=source_node["via_match_id"], at=source_node["attributed_at"])
     node["merged_into_user_id"] = target
     store.put_analytics(NODE_KIND, user_id, node)
     record_event(store, "account_merged", identity="merged:" + user_id,
@@ -219,11 +225,11 @@ def backfill_nodes(store, *, limit=100, cursor=None):
             record_event(store, "account_created", identity="signup:" + user.id,
                          at=user.created_at, user_id=user.id, reconstructed=True)
             if node["inviter_user_id"] and (
-                node["via_match_id"] or user.invited_via_invite_token
+                node["via_match_id"] or user.invited_via_invite_token or node["invite_source"] == CHAT_INVITE
             ):
                 record_event(store, "recruited", identity="recruited:" + user.id,
                              at=node["attributed_at"] or user.created_at,
                              user_id=user.id, owner_user_id=node["inviter_user_id"],
-                             match_id=node["via_match_id"], reconstructed=True,
-                             on_signup=True if user.invited_via_invite_token else None)
+                             invite_source=node["invite_source"], match_id=node["via_match_id"], reconstructed=True,
+                             on_signup=True if user.invited_via_invite_token or node["invite_source"] == CHAT_INVITE else None)
     return counts

@@ -22,10 +22,10 @@ def open_store(config):
     if (config.firestore.database == "(default)"
             and not config.firestore.allow_default_database_query):
         raise ValueError("The default database requires the existing production opt-in")
-    from google.cloud import firestore
+    from game_platform.firestore_logging import LoggedFirestoreClient
     from game_platform.query_store import QueryStore
 
-    client = firestore.Client(project=config.firestore.project_id or None,
+    client = LoggedFirestoreClient(project=config.firestore.project_id or None,
                               database=config.firestore.database)
     try:
         return client, QueryStore(client, namespace=config.firestore.namespace)

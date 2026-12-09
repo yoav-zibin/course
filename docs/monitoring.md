@@ -158,6 +158,39 @@ assets and the docs pages are excluded. Fields:
   response, outside any request.
 
 
+### Firestore ownership and warm-up
+
+The serving process owns one RAM-first Firestore adapter. Accepted updates are
+visible immediately. The background writer combines queued transactions up to
+its batch limits and sends the latest mutation per document in each batch.
+An already dispatched commit can be followed by a newer commit. A process crash
+can lose accepted writes awaiting persistence.
+
+Before serving, the adapter loads current games, historical versions, their
+code chunks, popularity and translation bundles. It retains these documents
+and serves game metadata queries locally. A standby warms while the previous
+server serves traffic, then reconciles document paths changed during staging
+after the old writer drains. The health check probes the persisted schema.
+
+### Counting Firestore operations
+
+The SDK queues a structured `firestore_read` or `firestore_write` event when it
+dispatches a native read or write. Filter by the event timestamp to count attempts
+during a burst. The `rpc` field distinguishes point reads, queries and commits.
+Batch gets and commits include `document_count`, the number of requested keys or
+write mutations. A query event represents one query attempt. Retries produce new
+events, so these counts measure attempted traffic and cannot determine billed reads
+or successful writes. Transaction begin and rollback use `firestore_transaction`.
+
+Document reads and commit mutations include their collection and the SHA-256
+fingerprint of the database-relative document path (for example,
+`production_v3_games/<document-id>`). Query attempts identify their target
+collections. Document contents and credentials are excluded.
+
+A background thread writes the events. They include the originating HTTP
+`request_id` when available, including for deferred write-back commits. Background
+maintenance can generate events between requests. Cache hits generate no RPC event.
+
 ## Set it up
 
 1. **The server's config.** In `config.json` on the VM:

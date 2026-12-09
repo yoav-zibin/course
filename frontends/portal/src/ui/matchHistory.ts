@@ -78,7 +78,7 @@ export function createMatchHistoryController(options:HistoryOptions){
       // Some older histories have no playable initial frame and promote zero
       // to move one. That frame may already be the latest position.
       if(shown&&shown.index!==null&&shown.index>=options.snapshot().total)await show(null,expectedScope,token,target);
-    }catch(reason){recordError(reason,expectedScope);}
+    }catch(reason){if(valid(expectedScope,token))recordError(reason,expectedScope);}
   }
   async function playPause(){
     synchronize();if(playing){stopPlayback();return;}

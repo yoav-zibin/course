@@ -49,3 +49,12 @@ export function notificationTarget(raw: string, baseUrl: string): {kind: 'match'
   } catch { /* Malformed and foreign links remain inert. */ }
   return null;
 }
+
+/** Exact message identified by a server-issued private inbox link. */
+export function chatReceipt(raw:string,base:string) {
+  const target=notificationTarget(raw,base);
+  if(target?.kind!=='chat')return null;
+  const fragment=new URLSearchParams(new URL(raw,base).hash.slice(1));
+  const sender=fragment.get('sender'),id=fragment.get('message');
+  return sender&&id&&/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id)?{room:target.id,sender,id}:null;
+}

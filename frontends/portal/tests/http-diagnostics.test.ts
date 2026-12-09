@@ -26,6 +26,8 @@ test('Android reports gateway response signals without saving raw headers or sta
 test('Android retries a 504 once for affected public reads',async()=>{
   for(const path of [
     '/auth/config','/i18n/bundle/en','/games/00000000-0000-0000-0000-000000000001/versions/3/cover',
+    '/storage/capabilities','/games','/games?q=chess','/games/popular?limit=8',
+    '/v2/games/carousels','/v2/games/carousels/paper-and-pencil','/v2/games/carousels/trick-taking?cursor=next',
   ]){
     let attempts=0;
     const fetcher=observeHttpResponses(async()=>new Response(null,{status:++attempts===1?504:200}),true);
@@ -45,9 +47,13 @@ test('Android keeps the error after a second 504 and leaves other requests alone
   assert.equal(attempts,2);
   await fetcher(config,{method:'POST'});
   await fetcher('https://buildplay.fun/matches/example');
+  await fetcher('https://buildplay.fun/games/example');
+  await fetcher('https://buildplay.fun/storage/capabilities-extra');
+  await fetcher('https://buildplay.fun/games/popular',{method:'POST'});
   await fetcher('https://buildplay.fun.example/auth/config');
   const abort=new AbortController();
   abort.abort();
   await fetcher(config,{signal:abort.signal});
-  assert.equal(attempts,6);
+  await fetcher('https://buildplay.fun/v2/games/carousels/trick-taking/extra');
+  assert.equal(attempts,10);
 });

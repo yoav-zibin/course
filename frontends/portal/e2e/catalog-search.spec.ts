@@ -112,7 +112,7 @@ test('both game carousels load additional pages at the horizontal edge',async({p
     await expect(row.getByRole('link',{name:`Play ${kind} Cobalt Alpha`,exact:true})).toBeVisible();
     await row.scrollIntoViewIfNeeded();
     const requestedPages=()=>requests[kind].filter(cursor=>cursor!=='first');
-    expect(requestedPages()).toEqual([]);
+
     await expect(async()=>{
       await row.evaluate(async element=>{
         element.scrollLeft=0;
@@ -126,7 +126,7 @@ test('both game carousels load additional pages at the horizontal edge',async({p
   }
 });
 
-test('the catalog loads rows on vertical approach and prefetches 10 cards horizontally',async({page,request})=>{
+test('the catalog prefetches paginated rows before horizontal and vertical scrolling',async({page,request})=>{
   await page.setViewportSize({width:390,height:844});
   const user=await createUser(request,uniqueName('Category player'));await loginAs(page,user);
   await catalog(page);
@@ -158,7 +158,7 @@ test('the catalog loads rows on vertical approach and prefetches 10 cards horizo
   await page.goto('/portal#games');
   const lastHeading=page.getByRole('heading',{name:'Miscellaneous',exact:true});
   await expect(lastHeading).toBeVisible();
-  expect(lowerRows).not.toContain('miscellaneous');
+  await expect.poll(()=>lowerRows.includes('miscellaneous')).toBe(true);
   await expect(page.getByRole('heading',{name:/popular games/i})).toHaveCount(0);
   for(const [kind] of paths){
     const row=page.getByTestId(kind);
@@ -171,24 +171,42 @@ test('the catalog loads rows on vertical approach and prefetches 10 cards horizo
     const scroll=async(index:number)=>row.evaluate((element,left)=>{element.scrollLeft=left;},index*step);
     // An independent account refresh may reread the first page.
     const nextPages=()=>requests.get(kind)?.filter(start=>start!==0);
-    await scroll(2);
-    await expect(row.getByRole('link',{name:'Play Card 3',exact:true})).toBeInViewport();
-    expect(nextPages()).toEqual([]);
-    await scroll(4);
-    await expect.poll(nextPages).toEqual([10]);
-    await expect.poll(()=>row.evaluate(element=>element.scrollWidth)).toBeGreaterThan(step*19);
-    await scroll(12);
-    await expect(row.getByRole('link',{name:'Play Card 13',exact:true})).toBeInViewport();
-    expect(nextPages()).toEqual([10]);
-    await scroll(14);
     await expect.poll(nextPages).toEqual([10,20]);
     await expect(async()=>{
       await scroll(24);
       await expect(row.getByRole('link',{name:'Play Card 25',exact:true})).toBeInViewport({timeout:1000});
     }).toPass({timeout:10000});
   }
-  expect(lowerRows).not.toContain('miscellaneous');
+
   await lastHeading.scrollIntoViewIfNeeded();
   await expect(page.getByTestId('category-miscellaneous').getByRole('link')).toBeInViewport();
   expect(lowerRows.filter(row=>row==='miscellaneous')).toHaveLength(1);
+});
+
+test('narrow catalog requests its two visible covers before offscreen covers',async({page,request})=>{
+  await page.setViewportSize({width:390,height:1440});
+  const user=await createUser(request,uniqueName('Cover reader'));
+  await loginAs(page,user);
+  await catalog(page);
+  const cards=games.map((game,i)=>({...game,cover_url:`/cover-priority/${i}.svg`}));
+  for (const path of ['/users/me/recent-games','/games/popular']) {
+    await page.route(url=>url.pathname===path,route=>route.fulfill({json:cards}));
+  }
+  const started:number[]=[];
+  let release!:()=>void;
+  const gate=new Promise<void>(resolve=>{release=resolve;});
+  await page.route('**/cover-priority/*.svg',async route=>{
+    const index=Number(new URL(route.request().url()).pathname.split('/').pop()!.split('.')[0]);
+    started.push(index);
+    if(index<2) await gate;
+    await route.fulfill({contentType:'image/svg+xml',body:'<svg xmlns="http://www.w3.org/2000/svg" width="10" height="10"/>'});
+  });
+  try {
+    await page.goto('/portal#games');
+    await expect.poll(()=>[...started].sort()).toEqual([0,1]);
+    await expect(page.getByTestId('recentGames')).toBeVisible();
+    expect(started).toHaveLength(2);
+  } finally { release(); }
+  await expect.poll(()=>started.length).toBe(cards.length);
+  expect(new Set(started).size).toBe(cards.length);
 });
