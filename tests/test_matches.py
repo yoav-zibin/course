@@ -1,16 +1,16 @@
 import httpx
 
-from game_platform.tests.helpers import Api, error
+from game_platform.tests.helpers import Api, ECHO_SERVER_CODE, TEST_GAME_SECRET, error
 
 
-def test_create_a_match_with_computer_opponents(api: Api) -> None:
+def test_create_a_human_match(api: Api) -> None:
     alice = api.new_user("alice")
     game_id = api.new_game(owner=alice)
     response = api.request(
         "POST",
         "/matches",
         as_user=alice,
-        json={"game_id": game_id, "num_computer_opponents": 1},
+        json={"game_id": game_id},
     )
     assert response.status_code == 201
     match = response.json()
@@ -19,28 +19,34 @@ def test_create_a_match_with_computer_opponents(api: Api) -> None:
         "game_id": game_id,
         "game_version": 1,
         "owner_user_id": alice,
+        "match_kind": "multiplayer",
+        "target_player_count": None,
+        "cloud_revision": 0,
+        "single_player_state": None,
         "status": "waiting_for_players",
+        "invite_code": match["invite_code"],
         "end_reason": None,
+        "outcome": None,
         "players": [
-            {"player_index": 0, "kind": "human", "user_id": alice, "id": alice},
-            {"player_index": 1, "kind": "computer", "user_id": None,
-             "id": "computer-1"},
+            {"player_index": 0, "kind": "human", "user_id": alice, "id": alice, "active": True,
+             "rating": 1500},
         ],
         "turn_of_player_indices": None,
         "state": None,
         "move_count": 0,
+        "last_move_player_index": None,
         "bet_per_player": 0,
         "max_loss": 0,
-        "seed": match["seed"],
         "pending_leave_player_id": None,
         "pending_leave_payout": None,
+        "pending_leave_ends_match": None,
         "token_pot": 0,
         "token_payouts": None,
         "rematch_match_id": None,
+        "awaiting_rematch_confirmation": False,
+        "can_respond_to_rematch": False,
         "created_at": "2026-01-01T00:03:00Z",
         "updated_at": "2026-01-01T00:03:00Z",
-        "private": False,
-        "matchmaking_player_count": None,
         "turn_seconds": None,
         "turn_deadline": None,
         "timeouts": [],
@@ -48,7 +54,45 @@ def test_create_a_match_with_computer_opponents(api: Api) -> None:
     }
 
 
-def test_rematch_reuses_game_version_and_accepting_players_join_open_lobby(
+def test_elo_uses_outcome_before_payout_and_tracks_each_game(api: Api) -> None:
+    alice = api.new_user("alice", tokens=20)
+    bob = api.new_user("bob", tokens=20)
+    code = ECHO_SERVER_CODE.replace(
+        "    if (m.payouts)",
+        '    if (m.draw) result.outcome = {kind: "draw"};\n'
+        '    else if (turn === null) result.outcome = {kind: "win", winner_ids: [playerId]};\n'
+        "    if (m.payouts)",
+    )
+    game = api.create_game({
+        "name": "Outcome fixture", "allowed_player_counts": [2, 3],
+        "code": "<div></div>", "server_code": code,
+    }, alice)["id"]
+    match = api.ok("POST", "/matches", as_user=alice, json={"game_id": game, "max_loss": 5})
+    path = f"/matches/{match['id']}"
+    api.ok("POST", path + "/join", as_user=bob)
+    started = api.ok("POST", path + "/start", as_user=alice)
+    assert [p["rating"] for p in started["players"]] == [1500, 1500]
+    result = api.ok("POST", path + "/moves", as_user=alice, json={
+        "move": {"turn_indices": None, "payouts": {bob: 10}},
+    })
+    assert result["token_payouts"] == {"1": 10}
+    assert [p["rating"] for p in result["players"]] == [1516, 1484]
+    assert [p["rating"] for p in api.ok("GET", path)["players"]] == [1516, 1484]
+
+    other_game = api.new_game(owner=alice)
+    other_match = api.new_match(game_id=other_game, owner=alice, joiners=[bob], start=True)
+    assert [p["rating"] for p in api.ok("GET", f"/matches/{other_match}")["players"]] == [1500, 1500]
+
+    drawn_match = api.new_match(game_id=game, owner=alice, joiners=[bob], start=True)
+    draw = api.ok("POST", f"/matches/{drawn_match}/moves", as_user=alice, json={
+        "move": {"turn_indices": None, "draw": True},
+    })
+    assert [p["rating"] for p in draw["players"]] == [1515, 1485]
+    # Finished match details show the current rating in the match's game.
+    assert [p["rating"] for p in api.ok("GET", path)["players"]] == [1515, 1485]
+
+
+def test_free_rematch_starts_with_original_roster_and_pinned_game_version(
     api: Api,
 ) -> None:
     alice, bob, carol, dave = (
@@ -65,7 +109,8 @@ def test_rematch_reuses_game_version_and_accepting_players_join_open_lobby(
         "PATCH",
         f"/games/{game_id}",
         as_user=alice,
-        json={"code": "<div>version 2</div>"},
+        json={"description": "Published version 2",
+              "game_addition_request_id_and_secret": TEST_GAME_SECRET},
     )
     api.move(match_id, as_user=alice, next_turn=None, state={"winner": 0})
 
@@ -73,24 +118,24 @@ def test_rematch_reuses_game_version_and_accepting_players_join_open_lobby(
     rematch_id = rematch["id"]
     assert rematch["game_id"] == game_id
     assert rematch["game_version"] == 1
-    assert rematch["status"] == "waiting_for_players"
-    assert [player["user_id"] for player in rematch["players"]] == [alice]
+    assert rematch["status"] == "ongoing"
+    assert [player["user_id"] for player in rematch["players"]] == [alice, bob, carol]
     assert api.ok("GET", f"/matches/{match_id}")["rematch_match_id"] == rematch_id
-    assert rematch_id in [item["id"] for item in api.ok("GET", "/matches/open")]
+    assert api.ok("GET", f"/matches/{rematch_id}")["id"] == rematch_id
 
-    # Original players accept into the same lobby. Players who don't accept leave
-    # seats open for other users to join.
-    bob_rematch = api.ok("POST", f"/matches/{match_id}/rematch", as_user=bob)
-    assert bob_rematch["id"] == rematch_id
-    assert [player["user_id"] for player in bob_rematch["players"]] == [alice, bob]
-    assert carol not in [player["user_id"] for player in bob_rematch["players"]]
-    api.ok("POST", f"/matches/{rematch_id}/join", as_user=dave)
+    assert api.ok("POST", f"/matches/{match_id}/rematch", as_user=bob)["id"] == rematch_id
+    assert api.request("POST", f"/matches/{rematch_id}/join", as_user=dave).status_code == 409
 
     # Repeated requests by an already accepted player are idempotent.
     assert (
         api.ok("POST", f"/matches/{match_id}/rematch", as_user=alice)["id"]
         == rematch_id
     )
+    assert api.move(rematch_id, as_user=alice, next_turn=None).status_code == 201
+    reused = api.ok("POST", f"/matches/{match_id}/rematch", as_user=carol)
+    assert (reused["id"], reused["status"]) == (rematch_id, "over")
+    assert api.ok("GET", f"/matches/{match_id}")["rematch_match_id"] == rematch_id
+    assert api.ok("POST", f"/matches/{rematch_id}/rematch", as_user=carol)["id"] != rematch_id
 
 
 def test_rematch_requires_a_finished_match_and_an_original_player(api: Api) -> None:
@@ -112,30 +157,15 @@ def test_rematch_requires_a_finished_match_and_an_original_player(api: Api) -> N
     ) == (403, "you are not a player in this match")
 
 
-def test_rematch_against_computers_restarts_immediately_with_same_bot_count(
-    api: Api,
-) -> None:
+def test_legacy_computer_match_cannot_become_a_shared_rematch(api: Api) -> None:
     alice = api.new_user("alice")
     game_id = api.new_game(owner=alice, allowed_player_counts=[2, 3])
     match_id = api.new_match(
         owner=alice, game_id=game_id, num_computer_opponents=2, start=True
     )
     api.move(match_id, as_user=alice, next_turn=None, state={"winner": 0})
-
-    rematch = api.ok("POST", f"/matches/{match_id}/rematch", as_user=alice)
-    assert rematch["status"] == "ongoing"
-    assert rematch["game_id"] == game_id
-    assert rematch["game_version"] == 1
-    assert [player["user_id"] for player in rematch["players"]] == [alice, None, None]
-    assert [player["kind"] for player in rematch["players"]] == [
-        "human",
-        "computer",
-        "computer",
-    ]
-    assert rematch["turn_of_player_indices"] == [0]
-    assert rematch["state"] is None
-    assert api.ok("GET", f"/matches/{match_id}")["rematch_match_id"] == rematch["id"]
-    assert api.ok("POST", f"/matches/{match_id}/rematch", as_user=alice)["id"] == rematch["id"]
+    assert api.request("POST", f"/matches/{match_id}/rematch", as_user=alice).status_code == 409
+    assert api.ok("GET", f"/matches/{match_id}", as_user=alice)["match_kind"] == "computer"
 
 
 def test_create_match_checks_the_game(api: Api) -> None:
@@ -151,31 +181,42 @@ def test_create_match_checks_the_game(api: Api) -> None:
         json={"game_id": game_id, "num_computer_opponents": 3},
     )
     assert error(unknown_game) == (404, "game not found")
-    assert error(too_many_computers) == (
-        400,
-        "4 players is more than the game's maximum of 3",
-    )
+    assert too_many_computers.status_code == 422
 
 
-def test_joining_seats_humans_before_computers(api: Api) -> None:
-    alice, bob, carol = (
-        api.new_user("alice"),
-        api.new_user("bob"),
-        api.new_user("carol"),
-    )
-    game_id = api.new_game(owner=alice, allowed_player_counts=[2, 3, 4])
-    match_id = api.new_match(owner=alice, game_id=game_id, num_computer_opponents=1)
+def test_multiplayer_target_can_auto_start_below_game_maximum(api: Api) -> None:
+    host, guest, extra = (api.new_user(name) for name in ("host", "guest", "extra"))
+    game_id = api.new_game(owner=host, allowed_player_counts=[2, 4], allows_join_mid_match=True)
+    payload = {"game_id": game_id, "client_match_id": "two-player-lobby", "target_player_count": 2}
+    lobby = api.ok("POST", "/matches", as_user=host, json=payload)
+    match_id = lobby["id"]
+    assert lobby["target_player_count"] == 2
+    assert lobby["status"] == "waiting_for_players"
+    assert api.ok("POST", "/matches", as_user=host, json=payload)["id"] == match_id
+    assert api.request("POST", "/matches", as_user=host,
+                       json={**payload, "target_player_count": 4}).status_code == 409
+    assert api.request("POST", "/matches", as_user=host, json={
+        "game_id": game_id, "target_player_count": 3,
+    }).status_code == 400
+    started = api.ok("POST", f"/matches/{match_id}/join", as_user=guest)
+    assert started["status"] == "ongoing"
+    assert started["target_player_count"] == 2
+    assert len(started["players"]) == 2
+    assert error(api.request("POST", f"/matches/{match_id}/join",
+                             as_user=extra)) == (409, "the match is full")
 
-    api.ok("POST", f"/matches/{match_id}/join", as_user=bob)
-    assert api.match_summary(match_id)["players"] == ["alice", "bob", "computer"]
 
-    api.ok("POST", f"/matches/{match_id}/join", as_user=carol)
-    assert api.match_summary(match_id)["players"] == [
-        "alice",
-        "bob",
-        "carol",
-        "computer",
-    ]
+def test_host_can_start_before_the_multiplayer_target_is_full(api: Api) -> None:
+    host, guest = (api.new_user(name) for name in ("host", "guest"))
+    game_id = api.new_game(owner=host, allowed_player_counts=[2, 4])
+    lobby = api.ok("POST", "/matches", as_user=host,
+                   json={"game_id": game_id, "target_player_count": 4})
+    match_id = lobby["id"]
+    waiting = api.ok("POST", f"/matches/{match_id}/join", as_user=guest)
+    assert waiting["status"] == "waiting_for_players"
+    started = api.ok("POST", f"/matches/{match_id}/start", as_user=host)
+    assert started["status"] == "ongoing"
+    assert len(started["players"]) == 2
 
 
 def test_cannot_join_twice_or_join_a_full_match(api: Api) -> None:
@@ -184,7 +225,7 @@ def test_cannot_join_twice_or_join_a_full_match(api: Api) -> None:
         api.new_user("bob"),
         api.new_user("carol"),
     )
-    game_id = api.new_game(owner=alice, allowed_player_counts=[2])
+    game_id = api.new_game(owner=alice, allowed_player_counts=[2], allows_join_mid_match=True)
     match_id = api.new_match(owner=alice, game_id=game_id)
     api.ok("POST", f"/matches/{match_id}/join", as_user=bob)
 
@@ -194,84 +235,19 @@ def test_cannot_join_twice_or_join_a_full_match(api: Api) -> None:
     assert error(full) == (409, "the match is full")
 
 
-def test_owner_configures_computer_opponents_while_waiting(api: Api) -> None:
-    alice, bob = api.new_user("alice"), api.new_user("bob")
-    game_id = api.new_game(owner=alice, allowed_player_counts=[2, 3])
-    match_id = api.new_match(owner=alice, game_id=game_id, joiners=[bob])
-
-    def set_computers(count: int, *, as_user: str = alice) -> httpx.Response:
-        return api.request(
-            "PATCH",
-            f"/matches/{match_id}",
-            as_user=as_user,
-            json={"num_computer_opponents": count},
-        )
-
-    assert set_computers(1).status_code == 200
-    assert api.match_summary(match_id)["players"] == ["alice", "bob", "computer"]
-    assert error(set_computers(2)) == (
-        400,
-        "4 players is more than the game's maximum of 3",
-    )
-    assert error(set_computers(0, as_user=bob)) == (
-        403,
-        "only the match's owner can do this",
-    )
-
-    api.ok("POST", f"/matches/{match_id}/start", as_user=alice)
-    assert error(set_computers(0)) == (
-        409,
-        "computer opponents can only be changed before the match starts",
-    )
-
 
 def test_start_a_match(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     game_id = api.new_game(owner=alice)
     match_id = api.new_match(owner=alice, game_id=game_id, joiners=[bob])
-    match = api.ok(
-        "POST",
-        f"/matches/{match_id}/start",
-        as_user=alice,
-        json={"first_turn_player_indices": [1], "initial_state": {"deck": [1, 2, 3]}},
-    )
+    match = api.ok("POST", f"/matches/{match_id}/start", as_user=alice)
+    # The game's newMatch decides the initial state and the first turn:
+    # the echo game starts at seat 0 with an empty pot.
     assert api.summary(match) == {
         "status": "ongoing",
         "players": ["alice", "bob"],
-        "turn": [1],
-        "state": {"deck": [1, 2, 3]},
-    }
-
-
-def test_start_can_give_the_first_turn_to_several_players(api: Api) -> None:
-    alice, bob, carol = (
-        api.new_user("alice"),
-        api.new_user("bob"),
-        api.new_user("carol"),
-    )
-    game_id = api.new_game(owner=alice, allowed_player_counts=[3])
-    match_id = api.new_match(
-        owner=alice, game_id=game_id, joiners=[bob, carol]
-    )
-    match = api.ok(
-        "POST",
-        f"/matches/{match_id}/start",
-        as_user=alice,
-        json={"first_turn_player_indices": [2, 0]},
-    )
-    assert api.summary(match)["turn"] == [0, 2]
-
-
-def test_start_defaults_to_player_0_and_no_state(api: Api) -> None:
-    alice = api.new_user("alice")
-    game_id = api.new_game(owner=alice)
-    match_id = api.new_match(owner=alice, game_id=game_id, num_computer_opponents=1)
-    match = api.ok("POST", f"/matches/{match_id}/start", as_user=alice)
-    assert api.summary(match) == {
-        "status": "ongoing",
-        "players": ["alice", "computer"],
         "turn": [0],
-        "state": None,
+        "state": {"pot": 0},
     }
 
 
@@ -283,24 +259,13 @@ def test_start_is_rejected_when_it_does_not_make_sense(api: Api) -> None:
     )
     game_id = api.new_game(owner=alice, allowed_player_counts=[2, 4])
 
-    def start(
-        match_id: str, *, as_user: str = alice, first_turn: int | list[int] = 0
-    ) -> httpx.Response:
-        return api.request(
-            "POST",
-            f"/matches/{match_id}/start",
-            as_user=as_user,
-            json={
-                "first_turn_player_indices": [first_turn]
-                if isinstance(first_turn, int)
-                else first_turn
-            },
-        )
+    def start(match_id: str, *, as_user: str = alice) -> httpx.Response:
+        return api.request("POST", f"/matches/{match_id}/start", as_user=as_user)
 
     alone = api.new_match(owner=alice, game_id=game_id)
     assert error(start(alone)) == (
         409,
-        "the match has 1 players but the game allows [2, 4]",
+        "multiplayer matches need at least two human players",
     )
 
     three = api.new_match(owner=alice, game_id=game_id, joiners=[bob, carol])
@@ -311,39 +276,33 @@ def test_start_is_rejected_when_it_does_not_make_sense(api: Api) -> None:
 
     two = api.new_match(owner=alice, game_id=game_id, joiners=[bob])
     assert error(start(two, as_user=bob)) == (403, "only the match's owner can do this")
-    assert error(start(two, first_turn=2)) == (
-        400,
-        "player index 2 is not a seat in this match",
-    )
-    assert error(start(two, first_turn=[0, 2])) == (
-        400,
-        "player index 2 is not a seat in this match",
-    )
     assert start(two).status_code == 200
     assert error(start(two)) == (409, "the match has already started")
 
 
-def test_anyone_can_view_a_match(api: Api) -> None:
+def test_spectators_can_watch_a_computer_match_without_the_owner_save(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     game_id = api.new_game(owner=alice)
     match_id = api.new_match(
         owner=alice, game_id=game_id, num_computer_opponents=1, start=True
     )
     api.move(match_id, as_user=alice, next_turn=1, state={"pot": 5})
+    # The computer took its turn at once and handed it back to alice.
 
-    as_stranger = api.ok("GET", f"/matches/{match_id}", as_user=bob)
-    anonymous = api.ok("GET", f"/matches/{match_id}")
-    # Each response carries its own server_time; everything else is the same.
-    assert {**as_stranger, "server_time": None} == {**anonymous, "server_time": None}
-    assert api.summary(anonymous) == {
+    assert api.request("GET", f"/matches/{match_id}", as_user=bob).json()["single_player_state"] is None
+    assert api.request("GET", f"/matches/{match_id}").json()["single_player_state"] is None
+    assert api.summary(api.ok("GET", f"/matches/{match_id}", as_user=alice)) == {
         "status": "ongoing",
         "players": ["alice", "computer"],
-        "turn": [1],
+        "turn": [0],
         "state": {"pot": 5},
     }
+    assert api.request("GET", f"/matches/{match_id}/moves").status_code == 200
+    # Alice, seated, sees her views of both states.
     assert [
-        move["new_state"] for move in api.ok("GET", f"/matches/{match_id}/moves")
-    ] == [{"pot": 5}]
+        move["new_state"]
+        for move in api.ok("GET", f"/matches/{match_id}/moves", as_user=alice)
+    ] == [{"pot": 5}, {"pot": 5}]
     assert error(api.request("GET", "/matches/nope")) == (404, "match not found")
 
 
@@ -394,7 +353,7 @@ def test_list_my_matches_with_filters(api: Api) -> None:
     )
 
 
-def test_owner_deletes_a_match_for_everyone(api: Api) -> None:
+def test_a_player_deletes_a_match_for_everyone(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     game_id = api.new_game(owner=alice)
     match_id = api.new_match(owner=alice, game_id=game_id, joiners=[bob], start=True)
@@ -405,7 +364,75 @@ def test_owner_deletes_a_match_for_everyone(api: Api) -> None:
     assert api.ok("GET", "/matches", as_user=bob) == []
 
 
-def test_non_owner_can_only_hide_an_ended_match_from_their_own_list(api: Api) -> None:
+def test_match_delete_retries_aborted_commit_and_refunds_stake_once(monkeypatch) -> None:
+    from google.api_core.exceptions import Aborted
+    from game_platform.scaling_service import ScalablePlatform
+    from game_platform.tests.fake_firestore import Transaction, query_store
+
+    store = query_store("match_delete_contention")
+    api = Api(store=store)
+    platform = ScalablePlatform(store=store)
+    api.client.app.state.platform = platform
+    try:
+        owner = api.new_user("Owner", tokens=10)
+        game_id = api.new_game(owner=owner, allowed_player_counts=(2,))
+        match = api.ok(
+            "POST", "/matches", as_user=owner,
+            json={"game_id": game_id, "bet_per_player": 3},
+        )
+        assert store.get_user(owner).token_balance == 7
+        commit = Transaction._commit
+        attempts = 0
+
+        def commit_with_contention(transaction):
+            nonlocal attempts
+            attempts += 1
+            if attempts == 1:
+                raise Aborted("concurrent update during match deletion")
+            return commit(transaction)
+
+        monkeypatch.setattr(Transaction, "_commit", commit_with_contention)
+        response = api.request("DELETE", f"/matches/{match['id']}", as_user=owner)
+
+        assert response.status_code == 204
+        assert attempts == 2
+        assert store.get_match(match["id"]) is None
+        assert store.get_user(owner).token_balance == 10
+    finally:
+        platform.close_workers()
+        api.client.close()
+        store.close()
+
+
+def test_bulk_remove_keeps_match_specific_permissions_and_rejects_stale_selections(api: Api) -> None:
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    game_id = api.new_game(owner=alice)
+    hosted = api.new_match(owner=alice, game_id=game_id)
+    joined = api.new_match(owner=bob, game_id=game_id, joiners=[alice])
+    outsider = api.new_match(owner=bob, game_id=game_id)
+    ongoing = api.new_match(owner=alice, game_id=game_id, joiners=[bob], start=True)
+    finished = api.new_match(owner=bob, game_id=game_id, joiners=[alice], start=True)
+    api.move(finished, as_user=bob, next_turn=None)
+    ids = [hosted, joined, outsider, ongoing, finished]
+    matches = [{"id": i, "updated_at": api.ok("GET", f"/matches/{i}")["updated_at"]} for i in ids]
+    stale = {"id": hosted, "updated_at": "2000-01-01T00:00:00Z"}
+    assert api.ok("POST", "/matches/bulk-remove", as_user=alice, json={"matches": [stale]}) == [
+        {"id": hosted, "removed": False, "hide_permanently": False},
+    ]
+    rows = api.ok("POST", "/matches/bulk-remove", as_user=alice, json={"matches": matches})
+    assert [(r["id"], r["removed"], r["hide_permanently"]) for r in rows] == [
+        (hosted, True, True), (joined, True, False), (outsider, False, False),
+        (ongoing, False, False), (finished, True, True),
+    ]
+    assert api.request("GET", f"/matches/{hosted}").status_code == 404
+    assert api.ok("GET", f"/matches/{ongoing}")["status"] == "ongoing"
+    assert {row["id"] for row in api.ok("GET", "/matches", as_user=bob)} == {
+        joined, outsider, ongoing, finished,
+    }
+    assert {row["id"] for row in api.ok("GET", "/matches", as_user=alice)} == {ongoing}
+
+
+def test_only_players_delete_and_players_only_hide_an_ended_match(api: Api) -> None:
     alice, bob, carol = (
         api.new_user("alice"),
         api.new_user("bob"),
@@ -417,9 +444,9 @@ def test_non_owner_can_only_hide_an_ended_match_from_their_own_list(api: Api) ->
     def delete(as_user: str) -> httpx.Response:
         return api.request("DELETE", f"/matches/{match_id}", as_user=as_user)
 
-    assert error(delete(bob)) == (
+    assert error(delete(carol)) == (
         403,
-        "only the owner can delete a match that is not over",
+        "only a player in the match can delete it",
     )
 
     api.move(match_id, as_user=alice, next_turn=None)
@@ -431,3 +458,109 @@ def test_non_owner_can_only_hide_an_ended_match_from_their_own_list(api: Api) ->
 
     assert {"alice": listed(alice), "bob": listed(bob)} == {"alice": 1, "bob": 0}
     assert api.ok("GET", f"/matches/{match_id}")["status"] == "over"
+
+
+def test_departed_player_can_hide_finished_match_without_changing_it_for_others(
+    api: Api,
+) -> None:
+    alice = api.new_user("alice", tokens=10)
+    bob = api.new_user("bob", tokens=10)
+    outsider = api.new_user("outsider")
+    game_id = api.new_game(owner=alice, allows_leave_mid_match=True)
+    match = api.ok(
+        "POST", "/matches", as_user=alice,
+        json={"game_id": game_id, "max_loss": 10},
+    )
+    match_id = match["id"]
+    api.ok("POST", f"/matches/{match_id}/join", as_user=bob)
+    api.ok("POST", f"/matches/{match_id}/start", as_user=alice)
+    assert api.move(match_id, as_user=alice, next_turn=1).status_code == 201
+    api.ok("POST", f"/matches/{match_id}/maybeLeave", as_user=bob)
+    ended = api.ok("POST", f"/matches/{match_id}/playerLeft", as_user=bob)
+    assert ended["status"] == "over"
+    assert ended["players"][1]["active"] is False
+    assert ended["token_pot"] == 0
+
+    def listed(user_id: str) -> list[str]:
+        return [item["id"] for item in api.ok("GET", "/matches", as_user=user_id)]
+
+    def balances() -> dict[str, int]:
+        return {
+            user_id: api.ok("GET", f"/users/{user_id}", as_user=user_id)["token_balance"]
+            for user_id in (alice, bob)
+        }
+
+    history = api.ok("GET", f"/matches/{match_id}/history", as_user=bob)
+    assert len(history["moves"]) == 2
+    settled_balances = balances()
+    assert settled_balances == {alice: 10, bob: 10}
+    assert listed(alice) == listed(bob) == [match_id]
+    assert error(api.request("DELETE", f"/matches/{match_id}", as_user=outsider)) == (
+        403, "you are not a player in this match",
+    )
+
+    assert api.request("DELETE", f"/matches/{match_id}", as_user=bob).status_code == 204
+    assert listed(bob) == []
+    assert listed(alice) == [match_id]
+    remaining = api.ok("GET", f"/matches/{match_id}", as_user=alice)
+    assert remaining["status"] == "over"
+    assert remaining["players"] == ended["players"]
+    assert remaining["token_payouts"] == ended["token_payouts"]
+    assert api.ok("GET", f"/matches/{match_id}/history", as_user=bob) == history
+    assert balances() == settled_balances
+
+
+# A minimal v2 race game whose playerLeft hands the turn to another
+# player, so a leaver's seat is taken over and the match plays on.
+_LEAVE_AND_PLAY_ON_GAME = r"""
+const game = {
+  newMatch(ctx) {
+    return {state: {count: 0}, turn: [ctx.players[0].id]};
+  },
+  applyMove(state, playerId, move, ctx) {
+    const ids = ctx.players.map(p => p.id);
+    const next = ids[(ids.indexOf(playerId) + 1) % ids.length];
+    return {state: {count: state.count + 1}, turn: [next]};
+  },
+  computerMove(state, playerId, ctx) { return {}; },
+  randomMove(state, playerId, ctx) { return {}; },
+  viewFor(state, playerId, ctx) { return {count: state.count}; },
+  playerLeft(state, playerId, ctx) {
+    const others = ctx.players.map(p => p.id).filter(id => id !== playerId);
+    return {state: state, turn: [others[0]], payouts: {}};
+  },
+};
+"""
+
+
+def test_the_creator_who_left_cannot_delete_the_match(api: Api) -> None:
+    alice, bob, carol = (
+        api.new_user("alice"),
+        api.new_user("bob"),
+        api.new_user("carol"),
+    )
+    game = api.create_game(
+        {
+            "name": "Counter race",
+            "allowed_player_counts": [3, 4],
+            "allows_leave_mid_match": True,
+            "code": "<div>counter</div>",
+            "server_code": _LEAVE_AND_PLAY_ON_GAME,
+        },
+        alice,
+    )
+    match_id = api.new_match(
+        owner=alice, game_id=game["id"], joiners=[bob, carol], start=True
+    )
+
+    api.ok("POST", f"/matches/{match_id}/maybeLeave", as_user=alice)
+    left = api.ok("POST", f"/matches/{match_id}/playerLeft", as_user=alice)
+    assert left["status"] == "ongoing"
+
+    assert error(api.request("DELETE", f"/matches/{match_id}", as_user=alice)) == (
+        403,
+        "only a player in the match can delete it",
+    )
+    assert api.ok("GET", f"/matches/{match_id}")["status"] == "ongoing"
+    assert api.request("DELETE", f"/matches/{match_id}", as_user=bob).status_code == 204
+    assert error(api.request("GET", f"/matches/{match_id}")) == (404, "match not found")

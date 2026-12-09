@@ -1,0 +1,137 @@
+import {selectDrawerItem,checkDrawer,createGame,createUser,loginAs,uniqueName} from './helpers';
+import {expect,test,type APIRequestContext,type Locator,type Page,type Request} from '@playwright/test';
+import {setTimeout as delay} from 'node:timers/promises';
+import {verifiedSignInFixtures} from './auth-fixtures';
+
+test.use({serviceWorkers:'block'});
+
+async function slowRequest(page:Page,matches:(request:Request)=>boolean) {
+  let count=0;
+  const origin=new URL(page.url()).origin;
+  await page.route(url=>url.origin===origin,async route=>{
+    if(!matches(route.request())) return route.fallback();
+    count++;
+    await delay(3000);
+    await route.fallback();
+  });
+  return ()=>count;
+}
+const path=(request:Request)=>new URL(request.url()).pathname;
+const spinner=(control:Locator)=>control.getByTestId('loading-spinner');
+
+async function createLobby(request:APIRequestContext) {
+  const gameId=await createGame(request,uniqueName('Slow network game'));
+  const owner=await createUser(request,uniqueName('Slow network owner'));
+  const headers={'X-User-Id':owner.id,'X-User-Password':owner.password};
+  const response=await request.post('/matches',{headers,data:{game_id:gameId,target_player_count:2}});
+  expect(response.ok(),await response.text()).toBeTruthy();
+  return {gameId,owner,match:await response.json()};
+}
+
+test('creating an invite shows immediate feedback and accepts one press',async({page,request})=>{
+  const gameId=await createGame(request,uniqueName('Slow invite game'));
+  await loginAs(page,await createUser(request,uniqueName('Slow invite owner')));
+  await page.goto(`/portal#game=${gameId}`);
+  await page.getByTestId('play-online').getByRole('button',{name:'Invite your friends to play'}).click();
+  const create=page.getByRole('dialog',{name:'Multiplayer'}).getByRole('button',{name:'Invite your friends to play'});
+  const posts=await slowRequest(page,request=>request.method()==='POST'&&path(request)==='/matches');
+  await slowRequest(page,request=>request.method()==='GET'&&path(request)===`/games/${gameId}`);
+  await create.click();
+  await expect(spinner(create)).toBeVisible({timeout:1000});
+  await expect(create).toBeDisabled();
+  await create.dispatchEvent('click');
+  const saving=page.getByRole('alert').filter({hasText:'Saving match…'});
+  await expect(spinner(saving)).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Invite friends'})).toBeVisible();
+  await expect(saving).toHaveCount(0);
+  expect(posts()).toBe(1);
+});
+
+test('opening a match from its card shows immediate feedback on both open controls',async({page,request})=>{
+  const {owner,match}=await createLobby(request);
+  await loginAs(page,owner);
+  await page.goto('/portal#matches');
+  const card=page.getByTestId(`match-card-${match.id}`);
+  const link=card.getByRole('link'),button=card.getByRole('button',{name:'Open match',exact:true});
+  await expect(link).toBeVisible();
+  const reads=await slowRequest(page,request=>request.method()==='GET'&&path(request)===`/matches/${match.id}`&&request.headers()['x-link-open']==='1');
+  await link.click();
+  await expect(spinner(link)).toBeVisible({timeout:1000});
+  await expect(button).toBeDisabled();
+  await button.dispatchEvent('click');
+  await expect(page.getByText('Your lobby is ready',{exact:true})).toBeVisible();
+  expect(reads()).toBe(1);
+});
+
+test('seeking match history shows immediate feedback while the frame loads',async({page,request})=>{
+  const {owner,match}=await createLobby(request);
+  const guest=await createUser(request,uniqueName('Slow history guest'));
+  const headers={'X-User-Id':guest.id,'X-User-Password':guest.password};
+  const join=await request.post(`/matches/${match.id}/join`,{headers});
+  expect(join.ok(),await join.text()).toBeTruthy();
+  const moved=await request.post(`/matches/${match.id}/moves`,{headers,data:{move:{cell:0},expected_move_count:0}});
+  expect(moved.ok(),await moved.text()).toBeTruthy();
+  await loginAs(page,owner);
+  await page.goto(`/portal#match=${match.id}`);
+  const previous=page.getByTestId('history-previous');
+  await expect(previous).toBeEnabled();
+  const reads=await slowRequest(page,request=>path(request).endsWith(`/matches/${match.id}/history`));
+  await previous.click();
+  await expect(spinner(previous)).toBeVisible({timeout:1000});
+  await expect(previous).toBeDisabled();
+  await expect(page.getByTestId('history-status')).toHaveText('Move 0 of 1');
+  await expect(spinner(previous)).toHaveCount(0);
+  expect(reads()).toBe(1);
+});
+
+test('toggling push notifications shows immediate feedback and restores the control',async({page,request})=>{
+  const owner=await createUser(request,uniqueName('Slow notification settings owner'));
+  await loginAs(page,owner);
+  await page.goto('/portal');
+  await selectDrawerItem(page,'account');
+  const toggle=page.getByRole('switch',{name:'Push notifications',exact:true});
+  await expect(toggle).toBeChecked();
+  const writes=await slowRequest(page,request=>request.method()==='PATCH'&&path(request)===`/users/${owner.id}`);
+  await toggle.click();
+  const pending=page.getByRole('progressbar',{name:'Loading…',exact:true});
+  await expect(pending).toBeVisible({timeout:1000});
+  await expect(toggle).toBeDisabled();
+  await expect(toggle).not.toBeChecked();
+  await expect(toggle).toBeEnabled();
+  await expect(pending).toHaveCount(0);
+  expect(writes()).toBe(1);
+});
+
+test('retrying previous opponents keeps the button visible and prevents a second retry',async({page,request})=>{
+  const {owner,match}=await createLobby(request);
+  let attempts=0;
+  await page.route(`**/matches/${match.id}/previous-opponents`,async route=>{
+    attempts++;
+    if(attempts===1) return route.fulfill({status:503,json:{detail:'Fixture unavailable'}});
+    await delay(3000);
+    await route.fulfill({json:[]});
+  });
+  await loginAs(page,owner);
+  await page.goto(`/portal#match=${match.id}`);
+  const retry=page.getByRole('button',{name:'Retry',exact:true});
+  await retry.click();
+  await expect(spinner(retry)).toBeVisible({timeout:1000});
+  await expect(retry).toBeDisabled();
+  await retry.dispatchEvent('click');
+  await expect(retry).toHaveCount(0);
+  expect(attempts).toBe(2);
+});
+
+test('Google sign-in shows immediate feedback and ignores duplicate provider callbacks',async({page,request})=>{
+  const account=await createUser(request,uniqueName('Slow Google sign-in'));
+  await verifiedSignInFixtures(page,[account]);
+  await page.goto('/portal');
+  await selectDrawerItem(page,'account');
+  const posts=await slowRequest(page,request=>path(request)==='/auth/google');
+  await page.evaluate(id=>{(window as any).__testGoogle.token=id;},account.id);
+  await page.getByRole('button',{name:'Test Google sign-in',exact:true}).click();
+  await expect(page.getByRole('progressbar',{name:'Loading…',exact:true})).toBeVisible({timeout:1000});
+  await page.evaluate(id=>(window as any).__testGoogle.current({credential:id}),account.id);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(account.display_name));
+  expect(posts()).toBe(1);
+});

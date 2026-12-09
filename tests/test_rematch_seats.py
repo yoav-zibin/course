@@ -1,0 +1,88 @@
+"""A paid rematch requires explicit consent from each original player."""
+
+from dataclasses import replace
+
+import pytest
+
+from game_platform.tests.helpers import Api
+
+
+@pytest.fixture
+def paid_match(api: Api):
+    alice, bob = api.new_user("alice", tokens=20), api.new_user("bob", tokens=20)
+    game_id = api.new_game(owner=alice, allowed_player_counts=(2, 3))
+    original = api.ok("POST", "/matches", as_user=alice,
+                      json={"game_id": game_id, "bet_per_player": 5})
+    match_id = original["id"]
+    api.ok("POST", f"/matches/{match_id}/join", as_user=bob)
+    api.ok("POST", f"/matches/{match_id}/start", as_user=alice)
+    assert api.move(match_id, as_user=alice, next_turn=None).status_code == 201
+    return match_id, alice, bob
+
+
+def balance(api, user_id):
+    return api.ok("GET", f"/users/{user_id}", as_user=user_id)["token_balance"]
+
+
+def test_free_rematch_completes_a_legacy_lobby_in_place(api: Api):
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    game_id = api.new_game(owner=alice, allowed_player_counts=(2,))
+    match_id = api.new_match(owner=alice, game_id=game_id, joiners=[bob])
+    assert api.move(match_id, as_user=bob, next_turn=None).status_code == 201
+    lobby = api.ok("POST", "/matches", as_user=alice, json={"game_id": game_id})
+    store = api.platform._store
+    store.put_match(replace(store.get_match(match_id), rematch_match_id=lobby["id"]))
+    store.put_match(replace(store.get_match(lobby["id"]), reserved_for_user_ids=frozenset((alice, bob))))
+
+    started = api.ok("POST", f"/matches/{match_id}/rematch", as_user=alice)
+    assert started["id"] == lobby["id"]
+    assert started["status"] == "ongoing"
+    assert started["invite_code"] == lobby["invite_code"]
+    assert {p["user_id"] for p in started["players"]} == {alice, bob}
+
+
+def test_paid_rematch_preserves_stake_but_waits_for_original_players(api: Api, paid_match):
+    match_id, alice, bob = paid_match
+    alice_before, bob_before = balance(api, alice), balance(api, bob)
+    rematch = api.ok("POST", f"/matches/{match_id}/rematch", as_user=alice)
+    path = f"/matches/{rematch['id']}"
+    assert rematch["status"] == "waiting_for_players"
+    assert (rematch["bet_per_player"], rematch["token_pot"]) == (5, 5)
+    assert not api.ok("GET", f"/invites/{rematch['invite_code']}", as_user=bob)["usable"]
+    assert api.ok("POST", f"/invites/{rematch['invite_code']}/accept", as_user=bob)["status"] == "waiting_for_players"
+    assert [p["user_id"] for p in rematch["players"]] == [alice]
+    assert not rematch["can_respond_to_rematch"]
+    assert balance(api, alice) == alice_before - 5
+    assert balance(api, bob) == bob_before
+    assert api.ok("POST", f"/matches/{match_id}/rematch", as_user=alice)["id"] == rematch["id"]
+    assert api.request("POST", f"{path}/start", as_user=alice).status_code == 409
+    stranger = api.new_user("stranger", tokens=20)
+    assert api.request("POST", f"{path}/join", as_user=stranger).status_code == 403
+    assert api.request("POST", f"{path}/decline-rematch", as_user=stranger).status_code == 403
+    assert api.ok("GET", path, as_user=bob)["can_respond_to_rematch"]
+    assert balance(api, bob) == bob_before
+
+    started = api.ok("POST", f"/matches/{match_id}/rematch", as_user=bob)
+    assert started["id"] == rematch["id"]
+    assert started["status"] == "ongoing"
+    assert {p["user_id"] for p in started["players"]} == {alice, bob}
+    assert started["token_pot"] == 10
+    assert balance(api, alice) == alice_before - 5
+    assert balance(api, bob) == bob_before - 5
+
+
+def test_declining_refunds_the_requester_without_charging_the_opponent(api: Api, paid_match):
+    match_id, alice, bob = paid_match
+    alice_before, bob_before = balance(api, alice), balance(api, bob)
+    rematch = api.ok("POST", f"/matches/{match_id}/rematch", as_user=alice)
+    path = f"/matches/{rematch['id']}"
+    api.ok("POST", f"{path}/decline-rematch", as_user=bob)
+    declined = api.ok("GET", path, as_user=alice)
+    assert (declined["status"], declined["end_reason"], declined["token_pot"]) == ("over", "rematch_declined", 0)
+    assert balance(api, alice) == alice_before
+    assert balance(api, bob) == bob_before
+    assert api.request("POST", f"{path}/decline-rematch", as_user=bob).status_code == 409
+    retry = api.ok("POST", f"/matches/{match_id}/rematch", as_user=bob)
+    assert (retry["id"], retry["end_reason"]) == (rematch["id"], "rematch_declined")
+    assert balance(api, alice) == alice_before
+    assert balance(api, bob) == bob_before

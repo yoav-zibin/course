@@ -5,9 +5,10 @@ rewrites the whole file (see [SavingStore] for when).
 """
 
 import datetime as dt
-import json
 import logging
+import os
 import shutil
+import tempfile
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -20,18 +21,14 @@ from game_platform.store import InMemoryStore, Snapshot
 
 logger = logging.getLogger(__name__)
 
-# Bump when the file layout changes incompatibly.
-FORMAT_VERSION: Final = 10
-# Version 1 stored each turn as a single player index; version 2 stores a set of
-# them. Version 3 adds private drafts; version 4 adds publication state; version
-# 5 adds recorded agent conversations; version 6 adds web push subscriptions;
-# version 7 adds invites, private matches, saved games and referrals; version 8 adds
-# rematch links. Version 9 retains match starting snapshots for replay. Version 10
-# adds speed matches (a per-move clock and the "timed_out" end reason).
-# Older servers must reject new formats rather than lose drafts, re-expose
-# unpublished games or private matches, or drop conversations, subscriptions or
-# invites. Versions 1 through 9 still load with all existing data unchanged.
-_V1_FORMAT_VERSION: Final = 1
+# The file layout version. This is version 1 of the clean layout: the
+# current field layout (turn sets, publication state, push subscriptions,
+# invites, rematch links, replay snapshots, speed matches, experiments,
+# feedback and game popularity aggregates). There is no migration path: a file
+# whose format_version is not 1 is rejected rather than loaded, so an older
+# or newer file can never silently lose games, re-expose unpublished games or
+# match details, or drop subscriptions, invites, experiments or feedback.
+FORMAT_VERSION: Final = 1
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -89,9 +86,16 @@ class JsonFileStore(SavingStore):
             return
         try:
             directory = self._path.with_name(f"{self._path.name}.backups")
-            directory.mkdir(parents=True, exist_ok=True)
+            directory.mkdir(mode=0o700, parents=True, exist_ok=True)
             stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-            shutil.copyfile(self._path, directory / f"{self._path.stem}-{stamp}.json")
+            destination = directory / f"{self._path.stem}-{stamp}.json"
+            with tempfile.NamedTemporaryFile(dir=directory, delete=False) as handle:
+                temporary = Path(handle.name)
+            try:
+                shutil.copyfile(self._path, temporary)
+                temporary.replace(destination)
+            finally:
+                temporary.unlink(missing_ok=True)
             for old in sorted(directory.glob(f"{self._path.stem}-*.json"))[
                 : -self._backup_keep
             ]:
@@ -104,30 +108,13 @@ class JsonFileStore(SavingStore):
 def read_snapshot(path: Path) -> Snapshot:
     contents = path.read_bytes()
     # Check the version before validating, which would fail with a less helpful error.
+    # Only version 1 files load; anything else is rejected outright.
     format_version = _VERSION_ADAPTER.validate_json(contents).format_version
-    if format_version == _V1_FORMAT_VERSION:
-        try:
-            contents = _migrate_v1_to_v2(contents)
-        except (KeyError, TypeError):
-            pass  # fall through; validation below reports the real problem
-    elif format_version not in (2, 3, 4, 5, 6, 7, 8, 9, FORMAT_VERSION):
+    if format_version != FORMAT_VERSION:
         raise ValueError(
             f"{path} has format version {format_version}, expected {FORMAT_VERSION}"
         )
     return _FILE_ADAPTER.validate_json(contents).data
-
-
-def _migrate_v1_to_v2(contents: bytes) -> bytes:
-    """Turns each single-index turn field into a one-element turn set."""
-    file = json.loads(contents)
-    file["format_version"] = FORMAT_VERSION
-    for match in file["data"]["matches"]:
-        turn = match.pop("turn_of_player_index")
-        match["turn_of_player_indices"] = None if turn is None else [turn]
-        for move in match["moves"]:
-            next_turn = move.pop("next_turn_player_index")
-            move["next_turn_player_indices"] = None if next_turn is None else [next_turn]
-    return json.dumps(file).encode()
 
 
 def write_snapshot(path: Path, snapshot: Snapshot) -> None:
@@ -135,6 +122,19 @@ def write_snapshot(path: Path, snapshot: Snapshot) -> None:
     # never leaves a truncated file. The JSON is not pretty-printed: the game code
     # embedded in the data makes pretty files ~2x bigger for no benefit.
     contents = _FILE_ADAPTER.dump_json(_File(format_version=FORMAT_VERSION, data=snapshot))
-    temporary = path.with_name(f"{path.name}.tmp")
-    temporary.write_bytes(contents)
-    temporary.replace(path)
+    # NamedTemporaryFile creates a fresh owner-only file, even with a permissive
+    # umask, and does not follow a pre-existing <path>.tmp symlink. Snapshots and
+    # backups contain account credentials and private match state.
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+        temporary = Path(handle.name)
+        try:
+            handle.write(contents)
+            handle.flush()
+            os.fsync(handle.fileno())
+        except BaseException:
+            temporary.unlink(missing_ok=True)
+            raise
+    try:
+        temporary.replace(path)
+    finally:
+        temporary.unlink(missing_ok=True)

@@ -1,29 +1,24 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <script src="/static/shared/device-storage.js?v=1"></script>
 <meta charset="utf-8">
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-6CCXZQYVE7"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-6CCXZQYVE7');
-</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy Policy — BuildPlay</title>
 <style>
-  body { font-family: system-ui, -apple-system, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #1a1a1a; }
+  html { color-scheme: dark; background: #10141f; }
+  body { font-family: system-ui, -apple-system, sans-serif; max-width: 42rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; color: #eef0f5; background: #10141f; }
+  a { color: #70d5ff; }
   h1 { font-size: 1.6rem; }
   h2 { font-size: 1.15rem; margin-top: 1.8rem; }
-  footer { margin-top: 2.5rem; font-size: 0.85rem; color: #666; }
+  footer { margin-top: 2.5rem; font-size: 0.85rem; color: #b8c2d5; }
 </style>
 </head>
 <body>
 <h1>Privacy Policy for BuildPlay</h1>
-<p>Last updated: October 21, 2026.</p>
+<p data-i18n="ui.privacy.updated">Last updated: December 8, 2026.</p>
 <p>BuildPlay (<a href="https://buildplay.fun/">buildplay.fun</a>) is a platform for
-creating and playing board games online. This policy explains what information we
+playing board games online. This policy explains what information we
 collect and how we use it.</p>
 
 <h2>Information we collect</h2>
@@ -34,37 +29,47 @@ collect and how we use it.</p>
   name and, for Google logins, your email address and profile picture.
   If you log in with a phone number or email address, we store that number or
   address so we can send you login codes.</li>
-  <li><strong>Game activity.</strong> We store the games you create and the matches
-  you play, including moves, so the site can function.</li>
-  <li><strong>Builder agent chats.</strong> When you use the AI assistant in the
-  game builder, we keep the conversation (your messages, the assistant's replies,
-  and when each was sent) together with the game you were editing, so the site
-  operators can review how games were built.</li>
-  <li><strong>Usage analytics.</strong> We use Google Analytics to understand how
-  visitors use the site (pages visited, approximate location, device type).
-  Google Analytics collects this data under Google's own privacy policy; you can
-  opt out with the
+  <li data-i18n="ui.privacy.calls">Chats and calls. BuildPlay stores your messages, conversation membership, shared games and block settings to deliver them to the intended accounts. Participants can retain their copies. When you join a call, participants exchange connection information through BuildPlay. Audio and video travel between participants directly or through our relay. We do not record calls.</li>
+  <li data-i18n="ui.privacy.contacts">Contact matching. When you import contacts from your phone or Google, BuildPlay saves their names, email addresses and phone numbers in your account, including contacts who have not joined. We check for matches on later logins and notify you when we find a new match. You choose whether to send invitations. Deleting your account removes the contacts you imported.</li>
+  <li><strong>Game activity.</strong> We store the matches you play, including moves,
+  so the site can function.</li>
+  <li><strong>Usage analytics.</strong> We use Google Analytics on the website and
+  in the iOS and Android apps for signed-in users, including guests. It records
+  pages and screens viewed, approximate location, and device type. We send your
+  internal BuildPlay account ID so Google Analytics can recognize the same account
+  across sessions or devices. Google collects this data under its privacy policy.
+  Signing out stops collection. On the website you can also use the
   <a href="https://tools.google.com/dlpage/gaoptout">Google Analytics opt-out
   browser add-on</a>.</li>
+  <li><strong>Experiment measurements.</strong> We remember a campaign link in this browser when you visit one. We count
+  campaign link visits in daily totals; signup, match-start, and return measurements
+  are associated with your account so the platform can compare experiment outcomes.
+  Account deletion removes the associated assignments and user-level experiment
+  events.</li>
+  <li><strong data-i18n="ui.privacy.bug_reports_heading">Bug reports.</strong> <span data-i18n="ui.privacy.bug_reports">When you open the bug reporter, we capture the current app screen for you to review. Sending a manual report shares that screenshot, your description, account identifier and profile name, app and device details, and recent app logs, errors, API request timings, navigation and interaction events. Unexpected client errors automatically send recent diagnostics and your account identity when available, without a screenshot, dialog or action from you. Automatic reports have rate limits and duplicate suppression. Recent diagnostics are kept in a bounded in-memory buffer. Pending reports are saved on this device for automatic delivery when a connection is available. We filter credentials from diagnostic text and do not record request bodies or text you type into other forms. Screenshots may show information visible in the app; review the preview before sending.</span></li>
 </ul>
 
 <h2>How we use it</h2>
-<p>We use this information only to operate BuildPlay: to keep you logged in, to
-show you your games and matches, and to let you play with others. Usage analytics
+<p data-i18n="ui.privacy.use">We use this information only to operate BuildPlay: to keep you logged in, to
+show you available games and your matches, and to let you play with others. Usage analytics
 help us understand and improve the site. We do not sell
 your personal information, and we do not share it with third parties except the
 login and messaging providers needed to verify you (Google, Twilio, or our
-email provider), Google Analytics for usage measurement, and only for those purposes.</p>
+email provider), Google Analytics for usage measurement, and OpenAI Codex for
+reviewing and repairing submitted bug reports, and only for those purposes.
+Bug reports are available to platform administrators and the authorized repair
+workflow, rather than other players.</p>
 
 <h2>Data retention and deletion</h2>
-<p>Your account data is kept while your account exists. If you merge one account
-into another, the merged-away account is kept as an alias of the surviving
-account (so old logins keep working) and its games and matches move to the
-survivor.</p>
+<p data-i18n="ui.privacy.retention">Your account data is kept while your account exists. If you merge one account into another, the merged-away account remains an alias of the surviving account so existing logins keep working. Your manual and automatic bug reports, their resolution history and feedback are kept as private support records while your account exists and are removed when account deletion completes. To request deletion, log in, open your profile and select Request account deletion. You can undo the request for 24 hours; permanent deletion may take up to another hour.</p>
+
+<p data-i18n="ui.privacy.token_ledger">Token transaction records are kept permanently, including after account or match deletion. They contain user IDs, token amounts and starting balances, the reason and time of each movement, and match IDs when applicable. They do not contain names or login details.</p>
+<p data-i18n="ui.privacy.recruitment_history">Invitation and recruitment history is kept permanently after account or match deletion. It contains internal account, match, invitation and visitor IDs, inviter relationships, conversion events and timestamps. It does not contain names, contact details, login credentials or request/network data.</p>
 
 <h2>Contact</h2>
 <p>Questions about this policy: <a href="mailto:yoavgamingcoursezibin@gmail.com">yoavgamingcoursezibin@gmail.com</a>.</p>
 
 <footer>© 2026 BuildPlay.</footer>
+<script src="/static/i18n.js?v=11"></script>
 </body>
 </html>

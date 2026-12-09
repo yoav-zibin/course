@@ -1,18 +1,12 @@
 <!doctype html>
 <html lang="en">
   <head>
+  <script src="/static/shared/device-storage.js?v=1"></script>
     <meta charset="utf-8" />
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-6CCXZQYVE7"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-6CCXZQYVE7');
-    </script>
+    <script async fetchpriority="low" src="/static/analytics.js?v=5" data-admin-session></script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Game platform · Statistics</title>
-    <link rel="stylesheet" href="/static/common.css?v=8" />
+    <title data-i18n="ui.page.stats">BuildPlay · Statistics</title>
+    <link rel="stylesheet" href="/static/common.css?v=22" />
     <script>
       // Framed mode for the /admin tabs: hide this page's own top bar.
       if (new URLSearchParams(location.search).has("frame")) {
@@ -153,26 +147,93 @@
       #error {
         color: var(--color-error);
       }
+
+      .table-scroll {
+        overflow-x: auto;
+      }
+
+      .experiment-results {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .experiment-panel {
+        min-width: 0;
+      }
+
+      .experiment-manager {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+        gap: var(--space-md);
+        margin-top: var(--space-md);
+      }
+
+      .experiment-manager-item {
+        min-width: 0;
+      }
+
+      .experiment-form {
+        display: grid;
+        gap: var(--space-sm);
+        padding: var(--space-md);
+        background: var(--color-bg-1);
+        border: 1px solid var(--color-border-2);
+        border-radius: var(--radius-md);
+      }
+
+      .experiment-form label {
+        display: grid;
+        gap: var(--space-xs);
+      }
+
+      .experiment-form [role="status"] {
+        overflow-wrap: anywhere;
+      }
+
+      .experiment-help {
+        margin-top: var(--space-sm);
+        padding: var(--space-sm) var(--space-md);
+        border: 1px solid var(--color-border-2);
+        border-radius: var(--radius-md);
+      }
+
+      .experiment-help summary {
+        cursor: pointer;
+        font-weight: 600;
+      }
+
+      .experiment-help ol {
+        padding-left: 1.5rem;
+      }
+
+      .experiment-help li + li {
+        margin-top: var(--space-xs);
+      }
+
+      .variant-actions {
+        white-space: nowrap;
+      }
+
+      .delete-status {
+        display: block;
+        white-space: normal;
+        max-width: 220px;
+      }
     </style>
   </head>
   <body>
     <header class="topbar">
-      <h1>Game platform</h1>
-      <nav>
-        <a href="/portal">Portal</a>
-        <a href="/builder">Builder</a>
-        <a href="/admin">Admin</a>
-      </nav>
+      <h1 data-i18n="ui.app_name">BuildPlay</h1>
     </header>
     <main>
       <div class="toolbar">
-        <button id="refresh">Refresh</button>
+        <button id="refresh" data-i18n="ui.action.refresh">Refresh</button>
         <span id="freshness" class="muted"></span>
         <span id="error"></span>
       </div>
       <div id="content"></div>
     </main>
-    <script src="/static/common.js?v=2"></script>
-    <script src="/static/stats.js?v=3"></script>
+    <script src="/static/common.js?v=42"></script>
+    <script src="/static/i18n.js?v=11"></script>
+    <script src="/static/stats.js?v=11"></script>
   </body>
 </html>

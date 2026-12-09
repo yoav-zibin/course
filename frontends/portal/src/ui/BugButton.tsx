@@ -1,0 +1,157 @@
+import {LoadingSpinner} from './LoadingSpinner';
+import React,{useCallback,useEffect,useLayoutEffect,useMemo,useRef} from 'react';
+import {findNodeHandle,Platform,Pressable,StyleSheet,Text,View,useWindowDimensions} from 'react-native';
+import {Gesture,GestureDetector} from 'react-native-gesture-handler';
+import Animated,{useAnimatedStyle,useSharedValue,withDelay,withTiming} from 'react-native-reanimated';
+import {scheduleOnRN,scheduleOnUI} from 'react-native-worklets';
+import {useSafeAreaInsets} from 'react-native-safe-area-context';
+import {BugGlyph} from './BugGlyph';
+import {MenuGlyph} from './MenuGlyph';
+import {FocusGlyph} from './FocusGlyph';
+import {HistoryGlyph,historyButtons} from './HistoryGlyph';
+import {copyText} from '../platform/i18n';
+import {bugButtonLabel,focusButtonLabel,openBugReport,toggleFocusFromButton,type BugButtonProps} from './bugControl';
+import {BUG_HEIGHT,BUG_WIDTH,bugBounds,clampBugPoint,MATCH_DOCK_HEIGHT,matchControlsSize,matchDockButtonWidth,matchDockSize,normalizedBugPoint,resolveBugPoint,setBugPosition,useBugPosition,type BugBounds,type BugPoint} from './bugPosition';
+import {recordDiagnosticEvent,recordDiagnosticLog} from '../core/diagnostics';
+import {protectBugControlGesture} from '../platform/legacy';
+import {createBugGestureProtection} from './bugGestureProtection';
+export function BugButton({toolbarLinks,onMenuPress,menuLabel,alignHeader=false,menuExpanded=false,history,matchStatus,matchClock,focused=false,onToggleFocus}:BugButtonProps={}){
+  const insets=useSafeAreaInsets(),{width,height}=useWindowDimensions(),saved=useBugPosition();
+  const grouped=Boolean(onToggleFocus),docked=grouped&&!focused,compact=matchControlsSize(width,insets);
+  const size=docked?matchDockSize(width,insets,Boolean(history)):grouped?compact:{width:BUG_WIDTH,height:BUG_HEIGHT};
+  const {width:controlWidth,height:controlHeight}=size;
+  const split=docked&&size.height>MATCH_DOCK_HEIGHT;
+  const bounds=bugBounds(width,height,insets,undefined,size);
+  const defaultHeaderPoint={x:bounds.left,y:Math.min(bounds.bottom,bounds.top+14)};
+  const point=alignHeader&&!grouped&&!saved?defaultHeaderPoint:resolveBugPoint(docked?null:saved,bounds);
+  const translation=useSharedValue(point);
+  const limits=useSharedValue(bounds);
+  const origin=useSharedValue(point);
+  const dragging=useSharedValue(false);
+  const buttons=docked&&history?historyButtons(history):[];
+  const fixedSlots=grouped?2+Number(docked&&Boolean(onMenuPress)):1;
+  const slots=fixedSlots+buttons.length;
+  const slotWidth=split?44:docked?matchDockButtonWidth(controlWidth,slots):(controlWidth-2)/slots;
+  const buttonHeight=split?44:controlHeight-2;
+  const disabledSlots=buttons.reduce((mask,button,i)=>button.disabled?mask|(1<<(i+fixedSlots)):mask,0);
+  const pressedSlot=useSharedValue(0),pressedOpacity=useSharedValue(0);
+  const pressedStyle=useAnimatedStyle(()=>({opacity:pressedOpacity.value,transform:[{translateX:pressedSlot.value*slotWidth}]}));
+  const timing=useSharedValue({start:0,last:0,inputs:0,maxGap:0,slowGaps:0});
+  useLayoutEffect(()=>{
+    scheduleOnUI((nextBounds:BugBounds,nextPoint:BugPoint)=>{
+      'worklet';
+      limits.value=nextBounds;
+      if(!dragging.value)translation.value=nextPoint;
+    },bounds,point);
+  },[bounds.left,bounds.top,bounds.right,bounds.bottom,point.x,point.y,dragging,limits,translation]);
+  const style=useAnimatedStyle(()=>({
+    transform:[{translateX:translation.value.x},{translateY:translation.value.y}],
+  }));
+  const nativeView=useRef<React.ComponentRef<typeof View>>(null);
+  const protectionReported=useRef<boolean|undefined>(undefined);
+  const protection=useRef<ReturnType<typeof createBugGestureProtection>|null>(null);
+  useEffect(()=>{
+    if(Platform.OS!=='android'||Number(Platform.Version)<29)return;
+    const registration=createBugGestureProtection({
+      getTag:()=>findNodeHandle(nativeView.current)??null,protect:protectBugControlGesture,
+      afterFrame:callback=>{const id=requestAnimationFrame(callback);return()=>cancelAnimationFrame(id);},
+      later:callback=>{const id=setTimeout(callback,50);return()=>clearTimeout(id);},
+      onResult:result=>{
+        if(protectionReported.current===result.protected)return;
+        protectionReported.current=result.protected;
+        if(result.protected)recordDiagnosticEvent('bug_control_gesture_protected',{attempts:result.attempts});
+        else recordDiagnosticLog('warn','bug_gesture_exclusion',result);
+      },
+    });
+    protection.current=registration;
+    registration.register();
+    return()=>{registration.dispose();protection.current=null;};
+  },[]);
+  const protectGesture=()=>protection.current?.register();
+  const commitDrag=useCallback((placed:BugPoint,endBounds:BugBounds,trace:{start:number;inputs:number;maxGap:number;slowGaps:number},
+                   endedAt:number,canceled:boolean,cursor:BugPoint)=>{
+    if(docked&&!canceled){
+      const floatingBounds=bugBounds(width,height,insets,undefined,compact);
+      placed=clampBugPoint({x:cursor.x-compact.width/2,y:cursor.y-compact.height/2},floatingBounds);
+      setBugPosition(normalizedBugPoint(placed,floatingBounds));
+      onToggleFocus?.();
+    }else if(!docked)setBugPosition(normalizedBugPoint(placed,endBounds));
+    recordDiagnosticEvent('drag_performance',{
+      surface:'floating_controls',execution:'native_ui',outcome:canceled?'cancelled':'released',
+      input_events:trace.inputs,duration_ms:endedAt-trace.start,max_ui_update_gap_ms:trace.maxGap,
+      ui_gaps_over_34ms:trace.slowGaps,js_release_delay_ms:Math.max(0,Date.now()-endedAt),
+    });
+    if(!canceled)recordDiagnosticEvent('bug_control_moved',{x:Math.round(placed.x),y:Math.round(placed.y)});
+  },[compact.width,compact.height,docked,height,insets,onToggleFocus,width]);
+  const move=useCallback((x:number,y:number)=>{
+    'worklet';
+    const box=limits.value;
+    translation.value={
+      x:Math.max(box.left,Math.min(box.right,origin.value.x+x)),
+      y:Math.max(box.top,Math.min(box.bottom,origin.value.y+y)),
+    };
+  },[limits,origin,translation]);
+  // The direct detector attaches to the transformed control itself. A separate
+  // layout-less detector host gives Android accessibility a zero-height parent.
+  const pan=useMemo(()=>Gesture.Pan().minDistance(5).maxPointers(1)
+    .runOnJS(false).cancelsTouchesInView(true)
+    .onTouchesDown(event=>{
+      'worklet';
+      const touch=event.changedTouches[0];if(!touch)return;
+      const x=touch.x>=0&&touch.x<=controlWidth?touch.x:touch.absoluteX-translation.value.x;
+      const y=touch.y>=0&&touch.y<=controlHeight?touch.y:touch.absoluteY-translation.value.y;
+      const slot=Math.min(slots-1,Math.max(0,Math.floor((x-1)/slotWidth)));
+      pressedSlot.value=slot;
+      pressedOpacity.value=!split&&x>=0 && x<slots*slotWidth && y>=0 && y<=buttonHeight && !(disabledSlots&(1<<slot))?1:0;
+    })
+    .onTouchesUp(()=>{
+      'worklet';
+      pressedOpacity.value=withDelay(65,withTiming(0,{duration:65}));
+    })
+    .onTouchesCancelled(()=>{'worklet';pressedOpacity.value=withTiming(0,{duration:90});})
+    .onStart(event=>{
+      'worklet';
+      const now=Date.now();
+      pressedOpacity.value=0;
+      origin.value=translation.value;
+      dragging.value=true;
+      timing.value={start:now,last:now,inputs:0,maxGap:0,slowGaps:0};
+      move(event.translationX,event.translationY);
+    })
+    .onUpdate(event=>{
+      'worklet';
+      const now=Date.now(),previous=timing.value,gap=Math.max(0,now-previous.last);
+      timing.value={start:previous.start,last:now,inputs:previous.inputs+1,
+        maxGap:Math.max(previous.maxGap,gap),slowGaps:previous.slowGaps+(gap>=34?1:0)};
+      move(event.translationX,event.translationY);
+    })
+    .onEnd((event,success)=>{
+      'worklet';
+      if(success)move(event.translationX,event.translationY);
+      else if(docked)translation.value=origin.value;
+      dragging.value=false;
+      scheduleOnRN(commitDrag,translation.value,limits.value,timing.value,Date.now(),!success,{x:event.absoluteX,y:event.absoluteY});
+    }),[split,buttonHeight,commitDrag,controlHeight,controlWidth,disabledSlots,docked,dragging,limits,move,origin,pressedOpacity,pressedSlot,slots,slotWidth,timing,translation]);
+  const buttonStyle=({pressed,focused}:any)=>[styles.button,{height:buttonHeight},docked&&{flex:0,width:slotWidth},pressed&&{backgroundColor:'#465572'},focused&&{outlineColor:'#70d5ff',outlineStyle:'solid',outlineWidth:2}];
+  return <GestureDetector gesture={pan}><Animated.View ref={nativeView} collapsable={false} onLayout={protectGesture} testID={grouped?'match-floating-controls':undefined} style={[styles.position,{left:0,top:0,width:controlWidth,height:controlHeight},style]}>
+    <Animated.View pointerEvents="none" accessible={false} style={[styles.pressHighlight,{width:slotWidth,height:buttonHeight},pressedStyle]}/>
+    {docked&&onMenuPress&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={(menuLabel??copyText('Match menu'))} accessibilityState={{expanded:menuExpanded}}
+      onPress={onMenuPress} style={buttonStyle} testID="match-menu-button"><MenuGlyph/></Pressable>}
+    <Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={bugButtonLabel()}
+      onPress={openBugReport} style={buttonStyle} testID="bug-report-button"><BugGlyph/></Pressable>
+    {onToggleFocus&&<Pressable android_ripple={{color:'#465572'}} accessibilityRole="button" accessibilityLabel={focusButtonLabel(focused)}
+      onPress={()=>toggleFocusFromButton(focused,onToggleFocus)} style={buttonStyle} testID="match-focus-button"><FocusGlyph focused={focused}/></Pressable>}
+    {buttons.map((control,index)=><Pressable android_ripple={{color:'#465572'}} key={control.id} accessibilityRole="button" accessibilityLabel={control.label} accessibilityState={{disabled:control.disabled,busy:control.busy}} disabled={control.disabled}
+      onPress={()=>{if(!control.disabled){recordDiagnosticEvent('press',{label:control.label});control.onPress();}}} style={state=>[buttonStyle(state),split&&{position:'absolute',left:index*slotWidth,top:45},control.disabled&&styles.disabled]} testID={control.id}>{control.busy?<LoadingSpinner decorative color="#eef0f5"/>:<HistoryGlyph kind={control.kind}/>}</Pressable>)}
+    {docked&&(matchStatus||matchClock)&&<View pointerEvents="none" style={[styles.historySummary,split&&{position:'absolute',left:220,right:0,top:47}]}>
+      {matchStatus&&<Text testID="history-status" accessibilityLiveRegion="polite" numberOfLines={matchClock?1:2} style={styles.historyStatus}>{matchStatus}</Text>}
+      {matchClock}
+    </View>}
+    {docked&&!menuExpanded&&toolbarLinks}
+  </Animated.View></GestureDetector>;
+}
+const styles=StyleSheet.create({position:{position:'absolute',flexDirection:'row',direction:'ltr',backgroundColor:'#171c2a',borderWidth:1,borderColor:'#3b4760',borderRadius:8,zIndex:2147483647,elevation:100},
+  pressHighlight:{position:'absolute',left:0,top:0,backgroundColor:'#465572',borderRadius:7},
+  button:{flex:1,minWidth:0,alignItems:'center',justifyContent:'center',borderRadius:7},disabled:{opacity:.35},
+  historySummary:{flex:1,minWidth:0,alignSelf:'center',alignItems:'flex-end',marginHorizontal:8},
+  historyStatus:{maxWidth:'100%',fontSize:13,textAlign:'right',color:'#d7e0ed'}});

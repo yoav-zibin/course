@@ -1,0 +1,647 @@
+"""Portable presentation reducers: JSON in, JSON out, in a bounded QuickJS VM.
+
+The authoritative rules remain GameLogic. Presentation gets only the viewer's
+state_changed message and local interaction state; it has no platform bindings.
+The schema is also the public native-renderer contract.
+"""
+
+from __future__ import annotations
+
+import asyncio
+import base64
+import binascii
+import json
+from functools import lru_cache
+from pathlib import Path
+
+import quickjs
+from fastapi import Request
+from jsonschema import Draft202012Validator
+from referencing import Registry
+
+SCHEMA_PATH = Path(__file__).with_name("schemas") / "declarative-ui.schema.json"
+SCHEMA = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+MAX_SPEC_BYTES = 350_000
+MAX_MESSAGE_BYTES = 900_000
+MAX_RESULT_BYTES = 256_000
+TIME_LIMIT_SECONDS = 0.05
+MEMORY_LIMIT_BYTES = 16 * 1024 * 1024
+EXAMPLE_IDS = (
+    "tictactoe", "connect4", "reversi", "nim", "mancala", "gomoku", "hex",
+    "domineering", "memory", "pig", "backgammon", "battleship", "checkers",
+    "chess", "four_player_chess", "quoridor", "crazy_eights", "go_fish",
+    "hearts", "spades", "guess_who", "go_9", "go_13", "go_19",
+)
+EXAMPLE_DIRECTORY = Path(__file__).with_name("games") / "declarative"
+
+
+@lru_cache(maxsize=len(EXAMPLE_IDS))
+def _example_json(kind):
+    return (EXAMPLE_DIRECTORY / (kind + ".json")).read_bytes()
+
+
+@lru_cache(maxsize=1)
+def _example_index():
+    result = []
+    for kind in EXAMPLE_IDS:
+        body = json.loads(_example_json(kind))
+        result.append({"id": kind, "name": body["name"], "description": body["description"],
+                       "url": "/games/declarative/examples/" + kind})
+    return {"examples": result}
+
+_SPEC_VALIDATOR = Draft202012Validator(SCHEMA, registry=Registry())
+_RESPONSE_VALIDATOR = Draft202012Validator(
+    {"$ref": "#/$defs/response", "$defs": SCHEMA["$defs"]}, registry=Registry()
+)
+_MESSAGE_VALIDATOR = Draft202012Validator(
+    {"$ref": "#/$defs/message", "$defs": SCHEMA["$defs"]}, registry=Registry()
+)
+
+
+class DeclarativeUIError(ValueError):
+    """An invalid package, message, reducer or scene, safe to report to an author."""
+
+
+def _encoded(value, limit, label):
+    stack = [(value, 0)]
+    while stack:
+        item, depth = stack.pop()
+        if depth > 64:
+            raise DeclarativeUIError(f"{label} must be at most 64 levels deep")
+        if isinstance(item, dict):
+            stack.extend((child, depth + 1) for child in item.values())
+        elif isinstance(item, list):
+            stack.extend((child, depth + 1) for child in item)
+    try:
+        encoded = json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+    except (TypeError, ValueError, RecursionError) as exc:
+        raise DeclarativeUIError(f"{label} must contain finite JSON values") from exc
+    if len(encoded.encode("utf-8")) > limit:
+        raise DeclarativeUIError(f"{label} exceeds {limit} UTF-8 bytes")
+    return encoded
+
+
+def _validate(validator, value, label):
+    error = next(validator.iter_errors(value), None)
+    if error:
+        location = ".".join(map(str, error.absolute_path)) or "$"
+        # Schema errors can include arbitrary author code or asset data. Report
+        # the location and keyword rather than reflecting their contents.
+        raise DeclarativeUIError(f"{label} at {location} violates {error.validator}")
+
+
+def _unique(items, label):
+    ids = [item["id"] for item in items]
+    if len(set(ids)) != len(ids):
+        raise DeclarativeUIError(f"{label} IDs must be unique")
+    return set(ids)
+
+
+def _asset_reference(name, assets):
+    if name is not None and name not in assets:
+        raise DeclarativeUIError("Unknown asset reference")
+
+
+def validate_spec(spec):
+    """Validate shape, topology, references and inline image data without I/O."""
+    _encoded(spec, MAX_SPEC_BYTES, "Declarative package")
+    _validate(_SPEC_VALIDATOR, spec, "Declarative package")
+    boards = spec["boards"]
+    _unique(boards, "Board")
+    assets = spec.get("assets", {})
+    for asset in assets.values():
+        uri, media_type = asset["uri"], asset["media_type"]
+        prefix = "data:" + media_type + ";base64,"
+        if not uri.startswith(prefix):
+            raise DeclarativeUIError("Inline asset URI must match its media_type")
+        try:
+            data = base64.b64decode(uri[len(prefix):], validate=True)
+        except (binascii.Error, ValueError) as exc:
+            raise DeclarativeUIError("Inline asset must be valid base64") from exc
+        if len(data) > 120_000:
+            raise DeclarativeUIError("Each inline asset must be at most 120000 bytes")
+        if media_type == "image/png" and not data.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise DeclarativeUIError("PNG asset has an invalid signature")
+        if media_type == "image/jpeg" and not data.startswith(b"\xff\xd8\xff"):
+            raise DeclarativeUIError("JPEG asset has an invalid signature")
+        if media_type == "image/svg+xml":
+            import re
+            import xml.etree.ElementTree as ET
+            from game_platform.game_artifacts import validate_image
+            try:
+                svg = data.decode("utf-8")
+                validate_image({"caption": "Declarative asset", "svg": svg})
+                if re.search(r"<\?(?!xml\s)|url\(\s*(?!#[\w-]+\s*\))", svg, re.I):
+                    raise ValueError("SVG processing instructions or external resources")
+                for element in ET.fromstring(svg).iter():
+                    if element.tag.startswith("{") and not element.tag.startswith("{http://www.w3.org/2000/svg}"):
+                        raise ValueError("Foreign SVG namespace")
+                    if any(key.split("}")[-1].lower().startswith("on") for key in element.attrib):
+                        raise ValueError("SVG event handlers")
+            except Exception as exc:
+                raise DeclarativeUIError("SVG asset must use the platform's inert SVG subset") from exc
+    for board in boards:
+        _asset_reference(board.get("background_asset"), assets)
+        cells = _unique(board.get("cells", []), "Cell")
+        if board["kind"] in ("hex", "graph", "track") and not cells:
+            raise DeclarativeUIError("Hex, graph and track boards require nonempty cells")
+        if board["kind"] == "grid" and board["rows"] * board["columns"] > 2048:
+            raise DeclarativeUIError("A grid may have at most 2048 cells")
+        for link in board.get("links", []):
+            if link["from"] not in cells or link["to"] not in cells:
+                raise DeclarativeUIError("Board links must reference existing explicit cells")
+    for piece_type in spec["piece_types"].values():
+        _asset_reference(piece_type.get("asset"), assets)
+        _asset_reference(piece_type.get("back_asset"), assets)
+    return spec
+
+
+def validate_response(spec, response):
+    _encoded(response, MAX_RESULT_BYTES, "Reducer response")
+    _validate(_RESPONSE_VALIDATOR, response, "Reducer response")
+    scene = response["scene"]
+    ids = set()
+    for kind in ("pieces", "targets", "labels", "controls", "paths"):
+        group = _unique(scene.get(kind, []), kind.capitalize())
+        if group & ids:
+            raise DeclarativeUIError("Scene IDs must be unique across all element kinds")
+        ids.update(group)
+    boards = {board["id"]: board for board in spec["boards"]}
+    assets = spec.get("assets", {})
+    targets = {target["id"]: target for target in scene.get("targets", [])}
+    # Target previews are ghost cells on the target's own board.
+    previews = [{"board": target["board"], "position": cell["position"]}
+                for target in scene.get("targets", []) for cell in target.get("preview", [])]
+    for target in scene.get("targets", []):
+        for cell in target.get("preview", []):
+            _asset_reference(cell.get("asset"), assets)
+    for item in [*scene.get("pieces", []), *scene.get("targets", []), *previews]:
+        board = boards.get(item["board"])
+        if board is None:
+            raise DeclarativeUIError("Scene references an unknown board")
+        position = item["position"]
+        if "cell" in position:
+            cell = position["cell"]
+            if board.get("cells"):
+                exists = any(other["id"] == cell for other in board["cells"])
+            elif board["kind"] == "grid":
+                exists = cell.isascii() and cell.isdigit() and str(int(cell)) == cell and int(cell) < board["rows"] * board["columns"]
+            else:
+                exists = False
+            if not exists:
+                raise DeclarativeUIError("Scene references an unknown board cell")
+    for piece in scene.get("pieces", []):
+        if piece["type"] not in spec["piece_types"]:
+            raise DeclarativeUIError("Scene references an unknown piece type")
+        _asset_reference(piece.get("asset"), assets)
+        for target in piece.get("move_targets", []):
+            if target not in targets:
+                raise DeclarativeUIError("Piece move_targets must reference scene targets")
+    for target in scene.get("targets", []):
+        _asset_reference(target.get("asset"), assets)
+    for control in scene.get("controls", []):
+        if control["kind"] == "choice" and not control.get("options"):
+            raise DeclarativeUIError("Choice controls require nonempty options")
+        if "min" in control and "max" in control and control["min"] > control["max"]:
+            raise DeclarativeUIError("Control min must not exceed max")
+    validate_piece_composition(spec, scene)
+    if "timeline" in response:
+        validate_timeline(spec, scene, response["timeline"])
+    validate_move_animations(spec, scene, response.get("last_move_animations"))
+    validate_scene_animations(spec, scene, response.get("animations", []))
+    return response
+
+
+def validate_piece_composition(spec, scene):
+    pieces = {p["id"]: p for p in scene.get("pieces", [])}
+    for piece in pieces.values():
+        shape = spec["piece_types"][piece["type"]]["shape"]
+        if shape == "card_pile" and "count" not in piece:
+            raise DeclarativeUIError("Card piles require a count")
+        hand = piece.get("hand")
+        if hand and (hand["index"] >= hand["count"] or "parent" in piece):
+            raise DeclarativeUIError("Hand slot must be within its hand on the board")
+        current = piece
+        depth = 0
+        while "parent" in current:
+            parent = pieces.get(current["parent"])
+            if not parent or parent["board"] != current["board"] or "cell" in current["position"]:
+                raise DeclarativeUIError("Children require a same-board parent and local x/y")
+            depth += 1
+            if depth > 8:
+                raise DeclarativeUIError("Cyclic or too deeply nested piece group")
+            current = parent
+
+
+def visible_pieces(scene):
+    """Composition has already checked every parent chain."""
+    pieces = {p["id"]: p for p in scene.get("pieces", [])}
+    def visible(piece):
+        while not piece.get("hidden"):
+            if "parent" not in piece:
+                return True
+            piece = pieces[piece["parent"]]
+        return False
+    return {key: piece for key, piece in pieces.items() if visible(piece)}
+
+
+def validate_timeline(spec, scene, timeline):
+    pieces = visible_pieces(scene)
+    boards = {b["id"]: b for b in spec["boards"]}
+    duration = count = 0
+    last = {}
+    for step in timeline["steps"]:
+        ids = set()
+        length = 0
+        for clip in step:
+            id_ = clip["piece_id"]
+            if id_ in ids or (id_ in pieces) == bool(clip.get("exit")):
+                raise DeclarativeUIError("Invalid timeline target or repeated target within a step")
+            ids.add(id_)
+            count += 1
+            length = max(length, clip.get("delay_ms", 0) +
+                         clip.get("duration_ms", spec.get("motion", {}).get("move_ms", 1440)))
+            for pose in (clip.get("from", {}), clip.get("to", {})):
+                if "position" not in pose:
+                    continue
+                board_id = pose.get("board") or pieces.get(id_, {}).get("board")
+                board = boards.get(board_id)
+                if not board:
+                    raise DeclarativeUIError("Exit positions require an explicit board")
+                if pieces.get(id_, {}).get("parent") and ("cell" in pose["position"] or "board" in pose):
+                    raise DeclarativeUIError("Child animations use local x/y")
+                if "cell" in pose["position"]:
+                    validate_scene_animations(spec, {"pieces": [{"id": id_, "board": board_id}]},
+                                              [{"piece_id": id_, "from": pose}])
+            last[id_] = clip
+        duration += length
+    if count > 128 or duration > 30_000:
+        raise DeclarativeUIError("Timeline exceeds 128 clips or 30000ms")
+    if any("to" in clip and not clip.get("exit") for clip in last.values()):
+        raise DeclarativeUIError("The last clip for a remaining piece must end at its scene pose")
+
+
+def validate_scene_animations(spec, scene, animations):
+    """Validate explicit per-response animation references after schema validation."""
+    boards = {board["id"]: board for board in spec["boards"]}
+    pieces = visible_pieces(scene)
+    seen = set()
+    for animation in animations:
+        piece_id = animation["piece_id"]
+        if piece_id not in pieces or piece_id in seen:
+            raise DeclarativeUIError("Scene animation must reference a unique visible final scene piece")
+        seen.add(piece_id)
+        start = animation["from"]
+        if "position" not in start:
+            continue
+        if "parent" in pieces[piece_id] and ("board" in start or "cell" in start["position"]):
+            raise DeclarativeUIError("Child animations use local x/y")
+        board = boards.get(start.get("board", pieces[piece_id]["board"]))
+        if board is None:
+            raise DeclarativeUIError("Scene animation references an unknown board")
+        at = start["position"]
+        if "cell" not in at:
+            continue
+        cell = at["cell"]
+        if board.get("cells"):
+            exists = any(other["id"] == cell for other in board["cells"])
+        elif board["kind"] == "grid":
+            exists = (cell.isascii() and cell.isdigit() and str(int(cell)) == cell
+                      and int(cell) < board["rows"] * board["columns"])
+        else:
+            exists = False
+        if not exists:
+            raise DeclarativeUIError("Scene animation references an unknown board cell")
+
+
+def validate_move_animations(spec, scene, animations):
+    """Check references, sequential continuity and final positions after schema validation."""
+    if animations is None:
+        return
+    boards = {board["id"]: board for board in spec["boards"]}
+    pieces = visible_pieces(scene)
+
+    def point(item):
+        board = boards.get(item["board"])
+        if board is None:
+            raise DeclarativeUIError("Move animation references an unknown board")
+        at = item["position"]
+        if "cell" in at:
+            cell = at["cell"]
+            if board.get("cells"):
+                at = next((other for other in board["cells"] if other["id"] == cell), None)
+                if at is None:
+                    raise DeclarativeUIError("Move animation references an unknown cell")
+            elif (board["kind"] == "grid" and cell.isascii() and cell.isdigit()
+                  and str(int(cell)) == cell and int(cell) < board["rows"] * board["columns"]):
+                index = int(cell)
+                at = {"x": (index % board["columns"] + .5) * board["width"] / board["columns"],
+                      "y": (index // board["columns"] + .5) * board["height"] / board["rows"]}
+            else:
+                raise DeclarativeUIError("Move animation references an unknown cell")
+        x, y = at["x"] + board.get("x", 0), at["y"] + board.get("y", 0)
+        if hand := item.get("hand"):
+            columns = hand.get("columns", hand["count"])
+            row, column = divmod(hand["index"], columns)
+            size = min(columns, hand["count"] - row * columns)
+            x += (column - (size - 1) / 2) * hand["spacing"]
+            y += row * hand.get("row_spacing", 0)
+        return x, y
+
+    def same(first, second):
+        return all(abs(a - b) < .000001 for a, b in zip(first, second))
+
+    ends = {}
+    duration = 0
+    for animation in animations:
+        piece_id = animation["piece_id"]
+        if piece_id not in pieces:
+            raise DeclarativeUIError("Move animation must reference a visible final scene piece")
+        if "parent" in pieces[piece_id]:
+            raise DeclarativeUIError("Use local timeline clips to animate group members")
+        duration += animation.get("duration_ms", spec.get("motion", {}).get("move_ms", 1440))
+        if duration > 30000:
+            raise DeclarativeUIError("Move animations must finish within 30000ms")
+        points = [point(item) for item in animation["path"]]
+        if piece_id in ends and not same(ends[piece_id], points[0]):
+            raise DeclarativeUIError("Successive paths for a piece must join")
+        ends[piece_id] = points[-1]
+    for piece_id, end in ends.items():
+        if not same(end, point(pieces[piece_id])):
+            raise DeclarativeUIError("Move animations must end at the final scene position")
+
+
+class DeclarativeLogic:
+    """Stateless presentation VM; local state crosses the boundary only as JSON."""
+
+    def __init__(self, spec):
+        validate_spec(spec)
+        # Detach caller mutations so validation and execution use the same source.
+        self.spec = json.loads(_encoded(spec, MAX_SPEC_BYTES, "Declarative package"))
+
+    @staticmethod
+    def _context():
+        context = quickjs.Context()
+        context.set_memory_limit(MEMORY_LIMIT_BYTES)
+        context.set_time_limit(TIME_LIMIT_SECONDS)
+        context.set_max_stack_size(256 * 1024)
+        return context
+
+    def presentation_view(self, message):
+        """Inspect derived public presentation data in the bounded authoring VM."""
+        source = self.spec["ui_code"]
+        state = message.get("view", message.get("state"))
+        if "gameUI.presentView" not in source:
+            return state
+        players = [
+            {"id": player["player_id"], "display_name": player.get("name", ""),
+             "kind": player["kind"], "picture_url": player.get("picture_url", ""),
+             "active": player.get("active", True)}
+            for player in message.get("players", [])
+        ]
+        seat = message.get("my_player_index")
+        viewer = players[seat]["id"] if seat is not None else None
+        args = [state, viewer, {"players": players, "move_count": message.get("move_count", 0),
+                               "pot": message.get("token_pot", 0)}]
+        context = self._context()
+        try:
+            context.eval("Math.random = function(){throw new Error('randomness is unavailable in presentation')}; Date = undefined;")
+            context.eval(source)
+            result = context.eval("JSON.stringify(gameUI.presentView(..." +
+                                  _encoded(args, MAX_MESSAGE_BYTES, "Presentation arguments") + "))")
+            return json.loads(result)
+        except (quickjs.JSException, TypeError, ValueError) as exc:
+            raise DeclarativeUIError("Public presentation view could not be inspected") from exc
+
+    def reduce(self, message, local_state=None):
+        message_json = _encoded(message, MAX_MESSAGE_BYTES, "Reducer message")
+        _validate(_MESSAGE_VALIDATOR, message, "Reducer message")
+        local_json = _encoded(local_state, MAX_RESULT_BYTES, "Local state")
+        context = self._context()
+        try:
+            context.eval("Math.random = function(){throw new Error('randomness is unavailable in presentation')}; Date = undefined;")
+            context.eval(self.spec["ui_code"])
+            result = context.eval(
+                "(() => {const message=JSON.parse(" + json.dumps(message_json) + ");"
+                "const result=gameUI.reduce(message,JSON.parse(" + json.dumps(local_json) + "));"
+                "if(message.type==='state_changed'&&typeof gameUI.getLastMoveAnimations==='function'){"
+                "const animations=gameUI.getLastMoveAnimations(message.view||message.state,result.scene);"
+                "if(animations!==undefined)result.last_move_animations=animations;}"
+                "return JSON.stringify(result);})()"
+            )
+            if not isinstance(result, str) or len(result.encode("utf-8")) > MAX_RESULT_BYTES:
+                raise DeclarativeUIError("Reducer must return a JSON response under 256000 bytes")
+            response = json.loads(result)
+        except (quickjs.JSException, ValueError, TypeError, RecursionError) as exc:
+            if isinstance(exc, DeclarativeUIError):
+                raise
+            raise DeclarativeUIError("Presentation reducer failed or exceeded its time/memory limit") from exc
+        validate_response(self.spec, response)
+        if "make_move" in response:
+            state = message if message["type"] == "state_changed" else message.get("state_changed", {})
+            if (message["type"] != "ui_event" or state.get("acting_for_player_index") is None
+                    or state.get("status") != "ongoing" or state.get("replay") is not None):
+                raise DeclarativeUIError("Only a current player UI event may emit make_move")
+        return response
+
+
+def client_document(spec):
+    """Compatibility document using the same React Native web game renderer."""
+    return _client_document(spec, asset_query="")
+
+
+def _client_document(spec, *, asset_query):
+    def data(value):
+        # Recorded test payloads canonicalize object-key order. Keep the generated
+        # host byte-identical after a stored submission is loaded again.
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True).replace("<", "\\u003c")
+    return (
+        '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<style>html,body,#root{height:100%;margin:0}body{background:#10141f}#root{display:flex}</style><div id="root"></div>'
+        '<script type="application/json" id="i18n-strings">' + data(spec.get("strings", {})) + '</script>'
+        '<script type="application/json" id="declarative-spec">' + data(spec) + '</script>'
+        '<script src="/static/app/compat.js"></script>'
+    )
+
+
+# Exact historical templates are retained only to verify recorded import hashes.
+# They are never selected by the player application or emitted for new games.
+def _legacy_client_document(spec, *, asset_query):
+    def data(value):
+        # Recorded test payloads canonicalize object-key order. Keep the generated
+        # host byte-identical after a stored submission is loaded again.
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"), sort_keys=True).replace("<", "\\u003c")
+    return (
+        '<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1">'
+        '<link rel="stylesheet" href="/static/declarative-ui.css' + asset_query + '"><div id="declarative-game"></div>'
+        '<script type="application/json" id="i18n-strings">' + data(spec.get("strings", {})) + '</script>'
+        '<script type="application/json" id="declarative-spec">' + data(spec) + '</script>'
+        '<script src="/static/declarative-ui.js' + asset_query + '"></script><script>'
+        'const host=DeclarativeUI.mount(document.getElementById("declarative-game"),'
+        'JSON.parse(document.getElementById("declarative-spec").textContent),'
+        '{onMove:move=>parent.postMessage({type:"make_move",move},"*"),'
+        'onReady:()=>parent.postMessage({type:"game_ready"},"*")});'
+        'addEventListener("message",event=>{if(event.source===parent&&event.data?.type==="state_changed")host.send(event.data)});'
+        '</script>'
+    )
+
+
+def accepted_platform_host(spec, code):
+    """Exact current/legacy trusted templates, preserving recorded payload hashes.
+
+    New submissions without client_code use the current versioned asset URLs.
+    Stored submissions keep their known versioned or original unversioned host
+    byte-for-byte so recorded publication evidence and pinned code remain valid.
+    """
+    return code in (
+        client_document(spec),
+        _legacy_client_document(spec, asset_query="?v=22"),
+        _legacy_client_document(spec, asset_query="?v=21"),
+        _legacy_client_document(spec, asset_query="?v=20"),
+        _legacy_client_document(spec, asset_query="?v=19"),
+        _legacy_client_document(spec, asset_query="?v=18"),
+        _legacy_client_document(spec, asset_query="?v=17"),
+        _legacy_client_document(spec, asset_query="?v=16"),
+        _legacy_client_document(spec, asset_query="?v=15"),
+        _legacy_client_document(spec, asset_query="?v=14"),
+        _legacy_client_document(spec, asset_query="?v=13"),
+        _legacy_client_document(spec, asset_query="?v=12"),
+        _legacy_client_document(spec, asset_query="?v=11"),
+        _legacy_client_document(spec, asset_query="?v=10"),
+        _legacy_client_document(spec, asset_query="?v=9"),
+        _legacy_client_document(spec, asset_query="?v=8"),
+        _legacy_client_document(spec, asset_query="?v=7"),
+        _legacy_client_document(spec, asset_query="?v=6"),
+        _legacy_client_document(spec, asset_query="?v=5"),
+        _legacy_client_document(spec, asset_query="?v=4"),
+        _legacy_client_document(spec, asset_query="?v=3"),
+        _legacy_client_document(spec, asset_query="?v=2"),
+        _legacy_client_document(spec, asset_query=""),
+    )
+
+
+def embedded_spec(code):
+    """Recognize only an exact generated host, never arbitrary HTML with a marker."""
+    import re
+    match = re.search(r'<script type="application/json" id="declarative-spec">(.*?)</script>', code, re.S)
+    if match:
+        try:
+            spec = json.loads(match.group(1))
+            if accepted_platform_host(spec, code):
+                return spec
+        except (ValueError, TypeError, AttributeError):
+            pass
+    return None
+
+
+def localization_errors(spec, server_code):
+    from game_platform.game_text import server_text_problems
+    return server_text_problems(spec.get("strings", {}), server_code)
+
+
+def verify_example_presentations(spec, cases):
+    """Render the verified views for mover and other/spectator before and after."""
+    logic = DeclarativeLogic(spec)
+    for case in cases:
+        roster = case["ctx"]["players"]
+        players = [
+            {"player_index": i, "player_id": player["id"], "kind": player["kind"],
+             "name": player.get("display_name", ""), "active": player.get("active", True),
+             "picture_url": player.get("picture_url", "")}
+            for i, player in enumerate(roster)
+        ]
+        for after in (False, True):
+            prefix = "expected_" if after else ""
+            turn = case.get("expected_turn") if after else [case["player_id"]]
+            indices = None if turn is None else [i for i, player in enumerate(roster) if player["id"] in turn]
+            for suffix, viewer in (("mover", case["player_id"]), ("other", case.get("other_player_id"))):
+                view = case[prefix + "view_of_" + suffix]
+                seat = next((i for i, player in enumerate(roster) if player["id"] == viewer), None)
+                message = {"type": "state_changed", "state": view, "view": view, "players": players, "turn_of_player_indices": indices,
+                           "status": "over" if turn is None else "ongoing", "end_reason": "finished" if turn is None else None,
+                           "move_count": case["ctx"].get("move_count", 0) + int(after), "my_player_index": seat,
+                           "acting_for_player_index": seat if indices and seat in indices else None,
+                           "token_pot": case["ctx"].get("pot", 0), "strings": spec.get("strings", {})}
+                first = logic.reduce(message)
+                if first != logic.reduce(message):
+                    raise DeclarativeUIError("Presentation reducer must be deterministic")
+
+
+async def _read_json(request):
+    from fastapi import HTTPException
+    if request.headers.get("content-type", "").split(";")[0].lower() != "application/json":
+        raise HTTPException(415, "Use application/json")
+    if request.headers.get("content-encoding", "identity").lower() != "identity":
+        raise HTTPException(415, "Compressed request bodies are not supported")
+    raw_length = request.headers.get("content-length")
+    if raw_length is not None:
+        try:
+            length = int(raw_length)
+        except ValueError as exc:
+            raise HTTPException(400, "Invalid Content-Length") from exc
+        if length < 0:
+            raise HTTPException(400, "Invalid Content-Length")
+        if length > MAX_MESSAGE_BYTES:
+            raise HTTPException(413, "Request exceeds 900000 bytes")
+    data = bytearray()
+    try:
+        async with asyncio.timeout(15):
+            async for chunk in request.stream():
+                if len(data) + len(chunk) > MAX_MESSAGE_BYTES:
+                    raise HTTPException(413, "Request exceeds 900000 bytes")
+                data.extend(chunk)
+    except TimeoutError as exc:
+        raise HTTPException(408, "Upload exceeded the 15 second limit") from exc
+    try:
+        return json.loads(data)
+    except (ValueError, UnicodeDecodeError, RecursionError) as exc:
+        raise HTTPException(422, "Request must contain valid JSON") from exc
+
+
+def make_router(caller_dependency):
+    from fastapi import APIRouter, Depends, HTTPException, Request
+    from fastapi.responses import Response
+    from starlette.concurrency import run_in_threadpool
+    router = APIRouter()
+
+    @router.get("/games/declarative/schema")
+    def schema(caller=Depends(caller_dependency)):
+        return SCHEMA
+
+    @router.get("/games/declarative/examples")
+    def examples(caller=Depends(caller_dependency)):
+        return _example_index()
+
+    @router.get("/games/declarative/examples/{kind}")
+    def example(kind: str, caller=Depends(caller_dependency)):
+        if kind not in EXAMPLE_IDS:
+            raise HTTPException(404, "Unknown declarative example")
+        return Response(_example_json(kind), media_type="application/json")
+
+    @router.post("/games/declarative/validate")
+    async def validate(request: Request, caller=Depends(caller_dependency)):
+        slots = request.app.state.import_slots
+        if not slots.acquire(blocking=False):
+            raise HTTPException(429, "Validation capacity is busy", headers={"Retry-After": "15"})
+        try:
+            body = await _read_json(request)
+            if not isinstance(body, dict) or set(body) - {"declarative_ui", "message", "local_state"} or not {"declarative_ui", "message"} <= set(body):
+                raise HTTPException(422, "Expected declarative_ui, message and optional local_state")
+            try:
+                logic = await run_in_threadpool(DeclarativeLogic, body["declarative_ui"])
+                return await run_in_threadpool(logic.reduce, body["message"], body.get("local_state"))
+            except DeclarativeUIError as exc:
+                raise HTTPException(422, str(exc)) from exc
+        finally:
+            slots.release()
+
+    @router.post("/games/declarative/client")
+    async def client(request: Request, caller=Depends(caller_dependency)):
+        body = await _read_json(request)
+        try:
+            validate_spec(body)
+            return {"client_code": client_document(body)}
+        except DeclarativeUIError as exc:
+            raise HTTPException(422, str(exc)) from exc
+
+    return router

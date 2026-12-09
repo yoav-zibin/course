@@ -1,7 +1,10 @@
 import json
+import re
+import threading
 from pathlib import Path
 
 from game_platform.json_file_store import JsonFileStore
+from game_platform.store import InMemoryStore
 from game_platform.tests.helpers import Api, error, validation_errors
 
 UNAUTHORIZED = (401, "missing or invalid X-User-Id / X-User-Password headers")
@@ -11,32 +14,47 @@ def test_create_and_get_a_guest_user(api: Api) -> None:
     response = api.request("POST", "/users", json={"display_name": "  alice  "})
     assert response.status_code == 201
     user = response.json()
+    assert re.fullmatch(r"[a-z]{4}", user["user_code"])
     assert user == {
         "id": user["id"],
+        "user_code": user["user_code"],
         "display_name": "alice",
         "picture_url": user["picture_url"],
         "locale": "",
+        "notifications_enabled": True,
+        "notification_prompt_seen": False,
+        "notification_reminder_after_ms": 0,
+        "deletion_requested_at": None,
+        "deletion_scheduled_at": None,
+        "deletion_started_at": None,
         "replaced_by_user_id": None,
         "replaced_user_ids": [],
         "password": user["password"],
         "linked_accounts": [],
         "token_balance": 0,
         "last_token_grant_day": None,
+        "free_tokens_granted": 0,
+        "is_verified": False,
         "frame": "",
         "name_color": "",
-        "referral_code": user["referral_code"],
         "created_at": "2026-01-01T00:01:00Z",
         "updated_at": "2026-01-01T00:01:00Z",
     }
     assert user["picture_url"].startswith("/static/avatars/users/")
     assert len(user["password"]) >= 20
-    assert user["referral_code"].isdigit() and 10000 <= int(user["referral_code"]) <= 99999
+    assert "referral_code" not in user
     # The password is only ever returned on creation (linked logins only to the
-    # owner, through /auth/*), and the referral code only to the user themself.
+    # owner, through /auth/*), and the token wallet only to the
+    # user themself.
     user_without_password = {
         key: user[key] for key in user if key not in ("password", "linked_accounts")
     }
-    assert api.ok("GET", f"/users/{user['id']}") == {**user_without_password, "referral_code": None}
+    assert api.ok("GET", f"/users/{user['id']}") == {
+        **user_without_password,
+        "token_balance": None, "last_token_grant_day": None,
+        "free_tokens_granted": None, "is_verified": None,
+        "notifications_enabled": None, "notification_prompt_seen": None, "notification_reminder_after_ms": None,
+    }
 
 
 def test_every_user_gets_a_different_password(api: Api) -> None:
@@ -57,33 +75,33 @@ def test_display_name_is_required(api: Api) -> None:
 def test_endpoints_that_need_identity_check_the_user_and_password(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     bob_password = api.passwords_by_user_id[bob]
-    body = {"name": "Poker", "allowed_player_counts": [2], "code": ""}
+    body = {"display_name": "Alice"}
 
-    def create_game(*, as_user: str | None = None, password: str | None = None) -> int:
+    def rename(*, as_user: str | None = None, password: str | None = None) -> int:
         response = api.request(
-            "POST", "/games", json=body, as_user=as_user, password=password
+            "PATCH", f"/users/{alice}", json=body, as_user=as_user, password=password
         )
         return response.status_code
 
     # The same 401 for every kind of bad credentials, so ids can't be probed.
     assert {
-        "no headers": create_game(),
-        "unknown user": create_game(as_user="nobody", password=bob_password),
-        "no password": api.client.post(
-            "/games", json=body, headers={"X-User-Id": alice}
+        "no headers": rename(),
+        "unknown user": rename(as_user="nobody", password=bob_password),
+        "no password": api.client.patch(
+            f"/users/{alice}", json=body, headers={"X-User-Id": alice}
         ).status_code,
-        "wrong password": create_game(as_user=alice, password="guess"),
-        "another user's password": create_game(as_user=alice, password=bob_password),
-        "right password": create_game(as_user=alice),
+        "wrong password": rename(as_user=alice, password="guess"),
+        "another user's password": rename(as_user=alice, password=bob_password),
+        "right password": rename(as_user=alice),
     } == {
         "no headers": 401,
         "unknown user": 401,
         "no password": 401,
         "wrong password": 401,
         "another user's password": 401,
-        "right password": 201,
+        "right password": 200,
     }
-    assert error(api.request("POST", "/games", json=body)) == UNAUTHORIZED
+    assert error(api.request("PATCH", f"/users/{alice}", json=body)) == UNAUTHORIZED
 
 
 def test_users_can_change_their_own_display_name(api: Api) -> None:
@@ -112,7 +130,7 @@ def test_users_can_change_their_own_display_name(api: Api) -> None:
     assert rename("nobody", as_user=alice) == (404, "user not found")
     assert validation_errors(
         api.request("PATCH", f"/users/{alice}", as_user=alice, json={})
-    ) == ["Value error, give display_name, locale or both"]
+    ) == ["Value error, give at least one profile field"]
 
 
 def test_passwords_are_saved_and_only_shown_by_the_debug_tools(
@@ -123,12 +141,12 @@ def test_passwords_are_saved_and_only_shown_by_the_debug_tools(
     api = Api(store=store)
     alice = api.new_user("alice")
     password = api.passwords_by_user_id[alice]
-    all_data = api.request("GET", "/debug/all-data").text
+    all_data = api.client.app.state.platform.all_data()
     store.close()
 
     (saved_user,) = json.loads(path.read_text())["data"]["users"]
     assert saved_user["password"] == password
-    assert json.loads(all_data)["users"][0]["password"] == password
+    assert all_data.users[0].password == password
     assert "password" not in api.ok("GET", f"/users/{alice}")
 
     # After a restart, the saved password still works.
@@ -143,3 +161,36 @@ def test_passwords_are_saved_and_only_shown_by_the_debug_tools(
     )
     restarted.close()
     assert response.status_code == 200
+
+
+class _CountingLock:
+    """A platform lock that counts how often it is taken. On Firestore taking it opens a
+    transaction (round trips, and a lock on each document read)."""
+
+    def __init__(self) -> None:
+        self.entered = 0
+        self._inner = threading.RLock()
+
+    def __enter__(self):
+        self.entered += 1
+        return self._inner.__enter__()
+
+    def __exit__(self, *args):
+        return self._inner.__exit__(*args)
+
+
+def test_public_profile_reads_avoid_locks_but_credentials_check_fresh_state() -> None:
+    store = InMemoryStore()
+    store.operation_lock = _CountingLock()
+    api = Api(store=store)
+    user = api.ok("POST", "/users", json={"display_name": "alice"})
+    headers = {"X-User-Id": user["id"], "X-User-Password": user["password"]}
+    taken = store.operation_lock.entered
+    for _ in range(3):
+        response = api.client.get(f"/users/{user['id']}", headers=headers)
+        assert response.status_code == 200
+        assert response.json()["token_balance"] == 0  # private owner fields remain available
+    assert api.client.get(f"/users/{user['id']}").status_code == 200
+    # Only the three credential checks enter the transaction. Anonymous public
+    # profiles keep their cached read path; auth observes purge claims freshly.
+    assert store.operation_lock.entered == taken + 3

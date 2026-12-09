@@ -1,0 +1,60 @@
+"""Cloud log checkpoints and handoff survive failed queue attempts."""
+
+import datetime as dt
+import importlib.util
+import json
+from pathlib import Path
+import subprocess
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SPEC = importlib.util.spec_from_file_location(
+    "server_error_review", ROOT / "ops/monitoring/server-error-review.py",
+)
+review = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(review)
+
+
+def test_failed_queue_preserves_pending_batch_and_continues_from_saved_window(
+    tmp_path, monkeypatch,
+):
+    directory = tmp_path / "server-errors"
+    directory.mkdir()
+    old_end = "2026-11-28T16:51:15Z"
+    (directory / f"{old_end}.reviewed.json").write_text("{}")
+    now = dt.datetime(2026, 11, 30, 12, tzinfo=dt.timezone.utc)
+    private_message = "synthetic cloud log payload 2f498ab7"
+    event = {"jsonPayload": {"event": "game_function_timeout", "message": private_message}}
+    results = iter([[event], []])
+    windows = []
+    queue_codes = iter([1, 0])
+
+    def read(project, start, end):
+        windows.append((start, end))
+        return next(results)
+
+    def queue(args, **kwargs):
+        assert args[:2] == ["codex", "queue"]
+        assert private_message not in args[-2]
+        return subprocess.CompletedProcess(args, next(queue_codes), stdout="", stderr="")
+
+    monkeypatch.setattr(review, "cloud_errors", read)
+    monkeypatch.setattr(review.subprocess, "run", queue)
+    with pytest.raises(RuntimeError, match="no success receipt"):
+        review.review(tmp_path, "project", "thread", ROOT, now=now)
+    (batch,) = directory.glob("*.pending.json")
+    assert json.loads(batch.read_text())["entries"] == [event]
+    assert batch.stat().st_mode & 0o777 == 0o600
+    assert not list(tmp_path.glob("queued-*"))
+
+    retry = now + dt.timedelta(minutes=1)
+    assert "Queued" in review.review(tmp_path, "project", "thread", ROOT, now=retry)
+    assert windows == [
+        (old_end, "2026-11-30T11:55:00Z"),
+        ("2026-11-30T11:55:00Z", "2026-11-30T11:56:00Z"),
+    ]
+    assert batch.exists()
+    assert (tmp_path / "queued-2026-11-30.json").exists()
+    assert "already queued" in review.review(tmp_path, "project", "thread", ROOT, now=retry)

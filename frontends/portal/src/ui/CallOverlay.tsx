@@ -1,0 +1,70 @@
+import React,{useEffect,useRef,useState} from 'react';
+import {Animated,PanResponder,View,useWindowDimensions} from 'react-native';
+import {Video} from '../platform/call-media';
+import {PortalApi} from '../core/api';
+import {useApp} from './context';
+import {Button,Copy,Title,Row,colors} from './components';
+
+export type Call = {room:string;id:string;video:boolean;members:Record<string,string>};
+function Tile({stream,label,local,index}:{stream:any;label:string;local:boolean;index:number}) {
+  const {width,height}=useWindowDimensions();
+  const pos=useRef(new Animated.ValueXY()).current;
+  const origin=useRef({x:0,y:0});
+  const startX=(index%Math.max(1,Math.floor(width/116)))*116+4;
+  const startY=76+Math.floor(index/Math.max(1,Math.floor(width/116)))*100;
+  const drag=React.useMemo(()=>PanResponder.create({
+    onStartShouldSetPanResponder:()=>true,
+    onPanResponderMove:(_,g)=>pos.setValue({x:origin.current.x+g.dx,y:origin.current.y+g.dy}),
+    onPanResponderRelease:(_,g)=>{
+      origin.current={x:Math.max(-startX,Math.min(width-112-startX,origin.current.x+g.dx)),
+        y:Math.max(-startY,Math.min(height-100-startY,origin.current.y+g.dy))};pos.setValue(origin.current);
+    },
+  }),[width,height,startX,startY,pos]);
+  return <Animated.View {...drag.panHandlers} style={{position:'absolute',left:startX,top:startY,width:110,height:94,
+    borderRadius:14,overflow:'hidden',backgroundColor:colors.raised,transform:pos.getTranslateTransform()}}>
+    <View pointerEvents="none" style={{flex:1}}><Video stream={stream} local={local}/></View>
+    <Copy small numberOfLines={1}>{label}</Copy>
+  </Animated.View>;
+}
+
+export function CallOverlay({call,hangup,play}:{call:Call;hangup:()=>void;play:()=>void}) {
+  const {p,notify}=useApp();
+  const me=p.account?.canonical_user_id||p.account!.id;
+  const [minimized,setMinimized]=useState(false);
+  const [streams,setStreams]=useState<Record<string,any>>({});
+  const [muted,setMuted]=useState(false),[camera,setCamera]=useState(call.video);
+  const finish=useRef(hangup);finish.current=hangup;
+  const alert=useRef(notify);alert.current=notify;
+  const session=useRef<{close:()=>void;mute:(v:boolean)=>void;camera:(v:boolean)=>void}|null>(null);
+  useEffect(()=>{
+    const path=`/messenger/rooms/${call.room}/calls/${call.id}`,api=new PortalApi(p.baseUrl),account=p.account;
+    const engine=require('../../../../static/shared/call-engine.js');
+    const live=engine.start({me,video:call.video,changed:setStreams,ended:(message:string)=>{alert.current(message);finish.current();},
+      request:(method:string,suffix:string,body?:unknown)=>api.request(method,path+suffix,body,account)});
+    session.current=live;
+    return ()=>{live.close();session.current=null;};
+  },[call.id,me,p.baseUrl,p.account?.id]);
+  const local=streams[me],entries=Object.entries(streams);
+  const compact=minimized||!!p.selectedMatch;
+  const title=Object.entries(call.members).filter(([id])=>id!==me).map(([,n])=>n).join(', ');
+
+  return <View pointerEvents={compact?'box-none':'auto'} style={{position:'absolute',top:0,bottom:0,left:0,right:0,zIndex:5,
+    ...(compact?{}:{backgroundColor:colors.background,padding:18,paddingTop:64})}}>
+    {!compact&&<><Title>{title}</Title><Copy muted>{entries.length>1?(call.video?'Video call':'Audio call'):local?'Waiting for others to join…':'Connecting…'}</Copy>
+      <View style={{flex:1,flexDirection:'row',flexWrap:'wrap',alignContent:'center',justifyContent:'center',gap:10,paddingBottom:64}}>
+      {entries.map(([id,stream])=><View key={id} style={{width:entries.length===1?'94%':'46%',height:entries.length>4?'25%':'40%',
+        minHeight:84,backgroundColor:colors.raised,borderRadius:18,overflow:'hidden'}}>
+        {call.video?<View style={{flex:1}}><Video stream={stream} local={id===me}/></View>:<View style={{flex:1,alignItems:'center',justifyContent:'center'}}><Title>{call.members[id]?.slice(0,1)}</Title>
+          <View style={{position:'absolute',width:1,height:1,opacity:0}}><Video stream={stream} local={id===me}/></View></View>}
+        <Copy style={{paddingHorizontal:10,paddingVertical:4}}>{id===me?'You':call.members[id]}</Copy></View>)}
+      </View></>}
+
+    {compact&&entries.map(([id,stream],i)=><Tile key={id} stream={stream} local={id===me} label={id===me?'You':call.members[id]||'Participant'} index={i}/>)}
+    <View style={{position:'absolute',bottom:8,alignSelf:'center',padding:6,borderRadius:14,backgroundColor:colors.surface}}>
+      <Row><Button compact secondary onPress={()=>{session.current?.mute(!muted);setMuted(!muted);}}>{muted?'Unmute':'Mute'}</Button>
+      {call.video&&<Button compact secondary onPress={()=>{session.current?.camera(!camera);setCamera(!camera);}}>{camera?'Camera off':'Camera on'}</Button>}
+      <Button compact secondary onPress={()=>{setMinimized(true);play();}}>Play a game</Button>
+      {!p.selectedMatch&&<Button compact secondary onPress={()=>setMinimized(!minimized)}>{compact?'Expand':'Minimize'}</Button>}<Button compact danger onPress={hangup}>End call</Button></Row>
+    </View>
+  </View>;
+}

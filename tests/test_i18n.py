@@ -1,6 +1,7 @@
 """Languages: catalogs, negotiation, localized errors, the /i18n API and user locale."""
 
 import ast
+import asyncio
 import json
 import re
 from pathlib import Path
@@ -10,6 +11,7 @@ from fastapi.testclient import TestClient
 
 from game_platform import i18n
 from game_platform.api import create_app
+from game_platform.store import InMemoryStore
 from game_platform.tests.helpers import Api
 
 PLACEHOLDER = re.compile(r"\{(\w+)\}")
@@ -55,6 +57,7 @@ def _error_messages_in_the_code() -> list[tuple[str, int, str]]:
     for f-string values."""
     client_errors = {
         "UnauthorizedError",
+        "AccountDeletionInProgressError",
         "ForbiddenError",
         "NotFoundError",
         "InvalidRequestError",
@@ -72,7 +75,7 @@ def _error_messages_in_the_code() -> list[tuple[str, int, str]]:
         return None
 
     found = []
-    for name in ("service.py", "api.py"):
+    for name in ("service.py", "api.py", "account_deletion.py"):
         tree = ast.parse((PACKAGE_DIR / name).read_text(encoding="utf-8"))
         for node in ast.walk(tree):
             if not (isinstance(node, ast.Raise) and isinstance(node.exc, ast.Call)):
@@ -251,6 +254,15 @@ def test_errors_follow_accept_language(api: Api) -> None:
     assert "Accept-Language" in response.headers["vary"]
 
 
+def test_compression_and_cors_preserve_language_and_user_cache_variation(api: Api) -> None:
+    response = _get(api, "/matches/nope", accept_language="fr",
+                    accept_encoding="gzip", origin="https://example.com")
+    assert response.status_code == 404
+    assert response.headers["content-language"] == "fr"
+    vary = {token.strip().lower() for token in response.headers["vary"].split(",")}
+    assert {"origin", "accept-encoding", "accept-language", "x-user-id"} <= vary
+
+
 def test_the_lang_parameter_beats_accept_language(api: Api) -> None:
     response = api.client.get(
         "/matches/nope", params={"lang": "fr"}, headers={"Accept-Language": "es"}
@@ -269,6 +281,43 @@ def test_a_users_saved_language_applies_to_their_requests(api: Api) -> None:
     assert chosen.json()["detail"] == "找不到该对局"
 
 
+class _LoopWatchingStore(InMemoryStore):
+    """Fails any user read made on the event loop's thread, and counts the reads."""
+
+    reads = 0
+
+    def get_user(self, user_id):
+        self.reads += 1
+        try:
+            asyncio.get_running_loop()
+        except RuntimeError:
+            return super().get_user(user_id)
+        raise AssertionError("the database was read on the event loop")
+
+
+def test_the_saved_language_is_read_off_the_event_loop_and_remembered() -> None:
+    store = _LoopWatchingStore()
+    api = Api(store=store)
+    user = api.ok("POST", "/users", json={"display_name": "hans", "locale": "de"})
+    headers = {"X-User-Id": user["id"], "X-User-Password": user["password"]}
+    store.reads = 0
+    for _ in range(3):
+        response = api.client.get("/matches/nope", headers=headers)
+        assert response.json()["detail"] == "Partie nicht gefunden"
+    # one read for the language, one per request to check the password: the language isn't re-read
+    languages_read = store.reads - 3
+    assert languages_read == 1
+
+
+def test_changing_the_saved_language_applies_at_once() -> None:
+    api = Api(store=_LoopWatchingStore())
+    user = api.ok("POST", "/users", json={"display_name": "hans", "locale": "de"})
+    headers = {"X-User-Id": user["id"], "X-User-Password": user["password"]}
+    assert api.client.get("/matches/nope", headers=headers).json()["detail"] == "Partie nicht gefunden"
+    assert api.client.patch(f"/users/{user['id']}", json={"locale": "fr"}, headers=headers).status_code == 200
+    assert api.client.get("/matches/nope", headers=headers).json()["detail"] == "partie introuvable"
+
+
 def test_errors_carry_the_values_they_mention(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     game_id = api.new_game(owner=alice)
@@ -280,7 +329,7 @@ def test_errors_carry_the_values_they_mention(api: Api) -> None:
             "X-User-Password": api.passwords_by_user_id[alice],
             "Accept-Language": "fr",
         },
-        json={"new_state": 1, "next_turn_player_indices": [1], "expected_move_count": 7},
+        json={"move": {"state": 1, "turn_indices": [1]}, "expected_move_count": 7},
     )
     assert response.status_code == 409
     assert response.json() == {
@@ -288,6 +337,36 @@ def test_errors_carry_the_values_they_mention(api: Api) -> None:
         "code": "expected_moves",
         "params": {"expected": "7", "actual": "0"},
     }
+
+
+@pytest.mark.parametrize("locale", i18n.LOCALE_CODES)
+def test_private_match_privacy_and_revision_errors_have_localized_stable_codes(
+    api: Api, locale: str,
+) -> None:
+    from game_platform.tests.test_single_player_cloud import snapshot, sync
+
+    owner, other = api.new_user("Owner"), api.new_user("Other")
+    game = api.new_game(owner=owner)
+    value = snapshot(owner, game)
+    assert sync(api, owner, value).status_code == 200
+
+    def headers(user: str) -> dict[str, str]:
+        return {"X-User-Id": user, "X-User-Password": api.passwords_by_user_id[user],
+                "Accept-Language": locale}
+
+    responses = [
+        (api.client.post(f"/matches/{value['id']}/join", headers=headers(other)),
+         403, "single_player_join_forbidden"),
+        (api.client.post(f"/matches/{value['id']}/invites", headers=headers(other), json={}),
+         403, "match_not_player"),
+        (api.client.post("/matches/single-player-sync", headers=headers(owner),
+                         json={"match": snapshot(owner, game, turns=1), "expected_revision": 0}),
+         409, "single_player_revision_changed"),
+    ]
+    for response, status, code in responses:
+        assert response.status_code == status, response.text
+        assert response.headers["content-language"] == locale
+        assert response.json() == {"detail": i18n.translate(f"error.{code}", locale), "code": code}
 
 
 def test_missing_credentials_are_reported_in_the_callers_language(api: Api) -> None:
@@ -306,11 +385,12 @@ def test_unknown_routes_are_localized_too(api: Api) -> None:
     )
 
 
-def test_the_master_password_error_is_localized_and_keeps_its_challenge() -> None:
-    client = TestClient(create_app(master_password="s3cret"))
-    response = client.get("/browse", headers={"Accept-Language": "fr"})
+def test_machine_admin_api_credential_error_is_localized_and_keeps_its_challenge() -> None:
+    client = TestClient(create_app(master_password="separate-game-write-secret"))
+    response = client.get("/admin/feedback", headers={"Accept-Language": "fr", "Accept": "application/json"})
     assert response.status_code == 401
-    assert response.json()["detail"].startswith("le mot de passe maître")
+    assert response.json()["detail"] == i18n.translate("error.admin_api_credential_required", "fr")
+    assert response.json()["code"] == "admin_api_credential_required"
     assert response.headers["www-authenticate"].startswith("Basic")
 
 
@@ -372,7 +452,14 @@ def test_every_key_the_web_pages_use_is_in_the_catalog() -> None:
         for key in re.findall(r'data-i18n(?:-[a-z-]+)?="([^"]+)"', page.read_text(encoding="utf-8")):
             used.setdefault(key, set()).add(page.name)
     for script in sorted(STATIC_DIR.glob("*.js")):
-        for key in re.findall(r'I18n\.t\(\s*"([^"]+)"', script.read_text(encoding="utf-8")):
+        source = script.read_text(encoding="utf-8")
+        # I18n.t("key", ...), I18n.plural("key", ...) (its forms are key_one / key_many) and
+        # the local alias t("ui.key", ...)
+        keys = re.findall(r'I18n\.t\(\s*"([^"]+)"', source)
+        keys += re.findall(r'(?<![\w.$])t\(\s*"((?:ui|error|status|seat|end_reason|notify)\.[^"]+)"', source)
+        for base in re.findall(r'I18n\.plural\(\s*"([^"]+)"', source):
+            keys += [base + "_one", base + "_many"]
+        for key in keys:
             used.setdefault(key, set()).add(script.name)
     assert len(used) > 100  # the scan found the keys
     missing = {key: sorted(files) for key, files in used.items() if key not in english}
@@ -399,4 +486,36 @@ def test_pages_with_translated_text_load_the_language_script() -> None:
         if "data-i18n" in text:
             assert "/static/i18n.js" in text, f"{page.name} has data-i18n but no i18n.js"
             # i18n.js must come before the scripts that call I18n.t
-            assert text.index("/static/i18n.js") < text.index("/static/auth.js"), page.name
+            for later in ("/static/auth.js", "/static/portal.js"):
+                if later in text:
+                    assert text.index("/static/i18n.js") < text.index(later), page.name
+
+
+# The branded error page (api.py) speaks the viewer's language
+
+BROWSER = {"Accept": "text/html,application/xhtml+xml"}
+
+
+def test_the_error_page_is_written_in_the_viewers_language(api: Api) -> None:
+    english = api.client.get("/nowhere", headers=BROWSER)
+    assert english.status_code == 404
+    assert 'lang="en"' in english.text and "We couldn&#x27;t find that page" in english.text
+
+    spanish = api.client.get("/nowhere", headers={**BROWSER, "Accept-Language": "es-MX,es;q=0.9"})
+    assert 'lang="es"' in spanish.text and 'dir="ltr"' in spanish.text
+    assert "No encontramos esa página" in spanish.text and "Volver a los juegos" in spanish.text
+    assert spanish.headers["Content-Language"] == "es"
+
+    arabic = api.client.get("/nowhere?lang=ar", headers=BROWSER)
+    assert 'lang="ar"' in arabic.text and 'dir="rtl"' in arabic.text
+    assert "لم نعثر على هذه الصفحة" in arabic.text
+
+
+def test_every_error_page_text_exists_in_every_language() -> None:
+    from game_platform.api import _error_page_content
+
+    for code in i18n.LOCALE_CODES:
+        for status in (404, 403, 503, 500):
+            page = _error_page_content(status, code)
+            assert str(status) in page
+            assert "ui.error_page" not in page, f"{code} {status}: a key is missing"

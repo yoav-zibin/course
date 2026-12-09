@@ -1,0 +1,85 @@
+# Git workflow
+
+Push completed, tested changes directly to `main`; the user does not want pull
+requests. Fetch and integrate current upstream changes and resolve any conflicts
+before pushing. Use the existing CI and deployment workflow.
+
+# BuildPlay TestFlight delivery
+
+Push compatible JavaScript or UI changes to `main`. GitHub Actions automatically
+runs **BuildPlay TestFlight update** using the repository's existing credentials.
+Contributors and automated jobs can use their normal push workflow without
+supplying keys or secrets. Before reporting delivery, check that the publish step
+succeeded for that commit. A native runtime change requires a new **Portal apps**
+TestFlight build. See
+[TestFlight JavaScript updates](docs/mobile-development-on-vm.md#testflight-javascript-updates).
+
+# Tests before pushing
+
+Fetch and integrate current upstream before pushing directly. Let CI run the
+routine test suites and native builds. On the shared production VM, use a local
+test only to reproduce a specific CI failure. Run it through
+`scripts/run-local-check.sh`, which serializes checks across checkouts, caps
+the whole process tree at half a CPU core, and requests idle disk I/O priority.
+For a Gradle failure, run one Gradle command with `--no-daemon --max-workers=1`.
+
+# Game coverage in routine CI
+
+Use Tic-tac-toe for game-specific tests in routine backend and browser CI. Do
+not add game-specific tests for other games. Keep shared platform regression
+coverage, including tests that use a game as a fixture to exercise a shared
+feature. Existing per-game suites outside Tic-tac-toe are opt-in diagnostics.
+
+# Updating game content
+
+Use `PATCH /games/{game_id}` as the only game-content update API. Include the
+game's secret or the configured master password in the JSON field
+`game_addition_request_id_and_secret`; account credentials or HTTP Basic alone
+do not authorize this endpoint. Send only changed content fields and omit
+unchanged fields instead of sending `null`. PATCH returns HTTP 200. Both
+`POST /games` and `POST /games/declarative` create new games only (HTTP 201).
+
+Server code, unit tests and mechanical-rule changes need their relevant logic,
+schema, example and random-walk checks. Declarative presentation changes need
+recorded test-flow evidence for the complete merged payload. Name, description,
+textual rules, images and other metadata changes need only their relevant
+artifact/translation checks. A task may independently require a broader audit;
+do not describe that broader coverage as an API requirement for every patch.
+See [the partial-update contract](docs/agent-game-import.md#updating-a-game).
+
+# Scaling coordination
+
+Before changing storage, Portal or admin pages, read
+[the backend handoff](docs/handoff-sc5386-backend.md).
+
+The query backend, paginated interfaces and production conversion are already
+merged into main through PRs #32, #38 and #39. Production
+is running query mode (namespace `production_v3`) with real data. Merge/rebase current main before starting
+overlapping work; reuse its API contract instead of implementing storage again.
+
+The shared Admin/Portal top bar is covered by
+[PR #40](https://github.com/yoav-zibin/course/pull/40), now merged and deployed on
+production. Reuse its shared navigation
+initializer and current asset versions when integrating header changes.
+
+PR #43 repairs Python 3.12 startup after the monitoring/translation merges and
+adds QueryStore translation memory compatibility. Keep those fixes and the
+production-runtime CI import check when integrating current main.
+
+Keep synthetic data confined to the test database. Do not reset production's
+runtime configuration to the example defaults or point it at the fake-month
+dataset. Preserve the existing test allowance; do not launch paid scale runs or
+increase its limits without the user's authorization.
+
+The original 10M-user/1B-match/100K-game capacity target is still unproved. The
+handoff separates completed deployment work from remaining integration and
+scale-validation tasks.
+
+# Match kinds and persistence
+
+Before changing matches, offline storage, sharing or notifications, read
+[the match contract](docs/match-kinds.md). Every match is cloud-backed and has
+`match_kind` (`computer`, `pass_and_play`, `multiplayer`). The first two are
+controlled by one owner account and accept unlimited locally saved offline turns;
+multiplayer has human accounts only and uses notifications. All cloud matches have permanent spectator links. Preserve
+pending local work until cloud acknowledgement, including during migrations.

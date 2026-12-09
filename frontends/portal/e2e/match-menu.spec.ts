@@ -1,0 +1,333 @@
+import {currentMatchId,createGame,createUser,loginAs,uniqueName} from './helpers';
+import fs from 'node:fs';
+import path from 'node:path';
+import {test,expect,type Page,type APIRequestContext} from '@playwright/test';
+
+test.beforeEach(async({baseURL})=>{
+  if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Match menu checks require a disposable loopback server.');
+});
+const historyIds=['history-start','history-previous','history-play','history-next','history-end'];
+const matchMenu=(page:Page)=>page.getByRole('dialog',{name:'Match menu',exact:true});
+async function assertBoardUnchanged(page:Page){
+  const current=await page.getByTestId('game-stage').evaluate(node=>{
+    const previous=(window as any).__menuBoard;
+    const box=node.getBoundingClientRect();
+    return {same:previous.svg===node.querySelector('svg'),box:{x:box.x,y:box.y,width:box.width,height:box.height},previous:previous.box};
+  });
+  expect(current.same).toBe(true);
+  for(const key of ['x','y','width','height'] as const)expect(Math.abs(current.box[key]-current.previous[key])).toBeLessThan(1);
+}
+async function rememberBoard(page:Page){
+  await page.getByTestId('game-stage').evaluate(node=>{
+    const box=node.getBoundingClientRect();(window as any).__menuBoard={svg:node.querySelector('svg'),box:{x:box.x,y:box.y,width:box.width,height:box.height}};
+  });
+}
+
+for(const width of [390,1440])test(`match keeps its fitted board unchanged beneath a closable menu and floating remote at ${width}px`,async({page,request},info)=>{
+  const owner=await createUser(request,uniqueName('Menu owner'));
+  const gameId=await createGame(request,uniqueName('Match menu game'));
+  const response=await request.get(`/games/${gameId}`);expect(response.ok(),await response.text()).toBeTruthy();
+  const game=await response.json();
+  await page.setViewportSize({width,height:900});await loginAs(page,owner);
+  await page.goto(`/portal#game=${game.id}`);
+  await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();
+  const menu=page.getByTestId('match-menu-button'),group=page.getByTestId('match-floating-controls');
+  const title=page.getByRole('heading',{name:game.name,exact:true});
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+  for(const destination of ['games','matches'])await expect(page.getByTestId('header-'+destination)).toHaveCount(0);
+  await expect(group).toHaveCount(1);await expect(group.getByRole('button')).toHaveCount(11);
+  await expect(group.getByRole('button',{name:'Back to matches',exact:true})).toHaveCount(0);
+  await expect(group.getByTestId('history-status')).toHaveCSS('overflow-wrap','anywhere');
+  expect(await group.evaluate(node=>node.getBoundingClientRect().right)).toBeLessThanOrEqual(await page.evaluate(()=>document.documentElement.clientWidth));
+  await expect(page.getByText('Your turn',{exact:true})).toHaveCount(0);
+  await expect(page.getByText('Game in progress',{exact:true})).toHaveCount(0);
+  await expect(menu).toHaveAccessibleName('Match menu');await expect(menu).toHaveAttribute('aria-expanded','false');
+  await expect(page.getByTestId('drawer-items')).toHaveCount(0);await expect(title).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'How to play',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:/^(?:Focus mode|Exit focus mode|← Previous|Next →|Live board)$/})).toHaveCount(0);
+  await page.getByRole('button',{name:'Cell 1',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
+  await expect(page.getByTestId('history-play')).toBeEnabled();
+  await rememberBoard(page);const matchUrl=page.url();
+  await menu.focus();await page.keyboard.press('Enter');
+  await expect(menu).toHaveAttribute('aria-expanded','true');await expect(matchMenu(page)).toBeVisible();
+  await expect(matchMenu(page).getByTestId('portal-dialog-scroll')).toHaveCSS('scrollbar-gutter','stable');
+  await expect(title).toBeVisible();await expect(matchMenu(page).getByTestId('drawer-items')).toBeVisible();
+  await assertBoardUnchanged(page);
+  await expect(matchMenu(page).getByTestId('match-details').getByText(owner.display_name,{exact:true})).toBeVisible();
+  await expect(matchMenu(page).getByText('Player 2',{exact:true})).toBeVisible();
+  await expect(matchMenu(page).getByText('1 move · 2 players · Pass and play',{exact:true})).toBeVisible();
+  await expect(matchMenu(page).getByText('Game in progress',{exact:true})).toBeVisible();
+  await expect(matchMenu(page).getByText('Current turn',{exact:true})).toBeVisible();
+  for(const id of historyIds)await expect(page.getByTestId(id)).toBeDisabled();
+  await matchMenu(page).getByRole('button',{name:'How to play',exact:true}).click();
+  await expect(page.getByTestId('game-instructions')).toContainText(game.game_logic_rules);
+  await menu.click();await expect(page.getByRole('dialog')).toHaveCount(0);
+  await expect(menu).toHaveAttribute('aria-expanded','false');await assertBoardUnchanged(page);
+  await menu.click();await expect(matchMenu(page)).toBeVisible();
+  await matchMenu(page).getByRole('button',{name:'How to play',exact:true}).click();
+  await expect(page.getByRole('dialog',{name:'How to play',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await expect(matchMenu(page).getByRole('button',{name:'How to play',exact:true})).toBeVisible();
+  await matchMenu(page).getByRole('button',{name:'Close dialog',exact:true}).click();
+  await expect(matchMenu(page)).toHaveCount(0);await expect(menu).toHaveAttribute('aria-expanded','false');
+  await expect(title).toHaveCount(0);await expect(page.getByTestId('drawer-items')).toHaveCount(0);
+  await assertBoardUnchanged(page);await expect(page.getByTestId('history-play')).toBeEnabled();
+  await menu.click();await expect(matchMenu(page)).toBeVisible();
+  await menu.focus();await page.keyboard.press('Space');
+  await expect(matchMenu(page)).toHaveCount(0);await assertBoardUnchanged(page);
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();expect(page.url()).toBe(matchUrl);
+  await page.screenshot({path:info.outputPath(`board-and-remote-${width}.png`)});
+  await page.reload();await expect(menu).toHaveAttribute('aria-expanded','false');
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
+  if(width===1440){
+    for(const remoteWidth of [390,650,768]){
+      await page.setViewportSize({width:remoteWidth,height:900});
+      await expect(page.getByTestId('header-games')).toHaveCount(0);
+      const menuBox=(await menu.boundingBox())!,remote=(await page.getByTestId('history-start').boundingBox())!;
+      expect(remote.y>=menuBox.y+menuBox.height).toBe(remoteWidth===390);
+    }
+    await menu.click();await page.getByTestId('header-matches').click();
+    await menu.click();
+    await expect(page.getByTestId('header-matches')).toHaveAttribute('aria-current','page');
+  }
+});
+
+test('a timed match shows its countdown in live play and explains when time expires',async({page,request})=>{
+  const owner=await createUser(request,uniqueName('Timed match owner'));
+  const guest=await createUser(request,uniqueName('Timed match guest'));
+  const gameId=await createGame(request,uniqueName('Timed match game'));
+  const headers=(user:{id:string;password:string})=>({'X-User-Id':user.id,'X-User-Password':user.password});
+  const creation=await request.post('/matches',{headers:headers(owner),data:{
+    game_id:gameId,match_kind:'multiplayer',target_player_count:2,turn_seconds:60,
+  }});
+  expect(creation.ok(),await creation.text()).toBeTruthy();
+  const {id}=await creation.json();
+  const join=await request.post(`/matches/${id}/join`,{headers:headers(guest),data:{}});
+  expect(join.ok(),await join.text()).toBeTruthy();
+  const started=await join.json();
+  expect(started.status).toBe('ongoing');
+  const active=started.players.find((player:{player_index:number})=>started.turn_of_player_indices.includes(player.player_index));
+  const move=await request.post(`/matches/${id}/moves`,{headers:headers(active.user_id===owner.id?owner:guest),data:{move:{cell:0},expected_move_count:0}});
+  expect(move.ok(),await move.text()).toBeTruthy();
+
+  await page.setViewportSize({width:390,height:850});
+  await loginAs(page,owner);
+  await page.goto(`/portal#match=${id}`);
+  const group=page.getByTestId('match-floating-controls');
+  const clock=group.getByTestId('match-turn-clock');
+  await expect(clock).toBeVisible();
+  await expect(clock).toHaveText(/^\d+:\d{2}$/);
+  await group.getByTestId('history-start').click();
+  await expect(group.getByTestId('history-status')).toHaveText('Move 0 of 1');
+  await expect(clock).toHaveCount(0);
+  await group.getByTestId('history-end').click();
+  await expect(clock).toBeVisible();
+  const matchEndpoint=(url:URL)=>url.pathname===`/matches/${id}`;
+  await page.route(matchEndpoint,async route=>{
+    const response=await route.fetch();
+    const match=await response.json();
+    await route.fulfill({response,json:{
+      ...match,status:'over',end_reason:'timed_out',turn_deadline:null,turn_of_player_indices:null,
+    }});
+  });
+  await expect(group.getByTestId('history-status')).toHaveText('Time expired');
+  await expect(clock).toHaveCount(0);
+  await page.getByTestId('match-menu-button').click();
+  await expect(matchMenu(page).getByTestId('match-outcome')).toHaveText('Time expired');
+});
+
+test('a multiplayer move blocks board input while the remote can review and leave',async({page,request})=>{
+  const owner=await createUser(request,uniqueName('Slow move host'));
+  const guest=await createUser(request,uniqueName('Slow move guest'));
+  const gameId=await createGame(request,uniqueName('Slow move game'));
+  const headers=(user:typeof owner)=>({'X-User-Id':user.id,'X-User-Password':user.password});
+  const creation=await request.post('/matches',{headers:headers(owner),data:{game_id:gameId,target_player_count:2}});
+  expect(creation.ok(),await creation.text()).toBeTruthy();
+  const {id}=await creation.json();
+  const join=await request.post(`/matches/${id}/join`,{headers:headers(guest),data:{}});
+  expect(join.ok(),await join.text()).toBeTruthy();
+  const started=await join.json();
+  const playerToMove=(match:typeof started)=>match.players.find((player:{player_index:number})=>
+    match.turn_of_player_indices.includes(player.player_index)).user_id===owner.id?owner:guest;
+  const path=`/matches/${id}/moves`;
+  const opening=await request.post(path,{headers:headers(playerToMove(started)),data:{move:{cell:0},expected_move_count:0}});
+  expect(opening.ok(),await opening.text()).toBeTruthy();
+  await loginAs(page,playerToMove(await opening.json()));
+  await page.goto(`/portal#match=${id}`);
+
+  let release!:()=>void, posts=0;
+  const held=new Promise<void>(resolve=>{release=resolve;});
+  const isMove=(url:URL)=>url.pathname===path;
+  await page.route(isMove,async route=>{
+    if(route.request().method()!=='POST'){await route.continue();return;}
+    posts++;
+    await held;
+    await route.continue();
+  });
+  try{
+    const stage=page.getByTestId('game-stage');
+    const nextCell=stage.getByRole('button',{name:'Cell 3',exact:true});
+    await expect(nextCell).toBeVisible();
+    const cell=await nextCell.boundingBox();
+    expect(cell).not.toBeNull();
+    await stage.getByRole('button',{name:'Cell 2',exact:true}).click();
+    const spinner=stage.getByTestId('sending-move');
+    await expect(spinner).toBeVisible();
+    await expect(spinner).toHaveAccessibleName('Sending move…');
+    await expect(stage.locator('[inert]')).toHaveCount(1);
+    const x=cell!.x+cell!.width/2,y=cell!.y+cell!.height/2;
+    await page.mouse.click(x,y);
+    await page.mouse.move(x,y);
+    await page.mouse.down();
+    await page.mouse.move(x+25,y+25,{steps:3});
+    await page.mouse.up();
+    await expect.poll(()=>posts).toBe(1);
+
+    await page.getByTestId('history-previous').click();
+    await expect(page.getByTestId('history-status')).toHaveText('Move 0 of 1');
+    await expect(spinner).toBeVisible();
+    await page.getByTestId('history-end').click();
+    await page.getByTestId('match-menu-button').click();
+    await matchMenu(page).getByTestId('header-matches').click();
+    await expect(page).toHaveURL(/#matches$/);
+    await expect(spinner).toHaveCount(0);
+
+    const acknowledged=page.waitForResponse(response=>isMove(new URL(response.url()))&&response.request().method()==='POST');
+    release();
+    const reply=await acknowledged;
+    expect(reply.ok(),await reply.text()).toBeTruthy();
+    await expect(page).toHaveURL(/#matches$/);
+    expect(posts).toBe(1);
+  }finally{release();}
+});
+
+test('floating history remote disables empty history, seeks frames and returns to live after playback',async({page,request})=>{
+  await loginAs(page,await createUser(request,uniqueName('Remote history owner')));
+  await page.goto('/portal#local');await page.getByRole('button',{name:'Pass and play',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+  const labels=['Go to start','Previous move','Play history','Next move','Go to end'];
+  for(const [index,id] of historyIds.entries()){
+    const control=page.getByTestId(id);await expect(control).toHaveAccessibleName(labels[index]);await expect(control).toBeDisabled();
+    await control.evaluate(node=>(node as HTMLButtonElement).click());
+  }
+  await expect(page.getByTestId('history-status')).toHaveText(/^Current turn|Finished$/);
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+  for(const cell of [1,4,2]){
+    const target=page.getByRole('button',{name:`Cell ${cell}`,exact:true});await target.click();await expect(target).toHaveCount(0);
+    await expect(page.getByTestId('sending-move')).toHaveCount(0);
+  }
+  await expect(page.getByTestId('history-start')).toBeEnabled();await expect(page.getByTestId('history-previous')).toBeEnabled();
+  await expect(page.getByTestId('history-next')).toBeDisabled();await expect(page.getByTestId('history-end')).toBeDisabled();
+  await page.getByTestId('history-start').click();await expect(page.getByText('Move 0 of 3',{exact:true})).toBeVisible();
+  await expect(page.getByTestId('history-start')).toBeDisabled();await expect(page.getByTestId('history-previous')).toBeDisabled();
+  await expect(page.getByTestId('game-stage').getByRole('img',{name:'X',exact:true})).toHaveCount(0);
+  await page.getByTestId('history-next').click();await expect(page.getByText('Move 1 of 3',{exact:true})).toBeVisible();
+  await expect(page.getByTestId('game-stage').getByRole('img',{name:'X',exact:true})).toHaveCount(1);
+  await page.getByTestId('history-next').click();await expect(page.getByText('Move 2 of 3',{exact:true})).toBeVisible();
+  await page.getByTestId('history-previous').click();await expect(page.getByText('Move 1 of 3',{exact:true})).toBeVisible();
+  await page.getByTestId('history-end').click();await expect(page.getByTestId('history-status')).toHaveText(/^Current turn|Finished$/);
+  await expect(page.getByTestId('history-end')).toBeDisabled();await expect(page.getByRole('button',{name:'Cell 3',exact:true})).toBeVisible();
+  const nextMove=page.getByRole('button',{name:'Cell 3',exact:true});
+  await nextMove.click();await expect(nextMove).toHaveCount(0);
+  await page.getByTestId('history-play').click();await expect(page.getByTestId('history-play')).toHaveAccessibleName('Pause history');
+  await page.getByTestId('history-play').click();await expect(page.getByTestId('history-play')).toHaveAccessibleName('Play history');
+  await page.getByTestId('history-play').click();
+  await expect(page.getByTestId('history-play')).toHaveAccessibleName('Pause history');
+  await expect(page.getByTestId('history-status')).toHaveText(/^Current turn|Finished$/,{timeout:15000});
+  await expect(page.getByTestId('history-play')).toHaveAccessibleName('Play history');
+  await expect(page.getByTestId('history-end')).toBeDisabled();await expect(page.getByRole('button',{name:'Cell 5',exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:/^(?:← Previous|Next →|Live board)$/})).toHaveCount(0);
+});
+
+async function leavingGame(request:APIRequestContext){
+  const payload=JSON.parse(fs.readFileSync(path.resolve(__dirname,'../../../games/declarative/tictactoe.json'),'utf8'));
+  payload.name=uniqueName('Menu lobby game');payload.allows_leave_mid_match=true;payload.game_addition_request_id_and_secret=uniqueName('menu-leave-secret');
+  let response=await request.post('/games/declarative',{data:payload});
+  for(let attempt=0;response.status()===429&&attempt<10;attempt++){await new Promise(resolve=>setTimeout(resolve,1000));response=await request.post('/games/declarative',{data:payload});}
+  expect(response.ok(),await response.text()).toBeTruthy();return(await response.json()).id;
+}
+
+test('a multiplayer lobby starts on the final join and exposes names, navigation and leaving in a closable menu',async({page,browser,request,baseURL})=>{
+  const gameId=await leavingGame(request);
+  const host=await createUser(request,uniqueName('Menu lobby host')),guest=await createUser(request,uniqueName('Menu lobby guest'));
+  await loginAs(page,host);await page.goto(`/portal#game=${gameId}`);
+  const created=page.waitForResponse(response=>new URL(response.url()).pathname==='/matches'&&response.request().method()==='POST');
+  await page.getByTestId('play-online').getByRole('button',{name:'Invite your friends to play'}).click();
+  await page.getByRole('dialog',{name:'Multiplayer',exact:true}).getByRole('button',{name:'Invite your friends to play',exact:true}).click();
+  const response=await created;
+  expect(response.ok(),await response.text()).toBeTruthy();const match=await response.json();
+  expect(match.target_player_count).toBe(2);
+  await expect(page.getByText('1 of 2 seats filled. The match starts automatically when all seats are filled.',{exact:true})).toBeVisible();
+  await expect(page.getByTestId('match-menu-button')).toBeVisible();await expect(page.getByRole('button',{name:'Start match',exact:true})).toBeDisabled();
+  await expect(page.getByTestId('match-menu-button')).toHaveAccessibleName('Menu');
+  const guestContext=await browser.newContext({baseURL});
+  try{
+    const guestPage=await guestContext.newPage();await loginAs(guestPage,guest);await guestPage.goto(`/portal#match=${match.id}`);
+    await expect(guestPage.getByTestId('match-menu-button')).toBeVisible();await guestPage.getByRole('button',{name:'Join match',exact:true}).click();
+    for(const playerPage of [page,guestPage]){
+      await expect(playerPage.getByTestId('game-stage')).toBeVisible();await expect(playerPage.getByTestId('drawer-items')).toHaveCount(0);
+      await expect(playerPage.getByTestId('match-menu-button')).toHaveAttribute('aria-expanded','false');
+    }
+    await page.getByTestId('match-menu-button').click();await expect(matchMenu(page)).toBeVisible();
+    await expect(matchMenu(page).getByTestId('match-details').getByText(host.display_name,{exact:true})).toBeVisible();
+    await expect(matchMenu(page).getByTestId('match-details').getByText(guest.display_name,{exact:true})).toBeVisible();
+    await expect(matchMenu(page).getByTestId('match-details').getByText('1500 Elo',{exact:true})).toHaveCount(2);
+    await expect(matchMenu(page).getByRole('button',{name:'Games',exact:true})).toBeVisible();
+    await expect(matchMenu(page).getByRole('button',{name:'Matches',exact:true})).toBeVisible();
+    await matchMenu(page).getByRole('button',{name:'Leave match',exact:true}).click();
+    const heading=page.getByText('Leave this match?',{exact:true});
+    await heading.click();
+    await expect(heading).toBeVisible();
+    await page.mouse.click(385,450);
+    await expect(matchMenu(page).getByRole('button',{name:'Leave match',exact:true})).toBeVisible();
+    await page.mouse.click(385,450);
+    await expect(matchMenu(page)).toHaveCount(0);
+    await page.getByTestId('match-menu-button').click();await matchMenu(page).getByTestId('header-matches').click();
+    await expect(page).toHaveURL(/#matches$/);
+    await page.goto('/portal#local');await page.getByRole('button',{name:'Pass and play',exact:true}).click();
+    await expect(page.getByTestId('match-menu-button')).toHaveAttribute('aria-expanded','false');await expect(matchMenu(page)).toHaveCount(0);
+  }finally{await guestContext.close();}
+});
+
+test('a private match can be deleted from its menu while the match is ongoing',async({page,request})=>{
+  const owner=await createUser(request,uniqueName('Private match owner'));
+  const gameId=await createGame(request,uniqueName('Private match menu'));
+  await loginAs(page,owner);
+  await page.goto(`/portal#game=${gameId}`);
+  await page.getByTestId('play-pass').getByRole('button',{name:'Pass and play',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+  const matchId=await currentMatchId(page);
+  const menu=page.getByTestId('match-menu-button');
+  await menu.click();
+  const remove=matchMenu(page).getByRole('button',{name:'Delete',exact:true});
+  await expect(remove).toBeEnabled();
+  await expect(matchMenu(page).getByRole('button',{name:'Back to matches',exact:true})).toBeVisible();
+  await remove.click();
+  const confirm=page.getByRole('dialog',{name:'Delete this match?',exact:true});
+  await expect(confirm).toBeVisible();
+  await confirm.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await expect(remove).toBeVisible();
+  await expect(page.getByTestId('game-stage')).toBeVisible();
+
+  let release!:()=>void;
+  const delay=new Promise<void>(resolve=>{release=resolve;});
+  const endpoint=(url:URL)=>url.pathname===`/matches/${matchId}`;
+  await page.route(endpoint,async route=>{
+    if(route.request().method()==='DELETE')await delay;
+    await route.continue();
+  });
+  try{
+    await remove.click();
+    const deleted=page.waitForResponse(response=>endpoint(new URL(response.url()))&&response.request().method()==='DELETE');
+    await confirm.getByRole('button',{name:'Delete',exact:true}).click();
+    await expect(page.getByTestId('game-stage')).toHaveCount(0);
+    await expect(confirm).toHaveCount(0);
+    release();
+    expect((await deleted).ok()).toBe(true);
+    await expect(page.getByTestId(`match-card-${matchId}`)).toHaveCount(0);
+  }finally{release();}
+});

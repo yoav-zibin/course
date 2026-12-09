@@ -5,6 +5,7 @@ import { defineConfig } from '@playwright/test';
 export default defineConfig({
   ...base,
   testDir: './audit',
+  testIgnore: 'game-chaos.spec.ts',
   projects: [{ name: 'audit' }],
   reporter: 'list',
   retries: 0,

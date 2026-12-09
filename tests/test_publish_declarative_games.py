@@ -1,0 +1,176 @@
+"""Reviewed release tooling exercises the public authoring protocol only."""
+
+import io
+import json
+import stat
+import urllib.error
+
+import pytest
+
+from game_platform.agent_import import GameImport
+from game_platform.game_contract import ContractLogic
+from game_platform.game_traces import replay_match
+from game_platform.tests.game_cases import game_cases
+from game_platform.tools import publish_declarative_games as release
+
+
+@pytest.mark.parametrize("kind", game_cases(release.DEMO_KINDS))
+def test_every_packaged_ui_trace_agrees_with_authoring_replay(kind):
+    body = GameImport.model_validate(json.loads((release.PACKAGES / f"{kind}.json").read_text()))
+    index = release.DEMO_KINDS.index(kind) % 5
+    mode, human_seat = [("pass_and_play", None), ("multiplayer", None),
+                        ("against_computers", 0), ("against_computers", 1),
+                        ("multiplayer", None)][index]
+    trace, observations = release.play_trace(body, seed=903 + index, mode=mode, human_seat=human_seat)
+    assert trace["moves"] and len(observations) == len(trace["moves"])
+    assert len(trace["states"]) == len(trace["moves"]) + 1
+    initial = ContractLogic(body.server_code, body.unit_tests).call(
+        "newMatch", ctx={"players": trace["players"], "pot": 0, "move_count": 0}, seed=trace["match_seed"])
+    assert initial["state"] == trace["states"][0]
+    verified, failure = replay_match(body, **trace, strict_single_turn=mode != "multiplayer")
+    assert verified, failure
+    if human_seat is not None:
+        assert trace["players"][human_seat]["kind"] == "human"
+        assert any(row["player_index"] == human_seat for row in observations)
+
+
+def test_private_state_is_atomic_and_mode_0600(tmp_path, monkeypatch):
+    path = tmp_path / "private-state.json"
+    release.save_private(path, {"secret": "first"})
+    assert stat.S_IMODE(path.stat().st_mode) == 0o600
+
+    def interrupted(data, stream, **kwargs):
+        stream.write('{"partially_written":')
+        raise OSError("interrupted write")
+
+    monkeypatch.setattr(release.json, "dump", interrupted)
+    with pytest.raises(OSError, match="interrupted"):
+        release.save_private(path, {"secret": "replacement"})
+    assert json.loads(path.read_text()) == {"secret": "first"}
+    assert list(tmp_path.iterdir()) == [path]
+
+
+@pytest.mark.parametrize("in_query", [False, True])
+def test_publication_http_errors_redact_private_secrets(monkeypatch, in_query):
+    secret = "private-release-secret-0123456789"
+    path = "/game-test/status?secret=" + secret if in_query else "/games/declarative"
+    body = None if in_query else {"game_addition_request_id_and_secret": secret}
+
+    def failure(request, **kwargs):
+        raise urllib.error.HTTPError(request.full_url, 422, "rejected", {}, io.BytesIO(secret.encode()))
+
+    monkeypatch.setattr(release.urllib.request, "urlopen", failure)
+    with pytest.raises(RuntimeError) as error:
+        release.request("https://example.test", path, body)
+    assert secret not in str(error.value)
+    assert "private secret" in str(error.value)
+
+
+@pytest.mark.parametrize("prefix", ["This secret already belongs to a game", "game already exists"])
+def test_creation_conflict_retains_resource_id_for_interrupted_publication(monkeypatch, prefix):
+    attempts = []
+    monkeypatch.setattr(release.time, "sleep", lambda delay: None)
+
+    def already_created(request, **kwargs):
+        attempts.append(request)
+        detail = {"detail": prefix + "; use PATCH /games/published-game"}
+        raise urllib.error.HTTPError(request.full_url, 409, "conflict", {},
+                                     io.BytesIO(json.dumps(detail).encode()))
+
+    monkeypatch.setattr(release.urllib.request, "urlopen", already_created)
+    with pytest.raises(RuntimeError) as caught:
+        release.request("https://example.test", "/games/declarative",
+            {"game_addition_request_id_and_secret": "private-release-secret-0123456789"})
+    assert getattr(caught.value, "existing_game_id", None) == "published-game"
+    assert len(attempts) == 1
+
+
+@pytest.mark.parametrize("lost_local_id", [False, True])
+def test_resume_checks_actual_published_source_and_skips_unchanged_import(tmp_path, monkeypatch, lost_local_id):
+    calls = []
+    tested_body = None
+    created = False
+    game = {"id": "published-game", "version": 1, "name": "Tic-tac-toe (Declarative)",
+            "renderer_type": "declarative", "server_code": "reviewed rules"}
+
+    def request(base, path, body=None, *, method=None):
+        nonlocal tested_body, created
+        calls.append((path, body, method))
+        if path == "/game-test/submissions":
+            # Simulate step 1 on a server with the prior platform-owned host.
+            from game_platform.declarative_ui import _client_document
+            tested_body = GameImport.model_validate(body["body"]).model_dump()
+            tested_body["client_code"] = _client_document(tested_body["declarative_ui"], asset_query="?v=2")
+            return {"submission_id": "submission"}
+        if path.startswith("/game-test/submission?"):
+            return {"submission_id": "submission", "body": tested_body}
+        if path == "/game-test/server-check":
+            return {"passed": True}
+        if path == "/game-test/verify-match":
+            return {"verified": True}
+        if path == "/game-test/moves":
+            return {"md5": "verified observation"}
+        if path.startswith("/game-test/status?"):
+            return {"steps": {"complete": True}}
+        if path in ("/games/declarative", "/games/published-game"):
+            if body is not None:
+                if path == "/games/declarative":
+                    if created:
+                        raise release.ExistingPublication(game["id"])
+                    created = True
+                assert body["client_code"] == tested_body["client_code"]
+                assert method == (None if path == "/games/declarative" else "PATCH")
+                if method == "PATCH":
+                    from game_platform.agent_import import GameUpdate
+                    GameUpdate.model_validate(body)
+            return dict(game)
+        raise AssertionError(path)
+
+    monkeypatch.setattr(release, "request", request)
+    path = tmp_path / "private-state.json"
+    first = release.publish("https://example.test", path, ["tictactoe"])
+    assert sum(route == "/game-test/verify-match" for route, _, _ in calls) == 5
+    assert sum(route == "/game-test/moves" for route, _, _ in calls) == 2
+    if lost_local_id:
+        state = json.loads(path.read_text())
+        del state["games"]["tictactoe"]["id"]
+        release.save_private(path, state)
+    calls.clear()
+    again = release.publish("https://example.test", path, ["tictactoe"])
+    assert again == first
+    if lost_local_id:
+        assert [route for route, _, _ in calls[-2:]] == ["/games/declarative", "/games/published-game"]
+        assert calls[-1][2] == "PATCH"
+        assert json.loads(path.read_text())["games"]["tictactoe"]["id"] == game["id"]
+        assert all(route != "/game-test/verify-match" for route, _, _ in calls)
+    else:
+        assert calls == [("/games/published-game", None, None)]
+    # A changed remote record cannot be skipped merely because the local
+    # private file says it was once published. PATCH with the existing secret
+    # restores the reviewed package through the single update API.
+    game["server_code"] = "different rules"
+    calls.clear()
+    release.publish("https://example.test", path, ["tictactoe"])
+    assert any(route == "/games/published-game" and method == "PATCH"
+               for route, _, method in calls)
+    assert all(route != "/games/declarative" for route, _, _ in calls)
+
+
+@pytest.mark.parametrize("method,path", [(None, "/games/declarative"), ("PATCH", "/games/published-game")])
+def test_publication_retries_a_concurrent_catalog_update(monkeypatch, method, path):
+    requests = []
+
+    def opening(request, **kwargs):
+        requests.append((request.get_method(), request.data))
+        if len(requests) == 1:
+            raise urllib.error.HTTPError(request.full_url, 409, "concurrent update", {}, io.BytesIO(b'{}'))
+        return io.BytesIO(b'{"id":"same-publication"}')
+
+    monkeypatch.setattr(release.urllib.request, "urlopen", opening)
+    monkeypatch.setattr(release.time, "sleep", lambda _: None)
+    result = release.request("https://example.test", path,
+                             {"game_addition_request_id_and_secret": "private-release-secret"},
+                             method=method)
+    assert result == {"id": "same-publication"}
+    assert len(requests) == 2 and requests[0] == requests[1]
+    assert requests[0][0] == (method or "POST")

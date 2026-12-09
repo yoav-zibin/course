@@ -106,7 +106,11 @@ function renderSample(item) {
     return el("span", { class: "store-frame-sample", "data-frame": item.id, "aria-hidden": "true" });
   }
   if (item.kind === "name_color") {
-    return el("span", { class: "store-name-sample", style: `color: ${item.color}`, textContent: "Aa" });
+    return el("span", {
+      class: "store-name-sample",
+      style: `color: ${item.color}`,
+      textContent: I18n.t("ui.store.name_sample", {}, "Aa"),
+    });
   }
   return el("img", { class: "store-picture", src: item.picture, alt: item.name, loading: "lazy" });
 }

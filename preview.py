@@ -6,10 +6,6 @@ The backend keeps its Muse key. Accounts, games, and matches use that server.
 from __future__ import annotations
 
 import argparse
-import asyncio
-import hmac
-import time
-import uuid
 from html import escape
 from contextlib import asynccontextmanager
 from pathlib import Path
@@ -23,6 +19,13 @@ from fastapi.staticfiles import StaticFiles
 
 STATIC = Path(__file__).resolve().parent / "static"
 
+# The API areas the portal's pages call, forwarded to the backend. Keep this in step
+# with the pages: a missing area answers "not available in the local preview".
+FORWARDED = frozenset({
+    "auth", "users", "games", "matches", "v2", "i18n", "push", "invites",
+    "storage", "feedback", "client-errors", "batch", "game-proposals",
+})
+
 
 def create_preview(backend: str, *, transport=None) -> FastAPI:
     parsed = urlsplit(backend)
@@ -31,15 +34,9 @@ def create_preview(backend: str, *, transport=None) -> FastAPI:
     backend = backend.rstrip("/")
     client = httpx.AsyncClient(base_url=backend, timeout=httpx.Timeout(900, connect=15), trust_env=False, transport=transport)
 
-    jobs = {}
-
     @asynccontextmanager
     async def lifespan(app):
         yield
-        tasks = [job["task"] for job in jobs.values() if not job["task"].done()]
-        for task in tasks:
-            task.cancel()
-        await asyncio.gather(*tasks, return_exceptions=True)
         await client.aclose()
 
     app = FastAPI(lifespan=lifespan, docs_url=None, redoc_url=None, openapi_url=None)
@@ -53,7 +50,7 @@ def create_preview(backend: str, *, transport=None) -> FastAPI:
 
     def preview_html(html: str, *, redirect_to_static: bool = False) -> HTMLResponse:
         redirect = (
-            "location.replace('/static/portal.html'+location.hash);"
+            "location.replace('/static/portal.html'+location.search+location.hash);"
             if redirect_to_static
             else ""
         )
@@ -65,13 +62,13 @@ void (async () => {{
     await Promise.all(registrations
       .filter((registration) =>
         [registration.active, registration.waiting, registration.installing]
-          .some((worker) => worker?.scriptURL.endsWith("/static/portal-sw.js")))
+          .some((worker) => worker?.scriptURL.endsWith("/static/portal-sw.js") || worker?.scriptURL.endsWith("/portal-worker.js")))
       .map((registration) => registration.unregister()));
   }}
   if ("caches" in window) {{
     const names = await caches.keys();
     await Promise.all(names
-      .filter((name) => name.startsWith("playroom-portal-shell-"))
+      .filter((name) => name.startsWith("playroom-portal-shell-") || name.startsWith("buildplay-shared-"))
       .map((name) => caches.delete(name)));
   }}
   {redirect}
@@ -84,36 +81,32 @@ void (async () => {{
 
     @app.get("/static/portal.html")
     async def local_portal_page():
-        html = (STATIC / "portal.html").read_text(encoding="utf-8")
+        html = (STATIC / "app/index.html").read_text(encoding="utf-8")
         return preview_html(html)
 
     app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
     @app.api_route("/{path:path}", methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"])
     async def preview(path: str, request: Request):
-        if request.method == "GET" and path in ("", "builder", "portal", "privacy"):
-            page = path or "builder"
+        if request.method == "GET" and path in ("", "portal", "privacy"):
+            page = path or "portal"
             if page == "privacy":
                 return FileResponse(STATIC / "privacy.html")
-            html = (STATIC / f"{page}.html").read_text(encoding="utf-8")
-            notice = f'<div style="padding:8px 16px;background:#26304a;color:#eef0f5;font:12px/1.5 sans-serif">Local UI preview · Connected to {escape(parsed.netloc)}. Accounts, AI generation, and saved games use the live course server.</div>'
+            html = (STATIC / "app/index.html").read_text(encoding="utf-8")
+            notice = f'<div style="padding:8px 16px;background:#26304a;color:#eef0f5;font:12px/1.5 sans-serif">Local UI preview · Connected to {escape(parsed.netloc)}. Accounts and saved games use the live course server.</div>'
             if '<div class="sidebar-footer">' in html:
                 html = html.replace('<div class="sidebar-footer">', '<div class="sidebar-footer">' + notice, 1)
             else:
-                html = html.replace("<body>", "<body>" + notice, 1)
-            return preview_html(html, redirect_to_static=page == "portal")
-        if path.startswith("preview/jobs/") and request.method == "GET":
-            job = jobs.get(path.rsplit("/", 1)[-1])
-            owner = (request.headers.get("x-user-id", ""), request.headers.get("x-user-password", ""))
-            if not job or not all(hmac.compare_digest(a, b) for a, b in zip(owner, job["owner"])):
-                return JSONResponse({"detail": "Generation request not found."}, status_code=404)
-            if not job["task"].done():
-                return JSONResponse({"preview_job_id": job["id"]}, status_code=202)
-            return job["task"].result()
-        if path.split("/", 1)[0] not in {"auth", "users", "games", "game-drafts", "matches", "agent", "builder"}:
+                html = html.replace("</header>", "</header>" + notice, 1)
+            return preview_html(html)
+        if path.split("/", 1)[0] not in FORWARDED:
             return Response("This page is not available in the local preview.", status_code=404)
         # Forward only product API headers; the model key never enters the browser.
-        headers = {key: request.headers[key] for key in ("content-type", "x-user-id", "x-user-password") if key in request.headers}
+        headers = {key: request.headers[key] for key in (
+            "content-type", "x-user-id", "x-user-password", "idempotency-key",
+            "accept-language", "x-campaign-code", "if-none-match",
+            "x-visitor-id", "x-link-open",
+        ) if key in request.headers}
         target = "/" + path
         if request.url.query:
             target += "?" + request.url.query
@@ -126,22 +119,13 @@ void (async () => {{
                 return JSONResponse({"detail": "Muse did not return within 15 minutes. Your prompt is preserved."}, status_code=504)
             except httpx.HTTPError:
                 return JSONResponse({"detail": "The course backend connection failed. Your prompt is preserved; try again."}, status_code=502)
-            return Response(upstream.content, status_code=upstream.status_code,
-                            headers={"content-type": upstream.headers.get("content-type", "application/json"),
-                                     "cache-control": upstream.headers.get("cache-control", "private, no-store")})
+            response_headers = {"content-type": upstream.headers.get("content-type", "application/json"),
+                                "cache-control": upstream.headers.get("cache-control", "private, no-store")}
+            for key in ("retry-after", "etag"):
+                if key in upstream.headers:
+                    response_headers[key] = upstream.headers[key]
+            return Response(upstream.content, status_code=upstream.status_code, headers=response_headers)
 
-        if path == "agent/chat" and request.method == "POST":
-            owner = (headers.get("x-user-id", ""), headers.get("x-user-password", ""))
-            if not all(owner):
-                return JSONResponse({"detail": "Log in before generating a game."}, status_code=401)
-            for key, job in list(jobs.items()):
-                if job["task"].done() and time.monotonic() - job["created"] > 600:
-                    del jobs[key]
-            if sum(not job["task"].done() for job in jobs.values()) >= 4:
-                return JSONResponse({"detail": "Other generations are still running. Please wait."}, status_code=429)
-            key = uuid.uuid4().hex
-            jobs[key] = {"id": key, "owner": owner, "created": time.monotonic(), "task": asyncio.create_task(forward())}
-            return JSONResponse({"preview_job_id": key}, status_code=202)
         return await forward()
 
     return app

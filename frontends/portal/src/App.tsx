@@ -1,0 +1,504 @@
+import {matchPlayerLabel} from './core/player-label';
+import {AccountScopeChangedError,visibleErrorMessage} from './core/account-scope';
+import {copyText} from './platform/i18n';
+import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
+import {ActivityIndicator, AppState, BackHandler, Linking, Platform, ScrollView, StyleSheet, View, useWindowDimensions} from 'react-native';
+import {SafeAreaProvider, SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
+import {StatusBar} from 'expo-status-bar';
+import {usePortal} from './core';
+import {nativeLaunch} from './nativeLaunch';
+import {Button, Card, Copy, Dialog, Notice, Row, Title, colors} from './ui/components';
+import {Context, Screen, text} from './ui/context';
+import type {Call} from './ui/CallOverlay';
+import {Catalog, GameDetail, Matches, LocalMatches} from './ui/screens';
+import {CatalogViewport} from './ui/catalog-viewport';
+import {AccountDialog} from './ui/AccountDialog';
+import {AccountDeletionBanner} from './ui/AccountDeletion';
+import {BugReporter} from './ui/BugReporter';
+import {TurnClock} from './ui/TurnClock';
+import {BugButton} from './ui/BugButton';
+import {NativeGestureRoot} from './ui/NativeGestureRoot';
+import {matchDockSize} from './ui/bugPosition';
+import {diagnosticPath,recordDiagnosticPage,recordDiagnosticEvent,rememberDiagnosticSecrets} from './core/diagnostics';
+import {installWebApp,updatePortalAnalytics} from './ui/webApp';
+import {BACKGAMMON_GAME_ID} from './game/backgammonMatchPresentation';
+import {fillsMatchLandscape} from './game/matchBoardLayout';
+import {getDirection} from './platform/i18n';
+import {configureReporter,createReporter,reportClientIssue,reportHttpError} from './core/reporting';
+import {portalBugReports} from './core/bug-report-outbox';
+import {ErrorBoundary} from './ui/ErrorBoundary';
+import {readLocalUiTest} from './platform/legacy';
+import {notificationTarget} from './core/notifications';
+import {playerLink,matchInvitePath} from './core/links';
+import {callbackCode} from './platform/browser-login-protocol';
+import type {InAppNotification,Match} from './core/types';
+import {isSinglePlayerMatch} from './ui/match-kind';
+import {useNotificationDelivery} from './ui/useNotificationDelivery';
+import {NotificationInbox, NotificationItem, NotificationPrompt} from './ui/Notifications';
+import {PortalDrawerItems,ToolbarLinks} from './ui/PortalHeader';
+import {useMatchHistory,type MatchHistoryController} from './ui/matchHistory';
+
+function AppLoginHandoff({session, accountName, onLogin, complete}: {
+  session: string;
+  accountName?: string;
+  onLogin: () => void;
+  complete: () => Promise<{callback_url: string}>;
+}) {
+  const [callback, setCallback] = useState('');
+  const [error, setError] = useState('');
+  return <Card>
+    <Title small>{copyText('Continue to the BuildPlay app')}</Title>
+    {error && <Notice error>{error}</Notice>}
+    {callback ? React.createElement('a', {
+      href: callback,
+      style: {alignSelf: 'flex-start', color: colors.ink, backgroundColor: colors.accent,
+        padding: '12px 16px', borderRadius: 8, fontWeight: 700},
+    }, copyText('Open BuildPlay')) : <>
+      <Copy muted>{copyText('Confirm the account you want to use in the app. Your password stays out of the browser callback link.')}</Copy>
+      <Button onPress={async () => {
+        if (!accountName) { onLogin(); return; }
+        setError('');
+        try {
+          const {callback_url: url} = await complete();
+          callbackCode(session, url);
+          setCallback(url);
+        } catch (error) {
+          setError(visibleErrorMessage(error) ?? '');
+        }
+      }}>{accountName ? copyText('Continue as {v0}', {v0: accountName}) : copyText('Log in to continue')}</Button>
+    </>}
+  </Card>;
+}
+
+type HeaderNavigation={games:()=>void;account:()=>void;notifications:()=>void};
+function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,history}: {headerNavigation:React.RefObject<HeaderNavigation|null>;p:ReturnType<typeof usePortal>;boardVisible:boolean;matchFocused:boolean;matchMenuOpen:boolean;onCloseMatchMenu:()=>void;history:MatchHistoryController}) {
+  const {width,height} = useWindowDimensions();
+  const insets=useSafeAreaInsets();
+  const headerHeight=matchDockSize(width,insets,boardVisible).height+4;
+  const fittedBoard=boardVisible&&!p.selectedMatch?.awaitingHandoff;
+  const backgammonStage=fittedBoard&&p.selectedMatch?.game_id===BACKGAMMON_GAME_ID;
+  const fillBoard=fittedBoard&&fillsMatchLandscape(p.selectedMatch?.game_id,width,height);
+  const [localOnly]=useState(readLocalUiTest);
+  const [screen, setScreen] = useState<Screen>('games');
+  const [home,setHome]=useState(!localOnly&&(Platform.OS!=='web'||(!window.location.hash&&!window.location.search)));
+  const [pickGame,setPickGame]=useState(0);
+  const [chat,setChat]=useState(''),[friend,setFriend]=useState(''),[friendCode,setFriendCode]=useState('');
+  const [call,setCall]=useState<(Call & {owner:string})|null>(null);
+  const chatScope=JSON.stringify([p.baseUrl,p.account?.id]);
+  useEffect(()=>{setCall(null);},[chatScope]);
+  const [account, setAccount] = useState<boolean|null>(null);
+  const [menuDestination,setMenuDestination]=useState<'account'|'inbox'|null>(null);
+  const content = useRef<React.ComponentRef<typeof ScrollView>>(null);
+  const [notice, setNotice] = useState('');
+  const [inbox,setInbox] = useState<boolean|null>(null), [notificationBanner,setNotificationBanner] = useState<InAppNotification|null>(null);
+  const analyticsId = p.ready && !localOnly && p.baseUrl === 'https://buildplay.fun'
+    ? p.account?.canonical_user_id || p.account?.id || null : null;
+  const analyticsScreen = account ? 'account' : inbox ? 'inbox' : boardVisible ? 'match'
+    : screen === 'games' && p.selectedGameId ? 'game' : screen;
+  useEffect(() => {
+    updatePortalAnalytics(analyticsId, analyticsScreen);
+  }, [analyticsId, analyticsScreen]);
+  const observedNotifications = useRef<{scope:string; ids:Set<string>; initialized:boolean}>({scope:'',ids:new Set(),initialized:false});
+  const [appSession,setAppSession] = useState('');
+  const [pendingInvite,setPendingInvite]=useState(''),[invitePreview,setInvitePreview]=useState<any>(null);
+  const navigation = useRef(0), acceptingInvite = useRef('');
+  const knownPasswords=useRef(new Set<string>());
+  const reportingAccount=useRef(p.account);reportingAccount.current=p.account;
+  const reportingContext=useRef<Record<string,unknown>>({});
+  reportingContext.current={platform:Platform.OS,locale:p.locale,screen,gameId:p.selectedGameId,
+    gameVersion:p.game?.version,matchId:p.selectedMatch?.id,network:p.network};
+  const notificationScope = useRef(''); notificationScope.current = JSON.stringify([p.baseUrl,p.account?.id]);
+  for(const saved of p.accounts)knownPasswords.current.add(saved.password);
+  rememberDiagnosticSecrets(knownPasswords.current);
+  useEffect(()=>recordDiagnosticPage({screen,gameId:p.selectedGameId,matchId:p.selectedMatch?.id,matchMenuOpen}),[screen,p.selectedGameId,p.selectedMatch?.id,matchMenuOpen]);
+  useEffect(()=>{const frame=requestAnimationFrame(()=>content.current?.scrollTo({x:0,y:0,animated:false}));return()=>cancelAnimationFrame(frame);},[fittedBoard]);
+  const t = (key: string, fallback: string) => text(p,key,fallback);
+  const run = useCallback(async (task: () => Promise<unknown>) => {try { await task(); } catch (error) {const message=visibleErrorMessage(error);if(message!==null)setNotice(message);}}, []);
+  const routeBase = Platform.OS === 'web' ? window.location.origin : process.env.EXPO_PUBLIC_API_URL || 'https://buildplay.fun';
+  const writeRoute = (fragment: string) => { if (Platform.OS === 'web') {const url = new URL(window.location.href); if(url.pathname==='/portal'&&!url.search&&url.hash.slice(1)===fragment)return; url.pathname = '/portal'; url.search = ''; url.hash = fragment; window.history.pushState(null, '', url);}};
+  const replaceMatchRoute = (match: Match) => {
+    if(Platform.OS!=='web')return;
+    const path=matchInvitePath(match.invite_code||'');
+    if(!path)return;
+    if(window.location.pathname!==path||window.location.search||window.location.hash)window.history.replaceState(null,'',path);
+  };
+  const clearInvite = () => {navigation.current++; acceptingInvite.current=''; setPendingInvite(''); setInvitePreview(null);};
+  const navigate = (next: Screen) => {setHome(false);onCloseMatchMenu();history.stopPlayback();clearInvite();if(next==='games')p.actions.clearGame();else p.actions.clearMatch(); setScreen(next); writeRoute(next);};
+  const openGame = async (id: string, replace = false) => {
+    clearInvite();
+    setScreen('games');
+    if (Platform.OS === 'web') {
+      const path = `/game/${encodeURIComponent(id)}`;
+      if (window.location.pathname !== path || window.location.search || window.location.hash) {
+        if (replace) window.history.replaceState(null, '', path);
+        else window.history.pushState(null, '', path);
+      }
+    }
+    await p.actions.selectGame(id);
+  };
+  const showSelectedMatch = (id:string,code?:string|null) => {
+    clearInvite();setScreen('matches');
+    const path=code&&matchInvitePath(code);
+    if(Platform.OS==='web'&&path){
+      if(window.location.pathname!==path)window.history.pushState(null,'',path);
+    }else writeRoute(`match=${encodeURIComponent(id)}`);
+  };
+  const openMatch = async (id: string, initialMatch?: Match) => {
+    const match=initialMatch??(p.selectedMatch?.id===id?p.selectedMatch:p.myMatches.find(item=>item.id===id));
+    const code=match?.invite_code;
+    if(Platform.OS!=='web'||!code||window.location.pathname!==matchInvitePath(code))showSelectedMatch(id,code);
+    await p.actions.selectMatch(id,initialMatch);
+  };
+  const openInvite = async (token: string) => {
+    const epoch=++navigation.current;acceptingInvite.current='';setPendingInvite('');setInvitePreview(null);setScreen('matches');
+    const preview=await p.actions.openInvite(token);
+    if(epoch!==navigation.current||!preview)return;
+    if(!preview.usable){replaceMatchRoute(preview.match);return;}
+    setPendingInvite(token);setInvitePreview(preview);
+  };
+  const receiveLink = async (raw: string | null, attributed=false) => {
+    if(!raw)return;
+    onCloseMatchMenu();
+    const target=playerLink(raw,routeBase);
+    const homeUrl=new URL(raw,routeBase);
+    setHome(!localOnly&&['/','/portal','/portal/'].includes(homeUrl.pathname)&&!homeUrl.search&&!homeUrl.hash);
+    if (Platform.OS === 'web' && target?.kind === 'app-login') { setAppSession(target.id); return; }
+    if(!attributed)await p.actions.rememberAttribution(raw);
+    if(!target)return;
+    if(target.kind==='invite')await openInvite(target.id);
+    else if(target.kind==='match')await openMatch(target.id);
+    else if(target.kind==='game')await openGame(target.id,true);
+    else if(target.kind==='rematch')await openMatch(target.id);
+    else if(target.kind==='chat'||target.kind==='friend'||target.kind==='user') {
+      setFriendCode(target.kind==='user'?target.id:'');
+      clearInvite();p.actions.clearGame();setChat(target.kind==='chat'?target.id:'');setFriend(target.kind==='friend'?target.id:'');setScreen('chats');
+    }
+    else if(target.kind==='screen') {clearInvite();p.actions.clearGame();setScreen(target.id);}
+  };
+
+  const openNotificationUrl = async (raw: string) => {
+    const scope = notificationScope.current, guard = () => {if (scope !== notificationScope.current) throw new AccountScopeChangedError();};
+    const target = notificationTarget(raw, p.baseUrl); if (!target) throw new Error(copyText('This notification link is unavailable.'));
+    if (target.kind === 'invite') {await openInvite(target.id); guard();}
+    else if(target.kind==='friend'){navigate('chats');setChat('');setFriendCode('');setFriend(target.id);writeRoute('friend='+encodeURIComponent(target.id));}
+    else if(target.kind==='chat'){navigate('chats');setFriendCode('');setFriend('');setChat(target.id);writeRoute('chat='+target.id);}
+    else await openMatch(target.id);
+  };
+  const notificationDelivery = useNotificationDelivery(p, openNotificationUrl, setNotice, localOnly);
+  const openNotification = async (item: InAppNotification) => {
+    const scope=notificationScope.current;
+    await openNotificationUrl(item.url);
+    if(scope!==notificationScope.current)return;
+    await p.actions.readNotification(item.id);
+    if(scope!==notificationScope.current)return;
+    setInbox(false); setNotificationBanner(current=>current?.id===item.id?null:current);
+  };
+  useEffect(() => {
+    setInbox(false); setNotificationBanner(null);
+    observedNotifications.current = {scope:JSON.stringify([p.baseUrl,p.account?.id]),ids:new Set(),initialized:false};
+  }, [p.baseUrl,p.account?.id]);
+  useEffect(() => {
+    if (!p.ready || !p.account || localOnly) return;
+    let stopped = false, timer: ReturnType<typeof setTimeout>;
+    const poll = async () => {
+      try {if (AppState.currentState === 'active' && (Platform.OS !== 'web' || !document.hidden)) await p.actions.refreshNotifications();}
+      catch { /* Keep the last inbox available during a lost connection. */ }
+      finally {if (!stopped) timer = setTimeout(poll,inbox?2000:8000);}
+    };
+    void poll(); return () => {stopped = true; clearTimeout(timer);};
+  }, [p.ready,p.baseUrl,p.account?.id,inbox]);
+  useEffect(() => {
+    const observed = observedNotifications.current;
+    const fresh = p.notifications.find(item => !item.read_at && !observed.ids.has(item.id));
+    if (observed.initialized && fresh) setNotificationBanner(fresh);
+    else setNotificationBanner(current=>p.notifications.some(item=>item.id===current?.id)?current:null);
+    if (p.notifications.length || p.ready) observed.initialized = true;
+    for (const item of p.notifications) observed.ids.add(item.id);
+  }, [p.notifications]);
+  useEffect(() => {
+    if (matchMenuOpen || account || inbox || !p.notificationPrompt || p.notificationPromptReady || !notificationDelivery.status) return;
+    let active = true;
+    void (async () => {
+      const status = await notificationDelivery.checkStatus();
+      if (!active || !status) return;
+      if (status.permission === 'unavailable' || (!p.creationReminder && status.permission === 'denied')) {
+        p.actions.dismissNotificationPrompt();
+      } else await p.actions.claimNotificationPrompt(status.subscribed);
+    })().catch(() => {if (active) p.actions.dismissNotificationPrompt();});
+    return () => {active = false;};
+  }, [matchMenuOpen,account,inbox,p.account?.id,p.baseUrl,p.notificationPrompt,p.creationReminder,p.notificationPromptReady,p.profile?.notifications_enabled,notificationDelivery.status,notificationDelivery.checkStatus]);
+
+  const [openingLink,setOpeningLink]=useState(false);
+  const [launchLink,setLaunchLink]=useState<{url:string;attributed:boolean}|null>(null);
+  useEffect(() => {void run(async () => {
+    if(Platform.OS!=='web'){
+      const {url,matchId,bootstrap}=await nativeLaunch();
+      if(matchId){setScreen('matches');setOpeningLink(true);}
+      else if(url)setLaunchLink(current=>current??{url,attributed:true});
+      try {await bootstrap;} finally {if(matchId)setOpeningLink(false);}
+    }else{
+      const url=window.location.href;
+      setLaunchLink({url,attributed:!p.ready});
+      await p.actions.bootstrap(undefined,localOnly,url);
+      installWebApp();
+    }
+  });}, []);
+  useEffect(()=>{
+    if(!p.ready||!launchLink)return;
+    setLaunchLink(null);
+    void run(()=>receiveLink(launchLink.url,launchLink.attributed));
+  },[p.ready,launchLink]);
+  useEffect(() => {
+    const subscription = Linking.addEventListener('url', ({url}) => {
+      if (Platform.OS === 'web') void run(()=>receiveLink(url));
+      else setLaunchLink({url,attributed:false});
+    });
+    const resume = AppState.addEventListener('change', state => {
+      if(state==='active'){
+        if(Platform.OS==='web')void p.actions.refreshLocalMatchFromStorage().catch(()=>{});
+        void run(()=>p.actions.refresh());
+      }
+      if(state==='background')void p.actions.flushDeviceTurns().catch(()=>{});
+    });
+    const pop = () => {void run(()=>receiveLink(window.location.href));};
+    const savedInAnotherTab=(event:StorageEvent)=>{void p.actions.refreshLocalMatchFromStorage(event.key).catch(()=>{});};
+    if (Platform.OS === 'web') {
+      window.addEventListener('popstate',pop);
+      window.addEventListener('hashchange',pop);
+      window.addEventListener('storage',savedInAnotherTab);
+    }
+    return () => {
+      subscription.remove(); resume.remove();
+      if (Platform.OS === 'web') {
+        window.removeEventListener('popstate',pop);
+        window.removeEventListener('hashchange',pop);
+        window.removeEventListener('storage',savedInAnotherTab);
+      }
+    };
+  }, []);
+  useEffect(()=>{
+    if(!p.ready||!p.account||!pendingInvite||!invitePreview)return;
+    const key=JSON.stringify([p.baseUrl,p.account.id,pendingInvite]);
+    if(acceptingInvite.current===key)return;
+    acceptingInvite.current=key;
+    const epoch=navigation.current;
+    void run(async()=>{
+      const match=await p.actions.acceptInvite(pendingInvite);
+      if(epoch!==navigation.current||!match)return;
+      setPendingInvite('');setInvitePreview(null);setScreen('matches');replaceMatchRoute(match);
+    });
+  },[p.ready,p.baseUrl,p.account?.id,pendingInvite,invitePreview]);
+  const previousInviteRoute=useRef<{id:string;code?:string|null}|null>(null);
+  useEffect(()=>{
+    const match=p.selectedMatch;
+    if(Platform.OS!=='web'||!p.ready||!match)return;
+    const link=playerLink(window.location.href,routeBase);
+    const previous=previousInviteRoute.current;
+    previousInviteRoute.current={id:match.id,code:match.invite_code};
+    if(link?.kind==='match'&&link.id===match.id
+      || link?.kind==='invite'&&previous?.id===match.id&&link.id===previous.code
+      || !link&&['/','/portal','/static/portal.html'].includes(window.location.pathname)&&!window.location.search)
+      replaceMatchRoute(match);
+  },[p.ready,p.selectedMatch?.id,p.selectedMatch?.match_kind,p.selectedMatch?.cloud_pending,p.selectedMatch?.invite_code,p.selectedMatch?.random_opponent]);
+  useEffect(()=>{
+    if(!p.ready)return;
+    let stopped=false,timer:ReturnType<typeof setTimeout>;
+    // The device applies private moves immediately. Poll for cloud changes at
+    // the catalog cadence, including on web where storage events update peers.
+    const localGame=Boolean(p.selectedMatch?.localMode);
+    const interval=localGame?5000:p.selectedMatch?.status==='ongoing'?400:p.selectedMatch?2000:5000;
+    const poll=async()=>{try{if(AppState.currentState==='active'&&(Platform.OS!=='web'||!document.hidden)){if(p.selectedMatch)await p.actions.refreshMatch();else await p.actions.refresh();}}catch{/* Store exposes connection status and preserves the last board. */}finally{if(!stopped)timer=setTimeout(poll,interval);}};
+    timer=setTimeout(poll,localGame?interval:1000);return()=>{stopped=true;clearTimeout(timer);};
+  },[p.ready,p.selectedMatch?.id,p.selectedMatch?.status,p.selectedMatch?.localMode,p.account?.id]);
+  useEffect(()=>{
+    if(Platform.OS!=='android')return;
+    const listener=BackHandler.addEventListener('hardwareBackPress',()=>{
+      if(account){setAccount(false);return true;}
+      if(matchMenuOpen){onCloseMatchMenu();return true;}
+      if(p.selectedMatch){navigate('matches');return true;}
+      if(p.selectedGameId){p.actions.clearGame();setScreen('games');return true;}
+      if(screen!=='games'){navigate('games');return true;}
+      return false;
+    });return()=>listener.remove();
+  },[account,screen,p.selectedMatch?.id,p.selectedGameId,matchMenuOpen]);
+  useEffect(()=>{
+    if(localOnly){
+      configureReporter(()=>{});
+      if(Platform.OS==='web')(window as any).SiteBugReporter?.claimPortal?.();
+      return;
+    }
+    const base=p.baseUrl||routeBase;
+    configureReporter(createReporter(base,()=>knownPasswords.current,fetch,{
+      submit:body=>portalBugReports(base,reportingAccount.current,p.locale).submit(body),
+      context:()=>reportingContext.current,
+    }));
+    if(Platform.OS==='web'){
+      (window as any).SiteBugReporter?.claimPortal?.(reportHttpError);
+      document.documentElement.lang=p.locale;document.documentElement.dir=getDirection();
+      const error=(event:ErrorEvent)=>reportClientIssue('script_error',event.error||`${event.message} (${diagnosticPath(event.filename||'')}:${event.lineno||0}:${event.colno||0})`);
+      const rejection=(event:PromiseRejectionEvent)=>reportClientIssue('unhandled_rejection',event.reason);
+      window.addEventListener('error',error);window.addEventListener('unhandledrejection',rejection);
+      return()=>{window.removeEventListener('error',error);window.removeEventListener('unhandledrejection',rejection);};
+    }
+    const errors=(globalThis as any).ErrorUtils,previous=errors?.getGlobalHandler?.();
+    if(previous)errors.setGlobalHandler((error:Error,fatal:boolean)=>{reportClientIssue('script_error',error);previous(error,fatal);});
+    return()=>{if(previous)errors.setGlobalHandler(previous);};
+  },[p.baseUrl,p.locale,p.account?.id]);
+  useEffect(()=>{if(p.storageError)reportClientIssue('storage_error',p.storageError);},[p.storageError]);
+
+  const gameVisible = p.selectedMatch !== null;
+  const MatchStage=gameVisible?(require('./ui/MatchStage') as typeof import('./ui/MatchStage')).MatchStage:null;
+  const showDetails = !boardVisible;
+  const gameDetails = !gameVisible && screen === 'games' && Boolean(p.selectedGameId);
+  // New destinations start at the top; updates within a match keep its position.
+  const contentKey = gameVisible ? `match:${p.selectedMatch!.id}` : screen === 'games' && p.selectedGameId ? `game:${p.selectedGameId}` : screen;
+  const catalogViewport = useMemo(() => new CatalogViewport(
+    () => (content.current?.getScrollableNode() ?? null) as unknown as Element | null,
+  ), [contentKey]);
+  const openHeaderDialog=(destination:'account'|'inbox')=>{
+    // iOS presents sibling modals after the current modal finishes dismissing.
+    if(Platform.OS==='ios'&&matchMenuOpen){setMenuDestination(destination);onCloseMatchMenu();return;}
+    onCloseMatchMenu();if(destination==='account')setAccount(true);else setInbox(true);
+  };
+  const menuDismissed=()=>{const destination=menuDestination;setMenuDestination(null);if(destination==='account')setAccount(true);else if(destination==='inbox')setInbox(true);};
+  React.useImperativeHandle(headerNavigation,()=>({games:()=>navigate('games'),account:()=>openHeaderDialog('account'),notifications:()=>openHeaderDialog('inbox')}));
+  const navigationProps={
+    gamesLabel:t('ui.portal.nav_games','Games'),matchesLabel:t('ui.portal.nav_matches','Matches'),
+    onCalls:()=>navigate('calls'),onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),onChats:()=>{setFriendCode('');setFriend('');setChat('');navigate('chats');},
+  };
+  const drawerItems=<PortalDrawerItems baseUrl={p.baseUrl} account={p.account} unread={p.unreadNotifications} ready={p.ready}
+        {...navigationProps} selected={gameVisible||screen==='local'?'matches':screen}
+        onAccount={()=>openHeaderDialog('account')} onNotifications={()=>openHeaderDialog('inbox')}/>;
+  const extras=<>
+    <AccountDeletionBanner/>
+    {(!p.network || p.pending>0) && <Notice>{p.network ? t('ui.offline.online','Online') : t('ui.offline.offline','Offline')} · {p.pending} {copyText('pending saves')}. {p.localMatches.some(match=>match.saving_on_device)?copyText('Saving on this device…'):p.pending ? copyText('Your progress is saved locally and will sync to the cloud when connected.') : copyText('Downloaded single-player games keep working offline; progress syncs when you reconnect.')}</Notice>}
+          {notificationBanner&&!inbox&&<View style={{gap:10}}><NotificationItem item={notificationBanner} onOpen={openNotification}/>{!gameVisible&&<Button compact secondary onPress={()=>setNotificationBanner(null)}>{copyText('Dismiss')}</Button>}</View>}
+  </>;
+  const chatHome=p.messengerAvailable&&home&&screen==='games'&&!p.selectedGameId&&!gameVisible;
+  const Chats=(chatHome||screen==='chats')?(require('./ui/Chats') as typeof import('./ui/Chats')).Chats:null;
+  const chatView=Chats&&<Chats pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={v=>setCall({...v,owner:chatScope})}/>;
+  const Calls=screen==='calls'?(require('./ui/Chats') as typeof import('./ui/Chats')).Calls:null;
+  const CallOverlay=call?(require('./ui/CallOverlay') as typeof import('./ui/CallOverlay')).CallOverlay:null;
+  const contentBody=<>
+    {(notice || p.error) && <Notice error onDismiss={()=>{setNotice('');p.actions.clearError();}}>{notice || p.error}</Notice>}
+    {p.storageError && <Notice error>{p.storageError}</Notice>}
+    {appSession && p.ready && <AppLoginHandoff
+      key={JSON.stringify([appSession, p.account?.id])}
+      session={appSession}
+      accountName={p.account?.display_name}
+      onLogin={() => setAccount(true)}
+      complete={() => p.actions.request('POST', `/auth/app-sessions/${encodeURIComponent(appSession)}/complete`)}
+    />}
+    {showDetails&&extras}
+    {pendingInvite&&!p.account&&invitePreview?.usable&&<Card><Title small>{copyText('You’re invited to play')}</Title><Copy muted>{copyText('Log in or continue as a guest to join this match.')}</Copy><Row><Button onPress={()=>setAccount(true)}>{copyText('Log in to join')}</Button><Button secondary onPress={()=>{p.actions.watchInvite();clearInvite();replaceMatchRoute(invitePreview.match);}}>{copyText('Watch match')}</Button></Row></Card>}
+    {!p.ready || (openingLink && !p.selectedMatch && !p.error && screen==='matches') ? <View style={s.loading}><ActivityIndicator size="large" color={colors.accent}/><Copy muted>{copyText("Loading BuildPlay…")}</Copy></View>
+      : MatchStage ? <MatchStage invitePrompt={Boolean(pendingInvite&&invitePreview?.usable)} menuOpen={boardVisible&&matchMenuOpen} onCloseMenu={onCloseMatchMenu} menuHeader={drawerItems} menuExtras={extras} history={history} onMenuDismissed={menuDismissed}/>
+      : screen==='games' ? p.selectedGameId ? <GameDetail /> : <>{chatHome&&chatView}<Catalog viewport={catalogViewport} /></>
+      : Calls ? <Calls key={chatScope} onCall={v=>setCall({...v,owner:chatScope})}/>
+      : screen==='chats' ? chatView
+      : screen==='matches' ? <Matches />
+      : <LocalMatches />}
+  </>;
+  return <Context.Provider value={{p,notificationDelivery,notify:setNotice,run,openAccount:()=>openHeaderDialog('account'),navigate,openGame,openMatch,showSelectedMatch}}>
+    <SafeAreaView style={[s.safe,{direction:getDirection()}]} edges={['top','bottom','left','right']}>
+      <StatusBar style="light" />
+      {!matchFocused&&<View style={{height:headerHeight}}/>}
+      {!boardVisible&&<Dialog drawer instant visible={matchMenuOpen} title={copyText('Menu')} onClose={onCloseMatchMenu} onDismiss={menuDismissed}>{drawerItems}</Dialog>}
+      <View style={{flex:1,flexDirection:'row',minHeight:0}}>
+        {backgammonStage||fillBoard?<View style={s.boardFrame}>{contentBody}</View>:
+        <ScrollView ref={content} key={contentKey} testID={gameDetails?'game-detail-scroll':undefined} style={{flex:1,minWidth:0}} scrollEnabled={!fittedBoard}
+          contentContainerStyle={gameDetails?s.detailScrollContent:[s.content,gameVisible&&{maxWidth:1500},fittedBoard?s.fittedBoard:{padding:gameVisible?0:width<600?14:28}]}
+          keyboardShouldPersistTaps="handled"
+          onLayout={contentKey==='games' ? event=>catalogViewport.resize(event.nativeEvent.layout.height)
+            : gameDetails&&Platform.OS!=='web' ? ({nativeEvent:{layout}})=>recordDiagnosticEvent('game_detail_viewport',{
+              height:Math.round(layout.height),width:Math.round(layout.width),
+            }) : undefined}
+          onScroll={contentKey==='games' ? event=>catalogViewport.update(event.nativeEvent.contentOffset.y,event.nativeEvent.layoutMeasurement.height) : undefined}
+          onContentSizeChange={gameDetails&&Platform.OS!=='web' ? (_,height)=>recordDiagnosticEvent('game_detail_content_size',{height:Math.round(height)}) : undefined}
+          onScrollEndDrag={gameDetails&&Platform.OS!=='web' ? ({nativeEvent:{contentOffset,contentSize,layoutMeasurement}})=>recordDiagnosticEvent('game_detail_scroll',{
+            offset:Math.round(contentOffset.y),contentHeight:Math.round(contentSize.height),viewportHeight:Math.round(layoutMeasurement.height),
+          }) : undefined}
+          scrollEventThrottle={32}>
+          {gameDetails?<View style={[s.content,s.detailContent,{padding:width<600?14:28}]}>{contentBody}</View>:contentBody}
+        </ScrollView>}
+      </View>
+      {CallOverlay&&call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{setPickGame(v=>v+1);navigate('chats');setFriendCode('');setFriend('');setChat(call.room);}}/>}
+      {!matchMenuOpen&&!account&&!inbox&&<NotificationPrompt/>}
+      {account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}
+      {inbox!==null&&<NotificationInbox visible={inbox} onClose={()=>setInbox(false)} onOpen={openNotification}/>}
+    </SafeAreaView>
+  </Context.Provider>;
+}
+export default function App() {
+  const p=usePortal();
+  const headerNavigation=useRef<HeaderNavigation|null>(null);
+  const {width}=useWindowDimensions();
+  const [localOnly]=useState(readLocalUiTest);
+  useEffect(()=>{
+    if(localOnly||!p.ready||!p.network||!p.baseUrl)return;
+    let active=true;
+    const reports=portalBugReports(p.baseUrl,p.account,p.locale);
+    const flush=(immediate=false)=>{void reports.flush(p.accounts,immediate,()=>active).catch(()=>{});};
+    flush(true);
+    const resume=AppState.addEventListener('change',state=>{if(state==='active')flush(true);});
+    const timer=setInterval(()=>{if(AppState.currentState==='active')flush();},30_000);
+    return()=>{active=false;resume.remove();clearInterval(timer);};
+  },[localOnly,p.ready,p.network,p.baseUrl,p.account?.id,p.account?.password,p.accounts,p.locale]);
+  const history=useMatchHistory(p);
+  const [matchMenuOpen,setMatchMenuOpen]=useState(false);
+  const [focusedMatch,setFocusedMatch]=useState<string|null>(null);
+  const match=p.selectedMatch;
+  const boardVisible=Boolean(p.ready&&match&&match.status!=='waiting_for_players'&&match.end_reason!=='rematch_declined');
+  const matchKey=JSON.stringify([p.baseUrl,p.account?.id,match?.id]);
+  const [paintedTurn,setPaintedTurn]=useState<{key:string; seats:number[]|null}|null>(null);
+  const onScene=useCallback<MatchHistoryController['onScene']>((scene,applied)=>{
+    history.onScene(scene,applied);
+    if(applied.replay)return;
+    const seats=applied.turn_of_player_indices??null;
+    setPaintedTurn(previous=>previous?.key===matchKey&&String(previous.seats)===String(seats)?previous:{key:matchKey,seats});
+  },[history.onScene,matchKey]);
+  const matchFocused=focusedMatch===matchKey;
+  useEffect(()=>setFocusedMatch(null),[matchKey]);
+  const toggleMatchMenu=()=>{if(!matchMenuOpen)history.stopPlayback();setMatchMenuOpen(!matchMenuOpen);recordDiagnosticEvent('match_menu',{expanded:!matchMenuOpen});};
+  const toggleMatchFocus=useCallback(()=>{
+    if(!matchFocused){history.stopPlayback();setMatchMenuOpen(false);}
+    setFocusedMatch(matchFocused?null:matchKey);
+    recordDiagnosticEvent('match_focus',{expanded:!matchFocused});
+  },[history.stopPlayback,matchFocused,matchKey]);
+  const turnSeats=paintedTurn?.key===matchKey?paintedTurn.seats:match?.turn_of_player_indices;
+  const turnNames=turnSeats?.map(index=>{
+    const player=match?.players.find(seat=>seat.player_index===index);
+    return player?matchPlayerLabel(player,p):copyText('Player {v0}',{v0:index+1});
+  })?.join(', ');
+  const matchStatus=p.replayIndex!==null?copyText('Move {v0} of {v1}',{v0:history.controls.position,v1:history.controls.total}):
+    match?.status==='over'?(match.end_reason==='timed_out'?copyText('Time expired'):undefined):
+    match?.pending&&!isSinglePlayerMatch(match)&&!match.conflict?copyText('Saved locally · waiting to sync'):
+    turnNames?`${copyText('Current turn')} · ${turnNames}`:copyText('Waiting for a move');
+  const embedded=Platform.OS==='web'?document.getElementById('declarative-spec'):null;
+  const EmbeddedGameHost=embedded?(require('./game/EmbeddedGameHost') as typeof import('./game/EmbeddedGameHost')).EmbeddedGameHost:null;
+  return <NativeGestureRoot>
+    <SafeAreaProvider>
+      <ErrorBoundary>
+        {EmbeddedGameHost&&embedded?<EmbeddedGameHost spec={JSON.parse(embedded.textContent||'null')}/>:
+          <PortalApp headerNavigation={headerNavigation} p={p} boardVisible={boardVisible} matchFocused={matchFocused} matchMenuOpen={matchMenuOpen} onCloseMatchMenu={()=>setMatchMenuOpen(false)} history={{...history,onScene}}/>}
+      </ErrorBoundary>
+      <BugReporter key={JSON.stringify([p.baseUrl,p.account?.id??'visitor'])} p={p} screen={p.selectedMatch?'match':p.selectedGameId?'game':'portal'}/>
+      <BugButton toolbarLinks={<ToolbarLinks account={p.account} baseUrl={p.baseUrl} ready={p.ready} unread={p.unreadNotifications}
+        short={width<350||(boardVisible&&width>=640&&width<720)} onGames={()=>headerNavigation.current?.games()}
+        onAccount={()=>headerNavigation.current?.account()} onNotifications={()=>headerNavigation.current?.notifications()}/>} alignHeader={!boardVisible&&!embedded} menuLabel={copyText(boardVisible?'Match menu':'Menu')} onMenuPress={p.ready&&!embedded?toggleMatchMenu:undefined} menuExpanded={matchMenuOpen}
+        focused={matchFocused} matchStatus={boardVisible?matchStatus:undefined}
+        matchClock={p.replayIndex===null&&match?.status==='ongoing'&&match.turn_deadline?
+          <TurnClock deadline={match.turn_deadline} serverTime={match.server_time} compact/>:undefined}
+        onToggleFocus={!embedded?toggleMatchFocus:undefined}
+        history={boardVisible&&!embedded?{...history.controls,disabled:history.controls.disabled||matchMenuOpen}:undefined}/>
+    </SafeAreaProvider>
+  </NativeGestureRoot>;
+}
+const s = StyleSheet.create({
+  safe:{flex:1,backgroundColor:colors.background},
+  boardFrame:{flex:1,minWidth:0,minHeight:0},
+  fittedBoard:{height:'100%',maxWidth:'100%',gap:0},
+  detailScrollContent:{alignItems:'center'},
+  detailContent:{flexGrow:0,flexShrink:0},
+  content:{width:'100%',maxWidth:1240,alignSelf:'center',gap:22,flexGrow:1},loading:{minHeight:300,alignItems:'center',justifyContent:'center',gap:20},
+});

@@ -1,0 +1,114 @@
+name: Game browser chaos audit
+on:
+  workflow_dispatch:
+    inputs:
+      game:
+        description: Optional game ID (a saved snapshot also accepts comma-separated IDs)
+        type: string
+      snapshot_run:
+        description: Optional earlier chaos run ID to reuse its exact game packages
+        type: string
+      seed:
+        description: Unsigned 32-bit seed
+        type: string
+        default: '271828'
+
+concurrency:
+  group: workflow-game-chaos:${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  prepare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontends/portal/package-lock.json
+      - uses: actions/download-artifact@v4
+        if: inputs.snapshot_run != ''
+        with:
+          name: chaos-input
+          run-id: ${{ inputs.snapshot_run }}
+          github-token: ${{ github.token }}
+          path: ${{ runner.temp }}/saved-chaos
+      - name: Prepare versioned catalog
+        env:
+          CHAOS_GAME: ${{ inputs.game }}
+          SNAPSHOT_RUN: ${{ inputs.snapshot_run }}
+        run: |
+          args=(--game "$CHAOS_GAME")
+          if [[ -n "$SNAPSHOT_RUN" ]]; then
+            args+=(--snapshot "$RUNNER_TEMP/saved-chaos/chaos-input.tar.gz")
+          fi
+          python3 audit/fetch-game-catalog.py game-catalog.json "${args[@]}"
+      - run: npm --prefix frontends/portal ci
+      - run: npm run build:portal
+      - run: tar -czf chaos-input.tar.gz game-catalog.json static/app
+      - uses: actions/upload-artifact@v4
+        with:
+          name: chaos-input
+          path: chaos-input.tar.gz
+          retention-days: 14
+
+  audit:
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        shard: ${{ fromJSON(inputs.game && '[1]' || '[1,2,3,4,5,6,7,8,9,10,11,12]') }}
+    defaults:
+      run:
+        working-directory: game_platform
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: game_platform
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+          cache: pip
+          cache-dependency-path: game_platform/requirements.txt
+      - run: pip install -r requirements.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: game_platform/package-lock.json
+      - run: npm ci
+      - uses: actions/download-artifact@v4
+        with:
+          name: chaos-input
+          path: game_platform
+      - run: tar -xzf chaos-input.tar.gz
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise versioned boards with random browser input
+        env:
+          E2E_GAME_CATALOG: ${{ github.workspace }}/game_platform/game-catalog.json
+          SELECTED_GAMES: ${{ inputs.game }}
+          CHAOS_SEED: ${{ inputs.seed || '271828' }}
+          CHAOS_SHARD: ${{ matrix.shard }}
+          CHAOS_ALL_ROSTERS: '1'
+          CHAOS_EXTENDED_CASES: '1'
+        run: |
+          if [[ -n "$SELECTED_GAMES" ]]; then
+            npx playwright test -c playwright.chaos.config.ts
+          else
+            npx playwright test -c playwright.chaos.config.ts --shard="$CHAOS_SHARD/12"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: chaos-results-${{ matrix.shard }}
+          path: game_platform/test-results/
+          retention-days: 14

@@ -1,0 +1,16 @@
+import React, {createContext, useContext} from 'react';
+import {usePortal} from '../core';
+import type {Match} from '../core/types';
+import {t} from '../platform/i18n';
+import type {NotificationDelivery} from './useNotificationDelivery';
+
+export type Portal = ReturnType<typeof usePortal>;
+export type Screen = 'games' | 'matches' | 'chats' | 'calls' | 'local';
+export type AppContext = { p: Portal; notificationDelivery: NotificationDelivery; notify: (message: string) => void; run: (task: () => Promise<unknown>) => Promise<void>; openAccount: () => void; navigate: (screen: Screen) => void; openGame: (id: string) => Promise<void>; openMatch: (id: string, initialMatch?: Match) => Promise<void>; showSelectedMatch:(id:string,code?:string|null)=>void };
+export const Context = createContext<AppContext | null>(null);
+export function useApp() { const value = useContext(Context); if (!value) throw new Error('App context missing'); return value; }
+
+// Keep the established locale keys so the same translation catalog serves every client.
+export function text(p: Portal, key: string, fallback: string, params: Record<string, unknown> = {}) {
+  return t(key, params, fallback);
+}

@@ -3,6 +3,20 @@
 
 "use strict";
 
+// Pages that don't load i18n.js get English: the fallback text passed to I18n.t. (When
+// i18n.js loads after this file, its own I18n replaces this one.)
+if (typeof I18n === "undefined") {
+  const fill = (text, params) => text.replace(/\{(\w+)\}/g, (match, name) => (name in params ? params[name] : match));
+  globalThis.I18n = {
+    t: (key, params = {}, fallback = key) => fill(fallback, params),
+    plural: (key, count, params = {}, fallbacks = {}) =>
+      fill((count === 1 ? fallbacks.one : fallbacks.many) ?? key, { count, ...params }),
+    number: (value) => String(value),
+    date: (value) => new Date(value).toLocaleString(),
+    revision: () => 0,
+  };
+}
+
 /** Creates an element. [attrs] values go to properties, except "class" and data-*. */
 function el(tag, attrs = {}, ...children) {
   const node = document.createElement(tag);
@@ -33,15 +47,95 @@ function showPageError(text) {
   banner.hidden = !text;
 }
 
-// Errors that would otherwise only reach the browser console.
-window.addEventListener("error", (event) => showPageError(`Page error: ${event.message}`));
-window.addEventListener("unhandledrejection", (event) =>
-  showPageError(`Page error: ${event.reason?.message ?? event.reason}`));
+const clientErrorsSent = new Set();
+const automaticClientErrorsSent = new Set();
 
-async function fetchAllData() {
-  const response = await fetch("/debug/all-data");
-  if (!response.ok) throw new Error(`GET /debug/all-data: ${response.status}`);
-  return response.json();
+function redactClientError(message) {
+  let text = String(message ?? "");
+  const accounts = typeof Auth !== "undefined" ? Auth.accounts() : [];
+  const secrets = [...accounts.map(account => account.password),
+    ...Array.from(document.querySelectorAll?.('input[type="password"]') || [], input => input.value)];
+  for (const secret of secrets) if (typeof secret === "string" && secret)
+    text = text.split(secret).join("<redacted>");
+  return text.replace(/\b(?:authorization|proxy-authorization)["']?\s*[:=]\s*["']?(?:Bearer|Basic)\s+[^\s,;"'<>]+/gi, "Authorization: <redacted>")
+    .replace(/\b(?:password|passwd|passcode|secret|(?:access[_-]|refresh[_-]|id[_-])?token|authorization|cookie|credential|code|api[_-]?key)\b["']?\s*[:=]\s*["']?[^\s,;&"'<>]+/gi, "<redacted>")
+    .replace(/\bbearer\s+[^\s,;&"'<>]+/gi, "<redacted>")
+    .replace(/\beyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]+\b/g, "<redacted token>")
+    .replace(/https?:\/\/[^\s"'<>]+/g, raw => { try { const url = new URL(raw); return url.origin + url.pathname; } catch { return "<url>"; } });
+}
+
+/** Tells the server about an error that happened in this page (POST /client-errors), so it
+ * reaches the server's log instead of only this browser's console. Best effort: never
+ * throws, sends each message once, and at most 5 per page load. [kind] is a short
+ * snake_case name; never put a password or token in [message]. */
+function reportClientError(kind, message) {
+  try {
+    const text = redactClientError(message).slice(0, 500);
+    const key = `${kind}:${text}`;
+    if (clientErrorsSent.has(key) || clientErrorsSent.size >= 5) return;
+    clientErrorsSent.add(key);
+    fetch("/client-errors", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        kind,
+        message: text,
+        page: location.pathname,
+        user_agent: navigator.userAgent,
+      }),
+    }).catch(() => {});
+  } catch {
+    // Reporting must never cause an error of its own.
+  }
+}
+globalThis.reportClientError = reportClientError;
+
+// This fallback also reports a failure to load the early shared recorder. The
+// recorder owns global events when it loaded successfully; neither path opens
+// a dialog or displays an error-report banner to the visitor.
+function reportUnexpectedClientError(kind, error, stack) {
+  const message = redactClientError(error?.message ?? error).slice(0, 500);
+  reportClientError(kind, message);
+  if (automaticClientErrorsSent.has(`${kind}:${message}`) || automaticClientErrorsSent.size >= 5) return;
+  automaticClientErrorsSent.add(`${kind}:${message}`);
+  try {
+    const text = `Automatic client error (${kind}): ${message}`;
+    fetch("/bug-reports", {
+      method: "POST", headers: {"Content-Type": "application/json"}, keepalive: true,
+      body: JSON.stringify({automatic: true, text,
+        screenshot: null, diagnostics: {version: 1,
+          automatic_error: {kind, message, stack: redactClientError(stack || error?.stack || "").slice(0, 1000), url: location.pathname},
+          logs: Array.from(clientErrorsSent, text => ({level: "error", message: text})).slice(-5),
+          context: {page: location.pathname, userAgent: navigator.userAgent}}}),
+    }).catch(() => {});
+  } catch { /* An unavailable reporting transport must stay silent. */ }
+}
+if (!globalThis.SiteBugReporter?.active) {
+  window.addEventListener("error", event => {
+    const tag = event.target?.tagName;
+    if (!event.message && tag !== "SCRIPT" && tag !== "LINK") return;
+    const file = String(event.filename || event.target?.src || event.target?.href || "").split("?")[0].split("#")[0].split("/").pop();
+    reportUnexpectedClientError("script_error", `${event.message || "Resource could not be loaded"} (${file}:${event.lineno || 0})`, event.error?.stack);
+  }, true);
+  window.addEventListener("unhandledrejection", event => reportUnexpectedClientError("unhandled_rejection", event.reason));
+}
+
+/** Every item of one admin collection (/v2/admin/{kind}), fetched in bounded
+ * pages of 100: the server never builds a whole-dataset response. */
+async function fetchAdminCollection(kind) {
+  const items = [];
+  let cursor = null;
+  do {
+    const params = new URLSearchParams({ limit: "100" });
+    if (cursor) params.set("cursor", cursor);
+    const response = await fetch(`/v2/admin/${kind}?${params}`);
+    if (!response.ok) throw new Error(`GET /v2/admin/${kind}: ${response.status}`);
+    const result = await response.json();
+    items.push(...result.items);
+    cursor = result.next_cursor;
+  } while (cursor);
+  return items;
 }
 
 /** Latest version of each game, in creation order. */
@@ -76,11 +170,11 @@ function toast(message) {
 function idChip(id) {
   return el("span", {
     class: "id",
-    title: `${id}\n(click to copy)`,
+    title: I18n.t("ui.common.copy_id_title", { id }, `${id}\n(click to copy)`),
     textContent: shortId(id),
     onclick: (event) => {
       event.stopPropagation();
-      navigator.clipboard.writeText(id).then(() => toast(`Copied ${id}`));
+      navigator.clipboard.writeText(id).then(() => toast(I18n.t("ui.common.copied", { text: id }, `Copied ${id}`)));
     },
   });
 }
@@ -89,23 +183,19 @@ function idChip(id) {
 function copyable(text) {
   return el("span", {
     class: "id",
-    title: "Click to copy",
+    title: I18n.t("ui.common.click_to_copy", {}, "Click to copy"),
     textContent: text,
     onclick: (event) => {
       event.stopPropagation();
-      navigator.clipboard.writeText(text).then(() => toast(`Copied ${text}`));
+      navigator.clipboard.writeText(text).then(() => toast(I18n.t("ui.common.copied", { text }, `Copied ${text}`)));
     },
   });
 }
 
 function formatTime(iso) {
   if (!iso) return "";
-  const date = new Date(iso);
-  const pad = (n) => String(n).padStart(2, "0");
-  return (
-    `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())} ` +
-    `${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`
-  );
+  // In the viewer's language and time zone, e.g. "Nov 6, 2026, 3:04:05 PM" or "6 nov 2026, 15:04:05".
+  return I18n.date(iso, { dateStyle: "medium", timeStyle: "medium" });
 }
 
 // API calls
@@ -128,9 +218,21 @@ class ApiError extends Error {
   }
 }
 
+const VISITOR_KEY = "game-platform.visitor.v1";
+const visitorSnapshot = BuildPlayStorage.watchItem(VISITOR_KEY);
+function visitorId() {
+  const existing = visitorSnapshot();
+  if (existing && /^[A-Za-z0-9_-]{1,128}$/.test(existing)) return existing;
+  const value = globalThis.crypto?.randomUUID?.() || `portal-${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
+  void BuildPlayStorage.setItem(VISITOR_KEY, value).catch(() => {});
+  return value;
+}
+
 /** Calls the API as [user] ({id, password} or null); throws ApiError on failure. */
 async function apiRequest(method, path, { body, user, signal } = {}) {
-  const headers = {};
+  const headers = {"X-Visitor-Id": visitorId()};
+  const campaignCode = experimentCampaignCode();
+  if (campaignCode) headers["X-Campaign-Code"] = campaignCode;
   if (user) {
     headers["X-User-Id"] = user.id;
     headers["X-User-Password"] = user.password;
@@ -156,21 +258,47 @@ async function apiRequest(method, path, { body, user, signal } = {}) {
   return data;
 }
 
-// "Act as": a select of every user, shared by the builder and portal. The chosen user
+const EXPERIMENT_CAMPAIGN_KEY = "game-platform.experiment-campaign.v1";
+
+const campaignSnapshot = BuildPlayStorage.watchItem(EXPERIMENT_CAMPAIGN_KEY);
+function experimentCampaignCode() {
+  const code = campaignSnapshot();
+  return code && /^[a-z0-9][a-z0-9-]{0,49}$/.test(code) ? code : null;
+}
+function rememberExperimentCampaign() {
+  const code = new URLSearchParams(location.search).get("campaign");
+  if (code && /^[a-z0-9][a-z0-9-]{0,49}$/.test(code) && !campaignSnapshot()) {
+    void BuildPlayStorage.setItem(EXPERIMENT_CAMPAIGN_KEY, code)
+      .catch(error => {
+        console.warn("Campaign attribution could not be saved in this browser.", error);
+      });
+  }
+}
+
+rememberExperimentCampaign();
+
+// "Act as": a select of every user, used by the console. The chosen user
 // is remembered across pages (the console uses the same key).
 
 const ACTING_USER_KEY = "game-platform.user-id";
 
 /** Fills [select] with [users] and calls [onChange] when the choice changes. */
-function setUpActAs(select, users, onChange) {
-  const current = select.value || localStorage.getItem(ACTING_USER_KEY);
+async function setUpActAs(select, users, onChange) {
+  let current = select.value || "";
+  try {
+    current = select.value || await BuildPlayStorage.getItem(ACTING_USER_KEY) || "";
+  } catch {
+    // Denied storage: the choice just isn't remembered across pages.
+  }
   select.replaceChildren(
-    el("option", { value: "", textContent: "(choose a user)" }),
+    el("option", { value: "", textContent: I18n.t("ui.common.choose_user", {}, "(choose a user)") }),
     ...users.map((user) => el("option", { value: user.id, textContent: user.display_name })),
   );
   select.value = users.some((user) => user.id === current) ? current : "";
-  select.onchange = () => {
-    localStorage.setItem(ACTING_USER_KEY, select.value);
+  select.onchange = async () => {
+    try {
+      await BuildPlayStorage.setItem(ACTING_USER_KEY, select.value);
+    } catch {}
     onChange();
   };
 }
@@ -180,196 +308,31 @@ function actingUser(select, users) {
   return users.find((user) => user.id === select.value) ?? null;
 }
 
-// Hosting a game: its code runs in a sandboxed iframe and talks to the page with
-// postMessage. The page sends state_changed; the game sends make_move. See README.md.
-
-/** Measure inside the sandbox, but scale the iframe outside it. CSS zoom changes
- * the game's own layout/measurements and can feed back into its resize handlers. */
-function fitGameViewport() {
-  const root = document.documentElement;
-  let scheduled = false;
-  let previous = "";
-  function fit() {
-    scheduled = false;
-    if (!document.body || !innerWidth || !innerHeight) return;
-    const body = document.body, rect = body.getBoundingClientRect(), style = getComputedStyle(body);
-    const width = Math.ceil(Math.max(rect.right, body.scrollWidth + rect.left) + (parseFloat(style.marginRight) || 0));
-    const height = Math.ceil(Math.max(rect.bottom, body.scrollHeight + rect.top) + (parseFloat(style.marginBottom) || 0));
-    const key = [width, height, innerWidth, innerHeight].join(",");
-    if (key === previous) return;
-    previous = key;
-    parent.postMessage({type:"game_viewport", width, height, viewport_width:innerWidth, viewport_height:innerHeight}, "*");
-  }
-  function schedule() {
-    if (!scheduled) { scheduled = true; requestAnimationFrame(fit); }
-  }
-  addEventListener("resize", schedule);
-  addEventListener("load", schedule, true); // late images and fonts can change the board size
-  new MutationObserver(schedule).observe(root, {subtree:true, childList:true, characterData:true, attributes:true, attributeFilter:["style","class","width","height","hidden"]});
-  new ResizeObserver(schedule).observe(document.body);
-  document.fonts?.ready.then(schedule);
-  schedule();
-}
-
-class GameFrame {
-  /** [onMakeMove] is called for valid make_move messages: ({new_state,
-   * next_turn_player_indices}) for a v1 game, ({move}) for a v2 game whose
-   * server code validates and applies the move. */
-  constructor(container, onMakeMove, onBadMessage) {
-    this.container = container;
-    this.onMakeMove = onMakeMove;
-    this.onBadMessage = onBadMessage;
-    this.iframe = null;
-    this.ready = null;
-    this.viewport = null;
-    window.addEventListener("message", (event) => this.receive(event));
-    // Inline Builder previews scroll with the workspace. Do not squeeze them
-    // into the space left below the toolbar: on phones that can be only 120px.
-    // Defer observed size changes so fitting never writes during delivery.
-    let pending = false;
-    const resize = () => {
-      if (pending) return;
-      pending = true;
-      requestAnimationFrame(() => { pending = false; this.resizeViewport(); });
-    };
-    if (typeof ResizeObserver !== "undefined") {
-      new ResizeObserver(resize).observe(container);
-    }
-    window.addEventListener("resize", resize);
-    window.visualViewport?.addEventListener("resize", resize);
-  }
-
-  /** Loads [code] as the iframe's document. Scripts run, but in an opaque origin, so
-   * the game can't reach the platform's cookies, storage or API. */
-  load(code) {
-    this.viewport = null;
-    this.iframe = el("iframe", { className: "game-frame", title: "Game" });
-    this.iframe.setAttribute("sandbox", "allow-scripts");
-    this.ready = new Promise((resolve) => this.iframe.addEventListener("load", resolve, { once: true }));
-    this.iframe.srcdoc = code + "<script>(" + fitGameViewport.toString() + ")()<" + "/script>";
-    this.container.replaceChildren(this.iframe);
-    this.resizeViewport();
-  }
-
-  resizeViewport() {
-    if (!this.iframe) return;
-    const width = this.container.clientWidth;
-    const autoHeight = this.container.id === "test-frame" && !document.body.classList.contains("builder-preview-focus");
-    // A new width/game or leaving Focus gets a fresh natural-height measurement.
-    if (autoHeight && (this.viewport?.width !== width || !this.viewport?.autoHeight)) {
-      this.container.style.removeProperty("--game-height");
-    }
-    const height = this.container.clientHeight;
-    if (!width || !height) return; // a closed test panel will be measured when shown
-    if (this.viewport?.width === width && this.viewport?.height === height && this.viewport?.autoHeight === autoHeight) return;
-    if (autoHeight && this.viewport?.autoHeight && this.viewport.width === width) {
-      this.viewport.height = height;
-    } else this.viewport = {width, height, scale:1, passes:0, autoHeight};
-    this.applyViewport();
-  }
-
-  applyViewport() {
-    const {width, height, scale} = this.viewport;
-    // Keep the layout viewport and visual viewport proportional. Responsive
-    // boards reflow normally; transforming their iframe cannot change their DOM
-    // measurements or canvas coordinates. Never reload a game to resize it.
-    Object.assign(this.iframe.style, {width:Math.ceil(width / scale)+"px", height:Math.ceil(height / scale)+"px",
-      minHeight:"0", maxWidth:"none", flex:"none", transformOrigin:"top left", transform:`scale(${scale})`});
-  }
-
-  fitViewport(message) {
-    const view = this.viewport;
-    if (!view) return;
-    const {width, height, viewport_width:vw, viewport_height:vh} = message;
-    if (![width,height,vw,vh].every(n => Number.isFinite(n) && n > 0)) return;
-    if (Math.abs(vw - Math.ceil(view.width / view.scale)) > 1 || Math.abs(vh - Math.ceil(view.height / view.scale)) > 1) return;
-    if (view.autoHeight && width <= vw + 1 && height * view.scale > view.height + 2 && view.passes < 8) {
-      // Preserve readable width in the editor. Grow the surrounding page instead
-      // of shrinking a portrait game into a short, wide strip. Bound games whose
-      // own height is always larger than 100vh, leaving their scrolling available.
-      const desired = Math.min(4096, Math.ceil(height * view.scale) + 2);
-      if (desired > view.height + 2) {
-        view.passes++;
-        view.height = desired;
-        const border = this.container.offsetHeight - this.container.clientHeight;
-        this.container.style.setProperty("--game-height", (desired + border) + "px");
-        this.applyViewport();
-        return;
-      }
-    }
-    const ratio = Math.min(1, width <= vw + 1 ? 1 : vw / width, view.autoHeight || height <= vh + 1 ? 1 : vh / height);
-    // Ignore rounding and bound viewport-dependent games (e.g. 100vh + a
-    // footer). Their own scrolling remains available instead of shrinking forever.
-    if (ratio >= .998 || view.passes >= 8) return;
-    const scale = Math.max(.1, view.scale * ratio);
-    if (view.scale - scale < .001) return;
-    view.scale = scale;
-    view.passes++;
-    this.applyViewport();
-  }
-
-  unload() {
-    this.iframe = null;
-    this.ready = null;
-    this.viewport = null;
-    this.container.replaceChildren();
-  }
-
-  async send(message) {
-    const iframe = this.iframe;
-    if (!iframe) return;
-    await this.ready;
-    if (iframe === this.iframe) iframe.contentWindow.postMessage(message, "*");
-  }
-
-  receive(event) {
-    if (!this.iframe || event.source !== this.iframe.contentWindow) return;
-    const message = event.data;
-    if (message?.type === "game_viewport") { this.fitViewport(message); return; }
-    if (!message || message.type !== "make_move") {
-      this.onBadMessage(`ignored a message that isn't make_move: ${JSON.stringify(message)}`);
-      return;
-    }
-    // A v2 game sends only its move; the server validates and applies it.
-    if ("move" in message) {
-      this.onMakeMove({ move: message.move });
-      return;
-    }
-    let next = message.next_turn_player_indices;
-    // Games written before turn sets send a single index; wrap it into a set.
-    if (next === undefined && Number.isInteger(message.next_turn_player_index)) {
-      next = [message.next_turn_player_index];
-    }
-    if (
-      !(next === null || (Array.isArray(next) && next.length > 0 && next.every(Number.isInteger))) ||
-      !("new_state" in message)
-    ) {
-      this.onBadMessage(`ignored a malformed make_move: ${JSON.stringify(message)}`);
-      return;
-    }
-    this.onMakeMove({ new_state: message.new_state, next_turn_player_indices: next,
-      ...(message.payout_player_indices !== undefined ? {payout_player_indices: message.payout_player_indices} : {}) });
-  }
-}
-
 /** The state_changed message for a viewer; see README.md for each field.
- * For a v2 game, [view] is the viewer's viewFor view of the match; the
+ * For a server game, [view] is the public rules state or the viewer's filtered state; the
  * client renders it instead of [state] (which then carries the same view
- * for portal matches, and the full state only in the builder's emulator,
- * where the author may see everything). */
-function stateChangedMessage({ state, players, turn, status, endReason, moveCount, mySeat, actingFor, view }) {
+ * for portal matches). A player only ever acts for
+ * themselves: whether it is their turn is [my_player_index] being in
+ * [turn_of_player_indices]. The message also carries a derived
+ * [acting_for_player_index] for older game clients that read it to know
+ * when it is their turn: the viewer's own seat when it is in the turn,
+ * else null. It grants no authority to act for another seat — the move
+ * API still only lets a player act for their own seat. */
+function stateChangedMessage({ state, players, turn, status, endReason, moveCount, mySeat, view }) {
   const message = {
     type: "state_changed",
     state,
     players,
     turn_of_player_indices: turn,
-    // Legacy field for games written before turn sets: the first seat in the turn.
-    turn_of_player_index: turn === null ? null : turn[0],
     status,
     end_reason: endReason,
     move_count: moveCount,
     my_player_index: mySeat,
-    acting_for_player_index: actingFor,
+    // Derived legacy field: the viewer's own seat when it is in the turn,
+    // else null. Older game clients read this to know when it is their
+    // turn; it grants no authority to act for another seat.
+    acting_for_player_index:
+      mySeat !== null && Array.isArray(turn) && turn.includes(mySeat) ? mySeat : null,
   };
   if (view !== undefined) message.view = view;
   return message;
@@ -381,37 +344,100 @@ function statusClass(status) {
   return "error";
 }
 
+/** Common app navigation; page-specific wallet/notification controls stay in place. */
+function syncPortalNavigationLinks() {
+  const source = new URLSearchParams(location.search);
+  const navigationKeys = ['layout'];
+  document.querySelectorAll(
+    '.topbar[data-app-page] .app-home-link, .app-brand[href]',
+  ).forEach(link => {
+    const target = new URL(link.getAttribute('href') || '/', location.href);
+    for (const key of navigationKeys) {
+      target.searchParams.delete(key);
+      if (source.has(key)) target.searchParams.set(key, source.get(key));
+    }
+    link.href = target.pathname + target.search + target.hash;
+  });
+}
+window.syncPortalNavigationLinks = syncPortalNavigationLinks;
+function setUpAppTopbar() {
+  const bar = document.querySelector?.('.topbar[data-app-page]');
+  const current = bar?.dataset?.appPage;
+  if (!current) return;
+  const brand = bar.querySelector('h1');
+  if (bar.dataset.appBrand) {
+    brand.removeAttribute('data-i18n');
+    brand.textContent = bar.dataset.appBrand;
+  } else {
+    brand.setAttribute('data-i18n', 'ui.app_name');
+  }
+  syncPortalNavigationLinks();
+}
+
+/** Treat the platform name in every page header as a home link. */
+function linkTopbarBrandToPortal() {
+  if (typeof document === "undefined" || typeof document.querySelectorAll !== "function") return;
+  document.querySelectorAll(".topbar h1").forEach((heading) => {
+    if (heading.closest("a.app-home-link")) return;
+    const link = el("a", {
+      class: "app-home-link",
+      href: heading.closest(".topbar")?.dataset?.appHomeHref || "/",
+      "aria-label": heading.closest(".topbar")?.dataset?.appBrand
+        ? `${heading.closest(".topbar").dataset.appBrand} home`
+        : I18n.t("ui.portal.home_aria", {}, "BuildPlay home"),
+      "data-i18n-aria-label": heading.closest(".topbar")?.dataset?.appBrand ? null : "ui.portal.home_aria",
+      title: I18n.t("ui.common.back_to_games", {}, "Back to games"),
+      "data-i18n-title": "ui.common.back_to_games",
+    });
+    heading.parentNode.insertBefore(link, heading);
+    link.append(heading);
+  });
+}
+linkTopbarBrandToPortal();
+setUpAppTopbar();
+
 /** Dock beside the page when 280px of navigation leaves at least 620px to work. */
 function setUpSidebarDrawer() {
-  const sidebar=document.querySelector('.builder-shell > .sidebar, .portal-shell > .sidebar');
+  const sidebar=document.querySelector('.portal-shell > .sidebar');
   if (!sidebar) return;
   const main=document.querySelector('.work'), openers=[];
   const wide=window.matchMedia('(min-width: 900px)');
   let opened=false, returnFocus=null;
+  const pinned=()=>Boolean(document.querySelector('.portal-shell'))&&document.documentElement?.dataset.portalLayout==='left'&&wide.matches;
   sidebar.id ||= 'app-sidebar';
-  const close=el('button',{type:'button',class:'sidebar-close','aria-label':'Close sidebar',textContent:'← Close sidebar',onclick:()=>setOpen(false)});
+  const close=el('button',{type:'button',class:'sidebar-close',onclick:()=>setOpen(false)});
   sidebar.prepend(close);
-  const backdrop=el('button',{type:'button',class:'sidebar-backdrop',tabIndex:-1,'aria-label':'Close sidebar',onclick:()=>setOpen(false)});
+  const backdrop=el('button',{type:'button',class:'sidebar-backdrop',tabIndex:-1,onclick:()=>setOpen(false)});
   document.body.append(backdrop);
   function render() {
-    const modal=opened && !wide.matches;
-    document.body.classList.toggle('sidebar-open',opened);
+    // Top navigation has no drawer. Clear its state when a layout
+    // switch hides it, including the modal state that makes the main inert.
+    const immersive=document.body.classList.contains('match-immersive');
+    if (document.documentElement?.dataset.portalNavigation === 'modern'||immersive) opened=false;
+    // A docked drawer must not retain the main's second grid column while
+    // native play uses the whole screen. Clear modal/inert state as well.
+    const visible=!immersive&&(opened||pinned());
+    const modal=visible && !wide.matches;
+    document.body.classList.toggle('sidebar-open',visible);
     document.body.classList.toggle('sidebar-docked',wide.matches);
     document.body.classList.toggle('sidebar-modal',modal);
-    sidebar.inert=!opened;
-    sidebar.setAttribute('aria-hidden',String(!opened));
+    sidebar.inert=!visible;
+    sidebar.setAttribute('aria-hidden',String(!visible));
     sidebar.setAttribute('role',wide.matches?'complementary':'dialog');
-    sidebar.setAttribute('aria-label',document.querySelector('.builder-shell')?'Your games':'Your matches');
+    const layout=document.documentElement?.dataset?.portalLayout;
+    sidebar.setAttribute('aria-label',['left','hamburger'].includes(layout)?I18n.t("ui.common.sidebar_portal",{},"Portal navigation and your matches"):I18n.t("ui.common.sidebar_matches",{},"Your matches"));
     if (modal) sidebar.setAttribute('aria-modal','true');
     else sidebar.removeAttribute('aria-modal');
     main.inert=modal;
-    for (const button of openers) button.setAttribute('aria-expanded',String(opened));
+    for (const button of openers) button.setAttribute('aria-expanded',String(visible));
   }
   function setOpen(value,opener) {
-    const changed = opened !== Boolean(value);
+    if (pinned() && !value) return;
+    const wasVisible = opened || pinned();
     const rect = sidebar.animate ? sidebar.getBoundingClientRect() : null;
     sidebar.getAnimations?.().forEach(animation => animation.cancel());
     opened=Boolean(value);
+    const changed = wasVisible !== (opened || pinned());
     if (opened) returnFocus=opener || document.activeElement;
     render();
     if (changed && rect && document.querySelector('.portal-shell') && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -425,10 +451,20 @@ function setUpSidebarDrawer() {
     else if (returnFocus) { returnFocus.focus({preventScroll:true}); returnFocus=null; }
   }
   for (const toolbar of [document.querySelector('.topbar'),document.querySelector('.match-toolbar')].filter(Boolean)) {
-    const button=el('button',{type:'button',class:'sidebar-toggle',textContent:'☰','aria-label':'Open sidebar','aria-controls':sidebar.id,'aria-expanded':'false'});
+    const button=el('button',{type:'button',class:'sidebar-toggle',textContent:'☰','aria-controls':sidebar.id,'aria-expanded':'false'});
     button.addEventListener('click',()=>setOpen(!opened,button));
     toolbar.prepend(button);openers.push(button);
   }
+  const labelControls=()=>{
+    const closeText=I18n.t("ui.common.close_sidebar",{},"Close sidebar");
+    close.setAttribute('aria-label',closeText);
+    close.textContent=I18n.t("ui.common.close_sidebar_button",{},"← Close sidebar");
+    backdrop.setAttribute('aria-label',closeText);
+    for (const button of openers) button.setAttribute('aria-label',I18n.t("ui.common.open_sidebar",{},"Open sidebar"));
+    render();
+  };
+  labelControls();
+  document.addEventListener('i18n-changed',labelControls);
   sidebar.addEventListener('click',event=>{
     if (!wide.matches && event.target.closest('.list-item, #new-game, #show-creator')) setOpen(false);
   });
@@ -443,6 +479,8 @@ function setUpSidebarDrawer() {
     }
   });
   wide.addEventListener('change',()=>{render();if(opened && !wide.matches)close.focus();});
+  document.addEventListener('portal-layout-change',render);
+  document.addEventListener('portal-match-layout-change',render);
   setOpen(false);
 }
 if (document.readyState==='complete'||document.readyState==='interactive') setUpSidebarDrawer();

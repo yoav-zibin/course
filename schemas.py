@@ -2,7 +2,7 @@
 
 import base64
 import datetime as dt
-from typing import Annotated, Any, Final, Literal
+from typing import Annotated, Final, Generic, Literal, TypeVar
 from urllib.parse import urlsplit
 
 from pydantic import (
@@ -13,28 +13,32 @@ from pydantic import (
     JsonValue,
     StringConstraints,
     StrictBool,
+    field_validator,
     model_validator,
 )
+from jsonschema.exceptions import SchemaError
+from game_platform.game_schemas import compile_game_schemas
 
 from game_platform.models import (
     MAX_PLAYERS,
     MIN_PLAYERS,
-    AgentConversation,
-    AgentConversationEntry,
     EndReason,
     Game,
-    GameDraft,
     GameTestSeeds,
     GameVersionError,
     Invite,
     InviteAcceptance,
     LinkedAccount,
     Match,
+    MatchKind,
+    Feedback,
     MatchStatus,
     Move,
     Seat,
     SeatKind,
+    Translation,
     User,
+    UserNotification,
     WebPushSubscription,
 )
 from game_platform.cosmetics import (
@@ -44,14 +48,23 @@ from game_platform.cosmetics import (
     worn_frame_id,
     worn_name_color,
 )
-from game_platform.game_testing import GameTestReport, TestFailure
-from game_platform.i18n import LOCALE_CODES, Locale, normalize_locale
-from game_platform.service import AllData
+from game_platform.i18n import LOCALE_CODES, Locale, get_locale, normalize_locale
+from game_platform.service import GameStrings, TranslationBundle
 
 Name = Annotated[
     str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)
 ]
 PlayerCount = Annotated[int, Field(ge=MIN_PLAYERS, le=MAX_PLAYERS)]
+
+
+_PageItem = TypeVar("_PageItem")
+
+
+class CursorPageOut(BaseModel, Generic[_PageItem]):
+    """A bounded page, serialized with its items by Pydantic's native encoder."""
+
+    items: list[_PageItem]
+    next_cursor: str | None
 
 
 def _check_locale(tag: str) -> str:
@@ -96,6 +109,22 @@ class _Request(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
+class GameSchemas(_Request):
+    """Draft 2020-12 schemas for game-defined JSON values."""
+
+    state: JsonValue
+    move: JsonValue
+    view: JsonValue
+
+    @model_validator(mode="after")
+    def _check_schemas(self) -> "GameSchemas":
+        try:
+            compile_game_schemas(self.model_dump())
+        except (SchemaError, TypeError, ValueError) as error:
+            raise ValueError(f"invalid game JSON Schema: {error}") from error
+        return self
+
+
 def _example(example: dict[str, JsonValue]) -> ConfigDict:
     """Config adding an example body to the OpenAPI schema, used by the API console."""
     return ConfigDict(json_schema_extra={"examples": [example]})
@@ -111,13 +140,9 @@ class UserCreate(_Request):
     # The user's preferred language (see GET /i18n/locales); responses to their requests
     # are in it unless a request says otherwise.
     locale: LocaleCode = ""
-    # The user whose invite link brought this person here: their 5-digit referral code
-    # or their user id (older links). Recorded only when this creates a new account.
-    # Unknown codes and ids are ignored.
-    invited_by_user_id: str | None = None
-    # The match invite (POST /matches/{id}/invites) the person arrived through, if
-    # any; its creator is recorded as the inviter when [invited_by_user_id] isn't
-    # given. Unknown or unusable tokens are ignored.
+    # A shared match or lobby URL. The server derives its owner; personal
+    # inviter IDs are never accepted. Unknown links do not block signup.
+    invite_match_id: str | None = None
     invite_token: str | None = None
 
 
@@ -128,11 +153,14 @@ class UserUpdate(_Request):
 
     display_name: Name | None = None
     locale: LocaleCode | None = None
+    notifications_enabled: StrictBool | None = None
+    notification_prompt_seen: StrictBool | None = None
+    snooze_notification_reminder: StrictBool | None = None
 
     @model_validator(mode="after")
     def _require_a_change(self) -> "UserUpdate":
         if not self.model_fields_set:
-            raise ValueError("give display_name, locale or both")
+            raise ValueError("give at least one profile field")
         for field in sorted(self.model_fields_set):
             if getattr(self, field) is None:
                 raise ValueError(f"{field} cannot be null")
@@ -140,6 +168,7 @@ class UserUpdate(_Request):
 
 
 class UserOut(BaseModel):
+    user_code: str = ""
     id: str
     display_name: str
     picture_url: str = ""
@@ -154,26 +183,42 @@ class UserOut(BaseModel):
     replaced_user_ids: list[str] = []
     created_at: dt.datetime
     updated_at: dt.datetime
-    token_balance: int = 0
+    # The user's token wallet and legacy daily-grant date. Private: only in
+    # responses about the caller's own account; None for other users.
+    token_balance: int | None = None
     last_token_grant_day: str | None = None
     # The store cosmetics the user wears, for everyone to see: the frame id and the
     # name color ("" for none). The picture above already shows a worn avatar.
     frame: str = ""
     name_color: str = ""
-    # The user's own short invite code (links look like /r/<code>). Only in responses
-    # about the caller's own account; None for other users.
-    referral_code: str | None = None
+    free_tokens_granted: int | None = None
+    is_verified: bool | None = None
+    notifications_enabled: bool | None = None
+    notification_prompt_seen: bool | None = None
+    notification_reminder_after_ms: int | None = None
+    # Deletion lifecycle is private, like the wallet and notification settings.
+    deletion_requested_at: dt.datetime | None = None
+    deletion_scheduled_at: dt.datetime | None = None
+    deletion_started_at: dt.datetime | None = None
 
     @classmethod
     def of(cls, user: User, *, own: bool = False) -> "UserOut":
         return cls(
             id=user.id,
-            referral_code=user.referral_code if own else None,
+            user_code=user.user_code,
+            notifications_enabled=user.notifications_enabled if own else None,
+            notification_prompt_seen=user.notification_prompt_seen if own else None,
+            notification_reminder_after_ms=user.notification_reminder_after_ms if own else None,
+            deletion_requested_at=user.deletion_requested_at if own else None,
+            deletion_scheduled_at=user.deletion_scheduled_at if own else None,
+            deletion_started_at=user.deletion_started_at if own else None,
             display_name=user.display_name,
             picture_url=display_picture(user),
             locale=user.locale,
-            token_balance=user.token_balance,
-            last_token_grant_day=user.last_token_grant_day,
+            token_balance=user.token_balance if own else None,
+            last_token_grant_day=user.last_token_grant_day if own else None,
+            free_tokens_granted=(user.free_tokens_granted if user.free_tokens_granted is not None else 1000 if user.verified_login_bonus_granted else 0) if own else None,
+            is_verified=bool(user.linked_accounts) if own else None,
             frame=worn_frame_id(user),
             name_color=worn_name_color(user),
             replaced_by_user_id=user.replaced_by_user_id,
@@ -181,6 +226,17 @@ class UserOut(BaseModel):
             created_at=user.created_at,
             updated_at=user.updated_at,
         )
+
+
+class DeletionRequest(_Request):
+    confirmed: Literal[True]
+
+    @field_validator("confirmed", mode="before")
+    @classmethod
+    def _require_confirmation(cls, value):
+        if type(value) is not bool or value is not True:
+            raise ValueError("explicit confirmed:true is required")
+        return value
 
 
 class UserWithPasswordOut(UserOut):
@@ -267,20 +323,25 @@ class AuthResponse(BaseModel):
     picture_url: str = ""
     password: str
     linked_accounts: list[LinkedAccountOut] = []
+    verified_login_bonus_granted: bool = False
+    free_tokens_granted: int = 0
+    last_token_grant_day: str | None = None
+    is_verified: bool = False
     merged_from_user_id: str | None = None
-    # The user's short invite code, for invite links (/r/<code>).
-    referral_code: str | None = None
 
     @classmethod
     def of(cls, user: User, merged_from_user_id: str | None = None) -> "AuthResponse":
         return cls(
-            referral_code=user.referral_code,
             user_id=user.id,
             display_name=user.display_name,
             email=user.email,
             picture_url=display_picture(user),
             password=user.password,
             linked_accounts=[LinkedAccountOut.of(a) for a in user.linked_accounts],
+            verified_login_bonus_granted=user.verified_login_bonus_granted,
+            free_tokens_granted=user.free_tokens_granted if user.free_tokens_granted is not None else 1000 if user.verified_login_bonus_granted else 0,
+            last_token_grant_day=user.last_token_grant_day,
+            is_verified=bool(user.linked_accounts),
             merged_from_user_id=merged_from_user_id,
         )
 
@@ -288,9 +349,9 @@ class AuthResponse(BaseModel):
 class GoogleLogin(_Request):
     # The ID token from the website's Sign in with Google button.
     id_token: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
-    # The user whose invite link brought this person here: a 5-digit referral code or
-    # a user id. Recorded only when this creates a new account; unknown ones are ignored.
-    invited_by_user_id: str | None = None
+    # Shared match links can recruit new or existing accounts with no inviter.
+    invite_match_id: str | None = None
+    invite_token: str | None = None
 
 
 class PhoneStart(_Request):
@@ -319,16 +380,21 @@ class VerifyCode(_Request):
     code: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
     # The new account's display name, used only on first login with this credential.
     display_name: Name | None = None
-    # The user whose invite link brought this person here: a 5-digit referral code or
-    # a user id. Recorded only when this creates a new account; unknown ones are ignored.
-    invited_by_user_id: str | None = None
+    # Shared match links can recruit new or existing accounts with no inviter.
+    invite_match_id: str | None = None
+    invite_token: str | None = None
 
 
 class MergeRequest(_Request):
-    model_config = _example({"into_user_id": "<user id>"})
+    model_config = _example(
+        {"into_user_id": "<user id>", "into_password": "<that user's password>"}
+    )
 
     # The account that survives. Everything of the URL's user moves into it.
     into_user_id: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+    # The surviving account's password (its X-User-Password), proving the caller
+    # controls it too. Without it anyone could merge into any public user id.
+    into_password: Annotated[str, StringConstraints(min_length=1)]
 
 
 class AuthConfigOut(BaseModel):
@@ -416,12 +482,42 @@ class PushSubscribe(_Request):
     expiration_time: dt.datetime | None = None
 
 
+class NativePushSubscribe(_Request):
+    token: Annotated[str, StringConstraints(pattern=r"^(Expo|Exponent)PushToken\[[A-Za-z0-9_-]{1,256}\]$")]
+    platform: Literal["android", "ios"]
+
+
+class UserNotificationOut(BaseModel):
+    id: str
+    event: str
+    title: str
+    body: str
+    url: str
+    created_at: dt.datetime
+    read_at: dt.datetime | None
+    match_id: str | None = None
+
+    @classmethod
+    def of(cls, item: UserNotification) -> "UserNotificationOut":
+        return cls(**{field: getattr(item, field) for field in cls.model_fields})
+
+
+class NotificationsOut(CursorPageOut[UserNotificationOut]):
+    unread_count: int
+
+
+class NotificationReadOut(UserNotificationOut):
+    dismissed_notification_ids: list[str]
+
+
 class PushSubscriptionOut(BaseModel):
     """One of the caller's subscriptions. The keys are not returned: the browser that
     owns the subscription already has them, and nobody else should."""
 
     id: str
     endpoint: str
+    delivery: Literal["webpush", "expo"] = "webpush"
+    platform: Literal["android", "ios"] | None = None
     expiration_time: dt.datetime | None
     created_at: dt.datetime
 
@@ -430,6 +526,8 @@ class PushSubscriptionOut(BaseModel):
         return cls(
             id=subscription.id,
             endpoint=subscription.endpoint,
+            delivery=subscription.delivery,
+            platform=subscription.platform,
             expiration_time=subscription.expiration_time,
             created_at=subscription.created_at,
         )
@@ -440,63 +538,8 @@ class PushConfigOut(BaseModel):
     Public information."""
 
     enabled: bool
+    native_enabled: bool = True
     vapid_public_key: str
-
-
-class GameCreate(_Request):
-    model_config = _example(
-        {
-            "name": "Tic-tac-toe",
-            "description": "Three in a row wins",
-            "allowed_player_counts": [2],
-            "allows_leave_mid_match": True,
-            "allows_join_mid_match": True,
-            "code": "<div id='board'></div>",
-        }
-    )
-
-    name: Name
-    description: str = ""
-    allowed_player_counts: PlayerCounts
-    allows_leave_mid_match: bool = False
-    allows_join_mid_match: bool = False
-    # The client code. In the v2 Game API this is also called [client_code];
-    # send either name (client_code wins if both are sent).
-    code: str
-    client_code: str | None = None
-    # The server code (v2 Game API, docs/server-side-game-api.md). Omit it (or
-    # send null) for a v1 game whose client computes everything.
-    server_code: str | None = None
-
-    @model_validator(mode="before")
-    @classmethod
-    def _client_code_is_code(cls, data: Any) -> Any:
-        if isinstance(data, dict) and data.get("client_code") is not None:
-            return {**data, "code": data["client_code"]}
-        return data
-
-
-class GameUpdate(_Request):
-    """Omitted fields are left unchanged."""
-
-    model_config = _example({"description": "Three in a row wins; draws are replayed"})
-
-    name: Name | None = None
-    description: str | None = None
-    allowed_player_counts: PlayerCounts | None = None
-    allows_leave_mid_match: bool | None = None
-    allows_join_mid_match: bool | None = None
-    code: str | None = None
-    # The v2 names for the two parts of a game; see [GameCreate].
-    client_code: str | None = None
-    server_code: str | None = None
-
-    @model_validator(mode="after")
-    def _reject_explicit_nulls(self) -> "GameUpdate":
-        for field in sorted(self.model_fields_set):
-            if getattr(self, field) is None:
-                raise ValueError(f"{field} cannot be null")
-        return self
 
 
 class GameSummaryOut(BaseModel):
@@ -504,213 +547,203 @@ class GameSummaryOut(BaseModel):
 
     id: str
     version: int
-    owner_user_id: str
     name: str
+    alternative_names: list[str] = Field(default_factory=list)
+    hidden_alternative_names: list[str] = Field(default_factory=list, exclude_if=lambda names: not names)
+    category: str | None = Field(default=None, exclude_if=lambda value: value is None)
     description: str
     allowed_player_counts: list[int]
     allows_leave_mid_match: bool
     allows_join_mid_match: bool
+    all_state_public: bool = False
+    pass_and_play_handoff: bool | None = Field(default=None, exclude_if=lambda value: value is None)
+    game_schemas: GameSchemas | None = Field(
+        default=None, exclude_if=lambda value: value is None
+    )
     created_at: dt.datetime
     updated_at: dt.datetime
     deleted: bool
     published: bool
+    supports_local_practice: bool = True
+    cover_url: str = ""
+    renderer_type: Literal["html", "declarative"] = "html"
 
     @classmethod
-    def of(cls, game: Game) -> "GameSummaryOut":
+    def of(cls, game: Game, *, include_schemas: bool = True) -> "GameSummaryOut":
+        digest = game.cover_digest
+        cover_url = f"/games/{game.id}/versions/{game.version}/cover?v={digest}" if digest else ""
         return cls(
             id=game.id,
             version=game.version,
-            owner_user_id=game.owner_user_id,
             name=game.name,
+            alternative_names=list(game.alternative_names),
+            hidden_alternative_names=list(game.hidden_alternative_names),
+            category=game.category,
             description=game.description,
             allowed_player_counts=list(game.rules.allowed_player_counts),
             allows_leave_mid_match=game.rules.allows_leave_mid_match,
             allows_join_mid_match=game.rules.allows_join_mid_match,
+            all_state_public=game.all_state_public,
+            pass_and_play_handoff=game.pass_and_play_handoff,
+            game_schemas=game.game_schemas if include_schemas else None,
             created_at=game.created_at,
             updated_at=game.updated_at,
             deleted=game.deleted,
             published=game.published,
+            supports_local_practice=game.is_declarative,
+            cover_url=cover_url,
+            renderer_type="declarative" if game.is_declarative else "html",
         )
 
 
 class GameOut(GameSummaryOut):
+    public_rules_state: bool = Field(default=False, exclude_if=lambda value: not value)
+    game_logic_rules: str = ""
+    game_ui_rules: str = ""
+    tutorial_html: str = ""
+    tutorial_text: str = ""
+    # The optional guided walkthrough ({"steps": [{"text", "move"}, ...]}),
+    # present only for games that declare one; omitted entirely otherwise.
+    walkthrough: dict[str, JsonValue] | None = Field(default=None, exclude_if=lambda value: value is None)
+    translations: dict[str, JsonValue] = {}
     code: str
-    # The v2 names for the two parts of a game: [client_code] is the same code
-    # as [code]; [server_code] is None for a v1 game.
+    # The two parts of a game: [client_code] is the same code as [code];
+    # [server_code] runs the game's logic on the server. Every game has both.
     client_code: str
     server_code: str | None = None
+    declarative_ui: dict[str, JsonValue] | None = Field(default=None, exclude_if=lambda value: value is None)
 
     @classmethod
     def of(cls, game: Game) -> "GameOut":
         return cls(
             **GameSummaryOut.of(game).model_dump(),
+            public_rules_state=game.public_rules_state,
+            game_logic_rules=(game.import_package or {}).get("rules_text", ""),
+            game_ui_rules=(game.import_package or {}).get("ui_text", ""),
+            tutorial_html=(game.import_package or {}).get("tutorial", {}).get("html", ""),
+            tutorial_text=(game.import_package or {}).get("tutorial", {}).get("text", ""),
+            walkthrough=(game.import_package or {}).get("walkthrough"),
+            translations=(game.import_package or {}).get("translations", {}),
             code=game.code,
             client_code=game.code,
             server_code=game.server_code,
+            declarative_ui=(game.import_package or {}).get("declarative_ui"),
         )
 
 
-class GameTestRequest(_Request):
-    """Random-walk tests of server code that may not be saved yet
-    (POST /games/test, v2 Game API). [game_id] optionally names the game
-    or draft the code belongs to, so its failed seeds are replayed first
-    and this run's failures are stored back on it."""
+class LegacyGameOut(GameOut):
+    """A retained HTML version with every migration artifact, excluding credentials."""
 
-    server_code: str
-    allowed_player_counts: PlayerCounts
-    allows_leave_mid_match: bool = False
-    allows_join_mid_match: bool = False
-    game_id: str | None = None
-
-
-class GameTestFailureOut(BaseModel):
-    function: str
-    message: str
-    # The seed of the walk that failed; replaying it reproduces the walk.
-    seed: int
-    player_count: int
-    move_number: int
-    state: JsonValue = None
-    player_id: str | None = None
-    move: JsonValue = None
-    last_moves: list[JsonValue] = []
+    import_package: dict[str, JsonValue] | None = None
 
     @classmethod
-    def of(cls, failure: TestFailure) -> "GameTestFailureOut":
+    def of(cls, game: Game) -> "LegacyGameOut":
+        from game_platform.models import with_package_secret_hash
+
         return cls(
-            function=failure.function,
-            message=failure.message,
-            seed=failure.seed,
-            player_count=failure.player_count,
-            move_number=failure.move_number,
-            state=failure.state,
-            player_id=failure.player_id,
-            move=failure.move,
-            last_moves=list(failure.last_moves),
+            **GameOut.of(game).model_dump(),
+            import_package=(with_package_secret_hash(game.import_package, None)
+                            if game.import_package is not None else None),
         )
 
 
-class GameTestOut(BaseModel):
-    passed: bool
-    walks_completed: int
-    moves_made: int
-    too_slow: bool
-    failures: list[GameTestFailureOut] = []
-
-    @classmethod
-    def of(cls, report: GameTestReport) -> "GameTestOut":
-        return cls(
-            passed=report.passed,
-            walks_completed=report.walks_completed,
-            moves_made=report.moves_made,
-            too_slow=report.too_slow,
-            failures=[GameTestFailureOut.of(f) for f in report.failures],
-        )
+class LegacyGameDetailOut(LegacyGameOut):
+    versions: list[LegacyGameOut]
 
 
-class EmulatorPlayerIn(_Request):
-    """One seat of an emulated match (the builder's test play). Ids are
-    assigned by the server: human-1, human-2, ... and computer-1, ... in
-    seat order, as in real matches."""
+class FeedbackCreate(_Request):
+    model_config = _example(
+        {"kind": "bug", "target_type": "game", "target_id": "", "text": "The board doesn't show on my phone"}
+    )
 
-    kind: Literal["human", "computer"]
-    name: str = ""
-    max_loss: int = 0
+    # A bug, a suggestion (or feature request), or a problem (problematic content).
+    kind: Literal["bug", "suggestion", "problem"]
+    # What it's about: a user, a game or a match by id, or the platform itself
+    # (with target_id left out or empty).
+    target_type: Literal["user", "game", "match", "platform"]
+    target_id: str = ""
+    # The feedback in the sender's words: 5 to 1000 characters after trimming
+    # (checked by the server, which answers 400 otherwise).
+    text: str
+    # The page it came from (for admins); optional.
+    page: str | None = None
 
 
-class EmulatorPlayerOut(BaseModel):
+class FeedbackStatusChange(_Request):
+    model_config = _example({"status": "reviewed"})
+
+    # "open" (reopen it), "reviewed" or "dismissed".
+    status: Literal["open", "reviewed", "dismissed"]
+
+
+class FeedbackOut(BaseModel):
+    """Feedback as its own sender sees it."""
+
     id: str
     kind: str
-    name: str
-    max_loss: int
-
-
-class EmulatorResetRequest(_Request):
-    """Starts an emulated match on unsaved server code (POST /emulator/reset)."""
-
-    server_code: str
-    players: Annotated[list[EmulatorPlayerIn], Field(min_length=1, max_length=10)]
-    seed: int = 0
-
-
-class EmulatorActRequest(EmulatorResetRequest):
-    """Applies one human move in an emulated match (POST /emulator/act),
-    then advances computer players until a human's turn or the end. The
-    [state], [turn] and [move_count] come from the previous emulator
-    response: the emulator itself keeps nothing."""
-
-    state: JsonValue = None
-    turn: list[str] | None = None
-    move_count: int = 0
-    player_id: str
-    move: JsonValue = None
-
-
-class EmulatorOut(BaseModel):
-    state: JsonValue = None
-    # Each player's viewFor view of [state], keyed by player id.
-    views: dict[str, JsonValue] = {}
-    players: list[EmulatorPlayerOut] = []
-    # Player ids that may move next; null when the match is over.
-    turn: list[str] | None = None
-    status: Literal["ongoing", "over"]
-    move_count: int = 0
-    pot: int = 0
-    payouts: dict[str, int] | None = None
-    # A game error (or an illegal move), shown verbatim; the state is the
-    # one from before the failed call. Null when everything worked.
-    error: str | None = None
-
-
-class GameDraftContent(_Request):
-    # Incomplete working copies can be saved; publication validates completeness.
-    name: Annotated[str, StringConstraints(max_length=200)] = ""
-    description: str = ""
-    allowed_player_counts: Annotated[list[PlayerCount], AfterValidator(_check_player_counts)]
-    allows_leave_mid_match: bool = False
-    allows_join_mid_match: bool = False
-    code: str
-    # The draft's server code (v2 Game API); None while the draft is a v1 game.
-    server_code: str | None = None
-
-
-class GameDraftSave(GameDraftContent):
-    expected_revision: Annotated[int, Field(ge=1)] | None = None
-
-
-class GameDraftPublish(_Request):
-    expected_revision: Annotated[int, Field(ge=1)]
-
-
-class GameDraftOut(GameDraftContent):
-    id: str
-    owner_user_id: str
-    revision: int
-    base_version: int
+    target_type: str
+    target_id: str
+    text: str
+    status: str
     created_at: dt.datetime
     updated_at: dt.datetime
 
     @classmethod
-    def of(cls, draft: GameDraft) -> "GameDraftOut":
+    def of(cls, feedback: "Feedback") -> "FeedbackOut":
         return cls(
-            id=draft.id, owner_user_id=draft.owner_user_id,
-            name=draft.name, description=draft.description, code=draft.code,
-            server_code=draft.server_code,
-            allowed_player_counts=list(draft.rules.allowed_player_counts),
-            allows_leave_mid_match=draft.rules.allows_leave_mid_match,
-            allows_join_mid_match=draft.rules.allows_join_mid_match,
-            revision=draft.revision, base_version=draft.base_version,
-            created_at=draft.created_at, updated_at=draft.updated_at,
+            id=feedback.id,
+            kind=feedback.kind,
+            target_type=feedback.target_type,
+            target_id=feedback.target_id,
+            text=feedback.text,
+            status=feedback.status,
+            created_at=feedback.created_at,
+            updated_at=feedback.updated_at,
         )
 
 
+class RandomOpponentMatch(_Request):
+    game_id: str
+    target_player_count: Annotated[int, Field(strict=True, ge=2)]
+    request_id: Annotated[str, Field(min_length=1, max_length=128)] | None = None
+
+
+class MatchRemovalTarget(_Request):
+    id: Annotated[str, Field(pattern=r"^[A-Za-z0-9_-]{1,128}$")]
+    updated_at: dt.datetime
+
+
+class MatchRemovalBatch(_Request):
+    matches: Annotated[list[MatchRemovalTarget], Field(min_length=1, max_length=12)]
+
+
+class MatchRemovalResult(BaseModel):
+    id: str
+    removed: bool
+    hide_permanently: bool = False
+
+
 class MatchCreate(_Request):
-    model_config = _example({"game_id": "", "num_computer_opponents": 1})
+    model_config = _example({"game_id": ""})
 
     game_id: str
-    num_computer_opponents: Annotated[int, Field(ge=0)] = 0
-    # Private matches aren't listed as open and can only be joined with an invite.
-    private: bool = False
+    match_kind: Literal["multiplayer"] = "multiplayer"
+    client_match_id: Annotated[str, Field(pattern=r"^[A-Za-z0-9_-]{1,128}$")] | None = None
+    target_player_count: Annotated[int, Field(strict=True, ge=2)] | None = None
+
+    @model_validator(mode="before")
+    @classmethod
+    def _retired_options(cls, value: object) -> object:
+        # Ignore the obsolete audience option sent by cached clients. Online
+        # computer opponents remain unsupported.
+        if isinstance(value, dict):
+            value = dict(value)
+            value.pop("private", None)
+            computers = value.pop("num_computer_opponents", 0)
+            if type(computers) is not int or computers != 0:
+                raise ValueError("online matches support human players only")
+        return value
+
     bet_per_player: Annotated[int, Field(ge=0, le=1000000)] = 0
     # The v2 name for [bet_per_player]: the most tokens each human can lose in
     # the match, staked into the pot when they join. Wins over bet_per_player
@@ -725,60 +758,21 @@ class MatchCreate(_Request):
     turn_seconds: int | None = None
 
 
-class QuickMatchRequest(_Request):
-    model_config = _example({"game_id": "", "num_players": 2})
-
-    game_id: str
-    # How many humans to wait for; defaults to the game's smallest count above one.
-    num_players: PlayerCount | None = None
-
-
-class MatchUpdate(_Request):
-    model_config = _example({"num_computer_opponents": 1})
-
-    num_computer_opponents: Annotated[int, Field(ge=0)]
-
-
-class MatchStart(_Request):
-    model_config = _example(
-        {"first_turn_player_indices": [0], "initial_state": {"board": _TIC_TAC_TOE_BOARD}}
-    )
-
-    first_turn_player_indices: PlayerIndices = [0]
-    initial_state: JsonValue = None
-
-
 class MoveCreate(_Request):
-    model_config = _example(
-        {
-            "new_state": {"board": ["X", *_TIC_TAC_TOE_BOARD[1:]]},
-            "next_turn_player_indices": [1],
-        }
-    )
+    model_config = _example({"move": {"type": "roll"}})
 
-    # A v1 client sends the state it computed; a v2 client sends only [move]
-    # and the server computes the state, so [new_state] is required exactly
-    # when [move] is absent.
-    new_state: JsonValue = None
-    # v2 matches only: the game-defined move, from which the server computes
-    # the new state by running the game's server code.
-    move: JsonValue = None
-    # The seats that may move next; [None] ends the match.
-    next_turn_player_indices: PlayerIndices | None = None
-
-    @model_validator(mode="after")
-    def _new_state_unless_move(self) -> "MoveCreate":
-        if self.move is None:
-            if "new_state" not in self.model_fields_set:
-                raise ValueError("new_state is required")
-            if "next_turn_player_indices" not in self.model_fields_set:
-                raise ValueError("next_turn_player_indices is required")
-        return self
+    # The game-defined move; the server computes the new state by running
+    # the game's server code. Clients never send a state.
+    move: JsonValue
     # If given, the move is rejected unless the match has exactly this many moves.
     expected_move_count: int | None = None
-    # Amount of token pot paid to each human seat (integer keys encoded as strings).
-    # Required on a final move with nonzero pot; forbidden on other moves.
-    payout_player_indices: dict[int, Annotated[int, Field(ge=0)]] | None = None
+
+
+class SinglePlayerSync(_Request):
+    """An owner save, persisted locally before upload. No token/stake authority."""
+
+    match: dict[str, JsonValue]
+    expected_revision: Annotated[int, Field(ge=0, strict=True)] = 0
 
 
 class SeatTimeoutOut(BaseModel):
@@ -793,15 +787,17 @@ class PlayerOut(BaseModel):
     player_index: int
     kind: SeatKind
     user_id: str | None
-    # The v2 player id: the human's user id, or "computer-N" (see
+    # The player id: the human's user id, or "computer-N" (see
     # [Match.player_id_of]). Empty only for a seat-less construction.
     id: str = ""
+    active: bool = True
+    rating: int | None = None
 
     @classmethod
     def of(cls, seat: Seat, player_id: str = "") -> "PlayerOut":
         return cls(
             player_index=seat.player_index, kind=seat.kind,
-            user_id=seat.user_id, id=player_id,
+            user_id=seat.user_id, id=player_id, active=seat.active,
         )
 
 
@@ -810,30 +806,42 @@ class MatchOut(BaseModel):
     game_id: str
     game_version: int
     owner_user_id: str
+    match_kind: MatchKind = "multiplayer"
+    target_player_count: int | None = None
+    random_opponent: bool = Field(default=False, exclude_if=lambda enabled: not enabled)
+    cloud_revision: int = 0
+    single_player_state: dict[str, JsonValue] | None = None
     status: MatchStatus
+    invite_code: str | None = None
     end_reason: EndReason | None
+    outcome: dict[str, JsonValue] | None = None
     players: list[PlayerOut]
     turn_of_player_indices: list[int] | None
     state: JsonValue
     move_count: int
+    # The authoritative actor of the most recently accepted move. The next
+    # turn can retain that same seat or name several seats, so it cannot
+    # identify who just moved. No private move payload is included.
+    last_move_player_index: int | None = None
     bet_per_player: int = 0
     # The v2 name for [bet_per_player]: the stake each human put in the pot.
     max_loss: int = 0
     token_pot: int = 0
     token_payouts: dict[int, int] | None = None
-    # v2 matches: the seed the server's random seeds derive from (0 on v1
-    # matches), and the pending leave preview's public parts — who would
-    # leave and what they would be paid. The preview's resulting state is
-    # server-only and is never in a response.
-    seed: int = 0
+    # The pending leave preview's public parts — who would leave and what
+    # they would be paid. The preview's resulting state is
+    # server-only and is never in a response. The match's seed is likewise
+    # server-only and is never in a response: it keys every random draw in
+    # the match, so exposing it would let anyone predict future rolls.
     pending_leave_player_id: str | None = None
     pending_leave_payout: int | None = None
+    pending_leave_ends_match: bool | None = None
     rematch_match_id: str | None
+    awaiting_rematch_confirmation: bool = False
+    can_respond_to_rematch: bool = False
+    can_accept_opponent_invite: bool = Field(default=False, exclude_if=lambda can_accept: not can_accept)
     created_at: dt.datetime
     updated_at: dt.datetime
-    private: bool = False
-    # Set on quick matches: how many players it waits for before starting itself.
-    matchmaking_player_count: int | None = None
     # Speed matches: seconds per move (None for a regular match); when the human
     # seats with the turn run out of time (None when there's no running clock); and
     # seats that ran out of time.
@@ -846,7 +854,10 @@ class MatchOut(BaseModel):
     server_time: dt.datetime | None = None
 
     @classmethod
-    def of(cls, match: Match, now: dt.datetime | None = None) -> "MatchOut":
+    def of(cls, match: Match, now: dt.datetime | None = None, *,
+           include_last_move: bool = True) -> "MatchOut":
+        from game_platform.move_history import last_move_player_index
+
         return cls(
             turn_seconds=match.turn_seconds,
             turn_deadline=match.turn_deadline,
@@ -859,8 +870,16 @@ class MatchOut(BaseModel):
             game_id=match.game_id,
             game_version=match.game_version,
             owner_user_id=match.owner_user_id,
+            match_kind=match.effective_match_kind,
+            target_player_count=match.target_player_count,
+            random_opponent=match.matchmaking_elo_floor is not None,
+            cloud_revision=match.cloud_revision,
+            single_player_state=match.single_player_state,
             status=match.status,
+            invite_code=match.invite_code,
+            awaiting_rematch_confirmation=match.awaiting_rematch_confirmation,
             end_reason=match.end_reason,
+            outcome=match.outcome,
             players=[
                 PlayerOut.of(seat, player_id=match.player_id_of(seat))
                 for seat in match.seats
@@ -870,9 +889,9 @@ class MatchOut(BaseModel):
             else sorted(match.turn_of_player_indices),
             state=match.state,
             move_count=len(match.moves),
+            last_move_player_index=last_move_player_index(match.moves) if include_last_move else None,
             bet_per_player=match.bet_per_player,
             max_loss=match.bet_per_player,
-            seed=match.seed,
             pending_leave_player_id=(
                 match.pending_leave.get("player_id")
                 if isinstance(match.pending_leave, dict)
@@ -883,14 +902,90 @@ class MatchOut(BaseModel):
                 if isinstance(match.pending_leave, dict)
                 else None
             ),
+            pending_leave_ends_match=(
+                bool(match.pending_leave.get("end") or match.pending_leave.get("turn") is None)
+                if isinstance(match.pending_leave, dict) else None
+            ),
             token_pot=match.token_pot,
             token_payouts=match.token_payouts,
             rematch_match_id=match.rematch_match_id,
             created_at=match.created_at,
             updated_at=match.updated_at,
-            private=match.private,
-            matchmaking_player_count=match.matchmaking_player_count,
         )
+
+
+class MatchResultOut(BaseModel):
+    """The outcome of a finished match, as the game reports it in its
+    state: the winning seat, or a draw. Small enough for list responses,
+    which show "you won / you lost / draw" badges without the state."""
+
+    winner: int | None = None
+    draw: bool = False
+    done: bool = False
+
+    @classmethod
+    def of(cls, match: Match) -> "MatchResultOut | None":
+        if match.status != "over":
+            return None
+        state = match.state
+        if not isinstance(state, dict):
+            return None
+        winner = state.get("winner")
+        if isinstance(winner, str):
+            winning_seat = match.seat_of_player_id(winner)
+            winner = winning_seat.player_index if winning_seat is not None else None
+        if not isinstance(winner, int) or isinstance(winner, bool):
+            winner = None
+        result = cls(
+            winner=winner,
+            draw=state.get("draw") is True,
+            done=state.get("done") is True,
+        )
+        return result if winner is not None or result.draw or result.done else None
+
+
+class MatchSummaryOut(BaseModel):
+    """A match without its state: what match lists need, at a fraction of
+    the size — and building one never runs the game's view code, which a
+    full [MatchOut] needs once per match for server-side games. The one
+    thing lists did read from the state, who won, travels as [result]."""
+
+    id: str
+    game_id: str
+    game_version: int
+    owner_user_id: str
+    match_kind: MatchKind = "multiplayer"
+    target_player_count: int | None = None
+    random_opponent: bool = Field(default=False, exclude_if=lambda enabled: not enabled)
+    cloud_revision: int = 0
+    status: MatchStatus
+    invite_code: str | None = None
+    end_reason: EndReason | None
+    outcome: dict[str, JsonValue] | None = None
+    players: list[PlayerOut]
+    turn_of_player_indices: list[int] | None
+    move_count: int
+    bet_per_player: int = 0
+    max_loss: int = 0
+    token_pot: int = 0
+    token_payouts: dict[int, int] | None = None
+    pending_leave_player_id: str | None = None
+    pending_leave_payout: int | None = None
+    rematch_match_id: str | None
+    created_at: dt.datetime
+    updated_at: dt.datetime
+    turn_seconds: int | None = None
+    turn_deadline: dt.datetime | None = None
+    timeouts: list[SeatTimeoutOut] = []
+    server_time: dt.datetime | None = None
+    result: MatchResultOut | None = None
+
+    @classmethod
+    def of(cls, match: Match, now: dt.datetime | None = None) -> "MatchSummaryOut":
+        # Catalog/list summaries must not look up a legacy match's last move.
+        full = MatchOut.of(match, now=now, include_last_move=False).model_dump(
+            exclude={"state", "last_move_player_index", "single_player_state"})
+        return cls(**full, result=MatchResultOut.of(match))
 
 
 class MoveOut(BaseModel):
@@ -898,22 +993,28 @@ class MoveOut(BaseModel):
     player_index: int
     made_by_user_id: str
     created_at: dt.datetime
+    # The state after the move, as the requesting player may see it: their
+    # own view of it, never the full state (the handlers substitute the
+    # view; [of] alone carries the recorded state and is only used where a
+    # view was already computed or no state leaves the server).
     new_state: JsonValue
     next_turn_player_indices: list[int] | None
-    # v2 matches only: the move the player sent and their player id (see
-    # [Move.move] / [Move.player_id]); both null on v1 moves.
+    # The submitting human's own move only; null for other viewers. The
+    # public resulting action belongs in the game's projected view.
     move: JsonValue = None
     player_id: str | None = None
 
     @classmethod
-    def of(cls, move: Move) -> "MoveOut":
+    def of(cls, move: Move, *, caller_id: str | None = None) -> "MoveOut":
         return cls(
             move_number=move.move_number,
             player_index=move.player_index,
             made_by_user_id=move.made_by_user_id,
             created_at=move.created_at,
             new_state=move.new_state,
-            move=move.move,
+            # A move can contain a sealed bid or the identities of face-down
+            # cards. Only its author may recover it (e.g. offline deduplication).
+            move=move.move if caller_id and move.made_by_user_id == caller_id else None,
             player_id=move.player_id,
             next_turn_player_indices=None
             if move.next_turn_player_indices is None
@@ -922,69 +1023,31 @@ class MoveOut(BaseModel):
 
 
 class MatchHistoryOut(BaseModel):
+    # Every state here is the requester's own view of it — a seated
+    # player's viewFor, or the game's spectator view for anyone else
+    # (see [GamePlatform.view_history]): a full state is never in a
+    # response.
     initial_state: JsonValue
     initial_turn_player_indices: list[int] | None
     moves: list[MoveOut]
 
     @classmethod
-    def of(cls, match: Match) -> "MatchHistoryOut":
+    def of(
+        cls, match: Match, initial_view: JsonValue, move_views: list[JsonValue],
+        *, caller_id: str | None = None,
+    ) -> "MatchHistoryOut":
         return cls(
-            initial_state=match.initial_state,
+            initial_state=initial_view,
             initial_turn_player_indices=None if match.initial_turn_player_indices is None else sorted(match.initial_turn_player_indices),
-            moves=[MoveOut.of(move) for move in match.moves],
-        )
-
-
-class MatchDetailOut(MatchOut):
-    moves: list[MoveOut]
-    hidden_for_user_ids: list[str]
-
-    @classmethod
-    def of(cls, match: Match) -> "MatchDetailOut":
-        return cls(
-            **MatchOut.of(match).model_dump(),
-            moves=[MoveOut.of(move) for move in match.moves],
-            hidden_for_user_ids=sorted(match.hidden_for_user_ids),
-        )
-
-
-class AgentConversationEntryOut(BaseModel):
-    role: str
-    text: str
-    created_at: dt.datetime
-    # The game's published version when the message was exchanged (0 = the
-    # game had never been published at that point).
-    game_version: int
-
-    @classmethod
-    def of(cls, entry: AgentConversationEntry) -> "AgentConversationEntryOut":
-        return cls(
-            role=entry.role,
-            text=entry.text,
-            created_at=entry.created_at,
-            game_version=entry.game_version,
-        )
-
-
-class AgentConversationOut(BaseModel):
-    """A game's recorded agent conversation. Admin-only: never part of a game
-    or draft response, so the portal and builder never receive it."""
-
-    game_id: str
-    entries: list[AgentConversationEntryOut]
-
-    @classmethod
-    def of(cls, conversation: AgentConversation) -> "AgentConversationOut":
-        return cls(
-            game_id=conversation.game_id,
-            entries=[
-                AgentConversationEntryOut.of(entry) for entry in conversation.entries
+            moves=[
+                MoveOut.of(move, caller_id=caller_id).model_copy(update={"new_state": view})
+                for move, view in zip(match.moves, move_views)
             ],
         )
 
 
 class GameVersionErrorOut(BaseModel):
-    """A server-code failure recorded on a game version (v2 Game API)."""
+    """A server-code failure recorded on a game version (Game API)."""
 
     id: str
     game_id: str
@@ -1011,137 +1074,6 @@ class GameTestSeedsOut(BaseModel):
     @classmethod
     def of(cls, record: GameTestSeeds) -> "GameTestSeedsOut":
         return cls(game_id=record.game_id, seeds=list(record.seeds))
-
-
-class AllDataOut(BaseModel):
-    users: list[UserWithPasswordOut]
-    # Every version of every game, including deleted games.
-    game_versions: list[GameOut]
-    matches: list[MatchDetailOut]
-    agent_conversations: list[AgentConversationOut] = []
-    game_version_errors: list[GameVersionErrorOut] = []
-    game_test_seeds: list[GameTestSeedsOut] = []
-
-    @classmethod
-    def of(cls, data: AllData) -> "AllDataOut":
-        return cls(
-            users=[UserWithPasswordOut.of_user(user) for user in data.users],
-            game_versions=[GameOut.of(game) for game in data.game_versions],
-            matches=[MatchDetailOut.of(match) for match in data.matches],
-            agent_conversations=[
-                AgentConversationOut.of(conversation)
-                for conversation in data.agent_conversations
-            ],
-            game_version_errors=[
-                GameVersionErrorOut.of(error) for error in data.game_version_errors
-            ],
-            game_test_seeds=[
-                GameTestSeedsOut.of(record) for record in data.game_test_seeds
-            ],
-        )
-
-
-class AgentMessage(_Request):
-    role: Annotated[str, StringConstraints(pattern="^(user|assistant)$")]
-    content: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
-
-
-class AgentChatRequest(_Request):
-    """One turn of conversation with the game-building agent.
-
-    [messages] is the conversation so far, ending with the new user message.
-    The game fields carry the builder editor's current values so the agent
-    stays grounded in what the user sees.
-    """
-
-    game_name: str = ""
-    game_description: str = ""
-    allowed_player_counts: list[int] = []
-    # Existing mobile clients keep their selected counts; web explicitly opts in.
-    player_count_mode: Literal["auto", "manual"] = "manual"
-    allows_leave_mid_match: StrictBool = False
-    allows_join_mid_match: StrictBool = False
-    code: str = ""
-    # The game's server code (v2 Game API); "" while the game has none.
-    server_code: str = ""
-    messages: Annotated[list[AgentMessage], Field(min_length=1, max_length=50)]
-    # The draft (or game) being edited, when the client knows it. The exchange
-    # is recorded against this id so admins can review the conversation later;
-    # clients that send no id simply stay unrecorded.
-    game_id: str | None = None
-
-
-class AgentChatResponse(BaseModel):
-    message: str
-    # The complete updated HTML document, or null when the code is unchanged.
-    code: str | None = None
-    # The complete updated server code (v2 Game API), or null when unchanged.
-    server_code: str | None = None
-    # Whether the returned server code passed its random-walk tests (the
-    # agent retries with the failure report before giving up); null when no
-    # server code was tested this turn.
-    server_test_passed: bool | None = None
-    name: str | None = None
-    description: str | None = None
-    # Applied with the proposed code, so solo code cannot retain a default two seats.
-    allowed_player_counts: PlayerCounts | None = None
-    allows_leave_mid_match: StrictBool | None = None
-    allows_join_mid_match: StrictBool | None = None
-    # Debug info about the model turn (optional; safe to show in the UI).
-    # Chain-of-thought the model exposed for this turn, if any.
-    thinking: str | None = None
-    # The raw model reply text before JSON parsing, if any.
-    raw: str | None = None
-    # How many model calls this turn took (retries on empty/unparsable replies).
-    attempts: int = 1
-    # Human-readable note about the attempts, e.g. which ones failed and why.
-    parse_note: str | None = None
-
-
-class RefactorAllGamesRequest(_Request):
-    """Body of POST /admin/refactor_all_games (super admin): one prompt the
-    building agent applies to every published game, saving the code it
-    returns back to each game as a new version."""
-
-    prompt: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
-    # Restrict the run to these games; null means every published game.
-    game_ids: list[str] | None = None
-
-
-class RefactorGameResultOut(BaseModel):
-    game_id: str
-    name: str
-    # "updated" (a new version was saved), "unchanged" (nothing to save), or
-    # "failed" (the game keeps its previous code; [detail] says why).
-    outcome: str
-    detail: str = ""
-    # The game's version after an "updated" outcome.
-    version: int | None = None
-
-
-class RefactorJobOut(BaseModel):
-    job_id: str
-    status: str  # "running" | "done"
-    total: int
-    completed: int
-    results: list[RefactorGameResultOut]
-
-
-class AdminGameCodeRequest(_Request):
-    """New code for one game, saved by a super admin through
-    PUT /admin/games/{game_id}/code — the hand-written counterpart of
-    the refactor job, for code a person wrote rather than the agent.
-    At least one field is required; an omitted field keeps the game's
-    current code of that kind."""
-
-    code: str | None = None
-    server_code: str | None = None
-
-    @model_validator(mode="after")
-    def _some_code(self) -> "AdminGameCodeRequest":
-        if self.code is None and self.server_code is None:
-            raise ValueError("provide code, server_code, or both")
-        return self
 
 
 class LocaleOut(BaseModel):
@@ -1183,14 +1115,36 @@ _MAX_INVITE_LIFETIME_SECONDS: Final = 30 * 24 * 3600
 
 
 class InviteCreate(_Request):
-    model_config = _example({"expires_in_seconds": 86400, "max_uses": 1})
+    model_config = _example({})
 
-    # Omit for a link that never expires (it still stops working when the match ends).
+    # Accepted for older clients; shared match codes have a fixed lifecycle.
     expires_in_seconds: Annotated[
         int, Field(ge=60, le=_MAX_INVITE_LIFETIME_SECONDS)
     ] | None = None
-    # Omit for unlimited uses.
     max_uses: Annotated[int, Field(ge=1, le=MAX_PLAYERS)] | None = None
+    recipient_user_id: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)] | None = Field(
+        default=None, json_schema_extra={"deprecated": True},
+        description="Unsupported. Share the match URL using your device's sharing dialog.",
+    )
+
+
+class MatchShare(_Request):
+    # A device share/copy action, without recipient or message content.
+    channel: Literal["copy_code", "share_link"]
+
+
+class OpponentInvite(_Request):
+    user_id: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+
+
+class PreviousOpponentOut(BaseModel):
+    user_code: str
+    is_friend: bool
+    user_id: str
+    display_name: str
+    picture_url: str
+    rating: int
+    invited: bool
 
 
 class InviteAcceptanceOut(BaseModel):
@@ -1209,18 +1163,15 @@ class InviteAcceptanceOut(BaseModel):
 
 
 class InviteLinks(BaseModel):
-    """Where an invite leads: [url] opens the portal at the invite; [qr_code_url] is an
-    SVG QR code of [url], for showing on a screen or printing."""
+    """The shareable URL that opens a match and joins when a seat is available."""
 
     url: str
-    qr_code_url: str
 
     @classmethod
     def of(cls, token: str, base_url: str) -> "InviteLinks":
         base_url = base_url.rstrip("/")
         return cls(
-            url=f"{base_url}/portal#invite={token}",
-            qr_code_url=f"{base_url}/invites/{token}/qr.svg",
+            url=f"{base_url}/match/{token}",
         )
 
 
@@ -1230,6 +1181,7 @@ class InviteOut(InviteLinks):
     token: str
     match_id: str
     created_by_user_id: str
+    recipient_user_id: str | None = None
     created_at: dt.datetime
     expires_at: dt.datetime | None
     max_uses: int | None
@@ -1245,6 +1197,7 @@ class InviteOut(InviteLinks):
             token=invite.token,
             match_id=invite.match_id,
             created_by_user_id=invite.created_by_user_id,
+            recipient_user_id=invite.recipient_user_id,
             created_at=invite.created_at,
             expires_at=invite.expires_at,
             max_uses=invite.max_uses,
@@ -1283,6 +1236,39 @@ class ReferralsOut(BaseModel):
     invites: list[InviteOut]
 
 
+class ExperimentVariantCreate(_Request):
+    name: Annotated[
+        str, StringConstraints(strip_whitespace=True, min_length=1, max_length=100)
+    ]
+    key: Annotated[
+        str,
+        StringConstraints(
+            strip_whitespace=True,
+            min_length=1,
+            max_length=50,
+            pattern=r"^[a-z0-9][a-z0-9-]*$",
+        ),
+    ]
+
+
+class CampaignLinkCreate(ExperimentVariantCreate):
+    budget_usd: Annotated[float, Field(ge=0, le=100, allow_inf_nan=False)] = 100
+
+
+class CampaignSpendUpdate(_Request):
+    spend_usd: Annotated[float, Field(ge=0, le=100, allow_inf_nan=False)]
+
+
+class ExperimentActiveUpdate(_Request):
+    active: StrictBool
+
+
+class ExperimentVariantOut(BaseModel):
+    variant_id: str
+    name: str
+    key: str
+
+
 class HealthOut(BaseModel):
     """For uptime checks and load balancers: 200 with "ok", or 503 with "degraded"."""
 
@@ -1290,3 +1276,148 @@ class HealthOut(BaseModel):
     uptime_seconds: int
     # "ok", or the kind of error that stops the data file from being saved.
     storage: str
+
+
+class BatchSubRequest(_Request):
+    """One GET request inside a /batch call: the method (always GET) and the path,
+    including any query string. A bare path string is also accepted."""
+
+    method: str = "GET"
+    path: str
+
+
+class BatchSubResponse(BaseModel):
+    """One sub-request's result, in the same order as the request: its HTTP status
+    and its JSON body (null when the response had no body)."""
+
+    status: int
+    body: JsonValue | None = None
+
+
+class GameStringsOut(BaseModel):
+    """A game version's texts in one language. A game shows its own texts where there is
+    no translation, so every text is always present."""
+
+    game_id: str
+    game_version: int
+    locale: str
+    direction: Literal["ltr", "rtl"]
+    # "source": the language needs no translation (English); "translated": every text;
+    # "partial": some; "unavailable": none (no translator is set up, or it failed).
+    status: Literal["source", "translated", "partial", "unavailable"]
+    name: str
+    description: str
+    # Whether the game has a string table (a block `id="i18n-strings"` in its code).
+    translatable: bool
+    # key -> text, from the game's string table.
+    strings: dict[str, str]
+    # Why the game may translate badly.
+    warnings: list[str]
+
+    @classmethod
+    def of(cls, strings: GameStrings) -> "GameStringsOut":
+        return cls(
+            game_id=strings.game_id,
+            game_version=strings.game_version,
+            locale=strings.locale,
+            direction=get_locale(strings.locale).direction,
+            status=strings.status,  # type: ignore[arg-type]
+            name=strings.name,
+            description=strings.description,
+            translatable=strings.translatable,
+            strings=strings.strings,
+            warnings=strings.warnings,
+        )
+
+
+class GameTextOut(BaseModel):
+    name: str
+    description: str
+
+
+class GamesTextOut(BaseModel):
+    """The names and descriptions of the published games in one language."""
+
+    locale: str
+    direction: Literal["ltr", "rtl"]
+    status: Literal["source", "translated", "partial", "unavailable"]
+    games: dict[str, GameTextOut]
+
+
+class BundleGameOut(BaseModel):
+    """One published game's texts inside a [BundleOut]."""
+
+    # The version these texts belong to (the game's latest).
+    version: int
+    name: str
+    description: str
+    # "source", "translated", "partial" or "unavailable", for this game's texts alone.
+    status: Literal["source", "translated", "partial", "unavailable"]
+    # Whether the game has a string table (a game without one has empty `strings`).
+    translatable: bool
+    # key -> text; every key of the game's table, as the game wrote it where untranslated.
+    strings: dict[str, str]
+
+
+class BundleOut(BaseModel):
+    """Everything a frontend needs to show the platform and its games in one language."""
+
+    locale: str
+    direction: Literal["ltr", "rtl"]
+    # "source", "translated", "partial" or "unavailable" for all the games' texts together.
+    status: Literal["source", "translated", "partial", "unavailable"]
+    # The interface catalog, as GET /i18n/{locale} answers it.
+    catalog: CatalogOut
+    # Published games by id.
+    games: dict[str, BundleGameOut]
+
+    @classmethod
+    def of(cls, bundle: TranslationBundle, catalog: "CatalogOut") -> "BundleOut":
+        return cls(
+            locale=bundle.locale,
+            direction=get_locale(bundle.locale).direction,
+            status=bundle.status,  # type: ignore[arg-type]
+            catalog=catalog,
+            games={
+                game_id: BundleGameOut(
+                    version=game.version,
+                    name=game.name,
+                    description=game.description,
+                    status=game.status,  # type: ignore[arg-type]
+                    translatable=game.translatable,
+                    strings=game.strings,
+                )
+                for game_id, game in bundle.games.items()
+            },
+        )
+
+
+class TranslationOut(BaseModel):
+    locale: str
+    source_hash: str
+    source: str
+    text: str
+    # "google" (machine) or "manual" (an administrator's).
+    provider: str
+    reviewed: bool
+    created_at: dt.datetime
+
+    @classmethod
+    def of(cls, translation: Translation) -> "TranslationOut":
+        return cls(
+            locale=translation.locale,
+            source_hash=translation.source_hash,
+            source=translation.source,
+            text=translation.text,
+            provider=translation.provider,
+            reviewed=translation.reviewed,
+            created_at=translation.created_at,
+        )
+
+
+class TranslationSet(_Request):
+    model_config = _example({"locale": "es", "source": "{name} wins!", "text": "¡{name} gana!"})
+
+    locale: LocaleCode
+    source: Annotated[str, StringConstraints(min_length=1, max_length=1000)]
+    text: Annotated[str, StringConstraints(min_length=1, max_length=1000)]

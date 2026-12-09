@@ -10,13 +10,14 @@ from game_platform.json_file_store import JsonFileStore
 from game_platform.config import Config
 from game_platform.main import purge_example_data, warn_about_insecure_setup
 from game_platform.service import GamePlatform
-from game_platform.tests.helpers import Api
+from game_platform.tests.helpers import Api, TEST_GAME_SECRET, login_google_admin
 
 
 def test_stats_count_users_games_and_matches(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     game_id = api.new_game(owner=alice)
-    api.ok("PATCH", f"/games/{game_id}", as_user=alice, json={"name": "Poker 2"})
+    api.ok("PATCH", f"/games/{game_id}", as_user=alice, json={"name": "Poker 2", "all_state_public": True,
+        "game_addition_request_id_and_secret": TEST_GAME_SECRET})
     match_id = api.new_match(owner=alice, game_id=game_id, joiners=[bob], start=True)
     api.move(match_id, as_user=alice, next_turn=1, state={"n": 1})
     api.new_match(owner=bob, game_id=game_id)
@@ -24,23 +25,20 @@ def test_stats_count_users_games_and_matches(api: Api) -> None:
     stats = api.ok("GET", "/admin/stats")
 
     assert stats["users"]["total"] == 2
-    assert stats["users"]["who_built_a_game"] == 1
+    assert "who_built_a_game" not in stats["users"]
     assert stats["users"]["who_played_a_match"] == 2
-    assert stats["games"] | {"new_per_day": None, "per_game": None, "top_builders": None} == {
+    assert stats["games"] | {"new_per_day": None, "per_game": None} == {
         "total": 1,
         "live": 1,
         "deleted": 0,
         "versions": 2,
-        "builders": 1,
         "new_per_day": None,
         "per_game": None,
-        "top_builders": None,
     }
     assert stats["games"]["per_game"] == [
         {
             "game_id": game_id,
             "name": "Poker 2",
-            "owner": "alice",
             "versions": 2,
             "matches": 2,
             "deleted": False,
@@ -60,16 +58,23 @@ def test_stats_of_an_empty_platform(api: Api) -> None:
     assert (stats["users"]["total"], stats["matches"]["avg_moves_per_match"]) == (0, 0)
 
 
-def test_the_stats_page_is_served_and_needs_the_master_password() -> None:
+def test_admin_pages_use_course_google_and_machine_apis_keep_their_contract() -> None:
     client = TestClient(create_app(master_password="s3cret"))
-    assert client.get("/stats").status_code == 401
+    assert client.get("/stats", follow_redirects=False).status_code == 303
+    assert client.get("/admin", follow_redirects=False).status_code == 303
     assert client.get("/admin/stats").status_code == 401
-    assert client.get("/stats", auth=("", "s3cret")).status_code == 200
-    assert client.get("/admin/stats", auth=("", "s3cret")).status_code == 200
     assert client.delete("/admin/users/x").status_code == 401
+    for path in ("/stats", "/admin"):
+        response = client.get(path, auth=("", "s3cret"), follow_redirects=False)
+        assert response.status_code == 303
+        assert response.headers["location"].startswith("/admin/login?next=")
+    login_google_admin(client)
+    assert client.get("/stats", follow_redirects=False).status_code == 200
+    assert client.get("/admin", follow_redirects=False).status_code == 200
+    assert client.get("/admin/stats").status_code == 200
 
 
-def test_admin_deletes_a_user_with_their_games_and_matches(api: Api) -> None:
+def test_admin_deletes_a_user_and_their_matches_preserving_platform_games(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     game_id = api.new_game(owner=alice, allows_leave_mid_match=True)
     owned = api.new_match(owner=alice, game_id=game_id)
@@ -78,11 +83,12 @@ def test_admin_deletes_a_user_with_their_games_and_matches(api: Api) -> None:
 
     api.ok("DELETE", f"/admin/users/{alice}")
 
-    data = api.ok("GET", "/debug/all-data")
-    assert [user["display_name"] for user in data["users"]] == ["bob"]
+    platform = api.client.app.state.platform
+    assert [user.display_name for user in platform.all_data().users] == ["bob"]
     assert api.request("GET", f"/matches/{owned}").status_code == 404
-    assert api.request("GET", f"/games/{game_id}").json()["deleted"] is True
-    assert api.match_summary(joined)["players"] == ["bob", "computer"]
+    assert api.request("GET", f"/games/{game_id}").json()["deleted"] is False
+    assert api.match_summary(joined)["players"] == ["bob", "alice"]
+    assert api.match_summary(joined)["status"] == "over"
     assert api.request("DELETE", f"/admin/users/{alice}").status_code == 404
 
 
@@ -97,6 +103,22 @@ def test_admin_deletes_a_game_and_a_match(api: Api) -> None:
     assert api.request("GET", f"/matches/{match_id}").status_code == 404
     assert api.ok("GET", "/games") == []
     assert api.request("DELETE", f"/admin/games/{game_id}").status_code == 409
+
+
+def test_admin_deleting_a_game_deletes_its_matches(api: Api) -> None:
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    game_id = api.new_game(owner=alice)
+    waiting = api.new_match(owner=alice, game_id=game_id)
+    started = api.new_match(owner=alice, game_id=game_id, joiners=[bob], start=True)
+    other_game = api.new_game(owner=bob)
+    other_match = api.new_match(owner=bob, game_id=other_game)
+
+    api.ok("DELETE", f"/admin/games/{game_id}")
+
+    assert api.request("GET", f"/matches/{waiting}").status_code == 404
+    assert api.request("GET", f"/matches/{started}").status_code == 404
+    assert api.request("GET", f"/matches/{other_match}").status_code == 200
+    assert [game["id"] for game in api.ok("GET", "/games")] == [other_game]
 
 
 def _allow_origin_headers(client: TestClient) -> list[str]:
@@ -171,4 +193,4 @@ def test_weak_passwords_and_open_debug_tools_are_warned_about(caplog) -> None:
     warn_about_insecure_setup(Config(), platform)
 
     assert "own id as password" in caplog.text
-    assert "no master_password" in caplog.text
+    assert "without Google sign-in or a master password" in caplog.text

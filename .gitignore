@@ -2,6 +2,8 @@ __pycache__/
 *.pyc
 .pytest_cache/
 data.json
+admin-api-key
+admin-access.pending.json
 
 # UI tests
 node_modules/
@@ -9,3 +11,14 @@ playwright-report/
 test-results/
 .venv/
 audit-report/
+
+# Shared Expo application: generated platform projects and web bundles.
+frontends/portal/android/
+frontends/portal/ios/
+frontends/portal/.expo/
+frontends/portal/dist/
+frontends/portal/modules/*/android/build/
+frontends/portal/modules/*/android/.cxx/
+static/app/
+
+# Generated guided-builder review artifacts (not source).

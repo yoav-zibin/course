@@ -1,0 +1,314 @@
+"""Private messenger endpoints. Durable operations share the game store's unit of work."""
+import hashlib
+import json
+import time
+import uuid
+import datetime as dt
+from dataclasses import replace
+from typing import Annotated, Literal
+
+from fastapi import HTTPException
+from pydantic import BaseModel, Field
+
+from game_platform import messenger_feed as feed
+from game_platform.models import UserNotification
+from game_platform.push import PushMessage
+
+
+class Conversation(BaseModel):
+    members: list[str] = Field(default_factory=list, max_length=7)
+    member_codes: list[str] = Field(default_factory=list, max_length=7)
+    title: str = Field(default="", max_length=80)
+
+
+class Message(BaseModel):
+    nonce: uuid.UUID
+    kind: Literal["text", "match", "audio", "video"] = "text"
+    text: str = Field(default="", max_length=2000)
+
+
+class CachedMatches(BaseModel):
+    versions: dict[str, dt.datetime | None] = Field(max_length=50)
+
+
+class Contacts(BaseModel):
+    identifiers: list[str] = Field(max_length=100)
+
+
+class AddressBookContact(BaseModel):
+    name: str = Field(max_length=2000)
+    identifiers: list[Annotated[str, Field(min_length=1, max_length=254)]] = Field(min_length=1, max_length=1000)
+
+
+class AddressBookImport(BaseModel):
+    contacts: list[AddressBookContact] = Field(min_length=1, max_length=25)
+
+
+def contact_matches(platform, owner, identifiers):
+    found = {}
+    for value in set(identifiers):
+        value = value.strip().lower()
+        if len(value) > 254:
+            continue
+        user = platform._find_by_linked_account("email" if "@" in value else "phone", value)
+        if not user and "@" in value and getattr(platform._store, "scalable", False):
+            ref = platform._store.ref("messenger_discovery", "email/" + value)
+            verified = platform._store.raw_get(ref)
+            if verified:
+                user = platform._opponent_account(verified["owner"])
+                if user and not any(a.kind == "google" and a.identifier == verified["subject"] for a in user.linked_accounts):
+                    user = None
+        if user and not user.deletion_started_at and user.id != owner.id and owner.id not in user.blocked_user_ids and user.id not in owner.blocked_user_ids:
+            found[value] = {"id": user.id, "name": user.display_name, "identifier": value}
+    return list(found.values())
+
+
+def check_address_book_page(platform, caller_id, after):
+    store = ensure_store(platform)
+    with platform._lock:
+        owner = platform._require_user(caller_id)
+        docs = store._query("address_book", [("owner", "==", owner.id)], after=after, limit=26)
+        contacts = [{key: doc.to_dict()[key] for key in ("name", "identifiers")} for doc in docs[:25]]
+        hits = contact_matches(platform, owner, (i for row in contacts for i in row["identifiers"]))
+        notifications = []
+        for friend in {hit["id"]: hit for hit in hits}.values():
+            receipt = store.ref("contact_notices", json.dumps([owner.id, friend["id"]]))
+            if store.raw_get(receipt):
+                continue
+            store.raw_put(receipt, {"owner": owner.id})
+            notifications.append(UserNotification(
+                id=platform._new_notification_id(), event="contact_on_buildplay",
+                title="A contact is on BuildPlay", body=friend["name"],
+                url="/portal#friend=" + friend["id"], created_at=platform._clock(),
+            ))
+        if notifications:
+            store.put_user(replace(owner, notifications=(*notifications, *owner.notifications)[:100]))
+        return {"contacts": contacts, "matches": hits, "next": docs[24].id if len(docs) > 25 else None}
+
+
+def update_google_contact(platform, uid, subject, email):
+    store = platform._store
+    email = email.strip().lower()
+    with platform._lock:
+        subject_ref = store.ref("messenger_discovery", "subject/" + subject)
+        previous = store.raw_get(subject_ref) or {}
+        if previous.get("email") == email and previous.get("owner") == uid:
+            return
+        if previous.get("email"):
+            old_ref = store.ref("messenger_discovery", "email/" + previous["email"])
+            if (store.raw_get(old_ref) or {}).get("subject") == subject:
+                store.raw_put(old_ref, None)
+        store.raw_put(subject_ref, {"owner": uid, "email": email} if email else None)
+        if email:
+            store.raw_put(store.ref("messenger_discovery", "email/" + email), {"owner": uid, "subject": subject})
+
+
+def room_for(platform, caller, room_id):
+    store = platform._store
+    room = store.raw_get(store.ref("messenger_rooms", room_id))
+    if not room or caller not in room["members"]:
+        raise HTTPException(404, "Conversation unavailable")
+    return room
+
+
+def ensure_store(platform):
+    if not getattr(platform._store, "scalable", False):
+        raise HTTPException(503, "Messaging requires query storage")
+    return platform._store
+
+
+def thread(platform, members, title=""):
+    store = platform._store
+    ids = sorted(set(members))
+    room_id = hashlib.sha256(json.dumps(ids).encode()).hexdigest()
+    ref = store.ref("messenger_rooms", room_id)
+    room = store.raw_get(ref)
+    if room:
+        return room
+    users = [platform._resolve_replaced(platform._require_user(i)) for i in ids]
+    room = {"id": room_id, "title": title, "members": {u.id: u.display_name for u in users}}
+    store.raw_put(ref, room)
+    return room
+
+
+def deliver(platform, room, sender, kind, text, nonce, *, notify=True):
+    store = platform._store
+    previous = store.ref("messenger_receipts", json.dumps([room["id"], sender, str(nonce)]))
+    if store.raw_get(previous):
+        return
+    users = [u for i in room["members"] if (u := platform._store.get_user(i)) and not u.deletion_started_at]
+    author = next(u for u in users if u.id == sender)
+    if len(users) == 2 and any(sender in u.blocked_user_ids or u.id in author.blocked_user_ids for u in users):
+        raise HTTPException(403, "Conversation unavailable")
+    event = {"id": str(nonce), "room": room, "sender": sender, "kind": kind, "text": text}
+    store.raw_put(previous, {"sent": True, "owner": sender})
+    if kind in ("audio", "video"):
+        store.raw_put(store.ref("messenger_receipts", json.dumps([room["id"], str(nonce)])),
+                      {"sender": sender, "owner": sender, "expires": int(time.time()) + 180})
+    pushes = []
+    for user in users:
+        if sender in user.blocked_user_ids or user.id in author.blocked_user_ids:
+            continue
+        feed.append(store, f"inbox/{user.id}", event)
+        feed.append(store, f"thread/{user.id}/{room['id']}", event)
+        if user.id == sender or not notify:
+            continue
+        body = text if kind == "text" else {"audio": "Audio call", "video": "Video call", "match": "Game invitation"}[kind]
+        entry = UserNotification(id=platform._new_notification_id(), event=kind, title=author.display_name,
+                                 body=("New message" if kind == "text" else body[:180]), url=f"/portal#chat={room['id']}", created_at=platform._clock())
+        store.put_user(replace(user, notifications=(entry, *user.notifications)[:100]))
+        if user.notifications_enabled:
+            pushes.extend(PushMessage(subscription=sub, title=entry.title, body=entry.body,
+                          url=entry.url, tag=f"chat-{room['id']}", notification_id=entry.id)
+                          for sub in store.list_push_subscriptions(user_id=user.id))
+    if pushes:
+        store._local.uow["after"].append(lambda: platform._push_notifier.enqueue(pushes))
+
+
+def record_joined_match(platform, match, sender):
+    users = [platform._opponent_account(i) for i in match.active_human_user_ids]
+    if any(u is None for u in users):
+        return
+    ids = {u.id for u in users}
+    if len(ids) < 2 or sender not in ids or any(ids & u.blocked_user_ids for u in users):
+        return
+    room = thread(platform, ids)
+    nonce = uuid.uuid5(uuid.NAMESPACE_URL, f"buildplay/match/{match.id}/{room['id']}")
+    deliver(platform, room, sender, "match", match.invite_code, nonce, notify=False)
+
+
+def install(app):
+    from game_platform.api import CallerId, Platform
+
+    @app.post("/messenger/rooms")
+    def create_room(body: Conversation, platform: Platform, caller_id: CallerId):
+        ensure_store(platform)
+        with platform._lock:
+            ids = {platform._resolve_replaced(platform._require_user(i)).id for i in body.members}
+            for code in body.member_codes:
+                ids.add(platform.friend_by_code(caller_id, code).id)
+            ids.add(caller_id)
+            if len(ids) > 8:
+                raise HTTPException(400, "Choose up to seven other players")
+            if len(ids) < 2:
+                raise HTTPException(400, "Choose another player")
+            return thread(platform, ids, body.title.strip())
+
+    @app.get("/messenger/inbox")
+    def inbox(platform: Platform, caller_id: CallerId, after: int | None = None, before: int | None = None):
+        return feed.read(ensure_store(platform), f"inbox/{caller_id}", after, before)
+
+    @app.get("/messenger/rooms/{room_id}")
+    def messages(room_id: str, platform: Platform, caller_id: CallerId,
+                 after: int | None = None, before: int | None = None):
+        store = ensure_store(platform)
+        room = room_for(platform, caller_id, room_id)
+        return dict(feed.read(store, f"thread/{caller_id}/{room_id}", after, before), room=room)
+
+    @app.post("/messenger/rooms/{room_id}")
+    def send(room_id: str, body: Message, platform: Platform, caller_id: CallerId):
+        ensure_store(platform)
+        with platform._lock:
+            room = room_for(platform, caller_id, room_id)
+            text = body.text.strip()
+            if body.kind == "text" and not text:
+                raise HTTPException(400, "Write a message")
+            if body.kind == "match":
+                match = platform._get_match(text)
+                if match.effective_match_kind != "multiplayer" or caller_id not in {match.owner_user_id, *match.human_user_ids}:
+                    raise HTTPException(403, "Choose one of your multiplayer matches")
+                text = platform._ensure_match_invite(match).invite_code
+            deliver(platform, room, caller_id, body.kind, text, body.nonce)
+        return {"sent": True}
+
+    @app.get("/messenger/people")
+    def people(platform: Platform, caller_id: CallerId):
+        platform._backfill_previous_opponents(caller_id)
+        user = platform._require_user(caller_id)
+        people = {}
+        for uid in user.blocked_user_ids | user.previous_opponent_ids | user.friend_ids:
+            person = platform._opponent_account(uid)
+            if not person or person.id == caller_id or person.id in people:
+                continue
+            aliases = {person.id, *person.replaced_user_ids}
+            people[person.id] = {
+                "id": person.id, "name": person.display_name,
+                "user_code": platform.ensure_user_code(person).user_code,
+                "is_friend": bool(user.friend_ids & aliases), "blocked": bool(user.blocked_user_ids & aliases),
+            }
+        return sorted(people.values(), key=lambda row: (not row["is_friend"], row["name"].casefold(), row["id"]))
+
+    @app.put("/messenger/blocks/{user_id}")
+    def block(user_id: str, platform: Platform, caller_id: CallerId, blocked: bool = True):
+        with platform._lock:
+            user = platform._require_user(caller_id)
+            target = platform._resolve_replaced(platform._require_user(user_id)).id
+            if target == caller_id:
+                raise HTTPException(400, "Choose another player")
+            ids = user.blocked_user_ids | {target} if blocked else user.blocked_user_ids - {target}
+            platform._store.put_user(replace(user, blocked_user_ids=ids))
+        return {"blocked": blocked}
+
+    @app.post("/messenger/contacts")
+    def discover(body: Contacts, platform: Platform, caller_id: CallerId):
+        return contact_matches(platform, platform._require_user(caller_id), body.identifiers)
+
+    @app.put("/messenger/contacts")
+    def save_contacts(body: AddressBookImport, platform: Platform, caller_id: CallerId):
+        store = ensure_store(platform)
+        with platform._lock:
+            owner = platform._require_user(caller_id)
+            for contact in body.contacts:
+                identifiers = list(dict.fromkeys(i.strip().lower() for i in contact.identifiers if i.strip()))
+                if identifiers:
+                    identity = json.dumps([owner.id, contact.name, sorted(identifiers)])
+                    store.raw_put(store.ref("address_book", identity),
+                                  {"owner": owner.id, "name": contact.name, "identifiers": identifiers})
+        return {"saved": True}
+
+    @app.post("/messenger/contacts/refresh")
+    def refresh_contacts(platform: Platform, caller_id: CallerId, after: str | None = None):
+        if after is not None and (len(after) != 64 or any(c not in "0123456789abcdef" for c in after)):
+            raise HTTPException(400, "Invalid contact cursor")
+        return check_address_book_page(platform, caller_id, after)
+
+    @app.post("/messenger/match-changes")
+    def compare_cached(body: CachedMatches, platform: Platform, caller_id: CallerId):
+        """Upgrade a pre-journal cache without fetching the account's full history."""
+        from game_platform.api import _match_summary_out
+        store = ensure_store(platform)
+        items, removed = [], []
+        with platform._lock:
+            refs = [store.ref("matches", mid) for mid in body.versions]
+            for mid, ref, raw in zip(body.versions, refs, store._get_all(refs)):
+                if not raw or caller_id not in raw.get("visible_to", []):
+                    removed.append(mid)
+                    continue
+                record = store._decode("matches", raw, ref, detail=False)
+                if record and record.updated_at != body.versions[mid]:
+                    items.append(_match_summary_out(platform, record))
+        return {"items": items, "removed": removed}
+
+    @app.get("/messenger/match-changes")
+    def changes(platform: Platform, caller_id: CallerId, after: int | None = None):
+        from game_platform.api import _match_summary_out
+        store = ensure_store(platform)
+        result = feed.read(store, f"matches/{caller_id}", after)
+        if after is None:
+            return {"latest": result["latest"]}
+        changes = {}
+        for row in result["items"]:
+            changes[row["id"]] = row["removed"]
+        matches = []
+        removed = []
+        for mid, deleted in changes.items():
+            record = None if deleted else store._get("matches", mid, detail=False)
+            if record and caller_id in {record.owner_user_id, *record.human_user_ids} and caller_id not in record.hidden_for_user_ids:
+                matches.append(_match_summary_out(platform, record))
+            else:
+                removed.append(mid)
+        return {"items": matches, "removed": removed, "more": result["more"],
+                "cursor": result["items"][-1]["stamp"] if result["items"] else after}
+
+    from game_platform.messenger_calls import install as install_calls
+    install_calls(app)

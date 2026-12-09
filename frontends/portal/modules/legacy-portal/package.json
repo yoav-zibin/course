@@ -1,0 +1,6 @@
+{
+  "name": "legacy-portal",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BuildPlay native storage, gesture handling and UI test settings"
+}

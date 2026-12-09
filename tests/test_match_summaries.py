@@ -1,0 +1,177 @@
+"""Match lists return summaries: no state, and no per-match view work.
+
+A full match response carries the game's state — for a server-side game,
+the caller's own view of it, which costs a viewFor run per match. Lists
+(the lobby, "my matches") never render the state; the one thing they read
+from it, who won a finished match, travels as a small [result] instead.
+Match details are unchanged and still return the caller's view.
+"""
+
+import pytest
+
+from game_platform.tests.helpers import Api
+
+COUNTER_GAME = r"""
+const game = {
+  newMatch(ctx) {
+    const secrets = {};
+    for (const p of ctx.players) secrets[p.id] = "secret-of-" + p.id;
+    return {state: {count: 0, secrets: secrets}, turn: [ctx.players[0].id]};
+  },
+  applyMove(state, playerId, move, ctx) {
+    if (!move || typeof move.add !== "number" || move.add < 1 || move.add > 3) {
+      throw new InvalidMove("add must be between 1 and 3");
+    }
+    const count = state.count + move.add;
+    const ids = ctx.players.map(p => p.id);
+    const next = ids[(ids.indexOf(playerId) + 1) % ids.length];
+    const over = count >= 10;
+    const result = {
+      state: {count: count, secrets: state.secrets},
+      turn: over ? null : [next],
+    };
+    if (over) result.payouts = {[playerId]: ctx.pot};
+    return result;
+  },
+  computerMove(state, playerId, ctx) { return {add: 1}; },
+  randomMove(state, playerId, ctx) { return {add: 1}; },
+  viewFor(state, playerId, ctx) {
+    return {count: state.count, your_secret: state.secrets[playerId]};
+  },
+};
+"""
+
+BROKEN_VIEW_GAME = COUNTER_GAME.replace(
+    """  viewFor(state, playerId, ctx) {
+    return {count: state.count, your_secret: state.secrets[playerId]};
+  },""",
+    """  viewFor(state, playerId, ctx) {
+    throw new Error("view boom");
+  },""",
+)
+assert BROKEN_VIEW_GAME != COUNTER_GAME
+
+
+def _create_game(api: Api, owner: str, server_code: str = COUNTER_GAME) -> str:
+    return api.create_game({
+        "name": "Counter race",
+        "allowed_player_counts": [2, 3],
+        "allows_leave_mid_match": True,
+        "code": "<div>counter</div>",
+        "server_code": server_code,
+    }, owner)["id"]
+
+
+def _start(api: Api, owner: str, game_id: str, joiner: str) -> str:
+    match = api.ok("POST", "/matches", as_user=owner, json={"game_id": game_id})
+    match_id = match["id"]
+    api.ok("POST", f"/matches/{match_id}/join", as_user=joiner)
+    started = api.ok("POST", f"/matches/{match_id}/start", as_user=owner, json={})
+    assert started["status"] == "ongoing"
+    return match_id
+
+
+def _listed(api: Api, match_id: str, *, as_user: str) -> dict:
+    matches = api.ok("GET", "/matches", as_user=as_user)
+    return next(match for match in matches if match["id"] == match_id)
+
+
+def test_match_list_omits_state_and_keeps_the_list_fields(api: Api) -> None:
+    owner, other = api.new_user("owner"), api.new_user("other")
+    game_id = api.new_game(owner=owner)
+    match_id = api.new_match(game_id=game_id, owner=owner, joiners=[other], start=True)
+
+    item = _listed(api, match_id, as_user=owner)
+    assert "state" not in item
+    assert item["status"] == "ongoing"
+    assert item["game_id"] == game_id
+    assert item["move_count"] == 0
+    assert [player["user_id"] for player in item["players"]] == [owner, other]
+    assert item["result"] is None
+
+    # The detail still returns the full state.
+    detail = api.ok("GET", f"/matches/{match_id}", as_user=owner)
+    assert detail["state"] == {"pot": 0}
+
+
+@pytest.mark.parametrize("use_player_id", [False, True])
+def test_finished_match_list_carries_the_result_without_the_state(
+    api: Api, use_player_id: bool,
+) -> None:
+    owner, other = api.new_user("owner"), api.new_user("other")
+    game_id = api.new_game(owner=owner)
+    match_id = api.new_match(game_id=game_id, owner=owner, joiners=[other], start=True)
+    winner = owner if use_player_id else 0
+    response = api.move(match_id, as_user=owner, next_turn=None, state={"winner": winner})
+    assert response.status_code == 201
+
+    item = _listed(api, match_id, as_user=owner)
+    assert item["status"] == "over"
+    assert "state" not in item
+    assert item["result"] == {"winner": 0, "draw": False, "done": False}
+
+    detail = api.ok("GET", f"/matches/{match_id}", as_user=owner)
+    assert detail["state"] == {"winner": winner}
+
+
+def test_server_game_list_ships_no_view_and_detail_keeps_views(api: Api) -> None:
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    game_id = _create_game(api, alice)
+    match_id = _start(api, alice, game_id, joiner=bob)
+
+    item = _listed(api, match_id, as_user=alice)
+    assert "state" not in item
+
+    detail = api.ok("GET", f"/matches/{match_id}", as_user=alice)
+    assert detail["state"] == {"count": 0, "your_secret": f"secret-of-{alice}"}
+
+@pytest.mark.parametrize("kind", ["win", "draw"])
+def test_game_reports_outcome_with_no_tokens_or_public_winner(api: Api, kind: str) -> None:
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    outcome = '{kind: "win", winner_ids: [playerId]}' if kind == "win" else '{kind: "draw"}'
+    code = COUNTER_GAME.replace(
+        "if (over) result.payouts = {[playerId]: ctx.pot};",
+        f"if (over) result.outcome = {outcome};",
+    )
+    match_id = _start(api, alice, _create_game(api, alice, code), joiner=bob)
+    match = api.ok("GET", f"/matches/{match_id}", as_user=alice)
+    for _ in range(4):
+        seat = match["turn_of_player_indices"][0]
+        mover = next(player["user_id"] for player in match["players"] if player["player_index"] == seat)
+        match = api.ok("POST", f"/matches/{match_id}/moves", as_user=mover, json={"move": {"add": 3}})
+
+    expected = {"kind": "win", "winner_indices": [seat]} if kind == "win" else {"kind": "draw"}
+    assert match["status"] == "over"
+    assert match["token_pot"] == 0
+    assert match["outcome"] == expected
+    assert "winner" not in match["state"]
+    assert _listed(api, match_id, as_user=bob)["outcome"] == expected
+    assert api.ok("GET", f"/matches/{match_id}", as_user=bob)["outcome"] == expected
+
+
+def test_match_list_never_runs_view_for(api: Api) -> None:
+    alice, bob = api.new_user("alice"), api.new_user("bob")
+    game_id = _create_game(api, alice, server_code=BROKEN_VIEW_GAME)
+    match_id = _start(api, alice, game_id, joiner=bob)
+
+    def view_errors() -> int:
+        errors = api.client.app.state.platform.all_data().game_version_errors
+        return sum(
+            1
+            for error in errors
+            if error.game_id == game_id and error.function == "viewFor"
+        )
+
+    # Starting the match already ran (and recorded) the broken viewFor once
+    # for the start response; listing must not run it again per match.
+    before = view_errors()
+    assert before >= 1
+    item = _listed(api, match_id, as_user=alice)
+    assert "state" not in item
+    assert view_errors() == before
+
+    # A detail read still runs viewFor: it fails, records a new error, and
+    # shows no state rather than leaking the full one.
+    detail = api.ok("GET", f"/matches/{match_id}", as_user=bob)
+    assert detail["state"] is None
+    assert view_errors() == before + 1

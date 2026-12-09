@@ -1,9 +1,15 @@
-"""Speed matches: an optional per-move clock, enforced by the server when matches are
-read, listed or moved in. The tests set the clock by hand; nothing waits for real."""
+"""Speed matches: an optional per-move clock, enforced by the server when
+matches are read, listed or moved in — and, on the scalable backend, by a
+durable deadline job the background worker runs (test_query_store.py covers
+that path). The tests set the clock by hand; nothing waits for real."""
+from game_platform.tests.helpers import TEST_DECLARATIVE_UI
+
+from game_platform.tests.helpers import legacy_computer_match
 
 import datetime as dt
 import threading
 from collections.abc import Sequence
+from dataclasses import replace
 
 import pytest
 from fastapi.testclient import TestClient
@@ -12,6 +18,45 @@ from game_platform.api import create_app
 from game_platform.json_file_store import JsonFileStore, read_snapshot
 from game_platform.models import GameRules
 from game_platform.push import PushMessage
+from game_platform.tests.helpers import TEST_GAME_SCHEMAS
+
+# A pass-through server game (see tests.helpers.ECHO_SERVER_CODE) whose
+# state counts: newMatch starts at {"n": 0} and a move names the next
+# state and turn, so the clock tests can drive any turn pattern.
+DUEL_SERVER_CODE = """
+const game = {
+  newMatch(ctx) { return { state: { n: 0 }, turn: [ctx.players[0].id] }; },
+  applyMove(state, playerId, move, ctx) {
+    const m = move && typeof move === "object" && !Array.isArray(move) ? move : {};
+    let turn = null;
+    if (m.turn_indices != null) {
+      const bad = !Array.isArray(m.turn_indices)
+        || m.turn_indices.length === 0
+        || m.turn_indices.some((i) => !Number.isInteger(i) || i < 0 || i >= ctx.players.length)
+        || new Set(m.turn_indices).size !== m.turn_indices.length;
+      if (bad) throw new InvalidMove();
+      turn = m.turn_indices.map((i) => ctx.players[i].id);
+    }
+    const result = {
+      state: "state" in m ? m.state : state,
+      turn,
+    };
+    if (turn === null && ctx.pot) {
+      const humans = ctx.players.filter((p) => p.kind === "human" && p.active !== false);
+      const split = {};
+      const share = Math.floor(ctx.pot / humans.length);
+      let rest = ctx.pot - share * humans.length;
+      for (const p of humans) split[p.id] = share + (rest-- > 0 ? 1 : 0);
+      result.payouts = split;
+    }
+    return result;
+  },
+  computerMove(state, playerId, ctx) {
+    return { state: state, turn_indices: [0] };
+  },
+  viewFor(state, playerId, ctx) { return state; },
+};
+"""
 from game_platform.service import ConflictError, GamePlatform, InvalidRequestError
 
 START = dt.datetime(2026, 1, 1, tzinfo=dt.timezone.utc)
@@ -44,7 +89,7 @@ class FakeNotifier:
 class World:
     """A platform with a hand-set clock, a few users and a game."""
 
-    def __init__(self, *, leave: bool = True, counts: Sequence[int] = (2, 3), store=None) -> None:
+    def __init__(self, *, leave: bool = True, counts: Sequence[int] = (2, 3, 4), store=None) -> None:
         self.clock = ManualClock()
         self.notifier = FakeNotifier()
         self.platform = GamePlatform(store=store, clock=self.clock, push_notifier=self.notifier)
@@ -52,7 +97,7 @@ class World:
         self.bob = self.platform.create_user(display_name="bob").id
         self.cy = self.platform.create_user(display_name="cy").id
         self.game = self.platform.create_game(
-            caller_id=self.ann,
+
             name="Duel",
             description="",
             rules=GameRules(
@@ -61,6 +106,9 @@ class World:
                 allows_join_mid_match=True,
             ),
             code="<div>duel</div>",
+            server_code=DUEL_SERVER_CODE,
+            game_schemas=TEST_GAME_SCHEMAS,
+            import_package={"declarative_ui": TEST_DECLARATIVE_UI},
         ).id
 
     def match(
@@ -75,26 +123,35 @@ class World:
         match = self.platform.create_match(
             caller_id=self.ann,
             game_id=self.game,
-            num_computer_opponents=computers,
             turn_seconds=turn_seconds,
         )
+        if computers:
+            match = legacy_computer_match(self.platform, match, computers)
         for user in joiners:
             self.platform.join_match(caller_id=user, match_id=match.id)
         if start:
-            self.platform.start_match(
-                caller_id=self.ann,
-                match_id=match.id,
-                first_turn_player_indices=frozenset(first),
-                initial_state={"n": 0},
-            )
+            self.platform.start_match(caller_id=self.ann, match_id=match.id)
+            if tuple(first) != (0,):
+                from dataclasses import replace as _replace
+
+                stored = self.platform._store.get_match(match.id)
+                self.platform._store.put_match(
+                    _replace(
+                        stored,
+                        turn_of_player_indices=frozenset(first),
+                        initial_turn_player_indices=frozenset(first),
+                    )
+                )
         return match.id
 
     def move(self, match_id: str, user: str, next_turn: Sequence[int] | None):
         return self.platform.make_move(
             caller_id=user,
             match_id=match_id,
-            new_state={"n": 1},
-            next_turn_player_indices=None if next_turn is None else frozenset(next_turn),
+            move={
+                "state": {"n": 1},
+                "turn_indices": None if next_turn is None else list(next_turn),
+            },
             expected_move_count=None,
         )
 
@@ -122,12 +179,12 @@ def test_only_60_180_or_600_seconds_are_accepted() -> None:
     world = World()
     for seconds in (60, 180, 600, None):
         world.platform.create_match(
-            caller_id=world.ann, game_id=world.game, num_computer_opponents=0, turn_seconds=seconds
+            caller_id=world.ann, game_id=world.game, turn_seconds=seconds
         )
     for seconds in (0, 30, 61, 300, -60, 3600):
         with pytest.raises(InvalidRequestError, match="turn_seconds must be 60, 180 or 600"):
             world.platform.create_match(
-                caller_id=world.ann, game_id=world.game, num_computer_opponents=0, turn_seconds=seconds
+                caller_id=world.ann, game_id=world.game, turn_seconds=seconds
             )
 
 
@@ -175,7 +232,7 @@ def test_one_second_early_is_fine_and_one_second_late_times_out() -> None:
     assert kinds(world.get(match_id)) == ["human", "human"]
     world.clock.advance(2)  # 61 s
     match = world.get(match_id)
-    assert kinds(match) == ["computer", "human"]
+    assert kinds(match) == ["human", "human"]
     assert [(t.player_index, t.user_id, t.at) for t in match.timeouts] == [
         (0, world.ann, START + dt.timedelta(seconds=60))
     ]
@@ -212,7 +269,7 @@ def test_a_late_move_from_the_offline_queue_gets_a_clear_409() -> None:
     response = client.post(
         f"/matches/{match_id}/moves",
         headers={"X-User-Id": world.ann, "X-User-Password": password},
-        json={"new_state": {"n": 1}, "next_turn_player_indices": [1], "expected_move_count": 0},
+        json={"move": {"state": {"n": 1}, "turn_indices": [1]}, "expected_move_count": 0},
     )
     assert response.status_code == 409
     assert response.json()["detail"] == "your time to move ran out"
@@ -222,38 +279,36 @@ def test_a_late_move_from_the_offline_queue_gets_a_clear_409() -> None:
 # Time's up
 
 
-def test_a_computer_takes_over_when_leaving_is_allowed_and_the_match_goes_on() -> None:
+def test_timeout_ends_multiplayer_without_creating_computers() -> None:
     world = World()
-    match_id = world.match(joiners=[world.bob, world.cy])
+    mid = world.match(joiners=[world.bob, world.cy])
     world.clock.advance(61)
-    match = world.get(match_id)
-    assert match.status == "ongoing" and kinds(match) == ["computer", "human", "human"]
-    # The computer's turn has no clock; the others keep playing its moves for it.
+    match = world.get(mid)
+    assert match.status == "over" and match.end_reason == "timed_out"
+    assert kinds(match) == ["human", "human", "human"]
     assert match.turn_deadline is None
-    world.move(match_id, world.bob, [1])  # Bob plays the computer's move
-    assert world.get(match_id).turn_deadline == world.clock.now + dt.timedelta(seconds=60)
+    with pytest.raises(ConflictError):
+        world.move(mid, world.bob, [1])
 
 
-def test_a_v2_computer_takeover_moves_itself() -> None:
+def test_a_v2_timeout_ends_without_running_a_computer() -> None:
     """Regression (Phase 8): when a timed-out seat is taken over in a v2
     match, the server must move the computer — in v1 a human's browser
     did it, so the takeover path never scheduled a move and the match
     stalled on the computer's turn (found by e2e/speed.spec.ts)."""
-    from pathlib import Path
-
+    from game_platform.declarative_ui import client_document
     from game_platform.store import InMemoryStore
 
-    games = Path(__file__).parent.parent / "games"
     clock = ManualClock()
     platform = GamePlatform(
         store=InMemoryStore(), clock=clock, computer_move_delay_seconds=0
     )
     ann = platform.create_user(display_name="ann").id
     bob = platform.create_user(display_name="bob").id
-    # The debug game, whose computer move (a pass) is instant: this test
-    # is about the scheduling, not about any game's thinking time.
+    # The declarative fixture's computer move is instant; this test concerns
+    # scheduling rather than game-specific thinking time.
     game = platform.create_game(
-        caller_id=ann,
+
         name="Debug",
         description="",
         rules=GameRules(
@@ -261,30 +316,23 @@ def test_a_v2_computer_takeover_moves_itself() -> None:
             allows_leave_mid_match=True,
             allows_join_mid_match=True,
         ),
-        code=(games / "debug.html").read_text(),
-        server_code=(games / "debug.server.js").read_text(),
+        code=client_document(TEST_DECLARATIVE_UI),
+        server_code=DUEL_SERVER_CODE,
+        game_schemas=TEST_GAME_SCHEMAS,
+        import_package={"declarative_ui": TEST_DECLARATIVE_UI},
     )
     match = platform.create_match(
-        caller_id=ann, game_id=game.id, num_computer_opponents=0, turn_seconds=60
+        caller_id=ann, game_id=game.id, turn_seconds=60
     )
     platform.join_match(caller_id=bob, match_id=match.id)
-    platform.start_match(
-        caller_id=ann,
-        match_id=match.id,
-        first_turn_player_indices=frozenset({0}),
-        initial_state=None,
-    )
+    platform.start_match(caller_id=ann, match_id=match.id)
     clock.advance(61)
-    # This read applies the timeout: Ann's seat is taken over.
     after = platform.get_match(match.id, caller_id=ann)
-    assert kinds(after) == ["computer", "human"]
-    # The takeover scheduled the computer's move (synchronously here,
-    # since the delay is 0); the next read shows it has already moved
-    # (a pass, in the debug game) and it is Bob's turn.
-    after = platform.get_match(match.id, caller_id=ann)
-    assert len(after.moves) == 1
-    assert after.turn_of_player_indices == frozenset({1})
-    assert after.state["passes"] == 1
+    assert kinds(after) == ["human", "human"]
+    assert after.status == "over" and after.end_reason == "timed_out"
+    assert after.turn_of_player_indices is None
+    assert len(after.moves) == 0
+    assert after.state == {"n": 0}
 
 
 def test_every_human_with_the_turn_times_out() -> None:
@@ -292,7 +340,7 @@ def test_every_human_with_the_turn_times_out() -> None:
     match_id = world.match(joiners=[world.bob, world.cy], first=[0, 1])
     world.clock.advance(61)
     match = world.get(match_id)
-    assert kinds(match) == ["computer", "computer", "human"]
+    assert kinds(match) == ["human", "human", "human"]
     assert sorted(t.user_id for t in match.timeouts) == sorted([world.ann, world.bob])
 
 
@@ -307,15 +355,87 @@ def test_the_match_ends_when_leaving_is_not_allowed() -> None:
 
 def test_the_match_ends_in_a_paid_match() -> None:
     world = World()
+    for uid in (world.ann, world.bob, world.cy):
+        user = world.platform._store.get_user(uid)
+        world.platform._store.put_user(replace(user, token_balance=10))
     match = world.platform.create_match(
-        caller_id=world.ann, game_id=world.game, num_computer_opponents=0, bet_per_player=1, turn_seconds=60
+        caller_id=world.ann, game_id=world.game, bet_per_player=1, turn_seconds=60
     )
     world.platform.join_match(caller_id=world.bob, match_id=match.id)
-    world.platform.start_match(
-        caller_id=world.ann, match_id=match.id, first_turn_player_indices=frozenset({0}), initial_state=None
-    )
+    world.platform.start_match(caller_id=world.ann, match_id=match.id)
     world.clock.advance(61)
     assert world.get(match.id).end_reason == "timed_out"
+
+
+def _balances(world: World) -> dict[str, int]:
+    return {
+        user: world.platform._store.get_user(user).token_balance
+        for user in (world.ann, world.bob, world.cy)
+    }
+
+
+@pytest.mark.parametrize("stake", [1, 2])
+def test_a_timeout_pays_the_pot_to_the_players_without_the_turn(stake: int) -> None:
+    world = World()
+    for uid in (world.ann, world.bob, world.cy):
+        user = world.platform._store.get_user(uid)
+        world.platform._store.put_user(replace(user, token_balance=10))
+    match = world.platform.create_match(
+        caller_id=world.ann, game_id=world.game, bet_per_player=stake, turn_seconds=60
+    )
+    world.platform.join_match(caller_id=world.bob, match_id=match.id)
+    world.platform.join_match(caller_id=world.cy, match_id=match.id)
+    world.platform.start_match(caller_id=world.ann, match_id=match.id)
+    before = _balances(world)
+    # Ann (seat 0) holds the first turn and lets it run out.
+    world.clock.advance(61)
+    match = world.get(match.id)
+    assert match.end_reason == "timed_out"
+    # Bob and Cy have the same result even when the first seat gets a remainder token.
+    share, remainder = divmod(3 * stake, 2)
+    assert match.token_payouts == {1: share + remainder, 2: share}
+    after = _balances(world)
+    assert after[world.ann] == before[world.ann]
+    assert after[world.bob] == before[world.bob] + share + remainder
+    assert after[world.cy] == before[world.cy] + share
+    assert [world.platform.get_user(uid).game_ratings[world.game]
+            for uid in (world.ann, world.bob, world.cy)] == [1484, 1508, 1508]
+
+
+def test_a_timeout_refunds_evenly_when_everyone_held_the_turn() -> None:
+    from dataclasses import replace as _replace
+
+    world = World()
+    for uid in (world.ann, world.bob, world.cy):
+        user = world.platform._store.get_user(uid)
+        world.platform._store.put_user(replace(user, token_balance=10))
+    match = world.platform.create_match(
+        caller_id=world.ann, game_id=world.game, bet_per_player=2, turn_seconds=60
+    )
+    world.platform.join_match(caller_id=world.bob, match_id=match.id)
+    world.platform.start_match(caller_id=world.ann, match_id=match.id)
+    # Both seats hold the turn (a simultaneous turn): nobody was waiting,
+    # so the pot is refunded evenly.
+    stored = world.platform._store.get_match(match.id)
+    world.platform._store.put_match(
+        _replace(
+            stored,
+            turn_of_player_indices=frozenset({0, 1}),
+            initial_turn_player_indices=frozenset({0, 1}),
+        )
+    )
+    before = _balances(world)
+    world.clock.advance(61)
+    match = world.get(match.id)
+    assert match.end_reason == "timed_out"
+    assert sorted(t.user_id for t in match.timeouts) == sorted([world.ann, world.bob])
+    assert match.token_payouts == {0: 2, 1: 2}
+    after = _balances(world)
+    assert after[world.ann] == before[world.ann] + 2
+    assert after[world.bob] == before[world.bob] + 2
+
+
+
 
 
 def test_the_match_ends_when_no_humans_are_left() -> None:
@@ -328,10 +448,10 @@ def test_the_match_ends_when_no_humans_are_left() -> None:
 
 def test_computer_seats_never_time_out() -> None:
     world = World()
-    match_id = world.match(joiners=[world.bob], computers=1, first=[2])
+    match_id = world.match(computers=1, first=[1])
     world.clock.advance(3600)
     match = world.get(match_id)
-    assert match.status == "ongoing" and kinds(match) == ["human", "human", "computer"]
+    assert match.status == "ongoing" and kinds(match) == ["human", "computer"]
     assert match.turn_deadline is None
 
 
@@ -356,7 +476,7 @@ def test_two_simultaneous_checks_time_out_only_once() -> None:
     assert len(match.timeouts) == 1
     assert {len(r.timeouts) for r in results} == {1}
     assert [m.body for m in world.notifier.messages].count(
-        "Time ran out in Duel: a computer took over your seat"
+        "The match in Duel is over"
     ) == 1
 
 
@@ -365,37 +485,30 @@ def test_listing_applies_the_timeout_too() -> None:
     match_id = world.match(joiners=[world.bob])
     world.clock.advance(61)
     listed = world.platform.list_matches(caller_id=world.bob, status=None, game_id=None)
-    assert kinds(next(m for m in listed if m.id == match_id)) == ["computer", "human"]
+    assert kinds(next(m for m in listed if m.id == match_id)) == ["human", "human"]
 
 
 def test_the_timed_out_player_can_still_watch() -> None:
     world = World()
-    match_id = world.match(joiners=[world.bob, world.cy])
+    mid = world.match(joiners=[world.bob], first=[1])
     world.clock.advance(61)
-    world.get(match_id)
-    # Ann owns this match; Bob is a plain player who times out next.
-    world.move(match_id, world.cy, [1])  # Cy plays the computer's move; Bob's turn
-    world.clock.advance(61)
-    match = world.platform.get_match(match_id, caller_id=world.bob)
-    assert match.seat_of(world.bob) is None and match.involves(world.bob)
-    assert match_id in [m.id for m in world.platform.list_matches(caller_id=world.bob, status=None, game_id=None)]
+    match = world.platform.get_match(mid, caller_id=world.bob)
+    assert match.status == "over" and match.involves(world.bob)
+    assert mid in [m.id for m in world.platform.list_matches(caller_id=world.bob, status=None, game_id=None)]
 
 
-def test_joining_a_seat_that_has_the_turn_restarts_its_clock() -> None:
+def test_ended_timeout_cannot_be_joined() -> None:
     world = World()
-    match_id = world.match(joiners=[world.bob], computers=1, first=[0])
+    mid = world.match(joiners=[world.bob])
     world.clock.advance(61)
-    world.get(match_id)  # Ann timed out; a computer holds seat 0 and the turn
-    world.clock.advance(30)
-    world.platform.join_match(caller_id=world.cy, match_id=match_id)
-    match = world.get(match_id)
-    assert match.seat_of(world.cy).player_index == 0
-    assert match.turn_deadline == world.clock.now + dt.timedelta(seconds=60)
+    assert world.get(mid).status == "over"
+    with pytest.raises(ConflictError, match="the match is over"):
+        world.platform.join_match(caller_id=world.cy, match_id=mid)
 
 
 def test_joining_a_seat_without_the_turn_leaves_the_clock_alone() -> None:
     world = World(counts=(2, 3))
-    match_id = world.match(joiners=[world.bob], computers=1, first=[0])
+    match_id = world.match(joiners=[world.bob], first=[0])
     started = world.get(match_id).turn_deadline
     world.clock.advance(30)
     world.platform.join_match(caller_id=world.cy, match_id=match_id)
@@ -404,23 +517,21 @@ def test_joining_a_seat_without_the_turn_leaves_the_clock_alone() -> None:
     assert match.turn_deadline == started
 
 
-# Rematches and quick matches
+# Rematches
 
 
-def test_rematches_keep_the_setting_and_quick_matches_stay_regular() -> None:
+def test_rematches_keep_the_clock_setting() -> None:
     world = World(leave=False)
     match_id = world.match(turn_seconds=180, joiners=[world.bob])
     world.move(match_id, world.ann, None)
     rematch = world.platform.request_rematch(caller_id=world.bob, match_id=match_id)
     assert rematch.turn_seconds == 180
-    quick = world.platform.quick_match(caller_id=world.cy, game_id=world.game)
-    assert quick.turn_seconds is None
 
 
 # Notifications
 
 
-def test_the_timed_out_player_is_notified_about_the_takeover() -> None:
+def test_timeout_sends_only_the_ordinary_match_over_event() -> None:
     world = World()
     for user in (world.ann, world.bob, world.cy):
         world.subscribe(user)
@@ -429,7 +540,10 @@ def test_the_timed_out_player_is_notified_about_the_takeover() -> None:
     world.clock.advance(61)
     world.get(match_id)
     sent = [(m.subscription.user_id, m.body) for m in world.notifier.messages]
-    assert sent == [(world.ann, "Time ran out in Duel: a computer took over your seat")]
+    assert sorted(sent) == sorted((u, "The match in Duel is over") for u in (world.ann, world.bob, world.cy))
+    assert all(m.tag == f"match-{match_id}-over" for m in world.notifier.messages)
+    assert all(item.event == "match_over" for user in (world.ann, world.bob, world.cy)
+               for item in world.platform.get_user(user).notifications[:1])
 
 
 def test_everyone_is_notified_when_the_match_ends_on_time() -> None:
@@ -441,23 +555,24 @@ def test_everyone_is_notified_when_the_match_ends_on_time() -> None:
     world.clock.advance(61)
     world.get(match_id)
     sent = sorted((m.subscription.user_id, m.body) for m in world.notifier.messages)
-    assert sent == sorted([(world.ann, "Duel ended: time ran out"), (world.bob, "Duel ended: time ran out")])
+    assert sent == sorted([(world.ann, "The match in Duel is over"), (world.bob, "The match in Duel is over")])
 
 
-def test_the_end_also_reaches_players_who_timed_out_earlier() -> None:
+def test_repeated_timeout_reads_do_not_notify_twice() -> None:
     world = World()
     for user in (world.ann, world.bob):
         world.subscribe(user)
-    match_id = world.match(joiners=[world.bob])
-    world.clock.advance(61)
-    world.get(match_id)  # Ann times out; a computer takes her seat; she watches
-    world.move(match_id, world.bob, [1])  # Bob plays the computer's move; Bob's turn
+    mid = world.match(joiners=[world.bob])
     world.notifier.messages.clear()
     world.clock.advance(61)
-    match = world.get(match_id)  # Bob times out too; no human is left
-    assert (match.status, match.end_reason) == ("over", "timed_out")
-    sent = sorted((m.subscription.user_id, m.body) for m in world.notifier.messages)
-    assert sent == sorted([(world.ann, "Duel ended: time ran out"), (world.bob, "Duel ended: time ran out")])
+    world.get(mid)
+    count = len(world.notifier.messages)
+    assert count == 2
+    world.clock.advance(61)
+    assert world.get(mid).status == "over"
+    assert len(world.notifier.messages) == count
+    assert world.platform.get_user(world.ann).game_ratings[world.game] == 1484
+    assert world.platform.get_user(world.bob).game_ratings[world.game] == 1516
 
 
 # The API
@@ -475,13 +590,13 @@ def test_the_api_returns_the_clock_and_the_servers_time() -> None:
     world.clock.advance(41)
     body = client.get(f"/matches/{match_id}").json()
     assert body["timeouts"] == [{"player_index": 0, "user_id": world.ann, "at": "2026-01-01T00:01:00Z"}]
-    assert body["players"][0]["kind"] == "computer"
+    assert body["players"][0]["kind"] == "human"
 
 
 # The data file
 
 
-def test_old_data_files_load_and_the_new_fields_survive_a_restart(tmp_path) -> None:
+def test_the_new_fields_survive_a_restart(tmp_path) -> None:
     path = tmp_path / "data.json"
     store = JsonFileStore(path, min_write_interval_seconds=0)
     world = World(store=store)
@@ -496,14 +611,3 @@ def test_old_data_files_load_and_the_new_fields_survive_a_restart(tmp_path) -> N
         before.turn_started_at,
         before.timeouts,
     )
-    # A version 9 file (before speed matches) still loads, as regular matches.
-    import json
-
-    file = json.loads(path.read_text())
-    file["format_version"] = 9
-    for match_json in file["data"]["matches"]:
-        for key in ("turn_seconds", "turn_started_at", "timeouts"):
-            match_json.pop(key, None)
-    path.write_text(json.dumps(file))
-    old = read_snapshot(path)
-    assert all(m.turn_seconds is None and m.timeouts == () for m in old.matches)

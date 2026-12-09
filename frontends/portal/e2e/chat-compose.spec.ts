@@ -1,0 +1,78 @@
+import {expect,test} from '@playwright/test';
+import {createUser,loginAs,uniqueName} from './helpers';
+
+test('chat creation requires another player and sends each recipient once',async({page,request})=>{
+  const account=await createUser(request,uniqueName('Chat player'));
+  await loginAs(page,account);
+  await page.route('**/messenger/inbox*',route=>route.fulfill({json:{items:[],older:null}}));
+  await page.route('**/messenger/people',route=>route.fulfill({json:[]}));
+  await page.route('**/messenger/rooms',route=>route.fulfill({json:{
+    id:'test-room',title:'',members:{[account.id]:'Chat player','other-player':'Other player'},
+  }}));
+  await page.goto('/portal#chats');
+  await page.getByRole('button',{name:'New chat',exact:true}).click();
+  const ids=page.getByLabel('User codes',{exact:true});
+  const open=page.getByRole('button',{name:'Open conversation',exact:true});
+  for(const value of [', ,',account.user_code,`${account.user_code}, ${account.user_code}`]){
+    await ids.fill(value);
+    await expect(open).toBeDisabled();
+  }
+  await ids.fill(`${account.user_code}, alpha, alpha`);
+  await expect(open).toBeEnabled();
+  const [submitted]=await Promise.all([
+    page.waitForRequest(request=>new URL(request.url()).pathname==='/messenger/rooms'&&request.method()==='POST'),
+    open.click(),
+  ]);
+  expect(submitted.postDataJSON().member_codes).toEqual(['alpha']);
+});
+
+test('Google contacts are saved on click and matched contacts are shown',async({page,request})=>{
+  const account=await createUser(request,uniqueName('Contact importer'));
+  await loginAs(page,account);
+  await page.route('**/auth/config',route=>route.fulfill({json:{google_client_id:'fixture-client'}}));
+  await page.addInitScript(()=>{
+    (window as any).google={accounts:{oauth2:{
+      initTokenClient:({callback,scope}:any)=>({requestAccessToken:()=>{
+        if(scope!=='https://www.googleapis.com/auth/contacts.readonly')throw Error('Unexpected permission');
+        callback({access_token:'fixture-token'});
+      }}),
+      hasGrantedAllScopes:()=>true,
+    }}};
+  });
+  let reads=0, matches=0;
+  await page.route('https://people.googleapis.com/**',route=>{
+    reads++;
+    return route.fulfill({json:{connections:[{names:[{displayName:'Private contact name'}],emailAddresses:[{value:'Friend@Example.org'}]}]}});
+  });
+  await page.route('**/messenger/contacts',route=>{
+    matches++;
+    expect(route.request().method()).toBe('PUT');
+    expect(route.request().postDataJSON()).toEqual({contacts:[{name:'Private contact name',identifiers:['friend@example.org']}]});
+    return route.fulfill({json:{saved:true}});
+  });
+  await page.route('**/messenger/contacts/refresh',route=>{
+    return route.fulfill({json:{next:null,contacts:matches?[{name:'Private contact name',identifiers:['friend@example.org']}]:[],
+      matches:matches?[{id:'friend',name:'BuildPlay friend',identifier:'friend@example.org'}]:[]}});
+  });
+  await page.goto('/portal#chats');
+  const button=page.getByRole('button',{name:'Import Google contacts',exact:true});
+  await expect(button).toBeEnabled();
+  expect([reads,matches]).toEqual([0,0]);
+  await button.click();
+  await expect(page.getByText('BuildPlay friend',{exact:true})).toBeVisible();
+  await expect(page.getByText('1 on BuildPlay · 0 to invite')).toBeVisible();
+  expect([reads,matches]).toEqual([1,1]);
+});
+
+test('a shared user link adds a friend and opens their conversation', async ({page,request})=>{
+  const owner=await createUser(request,uniqueName('Link recipient'));
+  const friend=await createUser(request,uniqueName('Link sender'));
+  await loginAs(page,owner);
+  await page.route('**/messenger/rooms',route=>route.fulfill({json:{
+    id:'test-room',title:'',members:{[owner.id]:owner.display_name,[friend.id]:friend.display_name},
+  }}));
+  await page.goto('/user/'+friend.user_code);
+  await expect(page.getByText(friend.display_name,{exact:true}).first()).toBeVisible();
+  const people=await request.get('/messenger/people',{headers:{'X-User-Id':owner.id,'X-User-Password':owner.password}});
+  expect(await people.json()).toEqual(expect.arrayContaining([expect.objectContaining({id:friend.id,is_friend:true})]));
+});

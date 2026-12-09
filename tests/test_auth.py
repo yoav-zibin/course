@@ -1,6 +1,8 @@
 """Tests for third-party login, login codes, and account merging."""
+from game_platform.tests.helpers import TEST_DECLARATIVE_UI
 
 import datetime as dt
+from dataclasses import replace
 
 import pytest
 
@@ -22,7 +24,7 @@ from game_platform.service import (
     NotFoundError,
 )
 from game_platform.store import InMemoryStore
-from game_platform.tests.helpers import Api, error
+from game_platform.tests.helpers import Api, ECHO_SERVER_CODE, TEST_GAME_SCHEMAS, error
 
 
 class Clock:
@@ -51,7 +53,12 @@ def _google_api(
     monkeypatch.setattr(
         api_module,
         "verify_google_id_token",
-        lambda token, client_id: (subject, name, "gina@example.com", "https://pic/gina"),
+        lambda token, client_id: (
+            subject,
+            name,
+            "gina@example.com",
+            "https://pic/gina",
+        ),
     )
     return api
 
@@ -102,15 +109,16 @@ def test_auth_config_is_all_disabled_by_default() -> None:
 # Google login
 
 
-def test_google_login_creates_a_user_on_first_use(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_google_login_creates_a_user_on_first_use(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     api = _google_api(monkeypatch)
     first = api.ok("POST", "/auth/google", json={"id_token": "token"})
     assert first["display_name"] == "Gina"
     assert first["password"]
     assert first["merged_from_user_id"] is None
     assert [
-        (account["kind"], account["identifier"])
-        for account in first["linked_accounts"]
+        (account["kind"], account["identifier"]) for account in first["linked_accounts"]
     ] == [("google", "sub-1")]
     # The same Google account logs back into the same user.
     second = api.ok("POST", "/auth/google", json={"id_token": "token"})
@@ -122,10 +130,10 @@ def test_google_login_saves_profile_details(monkeypatch: pytest.MonkeyPatch) -> 
     response = api.ok("POST", "/auth/google", json={"id_token": "token"})
     assert response["display_name"] == "Gina"
     assert response["email"] == "gina@example.com"
-    assert response["picture_url"] == "https://pic/gina"
+    assert response["picture_url"].startswith("/static/avatars/users/")
     # The public user profile exposes the picture but not the email.
     profile = api.ok("GET", f"/users/{response['user_id']}")
-    assert profile["picture_url"] == "https://pic/gina"
+    assert profile["picture_url"] == response["picture_url"]
     assert "email" not in profile
 
 
@@ -137,11 +145,16 @@ def test_google_login_refreshes_changed_profile_details(
     monkeypatch.setattr(
         api_module,
         "verify_google_id_token",
-        lambda token, client_id: ("sub-1", "Gina", "gina@example.com", "https://pic/new"),
+        lambda token, client_id: (
+            "sub-1",
+            "Gina",
+            "gina@example.com",
+            "https://pic/new",
+        ),
     )
     second = api.ok("POST", "/auth/google", json={"id_token": "token"})
     assert second["user_id"] == first["user_id"]
-    assert second["picture_url"] == "https://pic/new"
+    assert second["picture_url"] == first["picture_url"]
 
 
 def test_google_login_needs_configuration() -> None:
@@ -166,14 +179,14 @@ def test_google_login_rejects_bad_tokens(monkeypatch: pytest.MonkeyPatch) -> Non
     )
 
 
-
-
 # Phone and email codes
 
 
 def test_phone_login_sends_and_verifies_a_code() -> None:
     api, sender = _sms_api()
-    started = api.ok("POST", "/auth/phone/start", json={"phone_number": "+1 (555) 123-4567"})
+    started = api.ok(
+        "POST", "/auth/phone/start", json={"phone_number": "+1 (555) 123-4567"}
+    )
     assert started["expires_in_seconds"] == 600
     assert len(sender.sent) == 1
     destination, code = sender.sent[0]
@@ -208,11 +221,14 @@ def test_email_login_normalizes_the_address() -> None:
         auth_config=AuthConfig(email=EmailAuthConfig(provider="smtp")),
         email_sender=sender,
     )
-    started = api.ok("POST", "/auth/email/start", json={"email": "  Player@Example.COM "})
+    started = api.ok(
+        "POST", "/auth/email/start", json={"email": "  Player@Example.COM "}
+    )
     destination, code = sender.sent[0]
     assert destination == "player@example.com"
     response = api.ok(
-        "POST", "/auth/email/verify",
+        "POST",
+        "/auth/email/verify",
         json={"verification_id": started["verification_id"], "code": code},
     )
     # Without a display name, the address's local part is used.
@@ -221,7 +237,9 @@ def test_email_login_normalizes_the_address() -> None:
 
 def test_phone_login_needs_configuration() -> None:
     assert error(
-        Api().request("POST", "/auth/phone/start", json={"phone_number": "+15551234567"})
+        Api().request(
+            "POST", "/auth/phone/start", json={"phone_number": "+15551234567"}
+        )
     ) == (501, "phone login is not configured")
 
 
@@ -233,13 +251,17 @@ def test_email_login_needs_configuration() -> None:
 
 def test_bad_phone_numbers_and_emails_are_rejected() -> None:
     api, _ = _sms_api()
-    assert error(
-        api.request("POST", "/auth/phone/start", json={"phone_number": "555-1234"})
-    )[0] == 400
+    assert (
+        error(
+            api.request("POST", "/auth/phone/start", json={"phone_number": "555-1234"})
+        )[0]
+        == 400
+    )
     email_api = Api(auth_config=AuthConfig(email=EmailAuthConfig(provider="smtp")))
-    assert error(email_api.request("POST", "/auth/email/start", json={"email": "nope"}))[
-        0
-    ] == 400
+    assert (
+        error(email_api.request("POST", "/auth/email/start", json={"email": "nope"}))[0]
+        == 400
+    )
 
 
 def test_wrong_codes_are_rejected_then_locked_out() -> None:
@@ -306,7 +328,8 @@ def test_unknown_verification_ids_are_rejected() -> None:
     api, _ = _sms_api()
     assert error(
         api.request(
-            "POST", "/auth/phone/verify",
+            "POST",
+            "/auth/phone/verify",
             json={"verification_id": "nope", "code": "123456"},
         )
     ) == (404, "verification not found or expired")
@@ -315,10 +338,14 @@ def test_unknown_verification_ids_are_rejected() -> None:
 # Linking and merging
 
 
-def test_linking_a_login_to_the_current_account(monkeypatch: pytest.MonkeyPatch) -> None:
+def test_linking_a_login_to_the_current_account(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     api = _google_api(monkeypatch)
     bob = api.new_user("bob")
+    assert api.ok("GET", "/auth/me", as_user=bob)["verified_login_bonus_granted"] is False
     response = api.ok("POST", "/auth/google", json={"id_token": "token"}, as_user=bob)
+    assert response["verified_login_bonus_granted"] is True
     assert response["user_id"] == bob
     assert response["merged_from_user_id"] is None
     assert ("google", "sub-1") in [
@@ -327,10 +354,22 @@ def test_linking_a_login_to_the_current_account(monkeypatch: pytest.MonkeyPatch)
     ]
     # /auth/me shows the same linked logins.
     me = api.ok("GET", "/auth/me", as_user=bob)
+    assert me["verified_login_bonus_granted"] is True
     assert me["user_id"] == bob
     assert ("google", "sub-1") in [
         (account["kind"], account["identifier"]) for account in me["linked_accounts"]
     ]
+
+
+def test_auth_me_remembers_bonus_after_tokens_are_spent(monkeypatch: pytest.MonkeyPatch) -> None:
+    from dataclasses import replace
+
+    api = _google_api(monkeypatch)
+    user_id = _track(api, api.ok("POST", "/auth/google", json={"id_token": "token"}))
+    store = api.platform._store
+    store.put_user(replace(store.get_user(user_id), token_balance=0))
+    assert api.ok("GET", "/auth/me", as_user=user_id)["verified_login_bonus_granted"] is True
+    assert "verified_login_bonus_granted" not in api.ok("GET", f"/users/{user_id}")
 
 
 def test_linking_a_login_owned_by_someone_else_merges_the_accounts(
@@ -348,7 +387,7 @@ def test_linking_a_login_owned_by_someone_else_merges_the_accounts(
     # Bob's account was not deleted: every use of it resolves to the survivor.
     assert api.ok("GET", f"/users/{bob}")["id"] == google_id
     assert api.ok("GET", "/auth/me", as_user=bob)["user_id"] == google_id
-    assert api.ok("GET", f"/games/{game_id}")["owner_user_id"] == google_id
+    assert "owner_user_id" not in api.ok("GET", f"/games/{game_id}")
     assert api.ok("GET", f"/matches/{match_id}")["owner_user_id"] == google_id
     assert ("google", "sub-1") in [
         (account["kind"], account["identifier"])
@@ -370,14 +409,14 @@ def test_merge_moves_everything_and_marks_the_source_replaced(
     bob_game_id = api.new_game(owner=bob)
     # Bob is a guest, so he is the one merged away (into Ann), whatever the URL.
     merged = api.ok(
-        "POST", f"/users/{bob}/merge", json={"into_user_id": ann}, as_user=bob
+        "POST", f"/users/{bob}/merge", json={"into_user_id": ann, "into_password": api.passwords_by_user_id[ann]}, as_user=bob
     )
     assert merged["id"] == ann
     # Bob's account was not deleted: it resolves to Ann and his stuff moved over.
     assert api.ok("GET", f"/users/{bob}")["id"] == ann
     assert api.ok("GET", "/auth/me", as_user=bob)["user_id"] == ann
-    assert api.ok("GET", f"/games/{game_id}")["owner_user_id"] == ann
-    assert api.ok("GET", f"/games/{bob_game_id}")["owner_user_id"] == ann
+    assert "owner_user_id" not in api.ok("GET", f"/games/{game_id}")
+    assert "owner_user_id" not in api.ok("GET", f"/games/{bob_game_id}")
     match = api.ok("GET", f"/matches/{match_id}")
     assert match["owner_user_id"] == ann
     assert match["players"][0]["user_id"] == ann
@@ -395,31 +434,60 @@ def test_merge_requires_authenticating_as_the_source(
     bob = api.new_user("bob")
     # Bob can't absorb Ann's account.
     assert error(
-        api.request("POST", f"/users/{ann}/merge", json={"into_user_id": bob}, as_user=bob)
+        api.request(
+            "POST", f"/users/{ann}/merge", json={"into_user_id": bob, "into_password": api.passwords_by_user_id[bob]}, as_user=bob
+        )
     ) == (403, "only the merged-away user can request the merge")
     # Nobody can merge a user into itself.
     assert error(
         api.request(
-            "POST", f"/users/{ann}/merge", json={"into_user_id": ann}, as_user=ann
+            "POST", f"/users/{ann}/merge", json={"into_user_id": ann, "into_password": api.passwords_by_user_id[ann]}, as_user=ann
         )
     ) == (400, "cannot merge a user into itself")
     # The target has to exist.
     assert error(
         api.request(
-            "POST", f"/users/{ann}/merge", json={"into_user_id": "nobody"}, as_user=ann
+            "POST", f"/users/{ann}/merge", json={"into_user_id": "nobody", "into_password": "x"}, as_user=ann
         )
     ) == (404, "user not found")
     # Anonymous callers can't merge at all.
-    assert error(
-        api.request("POST", f"/users/{ann}/merge", json={"into_user_id": bob})
-    )[0] == 401
+    assert (
+        error(api.request("POST", f"/users/{ann}/merge", json={"into_user_id": bob, "into_password": api.passwords_by_user_id[bob]}))[0]
+        == 401
+    )
     # The rank rule decides who is merged away: Ann's Google login outranks guest
     # Bob, so Ann asking to merge herself into Bob is refused — Bob is the
     # replaced party, not her.
     api.ok("POST", "/auth/google", json={"id_token": "token"}, as_user=ann)
     assert error(
-        api.request("POST", f"/users/{ann}/merge", json={"into_user_id": bob}, as_user=ann)
+        api.request(
+            "POST", f"/users/{ann}/merge", json={"into_user_id": bob, "into_password": api.passwords_by_user_id[bob]}, as_user=ann
+        )
     ) == (403, "only the merged-away user can request the merge")
+
+
+def test_merge_into_someone_elses_account_needs_their_password() -> None:
+    # Regression: a fresh guest used to merge itself into any public user id and
+    # then act as that user (and read its password from /auth/me).
+    api = Api()
+    victim = api.new_user("victim")
+    attacker = api.new_user("attacker")
+    for body in (
+        {"into_user_id": victim, "into_password": api.passwords_by_user_id[attacker]},
+        {"into_user_id": victim, "into_password": "guess"},
+    ):
+        assert error(
+            api.request("POST", f"/users/{attacker}/merge", json=body, as_user=attacker)
+        ) == (403, "into_password is not the target account's password")
+    # Leaving the password out is a validation error.
+    assert api.request(
+        "POST", f"/users/{attacker}/merge", json={"into_user_id": victim}, as_user=attacker
+    ).status_code == 422
+    # Nothing was merged: the attacker is still only themselves.
+    me = api.ok("GET", "/auth/me", as_user=attacker)
+    assert me["user_id"] == attacker
+    assert me["password"] != api.passwords_by_user_id[victim]
+    assert api.ok("GET", f"/users/{attacker}")["replaced_by_user_id"] is None
 
 
 def test_merge_rewrites_match_seats_and_hidden_flags() -> None:
@@ -433,7 +501,7 @@ def test_merge_rewrites_match_seats_and_hidden_flags() -> None:
     turn = api.match_summary(match_id)["turn"]
     api.move(match_id, as_user=carol if 0 in turn else ann, next_turn=None)
     api.ok("DELETE", f"/matches/{match_id}", as_user=ann)
-    api.ok("POST", f"/users/{ann}/merge", json={"into_user_id": bob}, as_user=ann)
+    api.ok("POST", f"/users/{ann}/merge", json={"into_user_id": bob, "into_password": api.passwords_by_user_id[bob]}, as_user=ann)
     match = api.ok("GET", f"/matches/{match_id}")
     assert match["players"][1]["user_id"] == bob
     # Bob's own list hides it now; Ann's old credentials keep working as Bob.
@@ -452,11 +520,13 @@ def test_merge_does_not_duplicate_an_already_linked_login(
     api.ok("POST", "/auth/google", json={"id_token": "token"}, as_user=ann)
     # Bob links a *different* Google account first.
     monkeypatch.setattr(
-        api_module, "verify_google_id_token", lambda token, cid: ("sub-2", "Bea", "bea@example.com", "")
+        api_module,
+        "verify_google_id_token",
+        lambda token, cid: ("sub-2", "Bea", "bea@example.com", ""),
     )
     api.ok("POST", "/auth/google", json={"id_token": "token"}, as_user=bob)
     # Merge Ann into Bob: Bob keeps both logins, no duplicates; Ann is replaced.
-    api.ok("POST", f"/users/{ann}/merge", json={"into_user_id": bob}, as_user=ann)
+    api.ok("POST", f"/users/{ann}/merge", json={"into_user_id": bob, "into_password": api.passwords_by_user_id[bob]}, as_user=ann)
     kinds = [
         (account["kind"], account["identifier"])
         for account in api.ok("GET", "/auth/me", as_user=bob)["linked_accounts"]
@@ -466,15 +536,15 @@ def test_merge_does_not_duplicate_an_already_linked_login(
 
 
 def test_merge_works_through_the_file_backed_store(tmp_path: Path) -> None:
-    """The live server persists with JsonFileStore, which must implement every store
-    method the merge uses (regression test: it once missed two)."""
+    """The file-backed store must implement every store method the merge uses
+    (regression test: it once missed two)."""
     store = JsonFileStore(tmp_path / "data.json")
     try:
         platform = GamePlatform(store=store, clock=Clock())
         ann = platform.create_user(display_name="ann")
         bob = platform.create_user(display_name="bob")
         game = platform.create_game(
-            caller_id=ann.id,
+
             name="g",
             description="",
             rules=GameRules(
@@ -483,20 +553,28 @@ def test_merge_works_through_the_file_backed_store(tmp_path: Path) -> None:
                 allows_join_mid_match=False,
             ),
             code="<div/>",
+            server_code=ECHO_SERVER_CODE,
+            game_schemas=TEST_GAME_SCHEMAS,
+            import_package={"declarative_ui": TEST_DECLARATIVE_UI},
         )
+        store.put_user(replace(ann, game_ratings={game.id: 1600, "source-only": 1450}))
+        store.put_user(replace(bob, game_ratings={game.id: 1400, "target-only": 1480}))
         merged = platform.merge_users(
-            caller_id=ann.id, from_user_id=ann.id, into_user_id=bob.id
+            caller_id=ann.id, from_user_id=ann.id, into_user_id=bob.id,
+        into_password=bob.password
         )
         assert merged.id == bob.id
-        assert store.get_game(game.id).owner_user_id == bob.id  # type: ignore[union-attr]
+        assert store.get_game(game.id) == game  # Platform games do not move on account merges.
         raw_ann = store.get_user(ann.id)
         assert raw_ann is not None
         assert raw_ann.replaced_by_user_id == bob.id
         assert raw_ann.replaced_user_ids == ()
         assert raw_ann.linked_accounts == ()
+        assert raw_ann.game_ratings == {}
         raw_bob = store.get_user(bob.id)
         assert raw_bob is not None
         assert raw_bob.replaced_user_ids == (ann.id,)
+        assert raw_bob.game_ratings == {game.id: 1600, "source-only": 1450, "target-only": 1480}
     finally:
         store.close()
 
@@ -508,11 +586,41 @@ def test_authenticate_as_replaced_user_returns_the_survivor() -> None:
     api = Api()
     ann = api.new_user("ann")
     bob = api.new_user("bob")
-    api.ok("POST", f"/users/{ann}/merge", json={"into_user_id": bob}, as_user=ann)
+    api.ok("POST", f"/users/{ann}/merge", json={"into_user_id": bob, "into_password": api.passwords_by_user_id[bob]}, as_user=ann)
     # Ann's old credentials still work, acting as Bob everywhere.
     me = api.ok("GET", "/auth/me", as_user=ann)
     assert me["user_id"] == bob
     assert api.ok("GET", f"/users/{ann}")["id"] == bob
+
+
+def test_merge_preserves_server_game_player_identity_and_private_view() -> None:
+    from game_platform.tests.test_server_matches import _create_game, _start, _move
+
+    api = Api()
+    source, target, opponent = (
+        api.new_user(name) for name in ("source", "target", "opponent")
+    )
+    match = _start(api, source, _create_game(api, source), joiner=opponent)
+    before = api.ok("GET", f"/matches/{match}", as_user=source)["state"]
+    api.ok(
+        "POST", f"/users/{source}/merge", as_user=source, json={"into_user_id": target, "into_password": api.passwords_by_user_id[target]}
+    )
+    assert api.ok("GET", f"/matches/{match}", as_user=target)["state"] == before
+    assert _move(api, match, as_user=target, add=1).status_code == 201
+    assert _move(api, match, as_user=opponent, add=1).status_code == 201
+
+
+def test_merge_waits_for_shared_active_match_without_changing_accounts() -> None:
+    from game_platform.tests.test_server_matches import _create_game, _start
+
+    api = Api()
+    source, target = api.new_user("source"), api.new_user("target")
+    _start(api, source, _create_game(api, source), joiner=target)
+    response = api.request(
+        "POST", f"/users/{source}/merge", as_user=source, json={"into_user_id": target, "into_password": api.passwords_by_user_id[target]}
+    )
+    assert response.status_code == 409
+    assert api.ok("GET", f"/users/{source}")["id"] == source
 
 
 def test_replacement_is_flattened_to_one_hop() -> None:
@@ -521,8 +629,10 @@ def test_replacement_is_flattened_to_one_hop() -> None:
     bob = platform.create_user(display_name="bob")
     cat = platform.create_user(display_name="cat")
     ann_password = ann.password
-    platform.merge_users(caller_id=ann.id, from_user_id=ann.id, into_user_id=bob.id)
-    platform.merge_users(caller_id=bob.id, from_user_id=bob.id, into_user_id=cat.id)
+    platform.merge_users(caller_id=ann.id, from_user_id=ann.id, into_user_id=bob.id,
+        into_password=bob.password)
+    platform.merge_users(caller_id=bob.id, from_user_id=bob.id, into_user_id=cat.id,
+        into_password=cat.password)
     # No chain: Ann points directly at Cat in one hop, and Cat lists both.
     raw_ann = platform._store.get_user(ann.id)
     raw_bob = platform._store.get_user(bob.id)
@@ -537,7 +647,8 @@ def test_replacement_is_flattened_to_one_hop() -> None:
     # must authenticate as that survivor (the replaced party).
     dan = platform.create_user(display_name="dan")
     merged = platform.merge_users(
-        caller_id=cat.id, from_user_id=ann.id, into_user_id=dan.id
+        caller_id=cat.id, from_user_id=ann.id, into_user_id=dan.id,
+        into_password=dan.password
     )
     assert merged.id == dan.id
     assert platform.get_user(ann.id).id == dan.id
@@ -548,9 +659,8 @@ def test_replacement_is_flattened_to_one_hop() -> None:
     assert raw_dan.replaced_user_ids == (cat.id, bob.id, ann.id)
     # Once everything resolves to the same user, merging is a self-merge (400).
     with pytest.raises(InvalidRequestError):
-        platform.merge_users(
-            caller_id=dan.id, from_user_id=ann.id, into_user_id=bob.id
-        )
+        platform.merge_users(caller_id=dan.id, from_user_id=ann.id, into_user_id=bob.id,
+        into_password=bob.password)
 
 
 def test_replaced_user_holds_no_data_but_keeps_working_credentials() -> None:
@@ -558,7 +668,8 @@ def test_replaced_user_holds_no_data_but_keeps_working_credentials() -> None:
     ann = platform.create_user(display_name="ann")
     bob = platform.create_user(display_name="bob")
     ann_password, ann_name = ann.password, ann.display_name
-    platform.merge_users(caller_id=ann.id, from_user_id=ann.id, into_user_id=bob.id)
+    platform.merge_users(caller_id=ann.id, from_user_id=ann.id, into_user_id=bob.id,
+        into_password=bob.password)
     raw = platform._store.get_user(ann.id)
     assert raw is not None
     assert raw.replaced_by_user_id == bob.id
@@ -566,8 +677,8 @@ def test_replaced_user_holds_no_data_but_keeps_working_credentials() -> None:
     assert raw.linked_accounts == ()
     assert raw.password == ann_password
     assert raw.display_name == ann_name
-    assert not any(
-        game.owner_user_id == ann.id
+    assert all(
+        not hasattr(game, "owner_user_id")
         for game in platform._store.list_all_game_versions()
     )
     assert not any(
@@ -585,7 +696,7 @@ def test_guest_merging_with_google_user_always_replaces_the_guest(
     guest = api.new_user("guest")
     # Explicit merge, Google user named first: the rank rule still replaces the guest.
     merged = api.ok(
-        "POST", f"/users/{gina}/merge", json={"into_user_id": guest}, as_user=guest
+        "POST", f"/users/{gina}/merge", json={"into_user_id": guest, "into_password": api.passwords_by_user_id[guest]}, as_user=guest
     )
     assert merged["id"] == gina
     assert api.ok("GET", f"/users/{guest}")["id"] == gina
@@ -621,37 +732,11 @@ def test_equal_rank_merge_keeps_the_requested_direction() -> None:
     ann = platform.create_user(display_name="ann")
     bob = platform.create_user(display_name="bob")
     merged = platform.merge_users(
-        caller_id=ann.id, from_user_id=ann.id, into_user_id=bob.id
+        caller_id=ann.id, from_user_id=ann.id, into_user_id=bob.id,
+        into_password=bob.password
     )
     assert merged.id == bob.id
     assert platform.get_user(ann.id).id == bob.id
-
-
-# Open matches
-
-
-def test_open_matches_lists_joinable_matches_without_login() -> None:
-    api = Api()
-    owner = api.new_user("owner")
-    game_id = api.new_game(owner=owner, allowed_player_counts=(2, 3))
-    waiting = api.new_match(game_id=game_id, owner=owner)
-    response = api.client.get("/matches/open")
-    assert response.status_code == 200
-    assert [match["id"] for match in response.json()] == [waiting]
-
-
-def test_open_matches_excludes_full_matches_but_keeps_joinable_ones() -> None:
-    api = Api()
-    owner = api.new_user("owner")
-    other = api.new_user("other")
-    strict_id = api.new_game(owner=owner, allowed_player_counts=(2,))
-    api.new_match(game_id=strict_id, owner=owner, joiners=[other], start=True)
-    open_id = api.new_game(
-        owner=owner, allowed_player_counts=(2, 3), allows_join_mid_match=True
-    )
-    joinable = api.new_match(game_id=open_id, owner=owner, joiners=[other], start=True)
-    response = api.client.get("/matches/open")
-    assert [match["id"] for match in response.json()] == [joinable]
 
 
 def test_login_with_an_invalid_kind_is_rejected() -> None:

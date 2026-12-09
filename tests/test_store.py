@@ -14,6 +14,10 @@ def _api_with_tokens(tokens: int) -> tuple[Api, str, InMemoryStore]:
     return api, alice, store
 
 
+def _merge_body(into_user_id: str, api: Api) -> dict:
+    return {"into_user_id": into_user_id, "into_password": api.passwords_by_user_id[into_user_id]}
+
+
 def _avatar_id() -> str:
     return next(c.id for c in COSMETICS if c.kind == "avatar")
 
@@ -33,13 +37,12 @@ def test_store_shows_the_callers_balance_and_ownership() -> None:
     assert store == {"token_balance": 7, "owned_cosmetic_ids": [], "equipped_cosmetic_ids": []}
 
 
-def test_purchase_spends_tokens_after_the_daily_grant() -> None:
-    api, alice, _ = _api_with_tokens(15)
-    # The 10-token daily grant counts first: 15 + 10 - 20 leaves 5.
+def test_purchase_spends_tokens_from_the_balance() -> None:
+    api, alice, _ = _api_with_tokens(25)
     store = api.ok("POST", "/users/me/cosmetics/frame-bronze", as_user=alice)
     assert store["token_balance"] == 5
     assert store["owned_cosmetic_ids"] == ["frame-bronze"]
-    assert api.ok("GET", f"/users/{alice}")["token_balance"] == 5
+    assert api.ok("GET", "/users/me/store", as_user=alice)["token_balance"] == 5
 
 
 def test_purchase_needs_enough_tokens_and_leaves_the_balance_alone() -> None:
@@ -125,7 +128,8 @@ def test_a_provider_picture_refresh_does_not_replace_a_worn_avatar() -> None:
     refreshed = _refresh_profile_from_provider(
         current, display_name="alice", email="", picture_url="https://example.com/new.png"
     )
-    assert refreshed.picture_url == "https://example.com/new.png"
+    # The provider's photo may replace the stored picture, but the worn avatar is
+    # what everyone sees.
     worn = next(c for c in COSMETICS if c.id == _avatar_id())
     assert display_picture(refreshed) == worn.picture
 
@@ -134,8 +138,8 @@ def test_merging_moves_both_accounts_tokens_to_the_survivor() -> None:
     api, alice, store = _api_with_tokens(30)
     bob = api.new_user("bob")
     store.put_user(replace(store.get_user(bob), token_balance=12))
-    api.ok("POST", f"/users/{bob}/merge", as_user=bob, json={"into_user_id": alice})
-    assert api.ok("GET", f"/users/{alice}")["token_balance"] == 42
+    api.ok("POST", f"/users/{bob}/merge", as_user=bob, json=_merge_body(alice, api))
+    assert api.ok("GET", "/users/me/store", as_user=alice)["token_balance"] == 42
     assert store.get_user(bob).token_balance == 0
 
 
@@ -148,10 +152,12 @@ def test_merging_refunds_a_cosmetic_both_accounts_bought_and_keeps_worn_ones() -
     api.ok("POST", "/users/me/cosmetics/name-aqua", as_user=bob)
     api.ok("PUT", "/users/me/equipped/name-aqua", as_user=bob)
 
-    api.ok("POST", f"/users/{bob}/merge", as_user=bob, json={"into_user_id": alice})
+    api.ok("POST", f"/users/{bob}/merge", as_user=bob, json=_merge_body(alice, api))
     store_after = api.ok("GET", "/users/me/store", as_user=alice)
-    # Alice: 100 + 10 grant - 50 (silver) = 60. Bob: 100 + 10 - 50 - 30 (aqua) = 30.
-    # The silver both bought is refunded in full, so the survivor holds 60 + 30 + 50.
+    # Alice: 100 - 50 (silver) = 50. Bob: 100 - 50 - 30 (aqua) = 20. The silver both
+    # bought is refunded in full, so the survivor holds 50 + 20 + 50.
     assert store_after["owned_cosmetic_ids"] == ["frame-silver", "name-aqua"]
     assert store_after["equipped_cosmetic_ids"] == ["name-aqua"]
-    assert store_after["token_balance"] == 140
+    assert store_after["token_balance"] == 120
+
+

@@ -1,0 +1,90 @@
+name: BuildPlay TestFlight update
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'frontends/portal/index.ts'
+      - 'frontends/portal/src/**'
+      - 'frontends/portal/assets/**'
+      - 'static/shared/**'
+      - '.github/workflows/portal-testflight-update.yml'
+
+concurrency:
+  group: buildplay-testflight-update
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  publish:
+    name: Publish an iOS bundle to TestFlight testers
+    if: github.ref == 'refs/heads/main' && vars.TESTFLIGHT_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: frontends/portal
+    env:
+      IOS_PORTAL_BUNDLE_ID: ${{ vars.IOS_PORTAL_BUNDLE_ID }}
+      IOS_GOOGLE_CLIENT_ID: ${{ vars.IOS_GOOGLE_CLIENT_ID }}
+      EXPO_PUBLIC_API_URL: https://buildplay.fun
+      EXPO_PUBLIC_EAS_PROJECT_ID: ${{ vars.EXPO_PROJECT_ID }}
+      BUILDPLAY_IOS_PUSH_ENABLED: ${{ vars.IOS_PUSH_ENABLED == 'true' && '1' || '0' }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check for a compatible TestFlight build
+        id: runtime
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -n "$IOS_PORTAL_BUNDLE_ID"
+          test -n "$EXPO_PUBLIC_EAS_PROJECT_ID"
+          runtime=$(python3 scripts/testflight-runtime.py)
+          uploaded=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/artifacts" \
+            -f name="$runtime" --jq '[.artifacts[] | select(.expired == false)] | length')
+          if [ "$uploaded" -eq 0 ]; then
+            message="This runtime needs a successful Portal apps TestFlight upload before it can receive updates."
+            echo "$message" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then
+              echo "::error::$message"
+              exit 1
+            fi
+            exit 0
+          fi
+          printf 'BUILDPLAY_TESTFLIGHT_RUNTIME=%s\n' "$runtime" >> "$GITHUB_ENV"
+          echo "compatible=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        if: steps.runtime.outputs.compatible == 'true'
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontends/portal/package-lock.json
+      - if: steps.runtime.outputs.compatible == 'true'
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+      - name: Publish the compatible iOS update
+        if: steps.runtime.outputs.compatible == 'true'
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: |
+          git fetch --no-tags --depth=1 origin refs/heads/main
+          if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- index.ts src assets ../../static/shared; then
+            echo "A newer app bundle is on main. Skipping this update." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ -z "$EXPO_TOKEN" ]; then
+            echo "::error::Set the EXPO_TOKEN Actions secret to publish to the BuildPlay Expo project."
+            exit 1
+          fi
+          npx --yes eas-cli@27.11.0 update --channel testflight --platform ios \
+            --environment preview --non-interactive --message "BuildPlay TestFlight ${GITHUB_SHA}"
+          {
+            printf 'Published `%s` to the iOS `testflight` channel.\n' "$GITHUB_SHA"
+            printf 'Compatible TestFlight runtime: %s\n' "$BUILDPLAY_TESTFLIGHT_RUNTIME"
+            echo "Launch BuildPlay to download the update, then fully close and reopen it to apply the update."
+          } >> "$GITHUB_STEP_SUMMARY"

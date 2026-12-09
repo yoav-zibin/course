@@ -3,10 +3,9 @@
 Stakes are taken as each human joins a paid v2 match (and refunded in
 the waiting room). Mid-match, the game's playerLeft decides what a
 leaver is paid; the maybeLeave/playerLeft endpoints preview and then
-apply exactly that payout; when at most one human remains, the rest of
-the pot is settled to them and the match plays on with nothing at stake;
-and a game that does not decide payouts ends the match with the pot
-split equally, so no stake is ever stranded.
+apply the complete result exactly once. Legacy scalar handlers end and
+settle the match without a bot replacement. Games without a handler use
+the same result path with an equal split, so no stake is stranded.
 """
 
 from game_platform.tests.helpers import Api, error
@@ -76,17 +75,13 @@ const game = {
 
 
 def _create_game(api: Api, owner: str, server_code: str = LEAVE_GAME) -> str:
-    game = api.ok(
-        "POST", "/games", as_user=owner,
-        json={
-            "name": "Counter race",
-            "allowed_player_counts": [2],
-            "allows_leave_mid_match": True,
-            "code": "<div>counter</div>",
-            "server_code": server_code,
-        },
-    )
-    return game["id"]
+    return api.create_game({
+        "name": "Counter race",
+        "allowed_player_counts": [2, 3],
+        "allows_leave_mid_match": True,
+        "code": "<div>counter</div>",
+        "server_code": server_code,
+    }, owner)["id"]
 
 
 def _paid_match(api: Api, owner: str, game_id: str, joiner: str) -> str:
@@ -110,11 +105,11 @@ def _move(api: Api, match_id: str, *, as_user: str, add: int):
 
 
 def _balance(api: Api, user_id: str) -> int:
-    return api.ok("GET", f"/users/{user_id}")["token_balance"]
+    return api.ok("GET", f"/users/{user_id}", as_user=user_id)["token_balance"]
 
 
 def test_stakes_are_taken_at_join_and_refunded_in_the_waiting_room(api: Api):
-    alice, bob = api.new_user("alice"), api.new_user("bob")
+    alice, bob = api.new_user("alice", tokens=10), api.new_user("bob", tokens=10)
     game_id = _create_game(api, alice)
 
     match = api.ok(
@@ -122,7 +117,7 @@ def test_stakes_are_taken_at_join_and_refunded_in_the_waiting_room(api: Api):
         json={"game_id": game_id, "max_loss": 10},
     )
     match_id = match["id"]
-    # Creating the match staked Alice (her 10-token daily grant covered it).
+    # Creating the match staked Alice from her existing 10-token wallet.
     assert match["token_pot"] == 10
     assert _balance(api, alice) == 0
 
@@ -143,13 +138,13 @@ def test_stakes_are_taken_at_join_and_refunded_in_the_waiting_room(api: Api):
 
 def test_joining_a_paid_match_without_the_tokens_is_a_409(api: Api):
     alice, carol, dave = (
-        api.new_user("alice"),
-        api.new_user("carol"),
-        api.new_user("dave"),
+        api.new_user("alice", tokens=10),
+        api.new_user("carol", tokens=10),
+        api.new_user("dave", tokens=10),
     )
     game_id = _create_game(api, alice)
 
-    # Carol's daily grant is gone (she staked it on her own match), so
+    # Carol's wallet is empty (she staked it on her own match), so
     # she cannot stake a second one.
     api.ok(
         "POST", "/matches", as_user=carol,
@@ -168,7 +163,7 @@ def test_joining_a_paid_match_without_the_tokens_is_a_409(api: Api):
 
 
 def test_maybe_leave_previews_the_payout_and_changes_nothing(api: Api):
-    alice, bob = api.new_user("alice"), api.new_user("bob")
+    alice, bob = api.new_user("alice", tokens=10), api.new_user("bob", tokens=10)
     game_id = _create_game(api, alice)
     match_id = _paid_match(api, alice, game_id, bob)
     assert _move(api, match_id, as_user=alice, add=2).status_code == 201
@@ -190,35 +185,26 @@ def test_maybe_leave_previews_the_payout_and_changes_nothing(api: Api):
 
 
 def test_confirming_a_leave_applies_the_preview_and_settles_the_pot(api: Api):
-    alice, bob = api.new_user("alice"), api.new_user("bob")
+    alice, bob = api.new_user("alice", tokens=10), api.new_user("bob", tokens=10)
     game_id = _create_game(api, alice)
     match_id = _paid_match(api, alice, game_id, bob)
     assert _move(api, match_id, as_user=alice, add=2).status_code == 201
     api.ok("POST", f"/matches/{match_id}/maybeLeave", as_user=bob)
 
     match = api.ok("POST", f"/matches/{match_id}/playerLeft", as_user=bob)
-    # Bob got the previewed 10; Alice, the last human, was settled the
-    # other 10, and the match plays on with nothing at stake.
-    assert _balance(api, bob) == 10
-    assert _balance(api, alice) == 10
-    assert match["status"] == "ongoing"
+    assert (_balance(api, bob), _balance(api, alice)) == (10, 10)
+    assert match["status"] == "over"
     assert match["token_pot"] == 0
     assert match["token_payouts"] == {"0": 10, "1": 10}
-    assert [player["kind"] for player in match["players"]] == ["human", "computer"]
+    assert [p["kind"] for p in match["players"]] == ["human", "human"]
+    assert match["players"][1]["active"] is False
     assert match["pending_leave_player_id"] is None
-    assert match["turn_of_player_indices"] == [0]
-
-    # The match really does play on: Alice moves, the computer in Bob's
-    # old seat answers, and the turn comes back to Alice.
-    response = _move(api, match_id, as_user=alice, add=3)
-    assert response.status_code == 201
-    after = response.json()
-    assert after["state"]["count"] == 6
-    assert after["turn_of_player_indices"] == [0]
+    assert match["turn_of_player_indices"] is None
+    assert _move(api, match_id, as_user=alice, add=3).status_code == 409
 
 
 def test_a_move_aborts_a_pending_leave(api: Api):
-    alice, bob = api.new_user("alice"), api.new_user("bob")
+    alice, bob = api.new_user("alice", tokens=10), api.new_user("bob", tokens=10)
     game_id = _create_game(api, alice)
     match_id = _paid_match(api, alice, game_id, bob)
     api.ok("POST", f"/matches/{match_id}/maybeLeave", as_user=bob)
@@ -234,12 +220,12 @@ def test_a_move_aborts_a_pending_leave(api: Api):
 
 
 def test_leaving_directly_applies_player_left_without_a_preview(api: Api):
-    alice, bob = api.new_user("alice"), api.new_user("bob")
+    alice, bob = api.new_user("alice", tokens=10), api.new_user("bob", tokens=10)
     game_id = _create_game(api, alice)
     match_id = _paid_match(api, alice, game_id, bob)
 
     match = api.ok("POST", f"/matches/{match_id}/leave", as_user=bob)
-    assert match["status"] == "ongoing"
+    assert match["status"] == "over"
     assert match["token_pot"] == 0
     assert _balance(api, bob) == 10
     assert _balance(api, alice) == 10
@@ -248,10 +234,7 @@ def test_leaving_directly_applies_player_left_without_a_preview(api: Api):
 def test_the_last_human_leaving_ends_the_match(api: Api):
     alice = api.new_user("alice")
     game_id = _create_game(api, alice)
-    match = api.ok(
-        "POST", "/matches", as_user=alice,
-        json={"game_id": game_id, "num_computer_opponents": 1},
-    )
+    match = {"id": api.new_match(owner=alice, game_id=game_id, num_computer_opponents=1)}
     api.ok("POST", f"/matches/{match['id']}/start", as_user=alice, json={})
 
     left = api.ok("POST", f"/matches/{match['id']}/leave", as_user=alice)
@@ -260,7 +243,7 @@ def test_the_last_human_leaving_ends_the_match(api: Api):
 
 
 def test_a_game_without_player_left_splits_the_pot_and_ends(api: Api):
-    alice, bob = api.new_user("alice"), api.new_user("bob")
+    alice, bob = api.new_user("alice", tokens=10), api.new_user("bob", tokens=10)
     game_id = _create_game(api, alice, server_code=NO_PLAYER_LEFT_GAME)
     match_id = _paid_match(api, alice, game_id, bob)
 
@@ -274,7 +257,7 @@ def test_a_game_without_player_left_splits_the_pot_and_ends(api: Api):
 
 
 def test_maybe_leave_previews_the_equal_split_without_player_left(api: Api):
-    alice, bob = api.new_user("alice"), api.new_user("bob")
+    alice, bob = api.new_user("alice", tokens=10), api.new_user("bob", tokens=10)
     game_id = _create_game(api, alice, server_code=NO_PLAYER_LEFT_GAME)
     match_id = _paid_match(api, alice, game_id, bob)
 
@@ -287,7 +270,7 @@ def test_maybe_leave_previews_the_equal_split_without_player_left(api: Api):
 
 
 def test_estimate_win_chance_prices_the_leavers_payout(api: Api):
-    alice, bob = api.new_user("alice"), api.new_user("bob")
+    alice, bob = api.new_user("alice", tokens=10), api.new_user("bob", tokens=10)
     game_id = _create_game(api, alice, server_code=ESTIMATE_GAME)
     match_id = _paid_match(api, alice, game_id, bob)
     # Race to 10: after 3 + 3 + 3 the count is 9 and any next move wins.
@@ -304,14 +287,8 @@ def test_estimate_win_chance_prices_the_leavers_payout(api: Api):
     match = api.ok("POST", f"/matches/{match_id}/playerLeft", as_user=alice)
     assert _balance(api, alice) == 20
     assert _balance(api, bob) == 0
-    assert match["status"] == "ongoing"
+    assert match["status"] == "over"
     assert match["token_pot"] == 0
-    assert match["token_payouts"] == {"0": 20}
-    assert match["turn_of_player_indices"] == [1]
-
-    # Bob plays the match out and wins a pot of nothing.
-    response = _move(api, match_id, as_user=bob, add=1)
-    assert response.status_code == 201
-    over = response.json()
-    assert over["status"] == "over"
-    assert over["token_payouts"] == {"0": 20, "1": 0}
+    assert match["token_payouts"] == {"0": 20, "1": 0}
+    assert match["turn_of_player_indices"] is None
+    assert _move(api, match_id, as_user=bob, add=1).status_code == 409

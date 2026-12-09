@@ -6,11 +6,13 @@ by the log-provider default everywhere else.
 """
 
 import base64
+import datetime as dt
 import os
 from collections.abc import Sequence
 
 from game_platform.config import PushConfig
-from game_platform.push import PushMessage, generate_vapid_keys
+from game_platform.models import WebPushSubscription
+from game_platform.push import PushMessage, WebPushNotifier, generate_vapid_keys
 from game_platform.store import InMemoryStore
 from game_platform.tests.helpers import Api, validation_errors
 
@@ -63,7 +65,7 @@ def _messages_to(notifier: FakeNotifier, user_id: str) -> list[PushMessage]:
 
 
 def test_push_config_is_public_and_disabled_by_default(api: Api) -> None:
-    assert api.ok("GET", "/push/config") == {"enabled": False, "vapid_public_key": ""}
+    assert api.ok("GET", "/push/config") == {"enabled": False, "native_enabled": True, "vapid_public_key": ""}
 
 
 def test_push_config_reports_the_public_key_of_the_configured_pair() -> None:
@@ -77,6 +79,7 @@ def test_push_config_reports_the_public_key_of_the_configured_pair() -> None:
     )
     assert api.ok("GET", "/push/config") == {
         "enabled": True,
+        "native_enabled": True,
         "vapid_public_key": public_key,
     }
 
@@ -141,6 +144,9 @@ def test_a_new_login_on_the_same_browser_takes_over_its_endpoint(api: Api) -> No
     assert response.status_code == 200, response.text
     assert api.ok("GET", "/push/subscriptions", as_user=alice) == []
     assert api.ok("GET", "/push/subscriptions", as_user=bob) == [response.json()]
+    assert api.request("DELETE", "/push/subscriptions", as_user=alice,
+                       params={"endpoint": response.json()["endpoint"]}).status_code == 403
+    assert api.ok("GET", "/push/subscriptions", as_user=bob) == [response.json()]
 
 
 def test_subscribe_validates_the_browser_values(api: Api) -> None:
@@ -176,6 +182,23 @@ def test_subscriptions_per_user_are_capped() -> None:
         "https://push.example.com/s/3",
     ]
     assert first["id"] not in [s["id"] for s in remaining]
+
+
+def test_account_reassignment_cannot_bypass_subscription_cap() -> None:
+    api = Api(max_push_subscriptions_per_user=2)
+    alice, bob, cy = (api.new_user(name) for name in ("alice", "bob", "cy"))
+    # Create the endpoints before Bob's existing devices: reassignment must
+    # retain the device being enabled even when its creation date is older.
+    old = _subscribe_ok(api, alice, "https://push.example.com/s/old")
+    another = _subscribe_ok(api, cy, "https://push.example.com/s/another")
+    _subscribe_ok(api, bob, "https://push.example.com/s/bob1")
+    _subscribe_ok(api, bob, "https://push.example.com/s/bob2")
+    for subscription in (old, another):
+        response = _subscribe(api, bob, subscription["endpoint"])
+        assert response.status_code == 200
+        remaining = api.ok("GET", "/push/subscriptions", as_user=bob)
+        assert len(remaining) == 2
+        assert subscription["id"] in {item["id"] for item in remaining}
 
 
 # Unsubscribing
@@ -240,7 +263,7 @@ def test_users_cannot_delete_each_others_subscriptions(api: Api) -> None:
 def test_merging_accounts_moves_subscriptions_to_the_survivor(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     subscription = _subscribe_ok(api, alice, "https://push.example.com/s/1")
-    api.ok("POST", f"/users/{alice}/merge", as_user=alice, json={"into_user_id": bob})
+    api.ok("POST", f"/users/{alice}/merge", as_user=alice, json={"into_user_id": bob, "into_password": api.passwords_by_user_id[bob]})
     assert api.ok("GET", "/push/subscriptions", as_user=bob) == [subscription]
 
 
@@ -267,8 +290,8 @@ def test_a_move_notifies_the_players_who_gained_the_turn() -> None:
 
     assert api.move(match_id, as_user=alice, next_turn=1).is_success
     (message,) = _messages_to(notifier, bob)
-    assert (message.title, message.body) == ("Poker", "Your turn in Poker")
-    assert message.url == f"/static/portal.html#match={match_id}"
+    assert (message.title, message.body) == ("Poker", "alice moved. Your turn in Poker")
+    assert message.url == f"/match/{api.platform._store.get_match(match_id).invite_code}"
     assert message.tag == f"match-{match_id}-turn"
     assert _messages_to(notifier, alice) == []
 
@@ -310,20 +333,28 @@ def test_ending_a_match_notifies_the_other_players() -> None:
     assert message.tag == f"match-{match_id}-over"
 
 
-def test_a_move_made_for_a_computer_notifies_the_next_human() -> None:
+def test_solo_client_does_not_notify_itself_after_a_computer_move() -> None:
     api, notifier = _api_with_notifier()
-    alice, bob = api.new_user("alice"), api.new_user("bob")
-    _subscribe_ok(api, bob, "https://push.example.com/s/bob")
+    alice = api.new_user("alice")
+    _subscribe_ok(api, alice, "https://push.example.com/s/alice")
     game_id = api.new_game(owner=alice, allowed_player_counts=(3,))
     match_id = api.new_match(
-        owner=alice, game_id=game_id, num_computer_opponents=1, joiners=[bob], start=True
+        owner=alice, game_id=game_id, num_computer_opponents=2, start=True
     )
 
-    api.move(match_id, as_user=alice, next_turn=2)  # the computer's turn: no message
+    before = api.platform._store.get_user(alice).notifications
+    assert before == ()
+    # A legacy computer still takes its turn, but this private single-owner
+    # match must not generate opponent alerts, turn pushes or inbox messages.
+    api.move(match_id, as_user=alice, next_turn=2)
+    saved = api.ok("GET", f"/matches/{match_id}", as_user=alice)
+    assert saved["match_kind"] == "computer"
+    assert saved["turn_of_player_indices"] == [0] and saved["move_count"] == 2
     assert notifier.messages == []
-    api.move(match_id, as_user=alice, next_turn=1)  # played for the computer
-    (message,) = _messages_to(notifier, bob)
-    assert message.body == "Your turn in Poker"
+    assert api.platform._store.get_user(alice).notifications == before
+    api.move(match_id, as_user=alice, next_turn=None)
+    assert notifier.messages == []
+    assert api.platform._store.get_user(alice).notifications == before
 
 
 def test_every_subscription_of_a_user_is_notified() -> None:
@@ -350,7 +381,7 @@ def test_notifications_are_localized_for_the_recipient() -> None:
 
     api.move(match_id, as_user=alice, next_turn=1)
     (message,) = _messages_to(notifier, bob)
-    assert message.body == "Tu turno en Poker"
+    assert message.body == "alice ha jugado. Tu turno en Poker"
 
 
 def test_joining_a_match_notifies_the_players_already_in_it() -> None:
@@ -374,7 +405,7 @@ def test_leaving_mid_match_notifies_the_remaining_players() -> None:
 
     api.ok("POST", f"/matches/{match_id}/leave", as_user=bob)
     (message,) = _messages_to(notifier, alice)
-    assert message.body == "bob left Poker; a computer takes over"
+    assert message.body == "The match in Poker is over"
 
 
 def test_leaving_that_ends_the_match_sends_match_over() -> None:
@@ -424,5 +455,57 @@ def test_push_test_notifies_the_callers_subscriptions() -> None:
     _subscribe_ok(api, alice, "https://push.example.com/s/alice")
     assert api.request("POST", "/push/test", as_user=alice).status_code == 202
     (message,) = _messages_to(notifier, alice)
-    assert message.body == "Test notification from the game platform"
+    assert message.body == "Test notification from BuildPlay"
     assert message.url == "/static/portal.html"
+
+
+# Real delivery (WebPushNotifier)
+
+
+def test_webpush_notifier_hands_pywebpush_a_text_key(monkeypatch) -> None:
+    """Regression: the notifier used to hand pywebpush the VAPID key as PEM
+    bytes; its Vapid.from_string calls .encode() on the key (and only accepts
+    the base64url form besides), so every real delivery died with
+    AttributeError before anything reached a push service. The notifier must
+    pass the configured base64url key through as a string."""
+    from py_vapid import Vapid
+
+    import game_platform.push as push_module
+
+    sent: dict = {}
+    monkeypatch.setattr(push_module, "webpush", lambda **kwargs: sent.update(kwargs))
+    private_key, _public_key = generate_vapid_keys()
+    notifier = WebPushNotifier(
+        config=PushConfig(
+            provider="webpush",
+            vapid_private_key=private_key,
+            vapid_subject="mailto:ops@example.com",
+        ),
+        store=InMemoryStore(),
+    )
+    keys = _keys()
+    now = dt.datetime.now(dt.timezone.utc)
+    message = PushMessage(
+        subscription=WebPushSubscription(
+            id="sub-1",
+            user_id="user-1",
+            endpoint="https://fcm.googleapis.com/fcm/send/test",
+            p256dh=keys["p256dh"],
+            auth=keys["auth"],
+            created_at=now,
+            updated_at=now,
+        ),
+        title="Your turn in Poker",
+        body="Test",
+        url="/static/portal.html",
+        tag="match-1-turn",
+    )
+    try:
+        notifier.deliver(message)
+    finally:
+        notifier.close()
+    key = sent["vapid_private_key"]
+    assert isinstance(key, str)
+    assert key == private_key
+    # The exact call that used to crash: py_vapid must accept what we hand over.
+    Vapid.from_string(private_key=key)

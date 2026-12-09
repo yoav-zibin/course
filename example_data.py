@@ -12,11 +12,13 @@ import datetime as dt
 import itertools
 import json
 from collections.abc import Iterable, Mapping
+from dataclasses import replace
 from pathlib import Path
 from typing import Any, Final
 
 from game_platform.json_file_store import write_snapshot
 from game_platform.models import GameRules
+from game_platform.agent_import import GameImport
 from game_platform.service import GamePlatform
 from game_platform.store import InMemoryStore, Snapshot
 
@@ -58,17 +60,22 @@ def build(operations: Iterable[Mapping[str, Any]]) -> Snapshot:
     store = InMemoryStore()
     ids = _Queue("id")
     passwords = _Queue("password")
-    # Referral codes count up from 10001 so the generated file never changes.
-    codes = (str(n) for n in itertools.count(10_001))
+    # New multiplayer lobbies reserve short invite capabilities automatically.
+    # Example data is public and deterministic; live services keep random codes.
+    invite_codes = ("".join(letters) for letters in itertools.product("abcdefghijklmnopqrstuvwxyz", repeat=4))
+    user_codes = ("".join(letters) for letters in itertools.product("abcdefghijklmnopqrstuvwxyz", repeat=4))
+    invite_allocations = (f"invite-allocation-{n}" for n in itertools.count(1))
+    notification_ids = (f"notification{n}" for n in itertools.count(1))
     platform = GamePlatform(
         store=store,
         clock=_Clock(),
         new_id=ids,
+        new_notification_id=lambda: next(notification_ids),
+        new_seed=lambda: 0x5EED,
         new_password=passwords,
-        new_referral_code=lambda: next(codes),
-        # Computer opponents move synchronously, so the generated file is
-        # the same on every run (no timers racing the operations).
-        computer_move_delay_seconds=0,
+        new_user_code=lambda: next(user_codes),
+        new_invite_token=lambda: next(invite_codes),
+        new_invite_allocation_id=lambda: next(invite_allocations),
     )
     for number, operation in enumerate(operations, start=1):
         try:
@@ -77,7 +84,13 @@ def build(operations: Iterable[Mapping[str, Any]]) -> Snapshot:
             raise ValueError(
                 f"operation {number} {dict(operation)} failed: {error}"
             ) from error
-    return store.snapshot()
+    snapshot = store.snapshot()
+    return replace(
+        snapshot,
+        experiments=(),
+        experiment_assignments=(),
+        experiment_events=(),
+    )
 
 
 def _apply(
@@ -94,25 +107,26 @@ def _apply(
         platform.create_user(display_name=operation["display_name"], picture_url="/static/avatars/users/puppy/puppy-natural-classic-open.png")
     elif kind == "create_game":
         ids.push(operation["id"])
+        body = GameImport.model_validate_json(
+            (GAMES_DIR / operation["package_file"]).read_text(encoding="utf-8")
+        )
         platform.create_game(
-            caller_id=operation["as"],
-            name=operation["name"],
-            description=operation["description"],
-            rules=GameRules(
-                allowed_player_counts=tuple(operation["allowed_player_counts"]),
-                allows_leave_mid_match=operation["allows_leave_mid_match"],
-                allows_join_mid_match=operation["allows_join_mid_match"],
-            ),
-            code=(GAMES_DIR / operation["code_file"]).read_text(),
-            server_code=(
-                (GAMES_DIR / operation["server_code_file"]).read_text()
-                if operation.get("server_code_file")
-                else None
-            ),
+            name=body.name, description=body.description,
+            alternative_names=tuple(body.alternative_names),
+            hidden_alternative_names=tuple(body.hidden_alternative_names),
+            all_state_public=body.all_state_public,
+            pass_and_play_handoff=body.pass_and_play_handoff,
+            rules=body.game_rules(), code=body.client_code,
+            server_code=body.server_code, game_schemas=body.game_schemas(),
+            import_package={"declarative_ui": body.declarative_ui,
+                            "tutorial": body.tutorial, "images": body.images,
+                            "unit_tests": body.unit_tests,
+                            "rules_text": body.rules, "ui_text": body.ui_instructions,
+                            "translations": {locale: value.model_dump() for locale, value in body.translations.items()}},
+            _check_strings=False,
         )
     elif kind == "update_game":
         platform.update_game(
-            caller_id=operation["as"],
             game_id=operation["game"],
             description=operation["description"],
         )
@@ -121,44 +135,21 @@ def _apply(
         platform.create_match(
             caller_id=operation["as"],
             game_id=operation["game"],
-            num_computer_opponents=operation["num_computer_opponents"],
         )
     elif kind == "join":
         platform.join_match(caller_id=operation["as"], match_id=operation["match"])
-    elif kind == "set_num_computer_opponents":
-        platform.set_num_computer_opponents(
-            caller_id=operation["as"],
-            match_id=operation["match"],
-            num_computer_opponents=operation["num_computer_opponents"],
-        )
     elif kind == "start":
         platform.start_match(
             caller_id=operation["as"],
             match_id=operation["match"],
-            first_turn_player_indices=frozenset({0}),
-            initial_state=None,
         )
     elif kind == "move":
-        if "move" in operation:
-            # A v2 move: the game's server code computes the new state.
-            platform.make_move(
-                caller_id=operation["as"],
-                match_id=operation["match"],
-                new_state=None,
-                next_turn_player_indices=None,
-                expected_move_count=None,
-                move=operation["move"],
-            )
-            return
-        next_turn = operation["next_turn_player_indices"]
+        # The game's server code computes the new state.
         platform.make_move(
             caller_id=operation["as"],
             match_id=operation["match"],
-            new_state=operation["new_state"],
-            next_turn_player_indices=None
-            if next_turn is None
-            else frozenset(next_turn),
             expected_move_count=None,
+            move=operation["move"],
         )
     elif kind == "leave":
         platform.leave_match(caller_id=operation["as"], match_id=operation["match"])
@@ -176,7 +167,7 @@ def main() -> None:
         "output", nargs="?", type=Path, default=DEFAULT_OUTPUT, help="%(default)s"
     )
     args = parser.parse_args()
-    operations = json.loads(OPERATIONS_FILE.read_text())
+    operations = json.loads(OPERATIONS_FILE.read_text(encoding="utf-8"))
     output: Path = args.output
     write_snapshot(output, build(operations))
     print(f"wrote {output}")
