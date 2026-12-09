@@ -5,12 +5,25 @@ test('chat creation requires another player and sends each recipient once',async
   const account=await createUser(request,uniqueName('Chat player'));
   await loginAs(page,account);
   await page.route('**/messenger/inbox*',route=>route.fulfill({json:{items:[],older:null}}));
-  await page.route('**/messenger/people',route=>route.fulfill({json:[]}));
+  await page.route('**/messenger/people',route=>route.fulfill({json:[
+    {id:'friend',name:'My friend',user_code:'kymf',is_friend:true},
+    {id:'opponent',name:'Previous player',user_code:'hnak',is_friend:false},
+  ]}));
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'share',{value:async(data:ShareData)=>{
+      document.documentElement.dataset.sharedUrl=data.url;
+    }});
+  });
   await page.route('**/messenger/rooms',route=>route.fulfill({json:{
     id:'test-room',title:'',members:{[account.id]:'Chat player','other-player':'Other player'},
   }}));
   await page.goto('/portal#chats');
   await page.getByRole('button',{name:'New chat',exact:true}).click();
+  await expect(page.getByText('My friend',{exact:true})).toBeVisible();
+  await expect(page.getByText('Previous player',{exact:true})).toBeVisible();
+  for (const code of ['kymf','hnak']) await expect(page.getByText(code,{exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Invite friends',exact:true}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-shared-url',new URL('/user/'+account.user_code,page.url()).href);
   const ids=page.getByLabel('User codes',{exact:true});
   const open=page.getByRole('button',{name:'Open conversation',exact:true});
   for(const value of [', ,',account.user_code,`${account.user_code}, ${account.user_code}`]){

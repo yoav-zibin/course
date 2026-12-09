@@ -13,7 +13,6 @@ type Opponent = {
   rating: number;
   invited: boolean;
   is_friend: boolean;
-  user_code: string;
 };
 
 export function PreviousOpponents({match}: {match: Match}) {
@@ -63,7 +62,6 @@ export function PreviousOpponents({match}: {match: Match}) {
               style={{width: 32, height: 32, borderRadius: 16}} />}
             <View style={{flex: 1, minWidth: 100}}>
               <Copy>{opponent.display_name}</Copy>
-              <Copy small muted>{opponent.user_code}</Copy>
               <Copy small muted>{copyText('{v0} Elo', {v0: opponent.rating})}</Copy>
             </View>
             {opponent.invited ? <Copy small muted>{copyText('Invited')}</Copy>

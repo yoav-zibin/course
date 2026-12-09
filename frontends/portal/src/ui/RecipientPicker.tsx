@@ -1,3 +1,4 @@
+import {friendInviteUrl} from '../core/links';
 import React, {useEffect, useState} from 'react';
 import {Linking, Platform, View} from 'react-native';
 import {Button, Copy, Field, Notice, Row, Title} from './components';
@@ -27,6 +28,7 @@ export function RecipientPicker({actions}: {
   }, [api, revision]);
 
   const ownCode = p.profile?.user_code || p.account?.user_code;
+  const inviteUrl = friendInviteUrl(ownCode, p.baseUrl);
   const codes = [...new Set(input.toLowerCase().split(',').map(value => value.trim()).filter(Boolean))]
     .filter(code => code !== ownCode && !selected.some(person => person.user_code === code));
   const recipients = {members: selected.map(person => person.id), member_codes: codes};
@@ -46,7 +48,8 @@ export function RecipientPicker({actions}: {
   const toggle = (person: Person) => setSelected(current => current.some(item => item.id === person.id)
     ? current.filter(item => item.id !== person.id) : [...current, person]);
   const invite = async (address: string) => {
-    const body = encodeURIComponent('Chat and play with me on BuildPlay '+p.baseUrl+'/user/'+ownCode);
+    if (!inviteUrl) return;
+    const body = encodeURIComponent('Chat and play with me on BuildPlay '+inviteUrl);
     const destination = encodeURIComponent(address);
     await Linking.openURL(address.includes('@') ? 'mailto:'+destination+'?body='+body
       : 'sms:'+destination+(Platform.OS==='ios'?'&':'?')+'body='+body);
@@ -64,7 +67,7 @@ export function RecipientPicker({actions}: {
       return visible.length > 0 && <View key={label} style={{gap: 6}}>
         <Title small>{label}</Title>
         {visible.map(person => <Row key={person.id}>
-          <Copy>{person.name}</Copy>{!!person.user_code && <Copy small muted>{person.user_code}</Copy>}
+          <Copy>{person.name}</Copy>
           {person.blocked ? <Button compact secondary onPress={() => run(async () => {
             await api('PUT','/messenger/blocks/'+encodeURIComponent(person.id)+'?blocked=false'); reload(n => n+1);
           })}>Unblock</Button> : <Button compact secondary onPress={() => toggle(person)}>
@@ -76,7 +79,7 @@ export function RecipientPicker({actions}: {
     {(found.length > 0 || phones.length > 0) && <Copy muted>{found.length} on BuildPlay · {phones.length} to invite</Copy>}
     {invitations.length > 0 && <Title small>Invite to BuildPlay</Title>}
     {invitations.slice(0,limit).map(contact => <Row key={JSON.stringify([contact.name,contact.identifiers])}>
-      <Copy>{contact.name}</Copy><Button compact secondary disabled={!ownCode}
+      <Copy>{contact.name}</Copy><Button compact secondary disabled={!inviteUrl}
         onPress={() => run(() => invite(contact.identifiers[0]))}>Invite</Button>
     </Row>)}
     {invitations.length > limit && <Button compact secondary onPress={() => setLimit(n => n+50)}>More contacts</Button>}

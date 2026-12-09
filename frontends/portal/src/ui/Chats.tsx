@@ -1,3 +1,4 @@
+import {friendInviteUrl} from '../core/links';
 import React,{useCallback,useEffect,useRef,useState} from 'react';
 import {Platform,Pressable,StyleSheet,TextInput,View,useWindowDimensions} from 'react-native';
 import {randomUUID} from 'expo-crypto';
@@ -189,6 +190,7 @@ function Inbox({initialRoom,friend,friendCode,onCall,openInvite,pickGame=0}:Para
   const [room,setRoom]=useState<Room|null>(null),[compose,setCompose]=useState(false),[title,setTitle]=useState('');
   const api=p.actions.messengerRequest;
   const ownCode=p.profile?.user_code || p.account?.user_code;
+  const inviteUrl = friendInviteUrl(ownCode, p.baseUrl);
   const open=useCallback(async(members:string[],group='',member_codes:string[]=[])=>{
     const r=await api('POST','/messenger/rooms',{members,member_codes,title:group});
     setRoom(r);setCompose(false);
@@ -231,9 +233,8 @@ function Inbox({initialRoom,friend,friendCode,onCall,openInvite,pickGame=0}:Para
         {Platform.OS==='web'
           ? <GoogleContactsButton googleId={p.authConfig?.google_client_id} onImport={importContacts} busy={importing}/>
           : <Button compact secondary onPress={()=>importContacts(readContacts)}>Import contacts</Button>}
-        <Button compact secondary disabled={!ownCode} onPress={()=>run(()=>shareInvite(p.baseUrl+'/user/'+ownCode))}>Invite friends</Button></Row>
-      {!!ownCode&&<Row><Copy small muted selectable>Your user code · {ownCode}</Copy>
-        <Button compact secondary onPress={()=>run(()=>shareInvite(ownCode,true))}>Share code</Button></Row>}
+        <Button compact secondary disabled={!inviteUrl} onPress={()=>inviteUrl ? run(()=>shareInvite(inviteUrl)) : undefined}>Invite friends</Button>
+        {!!ownCode&&<Button compact secondary onPress={()=>run(()=>shareInvite(ownCode,true))}>Share code</Button>}</Row>
       {compose?<RecipientPicker actions={(recipients,disabled)=><>
         {recipients.members.length+recipients.member_codes.length>1&&<Field label="Group name" value={title} onChangeText={setTitle}/>}
         <Button disabled={disabled} onPress={()=>run(()=>open(recipients.members,title,recipients.member_codes))}>Open conversation</Button>

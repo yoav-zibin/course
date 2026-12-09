@@ -43,6 +43,11 @@ export function playerLink(raw: string, baseUrl: string): PlayerLink | null {
   return screen || url.protocol !== 'buildplay:' ? {kind: 'screen', id: 'games'} : null;
 }
 
+export function friendInviteUrl(code: string | undefined, baseUrl: string): string | null {
+  if (!code || !/^[a-z]{4,}$/.test(code)) return null;
+  try { return new URL('/user/' + code, baseUrl).href; } catch { return null; }
+}
+
 export function matchInvitePath(code: string): string | null {
   return /^[a-z]+$/.test(code) ? `/match/${code}` : null;
 }
