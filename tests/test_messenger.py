@@ -166,3 +166,49 @@ def test_chat_push_preview_and_browser_display_receipt():
         api.ok("POST", "/messenger/push-delivered", json={**receipt, "proof": push.delivery_proof})
         assert api.ok("GET", path, as_user=sender)["items"][-1]["status"] == "delivered"
     assert len({msg.tag for msg in notifier.messages}) == 3
+
+
+def test_list_previews_keep_private_unread_counts_and_mute_calls():
+    from game_platform.tests.test_push import FakeNotifier, _subscribe_ok
+    notifier = FakeNotifier()
+    api = Api(store=query_store("list_previews"), push_notifier=notifier)
+    sender, first, second, other = [api.new_user(n) for n in ("S", "A", "B", "Outside")]
+    room = api.ok("POST", "/messenger/rooms", as_user=sender, json={"members": [first, second]})["id"]
+    path = "/messenger/rooms/" + room
+    for uid in (first, second):
+        _subscribe_ok(api, uid, "https://push.example.com/" + uid)
+    def snapshot(uid):
+        return api.ok("GET", "/messenger/inbox?summary_after=-1", as_user=uid)
+    def send(kind):
+        msg = {"id": str(uuid.uuid4()), "room": room, "sender": sender}
+        payload = {"nonce": msg["id"], "kind": kind, "text": "Hello"}
+        for _ in range(2):
+            api.ok("POST", path, as_user=sender, json=payload)
+        return msg
+    def read(uid, msg):
+        api.ok("POST", "/messenger/acknowledge", as_user=uid, json={"state": "read", "messages": [msg]})
+    def summary(uid):
+        return snapshot(uid)["summaries"]["rooms"][room]
+    first_message = send("text")
+    assert api.request("PUT", path + "/mute?muted=true", as_user=other).status_code == 404
+    api.ok("PUT", path + "/mute?muted=true", as_user=first)
+    second_message = send("video")
+    saved = snapshot(sender)
+    assert len(notifier.messages) == 3 and notifier.messages[-1].subscription.user_id == second
+    assert summary(first)["muted"] and summary(first)["unread"] == summary(second)["unread"] == 2
+    assert summary(sender)["unread"] == 0
+    read(second, second_message)
+    read(second, second_message)
+    assert summary(second)["unread"] == 1 and summary(first)["unread"] == 2
+    # The sender receives new checks without downloading a message or moving the room.
+    query = f"?after={saved['latest']}&summary_after={saved['summaries']['cursor']}"
+    delta = api.ok("GET", "/messenger/inbox" + query, as_user=sender)
+    assert delta["items"] == []
+    assert delta["summaries"]["rooms"][room]["status"] == "read"
+    read(first, second_message)
+    read(first, first_message)
+    assert summary(first)["unread"] == 0
+    api.ok("PUT", path + "/mute?muted=false", as_user=first)
+    send("audio")
+    assert len(notifier.messages) == 5
+    assert [i["kind"] for i in api.ok("GET", path, as_user=first)["items"]] == ["text", "video", "audio"]

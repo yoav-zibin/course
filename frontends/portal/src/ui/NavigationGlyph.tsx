@@ -11,6 +11,8 @@ const paths={
   help:'M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm-3-12a3 3 0 1 1 5 2.2c-1.7 1-2 1.4-2 3m0 2.7h.01',
   sound:'M3 9h4l5-5v16l-5-5H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14',
   muted:'M3 9h4l5-5v16l-5-5H3Zm13 1 5 5m0-5-5 5',
+  doubleCheck:'m2 12 4 4L17 5m-7 9 3 3L23 7',
+  bellOff:'M3 3l18 18M7 7c-1 2-1 4-1 6l-2 4h12M11 3a6 6 0 0 1 7 6c0 2 0 4 1 6M10 20h4',
   check:'m4 12 5 5L20 6',
   play:'m6 3 15 9-15 9Z',
 
@@ -26,7 +28,7 @@ const paths={
   account:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21v-2a8 8 0 0 1 16 0v2',
 };
 type Icon=keyof typeof paths;
-export function NavigationGlyph({kind,color=colors.text}:{kind:Icon;color?:string}){
-  return <Svg width={22} height={22} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden><Path d={paths[kind]}/></Svg>;
+export function NavigationGlyph({kind,color=colors.text,size=22}:{kind:Icon;color?:string;size?:number}){
+  return <Svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={1.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden><Path d={paths[kind]}/></Svg>;
 }
 

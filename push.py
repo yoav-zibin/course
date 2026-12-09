@@ -20,7 +20,7 @@ import json
 import logging
 import queue
 import threading
-from urllib.parse import urlsplit
+from urllib.parse import parse_qs, urlsplit
 
 import requests
 from collections.abc import Sequence
@@ -374,6 +374,12 @@ class RoutedPushNotifier:
             user = self.store.get_user(subscription.user_id)
             if user is None or not user.notifications_enabled:
                 return
+            room = parse_qs(urlsplit(message.url).fragment).get("chat")
+            if room and getattr(self.store, "scalable", False):
+                from game_platform.messenger_inbox import reference
+                summary = self.store.raw_get(reference(self.store, user.id, room[0]))
+                if summary and summary["muted"]:
+                    return
         expiration = subscription.expiration_time
         if expiration is not None and expiration.tzinfo is None:
             expiration = expiration.replace(tzinfo=dt.timezone.utc)

@@ -120,3 +120,37 @@ test('a cached conversation resumes both cursors and applies a read receipt with
   expect(requested[0]).toBe('after=123&status_after=94');
   expect(requested.every(query=>query.includes('after=123'))).toBe(true);
 });
+
+test('chat rows show last activity, own checks, unread count and mute state',async({page,request})=>{
+  const me=await createUser(request,uniqueName('List owner'));
+  await loginAs(page,me);
+  const group={id:'a'.repeat(64),members:{[me.id]:'Me',peer:'Ada',third:'Bo'},title:'Friday group'};
+  const direct={id:'b'.repeat(64),members:{[me.id]:'Me',other:'Eli'},title:''};
+  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+  const calls={id:'82e1b5c1-bc34-4021-bfba-b04e24968292',sender:'peer',room:group,kind:'audio',text:'',stamp:+yesterday};
+  const own={id:'c157c25b-95c4-4a1a-8fe1-02e7ac8cea81',sender:me.id,room:direct,kind:'text',text:'See you there',stamp:Date.now()};
+  let muted=true;
+  const groupInfo=()=>({room:group.id,latest:calls.id,sender:calls.sender,unread:3,muted,status:null});
+  await page.route('**/messenger/inbox*',route=>{
+    const first=!new URL(route.request().url()).searchParams.has('after');
+    return route.fulfill({json:{items:first?[calls,own]:[],older:null,summaries:{cursor:1,rooms:{
+      [group.id]:groupInfo(),[direct.id]:{room:direct.id,latest:own.id,sender:me.id,unread:0,muted:false,status:'read'},
+    }}}});
+  });
+  await page.route('**/messenger/acknowledge',route=>route.fulfill({json:{ok:true}}));
+  await page.route(new RegExp('/messenger/rooms/'+group.id+'(?:[?].*)?$'),route=>route.fulfill({json:{
+    items:new URL(route.request().url()).searchParams.has('after')?[]:[calls],older:null,room:group,
+  }}));
+  await page.route('**/mute?muted=false',route=>{muted=false;return route.fulfill({json:groupInfo()});});
+  await page.goto('/portal#chats');
+  const row=page.getByRole('button').filter({has:page.getByText('Friday group',{exact:true})}).first();
+  await expect(row.getByText('Yesterday',{exact:true})).toBeVisible();
+  await expect(row.getByLabel('Muted',{exact:true})).toBeVisible();
+  await expect(row.getByLabel('3 unread messages')).toBeVisible();
+  await expect(page.getByLabel('Read',{exact:true})).toBeVisible();
+  await row.click();
+  await expect(page.getByText('Incoming · Audio call',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Unmute chat',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Mute chat',exact:true})).toBeVisible();
+  expect(muted).toBe(false);
+});
