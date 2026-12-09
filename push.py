@@ -63,6 +63,7 @@ class PushMessage:
     # Browsers replace a showing notification that has the same tag.
     tag: str
     notification_id: str = ""
+    delivery_proof: str = ""
 
 
 class PushNotifier(Protocol):
@@ -220,6 +221,7 @@ class WebPushNotifier:
                     "tag": message.tag,
                     "user_id": subscription.user_id,
                     "notification_id": message.notification_id,
+                    **({"delivery_proof": message.delivery_proof} if message.delivery_proof else {}),
                 }, ensure_ascii=False
             ),
             vapid_private_key=self._private_key,

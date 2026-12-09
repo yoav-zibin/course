@@ -1,3 +1,4 @@
+import {PresenceDot} from './Presence';
 import React,{useEffect,useRef,useState} from 'react';
 import {PanResponder,PermissionsAndroid,Platform,View} from 'react-native';
 import {WebView} from 'react-native-webview';
@@ -86,7 +87,7 @@ export function CallOverlay({call,hangup,play}:Props){
         onMessage={e=>{void receive(e.nativeEvent.data).catch(error=>{notify(error.message);leave();});}}/>
     </View>
     {!compact&&<View pointerEvents="none" style={{paddingHorizontal:18,paddingTop:36}}>
-      <Title>{Object.entries(call.members).filter(([id])=>id!==me).map(([,name])=>name).join(', ')}</Title>
+      <Row>{Object.entries(call.members).filter(([id])=>id!==me).map(([id,name])=><Row key={id}><PresenceDot id={id}/><Title>{name}</Title></Row>)}</Row>
       <Copy muted>{ids.length>1?(call.video?'Video call':'Audio call'):ids.length?'Waiting for others to join…':'Connecting…'}</Copy>
     </View>}
     {compact&&ids.map(id=><DragTarget key={id} label={'Move '+(id===me?'your video':call.members[id])}

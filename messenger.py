@@ -1,6 +1,7 @@
 """Private messenger endpoints. Durable operations share the game store's unit of work."""
 import hashlib
 import json
+import secrets
 import time
 import uuid
 import datetime as dt
@@ -38,14 +39,22 @@ class Acknowledgement(BaseModel):
     messages: list[Receipt] = Field(max_length=100)
 
 
+class PushAcknowledgement(Receipt):
+    recipient: str = Field(max_length=128)
+    proof: str = Field(min_length=43, max_length=43, pattern=r"^[A-Za-z0-9_-]+$")
+
+
 class PresenceQuery(BaseModel):
     players: list[Annotated[str, Field(max_length=128)]] = Field(max_length=100)
 
 
-def acknowledge(store, caller, room, sender, nonce, state):
+def acknowledge(store, caller, room, sender, nonce, state, *, proof=None):
     ref = store.ref("messenger_receipts", json.dumps([room, sender, str(nonce)]))
     receipt = store.raw_get(ref)
     if not receipt or caller not in receipt.get("recipients", ()):
+        return
+    if proof is not None and not secrets.compare_digest(
+            receipt.get("push_proofs", {}).get(caller, ""), hashlib.sha256(proof.encode()).hexdigest()):
         return
     if receipt.get("state") in ("read", state):
         return
@@ -179,6 +188,7 @@ def deliver(platform, room, sender, kind, text, nonce, *, notify=True):
     if len(users) == 2 and any(sender in u.blocked_user_ids or u.id in author.blocked_user_ids for u in users):
         raise HTTPException(403, "Conversation unavailable")
     event = {"id": str(nonce), "room": room, "sender": sender, "kind": kind, "text": text}
+    push_proofs = {}
     recipients = []
     sender_page = None
     if kind in ("audio", "video"):
@@ -206,10 +216,17 @@ def deliver(platform, room, sender, kind, text, nonce, *, notify=True):
             entry = replace(entry, url=entry.url + "&call=" + kind)
         store.put_user(replace(user, notifications=(entry, *user.notifications)[:100]))
         if user.notifications_enabled:
+            subscriptions = store.list_push_subscriptions(user_id=user.id)
+            # A closed browser can confirm display without loading an account.
+            proof = ""
+            if any(sub.delivery != "expo" for sub in subscriptions):
+                proof = secrets.token_urlsafe(32)
+                push_proofs[user.id] = hashlib.sha256(proof.encode()).hexdigest()
             pushes.extend(PushMessage(subscription=sub, title=entry.title, body=entry.body,
-                          url=entry.url, tag=f"chat-{entry.id}", notification_id=entry.id)
-                          for sub in store.list_push_subscriptions(user_id=user.id))
-    store.raw_put(previous, {"sent": True, "owner": sender, "page": sender_page, "recipients": recipients})
+                          url=entry.url, tag=f"chat-{entry.id}", notification_id=entry.id,
+                          delivery_proof=proof if sub.delivery != "expo" else "")
+                          for sub in subscriptions)
+    store.raw_put(previous, {"sent": True, "owner": sender, "page": sender_page, "recipients": recipients, "push_proofs": push_proofs})
     if pushes:
         from game_platform.scaling_service import OutboxNotifier
         if isinstance(platform._push_notifier, OutboxNotifier):
@@ -245,6 +262,13 @@ def install(app):
                 store.raw_put(refs[0], {"owner": caller_id, "seen": now})
             return {"online": [caller_id, *(uid for uid, row in zip(ids[1:], rows[1:])
                                             if row and row["seen"] > now - 65)]}
+
+    @app.post("/messenger/push-delivered")
+    def push_delivered(body: PushAcknowledgement, platform: Platform):
+        store = ensure_store(platform)
+        with platform._lock:
+            acknowledge(store, body.recipient, body.room, body.sender, body.id, "delivered", proof=body.proof)
+        return {"ok": True}
 
     @app.post("/messenger/acknowledge")
     def acknowledge_messages(body: Acknowledgement, platform: Platform, caller_id: CallerId):

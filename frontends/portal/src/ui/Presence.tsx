@@ -1,11 +1,10 @@
 import React, {createContext, useCallback, useContext, useEffect, useRef, useState} from 'react';
 import {AppState, Platform, View} from 'react-native';
-import {useApp} from './context';
+import type {Portal} from './context';
 
 const Presence = createContext<{watch:(id:string)=>()=>void; online:Set<string>}|null>(null);
 
-export function PresenceProvider({children,enabled}:{children:React.ReactNode;enabled:boolean}) {
-  const {p}=useApp();
+export function PresenceProvider({children,enabled,p}:{children:React.ReactNode;enabled:boolean;p:Portal}) {
   const players=useRef(new Map<string,number>());
   const [online,setOnline]=useState(new Set<string>());
   const wake=useRef(()=>{});

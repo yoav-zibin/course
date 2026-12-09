@@ -1,4 +1,6 @@
 import {visibleErrorMessage} from '../core/account-scope';
+import {chatReceipt} from '../core/notifications';
+import {PresenceDot} from './Presence';
 import React, {useState} from 'react';
 import {Pressable, Switch, View} from 'react-native';
 import {copyText,playerText} from '../platform/i18n';
@@ -31,13 +33,15 @@ export function NotificationInbox({visible, onClose, onOpen}: {visible:boolean; 
 }
 
 export function NotificationItem({item,onOpen}: {item:InAppNotification;onOpen:(notification:InAppNotification)=>Promise<void>}) {
+  const {p}=useApp();
+  const sender=chatReceipt(item.url,p.baseUrl)?.sender;
   const {pending:opening,perform}=usePendingAction();
   const [error,setError]=useState('');
   return <Pressable accessibilityRole="button" accessibilityLabel={playerText(`${item.title}. ${item.body}`)} accessibilityState={{disabled:opening,busy:opening}} disabled={opening} testID={`notification-${item.id}`}
     onPress={()=>perform(async()=>{setError('');try{await onOpen(item);}catch(reason){setError(visibleErrorMessage(reason)??'');}})}
     style={({pressed,focused}:any)=>[opening&&{opacity:.5},pressed&&{opacity:.8},focused&&{outlineColor:colors.blue,outlineStyle:'solid',outlineWidth:2,borderRadius:14}]}>
     <Card style={{padding:16,borderColor:colors.accent}}>
-      <Row><Copy style={{fontWeight:'700',flex:1}}>{item.title}</Copy>{opening&&<LoadingSpinner decorative color={colors.accent}/>}</Row><Copy>{item.body}</Copy>{error&&<Notice error>{error}</Notice>}<Copy small muted>{new Date(item.created_at).toLocaleString()}</Copy>
+      <Row><PresenceDot id={sender}/><Copy style={{fontWeight:'700',flex:1}}>{item.title}</Copy>{opening&&<LoadingSpinner decorative color={colors.accent}/>}</Row><Copy>{item.body}</Copy>{error&&<Notice error>{error}</Notice>}<Copy small muted>{new Date(item.created_at).toLocaleString()}</Copy>
     </Card>
   </Pressable>;
 }

@@ -92,3 +92,31 @@ test('a shared user link adds a friend and opens their conversation', async ({pa
   const people=await request.get('/messenger/people',{headers:{'X-User-Id':owner.id,'X-User-Password':owner.password}});
   expect(await people.json()).toEqual(expect.arrayContaining([expect.objectContaining({id:friend.id,is_friend:true})]));
 });
+
+test('a cached conversation resumes both cursors and applies a read receipt without fetching history',async({page,request})=>{
+  const user=await createUser(request,uniqueName('Sender'));
+  await loginAs(page,user);
+  const room={id:'a'.repeat(64),members:{[user.id]:'Sender',other:'Friend'},title:''};
+  const thread='/messenger/rooms/'+room.id;
+  const message={id:'33bac57c-ae59-478a-ad5e-c428cc475f50',sender:user.id,room,kind:'text',text:'Cached message',stamp:123};
+  await page.addInitScript(({userId,thread,message})=>{
+    const scope=JSON.stringify([location.origin,userId]);
+    localStorage.setItem('buildplay.chat.'+JSON.stringify([scope,thread]),JSON.stringify({
+      state:{items:[message],room:message.room,older:null},cursor:123,statusCursor:94,
+    }));
+  },{userId:user.id,thread,message});
+  const requested:string[]=[];
+  await page.route('**/messenger/inbox*',route=>route.fulfill({json:{items:[],older:null}}));
+  await page.route('**'+thread+'/info',route=>route.fulfill({json:room}));
+  await page.route(new RegExp(thread+'(?:[?].*)?$'),route=>{
+    const params=new URL(route.request().url()).searchParams;
+    requested.push(params.toString());
+    return route.fulfill({json:{items:[],room,older:null,receipts:{items:params.get('status_after')==='94'?
+      [{id:message.id,status:'read',stamp:95}]:[]}}});
+  });
+  await page.goto('/portal#chat='+room.id);
+  await expect(page.getByText(message.text,{exact:true})).toBeVisible();
+  await expect(page.getByLabel('Read',{exact:true})).toBeVisible();
+  expect(requested[0]).toBe('after=123&status_after=94');
+  expect(requested.every(query=>query.includes('after=123'))).toBe(true);
+});

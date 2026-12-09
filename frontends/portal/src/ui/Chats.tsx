@@ -95,7 +95,7 @@ function Avatar({label,index=0,id}:{label:string;index?:number;id?:string}){
   return <View style={[s.avatar,{backgroundColor:['#bacbff','#b3eddf','#efc5e9','#f5d4a1'][index%4]}]}>
     <Copy style={{color:'#192438',fontWeight:'800'}}>{label.trim().slice(0,1).toUpperCase()}</Copy><PresenceDot id={id} overlay/></View>;
 }
-function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGame:number;room:Room;me:string;scope:string;onCall:(v:Call)=>void;openInvite:(code:string)=>Promise<void>;back:()=>void;onPeople:()=>void}){
+function Thread({room,me,scope,readable,onCall,openInvite,back,onPeople,pickGame}:{readable:boolean;pickGame:number;room:Room;me:string;scope:string;onCall:(v:Call)=>void;openInvite:(code:string)=>Promise<void>;back:()=>void;onPeople:()=>void}){
   const {p,run,openMatch}=useApp();
   const path='/messenger/rooms/'+room.id, feed=useFeed(path,scope);
   const [draft,setDraft]=useState(''),[games,setGames]=useState(false),[query,setQuery]=useState('');
@@ -122,7 +122,7 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGa
   useEffect(()=>{
     let live=true,timer:ReturnType<typeof setTimeout>;
     const check=async()=>{
-      if(AppState.currentState==='active'&&(Platform.OS!=='web'||!document.hidden)){
+      if(readable&&AppState.currentState==='active'&&(Platform.OS!=='web'||!document.hidden)){
         const visible=await Promise.all(feed.page.items.filter(i=>i.sender!==me&&!seen.current.has(messageKey(i))).map(async i=>{
           const view=bubbles.current.get(messageKey(i));
           if(!view)return null;
@@ -147,7 +147,7 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGa
     const poll=async()=>{try{await check();}catch{}finally{if(live)timer=setTimeout(poll,1200);}};
     void poll();
     return()=>{live=false;clearTimeout(timer);};
-  },[feed.page.items,me,p.actions,room.id]);
+  },[feed.page.items,me,p.actions,room.id,readable]);
   const send=async(kind:Item['kind'],text='')=>{
     const id=randomUUID();
     setOutgoing(items=>[...items,{id,stamp:Date.now(),room,sender:me,kind,text,status:'pending'}]);
@@ -197,10 +197,10 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGa
   </View>;
 }
 
-export function Chats({initialRoom,friend,friendCode,onCall,openInvite,pickGame=0}:{pickGame?:number;initialRoom:string;friend:string;friendCode:string;onCall:(v:Call)=>void;openInvite:(v:string)=>Promise<void>}){
+export function Chats({initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0}:{readable?:boolean;pickGame?:number;initialRoom:string;friend:string;friendCode:string;onCall:(v:Call)=>void;openInvite:(v:string)=>Promise<void>}){
   const {p,openAccount}=useApp();
   if(!p.account)return <View style={s.panel}><Title>Chats</Title><Copy>Message friends, make a call, or play a game together.</Copy><Button onPress={openAccount}>Continue to chats</Button></View>;
-  return <Inbox key={JSON.stringify([p.baseUrl,p.account.id])} {...{initialRoom,friend,friendCode,onCall,openInvite,pickGame}}/>;
+  return <Inbox key={JSON.stringify([p.baseUrl,p.account.id])} {...{initialRoom,friend,friendCode,onCall,openInvite,readable,pickGame}}/>;
 }
 export function Calls({onCall}:{onCall:(call:Call)=>void}){
   const {p,openAccount}=useApp();
@@ -239,7 +239,7 @@ function CallList({onCall}:{onCall:(call:Call)=>void}){
     {!!feed.page.older&&<Button compact secondary icon={<NavigationGlyph kind="earlier"/>} onPress={()=>run(feed.older)}>{copyText('Earlier activity')}</Button>}
   </View>;
 }
-function Inbox({initialRoom,friend,friendCode,onCall,openInvite,pickGame=0}:Parameters<typeof Chats>[0]){
+function Inbox({initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0}:Parameters<typeof Chats>[0]){
   const {p,run}=useApp(),scope=JSON.stringify([p.baseUrl,p.account!.id]);
   const me=p.account!.canonical_user_id||p.account!.id,wide=useWindowDimensions().width>=820;
   const inbox=useFeed('/messenger/inbox',scope,true);
@@ -303,7 +303,7 @@ function Inbox({initialRoom,friend,friendCode,onCall,openInvite,pickGame=0}:Para
           <Avatar id={r.ids.length===1?r.ids[0]:undefined} label={r.title} index={j}/><View style={{flex:1}}><Copy style={{fontWeight:'700'}}>{r.title}</Copy><Copy muted small>{r.game}</Copy></View></Pressable>)}
         {!!inbox.page.older&&<Button compact secondary onPress={()=>run(inbox.older)}>Earlier conversations</Button>}</>}
     </View>}
-    {room&&!compose?<Thread key={room.id} {...{room,me,scope,onCall,openInvite,pickGame}} back={()=>setRoom(null)} onPeople={()=>setCompose(true)}/>:
+    {room&&!compose?<Thread key={room.id} {...{room,me,scope,onCall,openInvite,pickGame,readable}} back={()=>setRoom(null)} onPeople={()=>setCompose(true)}/>:
      wide&&<View style={[s.panel,s.empty]}><Title small>Choose a conversation</Title><Copy muted>Messages, calls, and shared games appear here.</Copy></View>}
   </View>;
 }

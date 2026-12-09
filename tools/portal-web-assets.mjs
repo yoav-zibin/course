@@ -71,7 +71,14 @@ self.addEventListener('fetch',event=>{
     client?.postMessage({type:'buildplay-http-error',method:request.method,path,status:result.status});
   }).catch(()=>{}));
 });
-self.addEventListener('push',event=>{if(!event.data)return;let data;try{data=event.data.json();}catch{return;}event.waitUntil((async()=>{await self.registration.showNotification(data.title||'BuildPlay',{body:data.body||'',tag:data.tag,icon:'/static/portal-icon-192.png',data:{url:data.url||'/portal',user_id:data.user_id,notification_id:data.notification_id}});for(const client of await self.clients.matchAll({type:'window',includeUncontrolled:true}))client.postMessage({type:'buildplay-notification',...data});})());});
+self.addEventListener('push',event=>{if(!event.data)return;let data;try{data=event.data.json();}catch{return;}event.waitUntil((async()=>{await self.registration.showNotification(data.title||'BuildPlay',{body:data.body||'',tag:data.tag,icon:'/static/portal-icon-192.png',data:{url:data.url||'/portal',user_id:data.user_id,notification_id:data.notification_id}});
+  const {delivery_proof,...notification}=data;
+  if(delivery_proof){
+    const fragment=new URLSearchParams(new URL(data.url,location.origin).hash.slice(1));
+    await fetch('/messenger/push-delivered',{method:'POST',credentials:'omit',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({proof:delivery_proof,recipient:data.user_id,room:fragment.get('chat'),sender:fragment.get('sender'),id:fragment.get('message')})}).catch(()=>{});
+  }
+  for(const client of await self.clients.matchAll({type:'window',includeUncontrolled:true}))client.postMessage({type:'buildplay-notification',...notification});})());});
 self.addEventListener('notificationclick',event=>{event.notification.close();let target;try{target=new URL(event.notification.data?.url||'/portal',location.origin);if(target.origin!==location.origin)target=new URL('/portal',location.origin);}catch{target=new URL('/portal',location.origin);}event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(clients=>{const client=clients.find(item=>new URL(item.url).origin===location.origin);return client?client.focus().then(()=>client.navigate(target.href)):self.clients.openWindow(target.href);}));});
 `;
 }

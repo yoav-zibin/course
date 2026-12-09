@@ -144,3 +144,25 @@ def test_presence_expires_without_a_foreground_heartbeat():
     assert friend in online(me, [friend])
     store.raw_put(store.ref("messenger_discovery", "presence/" + friend), {"owner": friend, "seen": 0})
     assert friend not in online(me, [friend])
+
+
+def test_chat_push_preview_and_browser_display_receipt():
+    from game_platform.tests.test_push import FakeNotifier, _subscribe_ok
+    notifier = FakeNotifier()
+    api = Api(store=query_store("chat_push"), push_notifier=notifier)
+    sender, recipient = [api.new_user(n) for n in ("Writer", "Reader")]
+    _subscribe_ok(api, recipient, "https://push.example.com/chat-reader")
+    room = api.ok("POST", "/messenger/rooms", as_user=sender, json={"members": [recipient]})
+    path = "/messenger/rooms/" + room["id"]
+    for kind in ("text", "audio", "video"):
+        nonce = str(uuid.uuid4())
+        api.ok("POST", path, as_user=sender, json={"kind": kind, "nonce": nonce, "text": "Hello from chat"})
+        push = notifier.messages[-1]
+        assert push.subscription.user_id == recipient and push.title == "Writer"
+        assert push.body == "Hello from chat" if kind == "text" else "Incoming " + kind + " call" in push.body
+        receipt = {"room": room["id"], "sender": sender, "id": nonce, "recipient": recipient}
+        api.ok("POST", "/messenger/push-delivered", json={**receipt, "proof": "x" * 43})
+        assert "status" not in api.ok("GET", path, as_user=sender)["items"][-1]
+        api.ok("POST", "/messenger/push-delivered", json={**receipt, "proof": push.delivery_proof})
+        assert api.ok("GET", path, as_user=sender)["items"][-1]["status"] == "delivered"
+    assert len({msg.tag for msg in notifier.messages}) == 3
