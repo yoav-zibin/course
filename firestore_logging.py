@@ -32,7 +32,7 @@ _listener.start()
 atexit.register(_listener.stop)
 
 
-def _record(method, request):
+def log_firestore_attempt(method, request=None):
     method = method.rsplit("/", 1)[-1]
     fields = {"rpc": method}
     if request_id := REQUEST_ID.get():
@@ -59,7 +59,7 @@ def _record(method, request):
 class _Interceptor(grpc.UnaryUnaryClientInterceptor, grpc.UnaryStreamClientInterceptor,
                    grpc.StreamStreamClientInterceptor):
     def intercept_unary_unary(self, continuation, details, request):
-        _record(details.method, request)
+        log_firestore_attempt(details.method, request)
         return continuation(details, request)
 
     intercept_unary_stream = intercept_unary_unary
@@ -67,7 +67,7 @@ class _Interceptor(grpc.UnaryUnaryClientInterceptor, grpc.UnaryStreamClientInter
     def intercept_stream_stream(self, continuation, details, requests):
         def logged_requests():
             for request in requests:
-                _record(details.method, request)
+                log_firestore_attempt(details.method, request)
                 yield request
 
         return continuation(details, logged_requests())

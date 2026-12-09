@@ -19,6 +19,7 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 from game_platform.agent_import import GameImport
+from game_platform.firestore_logging import log_firestore_attempt
 from game_platform.game_traces import inputs_hash
 from game_platform.public_game_state import uses_public_rules_state
 from game_platform.tools.publish_declarative_games import request, save_private
@@ -37,6 +38,7 @@ def current_metadata(game_id, token):
     path = f'projects/{PROJECT}/databases/(default)/documents/production_v3_games/{digest(game_id)}'
     query = Request('https://firestore.googleapis.com/v1/' + path,
                     headers={'Authorization': 'Bearer ' + token})
+    log_firestore_attempt('GetDocument')
     with urlopen(query, timeout=45) as response:
         return json.loads(json.load(response)['fields']['json']['stringValue'])
 
