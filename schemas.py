@@ -161,6 +161,7 @@ class UserUpdate(_Request):
 
 
 class UserOut(BaseModel):
+    user_code: str = ""
     id: str
     display_name: str
     picture_url: str = ""
@@ -193,6 +194,7 @@ class UserOut(BaseModel):
     def of(cls, user: User, *, own: bool = False) -> "UserOut":
         return cls(
             id=user.id,
+            user_code=user.user_code,
             notifications_enabled=user.notifications_enabled if own else None,
             notification_prompt_seen=user.notification_prompt_seen if own else None,
             notification_reminder_after_ms=user.notification_reminder_after_ms if own else None,
@@ -1082,6 +1084,8 @@ class OpponentInvite(_Request):
 
 
 class PreviousOpponentOut(BaseModel):
+    user_code: str
+    is_friend: bool
     user_id: str
     display_name: str
     picture_url: str

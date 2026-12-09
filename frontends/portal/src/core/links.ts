@@ -1,5 +1,5 @@
 export type PlayerLink = {kind: 'match'; id: string}
-  | {kind: 'game' | 'invite' | 'rematch' | 'chat' | 'friend' | 'app-login'; id: string}
+  | {kind: 'game' | 'invite' | 'rematch' | 'chat' | 'friend' | 'user' | 'app-login'; id: string}
   | {kind: 'screen'; id: 'games' | 'matches' | 'local' | 'chats' | 'calls'};
 
 const productionOrigins = ['https://buildplay.fun', 'https://www.buildplay.fun'];
@@ -21,6 +21,8 @@ export function playerLink(raw: string, baseUrl: string): PlayerLink | null {
   const path = url.protocol === 'buildplay:' && url.hostname === 'match' ? `/match${url.pathname}` : url.pathname;
   const game = /^\/game\/([A-Za-z0-9_-]{1,128})\/?$/.exec(path);
   if (game) return {kind: 'game', id: game[1]};
+  const user = /^\/user\/([a-z]{4,})\/?$/.exec(path);
+  if (user) return {kind: 'user', id: user[1]};
   const canonicalInvite = /^\/match\/([a-z]+)\/?$/.exec(path);
   if (canonicalInvite) return {kind: 'invite', id: canonicalInvite[1]};
   const legacyInvite = /^\/i\/([A-Za-z0-9_-]+)$/.exec(path);

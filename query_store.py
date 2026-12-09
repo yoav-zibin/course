@@ -72,6 +72,7 @@ INTERNAL_COLLECTIONS = ANALYTICS_KINDS | frozenset(
         "translation_bundles",
         "counters",
         "identities",
+        "user_codes",
         "retired_match_codes",
         "endpoints",
         "requests",
@@ -1462,11 +1463,19 @@ class QueryStore:
         value = self.raw_get(self.ref("identities", json.dumps([kind, identifier])))
         return self.get_user(value["user_id"]) if value else None
 
+    def user_code_is_claimed(self, code):
+        return self._registered_key_exists("user_codes", code)
+
+    def user_id_for_code(self, code):
+        return (self.raw_get(self.ref("user_codes", code)) or {}).get("user_id")
+
     def put_user(self, user):
         with self.atomic():
             self.assert_account_write_allowed([user.id])
             previous = self.raw_get(self.ref("users", user.id))
             old_user = ADAPTERS["users"].validate_json(previous["json"]) if previous and not previous.get("tombstone") else None
+            if user.user_code and (not old_user or not old_user.user_code):
+                self.raw_put(self.ref("user_codes", user.user_code), {"user_id": user.id})
             # Profile/lifecycle/inbox writes must not re-write hundreds of
             # unchanged identity reservations and exhaust the transaction cap.
             old_accounts = {(a.kind, a.identifier) for a in old_user.linked_accounts} if old_user else set()
@@ -1623,6 +1632,9 @@ class QueryStore:
         from game_platform.recruitment_history import mark_deleted
         with self.atomic():
             mark_deleted(self, user_id, at=dt.datetime.now(dt.UTC))
+            user = self.get_user(user_id)
+            if user and user.user_code:
+                self.raw_put(self.ref("user_codes", user.user_code), {"retired": True})
             self._delete("users", user_id)
 
     def prune_user_entity_indexes(self, user_id):

@@ -103,6 +103,8 @@ class Store(Protocol):
         self, bug_id: str, review: dict[str, Any]
     ) -> dict[str, Any] | None: ...
 
+    def user_code_is_claimed(self, code: str) -> bool: ...
+    def user_id_for_code(self, code: str) -> str | None: ...
     def put_user(self, user: User) -> None: ...
 
     def get_user(self, user_id: str) -> User | None: ...
@@ -325,6 +327,7 @@ class Snapshot:
     invite_history: tuple[dict[str, Any], ...] = ()
     funnel_events: tuple[dict[str, Any], ...] = ()
     funnel_totals: tuple[dict[str, Any], ...] = ()
+    retired_user_codes: tuple[str, ...] = ()
     retired_match_codes: tuple[str, ...] = ()
 
 
@@ -355,6 +358,7 @@ class InMemoryStore:
         self._push_subscriptions: dict[str, WebPushSubscription] = {}
         # Secondary index, endpoint -> subscription id; endpoints are unique.
         self._push_subscription_ids_by_endpoint: dict[str, str] = {}
+        self._user_codes: dict[str, str | None] = {}
         self._retired_match_codes: set[str] = set()
         self._invites: dict[str, Invite] = {}
         self._game_version_errors: list[GameVersionError] = []
@@ -375,6 +379,7 @@ class InMemoryStore:
     @classmethod
     def of_snapshot(cls, snapshot: Snapshot) -> "InMemoryStore":
         store = cls()
+        store._user_codes.update(dict.fromkeys(snapshot.retired_user_codes))
         store._retired_match_codes.update(snapshot.retired_match_codes)
         for kind in ANALYTICS_KINDS:
             for row in getattr(snapshot, kind):
@@ -423,6 +428,7 @@ class InMemoryStore:
     def snapshot(self) -> Snapshot:
         # Records are immutable, so a shallow copy is a consistent snapshot.
         return Snapshot(
+            retired_user_codes=tuple(sorted(code for code, owner in self._user_codes.items() if owner is None)),
             retired_match_codes=tuple(sorted(self._retired_match_codes)),
             recruitment_nodes=tuple(copy.deepcopy(list(self._analytics["recruitment_nodes"].values()))),
             invite_history=tuple(copy.deepcopy(list(self._analytics["invite_history"].values()))),
@@ -575,7 +581,15 @@ class InMemoryStore:
             if feedback.reporter_user_id == reporter_user_id and since <= feedback.created_at <= until
         ]
 
+    def user_code_is_claimed(self, code: str) -> bool:
+        return code in self._user_codes
+
+    def user_id_for_code(self, code: str) -> str | None:
+        return self._user_codes.get(code)
+
     def put_user(self, user: User) -> None:
+        if user.user_code:
+            self._user_codes[user.user_code] = user.id
         previous = self._users.get(user.id)
         old_accounts = (
             {(account.kind, account.identifier) for account in previous.linked_accounts}
@@ -612,6 +626,8 @@ class InMemoryStore:
         from game_platform.recruitment_history import mark_deleted
         mark_deleted(self, user_id, at=dt.datetime.now(dt.UTC))
         user = self._users.pop(user_id, None)
+        if user and user.user_code:
+            self._user_codes[user.user_code] = None
         if user is None:
             return
         for account in user.linked_accounts:

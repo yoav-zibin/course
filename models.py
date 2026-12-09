@@ -140,8 +140,11 @@ class User:
     # Defaults to empty so older account records load unchanged.
     recent_game_ids: tuple[str, ...] = ()
     recent_games_backfilled: bool = False
+    user_code: str = ""
+    friend_ids: frozenset[str] = frozenset()
+    # Existing field stores opponents without a known friend relationship.
     previous_opponent_ids: frozenset[str] = frozenset()
-    previous_opponents_backfilled: bool = False
+    opponent_groups_backfilled: bool = False
     token_balance: int = 0
     game_ratings: dict[str, int] = field(default_factory=dict)
     # Awarded only after a successful Google, phone or email login. Persisted

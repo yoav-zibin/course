@@ -205,6 +205,14 @@ class SavingStore:
         with self._lock:
             return self._inner.page_popularity(limit, after)
 
+    def user_code_is_claimed(self, code):
+        with self._lock:
+            return self._inner.user_code_is_claimed(code)
+
+    def user_id_for_code(self, code):
+        with self._lock:
+            return self._inner.user_id_for_code(code)
+
     def put_user(self, user: User) -> None:
         with self._lock:
             self._inner.put_user(user)

@@ -686,7 +686,7 @@ def list_users(
     if len(wanted) > 200:
         raise InvalidRequestError("at most 200 user ids per request")
     return [
-        UserOut.of(user, own=caller_id is not None and caller_id == user.id)
+        UserOut.of(platform.ensure_user_code(user) if caller_id == user.id else user, own=caller_id == user.id)
         for user in platform.get_users(wanted)
     ]
 
@@ -695,6 +695,8 @@ def list_users(
 def get_user(platform: Platform, user_id: str, caller_id: OptionalCallerId) -> UserOut:
     """Private profile details are included only for the caller."""
     user = platform.get_user(user_id)
+    if caller_id == user.id:
+        user = platform.ensure_user_code(user)
     return UserOut.of(user, own=caller_id is not None and caller_id == user.id)
 
 
@@ -1378,14 +1380,20 @@ def join_match(platform: Platform, caller_id: CallerId, match_id: str,
     )
 
 
+@router.put("/friends/{user_code}")
+def add_friend(platform: Platform, caller_id: CallerId, user_code: str) -> UserOut:
+    return UserOut.of(platform.friend_by_code(caller_id, user_code))
+
+
 @router.get("/matches/{match_id}/previous-opponents")
 def list_match_opponents(platform: Platform, caller_id: CallerId, match_id: str,
                          response: Response) -> list[PreviousOpponentOut]:
     response.headers["Cache-Control"] = "private, no-store"
     return [
-        PreviousOpponentOut(user_id=user.id, display_name=user.display_name, picture_url=user.picture_url,
-                            rating=rating, invited=invited)
-        for user, rating, invited in platform.list_match_opponents(caller_id=caller_id, match_id=match_id)
+        PreviousOpponentOut(user_id=user.id, user_code=platform.ensure_user_code(user).user_code,
+                            display_name=user.display_name, picture_url=user.picture_url,
+                            rating=rating, invited=invited, is_friend=is_friend)
+        for user, rating, invited, is_friend in platform.list_match_opponents(caller_id=caller_id, match_id=match_id)
     ]
 
 
@@ -1981,6 +1989,13 @@ def current_portal_entry() -> FileResponse:
 def game_page(game_id: str) -> FileResponse:
     if re.fullmatch(r"[A-Za-z0-9_-]{1,128}", game_id) is None:
         raise HTTPException(404, "game not found")
+    return FileResponse(_STATIC_DIR / "app/index.html", headers={"Cache-Control": "no-store"})
+
+
+@debug_router.get("/user/{code}")
+def user_link(code: str) -> FileResponse:
+    if re.fullmatch(r"[a-z]{4,}", code) is None:
+        raise HTTPException(404, "user code not found")
     return FileResponse(_STATIC_DIR / "app/index.html", headers={"Cache-Control": "no-store"})
 
 

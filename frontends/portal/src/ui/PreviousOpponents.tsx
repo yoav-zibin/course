@@ -12,6 +12,8 @@ type Opponent = {
   picture_url: string;
   rating: number;
   invited: boolean;
+  is_friend: boolean;
+  user_code: string;
 };
 
 export function PreviousOpponents({match}: {match: Match}) {
@@ -52,18 +54,24 @@ export function PreviousOpponents({match}: {match: Match}) {
   </Row>;
   if (!available.length) return null;
   return <View style={{gap: 8}}>
-    <Title small>{copyText('Previous opponents')}</Title>
-    {available.map(opponent => <Row key={opponent.user_id}>
-      {!!opponent.picture_url && <Image source={{uri: new URL(opponent.picture_url, p.baseUrl).href}}
-        style={{width: 32, height: 32, borderRadius: 16}} />}
-      <View style={{flex: 1, minWidth: 100}}>
-        <Copy>{opponent.display_name}</Copy>
-        <Copy small muted>{copyText('{v0} Elo', {v0: opponent.rating})}</Copy>
-      </View>
-      {opponent.invited ? <Copy small muted>{copyText('Invited')}</Copy>
-        : <Button icon={<NavigationGlyph kind="plus"/>} compact secondary disabled={sending || !p.network || p.loading} onPress={() => invite(opponent.user_id)}>
-          {autoAccept ? copyText('Add to match') : copyText('Send invite')}
-        </Button>}
-    </Row>)}
+    {[true, false].map(isFriend => {
+      const group = available.filter(opponent => opponent.is_friend === isFriend);
+      return group.length > 0 && <View key={String(isFriend)} style={{gap: 8}}>
+        <Title small>{copyText(isFriend ? 'Friends' : 'Random opponents')}</Title>
+        {group.map(opponent => <Row key={opponent.user_id}>
+            {!!opponent.picture_url && <Image source={{uri: new URL(opponent.picture_url, p.baseUrl).href}}
+              style={{width: 32, height: 32, borderRadius: 16}} />}
+            <View style={{flex: 1, minWidth: 100}}>
+              <Copy>{opponent.display_name}</Copy>
+              <Copy small muted>{opponent.user_code}</Copy>
+              <Copy small muted>{copyText('{v0} Elo', {v0: opponent.rating})}</Copy>
+            </View>
+            {opponent.invited ? <Copy small muted>{copyText('Invited')}</Copy>
+              : <Button icon={<NavigationGlyph kind="plus"/>} compact secondary disabled={sending || !p.network || p.loading} onPress={() => invite(opponent.user_id)}>
+                {autoAccept ? copyText('Add to match') : copyText('Send invite')}
+              </Button>}
+          </Row>)}
+      </View>;
+    })}
   </View>;
 }

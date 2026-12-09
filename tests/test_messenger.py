@@ -77,3 +77,19 @@ def test_saved_contacts_are_private_and_notify_once_when_a_contact_joins():
     notices = [n for n in items if n["event"] == "contact_on_buildplay"]
     assert [n["body"] for n in notices] == ["Player"]
     assert all(n["event"] != "contact_on_buildplay" for n in api.ok("GET", "/users/me/notifications", as_user=friend.id)["items"])
+
+
+def test_group_picker_combines_selected_people_and_user_codes():
+    api = Api(store=query_store("recipient_groups"))
+    owner, selected, typed = [api.new_user(name) for name in ("Host", "Selected", "Typed")]
+    code = api.platform.get_user(typed).user_code
+    room = api.ok("POST", "/messenger/rooms", as_user=owner,
+                  json={"members": [selected], "member_codes": [code.upper(), code]})
+    assert set(room["members"]) == {owner, selected, typed}
+    assert api.platform.get_user(owner).friend_ids == {typed}
+    for kind in ("audio", "video"):
+        api.ok("POST", "/messenger/rooms/" + room["id"], as_user=owner,
+               json={"nonce": str(uuid.uuid4()), "kind": kind})
+    for uid in (typed, selected):
+        inbox = api.ok("GET", "/messenger/inbox", as_user=uid)
+        assert {row["kind"] for row in inbox["items"]} == {"audio", "video"}

@@ -16,7 +16,8 @@ from game_platform.push import PushMessage
 
 
 class Conversation(BaseModel):
-    members: list[str] = Field(min_length=1, max_length=7)
+    members: list[str] = Field(default_factory=list, max_length=7)
+    member_codes: list[str] = Field(default_factory=list, max_length=7)
     title: str = Field(default="", max_length=80)
 
 
@@ -184,7 +185,11 @@ def install(app):
         ensure_store(platform)
         with platform._lock:
             ids = {platform._resolve_replaced(platform._require_user(i)).id for i in body.members}
+            for code in body.member_codes:
+                ids.add(platform.friend_by_code(caller_id, code).id)
             ids.add(caller_id)
+            if len(ids) > 8:
+                raise HTTPException(400, "Choose up to seven other players")
             if len(ids) < 2:
                 raise HTTPException(400, "Choose another player")
             return thread(platform, ids, body.title.strip())
@@ -218,10 +223,20 @@ def install(app):
 
     @app.get("/messenger/people")
     def people(platform: Platform, caller_id: CallerId):
+        platform._backfill_previous_opponents(caller_id)
         user = platform._require_user(caller_id)
-        ids = sorted(user.blocked_user_ids | user.previous_opponent_ids)
-        return [{"id": u.id, "name": u.display_name, "blocked": u.id in user.blocked_user_ids}
-                for i in ids if (u := platform._store.get_user(i))]
+        people = {}
+        for uid in user.blocked_user_ids | user.previous_opponent_ids | user.friend_ids:
+            person = platform._opponent_account(uid)
+            if not person or person.id == caller_id or person.id in people:
+                continue
+            aliases = {person.id, *person.replaced_user_ids}
+            people[person.id] = {
+                "id": person.id, "name": person.display_name,
+                "user_code": platform.ensure_user_code(person).user_code,
+                "is_friend": bool(user.friend_ids & aliases), "blocked": bool(user.blocked_user_ids & aliases),
+            }
+        return sorted(people.values(), key=lambda row: (not row["is_friend"], row["name"].casefold(), row["id"]))
 
     @app.put("/messenger/blocks/{user_id}")
     def block(user_id: str, platform: Platform, caller_id: CallerId, blocked: bool = True):

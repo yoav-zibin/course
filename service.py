@@ -462,6 +462,7 @@ class GamePlatform:
         new_notification_id: Callable[[], str] = _new_id,
         new_password: Callable[[], str] = _new_password,
         new_verification_code: Callable[[], str] = _new_verification_code,
+        new_user_code: Callable[[], str] = _new_invite_token,
         new_invite_token: Callable[[], str] = _new_invite_token,
         new_invite_allocation_id: Callable[[], str] = _new_id,
         new_seed: Callable[[], int] = _new_seed,
@@ -524,6 +525,7 @@ class GamePlatform:
         self._new_notification_id = new_notification_id
         self._new_password = new_password
         self._new_verification_code = new_verification_code
+        self._new_user_code = new_user_code
         self._new_invite_token = new_invite_token
         self._new_invite_allocation_id = new_invite_allocation_id
         self._new_seed = new_seed
@@ -1025,6 +1027,7 @@ class GamePlatform:
             user_id = self._new_id()
             user = User(
                 id=user_id,
+                user_code=self._unused_short_code(self._new_user_code, self._store.user_code_is_claimed),
                 display_name=display_name,
                 email=email,
                 picture_url=user_avatar(picture_url.strip()),
@@ -1113,6 +1116,47 @@ class GamePlatform:
             self._saved_locales.clear()
         self._saved_locales[user_id] = (time.monotonic(), locale)
         return locale
+
+    @staticmethod
+    def _unused_short_code(generate: Callable[[], str], claimed: Callable[[str], bool]) -> str:
+        collisions = 0
+        while True:
+            code = generate()
+            if re.fullmatch(r"[a-z]{4}", code) is None:
+                raise InvalidRequestError("invite codes must be four lowercase letters")
+            code += "".join(secrets.choice("abcdefghijklmnopqrstuvwxyz")
+                            for _ in range(collisions // INVITE_ATTEMPTS_PER_LENGTH))
+            if not claimed(code):
+                return code
+            collisions += 1
+
+    def ensure_user_code(self, user: User) -> User:
+        if user.user_code:
+            return user
+        with self._lock:
+            user = self.get_user(user.id)
+            if not user.user_code:
+                user = replace(user, user_code=self._unused_short_code(self._new_user_code, self._store.user_code_is_claimed))
+                self._store.put_user(user)
+            return user
+
+    def friend_by_code(self, caller_id: str, code: str) -> User:
+        with self._lock:
+            uid = self._store.user_id_for_code(code.strip().lower())
+            friend = self._opponent_account(uid) if uid else None
+            if friend is None:
+                raise NotFoundError("user code not found")
+            owner = self._require_user(caller_id)
+            if owner.blocked_user_ids.intersection((friend.id, *friend.replaced_user_ids)) or (
+                    friend.blocked_user_ids.intersection((owner.id, *owner.replaced_user_ids))):
+                raise ForbiddenError("friend unavailable")
+            if friend.id == owner.id:
+                raise InvalidRequestError("choose another player's code")
+            aliases = {friend.id, *friend.replaced_user_ids}
+            if friend.id not in owner.friend_ids or owner.previous_opponent_ids & aliases:
+                self._store.put_user(replace(owner, friend_ids=(owner.friend_ids - aliases) | {friend.id},
+                                             previous_opponent_ids=owner.previous_opponent_ids - aliases))
+            return friend
 
     def get_user(self, user_id: str) -> User:
         # Reads only, so no lock: on Firestore the lock is a transaction (a round trip to
@@ -1784,10 +1828,11 @@ class GamePlatform:
             linked_accounts=(*into.linked_accounts, *moved),
             token_balance=into.token_balance + source.token_balance,
             game_ratings=ratings.merge_ratings(into.game_ratings, source.game_ratings),
+            friend_ids=(into.friend_ids | source.friend_ids) - {into.id, *replaced_ids},
             previous_opponent_ids=(into.previous_opponent_ids | source.previous_opponent_ids)
-            - {into.id, *replaced_ids},
-            previous_opponents_backfilled=(
-                into.previous_opponents_backfilled and source.previous_opponents_backfilled
+            - {into.id, *replaced_ids} - into.friend_ids - source.friend_ids,
+            opponent_groups_backfilled=(
+                into.opponent_groups_backfilled and source.opponent_groups_backfilled
             ),
             verified_login_bonus_granted=(
                 into.verified_login_bonus_granted or source.verified_login_bonus_granted
@@ -1836,6 +1881,7 @@ class GamePlatform:
                     replaced_by_user_id=into_user_id,
                     token_balance=0,
                     game_ratings={},
+                    friend_ids=frozenset(),
                     previous_opponent_ids=frozenset(),
                     notifications=(),
                     linked_accounts=(),
@@ -2610,7 +2656,7 @@ class GamePlatform:
         for user_id in match.human_user_ids:
             self._record_recent_game_for_user(user_id, match.game_id, occurred_at=match.updated_at)
         if match.effective_match_kind == "multiplayer":
-            self._record_previous_opponents(match.active_human_user_ids)
+            self._record_previous_opponents(match.active_human_user_ids, friends=match.matchmaking_elo_floor is None)
 
     def _opponent_account(self, user_id: str) -> User | None:
         user = self._store.get_user(user_id)
@@ -2620,7 +2666,7 @@ class GamePlatform:
             return None
 
     def _record_previous_opponents(
-        self, user_ids: Iterable[str], *, joining_user_id: str | None = None,
+        self, user_ids: Iterable[str], *, friends: bool, joining_user_id: str | None = None,
     ) -> None:
         users = {}
         for user_id in user_ids:
@@ -2630,8 +2676,10 @@ class GamePlatform:
             opponents = users.keys() - {user.id}
             if joining_user_id is not None and user.id != joining_user_id:
                 opponents &= {joining_user_id}
-            if not opponents.issubset(user.previous_opponent_ids):
-                self._store.put_user(replace(user, previous_opponent_ids=user.previous_opponent_ids | opponents))
+            friend_ids = user.friend_ids | opponents if friends else user.friend_ids
+            random_ids = (user.previous_opponent_ids | opponents) - friend_ids
+            if friend_ids != user.friend_ids or random_ids != user.previous_opponent_ids:
+                self._store.put_user(replace(user, friend_ids=friend_ids, previous_opponent_ids=random_ids))
 
     def _record_recent_game_for_user(
         self, user_id: str, game_id: str, *, occurred_at: dt.datetime | None = None
@@ -3283,7 +3331,7 @@ class GamePlatform:
                     )
                 )
             self._record_recent_game_for_user(caller_id, saved.game_id, occurred_at=saved.updated_at)
-            self._record_previous_opponents(joined_match.active_human_user_ids, joining_user_id=caller_id)
+            self._record_previous_opponents(joined_match.active_human_user_ids, friends=joined_match.matchmaking_elo_floor is None, joining_user_id=caller_id)
         joiner = self._store.get_user(caller_id)
         if (getattr(self._store, "scalable", False) and saved.invite_code
                 and 2 <= len(saved.active_human_user_ids) <= 8):
@@ -3332,7 +3380,7 @@ class GamePlatform:
 
     def list_match_opponents(
         self, *, caller_id: str, match_id: str,
-    ) -> list[tuple[User, int, bool]]:
+    ) -> list[tuple[User, int, bool, bool]]:
         def read_lobby():
             match = self._opponent_invite_match(caller_id, match_id)
             self._check_opponent_invite_lobby(match)
@@ -3346,14 +3394,15 @@ class GamePlatform:
             owner = self._require_user(caller_id)
             excluded = {caller_id, *match.human_user_ids, *match.removed_user_ids}
             users = {}
-            for user_id in sorted(owner.previous_opponent_ids):
+            for user_id in sorted(owner.previous_opponent_ids | owner.friend_ids):
                 user = self._opponent_account(user_id)
                 if user is None or excluded.intersection((user.id, *user.replaced_user_ids)):
                     continue
                 users[user.id] = user
             return [
                 (user, user.game_ratings.get(match.game_id, ratings.INITIAL_RATING),
-                 bool(match.invited_opponent_ids.intersection((user.id, *user.replaced_user_ids))))
+                 bool(match.invited_opponent_ids.intersection((user.id, *user.replaced_user_ids))),
+                 not owner.friend_ids.isdisjoint((user.id, *user.replaced_user_ids)))
                 for user in sorted(users.values(), key=lambda user: (user.display_name.casefold(), user.id))
             ]
 
@@ -3365,10 +3414,11 @@ class GamePlatform:
         with self._lock:
             match = self._opponent_invite_match(caller_id, match_id)
             owner = self._require_user(caller_id)
+            known = owner.friend_ids | owner.previous_opponent_ids
             player = self._opponent_account(user_id)
             if (player is None or player.id == caller_id
-                    or owner.previous_opponent_ids.isdisjoint((player.id, *player.replaced_user_ids))
-                    and not any(self._opponent_account(uid) == player for uid in owner.previous_opponent_ids)):
+                    or known.isdisjoint((player.id, *player.replaced_user_ids))
+                    and not any(self._opponent_account(uid) == player for uid in known)):
                 raise NotFoundError("previous opponent not found")
             player_ids = {player.id, *player.replaced_user_ids}
             if not player_ids.isdisjoint(match.human_user_ids):
@@ -4889,29 +4939,20 @@ class GamePlatform:
         claimed = getattr(self._store, "invite_code_is_claimed", None)
         if claimed is None:
             claimed = lambda code: self._store.get_invite(code) is not None
-        collisions = 0
-        while True:
-            code = self._new_invite_token()
-            if re.fullmatch(r"[a-z]{4}", code) is None:
-                raise InvalidRequestError("invite codes must be four lowercase letters")
-            code += "".join(secrets.choice("abcdefghijklmnopqrstuvwxyz")
-                            for _ in range(collisions // INVITE_ATTEMPTS_PER_LENGTH))
-            if claimed(code):
-                collisions += 1
-                continue
-            invite = Invite(
-                token=code, allocation_id=self._new_invite_allocation_id(),
-                match_id=match.id,
-                created_by_user_id=match.owner_user_id,
-                created_at=at,
-                expires_at=None,
-            )
-            self._store.put_invite(invite)
-            conversion_funnel.archive_invite(self._store, invite)
-            conversion_funnel.record_event(self._store, "invite_created", at=at,
-                identity="invite:" + invite.allocation_id, match_id=match.id,
-                owner_user_id=match.owner_user_id, invite_allocation_id=invite.allocation_id)
-            return replace(match, invite_code=code)
+        code = self._unused_short_code(self._new_invite_token, claimed)
+        invite = Invite(
+            token=code, allocation_id=self._new_invite_allocation_id(),
+            match_id=match.id,
+            created_by_user_id=match.owner_user_id,
+            created_at=at,
+            expires_at=None,
+        )
+        self._store.put_invite(invite)
+        conversion_funnel.archive_invite(self._store, invite)
+        conversion_funnel.record_event(self._store, "invite_created", at=at,
+            identity="invite:" + invite.allocation_id, match_id=match.id,
+            owner_user_id=match.owner_user_id, invite_allocation_id=invite.allocation_id)
+        return replace(match, invite_code=code)
 
     def _ensure_match_invite(self, match: Match) -> Match:
         if match.invite_code:
@@ -5280,8 +5321,8 @@ class GamePlatform:
         def load_user():
             return self._resolve_replaced(self._require_user(caller_id))
 
-        def previous_opponents(user_ids: tuple[str, ...]) -> set[str]:
-            opponents = set()
+        def previous_opponents(user_ids: tuple[str, ...]) -> tuple[set[str], set[str]]:
+            friends, opponents = set(), set()
             for user_id in user_ids:
                 if getattr(store, "scalable", False):
                     for row in store.iter_started_match_headers(user_id):
@@ -5291,7 +5332,8 @@ class GamePlatform:
                             continue
                         players = {seat["user_id"] for seat in seats if seat.get("user_id")}
                         if user_id in players:
-                            opponents.update(players)
+                            group = friends if row.get("matchmaking_elo_floor") is None else opponents
+                            group.update(players)
                 else:
                     for match in store.list_matches_involving(user_id):
                         if (match.effective_match_kind == "multiplayer"
@@ -5301,24 +5343,26 @@ class GamePlatform:
                                     or match.initial_turn_player_indices is not None
                                     or match.end_reason == "finished"
                                 ))):
-                            opponents.update(match.human_user_ids)
-            return opponents.difference(user_ids)
+                            group = friends if match.matchmaking_elo_floor is None else opponents
+                            group.update(match.human_user_ids)
+            return friends.difference(user_ids), opponents.difference(user_ids)
 
         while True:
             user = self._plain_read(load_user)
-            if user.previous_opponents_backfilled:
+            if user.opponent_groups_backfilled:
                 return
             accounts = (user.id, *user.replaced_user_ids)
-            historical_ids = self._plain_read(lambda: previous_opponents(accounts))
+            friend_ids, historical_ids = self._plain_read(lambda: previous_opponents(accounts))
             with self._lock:
                 current = load_user()
-                if current.previous_opponents_backfilled:
+                if current.opponent_groups_backfilled:
                     return
                 if accounts != (current.id, *current.replaced_user_ids):
                     continue
                 store.put_user(replace(
-                    current, previous_opponents_backfilled=True,
-                    previous_opponent_ids=current.previous_opponent_ids | historical_ids,
+                    current, opponent_groups_backfilled=True,
+                    friend_ids=current.friend_ids | friend_ids,
+                    previous_opponent_ids=(current.previous_opponent_ids | historical_ids) - current.friend_ids - friend_ids,
                 ))
                 return
 

@@ -82,7 +82,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   const [screen, setScreen] = useState<Screen>('games');
   const [home,setHome]=useState(!localOnly&&(Platform.OS!=='web'||(!window.location.hash&&!window.location.search)));
   const [pickGame,setPickGame]=useState(0);
-  const [chat,setChat]=useState(''),[friend,setFriend]=useState('');
+  const [chat,setChat]=useState(''),[friend,setFriend]=useState(''),[friendCode,setFriendCode]=useState('');
   const [call,setCall]=useState<(Call & {owner:string})|null>(null);
   const chatScope=JSON.stringify([p.baseUrl,p.account?.id]);
   useEffect(()=>{setCall(null);},[chatScope]);
@@ -169,7 +169,8 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     else if(target.kind==='match')await openMatch(target.id);
     else if(target.kind==='game')await openGame(target.id,true);
     else if(target.kind==='rematch')await openMatch(target.id);
-    else if(target.kind==='chat'||target.kind==='friend') {
+    else if(target.kind==='chat'||target.kind==='friend'||target.kind==='user') {
+      setFriendCode(target.kind==='user'?target.id:'');
       clearInvite();p.actions.clearGame();setChat(target.kind==='chat'?target.id:'');setFriend(target.kind==='friend'?target.id:'');setScreen('chats');
     }
     else if(target.kind==='screen') {clearInvite();p.actions.clearGame();setScreen(target.id);}
@@ -179,8 +180,8 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     const scope = notificationScope.current, guard = () => {if (scope !== notificationScope.current) throw new AccountScopeChangedError();};
     const target = notificationTarget(raw, p.baseUrl); if (!target) throw new Error(copyText('This notification link is unavailable.'));
     if (target.kind === 'invite') {await openInvite(target.id); guard();}
-    else if(target.kind==='friend'){navigate('chats');setChat('');setFriend(target.id);writeRoute('friend='+encodeURIComponent(target.id));}
-    else if(target.kind==='chat'){navigate('chats');setFriend('');setChat(target.id);writeRoute('chat='+target.id);}
+    else if(target.kind==='friend'){navigate('chats');setChat('');setFriendCode('');setFriend(target.id);writeRoute('friend='+encodeURIComponent(target.id));}
+    else if(target.kind==='chat'){navigate('chats');setFriendCode('');setFriend('');setChat(target.id);writeRoute('chat='+target.id);}
     else await openMatch(target.id);
   };
   const notificationDelivery = useNotificationDelivery(p, openNotificationUrl, setNotice, localOnly);
@@ -363,7 +364,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   React.useImperativeHandle(headerNavigation,()=>({games:()=>navigate('games'),account:()=>openHeaderDialog('account'),notifications:()=>openHeaderDialog('inbox')}));
   const navigationProps={
     gamesLabel:t('ui.portal.nav_games','Games'),matchesLabel:t('ui.portal.nav_matches','Matches'),
-    onCalls:()=>navigate('calls'),onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),onChats:()=>{setFriend('');setChat('');navigate('chats');},
+    onCalls:()=>navigate('calls'),onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),onChats:()=>{setFriendCode('');setFriend('');setChat('');navigate('chats');},
   };
   const drawerItems=<PortalDrawerItems baseUrl={p.baseUrl} account={p.account} unread={p.unreadNotifications} ready={p.ready}
         {...navigationProps} selected={gameVisible||screen==='local'?'matches':screen}
@@ -375,7 +376,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   </>;
   const chatHome=p.messengerAvailable&&home&&screen==='games'&&!p.selectedGameId&&!gameVisible;
   const Chats=(chatHome||screen==='chats')?(require('./ui/Chats') as typeof import('./ui/Chats')).Chats:null;
-  const chatView=Chats&&<Chats pickGame={pickGame} initialRoom={chat} friend={friend} openInvite={openInvite} onCall={v=>setCall({...v,owner:chatScope})}/>;
+  const chatView=Chats&&<Chats pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={v=>setCall({...v,owner:chatScope})}/>;
   const Calls=screen==='calls'?(require('./ui/Chats') as typeof import('./ui/Chats')).Calls:null;
   const CallOverlay=call?(require('./ui/CallOverlay') as typeof import('./ui/CallOverlay')).CallOverlay:null;
   const contentBody=<>
@@ -421,7 +422,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
           {gameDetails?<View style={[s.content,s.detailContent,{padding:width<600?14:28}]}>{contentBody}</View>:contentBody}
         </ScrollView>}
       </View>
-      {CallOverlay&&call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{setPickGame(v=>v+1);navigate('chats');setFriend('');setChat(call.room);}}/>}
+      {CallOverlay&&call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{setPickGame(v=>v+1);navigate('chats');setFriendCode('');setFriend('');setChat(call.room);}}/>}
       {!matchMenuOpen&&!account&&!inbox&&<NotificationPrompt/>}
       {account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}
       {inbox!==null&&<NotificationInbox visible={inbox} onClose={()=>setInbox(false)} onOpen={openNotification}/>}

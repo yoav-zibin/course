@@ -71,8 +71,37 @@ def test_backfill_and_invite_resolve_aliases_and_skip_missing_accounts(api):
     assert api.request("POST", path + "/invite-opponent", as_user=host, json={"user_id": stranger}).status_code == 404
     assert api.ok("GET", path + "/previous-opponents", as_user=host) == [
         {"user_id": survivor, "display_name": "Survivor", "picture_url": stored_survivor.picture_url,
-         "rating": 1430, "invited": False},
+         "user_code": stored_survivor.user_code, "rating": 1430, "invited": False, "is_friend": True},
     ]
-    assert store.get_user(host).previous_opponent_ids.issuperset({alias, survivor})
+    assert alias in store.get_user(host).friend_ids
     joined = api.ok("POST", path + "/invite-opponent", as_user=host, json={"user_id": alias})
     assert [row["user_id"] for row in joined["players"]] == [host, survivor]
+
+
+def test_friend_code_promotes_random_opponent_and_survives_repeated_open(api):
+    host, other = (api.new_user(name) for name in ("Host", "Other"))
+    game_id = api.new_game(owner=host, allowed_player_counts=(2,))
+    for player in (host, other):
+        api.ok("POST", "/matches/random-opponent", as_user=player, json={"game_id": game_id, "target_player_count": 2})
+    path, _ = lobby(api, host, game_id)
+    [opponent] = api.ok("GET", path + "/previous-opponents", as_user=host)
+    assert opponent["user_id"] == other and not opponent["is_friend"]
+    for _ in range(2):
+        result = api.ok("PUT", "/friends/" + opponent["user_code"], as_user=host)
+        assert result["id"] == other
+    [friend] = api.ok("GET", path + "/previous-opponents", as_user=host)
+    assert friend["is_friend"] and friend["user_code"] == opponent["user_code"]
+    host_account = api.platform.get_user(host)
+    assert other in host_account.friend_ids and other not in host_account.previous_opponent_ids
+
+
+def test_user_code_collisions_grow_in_length_and_retired_codes_stay_reserved(api, monkeypatch):
+    api.platform._new_user_code = lambda: "same"
+    monkeypatch.setattr("game_platform.service.secrets.choice", lambda alphabet: "z")
+    store = api.platform._store
+    for code in ("same", "samez", "samezz"):
+        uid = api.new_user("Player")
+        assert store.get_user(uid).user_code == code
+        assert store.user_id_for_code(code) == uid
+        store.delete_user(uid)
+        assert store.user_code_is_claimed(code) and store.user_id_for_code(code) is None

@@ -63,6 +63,7 @@ def build(operations: Iterable[Mapping[str, Any]]) -> Snapshot:
     # New multiplayer lobbies reserve short invite capabilities automatically.
     # Example data is public and deterministic; live services keep random codes.
     invite_codes = ("".join(letters) for letters in itertools.product("abcdefghijklmnopqrstuvwxyz", repeat=4))
+    user_codes = ("".join(letters) for letters in itertools.product("abcdefghijklmnopqrstuvwxyz", repeat=4))
     invite_allocations = (f"invite-allocation-{n}" for n in itertools.count(1))
     notification_ids = (f"notification{n}" for n in itertools.count(1))
     platform = GamePlatform(
@@ -72,6 +73,7 @@ def build(operations: Iterable[Mapping[str, Any]]) -> Snapshot:
         new_notification_id=lambda: next(notification_ids),
         new_seed=lambda: 0x5EED,
         new_password=passwords,
+        new_user_code=lambda: next(user_codes),
         new_invite_token=lambda: next(invite_codes),
         new_invite_allocation_id=lambda: next(invite_allocations),
     )

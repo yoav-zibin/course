@@ -16,7 +16,7 @@ test('the host can add a previous opponent and immediately play the first move',
   await page.getByTestId('play-online').getByRole('button', {name: 'Invite your friends to play'}).click();
   await page.getByRole('dialog', {name: 'Multiplayer', exact: true})
     .getByRole('button', {name: 'Invite your friends to play', exact: true}).click();
-  await expect(page.getByText('Previous opponents', {exact: true})).toBeVisible();
+  await expect(page.getByText('Friends', {exact: true})).toBeVisible();
   await expect(page.getByText(opponent.display_name, {exact: true})).toBeVisible();
   await expect(page.getByText('1500 Elo', {exact: true})).toHaveCount(2);
   await page.getByRole('button', {name: 'Add to match', exact: true}).click();

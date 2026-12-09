@@ -48,7 +48,7 @@ def test_domain_associations_are_public_json_with_current_signed_apps(api: Api):
     exclusion, *routes = details[0]["components"]
     assert exclusion == {"#": "app-login=*", "exclude": True}
     assert {route["/"] for route in routes} == {
-        "/", "/portal", "/portal/", "/static/portal.html", "/match/*", "/game/*",
+        "/", "/portal", "/portal/", "/static/portal.html", "/match/*", "/game/*", "/user/*",
     }
     assert {entry["target"]["package_name"] for entry in android.json()} == {"fun.buildplay", "fun.buildplay.debug"}
     for entry in android.json():

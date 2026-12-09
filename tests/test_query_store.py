@@ -1364,7 +1364,7 @@ def test_online_merge_preserves_signin_balances_library_and_logic_ids_without_gl
     assert merged["id"] == bob
     assert store.get_user(bob).token_balance == 28
     assert store.get_user(alice).token_balance == 0
-    assert store.get_user(bob).previous_opponent_ids == {carol}
+    assert store.get_user(bob).friend_ids == {carol}
     assert not store.get_user(alice).previous_opponent_ids
     assert store.find_linked_account("email", "alice@example.com").id == bob
     assert not hasattr(store.get_game(game), "owner_user_id")
