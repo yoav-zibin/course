@@ -94,6 +94,9 @@ integration tests must pass before upgrading that SDK.
   descending leaderboard, child pages (`parent_id`, empty for roots), and one
   name-prefix/full-user-ID search (`q`). All require master access.
   The Invites backoffice negotiates this mode and loads one branch/page at a time.
+  RAM-first deployments build the tree from the current account store on demand
+  and reuse it for up to 30 seconds. Other paginated deployments use the offline
+  referral snapshot.
 
 Cursors are opaque query-bound positions ordered by scattered document ID, not
 chronological snapshots. Concurrent changes can affect a later page. They confer

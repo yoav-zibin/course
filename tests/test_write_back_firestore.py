@@ -50,6 +50,44 @@ def ram_store():
         cache.close()
 
 
+def test_admin_referrals_show_new_invite_signup_after_live_cache_expires(ram_store):
+    from game_platform.scaling_service import ScalablePlatform
+    from game_platform.tests.helpers import Api
+
+    store, _, client = ram_store
+    client.allow_commit.set()
+    api = Api(store=store)
+    platform = ScalablePlatform(store=store)
+    api.platform = api.client.app.state.platform = platform
+    inviter = api.new_user("Referral host")
+    game = api.new_game(owner=inviter)
+    match = api.new_match(owner=inviter, game_id=game)
+    token = api.ok("POST", f"/matches/{match}/invites", as_user=inviter)["token"]
+
+    summary = "/v2/admin/referrals/summary"
+    users = "/v2/admin/referrals/users"
+    assert api.ok("GET", summary)["summary"]["invited_users"] == 0
+    recruit = api.ok("POST", "/users", json={"display_name": "New recruit", "invite_token": token})
+    assert api.ok("GET", summary)["summary"]["invited_users"] == 0
+    platform._referral_snapshot_until = 0
+
+    result = api.ok("GET", summary)
+    assert result["consistency"] == "recent live snapshot"
+    assert result["summary"]["invited_users"] == 1
+    first = api.ok("GET", users, params={"limit": 1})
+    assert first["items"][0]["id"] == inviter
+    assert first["items"][0]["direct_invites"] == 1
+    assert first["items"][0]["total_invites"] == 1
+    assert first["next_cursor"]
+    second = api.ok("GET", users, params={"limit": 1, "cursor": first["next_cursor"]})
+    assert second["items"][0]["id"] == recruit["id"]
+    branch = api.ok("GET", users, params={"parent_id": inviter})
+    assert [row["id"] for row in branch["items"]] == [recruit["id"]]
+    lookup = api.ok("GET", users, params={"q": "recr"})
+    assert [row["id"] for row in lookup["items"]] == [recruit["id"]]
+    assert api.request("GET", users, params={"q": "recr", "cursor": first["next_cursor"]}).status_code == 400
+
+
 def test_native_query_stream_preserves_firestore_deadline(monkeypatch):
     def fail_while_reading(*args, **kwargs):
         def responses():

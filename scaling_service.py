@@ -77,6 +77,9 @@ class ScalablePlatform(GamePlatform):
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
         self._cache_lock = threading.Lock()
+        self._referral_snapshot_lock = threading.Lock()
+        self._referral_snapshot = None
+        self._referral_snapshot_until = 0.0
         self._delivery = self._push_notifier
         self._stop_workers = threading.Event()
         self._worker_event = threading.Event()
@@ -308,6 +311,15 @@ class ScalablePlatform(GamePlatform):
         return self._invite_stats_for(
             [user for user in users if user.replaced_by_user_id is None]
         )
+
+    def current_referral_snapshot(self):
+        # Summary and branch requests share the same short-lived in-memory
+        # tree. This scan is available only on the warmed RAM-first store.
+        with self._referral_snapshot_lock:
+            if time.monotonic() >= self._referral_snapshot_until:
+                self._referral_snapshot = self.invite_stats()
+                self._referral_snapshot_until = time.monotonic() + 30
+            return self._referral_snapshot
 
     def _merge_locked(self, *, source, into):
         from game_platform import scaling_accounts as jobs

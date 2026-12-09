@@ -233,6 +233,34 @@ def users(store, *, parent_id=None, q="", limit=50, cursor=None):
     }
 
 
+def live_users(snapshot, *, namespace, parent_id=None, q="", limit=50, cursor=None):
+    """Page the already sorted in-memory tree without exposing the full user list."""
+    page_size(limit)
+    scope = [namespace, "live-referrals", parent_id, q]
+    after = decode_cursor(scope, cursor)
+    rows = snapshot["users"]
+    if q:
+        exact = next((row for row in rows if row["id"] == q), None)
+        if exact is not None:
+            return {"items": [exact], "next_cursor": None}
+        if not re.fullmatch(r"\w{2,24}", q):
+            raise ValueError("use one name prefix or a full user ID")
+        prefix = q.casefold()
+        rows = [row for row in rows
+                if any(word.startswith(prefix) for word in re.findall(r"\w+", row["display_name"].casefold()))]
+    elif parent_id is not None:
+        rows = [row for row in rows if row["invited_by_user_id"] == (parent_id or None)]
+    start = 0
+    if after is not None:
+        position = next((index for index, row in enumerate(rows) if row["id"] == after), None)
+        if position is None:
+            raise ValueError("referral page position is no longer available")
+        start = position + 1
+    end = start + limit
+    return {"items": rows[start:end],
+            "next_cursor": encode_cursor(scope, rows[end - 1]["id"]) if end < len(rows) else None}
+
+
 def _public(row):
     return {
         "id": row["id"],
