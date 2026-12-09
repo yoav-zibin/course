@@ -5644,7 +5644,6 @@ class GamePlatform:
                 raise NotFoundError("notification not found")
             item = entries[index]
             if item.event in ("text", "audio", "video", "match") and getattr(self._store, "scalable", False):
-                from urllib.parse import parse_qs, urlsplit
                 from game_platform.messenger import acknowledge
                 fields = parse_qs(urlsplit(item.url).fragment)
                 if all(key in fields for key in ("chat", "sender", "message")):

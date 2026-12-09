@@ -40,3 +40,12 @@ test('transport sends only a validated campaign header and never copies credenti
   store.values.set(CAMPAIGN_KEY,'class-a\r\nX-User-Password: injected');await api.request('GET','/health');assert.equal(headers.at(-1)!['X-Campaign-Code'],undefined);
   store.values.set(CAMPAIGN_KEY,'known-password');await api.request('GET','/health',undefined,{id:'alice',display_name:'Alice',password:'known-password'});assert.equal(headers.at(-1)!['X-Campaign-Code'],undefined);
 });
+test('a chat invite survives navigation until signup and supersedes a match link',async()=>{
+  const store=memory();
+  await rememberUrlAttribution(base+'/match/abcd',base,[],store);
+  await rememberUrlAttribution(base+'/user/friend',base,[],store);
+  await rememberUrlAttribution(base+'/portal#chats',base,[],store);
+  assert.deepEqual(await newAccountAttribution([],store),{invite_user_code:'friend'});
+  await forgetMatchAttribution(store);
+  assert.deepEqual(await newAccountAttribution([],store),{});
+});

@@ -22,6 +22,7 @@ type Item={id:string;stamp:number;room:Room;sender:string;kind:'text'|'match'|'a
 type Page={items:Item[];older:number|null;room?:Room};
 const summary=(i:Item)=>i.kind==='text'?i.text:i.kind==='match'?'Game invitation':i.kind==='video'?'Video call':'Audio call';
 const name=(room:Room,me:string)=>room.title||Object.entries(room.members).filter(([id])=>id!==me).map(([,n])=>n).join(', ');
+const messageKey=(item:Item)=>[item.room.id,item.sender,item.id].join('/');
 const peer=(room:Room,me:string)=>Object.keys(room.members).length===2?Object.keys(room.members).find(id=>id!==me):undefined;
 const recent=(items:Item[])=>Array.from(new Map(items.map(i=>[i.room.id,i])).values()).sort((a,b)=>a.stamp-b.stamp);
 
@@ -36,7 +37,7 @@ function useFeed(path:string,scope:string,inbox=false){
     setPage(state);setError('');
     const api=p.actions.messengerRequest;
     const merge=(items:Item[])=>{
-      const sorted=Array.from(new Map(items.map(i=>[i.id,i])).values()).sort((a,b)=>a.stamp-b.stamp);
+      const sorted=Array.from(new Map(items.map(i=>[messageKey(i),i])).values()).sort((a,b)=>a.stamp-b.stamp);
       return inbox?recent(sorted):sorted;
     };
     const delivered=async(items:Item[])=>{
@@ -61,7 +62,17 @@ function useFeed(path:string,scope:string,inbox=false){
         if(!next.more&&!next.receipts?.more)break;
       } while(alive);
     }
-    const sync=()=>busy??(busy=update().catch(e=>{if(alive)setError(e.message);}).finally(()=>{busy=undefined;}));
+    const restored=(async()=>{
+      const raw=await getItem(cache).catch(()=>null);
+      if(!raw||!alive)return;
+      try{
+        const saved=JSON.parse(raw);
+        if(!Array.isArray(saved.state?.items)||!Number.isSafeInteger(saved.cursor))return;
+        state=saved.state;cursor=saved.cursor;statusCursor=saved.statusCursor??0;
+        initialized=true;setPage(state);
+      }catch{}
+    })();
+    const sync=()=>busy??(busy=restored.then(()=>alive?update():undefined).catch(e=>{if(alive)setError(e.message);}).finally(()=>{busy=undefined;}));
     refresh.current=sync;
     history.current=async()=>{
       await sync();
@@ -71,12 +82,7 @@ function useFeed(path:string,scope:string,inbox=false){
       if(alive){state={...state,older:previous.older,items:merge([...previous.items,...state.items])};setPage(state);await persist();}
     };
     async function poll(){if(AppState.currentState==='active'&&(Platform.OS!=='web'||!document.hidden))await sync();if(alive)timer=setTimeout(()=>void poll(),inbox?4000:2000);}
-    void (async()=>{
-      const raw=await getItem(cache).catch(()=>null);
-      if(!alive)return;
-      if(raw)try{const saved=JSON.parse(raw);state=saved.state;cursor=saved.cursor;statusCursor=saved.statusCursor??0;initialized=true;setPage(state);}catch{}
-      await poll();
-    })();
+    void restored.then(()=>{if(alive)void poll();});
     return ()=>{alive=false;clearTimeout(timer);};
   },[path,scope,p.actions,inbox]);
   return {page,error,refresh:()=>refresh.current(),older:()=>history.current()};
@@ -111,15 +117,21 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGa
   },[query,games,p.actions]);
   const {pending:sendingText,perform:sendText}=usePendingAction();
   const [outgoing,setOutgoing]=useState<Item[]>([]);
-  const bubbles=useRef(new Map<string,View>());
+  const bubbles=useRef(new Map<string,React.ComponentRef<typeof View>>());
   const seen=useRef(new Set<string>());
   useEffect(()=>{
     let live=true,timer:ReturnType<typeof setTimeout>;
     const check=async()=>{
       if(AppState.currentState==='active'&&(Platform.OS!=='web'||!document.hidden)){
-        const visible=await Promise.all(feed.page.items.filter(i=>i.sender!==me&&!seen.current.has(i.id)).map(async i=>{
-          const view=bubbles.current.get(i.id);
+        const visible=await Promise.all(feed.page.items.filter(i=>i.sender!==me&&!seen.current.has(messageKey(i))).map(async i=>{
+          const view=bubbles.current.get(messageKey(i));
           if(!view)return null;
+          if(Platform.OS==='web'){
+            const element=view as unknown as HTMLElement, rect=element.getBoundingClientRect();
+            const left=Math.max(0,rect.left),right=Math.min(innerWidth,rect.right);
+            const top=Math.max(0,rect.top),bottom=Math.min(innerHeight,rect.bottom);
+            return right>left&&bottom>top&&element.contains(document.elementFromPoint((left+right)/2,(top+bottom)/2))?i:null;
+          }
           const size=Dimensions.get('window');
           return new Promise<Item|null>(resolve=>view.measureInWindow((x,y,w,h)=>
             resolve(w>0&&h>0&&x+w>0&&x<size.width&&y+h>0&&y<size.height?i:null)));
@@ -128,7 +140,7 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGa
         for(let start=0;live&&start<messages.length;start+=50){
           const batch=messages.slice(start,start+50);
           await p.actions.messengerRequest('POST','/messenger/acknowledge',{state:'read',messages:batch.map(i=>({id:i.id,room:room.id,sender:i.sender}))});
-          batch.forEach(i=>seen.current.add(i.id));
+          batch.forEach(i=>seen.current.add(messageKey(i)));
         }
       }
     };
@@ -174,7 +186,7 @@ function Thread({room,me,scope,onCall,openInvite,back,onPeople,pickGame}:{pickGa
       <Copy small muted>{new Date(m.created_at).toLocaleDateString()}</Copy>
       <Button compact secondary onPress={()=>run(()=>openMatch(m.id,m))}>{matchGameName(m,p)||'Multiplayer game'} · Open match</Button></View>)}
       {!earlierMatches.length&&!timeline.length&&<Copy muted>Send the first message or invite the group to a game.</Copy>}
-      {timeline.map(i=><View key={i.id} collapsable={false} ref={view=>{if(view)bubbles.current.set(i.id,view);else bubbles.current.delete(i.id);}} style={[s.bubble,i.sender===me?s.mine:s.theirs]}>
+      {timeline.map(i=><View key={messageKey(i)} collapsable={false} ref={view=>{if(view)bubbles.current.set(messageKey(i),view);else bubbles.current.delete(messageKey(i));}} style={[s.bubble,i.sender===me?s.mine:s.theirs]}>
         <Row><PresenceDot id={i.sender}/><Copy small muted>{room.members[i.sender]} · {new Date(i.stamp).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</Copy></Row>
         {i.kind==='text'?<Copy selectable>{i.text}</Copy>:i.kind==='match'?<Button compact onPress={()=>run(()=>openInvite(i.text))}>Open game invitation</Button>:
         <Button compact secondary onPress={()=>onCall({room:room.id,id:i.id,video:i.kind==='video',members:room.members})}>Join {summary(i).toLowerCase()}</Button>}

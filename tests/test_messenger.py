@@ -131,3 +131,16 @@ def test_user_code_recruits_only_a_new_account():
     existing, _ = api.platform.login_with_linked_account(kind="email", identifier="existing@example.test", display_name="Existing")
     again, _ = api.platform.login_with_linked_account(kind="email", identifier="existing@example.test", display_name="Existing", invite_user_code=code)
     assert existing.id == again.id and again.invited_by_user_id is None
+
+
+def test_presence_expires_without_a_foreground_heartbeat():
+    store = query_store("presence")
+    api = Api(store=store)
+    me, friend = [api.new_user(n) for n in ("Me", "Friend")]
+    def online(viewer, players):
+        return api.ok("POST", "/messenger/presence", as_user=viewer, json={"players": players})["online"]
+    assert online(me, [friend]) == [me]
+    online(friend, [])
+    assert friend in online(me, [friend])
+    store.raw_put(store.ref("messenger_discovery", "presence/" + friend), {"owner": friend, "seen": 0})
+    assert friend not in online(me, [friend])

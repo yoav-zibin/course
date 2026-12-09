@@ -220,7 +220,7 @@ class WebPushNotifier:
                     "tag": message.tag,
                     "user_id": subscription.user_id,
                     "notification_id": message.notification_id,
-                }
+                }, ensure_ascii=False
             ),
             vapid_private_key=self._private_key,
             vapid_claims={"sub": self._subject},

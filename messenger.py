@@ -52,9 +52,13 @@ def acknowledge(store, caller, room, sender, nonce, state):
     stream = f"thread/{sender}/{room}"
     head = feed.ref(store, stream)
     page = store.raw_get(head)
+    if not page:
+        return
     target = head if page["page"] == receipt["page"] else feed.ref(store, stream, receipt["page"])
     if target != head:
         page = store.raw_get(target)
+    if not page:
+        return
     rows = [dict(row, status=state) if row["id"] == str(nonce) and row["sender"] == sender else row for row in page["items"]]
     store.raw_put(target, dict(page, items=rows))
     store.raw_put(ref, dict(receipt, state=state))
