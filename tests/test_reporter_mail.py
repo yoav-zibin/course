@@ -144,3 +144,18 @@ def test_mailbox_commands_share_read_limit_across_connections(tmp_path, monkeypa
     second._simple_command("UID", "SEARCH")
     first._simple_command("UID", "FETCH")
     assert calls == [("LIST", 100), ("UID", 160), ("UID", 220)]
+
+
+def test_backlog_alert_starts_at_61_and_rearms_at_60(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    mail = import_module("reporter_mail")
+    send = Mock(return_value="confirmed")
+    monkeypatch.setattr(mail, "rate_limited_delivery", send)
+    queues = {"receipt": list(range(59)), "release": [59]}
+    api = Mock()
+    api.mail_queue.side_effect = queues.__getitem__
+    for count, expected_alerts in ((60, 0), (61, 1), (65, 1), (60, 1), (61, 2)):
+        queues["release"] = list(range(59, count))
+        assert mail.check_queue(tmp_path, {}, api) == count
+        assert send.call_count == expected_alerts
+    assert send.call_args_list[0].args[2] != send.call_args_list[1].args[2]

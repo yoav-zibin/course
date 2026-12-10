@@ -130,12 +130,40 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
             api.request("/admin/bug-reports/" + identifier + "/mail/" + kind, method="POST")
 
 
+def check_queue(state, config, api):
+    marker = state / "mail-backlog-alert.json"
+    with (state / "mail-backlog-alert.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        receipts = set(api.mail_queue("receipt"))
+        releases = set(api.mail_queue("release"))
+        total = len(receipts | releases)
+        if total <= 60:
+            marker.unlink(missing_ok=True)
+            return total
+        if marker.exists():
+            alert = json.loads(marker.read_text())
+        else:
+            observed = datetime.now(ZoneInfo("America/New_York")).strftime("%b %d at %I:%M %p %Z")
+            alert = {"key": "mail-backlog/" + uuid.uuid4().hex,
+                     "text": (f"At {observed}, {total} reports were waiting for outbound email. "
+                              f"The send limit is one email per minute. At that rate, clearing this "
+                              f"backlog takes about {total} minutes if no more messages arrive.")}
+            review.save_json(marker, alert)
+        if not alert.get("provider_id"):
+            payload = {"from": "BuildPlay <" + SENDER + ">", "to": [SENDER],
+                       "subject": "BuildPlay alert: outbound email queue exceeded 60", "text": alert["text"]}
+            alert["provider_id"] = rate_limited_delivery(config, payload, alert["key"])
+            review.save_json(marker, alert)
+        return total
+
+
 def main():
     os.umask(0o077)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--state-dir", type=Path, default=review.DEFAULT_STATE)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("receipts")
+    commands.add_parser("check-queue")
     commands.add_parser("pending-releases")
     trust = commands.add_parser("trust")
     trust.add_argument("user_id", type=uuid.UUID)
@@ -155,6 +183,8 @@ def main():
         result = api.request(f"/admin/report-trust/{args.user_id}?trusted={str(setting).lower()}", method="PUT")
         if result.get("trusted") is not setting:
             raise RuntimeError("Trust update was not confirmed")
+    elif args.command == "check-queue":
+        print(f"Pending outbound reports: {check_queue(args.state_dir, config, api)}")
     elif args.command == "pending-releases":
         for identifier in api.mail_queue("release"):
             print(identifier)

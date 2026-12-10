@@ -140,18 +140,21 @@ def main():
     timer.write_text(timer_unit())
     subprocess.run(["systemd-analyze", "--user", "verify", str(service), str(timer)], check=True)
     if config.get("reporter_mail"):
-        mail_unit = "buildplay-report-receipts"
-        (directory / (mail_unit + ".service")).write_text(
-            "[Unit]\nDescription=Send BuildPlay manual report receipts\n[Service]\nType=oneshot\nUMask=0077\n"
-            "ExecStart=/usr/bin/python3 " + unit_path(ROOT / "reporter_mail.py") +
-            " --state-dir " + unit_path(state) + " receipts\n")
-        (directory / (mail_unit + ".timer")).write_text(
-            "[Unit]\nDescription=Check for new BuildPlay report receipts\n[Timer]\n"
-            "OnStartupSec=30s\nOnUnitInactiveSec=1min\nAccuracySec=10s\n[Install]\nWantedBy=timers.target\n")
+        mail_units = [("buildplay-report-receipts", "receipts", "Send BuildPlay manual report receipts"),
+                      ("buildplay-mail-backlog", "check-queue", "Check the BuildPlay outbound email backlog")]
+        for mail_unit, command, description in mail_units:
+            (directory / (mail_unit + ".service")).write_text(
+                f"[Unit]\nDescription={description}\n[Service]\nType=oneshot\nUMask=0077\n"
+                "ExecStart=/usr/bin/python3 " + unit_path(ROOT / "reporter_mail.py") +
+                " --state-dir " + unit_path(state) + " " + command + "\n")
+            (directory / (mail_unit + ".timer")).write_text(
+                f"[Unit]\nDescription={description}\n[Timer]\n"
+                "OnStartupSec=30s\nOnUnitInactiveSec=1min\nAccuracySec=10s\n[Install]\nWantedBy=timers.target\n")
     subprocess.run(["systemctl", "--user", "daemon-reload"], check=True)
     subprocess.run(["systemctl", "--user", "enable", "--now", UNIT + ".timer"], check=True)
     if config.get("reporter_mail"):
-        subprocess.run(["systemctl", "--user", "enable", "--now", mail_unit + ".timer"], check=True)
+        for mail_unit, _, _ in mail_units:
+            subprocess.run(["systemctl", "--user", "enable", "--now", mail_unit + ".timer"], check=True)
     # An already active timer must reload its next trigger after a reinstall.
     subprocess.run(["systemctl", "--user", "restart", UNIT + ".timer"], check=True)
     subprocess.run(["systemctl", "--user", "list-timers", UNIT + ".timer", "--no-pager"], check=True)
