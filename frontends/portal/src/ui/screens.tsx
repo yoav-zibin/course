@@ -163,6 +163,7 @@ export function GameDetail() {
   const creating=useRef(false);
   const favoriteWorking=useRef(false);
   const [favoriteSaving,setFavoriteSaving]=useState(false);
+  const [favoriteOverride,setFavoriteOverride]=useState<{scope:string;gameId:string;value:boolean}|null>(null);
   const [stake,setStake]=useState(0),[speed,setSpeed]=useState(0);
   const [selectedPlayers,setSelectedPlayers]=useState<number|null>(null);
   const [onlineSetup,setOnlineSetup]=useState(false);
@@ -191,15 +192,25 @@ export function GameDetail() {
     return ()=>cancelIdleCallback(idle);
   },[]);
   if(!game)return <Empty>{copyText("Loading game…")}</Empty>;
-  const isFavorite=p.savedGames.some(saved=>saved.id===game.id);
+  const favoriteScope=JSON.stringify([p.baseUrl,p.account?.id]);
+  const isFavorite=favoriteOverride?.scope===favoriteScope&&favoriteOverride.gameId===game.id
+    ? favoriteOverride.value : p.savedGames.some(saved=>saved.id===game.id);
   const favoriteLabel=isFavorite?t('ui.games.remove_from_favorites','Remove from favorites'):t('ui.games.add_to_favorites','Add to favorites');
   const toggleFavorite=()=>{
     if(!p.account){openAccount();return;}
     if(favoriteWorking.current)return;
+    const desired=!isFavorite,scope=favoriteScope,gameId=game.id;
     favoriteWorking.current=true;
     setFavoriteSaving(true);
+    setFavoriteOverride({scope,gameId,value:desired});
     void run(async()=>{
-      try { await p.actions.saveGame(game.id,!isFavorite); }
+      try {
+        await p.actions.saveGame(gameId,desired,game);
+        setFavoriteOverride(current=>current?.scope===scope&&current.gameId===gameId?null:current);
+      } catch(error) {
+        setFavoriteOverride(current=>current?.scope===scope&&current.gameId===gameId?null:current);
+        throw error;
+      }
       finally { favoriteWorking.current=false; setFavoriteSaving(false); }
     });
   };

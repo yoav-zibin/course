@@ -50,6 +50,13 @@ const carouselPath = (kind: GameCarousel) => isCategory(kind)
   : legacyCarouselPaths[kind];
 const unique = <T extends { id?: string; token?: string }>(values: T[]): T[] => [...new Map(values.map(v => [v.id || v.token, v])).values()];
 const savedList = <T>(value: unknown): T[] => Array.isArray(value) ? value : [];
+const savedGameSummary = (game: Game): Game => localizeGame({
+  id: game.id, version: game.version, name: game.name, description: game.description,
+  allowed_player_counts: game.allowed_player_counts ?? [], alternative_names: game.alternative_names ?? [],
+  hidden_alternative_names: game.hidden_alternative_names ?? [], category: game.category,
+  cover_url: game.cover_url, renderer_type: game.renderer_type, translations: game.translations,
+  _sourceText: game._sourceText,
+});
 function cachedCarousels(responses: AccountData['responses'], signedIn: boolean) {
   const gameCategories = savedList<GameCategory>(responses[categoryManifestPath]);
   return {
@@ -2116,7 +2123,23 @@ export class PortalStore {
     startPractice: (id: string, options?: PracticeOptions) => this.perform(() => this.startPractice(id, options)), practiceMove: (move:any,options?:{waitForSave?:boolean}) => this.perform(() => this.practiceMove(move,options),false), localTurnFeedback: () => this.currentLocalTurnFeedback(), dismissLocalTurnFeedback: () => this.dismissLocalTurnFeedback(),
     revealLocal: () => this.perform(() => this.revealLocal()), resignPractice: (id: string) => this.perform(() => this.resignPractice(id)), deleteLocal: (id: string) => this.perform(() => this.deleteSinglePlayer(id)), removeSavedMatch: (id: string, expected: Match) => this.perform(() => this.removeSavedMatch(id,expected)),
     loadHistory: () => this.perform(() => this.loadHistory()), replay: (index: number | null) => this.perform(() => this.replay(index), false), presentationMessage: () => this.presentationMessage(), presentationHistory: () => this.presentationHistory(),
-    saveGame: (id: string, saved: boolean) => this.perform(async () => { await this.request(saved ? 'PUT' : 'DELETE', `${this.paginated ? '/v2' : ''}/users/me/saved-games/${encodeURIComponent(id)}`); await this.list('savedGames'); }),
+    saveGame: (id: string, saved: boolean, game?: Game) => this.perform(async () => {
+      const guard=this.capture();
+      await this.request(saved ? 'PUT' : 'DELETE', `${this.paginated ? '/v2' : ''}/users/me/saved-games/${encodeURIComponent(id)}`);
+      guard();
+      // The mutation is confirmed. Refresh the saved page, but don't treat a
+      // later list timeout as a failed save; reconcile locally from the game
+      // summary so the star and carousel reflect the confirmed write.
+      try { await this.list('savedGames'); } catch { guard(); }
+      guard();
+      const known=game??this.state.savedGames.find(item=>item.id===id);
+      const current=this.state.savedGames;
+      const savedGames=saved
+        ? known ? unique([savedGameSummary(known),...current.filter(item=>item.id!==id)]) : current
+        : current.filter(item=>item.id!==id);
+      this.patch({savedGames});
+      await this.cache(listPaths.savedGames,savedGames);
+    },false),
     openInvite: (token: string) => this.perform(() => this.openInvite(token)),
     acceptInvite: (token: string) => this.perform(() => this.acceptInvite(token)),
     setLocale: (locale: string) => this.perform(async () => { if (!await setLocale(locale)) return; this.patch({ locale }); if (this.state.account) await this.updateProfile({ locale }); }),
