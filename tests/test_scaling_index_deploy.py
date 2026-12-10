@@ -5,6 +5,7 @@ import pytest
 
 from game_platform.scaling_index_deploy import deploy
 from game_platform.scaling_indexes import index_config
+from game_platform.query_store import QueryStore
 from google.api_core.exceptions import NotFound
 from google.cloud import firestore_admin_v1 as admin
 
@@ -61,6 +62,24 @@ def test_native_receipt_worker_due_time_remains_indexed_when_defaults_are_disabl
     ]
     assert set(fields) == {"*", "due_at", "user_id"}  # Endpoints/credentials remain unindexed.
     assert fields["user_id"]["indexes"] == [{"queryScope": "COLLECTION", "order": "ASCENDING"}]
+
+
+@pytest.mark.parametrize("stage", ["receipt", "release"])
+def test_report_mail_queue_has_a_single_field_index(stage):
+    store = Mock()
+    store._run_query.return_value = []
+    QueryStore.list_bug_reports(store, status=None, mail_stage=stage, limit=50)
+
+    kind, filters = store._run_query.call_args.args
+    assert kind == "bug_reports"
+    assert filters == (("mail_stage", "==", stage),)
+    overrides = index_config("test_mail")["fieldOverrides"]
+    indexes = {
+        item["fieldPath"]: item["indexes"] for item in overrides
+        if item["collectionGroup"] == "test_mail_bug_reports"
+    }
+    assert indexes["*"] == []
+    assert indexes["mail_stage"] == [{"queryScope": "COLLECTION", "order": "ASCENDING"}]
 
 
 def test_default_database_indexes_require_deliberate_opt_in():
