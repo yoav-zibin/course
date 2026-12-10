@@ -34,6 +34,7 @@ async function fixture() {
   // matches the server still has; losing one is what makes its id "gone".
   const registry=new Map<string,Match>(),gone=new Set<string>(),deleteStatus=new Map<string,number>(),bulkStale=new Set<string>(),calls:string[]=[];
   const leavePreviews=new Set<string>();
+  const missingOnce=new Set<string>();
   globalThis.fetch=(async(input:string|URL|Request,init:RequestInit={})=>{
     const url=new URL(String(input)),method=init.method||'GET';calls.push(method+' '+url.pathname);
     let value:any=[],status=200;
@@ -64,7 +65,7 @@ async function fixture() {
       }
       else{status=409;value={detail:'preview it with maybeLeave first'};}
     }
-    else if(id&&method==='GET'){const match=registry.get(id);if(match&&!gone.has(id))value=match;else{status=404;value={detail:'match not found'};}}
+    else if(id&&method==='GET'){const match=registry.get(id);if(match&&!gone.has(id)&&!missingOnce.delete(id))value=match;else{status=404;value={detail:'match not found'};}}
     else if(id&&method==='DELETE'){
       if(deleteStatus.has(id)){status=deleteStatus.get(id)!;value={detail:'server error'};}
       else if(gone.has(id)||!registry.has(id)){status=404;value={detail:'match not found'};}
@@ -75,7 +76,7 @@ async function fixture() {
   }) as typeof fetch;
   const repository=new AccountRepository(base);
   const store=new PortalStore(async()=>({}));
-  return {saved,repository,store,calls,registry,gone,deleteStatus,bulkStale,
+  return {saved,repository,store,calls,registry,gone,deleteStatus,bulkStale,missingOnce,
     async bootstrap(){await store.bootstrap(base);},
     restore(){globalThis.fetch=previousFetch;if(previousStorage)Object.defineProperty(globalThis,'localStorage',previousStorage);else delete(globalThis as any).localStorage;}};
 }
@@ -134,8 +135,24 @@ test('opening a match the server has lost purges it and reports the removal inst
     assert.ok(f.store.getSnapshot().myMatches.some(match=>match.id==='gone-open'));
     f.gone.add('gone-open');
     await assert.rejects(f.store.actions.selectMatch('gone-open'),/no longer exists, so it was removed from your list/);
+    assert.equal(f.calls.filter(call=>call==='GET /matches/gone-open').length,2);
     assert.equal(f.store.getSnapshot().myMatches.some(match=>match.id==='gone-open'),false);
     assert.equal(f.store.getSnapshot().selectedMatch,null);
+  }finally{f.restore();}
+});
+
+test('opening a match retries a transient 404 without removing the match',async()=>{
+  const f=await fixture();
+  try{
+    f.registry.set('still-playing',{...cloudMatch('still-playing'),status:'ongoing',turn_of_player_indices:[0]});
+    await f.bootstrap();
+    f.missingOnce.add('still-playing');
+    await f.store.actions.selectMatch('still-playing');
+    assert.equal(f.calls.filter(call=>call==='GET /matches/still-playing').length,2);
+    assert.equal(f.store.getSnapshot().selectedMatch?.id,'still-playing');
+    assert.ok(f.store.getSnapshot().myMatches.some(match=>match.id==='still-playing'));
+    const saved=await f.repository.read('alice');
+    assert.equal(saved.archivedMatches.some(match=>match.id==='still-playing'),false);
   }finally{f.restore();}
 });
 

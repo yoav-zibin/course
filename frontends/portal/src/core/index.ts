@@ -1157,11 +1157,15 @@ export class PortalStore {
     await this.selectMatch(match.id, token, match); guard();
     return match;
   }
-  // Opening a match the server has lost must not dead-end on its 404: purge
-  // the stale entry like a completed delete, then report the one-time notice
-  // instead of the raw server error.
   private async readMatchForOpen(id: string, trackOpen?: boolean): Promise<Match> {
-    try { return await this.read(`/matches/${encodeURIComponent(id)}`,true,trackOpen); }
+    const path = `/matches/${encodeURIComponent(id)}`;
+    try { return await this.read(path, true, trackOpen); }
+    catch (error) {
+      if (!isMatchNotFound(error)) throw error;
+    }
+    // A failed lookup can permanently retire the device entry. Ask the
+    // server again before purging and require a fresh response.
+    try { return await this.read(path, false, trackOpen); }
     catch (error) {
       if (!isMatchNotFound(error)) throw error;
       await this.purgeMissingMatch(id);
