@@ -30,6 +30,8 @@ from game_platform.models import (
     User,
     TokenMovement,
     WebPushSubscription,
+    GameVote,
+    GameVoteTotals,
 )
 from game_platform.store import InMemoryStore, Snapshot
 
@@ -491,6 +493,27 @@ class SavingStore:
         with self._lock:
             self._inner.delete_experiment_event(event_id)
             self._set_dirty()
+
+    def get_game_vote(self, game_id: str, user_id: str) -> tuple[GameVote | None, GameVoteTotals]:
+        with self._lock:
+            return self._inner.get_game_vote(game_id, user_id)
+
+    def put_game_vote(self, vote: GameVote, totals: GameVoteTotals) -> None:
+        with self._lock:
+            self._inner.put_game_vote(vote, totals)
+            self._set_dirty()
+
+    def game_vote_totals(self, game_ids: list[str]) -> dict[str, GameVoteTotals]:
+        with self._lock:
+            return self._inner.game_vote_totals(game_ids)
+
+    def list_game_vote_totals(self) -> list[GameVoteTotals]:
+        with self._lock:
+            return self._inner.list_game_vote_totals()
+
+    def list_game_votes(self, game_id: str) -> list[GameVote]:
+        with self._lock:
+            return self._inner.list_game_votes(game_id)
 
     def put_feedback(self, feedback: Feedback) -> None:
         with self._lock:

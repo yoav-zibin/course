@@ -19,6 +19,8 @@ from game_platform.models import (
     ExperimentEvent,
     Game,
     GamePopularity,
+    GameVote,
+    GameVoteTotals,
     GameTestSeeds,
     Translation,
     GameVersionError,
@@ -272,6 +274,23 @@ class Store(Protocol):
         self, limit: int, after: tuple[int, str] | None = None
     ) -> list[tuple[str, int, str]]: ...
 
+    def get_game_vote(self, game_id: str, user_id: str) -> tuple[GameVote | None, GameVoteTotals]:
+        """[user_id]'s vote for [game_id] (None if they haven't voted) and the game's
+        totals, in one read."""
+        ...
+
+    def put_game_vote(self, vote: GameVote, totals: GameVoteTotals) -> None:
+        """Saves a vote and its game's new totals together."""
+        ...
+
+    def game_vote_totals(self, game_ids: list[str]) -> dict[str, GameVoteTotals]:
+        """The totals of the games that have votes, in one read."""
+        ...
+
+    def list_game_vote_totals(self) -> list[GameVoteTotals]: ...
+
+    def list_game_votes(self, game_id: str) -> list[GameVote]: ...
+
     def put_feedback(self, feedback: Feedback) -> None: ...
 
     def get_feedback(self, feedback_id: str) -> Feedback | None: ...
@@ -320,6 +339,7 @@ class Snapshot:
     # Optional so existing data files load without a migration. Admin-only data.
     feedback: tuple[Feedback, ...] = ()
     game_popularity: tuple[GamePopularity, ...] = ()
+    game_votes: tuple[GameVote, ...] = ()
     token_movements: tuple[TokenMovement, ...] = ()
     # Durable ID-only recruitment and invitation history, independent of the
     # lifecycle of account credentials, matches, and reusable URL codes.
@@ -374,6 +394,8 @@ class InMemoryStore:
         self._experiment_events: dict[str, ExperimentEvent] = {}
         # One small aggregate per game, also persisted by snapshot stores.
         self._game_popularity: dict[str, tuple[int, int]] = {}
+        self._game_votes: dict[tuple[str, str], GameVote] = {}
+        self._game_vote_totals: dict[str, GameVoteTotals] = {}
         self._feedback: dict[str, Feedback] = {}
 
     @classmethod
@@ -423,6 +445,9 @@ class InMemoryStore:
             row.game_id: (row.matches_started, row.score)
             for row in snapshot.game_popularity
         }
+        for vote in snapshot.game_votes:
+            store._game_votes[(vote.game_id, vote.user_id)] = vote
+        store._game_vote_totals = store._count_game_votes()
         return store
 
     def snapshot(self) -> Snapshot:
@@ -461,6 +486,7 @@ class InMemoryStore:
                 GamePopularity(game_id=game_id, matches_started=matches, score=score)
                 for game_id, (matches, score) in sorted(self._game_popularity.items())
             ),
+            game_votes=tuple(self._game_votes.values()),
         )
 
     def get_analytics(self, kind, identity):
@@ -562,6 +588,35 @@ class InMemoryStore:
             if after is None or (score, game_id) < after
         ]
         return sorted(rows, key=lambda row: (row[1], row[2]), reverse=True)[:limit]
+
+    def _count_game_votes(self) -> dict[str, GameVoteTotals]:
+        """Totals recounted from the votes (only when loading a saved snapshot)."""
+        totals: dict[str, GameVoteTotals] = {}
+        for vote in self._game_votes.values():
+            old = totals.get(vote.game_id, GameVoteTotals(game_id=vote.game_id))
+            totals[vote.game_id] = GameVoteTotals(
+                game_id=vote.game_id, up=old.up + (vote.vote == "up"), down=old.down + (vote.vote == "down")
+            )
+        return totals
+
+    def get_game_vote(self, game_id: str, user_id: str) -> tuple[GameVote | None, GameVoteTotals]:
+        return (
+            self._game_votes.get((game_id, user_id)),
+            self._game_vote_totals.get(game_id, GameVoteTotals(game_id=game_id)),
+        )
+
+    def put_game_vote(self, vote: GameVote, totals: GameVoteTotals) -> None:
+        self._game_votes[(vote.game_id, vote.user_id)] = vote
+        self._game_vote_totals[totals.game_id] = totals
+
+    def game_vote_totals(self, game_ids: list[str]) -> dict[str, GameVoteTotals]:
+        return {game_id: self._game_vote_totals[game_id] for game_id in game_ids if game_id in self._game_vote_totals}
+
+    def list_game_vote_totals(self) -> list[GameVoteTotals]:
+        return list(self._game_vote_totals.values())
+
+    def list_game_votes(self, game_id: str) -> list[GameVote]:
+        return [vote for (gid, _), vote in self._game_votes.items() if gid == game_id]
 
     def put_feedback(self, feedback: Feedback) -> None:
         self._feedback[feedback.id] = feedback

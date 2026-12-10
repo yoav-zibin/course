@@ -98,6 +98,8 @@ from game_platform.schemas import (
     VerificationStarted,
     VerifyCode,
     cosmetics_catalog,
+    GameVoteCreate,
+    GameVoteOut,
 )
 from game_platform.service import (
     CAMPAIGN_EXPERIMENT_ID,
@@ -1123,6 +1125,24 @@ def list_popular_games(request: Request, platform: Platform, limit: int = 8) -> 
         summaries = [GameSummaryOut.of(game) for game in platform.list_popular_games(limit=limit)]
         return PublicPayload.build(_GAME_SUMMARY_LIST.dump_json(summaries))
     return cached_public_payload(platform, ("catalog-popular", "legacy", limit), render).response(request)
+
+
+@router.get("/games/{game_id}/vote")
+def get_game_vote(platform: Platform, game_id: str, caller_id: OptionalCallerId) -> GameVoteOut:
+    """Your 👍 / 👎 for a game (null if you haven't voted) and the game's rating once it
+    has at least 5 votes ("92% 👍 · 25 ratings")."""
+    return GameVoteOut(**platform.game_vote(game_id=game_id, caller_id=caller_id))
+
+
+@router.put("/games/{game_id}/vote")
+def vote_on_game(platform: Platform, caller_id: CallerId, game_id: str, body: GameVoteCreate) -> GameVoteOut:
+    """Rates a game 👍 or 👎: one vote per account and game, and voting again replaces
+    it. Any logged-in account, guests included. Your first vote needs the id of a match
+    of this game that you played and that finished normally (400 otherwise). With a 👎
+    you can add "What could be better?" (at most 500 characters), seen only by admins."""
+    return GameVoteOut(**platform.vote_on_game(
+        game_id=game_id, caller_id=caller_id, vote=body.vote, match_id=body.match_id, comment=body.comment,
+    ))
 
 
 @router.get("/games/{game_id}/popularity", include_in_schema=False)
@@ -2346,6 +2366,18 @@ def admin_feedback(
         target_id=target_id or None,
         status=status or None,
     )
+
+
+@debug_router.get("/admin/game-votes", dependencies=[MasterPassword])
+def admin_game_votes(platform: Platform) -> dict[str, JsonValue]:
+    """Games with at least 5 votes, lowest share of 👍 first, with their vote counts."""
+    return platform.admin_game_votes()
+
+
+@debug_router.get("/admin/game-votes/{game_id}/comments", dependencies=[MasterPassword])
+def admin_game_vote_comments(platform: Platform, game_id: str) -> dict[str, JsonValue]:
+    """A game's latest 👎 comments (up to 50), newest first, with the player's name."""
+    return platform.admin_game_vote_comments(game_id=game_id)
 
 
 @debug_router.post("/admin/feedback/{feedback_id}/status", dependencies=[MasterPassword])

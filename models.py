@@ -49,6 +49,36 @@ ExperimentEventKind = Literal[
 ]
 
 
+GameVoteKind = Literal["up", "down"]
+
+
+@dataclass(frozen=True, kw_only=True)
+class GameVote:
+    """One account's 👍 or 👎 for a game: one per account and game, replaced when the
+    player changes it. [match_id] is the finished match that let them vote; [comment]
+    is the optional "What could be better?" text sent with a 👎 (kept, but not listed,
+    while the vote is 👍); [player_name] is the name shown to admins."""
+
+    game_id: str
+    user_id: str
+    vote: GameVoteKind
+    match_id: str
+    comment: str = ""
+    comment_at: dt.datetime | None = None
+    player_name: str = ""
+    created_at: dt.datetime
+    updated_at: dt.datetime
+
+
+@dataclass(frozen=True, kw_only=True)
+class GameVoteTotals:
+    """A game's vote counts, updated with every vote so nothing is ever recounted."""
+
+    game_id: str
+    up: int = 0
+    down: int = 0
+
+
 @dataclass(frozen=True, kw_only=True)
 class GamePopularity:
     """All-time started-match totals; score sums the seats present at each start."""

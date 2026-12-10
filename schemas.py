@@ -680,6 +680,31 @@ class FeedbackStatusChange(_Request):
     status: Literal["open", "reviewed", "dismissed"]
 
 
+class GameVoteCreate(_Request):
+    model_config = _example({"vote": "down", "match_id": "m1", "comment": "Too slow on my phone"})
+
+    # 👍 ("up") or 👎 ("down"). Voting again replaces your earlier vote.
+    vote: Literal["up", "down"]
+    # Needed for your first vote on a game: a match of it that you played and that
+    # finished normally (not left). Not needed to change your vote.
+    match_id: str | None = None
+    # Optional, with a 👎: "What could be better?", at most 500 characters. Left out:
+    # keep your earlier comment; empty: remove it. Only admins see comments.
+    comment: str | None = None
+
+
+class GameVoteOut(BaseModel):
+    game_id: str
+    # Your vote, or null when you haven't voted (or aren't logged in).
+    my_vote: Literal["up", "down"] | None = None
+    # Your comment while your vote is 👎 ("" otherwise).
+    my_comment: str = ""
+    # The game's number of votes and share of 👍, once it has at least 5 votes
+    # (null before that).
+    ratings: int | None = None
+    percent_up: int | None = None
+
+
 class FeedbackOut(BaseModel):
     """Feedback as its own sender sees it."""
 

@@ -60,6 +60,8 @@ from game_platform.models import (
     User,
     UserNotification,
     WebPushSubscription,
+    GameVote,
+    GameVoteTotals,
 )
 from game_platform.game_logic import (
     TIME_LIMIT_SECONDS,
@@ -230,6 +232,11 @@ FEEDBACK_TARGET_TYPES: Final = ("user", "game", "match", "platform")
 FEEDBACK_STATUSES: Final = ("open", "reviewed", "dismissed")
 # The name recorded for an admin who typed none in the login box.
 FEEDBACK_ADMIN_NAME: Final = "admin"
+GAME_VOTE_KINDS: Final = ("up", "down")
+GAME_VOTE_COMMENT_MAX: Final = 500
+# A game's rating is shown (and listed for admins) once it has this many votes.
+GAME_VOTE_MIN_SHOWN: Final = 5
+GAME_VOTE_ADMIN_COMMENTS: Final = 50
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -6070,6 +6077,132 @@ class GamePlatform:
             context=context,
         )
         return feedback, repeat
+
+    # Game votes (👍 / 👎 after a match)
+
+    def game_vote(self, *, game_id: str, caller_id: str | None) -> dict:
+        """[caller_id]'s vote for a visible game (None if they haven't voted or aren't
+        logged in) and the game's rating: one read of the vote and the totals."""
+        game = self.get_game(game_id, caller_id=caller_id, include_code=False)
+        vote, totals = self._plain_read(lambda: self._store.get_game_vote(game.id, caller_id or ""))
+        return self._game_vote_out(game.id, vote if caller_id else None, totals)
+
+    def vote_on_game(
+        self,
+        *,
+        game_id: str,
+        caller_id: str,
+        vote: str,
+        match_id: str | None = None,
+        comment: str | None = None,
+    ) -> dict:
+        """Records [caller_id]'s 👍 ("up") or 👎 ("down") for a game, replacing their
+        earlier vote. A first vote needs [match_id]: a match of this game that the caller
+        played and that finished normally. [comment] ("What could be better?", at most
+        500 characters) goes with a 👎 and stays saved, but unlisted, if the vote later
+        becomes 👍; None keeps the earlier comment and "" removes it."""
+        if vote not in GAME_VOTE_KINDS:
+            raise InvalidRequestError("vote must be up or down")
+        if comment is not None:
+            comment = comment.strip()
+            if len(comment) > GAME_VOTE_COMMENT_MAX:
+                raise InvalidRequestError("the comment is too long: use at most 500 characters")
+            if comment and vote != "down":
+                raise InvalidRequestError("a comment goes with a thumbs-down vote")
+        # The game, the caller and the match come from the read cache (the match is
+        # over, so it can't change); only the vote and the totals are read in the
+        # transaction, in one batch.
+        game = self.get_game(game_id, caller_id=caller_id, include_code=False)
+        caller = self._resolve_replaced(self._require_user(caller_id))
+        match = self._store.get_match(match_id) if match_id else None
+        with self._lock:
+            old, totals = self._store.get_game_vote(game.id, caller.id)
+            if old is None:
+                self._check_vote_match(game.id, caller.id, match)
+            now = self._clock()
+            if comment is None:
+                text, comment_at = (old.comment, old.comment_at) if old else ("", None)
+            else:
+                text, comment_at = comment, (now if comment else None)
+            new = GameVote(
+                game_id=game.id,
+                user_id=caller.id,
+                vote=vote,
+                match_id=old.match_id if old else match.id,
+                comment=text,
+                comment_at=comment_at,
+                player_name=caller.display_name,
+                created_at=old.created_at if old else now,
+                updated_at=now,
+            )
+            totals = GameVoteTotals(
+                game_id=game.id,
+                up=max(0, totals.up + (vote == "up") - (old is not None and old.vote == "up")),
+                down=max(0, totals.down + (vote == "down") - (old is not None and old.vote == "down")),
+            )
+            self._store.put_game_vote(new, totals)
+        return self._game_vote_out(game.id, new, totals)
+
+    @staticmethod
+    def _check_vote_match(game_id: str, user_id: str, match: Match | None) -> None:
+        """Raises unless [match] is a finished match of [game_id] that [user_id] played."""
+        # The owner of a match against computers or of pass and play played it too, even
+        # where seats carry no account.
+        played = match is not None and (
+            match.owner_user_id == user_id or any(seat.user_id == user_id for seat in match.seats))
+        if not played or match.game_id != game_id:
+            raise InvalidRequestError("finish a match of this game to rate it")
+        if match.status != "over" or match.end_reason != "finished":
+            raise InvalidRequestError("you can rate a game after a match of it finishes")
+
+    @staticmethod
+    def _game_vote_out(game_id: str, vote: GameVote | None, totals: GameVoteTotals) -> dict:
+        count = totals.up + totals.down
+        return {
+            "game_id": game_id,
+            "my_vote": vote.vote if vote else None,
+            "my_comment": vote.comment if vote and vote.vote == "down" else "",
+            "ratings": count if count >= GAME_VOTE_MIN_SHOWN else None,
+            "percent_up": round(100 * totals.up / count) if count >= GAME_VOTE_MIN_SHOWN else None,
+        }
+
+    def admin_game_votes(self) -> dict:
+        """Games with at least 5 votes, lowest share of 👍 first, with their counts."""
+        rows = []
+        for totals in self._plain_read(self._store.list_game_vote_totals):
+            count = totals.up + totals.down
+            if count < GAME_VOTE_MIN_SHOWN:
+                continue
+            read_game = getattr(self._store, "get_game_without_code", self._store.get_game)
+            game = self._plain_read(lambda: read_game(totals.game_id))
+            rows.append({
+                "game_id": totals.game_id,
+                "name": game.name if game is not None else totals.game_id,
+                "up": totals.up,
+                "down": totals.down,
+                "ratings": count,
+                "percent_up": round(100 * totals.up / count),
+            })
+        rows.sort(key=lambda row: (row["up"] / row["ratings"], -row["ratings"], row["name"]))
+        return {"games": rows, "min_ratings": GAME_VOTE_MIN_SHOWN}
+
+    def admin_game_vote_comments(self, *, game_id: str) -> dict:
+        """A game's latest 👎 comments (up to 50), newest first; a comment whose vote
+        is now 👍 isn't listed."""
+        votes = self._plain_read(lambda: self._store.list_game_votes(game_id))
+        comments = sorted(
+            (v for v in votes if v.vote == "down" and v.comment),
+            key=lambda v: (v.comment_at or v.updated_at, v.user_id),
+            reverse=True,
+        )
+        return {
+            "game_id": game_id,
+            "comments": [
+                {"player_name": v.player_name, "user_id": v.user_id, "comment": v.comment,
+                 "at": (v.comment_at or v.updated_at).isoformat()}
+                for v in comments[:GAME_VOTE_ADMIN_COMMENTS]
+            ],
+        }
 
     def admin_feedback(
         self,

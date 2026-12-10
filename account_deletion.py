@@ -136,6 +136,9 @@ _PHASES = (
     # Retired relationship-clearing phase; retain its checkpoint number for
     # in-flight jobs. Opaque inviter IDs remain authoritative after deletion.
     ("users", "invited_by_user_id", "=="),
+    # A deleted account's game votes and comments go; the per-game totals keep its
+    # anonymous count.
+    ("game_votes", "user_id", "=="),
 )
 
 

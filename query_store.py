@@ -40,6 +40,8 @@ from game_platform.models import (
     TokenMovement,
     WebPushSubscription,
     Translation,
+    GameVote,
+    GameVoteTotals,
 )
 from game_platform.move_history import MoveHistory
 from game_platform.store import ANALYTICS_KINDS, analytics_query, analytics_row, record_match_deletion
@@ -90,6 +92,8 @@ INTERNAL_COLLECTIONS = ANALYTICS_KINDS | frozenset(
         "token_ledger_pending",
         "dashboard_runs",
         "game_popularity",
+        "game_votes",
+        "game_vote_totals",
         "feedback_limits",
         "feedback_targets",
         "game_test_traces",
@@ -789,6 +793,77 @@ class QueryStore:
         if feedback.kind == "problem":
             stats["last_reported_at"] = feedback.created_at
         self.raw_put(ref, stats)
+
+    # Game votes: one document per account and game, and one totals document per game
+    # (like game_popularity), written together so the totals never need recounting.
+
+    def _game_vote_ref(self, game_id, user_id):
+        return self.ref("game_votes", json.dumps([game_id, user_id]))
+
+    @staticmethod
+    def _game_vote_totals_of(game_id, data):
+        data = data or {}
+        return GameVoteTotals(game_id=game_id, up=int(data.get("up", 0)), down=int(data.get("down", 0)))
+
+    @staticmethod
+    def _game_vote_of(data):
+        return GameVote(**{name: data.get(name) for name in (
+            "game_id", "user_id", "vote", "match_id", "created_at", "updated_at")},
+            comment=data.get("comment") or "", comment_at=data.get("comment_at"),
+            player_name=data.get("player_name") or "")
+
+    def get_game_vote(self, game_id, user_id):
+        """The caller's vote and the game's totals in one batched read."""
+        refs = [self._game_vote_ref(game_id, user_id), self.ref("game_vote_totals", game_id)]
+        if getattr(self._local, "uow", None) is not None:
+            vote, totals = self._get_all(refs)
+        else:
+            fetched = self._prefetch_refs(refs)
+            vote, totals = (fetched.get(("doc", ref.path)) for ref in refs)
+        return (self._game_vote_of(vote) if vote else None), self._game_vote_totals_of(game_id, totals)
+
+    def put_game_vote(self, vote, totals):
+        with self.atomic():
+            self.raw_put(self._game_vote_ref(vote.game_id, vote.user_id), {
+                "game_id": vote.game_id, "user_id": vote.user_id, "vote": vote.vote,
+                "match_id": vote.match_id, "comment": vote.comment, "comment_at": vote.comment_at,
+                "player_name": vote.player_name, "created_at": vote.created_at, "updated_at": vote.updated_at,
+            })
+            self.raw_put(self.ref("game_vote_totals", totals.game_id),
+                         {"game_id": totals.game_id, "up": totals.up, "down": totals.down})
+
+    def game_vote_totals(self, game_ids):
+        """Totals for a page of game cards, in one batched (cached) read."""
+        refs = {game_id: self.ref("game_vote_totals", game_id) for game_id in dict.fromkeys(game_ids)}
+        if not refs:
+            return {}
+        if getattr(self._local, "uow", None) is not None:
+            rows = dict(zip(refs, self._get_all(list(refs.values()))))
+        else:
+            fetched = self._prefetch_refs(list(refs.values()))
+            rows = {game_id: fetched.get(("doc", ref.path)) for game_id, ref in refs.items()}
+        return {game_id: self._game_vote_totals_of(game_id, data) for game_id, data in rows.items() if data}
+
+    def list_game_vote_totals(self):
+        """Every game's totals (admin only): bounded pages of one small document per game."""
+        totals, after = [], None
+        while True:
+            docs = self._query("game_vote_totals", limit=LEGACY_LIMIT, after=after)
+            totals.extend(self._game_vote_totals_of(data["game_id"], data)
+                          for doc in docs if (data := doc.to_dict()))
+            if len(docs) < LEGACY_LIMIT:
+                return totals
+            after = docs[-1].id
+
+    def list_game_votes(self, game_id):
+        """One game's votes (admin only), in bounded pages."""
+        votes, after = [], None
+        while True:
+            docs = self._query("game_votes", [("game_id", "==", game_id)], limit=LEGACY_LIMIT, after=after)
+            votes.extend(self._game_vote_of(data) for doc in docs if (data := doc.to_dict()))
+            if len(docs) < LEGACY_LIMIT:
+                return votes
+            after = docs[-1].id
 
     def put_feedback(self, feedback):
         """Saves one feedback message and counts it (used when migrating data)."""
