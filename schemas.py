@@ -741,6 +741,17 @@ class GameVoteOut(BaseModel):
     percent_up: int | None = None
 
 
+class GameRatingOut(BaseModel):
+    # Number of votes (at least 5) and share of 👍, e.g. 25 and 92 for "92% 👍 · 25 ratings".
+    ratings: int
+    percent_up: int
+
+
+class GameRatingsOut(BaseModel):
+    # Only games with at least 5 votes are listed, keyed by game id.
+    ratings: dict[str, GameRatingOut]
+
+
 class FeedbackOut(BaseModel):
     """Feedback as its own sender sees it."""
 

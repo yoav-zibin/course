@@ -120,3 +120,56 @@ test('rate a game after a match, change the vote on its details page, and see it
   await expect(comments).toContainText(player.display_name || 'Voter');
   await shot(page, 'admin-ratings', info.project.name);
 });
+
+test('game cards show the rating once a game has 5 votes, asking for all cards at once', async ({page, request}, info) => {
+  test.setTimeout(180000);
+  if (VIEWPORT) await page.setViewportSize({width: VIEWPORT[0], height: VIEWPORT[1]});
+  const phone = info.project.name === 'mobile';
+  const rated = await createGame(request, phone ? 'Harbor Tic-Tac-Toe' : 'Meadow Tic-Tac-Toe');
+  const unrated = await createGame(request, phone ? 'Quiet Tic-Tac-Toe' : 'Fresh Tic-Tac-Toe');
+  // Six players finish three online matches; five of them vote: 4 👍, 1 👎.
+  const players = await Promise.all(['Ana', 'Ben', 'Chloe', 'Dev', 'Eli', 'Fay'].map(n => createUser(request, n)));
+  const votes: ['up' | 'down', number][] = [['up', 0], ['up', 1], ['up', 2], ['down', 3], ['up', 4]];
+  const matches: string[] = [];
+  for (let i = 0; i < 6; i += 2) {
+    const match = await finishOnline(request, rated, players[i], players[i + 1]);
+    matches.push(match, match);
+  }
+  for (const [vote, i] of votes) {
+    const sent = await request.put(`/games/${rated}/vote`, {headers: headers(players[i]), data: {vote, match_id: matches[i]}});
+    expect(sent.ok(), await sent.text()).toBeTruthy();
+  }
+
+  // One carousel holding both games, as the catalog would list them.
+  const summary = async (id: string) => {
+    const game = await (await request.get(`/games/${id}`)).json();
+    return {id: game.id, version: game.version, name: game.name, description: game.description,
+      allowed_player_counts: game.allowed_player_counts, renderer_type: game.renderer_type};
+  };
+  const items = [await summary(rated), await summary(unrated)];
+  await page.context().route('**/v2/games/carousels', route => route.fulfill({json: [{id: 'miscellaneous', title: 'Miscellaneous'}]}));
+  await page.context().route('**/v2/games/carousels/miscellaneous?*', route => route.fulfill({json: {items, next_cursor: null}}));
+  const ratingRequests: string[] = [];
+  page.on('request', r => { if (new URL(r.url()).pathname === '/games/ratings') ratingRequests.push(r.url()); });
+  await loginAs(page, await createUser(request, phone ? 'Leo' : 'Maya'));
+  await page.goto('/portal');
+
+  // Carousels load their cards once they are near the screen: scroll to it, as a player would.
+  await page.getByRole('heading', {name: 'Miscellaneous', exact: true}).scrollIntoViewIfNeeded({timeout: 30000});
+  const ratedCard = page.getByRole('link', {name: `Play ${items[0].name}`, exact: true});
+  await expect(ratedCard).toBeVisible({timeout: 30000});
+  await ratedCard.scrollIntoViewIfNeeded();
+  await expect(ratedCard.getByTestId('game-card-rating')).toHaveText('80% 👍 · 5 ratings');
+  // A game with fewer than 5 votes shows no rating.
+  await expect(page.getByRole('link', {name: `Play ${items[1].name}`, exact: true}).getByTestId('game-card-rating')).toHaveCount(0);
+  // The unrated card keeps the line empty, so the Play buttons of the row line up.
+  await expect(page.getByRole('link', {name: `Play ${items[1].name}`, exact: true}).getByTestId('game-card-rating-empty')).toHaveCount(1);
+  const plays = page.getByRole('button', {name: 'Play', exact: true});  // the two cards' buttons
+  await expect(plays).toHaveCount(2);
+  const [first, second] = [await plays.nth(0).boundingBox(), await plays.nth(1).boundingBox()];
+  expect(first && second && Math.abs(first.y - second.y) < 1).toBeTruthy();
+  // Both cards were asked for in one request.
+  expect(ratingRequests.filter(url => url.includes(rated) && url.includes(unrated))).toHaveLength(1);
+  await plays.nth(1).scrollIntoViewIfNeeded();  // show the whole cards, Play buttons included
+  await shot(page, 'game-card', info.project.name);
+});

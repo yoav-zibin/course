@@ -240,6 +240,8 @@ GAME_VOTE_COMMENT_MAX: Final = 500
 # A game's rating is shown (and listed for admins) once it has this many votes.
 GAME_VOTE_MIN_SHOWN: Final = 5
 GAME_VOTE_ADMIN_COMMENTS: Final = 50
+# At most this many games per GET /games/ratings (a page of game cards).
+GAME_RATINGS_MAX_IDS: Final = 100
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -6415,6 +6417,18 @@ class GamePlatform:
             raise InvalidRequestError("finish a match of this game to rate it")
         if match.status != "over" or match.end_reason != "finished":
             raise InvalidRequestError("you can rate a game after a match of it finishes")
+
+    def game_ratings(self, *, game_ids: list[str]) -> dict:
+        """The rating of each of [game_ids] (a page of game cards) that has at least 5
+        votes, in one batched read of the games' totals; the rest are left out."""
+        wanted = list(dict.fromkeys(game_id for game_id in game_ids if game_id))[:GAME_RATINGS_MAX_IDS]
+        totals = self._plain_read(lambda: self._store.game_vote_totals(wanted)) if wanted else {}
+        ratings = {}
+        for game_id, counts in totals.items():
+            count = counts.up + counts.down
+            if count >= GAME_VOTE_MIN_SHOWN:
+                ratings[game_id] = {"ratings": count, "percent_up": round(100 * counts.up / count)}
+        return {"ratings": ratings}
 
     @staticmethod
     def _game_vote_out(game_id: str, vote: GameVote | None, totals: GameVoteTotals) -> dict:

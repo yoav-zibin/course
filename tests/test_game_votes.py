@@ -210,3 +210,45 @@ def test_changing_a_vote_reads_two_documents_besides_the_login_check() -> None:
     before = store.client.reads
     assert vote(api, ann, game, "down", comment="Too slow").status_code == 200
     assert store.client.reads - before - login_check <= 2, (store.client.reads - before, login_check)
+
+
+def test_game_cards_get_ratings_for_a_page_of_games_in_one_request(api: Api) -> None:
+    owner = api.new_user("owner")
+    rated, few, unvoted = (api.new_game(owner=owner) for _ in range(3))
+    for i in range(5):
+        player = api.new_user(f"p{i}")
+        vote(api, player, rated, "down" if i == 0 else "up", finished_match(api, rated, owner, player))
+    vote(api, owner, few, "up", finished_match(api, few, owner, api.new_user("q")))
+    response = api.ok("GET", f"/games/ratings?ids={rated},{few},{unvoted},no-such-game,{rated},")
+    # Only games with at least 5 votes are listed; unknown ids and duplicates are fine.
+    assert response == {"ratings": {rated: {"ratings": 5, "percent_up": 80}}}
+    assert api.ok("GET", "/games/ratings") == {"ratings": {}}
+    # No login needed, and "ratings" is not taken for a game id.
+    assert api.request("GET", f"/games/ratings?ids={rated}").status_code == 200
+
+
+def test_game_card_ratings_read_at_most_one_batch() -> None:
+    """A page of 20 cards costs one batched read of their totals (cached after that)."""
+    from game_platform.scaling_service import ScalablePlatform
+    from game_platform.tests.fake_firestore import query_store
+    store = query_store()
+    api = Api(store=store)
+    api.client.app.state.platform = ScalablePlatform(store=store, clock=api.client.app.state.platform._clock)
+    owner = api.new_user("owner")
+    games = [api.new_game(owner=owner) for _ in range(20)]
+    ann = api.new_user("ann")
+    vote(api, ann, games[0], "up", finished_match(api, games[0], owner, ann))
+    calls = []
+    original = store.client.get_all
+
+    def counting_get_all(refs, *args, **kwargs):
+        refs = list(refs)
+        calls.append(len(refs))
+        return original(refs, *args, **kwargs)
+    store.client.get_all = counting_get_all
+    try:
+        api.ok("GET", "/games/ratings?ids=" + ",".join(games))
+    finally:
+        store.client.get_all = original
+    assert len(calls) == 1, calls  # one batch (games whose totals are cached are not read again)
+

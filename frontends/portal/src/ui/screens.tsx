@@ -1,5 +1,5 @@
 import {PresenceDot} from './Presence';
-import {GameRating} from './GameVote';
+import {GameCardRating, GameRating} from './GameVote';
 import {DailyBadge, GameLeaderboard, WeeklyBadge} from './Daily';
 import {visibleErrorMessage} from '../core/account-scope';
 import {ApiError} from '../core/api';
@@ -31,6 +31,7 @@ function GameCard({game}: {game: Game}) {
     <GameCover uri={game.cover_url?new URL(game.cover_url,p.baseUrl).href:undefined} label={playerText(game.name)}/>
     <Title small>{game.name}</Title><Copy small muted numberOfLines={3}>{game.description}</Copy>
     {Boolean(game.allowed_player_counts?.length)&&<Copy small style={{color:colors.blue}}>{playerCountLabel(game.allowed_player_counts.length===1?game.allowed_player_counts[0]:game.allowed_player_counts.join(', '))}</Copy>}
+    <GameCardRating gameId={game.id} ratable={game.renderer_type!=='html'}/>
   </Pressable><Row><Button compact onPress={()=>run(()=>openGame(game.id))}>{copyText("Play")}</Button></Row></Card>;
 }
 

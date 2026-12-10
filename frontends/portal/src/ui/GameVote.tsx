@@ -4,8 +4,27 @@ import React, {useEffect, useRef, useState} from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
 import {copyText} from '../platform/i18n';
 import {GAME_VOTE_COMMENT_MAX, type GameVote, type GameVoteValue, type VoteMatch, ratingLabel, shouldAskForVote, voteComment} from '../core/game-vote';
+import {createRatingsBatcher, type CardRating, type RatingsBatcher} from '../core/game-card-ratings';
 import {Button, Copy, Field, Row, colors} from './components';
 import {useApp} from './context';
+
+// One batcher per server, shared by every game card on screen.
+const batchers = new Map<string, RatingsBatcher>();
+function ratingsBatcher(baseUrl: string, request: (method: string, path: string) => Promise<any>): RatingsBatcher {
+  const fetch = async (ids: string[]) =>
+    ((await request('GET', `/games/ratings?ids=${ids.map(encodeURIComponent).join(',')}`)) as {ratings: Record<string, CardRating>}).ratings;
+  let batcher = batchers.get(baseUrl);
+  if (!batcher) batchers.set(baseUrl, batcher = createRatingsBatcher(fetch));
+  else batcher.setFetch(fetch);
+  return batcher;
+}
+
+/** Tells the game cards about a rating the server just sent (after a vote or a load). */
+function shareRating(baseUrl: string, vote: GameVote) {
+  const batcher = batchers.get(baseUrl);
+  if (batcher) batcher.set(vote.game_id, vote.ratings != null && vote.percent_up != null
+    ? {ratings: vote.ratings, percent_up: vote.percent_up} : null);
+}
 
 function useGameVote(gameId: string | undefined) {
   const {p} = useApp();
@@ -16,13 +35,14 @@ function useGameVote(gameId: string | undefined) {
     if (!gameId || !p.network) return;
     let current = true;
     p.actions.request('GET', `/games/${encodeURIComponent(gameId)}/vote`)
-      .then((answer: GameVote) => { if (current) setVote(answer); })
+      .then((answer: GameVote) => { if (current) { setVote(answer); shareRating(p.baseUrl, answer); } })
       .catch(() => {});  // The rating is a nicety: stay quiet when it can't load.
     return () => { current = false; };
   }, [scope, p.network]);
   const send = async (value: GameVoteValue, extra: {match_id?: string; comment?: string} = {}) => {
     const answer: GameVote = await p.actions.request('PUT', `/games/${encodeURIComponent(gameId!)}/vote`, {vote: value, ...extra});
     setVote(answer);
+    shareRating(p.baseUrl, answer);
     return answer;
   };
   return {vote, send};
@@ -118,6 +138,27 @@ export function GameRating({gameId}: {gameId: string}) {
     </Row>}
     {commenting && <CommentBox busy={busy} initial={vote.my_comment} onSkip={() => setCommenting(false)}
       onSend={text => act(async () => { await send('down', {comment: text}); setCommenting(false); })}/>}
+  </View>;
+}
+
+/** On a game card: "92% 👍 · 25 ratings" once the game has 5 votes. Before that (and for
+ * games that can't be rated) the line stays as an empty placeholder of the same height,
+ * so the Play buttons of a row of cards line up. */
+export function GameCardRating({gameId, ratable = true}: {gameId: string; ratable?: boolean}) {
+  const {p} = useApp();
+  const batcher = ratingsBatcher(p.baseUrl, p.actions.request);
+  const [rating, setRating] = useState(() => batcher.get(gameId));
+  useEffect(() => {
+    setRating(batcher.get(gameId));
+    if (!ratable) return;
+    const unsubscribe = batcher.subscribe(() => setRating(batcher.get(gameId)));
+    if (p.network) batcher.request(gameId);
+    return unsubscribe;
+  }, [batcher, gameId, ratable, p.network]);
+  const label = ratable ? ratingLabel(rating ?? null, copyText) : null;
+  if (label) return <Copy small testID="game-card-rating" style={{color: colors.blue}}>{label}</Copy>;
+  return <View testID="game-card-rating-empty" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" aria-hidden>
+    <Copy small>{'\u00a0'}</Copy>
   </View>;
 }
 

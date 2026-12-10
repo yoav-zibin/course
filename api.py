@@ -107,6 +107,7 @@ from game_platform.schemas import (
     GameVoteOut,
     StorePurchaseRequest,
     AvatarChoiceRequest,
+    GameRatingsOut,
 )
 from game_platform.service import (
     CAMPAIGN_EXPERIMENT_ID,
@@ -1500,6 +1501,15 @@ def list_game_versions(
 @router.post("/games/{game_id}/unpublish")
 def unpublish_game(platform: Platform, capability: GameWriteCapability, game_id: str) -> GameOut:
     return GameOut.of(platform.unpublish_game(game_id=game_id))
+
+
+@router.get("/games/ratings")
+def list_game_ratings(platform: Platform, ids: str = "") -> GameRatingsOut:
+    """Ratings for the comma-separated game [ids] (at most 100, e.g. a page of game
+    cards): each game with at least 5 votes gets its number of votes and share of 👍
+    ("92% 👍 · 25 ratings"); the others are left out. One batched read. Declared
+    before /games/{game_id} so "ratings" is not taken for a game id."""
+    return GameRatingsOut(**platform.game_ratings(game_ids=ids.split(",")))
 
 
 @router.get("/games/{game_id}")
