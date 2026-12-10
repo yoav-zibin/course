@@ -27,21 +27,27 @@ def connect(settings):
 
 
 def report_folders(mail):
-    # connect() selected INBOX. Discover the special-use folder by its flag
-    # because Gmail localizes folder names. Preserve the IMAP quoting.
-    yield "Inbox"
+    # Gmail All Mail includes archived and labeled conversations. Select it
+    # once so a message that also has the Inbox label appears only once.
     status, folders = mail.list()
     if status != "OK":
         raise RuntimeError("Cannot discover report mail folders")
+    primary = ("Inbox", b"INBOX")
+    spam = None
     for row in folders:
         if not isinstance(row, bytes):
             continue
         flags, _, location = row.partition(b") ")
-        if b"\\junk" in flags.lower().lstrip(b"(").split():
-            _, _, name = location.partition(b" ")
-            if not name or mail.select(name, readonly=True)[0] != "OK":
-                raise RuntimeError("Cannot open the spam folder for report lookup")
-            yield "Spam"
+        attributes = flags.lower().lstrip(b"(").split()
+        _, _, name = location.partition(b" ")
+        if b"\\all" in attributes:
+            primary = ("All Mail", name)
+        elif b"\\junk" in attributes:
+            spam = ("Spam", name)
+    for label, name in [primary] + ([spam] if spam else []):
+        if mail.select(name, readonly=True)[0] != "OK":
+            raise RuntimeError(f"Cannot open {label} for report lookup")
+        yield label
 
 
 def matching(mail, subject):
