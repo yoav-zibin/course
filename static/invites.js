@@ -20,7 +20,7 @@ async function refresh() {
   const error = document.getElementById("error");
   try {
     const response = await fetch("/admin/referrals/course");
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    if (!response.ok) throw new Error(String(response.status));
     report = await response.json();
     render();
     error.textContent = "";
