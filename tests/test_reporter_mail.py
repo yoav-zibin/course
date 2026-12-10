@@ -34,7 +34,7 @@ def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
     api = Mock()
     row = {"text": "The dialog freezes.\nThen the close button disappears.", "id": "one", "reporter_user_id": "user", "user": {"id": "user", "is_guest": False,
            "linked_account_kinds": ["email"]}, "contact_email": "example@example.test",
-           "automatic": False, "status": "open", "mail_stage": "receipt"}
+           "created_at": "2026-12-10T00:01:00+00:00", "automatic": False, "status": "open", "mail_stage": "receipt"}
     api.get.return_value = row
     delivered = Mock(return_value="provider-id")
     monkeypatch.setattr(mail, "deliver", delivered)
@@ -45,7 +45,9 @@ def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
     assert delivered.call_count == 1
     quoted = "> The dialog freezes.\n> Then the close button disappears."
     receipt = delivered.call_args.args[1]["text"]
-    assert quoted in receipt and "Automatic acknowledgment from BuildPlay" in receipt
+    assert row["text"] in receipt and "Screenshot: none submitted" in receipt
+    assert "Dec 09, 2026 at 07:01 PM EST" in receipt
+    assert "attachments" not in delivered.call_args.args[1]
     body = tmp_path / "message.txt"
     body.write_text("We fixed the dialog.")
     row.update(status="handling", mail_stage="sent")
@@ -101,3 +103,15 @@ def test_concurrent_report_emails_share_one_minute_even_after_provider_timeout(t
                       for event in ("receipt-one", "question-two", "release-three")]
         assert sum(isinstance(result.exception(), TimeoutError) for result in deliveries) == 1
     assert attempts == [100, 162, 224]
+
+@pytest.mark.parametrize("mime,extension", [("jpeg", "jpg"), ("png", "png")])
+def test_receipt_attaches_submitted_image_and_identifies_reporter(monkeypatch, mime, extension):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    mail = import_module("reporter_mail")
+    row = {"id": "report-1", "created_at": "2026-07-04T18:00:00+00:00",
+           "contact_email": "reporter@example.test", "user": {"display_name": "Alex"},
+           "screenshot": f"data:image/{mime};base64,cGljdHVyZQ=="}
+    text, attachments = mail.receipt_content(row, "My report")
+    assert "Alex (reporter@example.test)" in text and "Report ID: report-1" in text
+    assert attachments == [{"filename": f"submitted-screenshot.{extension}", "content": "cGljdHVyZQ=="}]
+    assert attachments[0]["filename"] in text

@@ -1,5 +1,6 @@
 """Deliver and thread private correspondence about manual player reports."""
 import argparse
+from datetime import datetime
 import base64
 import fcntl
 import hashlib
@@ -12,13 +13,31 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+from zoneinfo import ZoneInfo
 
 import review
 
 SENDER = "admin@buildplay.fun"
-RECEIPT = ("Thanks for reporting an issue to BuildPlay. We accepted your report for review. "
-           "You can reply to this email to add details. If we need more information, "
-           "we’ll ask here. When a fix is live, we’ll follow up in this thread.")
+
+
+def receipt_content(row, report_text):
+    submitted = datetime.fromisoformat(row["created_at"]).astimezone(ZoneInfo("America/New_York"))
+    name = row["user"].get("display_name")
+    reporter = f"{name} ({row['contact_email']})" if name else row["contact_email"]
+    text = (f"BuildPlay accepted your report for review.\n\n"
+            f"Your submitted report\n{report_text}\n\n"
+            f"Reported by: {reporter}\nSubmitted: {submitted:%b %d, %Y at %I:%M %p %Z}\n"
+            f"Report ID: {row['id']}\n")
+    attachments = []
+    if row.get("screenshot"):
+        header, content = row["screenshot"].split(",", 1)
+        extension = {"data:image/jpeg;base64": "jpg", "data:image/png;base64": "png"}[header]
+        filename = f"submitted-screenshot.{extension}"
+        attachments.append({"filename": filename, "content": content})
+        text += f"Screenshot: attached as {filename}"
+    else:
+        text += "Screenshot: none submitted"
+    return text + "\n\nReply to this email to add details to this report.", attachments
 
 
 def deliver(config, payload, key):
@@ -74,7 +93,7 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
             raise ValueError("Report is ineligible for correspondence")
         stage = row.get("mail_stage")
         payload = {"from": "BuildPlay <" + SENDER + ">", "reply_to": SENDER, "to": [address],
-                   "subject": "BuildPlay report " + identifier, "text": RECEIPT}
+                   "subject": "BuildPlay report " + identifier}
         if address.casefold() != SENDER:
             payload["bcc"] = [SENDER]
         event = kind
@@ -109,9 +128,13 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
         report_text = row.get("text")
         if not isinstance(report_text, str) or not report_text.strip():
             raise ValueError("The submitted report text is missing")
-        quoted_report = "\n".join("> " + line for line in report_text.split("\n"))
-        heading = "Automatic acknowledgment from BuildPlay" if kind == "receipt" else "Response from Codex"
-        payload["text"] = f"{heading}\n\n{payload['text']}\n\nYour submitted report\n\n{quoted_report}"
+        if kind == "receipt":
+            payload["text"], attachments = receipt_content(row, report_text)
+            if attachments:
+                payload["attachments"] = attachments
+        else:
+            quoted_report = "\n".join("> " + line for line in report_text.split("\n"))
+            payload["text"] = f"Response from Codex\n\n{payload['text']}\n\nYour submitted report\n\n{quoted_report}"
         path = directory / (identifier + ".json")
         history = json.loads(path.read_text()) if path.exists() else {}
         entry = history.setdefault(event, {"started": time.time()})
