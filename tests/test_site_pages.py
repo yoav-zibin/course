@@ -23,6 +23,13 @@ def test_public_pages_and_not_found_have_one_early_reporter():
     assert 'data-admin="true"' in login.text
 
 
+def test_search_console_verification_serves_exact_public_file():
+    client = TestClient(create_app(master_password="fixture-master"))
+    response = client.get("/google0a476c9d4d6a02ef.html", follow_redirects=False)
+    assert response.status_code == 200
+    assert response.content == b"google-site-verification: google0a476c9d4d6a02ef.html"
+
+
 def test_html_etags_describe_the_injected_document_and_revalidate():
     client = TestClient(create_app())
     first = client.get("/portal")

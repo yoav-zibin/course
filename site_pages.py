@@ -62,6 +62,7 @@ class SitePagesMiddleware:
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http" or scope["path"] in {
+            "/google0a476c9d4d6a02ef.html",  # Search Console requires the exact file contents.
             "/static/app/analytics-worker/partytown-sandbox-sw.html",
             "/static/call-media.html",  # The parent native portal owns the report button.
         }:
