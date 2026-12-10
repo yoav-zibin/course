@@ -153,7 +153,7 @@ def report_sample(row):
     )}
 
 
-def build_dashboard(store, roster, *, roster_fetched_at):
+def recruitment_graph(store):
     users = {user.id: user for user in all_users(store)}
     nodes = {node["user_id"]: node for node in store.list_analytics("recruitment_nodes")}
     canonical = {}
@@ -197,6 +197,36 @@ def build_dashboard(store, roster, *, roster_fetched_at):
                     at = dt.datetime.fromisoformat(node["attributed_at"])
                     attributed_days[user_id] = at.astimezone(COURSE_TIMEZONE).date().isoformat()
 
+    return users, resolve, aliases, children, attributed_days, activity_days
+
+
+def course_invites(store, roster):
+    users, resolve, _, children, _, _ = recruitment_graph(store)
+    roots_by_email = defaultdict(set)
+    for user in users.values():
+        for email in account_emails(user):
+            roots_by_email[email].add(resolve(user.id))
+
+    rows = []
+    for person in roster:
+        roots = set().union(*(roots_by_email[email] for email in person.emails))
+        direct = set().union(*(children[root] for root in roots)) - roots
+        seen = set(roots)
+        pending = list(direct)
+        while pending:
+            child = pending.pop()
+            if child not in seen:
+                seen.add(child)
+                pending.extend(children[child] - seen)
+        rows.append({"name": person.name,
+                     "direct": len(direct) if roots else None,
+                     "total": len(seen - roots) if roots else None})
+    return sorted(rows, key=lambda row: (row["total"] is None, -(row["total"] or 0),
+                                         row["name"].casefold()))
+
+
+def build_dashboard(store, roster, *, roster_fetched_at):
+    users, resolve, aliases, children, attributed_days, activity_days = recruitment_graph(store)
     methods_by_user = defaultdict(set)
     for user in users.values():
         methods_by_user[resolve(user.id)].update(account.kind for account in user.linked_accounts)
@@ -356,19 +386,35 @@ class DashboardCache:
         self.payload = None
         self.payload_at = 0
 
+        self.invites = None
+        self.invites_at = 0
+
+    def load_roster(self, now):
+        if self.roster is None or now - self.roster_at >= ROSTER_CACHE_SECONDS:
+            try:
+                roster = fetch_roster()
+            except (OSError, ValueError, UnicodeError, csv.Error):
+                raise HTTPException(503, "The course roster could not be loaded. Try again shortly.") from None
+            self.roster = roster
+            self.roster_at = time.monotonic()
+            self.roster_fetched_at = dt.datetime.now(dt.timezone.utc).isoformat()
+
+    def get_invites(self, store):
+        with self.lock:
+            now = time.monotonic()
+            if self.invites is None or now - self.invites_at >= CACHE_SECONDS:
+                self.load_roster(now)
+                self.invites = {"rows": course_invites(store, self.roster),
+                                "generated_at": dt.datetime.now(dt.timezone.utc).isoformat()}
+                self.invites_at = time.monotonic()
+            return self.invites
+
     def get(self, store):
         with self.lock:
             now = time.monotonic()
             if self.payload is not None and now - self.payload_at < CACHE_SECONDS:
                 return self.payload
-            if self.roster is None or now - self.roster_at >= ROSTER_CACHE_SECONDS:
-                try:
-                    roster = fetch_roster()
-                except (OSError, ValueError, UnicodeError, csv.Error):
-                    raise HTTPException(503, "The course roster could not be loaded. Try again shortly.") from None
-                self.roster = roster
-                self.roster_at = time.monotonic()
-                self.roster_fetched_at = dt.datetime.now(dt.timezone.utc).isoformat()
+            self.load_roster(now)
             try:
                 payload = build_dashboard(store, self.roster, roster_fetched_at=self.roster_fetched_at)
             except ValueError:
@@ -388,5 +434,9 @@ def make_router(platform_dependency, master_dependency):
     @router.get("/admin/students/data")
     def students_data(platform=Depends(platform_dependency)):
         return cache.get(platform._store)
+
+    @router.get("/admin/referrals/course")
+    def course_referral_data(platform=Depends(platform_dependency)):
+        return cache.get_invites(platform._store)
 
     return router

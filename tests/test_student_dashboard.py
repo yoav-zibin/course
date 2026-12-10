@@ -15,7 +15,7 @@ from game_platform.recruitment_history import NODE_KIND, mark_deleted, mark_merg
 from game_platform.scaling_service import ScalablePlatform
 from game_platform.service import GamePlatform
 from game_platform.store import InMemoryStore
-from game_platform.student_dashboard import CoursePerson, DashboardCache, build_dashboard, parse_roster
+from game_platform.student_dashboard import CoursePerson, DashboardCache, build_dashboard, course_invites, parse_roster
 from game_platform.tests.fake_firestore import Transaction, query_store
 from game_platform.tests.helpers import login_google_admin
 
@@ -47,6 +47,24 @@ def report(report_id, reporter, score, **kwargs):
             "score": score, "score_rationale": "Reviewed fixture", "status": "handled",
             "resolution": "Fixed", "created_at": NOW.isoformat(), "updated_at": NOW.isoformat(),
             "screenshot": "private-screenshot", "diagnostics": {"secret": "private-evidence"}, **kwargs}
+
+
+def test_course_invites_only_attributes_exact_roster_accounts():
+    store = InMemoryStore()
+    for account in (
+        user("alias", email="aa1@columbia.edu", replaced_by_user_id="main"),
+        user("main", "Player"),
+        user("friend", invited_by_user_id="alias"),
+        user("friend2", invited_by_user_id="friend"),
+        user("unrelated", PERSON.name),
+        user("test", "BugHunt", invited_by_user_id="unrelated"),
+    ):
+        store.put_user(account)
+    absent = replace(PERSON, id="bb2", name="Unmatched", emails=("bb2@example.test",))
+    assert course_invites(store, [absent, PERSON]) == [
+        {"name": PERSON.name, "direct": 1, "total": 2},
+        {"name": absent.name, "direct": None, "total": None},
+    ]
 
 
 @pytest.mark.parametrize("query", [False, True])
