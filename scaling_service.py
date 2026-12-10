@@ -756,21 +756,9 @@ class ScalablePlatform(GamePlatform):
         return subscribe(**kwargs)
 
     def _retry_transaction(self, operation):
-        from google.api_core.exceptions import Aborted
+        from game_platform.query_store import retry_transaction
 
-        retry_id = None
-        for attempt in range(5):
-            try:
-                with self._store.atomic(retry_id=retry_id):
-                    return operation()
-            except ConflictError as exc:
-                if not isinstance(exc.__cause__, Aborted) or attempt == 4:
-                    raise
-                retry_id = retry_id or getattr(exc, "transaction_id", None)
-                # Only database contention is retried. Semantic conflicts are
-                # returned to the client; all mutation side effects remain
-                # in the transaction/outbox and failed attempts are discarded.
-                time.sleep((0.02 * (2**attempt)) + secrets.randbelow(20) / 1000)
+        return retry_transaction(self._store, operation)
 
     def _make_move_once(self, *, request_id=None, **kwargs):
         if request_id is None:

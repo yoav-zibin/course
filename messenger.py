@@ -14,6 +14,7 @@ from pydantic import BaseModel, Field
 from game_platform import messenger_feed as feed, messenger_inbox as previews
 from game_platform.models import UserNotification
 from game_platform.push import PushMessage
+from game_platform.query_store import retry_transaction
 
 
 class Conversation(BaseModel):
@@ -261,13 +262,16 @@ def install(app):
         store = ensure_store(platform)
         ids = list(dict.fromkeys([caller_id, *body.players]))
         refs = [store.ref("messenger_discovery", "presence/" + uid) for uid in ids]
-        now = int(time.time())
-        with platform._lock:
+
+        def heartbeat():
+            now = int(time.time())
             rows = store._get_all(refs)
             if not rows[0] or rows[0]["seen"] <= now - 20:
                 store.raw_put(refs[0], {"owner": caller_id, "seen": now})
             return {"online": [caller_id, *(uid for uid, row in zip(ids[1:], rows[1:])
                                             if row and row["seen"] > now - 65)]}
+
+        return retry_transaction(store, heartbeat)
 
     @app.post("/messenger/push-delivered")
     def push_delivered(body: PushAcknowledgement, platform: Platform):

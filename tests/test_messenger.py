@@ -146,6 +146,33 @@ def test_presence_expires_without_a_foreground_heartbeat():
     assert friend not in online(me, [friend])
 
 
+def test_presence_retries_a_firestore_abort_and_persists_one_heartbeat(monkeypatch):
+    from google.api_core.exceptions import Aborted
+    from game_platform.tests.fake_firestore import Transaction
+
+    store = query_store("presence_contention")
+    api = Api(store=store)
+    me = api.new_user("Me")
+    presence_path = store.ref("messenger_discovery", "presence/" + me).path
+    commit = Transaction._commit
+    attempts = 0
+
+    def commit_with_contention(transaction):
+        nonlocal attempts
+        if presence_path in transaction._staged:
+            attempts += 1
+            if attempts == 1:
+                raise Aborted("concurrent heartbeat")
+        return commit(transaction)
+
+    monkeypatch.setattr(Transaction, "_commit", commit_with_contention)
+    writes = store.client.writes
+    response = api.ok("POST", "/messenger/presence", as_user=me, json={"players": []})
+    assert response == {"online": [me]}
+    assert attempts == 2
+    assert store.client.writes == writes + 1
+
+
 def test_chat_push_preview_and_browser_display_receipt():
     from game_platform.tests.test_push import FakeNotifier, _subscribe_ok
     notifier = FakeNotifier()

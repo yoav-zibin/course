@@ -13,7 +13,9 @@ import hashlib
 import json
 import logging
 import re
+import secrets
 import threading
+import time
 from dataclasses import replace
 from itertools import islice
 
@@ -156,6 +158,22 @@ def conflict(message: str):
     from game_platform.service import ConflictError
 
     return ConflictError(message)
+
+
+def retry_transaction(store, operation):
+    """Retry a complete unit of work when Firestore aborts due to contention."""
+    from game_platform.service import ConflictError
+
+    retry_id = None
+    for attempt in range(5):
+        try:
+            with store.atomic(retry_id=retry_id):
+                return operation()
+        except ConflictError as exc:
+            if not isinstance(exc.__cause__, Aborted) or attempt == 4:
+                raise
+            retry_id = retry_id or getattr(exc, "transaction_id", None)
+            time.sleep((0.02 * (2**attempt)) + secrets.randbelow(20) / 1000)
 
 
 class _Operation:
