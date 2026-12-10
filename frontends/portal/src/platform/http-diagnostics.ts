@@ -1,7 +1,7 @@
 import {reportHttpError} from '../core/reporting';
 import {recordDiagnosticEvent} from '../core/diagnostics';
 
-const publicRead=/^https:\/\/buildplay\.fun\/(?:auth\/config|storage\/capabilities|i18n\/bundle\/[a-z0-9-]+|v2\/games\/carousels(?:\/[a-z0-9-]+)?|games(?:\/popular|\/[a-f0-9-]{36}\/versions\/\d+\/cover)?)(?:[?#]|$)/i;
+const publicRead=/^https:\/\/buildplay\.fun\/(?:auth\/config|storage\/capabilities|i18n\/(?:locales|bundle\/[a-z0-9-]+)|v2\/games\/carousels(?:\/[a-z0-9-]+)?|games(?:\/popular|\/[a-f0-9-]{36}\/versions\/\d+\/cover)?)(?:[?#]|$)/i;
 
 function gatewayResponse(response:Response){
   const requestId=response.headers.get('x-request-id');
@@ -68,7 +68,15 @@ export function observeHttpResponses(transport:typeof fetch,retryGatewayTimeout=
 }
 
 export function installNativeHttpDiagnostics(retryGatewayTimeout=false) {
-  globalThis.fetch=observeHttpResponses(globalThis.fetch,retryGatewayTimeout);
+  const transport=globalThis.fetch;
+  let startingFetch=false;
+  globalThis.fetch=observeHttpResponses((...args)=>{
+    // React Native's fetch polyfill sends its XHR synchronously. Let the
+    // fetch observer report the final response after any retries.
+    startingFetch=true;
+    try {return transport(...args);}
+    finally {startingFetch=false;}
+  },retryGatewayTimeout);
 
   const open=XMLHttpRequest.prototype.open;
   const send=XMLHttpRequest.prototype.send;
@@ -79,7 +87,7 @@ export function installNativeHttpDiagnostics(retryGatewayTimeout=false) {
   };
   XMLHttpRequest.prototype.send=function(this:XMLHttpRequest,...args:Parameters<typeof send>){
     const request=requests.get(this);
-    if(!request)return send.apply(this,args);
+    if(!request||startingFetch)return send.apply(this,args);
     const completed=()=>{
       try {reportHttpError(request.method,request.url,this.status);}
       catch {/* Diagnostics must not interrupt app callbacks. */}
