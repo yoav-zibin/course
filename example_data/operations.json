@@ -1,0 +1,257 @@
+[
+  {
+    "op": "create_user",
+    "id": "user1",
+    "display_name": "user1",
+    "password": "user1"
+  },
+  {
+    "op": "create_user",
+    "id": "user2",
+    "display_name": "user2",
+    "password": "user2"
+  },
+  {
+    "op": "create_user",
+    "id": "user3",
+    "display_name": "user3",
+    "password": "user3"
+  },
+  {
+    "op": "create_user",
+    "id": "user4",
+    "display_name": "user4",
+    "password": "user4"
+  },
+  {
+    "op": "create_user",
+    "id": "user5",
+    "display_name": "user5",
+    "password": "user5"
+  },
+  {
+    "op": "create_user",
+    "id": "user6",
+    "display_name": "user6",
+    "password": "user6"
+  },
+  {
+    "op": "create_user",
+    "id": "user7",
+    "display_name": "user7",
+    "password": "user7"
+  },
+  {
+    "op": "create_user",
+    "id": "user8",
+    "display_name": "user8",
+    "password": "user8"
+  },
+  {
+    "op": "create_game",
+    "id": "tictactoe",
+    "package_file": "declarative/tictactoe.json"
+  },
+  {
+    "op": "create_game",
+    "id": "nim",
+    "package_file": "declarative/nim.json"
+  },
+  {
+    "op": "create_match",
+    "id": "ttt-ongoing",
+    "as": "user1",
+    "game": "tictactoe"
+  },
+  {
+    "op": "join",
+    "as": "user2",
+    "match": "ttt-ongoing"
+  },
+  {
+    "op": "move",
+    "as": "user2",
+    "match": "ttt-ongoing",
+    "move": {
+      "cell": 0
+    }
+  },
+  {
+    "op": "create_match",
+    "id": "ttt-x-won",
+    "as": "user2",
+    "game": "tictactoe"
+  },
+  {
+    "op": "join",
+    "as": "user4",
+    "match": "ttt-x-won"
+  },
+  {
+    "op": "move",
+    "as": "user4",
+    "match": "ttt-x-won",
+    "move": {
+      "cell": 0
+    }
+  },
+  {
+    "op": "move",
+    "as": "user2",
+    "match": "ttt-x-won",
+    "move": {
+      "cell": 3
+    }
+  },
+  {
+    "op": "move",
+    "as": "user4",
+    "match": "ttt-x-won",
+    "move": {
+      "cell": 1
+    }
+  },
+  {
+    "op": "move",
+    "as": "user2",
+    "match": "ttt-x-won",
+    "move": {
+      "cell": 4
+    }
+  },
+  {
+    "op": "move",
+    "as": "user4",
+    "match": "ttt-x-won",
+    "move": {
+      "cell": 2
+    }
+  },
+  {
+    "op": "create_match",
+    "id": "ttt-draw",
+    "as": "user5",
+    "game": "tictactoe"
+  },
+  {
+    "op": "join",
+    "as": "user6",
+    "match": "ttt-draw"
+  },
+  {
+    "op": "move",
+    "as": "user6",
+    "match": "ttt-draw",
+    "move": {
+      "cell": 0
+    }
+  },
+  {
+    "op": "move",
+    "as": "user5",
+    "match": "ttt-draw",
+    "move": {
+      "cell": 1
+    }
+  },
+  {
+    "op": "move",
+    "as": "user6",
+    "match": "ttt-draw",
+    "move": {
+      "cell": 2
+    }
+  },
+  {
+    "op": "move",
+    "as": "user5",
+    "match": "ttt-draw",
+    "move": {
+      "cell": 4
+    }
+  },
+  {
+    "op": "move",
+    "as": "user6",
+    "match": "ttt-draw",
+    "move": {
+      "cell": 3
+    }
+  },
+  {
+    "op": "move",
+    "as": "user5",
+    "match": "ttt-draw",
+    "move": {
+      "cell": 5
+    }
+  },
+  {
+    "op": "move",
+    "as": "user6",
+    "match": "ttt-draw",
+    "move": {
+      "cell": 7
+    }
+  },
+  {
+    "op": "move",
+    "as": "user5",
+    "match": "ttt-draw",
+    "move": {
+      "cell": 6
+    }
+  },
+  {
+    "op": "move",
+    "as": "user6",
+    "match": "ttt-draw",
+    "move": {
+      "cell": 8
+    }
+  },
+  {
+    "op": "create_match",
+    "id": "nim-ongoing",
+    "as": "user3",
+    "game": "nim"
+  },
+  {
+    "op": "join",
+    "as": "user7",
+    "match": "nim-ongoing"
+  },
+  {
+    "op": "move",
+    "as": "user7",
+    "match": "nim-ongoing",
+    "move": {
+      "take": 1
+    }
+  },
+  {
+    "op": "move",
+    "as": "user3",
+    "match": "nim-ongoing",
+    "move": {
+      "take": 2
+    }
+  },
+  {
+    "op": "create_match",
+    "id": "ttt-waiting",
+    "as": "user4",
+    "game": "tictactoe"
+  },
+  {
+    "op": "create_match",
+    "id": "ttt-ready",
+    "as": "user8",
+    "game": "tictactoe"
+  },
+  {
+    "op": "join",
+    "as": "user6",
+    "match": "ttt-ready"
+  }
+]

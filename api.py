@@ -1,0 +1,2851 @@
+"""FastAPI routes for the game platform."""
+
+import asyncio
+import hashlib
+import html
+import json
+import logging
+import mimetypes
+import re
+import secrets
+import threading
+import time
+from dataclasses import replace
+from functools import lru_cache
+from collections.abc import Awaitable, Callable, Sequence
+from http import HTTPStatus
+from pathlib import Path
+from typing import Annotated, Final, Literal
+from urllib.parse import urlencode, urlsplit
+
+from fastapi import APIRouter, Depends, FastAPI, Header, HTTPException, Query, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, RedirectResponse, Response
+from fastapi.security import HTTPBasic, HTTPBasicCredentials
+from fastapi.staticfiles import StaticFiles
+from starlette.concurrency import run_in_threadpool
+from starlette.datastructures import MutableHeaders
+from starlette.exceptions import HTTPException as StarletteHTTPException
+from starlette.middleware.gzip import GZipMiddleware
+from starlette.types import ASGIApp, Message, Receive, Scope, Send
+from pydantic import BaseModel, ConfigDict, Field, JsonValue, TypeAdapter
+
+from game_platform.invariants import InvariantRequest, InvariantReport, check_invariants
+from game_platform import i18n, observability, ratings
+from game_platform.game_input_metrics import game_input_metrics
+from game_platform.public_payload import PublicPayload, cached_public_payload
+from game_platform.models import Match, MatchStatus, User
+from game_platform.schemas import (
+    BatchSubRequest,
+    BatchSubResponse,
+    GameStringsOut,
+    BundleOut,
+    CatalogOut,
+    GamesTextOut,
+    GameTextOut,
+    CampaignLinkCreate,
+    CampaignSpendUpdate,
+    LocaleOut,
+    LocalesOut,
+    AuthConfigOut,
+    AuthResponse,
+    DeletionRequest,
+    EmailStart,
+    ExperimentActiveUpdate,
+    GameOut,
+    GameSummaryOut,
+    LegacyGameOut,
+    LegacyGameDetailOut,
+    GoogleLogin,
+    HealthOut,
+    InviteCreate,
+    MatchShare,
+    OpponentInvite,
+    PreviousOpponentOut,
+    InviteOut,
+    InviteViewOut,
+    MatchCreate,
+    MatchRemovalBatch,
+    MatchRemovalResult,
+    SinglePlayerSync,
+    FeedbackCreate,
+    FeedbackOut,
+    FeedbackStatusChange,
+    MatchOut,
+    MatchSummaryOut,
+    RandomOpponentMatch,
+    MatchHistoryOut,
+    MergeRequest,
+    MoveCreate,
+    MoveOut,
+    PhoneStart,
+    PushConfigOut,
+    NativePushSubscribe,
+    NotificationsOut,
+    UserNotificationOut,
+    NotificationReadOut,
+    PushSubscribe,
+    PushSubscriptionOut,
+    CosmeticOut,
+    ReferralsOut,
+    StoreOut,
+    TranslationOut,
+    TranslationSet,
+    UserCreate,
+    UserOut,
+    UserUpdate,
+    UserWithPasswordOut,
+    VerificationStarted,
+    VerifyCode,
+    cosmetics_catalog,
+)
+from game_platform.service import (
+    CAMPAIGN_EXPERIMENT_ID,
+    VERIFICATION_TTL_SECONDS,
+    ConflictError,
+    ForbiddenError,
+    GamePlatform,
+    GameMessageError,
+    InvalidRequestError,
+    NotFoundError,
+    PlatformError,
+    TooManyRequestsError,
+    StorageUnavailableError,
+    UnauthorizedError,
+    AccountDeletionInProgressError,
+)
+from game_platform.config import AuthConfig, BugReportConfig, PushConfig
+from game_platform.models import LinkedAccountKind
+from game_platform.oauth import ProviderError, verify_google_id_token
+from game_platform.push import vapid_public_key
+from game_platform.senders import CodeSender, LogSender, SenderError, TwilioVerifyClient
+
+_STATUS_OF_ERROR: Final[tuple[tuple[type[PlatformError], HTTPStatus], ...]] = (
+    (UnauthorizedError, HTTPStatus.UNAUTHORIZED),
+    (ForbiddenError, HTTPStatus.FORBIDDEN),
+    (NotFoundError, HTTPStatus.NOT_FOUND),
+    (InvalidRequestError, HTTPStatus.BAD_REQUEST),
+    (ConflictError, HTTPStatus.CONFLICT),
+    (TooManyRequestsError, HTTPStatus.TOO_MANY_REQUESTS),
+    (StorageUnavailableError, HTTPStatus.SERVICE_UNAVAILABLE),
+)
+
+
+def _get_platform(request: Request) -> GamePlatform:
+    platform = request.app.state.platform
+    assert isinstance(platform, GamePlatform)
+    return platform
+
+
+Platform = Annotated[GamePlatform, Depends(_get_platform)]
+
+
+def _get_authenticated_user(
+    platform: Platform,
+    request: Request,
+    x_user_id: Annotated[str | None, Header()] = None,
+    x_user_password: Annotated[str | None, Header()] = None,
+) -> User:
+    user = platform.authenticate(user_id=x_user_id, password=x_user_password)
+    request.state.metrics_user_id = user.id
+    return user
+
+
+def _get_caller_id(
+    platform: Platform,
+    request: Request,
+    x_user_id: Annotated[str | None, Header()] = None,
+    x_user_password: Annotated[str | None, Header()] = None,
+) -> str:
+    return _get_authenticated_user(platform, request, x_user_id, x_user_password).id
+
+
+CallerId = Annotated[str, Depends(_get_caller_id)]
+
+
+def _get_caller_id_or_none(
+    platform: Platform,
+    request: Request,
+    x_user_id: Annotated[str | None, Header()] = None,
+    x_user_password: Annotated[str | None, Header()] = None,
+) -> str | None:
+    """The caller's id when it authenticated, else None. Login endpoints use this:
+    an authenticated call links the new credential to that account (merging another
+    account that already holds it); an anonymous call logs in or signs up."""
+    try:
+        return _get_authenticated_user(platform, request, x_user_id, x_user_password).id
+    except AccountDeletionInProgressError:
+        raise
+    except UnauthorizedError:
+        return None
+
+
+OptionalCallerId = Annotated[str | None, Depends(_get_caller_id_or_none)]
+
+
+def _get_caller_id_or_anonymous(
+    platform: Platform,
+    request: Request,
+    x_user_id: Annotated[str | None, Header()] = None,
+    x_user_password: Annotated[str | None, Header()] = None,
+) -> str | None:
+    """The caller's id when supplied credentials authenticate, otherwise anonymous.
+    Invalid supplied credentials are rejected instead of silently ignored."""
+    if x_user_id is None and x_user_password is None:
+        if request.url.path == "/bug-reports":
+            from game_platform.admin_auth import admin_session_user_id
+
+            user_id = admin_session_user_id(request)
+            if user_id is not None:
+                _check_master_write_origin(request)
+                return user_id
+        return None
+    return platform.authenticate(user_id=x_user_id, password=x_user_password).id
+
+
+_MASTER_PASSWORD_REALM: Final = "Game platform debug tools"
+_basic_auth = HTTPBasic(auto_error=False, realm=_MASTER_PASSWORD_REALM)
+
+
+def _origin_of(url: str) -> tuple[str, str, int] | None:
+    """Compare origins by scheme, hostname and effective port, never URL prefixes."""
+    try:
+        parsed = urlsplit(url)
+        if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username is not None or parsed.password is not None:
+            return None
+        port = parsed.port
+        return (parsed.scheme, parsed.hostname.casefold(), port if port is not None else (443 if parsed.scheme == "https" else 80))
+    except ValueError:
+        return None
+
+
+def _check_master_write_origin(request: Request) -> None:
+    """Basic credentials are ambient browser authority; block cross-origin writes.
+
+    CLI requests without browser origin metadata remain supported. Reverse
+    proxies may expose a different scheme or host, so the configured public base
+    URL is an additional trusted origin rather than trusting forwarded headers.
+    """
+    if request.method not in ("POST", "PUT", "PATCH", "DELETE"):
+        return
+    denied = HTTPException(HTTPStatus.FORBIDDEN, "cross-origin requests cannot use the master password")
+    site = request.headers.get("sec-fetch-site", "").casefold()
+    if site == "cross-site":
+        raise denied
+    allowed = {_origin_of(str(request.url)), _origin_of(request.app.state.public_base_url)} - {None}
+    origin = request.headers.get("origin")
+    if origin is not None:
+        try:
+            parsed = urlsplit(origin)
+        except ValueError:
+            raise denied from None
+        if parsed.path or parsed.query or parsed.fragment or _origin_of(origin) not in allowed:
+            raise denied
+    elif (referer := request.headers.get("referer")) is not None:
+        if _origin_of(referer) not in allowed:
+            raise denied
+    elif site == "same-site":
+        # A sibling origin is not trusted merely because it shares a site.
+        raise denied
+
+
+def _require_game_write_capability(
+    request: Request,
+    platform: Platform,
+    game_id: str,
+    credentials: Annotated[HTTPBasicCredentials | None, Depends(_basic_auth)],
+    x_game_secret: Annotated[str | None, Header(max_length=200)] = None,
+) -> None:
+    """A game secret or configured master password authorizes platform game writes."""
+    from game_platform.models import package_secret_hash
+
+    master = request.app.state.master_password
+    presented_master = credentials.password if credentials is not None else None
+    is_master = bool(master) and presented_master is not None and secrets.compare_digest(
+        presented_master.encode(), master.encode()
+    )
+    if credentials is None and x_game_secret is None:
+        raise UnauthorizedError("a game secret or master password is required")
+    game = platform._store.get_game(game_id)
+    if game is None:
+        raise NotFoundError("game not found")
+    expected = package_secret_hash(game.import_package)
+    is_game_secret = bool(expected) and x_game_secret is not None and secrets.compare_digest(
+        hashlib.sha256(x_game_secret.encode()).hexdigest(), expected
+    )
+    if not is_master and not is_game_secret:
+        raise ForbiddenError("a game secret or master password is required")
+    if is_master and not is_game_secret:
+        _check_master_write_origin(request)
+
+
+GameWriteCapability = Annotated[None, Depends(_require_game_write_capability)]
+
+router = APIRouter()
+
+# Health
+
+
+@router.get("/health", responses={HTTPStatus.SERVICE_UNAVAILABLE: {"model": HealthOut}})
+def health(platform: Platform, request: Request, response: Response) -> HealthOut:
+    """Whether the server is up and saving its data: 200 when healthy, 503 when the
+    data file can't be written (changes would be lost on restart). Public and cheap,
+    for uptime checks and load balancers."""
+    error = platform.storage_error()
+    if error is not None:
+        response.status_code = HTTPStatus.SERVICE_UNAVAILABLE
+    return HealthOut(
+        status="ok" if error is None else "degraded",
+        uptime_seconds=int(time.monotonic() - request.app.state.started_at),
+        storage=error or "ok",
+    )
+
+
+# Batched reads
+
+MAX_BATCH_REQUESTS: Final = 50
+
+# Headers a sub-request inherits from the /batch call, so it behaves as if the
+# caller had made it directly (auth, campaign, language). Hop-by-hop and
+# content headers are not forwarded: a sub-request is always a GET with no body.
+_BATCH_FORWARDED_HEADERS: Final = (
+    "x-user-id",
+    "x-user-password",
+    "x-campaign-code",
+    "x-visitor-id",
+    "x-link-open",
+    "accept-language",
+)
+
+
+async def _dispatch_batch_item(request: Request, item: object) -> BatchSubResponse:
+    """Runs one batched GET through the app itself, so it gets the same routing,
+    auth and error handling as a direct call, and returns its status and JSON
+    body. A malformed item, a non-GET method or a /batch path is reported as a
+    400 for that item alone, never for the whole batch."""
+    if isinstance(item, str):
+        method, path = "GET", item
+    elif isinstance(item, dict):
+        try:
+            parsed = BatchSubRequest.model_validate(item)
+        except ValueError:
+            return BatchSubResponse(status=HTTPStatus.BAD_REQUEST, body={"detail": "each request must be an object with a path"})
+        method, path = parsed.method, parsed.path
+    else:
+        return BatchSubResponse(status=HTTPStatus.BAD_REQUEST, body={"detail": "each request must be an object or a path string"})
+    if method != "GET":
+        return BatchSubResponse(status=HTTPStatus.BAD_REQUEST, body={"detail": "only GET requests can be batched"})
+    if not isinstance(path, str) or not path.startswith("/"):
+        return BatchSubResponse(status=HTTPStatus.BAD_REQUEST, body={"detail": "path must start with /"})
+    split = urlsplit(path)
+    if split.path == "/batch":
+        return BatchSubResponse(status=HTTPStatus.BAD_REQUEST, body={"detail": "cannot batch /batch"})
+    headers = [
+        (name.encode(), request.headers[name].encode())
+        for name in _BATCH_FORWARDED_HEADERS
+        if name in request.headers
+    ]
+    scope: Scope = {
+        "type": "http",
+        "http_version": request.scope.get("http_version", "1.1"),
+        "method": "GET",
+        "scheme": request.url.scheme,
+        "path": split.path,
+        "raw_path": split.path.encode(),
+        "query_string": split.query.encode(),
+        "root_path": "",
+        "headers": headers,
+        "client": request.client,
+        "server": request.scope.get("server"),
+        "state": {},
+        "app": request.app,
+    }
+    sent_body = False
+
+    async def receive() -> Message:
+        nonlocal sent_body
+        if not sent_body:
+            sent_body = True
+            return {"type": "http.request", "body": b"", "more_body": False}
+        return {"type": "http.disconnect"}
+
+    status = HTTPStatus.INTERNAL_SERVER_ERROR
+    chunks: list[bytes] = []
+
+    async def send(message: Message) -> None:
+        nonlocal status
+        if message["type"] == "http.response.start":
+            status = message["status"]
+        elif message["type"] == "http.response.body":
+            chunks.append(message.get("body", b""))
+
+    await request.app(scope, receive, send)
+    raw = b"".join(chunks)
+    if not raw:
+        return BatchSubResponse(status=status, body=None)
+    try:
+        body = json.loads(raw)
+    except json.JSONDecodeError:
+        body = raw.decode("utf-8", "replace")
+    return BatchSubResponse(status=status, body=body)
+
+
+@router.get("/batch")
+async def batch_gets(request: Request, requests: str) -> list[BatchSubResponse]:
+    """Runs several GET requests in one call and returns their statuses and JSON
+    bodies in request order. [requests] is a JSON array in the query string,
+    each item an object {"method": "GET", "path": "/games"} or a bare path
+    string. A sub-request that fails (unknown id, not found, not authorized)
+    reports its own status and error body; it never fails the whole batch.
+    At most 50 requests per call."""
+    try:
+        items = json.loads(requests)
+    except json.JSONDecodeError:
+        raise HTTPException(HTTPStatus.BAD_REQUEST, "requests must be a JSON array") from None
+    if not isinstance(items, list):
+        raise HTTPException(HTTPStatus.BAD_REQUEST, "requests must be a JSON array") from None
+    if len(items) > MAX_BATCH_REQUESTS:
+        raise HTTPException(
+            HTTPStatus.BAD_REQUEST, f"at most {MAX_BATCH_REQUESTS} requests per batch"
+        )
+    # Sub-requests run concurrently: they are independent GETs through the
+    # same app, and gather preserves request order. An exception in one
+    # dispatch becomes a 500 for that item alone, never a failed batch.
+    results = await asyncio.gather(
+        *(_dispatch_batch_item(request, item) for item in items),
+        return_exceptions=True,
+    )
+    return [
+        result
+        if isinstance(result, BatchSubResponse)
+        else BatchSubResponse(
+            status=HTTPStatus.INTERNAL_SERVER_ERROR, body={"detail": str(result)}
+        )
+        for result in results
+    ]
+
+
+# Browser error reports
+
+MAX_CLIENT_ERROR_BYTES: Final = 4096
+
+
+class ClientErrorReport(BaseModel):
+    """What a page tells the server about an error it hit (no passwords, tokens or user
+    data: the page sends the error's message, which is also cleaned here)."""
+
+    model_config = ConfigDict(extra="ignore")
+    kind: Annotated[str, Field(pattern=r"^[a-z][a-z0-9_]{0,31}$")]
+    message: Annotated[str, Field(max_length=1000)] = ""
+    page: Annotated[str, Field(max_length=500)] = ""
+    user_agent: Annotated[str, Field(max_length=500)] = ""
+
+
+@router.post("/client-errors", status_code=HTTPStatus.ACCEPTED)
+async def report_client_error(request: Request) -> dict[str, bool]:
+    """Public. A page reports an error (a script error, or the device's storage being
+    full) so it reaches the server's log as a `client_error` event. The body is small JSON
+    (kind, message, page, user_agent); each client may send a few per minute (429 after)."""
+    declared = request.headers.get("content-length", "")
+    if declared.isdigit() and int(declared) > MAX_CLIENT_ERROR_BYTES:
+        raise HTTPException(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "report too large")
+    body = bytearray()
+    async for chunk in request.stream():
+        body.extend(chunk)
+        if len(body) > MAX_CLIENT_ERROR_BYTES:
+            raise HTTPException(HTTPStatus.REQUEST_ENTITY_TOO_LARGE, "report too large")
+    monitor: observability.Monitor = request.app.state.monitor
+    client = observability.CLIENT.get() or "unknown"
+    # Counted before the body is checked, so garbage can't be sent without limit either.
+    if not monitor.take_client_error_slot(client):
+        raise HTTPException(HTTPStatus.TOO_MANY_REQUESTS, "too many error reports; try again later")
+    try:
+        report = ClientErrorReport.model_validate_json(bytes(body))
+    except ValueError:
+        raise HTTPException(HTTPStatus.UNPROCESSABLE_ENTITY, "invalid error report") from None
+    page = urlsplit(report.page)
+    monitor.log_client_error(
+        client,
+        {
+            "kind": report.kind,
+            "message": observability.scrub_text(report.message, 500),
+            # Only the path: a query or fragment may hold a token.
+            "page": observability.scrub_text(page.path or report.page, 200),
+            "user_agent": observability.scrub_text(
+                report.user_agent or request.headers.get("user-agent", ""), 200
+            ),
+        },
+    )
+    return {"ok": True}
+
+
+@router.get("/c/{campaign_code}")
+def campaign_link(platform: Platform, campaign_code: str) -> RedirectResponse:
+    platform.record_campaign_click(campaign_code=campaign_code)
+    return RedirectResponse(
+        f"/portal?{urlencode({'campaign': campaign_code})}",
+        status_code=HTTPStatus.FOUND,
+    )
+
+
+def _match_out(
+    platform: GamePlatform, match: Match, caller_id: str | None = None, *,
+    include_ratings: bool = True,
+) -> MatchOut:
+    """A match for the API, stamped with the platform's time (for speed-match
+    countdowns). Multiplayer returns public rules state or a private projection. Private
+    single-player matches also return the owner's complete portable save so
+    that account can resume its local rules runner on another device."""
+    snapshot = (platform.single_player_snapshot(match)
+                if caller_id == match.owner_user_id and match.effective_match_kind != "multiplayer"
+                else None)
+    result = MatchOut.of(
+        replace(match, state=platform.view_state(match, caller_id), single_player_state=snapshot),
+        now=platform.now(),
+    )
+    if include_ratings:
+        by_user = {}
+        for player in result.players:
+            user_id = player.user_id
+            if user_id is None:
+                continue
+            if user_id not in by_user:
+                try:
+                    user = platform.get_user(user_id)
+                    by_user[user_id] = user.game_ratings.get(match.game_id, ratings.INITIAL_RATING)
+                except NotFoundError:
+                    by_user[user_id] = None
+            player.rating = by_user[user_id]
+    result.can_respond_to_rematch = (
+        match.awaiting_rematch_confirmation and caller_id != match.owner_user_id
+        and caller_id in match.reserved_for_user_ids
+    )
+    result.can_accept_opponent_invite = platform.has_match_opponent_invite(match, caller_id)
+    return result
+
+
+def _match_summary_out(platform: GamePlatform, match: Match) -> MatchSummaryOut:
+    """A match for a list: no state, so no per-match view work — see
+    [MatchSummaryOut]."""
+    return MatchSummaryOut.of(match, now=platform.now())
+
+
+# Users
+
+
+@router.post("/validation/invariants", tags=["validation"])
+def validate_invariants(body: InvariantRequest) -> InvariantReport:
+    """Validate a supplied closed dataset without accessing or modifying server data.
+
+    Use raw snapshot-shaped records (seats, nested rules, and full move history).
+    Credentials, code, and game state are not required. Missing references are
+    errors; incomplete legacy first-turn history is reported as a warning.
+    """
+    return check_invariants(body)
+
+
+@router.post("/users", status_code=HTTPStatus.CREATED)
+def create_user(
+    platform: Platform,
+    body: UserCreate,
+    x_campaign_code: Annotated[str | None, Header()] = None,
+    x_visitor_id: Annotated[str | None, Header()] = None,
+) -> UserWithPasswordOut:
+    """Returns the new user's password, which authenticated requests need. Apart from
+    the debug tools, this is the only place the API returns it."""
+    user = platform.create_user(
+        display_name=body.display_name,
+        locale=body.locale,
+        invite_user_code=body.invite_user_code,
+        invite_match_id=body.invite_match_id,
+        invite_token=body.invite_token,
+        campaign_code=x_campaign_code,
+        visitor_id=x_visitor_id,
+    )
+    return UserWithPasswordOut.of_user(user)
+
+
+# The caller's own data. Declared before /users/{user_id} so "me" isn't taken for an id.
+
+
+@router.post("/users/me/deletion-request")
+def request_account_deletion(platform: Platform, caller_id: CallerId, body: DeletionRequest) -> UserOut:
+    """Schedule confirmed account deletion after the 24-hour undo period."""
+    return UserOut.of(platform.request_account_deletion(caller_id=caller_id, confirmed=body.confirmed), own=True)
+
+
+@router.delete("/users/me/deletion-request")
+def cancel_account_deletion(platform: Platform, caller_id: CallerId) -> UserOut:
+    """Undo a deletion request before its deadline and before purge starts."""
+    return UserOut.of(platform.cancel_account_deletion(caller_id=caller_id), own=True)
+
+
+@router.get("/users/me/notifications")
+def list_notifications(
+    platform: Platform, caller: Annotated[User, Depends(_get_authenticated_user)],
+    limit: Annotated[int, Field(ge=1, le=100)] = 20,
+    cursor: Annotated[str | None, Field(max_length=200)] = None,
+) -> NotificationsOut:
+    page = platform.list_notifications(caller=caller, limit=limit, cursor=cursor)
+    return NotificationsOut(
+        items=[UserNotificationOut.of(item) for item in page["items"]],
+        next_cursor=page["next_cursor"], unread_count=page["unread_count"],
+    )
+
+
+@router.post("/users/me/notifications/{notification_id}/read")
+def read_notification(platform: Platform, caller_id: CallerId,
+                      notification_id: str) -> NotificationReadOut:
+    item, dismissed_ids = platform.read_notification(
+        caller_id=caller_id, notification_id=notification_id,
+    )
+    return NotificationReadOut(
+        **UserNotificationOut.of(item).model_dump(),
+        dismissed_notification_ids=list(dismissed_ids),
+    )
+
+
+@router.get("/users/me/saved-games")
+def list_saved_games(platform: Platform, caller_id: CallerId) -> list[GameOut]:
+    """The caller's library of saved games, most recently saved first."""
+    return [GameOut.of(g) for g in platform.list_saved_games(caller_id=caller_id)]
+
+
+@router.get("/users/me/recent-games")
+def list_recent_games(platform: Platform, caller_id: CallerId) -> list[GameSummaryOut]:
+    """The caller's recently played published games, most recent first."""
+    return [
+        GameSummaryOut.of(game)
+        for game in platform.list_recent_games(caller_id=caller_id, include_code=False)
+    ]
+
+
+@router.post("/users/me/recent-games/{game_id}")
+def record_recent_game(
+    platform: Platform, caller_id: CallerId, game_id: str
+) -> list[GameSummaryOut]:
+    """Records a local practice game and returns the updated recent-games row."""
+    return [
+        GameSummaryOut.of(game)
+        for game in platform.record_recent_game(caller_id=caller_id, game_id=game_id)
+    ]
+
+
+@router.put("/users/me/saved-games/{game_id}")
+def save_game(platform: Platform, caller_id: CallerId, game_id: str) -> list[GameOut]:
+    """Adds a game to the caller's library (idempotent); returns the library."""
+    return [
+        GameOut.of(g) for g in platform.save_game(caller_id=caller_id, game_id=game_id)
+    ]
+
+
+@router.delete("/users/me/saved-games/{game_id}")
+def unsave_game(platform: Platform, caller_id: CallerId, game_id: str) -> list[GameOut]:
+    """Removes a game from the caller's library (idempotent); returns the library."""
+    return [
+        GameOut.of(g)
+        for g in platform.unsave_game(caller_id=caller_id, game_id=game_id)
+    ]
+
+
+@router.get("/store/cosmetics")
+def list_cosmetics() -> list[CosmeticOut]:
+    """Everything sold in the token store."""
+    return cosmetics_catalog()
+
+
+@router.get("/users/me/store")
+def get_store(platform: Platform, caller_id: CallerId) -> StoreOut:
+    """The token store: the caller's balance, and which cosmetics they own and wear."""
+    return StoreOut.of(platform.get_user(caller_id))
+
+
+@router.post("/users/me/cosmetics/{cosmetic_id}")
+def buy_cosmetic(platform: Platform, caller_id: CallerId, cosmetic_id: str) -> StoreOut:
+    """Buys a cosmetic with tokens."""
+    return StoreOut.of(platform.purchase_cosmetic(caller_id=caller_id, cosmetic_id=cosmetic_id))
+
+
+@router.put("/users/me/equipped/{cosmetic_id}")
+def equip_cosmetic(platform: Platform, caller_id: CallerId, cosmetic_id: str) -> StoreOut:
+    """Wears an owned cosmetic, replacing any other cosmetic of its kind."""
+    return StoreOut.of(platform.equip_cosmetic(caller_id=caller_id, cosmetic_id=cosmetic_id))
+
+
+@router.delete("/users/me/equipped/{cosmetic_id}")
+def unequip_cosmetic(platform: Platform, caller_id: CallerId, cosmetic_id: str) -> StoreOut:
+    """Takes off a cosmetic (idempotent)."""
+    return StoreOut.of(platform.unequip_cosmetic(caller_id=caller_id, cosmetic_id=cosmetic_id))
+
+
+@router.get("/users/me/referrals")
+def referrals(platform: Platform, request: Request, caller_id: CallerId) -> ReferralsOut:
+    """The caller's invite links and the people who came through them."""
+    invites, referred = platform.referrals(caller_id=caller_id)
+    base_url = _public_base_url(request)
+    return ReferralsOut(
+        invites_created=len(invites),
+        views=sum(invite.views for invite in invites),
+        acceptances=sum(len(invite.acceptances) for invite in invites),
+        sign_ups=len(referred),
+        referred_users=[UserOut.of(user) for user in referred],
+        invites=[InviteOut.of_invite(i, base_url=base_url) for i in invites],
+    )
+
+
+@router.get("/users/me/recruitment")
+def own_recruitment(platform: Platform, caller_id: CallerId) -> dict:
+    """Permanent inviter ancestry, including deleted intermediate accounts."""
+    from game_platform.recruitment_history import record_node, inviter_chain
+    with platform._lock:
+        node = record_node(platform._store, caller_id)
+        return {"user_id": caller_id, "node": node,
+                "inviter_chain": inviter_chain(platform._store, caller_id)}
+
+
+@router.get("/users")
+def list_users(
+    platform: Platform, caller_id: OptionalCallerId, ids: str = ""
+) -> list[UserOut]:
+    """Public profiles for the comma-separated [ids] query parameter, in request
+    order. The portal loads every visible player this way in a single call;
+    fetching them one by one was the platform's worst slow-request offender
+    under load, as dozens of near-instant calls queued behind each other.
+    Unknown ids are skipped rather than failing the whole batch, and duplicate
+    ids collapse.
+    """
+    wanted = list(
+        dict.fromkeys(part.strip() for part in ids.split(",") if part.strip())
+    )
+    if len(wanted) > 200:
+        raise InvalidRequestError("at most 200 user ids per request")
+    return [
+        UserOut.of(user, own=caller_id is not None and caller_id == user.id)
+        for user in platform.get_users(wanted)
+    ]
+
+
+@router.get("/users/{user_id}")
+def get_user(platform: Platform, user_id: str, caller_id: OptionalCallerId) -> UserOut:
+    """Private profile details are included only for the caller."""
+    user = platform.get_user(user_id)
+    return UserOut.of(user, own=caller_id is not None and caller_id == user.id)
+
+
+@router.patch("/users/{user_id}")
+def update_user(
+    platform: Platform, caller_id: CallerId, user_id: str, body: UserUpdate
+) -> UserOut:
+    user = platform.update_user(
+        caller_id=caller_id,
+        user_id=user_id,
+        display_name=body.display_name,
+        locale=body.locale,
+        notifications_enabled=body.notifications_enabled,
+        notification_prompt_seen=body.notification_prompt_seen,
+        snooze_notification_reminder=body.snooze_notification_reminder,
+    )
+    return UserOut.of(user, own=True)
+
+
+@router.post("/users/{user_id}/merge")
+def merge_users(
+    platform: Platform, caller_id: CallerId, user_id: str, body: MergeRequest
+) -> UserOut:
+    """Merges the URL's user into [body.into_user_id]: its games, matches and linked
+    logins move over, then it is marked as replaced by the surviving user (never
+    deleted, so its old credentials keep working as an alias of the survivor).
+    The stronger login method always survives (google > phone > email > guest);
+    on ties the requested direction is kept. Authenticate as the merged-away user,
+    and pass the surviving user's password as [body.into_password]: the caller
+    must control both accounts."""
+    user = platform.merge_users(
+        caller_id=caller_id,
+        from_user_id=user_id,
+        into_user_id=body.into_user_id,
+        into_password=body.into_password,
+    )
+    return UserOut.of(user, own=True)
+
+
+# Third-party login
+
+auth_router = APIRouter(prefix="/auth")
+
+
+def _auth_config_of(request: Request) -> AuthConfig:
+    config = request.app.state.auth_config
+    assert isinstance(config, AuthConfig)
+    return config
+
+
+@auth_router.get("/config")
+def auth_config(request: Request) -> AuthConfigOut:
+    """Which login methods the website should offer. Public information."""
+    config = _auth_config_of(request)
+    return AuthConfigOut(
+        google_client_id=config.google.client_id,
+        phone_login_enabled=config.sms.provider != "log",
+        phone_call_enabled=config.sms.provider == "verify" or (config.sms.provider == "twilio" and config.sms.twilio_voice_enabled),
+        email_login_enabled=config.email.provider != "log",
+    )
+
+
+@auth_router.get("/me")
+def auth_me(platform: Platform, caller_id: CallerId) -> AuthResponse:
+    """The caller's own profile, including linked logins."""
+    return AuthResponse.of(platform.get_user(caller_id))
+
+
+@auth_router.post("/daily-login")
+def daily_login(platform: Platform, caller_id: CallerId) -> UserOut:
+    """Claim today's verified-session reward once, within the lifetime cap."""
+    return UserOut.of(platform.claim_daily_login(caller_id=caller_id), own=True)
+
+
+def _login_or_link(
+    platform: Platform,
+    *,
+    kind: LinkedAccountKind,
+    identifier: str,
+    display_name: str,
+    email: str = "",
+    picture_url: str = "",
+    as_user_id: str | None,
+    invite_user_code: str | None = None,
+    invite_match_id: str | None = None,
+    invite_token: str | None = None,
+    campaign_code: str | None = None,
+    visitor_id: str | None = None,
+) -> AuthResponse:
+    user, merged_from = platform.login_with_linked_account(
+        kind=kind,
+        identifier=identifier,
+        display_name=display_name,
+        email=email,
+        picture_url=picture_url,
+        as_user_id=as_user_id,
+        invite_user_code=invite_user_code,
+        invite_match_id=invite_match_id,
+        invite_token=invite_token,
+        campaign_code=campaign_code,
+        visitor_id=visitor_id,
+    )
+    if kind == "google" and getattr(platform._store, "scalable", False):
+        from game_platform.messenger import update_google_contact
+        update_google_contact(platform, user.id, identifier, email)
+    return AuthResponse.of(user, merged_from_user_id=merged_from)
+
+
+@auth_router.post("/google")
+def auth_google(
+    platform: Platform,
+    request: Request,
+    caller_id: OptionalCallerId,
+    body: GoogleLogin,
+    x_campaign_code: Annotated[str | None, Header()] = None,
+    x_visitor_id: Annotated[str | None, Header()] = None,
+) -> AuthResponse:
+    """Logs in with a Google ID token from the website's Sign in with Google button.
+    Pass the caller's headers to link Google to the current account instead."""
+    client_id = _auth_config_of(request).google.client_id
+    if not client_id:
+        raise HTTPException(
+            HTTPStatus.NOT_IMPLEMENTED, "Google login is not configured"
+        )
+    try:
+        subject, name, email, picture_url = verify_google_id_token(
+            body.id_token, client_id
+        )
+    except ProviderError as error:
+        raise HTTPException(HTTPStatus.BAD_GATEWAY, str(error)) from error
+    return _login_or_link(
+        platform,
+        kind="google",
+        identifier=subject,
+        display_name=name,
+        email=email,
+        picture_url=picture_url,
+        as_user_id=caller_id,
+        invite_user_code=body.invite_user_code,
+        invite_match_id=body.invite_match_id,
+        invite_token=body.invite_token,
+        campaign_code=x_campaign_code,
+        visitor_id=x_visitor_id,
+    )
+
+
+def _client_address(request: Request) -> str | None:
+    """The requester's IP address, for per-client rate limits. uvicorn already
+    replaced it with the X-Forwarded-For client when a local reverse proxy sent the
+    request (and ignores that header from anyone else, so clients can't forge it)."""
+    return request.client.host if request.client else None
+
+
+@auth_router.post("/phone/start")
+def phone_start(
+    platform: Platform, request: Request, body: PhoneStart
+) -> VerificationStarted:
+    config = _auth_config_of(request).sms
+    if config.provider == "log":
+        raise HTTPException(
+            HTTPStatus.NOT_IMPLEMENTED, "phone login is not configured"
+        )
+    if body.delivery_method == "call" and config.provider == "twilio" and not config.twilio_voice_enabled:
+        raise HTTPException(
+            HTTPStatus.NOT_IMPLEMENTED, "phone login is not configured"
+        )
+
+    verification_id, local_code, number = platform.start_verification(
+        kind="phone", identifier=body.phone_number, client=_client_address(request)
+    )
+    try:
+        if config.provider == "verify":
+            client = request.app.state.verify_client
+            if client is None:
+                raise SenderError("Twilio Verify is not configured")
+            client.start_verification(number, body.delivery_method)
+        else:
+            sender = (
+                request.app.state.voice_sender
+                if body.delivery_method == "call"
+                else request.app.state.sms_sender
+            )
+            sender.send_login_code(number, local_code)
+    except SenderError as error:
+        raise HTTPException(
+            HTTPStatus.BAD_GATEWAY, str(error)
+        ) from error
+
+    return VerificationStarted(
+        verification_id=verification_id,
+        expires_in_seconds=VERIFICATION_TTL_SECONDS,
+    )
+
+
+@auth_router.post("/phone/verify")
+def phone_verify(
+    platform: Platform, request: Request,
+    caller_id: OptionalCallerId, body: VerifyCode,
+    x_campaign_code: Annotated[str | None, Header()] = None,
+    x_visitor_id: Annotated[str | None, Header()] = None,
+) -> AuthResponse:
+    if _auth_config_of(request).sms.provider == "verify":
+        number = platform.pending_external_phone(body.verification_id)
+        client = request.app.state.verify_client
+        if client is None:
+            raise HTTPException(
+                HTTPStatus.BAD_GATEWAY, "Twilio Verify is not configured"
+            )
+        try:
+            approved = client.check_verification(number, body.code.strip())
+        except SenderError as error:
+            raise HTTPException(
+                HTTPStatus.BAD_GATEWAY, str(error)
+            ) from error
+
+        user, merged_from = platform.finish_external_phone(
+            body.verification_id,
+            approved=approved,
+            display_name=body.display_name,
+            as_user_id=caller_id,
+            invite_user_code=body.invite_user_code,
+            invite_match_id=body.invite_match_id,
+            invite_token=body.invite_token,
+            campaign_code=x_campaign_code,
+            visitor_id=x_visitor_id,
+        )
+    else:
+        user, merged_from = platform.verify_code(
+            verification_id=body.verification_id,
+            code=body.code,
+            display_name=body.display_name,
+            as_user_id=caller_id,
+            invite_user_code=body.invite_user_code,
+            invite_match_id=body.invite_match_id,
+            invite_token=body.invite_token,
+            campaign_code=x_campaign_code,
+            visitor_id=x_visitor_id,
+        )
+    return AuthResponse.of(
+        user, merged_from_user_id=merged_from
+    )
+
+
+@auth_router.post("/email/start")
+def email_start(
+    platform: Platform, request: Request, body: EmailStart
+) -> VerificationStarted:
+    """Emails a login code to [body.email]."""
+    if _auth_config_of(request).email.provider == "log":
+        raise HTTPException(
+            HTTPStatus.NOT_IMPLEMENTED, "email login is not configured"
+        )
+    verification_id, code, normalized = platform.start_verification(
+        kind="email", identifier=body.email, client=_client_address(request)
+    )
+    try:
+        request.app.state.email_sender.send_login_code(normalized, code)
+    except SenderError as error:
+        raise HTTPException(HTTPStatus.BAD_GATEWAY, str(error)) from error
+    return VerificationStarted(
+        verification_id=verification_id,
+        expires_in_seconds=VERIFICATION_TTL_SECONDS,
+    )
+
+
+@auth_router.post("/email/verify")
+def email_verify(
+    platform: Platform,
+    caller_id: OptionalCallerId,
+    body: VerifyCode,
+    x_campaign_code: Annotated[str | None, Header()] = None,
+    x_visitor_id: Annotated[str | None, Header()] = None,
+) -> AuthResponse:
+    """Logs in with an emailed code. Pass the caller's headers to link the address to
+    the current account instead."""
+    user, merged_from = platform.verify_code(
+        verification_id=body.verification_id,
+        code=body.code,
+        display_name=body.display_name,
+        as_user_id=caller_id,
+        invite_user_code=body.invite_user_code,
+        invite_match_id=body.invite_match_id,
+        invite_token=body.invite_token,
+        campaign_code=x_campaign_code,
+        visitor_id=x_visitor_id,
+    )
+    return AuthResponse.of(user, merged_from_user_id=merged_from)
+
+
+# Games (read-only here: games are created by the agent import, POST /games;
+# there is no direct create endpoint).
+
+
+@router.get("/legacy/games")
+def list_legacy_games(
+    platform: Platform,
+    q: str = "",
+    limit: int = 50,
+    cursor: str | None = None,
+) -> dict[str, object]:
+    """Read-only HTML archive. Follow next_cursor even after an empty page."""
+    if not 1 <= limit <= 100:
+        raise InvalidRequestError("limit must be between 1 and 100")
+    store = platform._store
+    words = q.casefold().split()
+    scope = ["legacy-html", words]
+    if getattr(store, "scalable", False):
+        filters = [("deleted", "==", False), ("published", "==", True)]
+        try:
+            result = store.page("games", filters=filters, limit=limit,
+                                cursor=cursor, scope=scope)
+        except ValueError as exc:
+            raise InvalidRequestError(str(exc)) from exc
+        games, next_cursor = result.items, result.next_cursor
+    else:
+        from game_platform.paging import decode_cursor, encode_cursor
+
+        try:
+            after = decode_cursor(scope, cursor)
+        except ValueError as exc:
+            raise InvalidRequestError(str(exc)) from exc
+        games = sorted((game for game in store.list_games()
+                        if game.id > (after or "")), key=lambda game: game.id)
+        next_cursor = encode_cursor(scope, games[limit - 1].id) if len(games) > limit else None
+        games = games[:limit]
+    return {
+        "items": [GameSummaryOut.of(game) for game in games
+                  if not game.is_declarative
+                  and all(word in f"{game.name} {game.description}".casefold() for word in words)],
+        "next_cursor": next_cursor,
+    }
+
+
+@router.get("/legacy/games/{game_id}")
+def get_legacy_game(
+    platform: Platform, game_id: str, caller_id: OptionalCallerId, response: Response
+) -> LegacyGameDetailOut:
+    """All retained HTML versions and artifacts for migration; no submission secrets."""
+    versions = platform.get_legacy_game_versions(game_id, caller_id=caller_id)
+    response.headers["Cache-Control"] = "private, no-store"
+    return LegacyGameDetailOut(
+        **LegacyGameOut.of(versions[-1]).model_dump(),
+        versions=[LegacyGameOut.of(game) for game in versions],
+    )
+
+
+_GAME_SUMMARY_LIST = TypeAdapter(list[GameSummaryOut])
+_GAME_VERSION_LIST = TypeAdapter(list[GameOut])
+
+
+def _render_legacy_catalog(games) -> PublicPayload:
+    return PublicPayload.build(_GAME_SUMMARY_LIST.dump_json([GameSummaryOut.of(game) for game in games]))
+
+
+def preload_legacy_catalog(platform: GamePlatform, catalog) -> None:
+    """Serve the first legacy request from the prepared public catalog."""
+    seed = getattr(platform._store, "seed_legacy_catalog", None)
+    if seed is not None and platform._bundle_games_ttl_seconds > 0:
+        seed(_render_legacy_catalog(catalog.games.values()))
+
+
+@router.get("/games")
+def list_games(
+    request: Request,
+    platform: Platform,
+    q: str = "",
+) -> list[GameSummaryOut]:
+    """Published games, oldest first. `q` searches names, alternative names and descriptions (every word
+    must match, ignoring case). The list never includes code: with every game's
+    client and server code included, it was over a megabyte, and nobody reads
+    code from a list. Load one game in full from /games/{id}/versions/{version}."""
+    if len(q) > 128:
+        return [GameSummaryOut.of(game) for game in platform.list_games(query=q, include_code=False)]
+    query = tuple(q.casefold().split())
+    payload = cached_public_payload(platform, ("catalog-list", query),
+                                    lambda: _render_legacy_catalog(platform.list_games(query=q, include_code=False)))
+    return payload.response(request)
+
+
+@router.get("/games/popular", include_in_schema=False)
+def list_popular_games(request: Request, platform: Platform, limit: int = 8) -> list[GameSummaryOut]:
+    """Featured games followed by the most-played games, up to the requested limit."""
+    def render():
+        summaries = [GameSummaryOut.of(game) for game in platform.list_popular_games(limit=limit)]
+        return PublicPayload.build(_GAME_SUMMARY_LIST.dump_json(summaries))
+    return cached_public_payload(platform, ("catalog-popular", "legacy", limit), render).response(request)
+
+
+@router.get("/games/{game_id}/popularity", include_in_schema=False)
+def game_popularity_score(
+    platform: Platform, game_id: str, caller_id: OptionalCallerId
+) -> dict[str, int | str]:
+    """Small debugging read for a game's current aggregate popularity score."""
+    return {
+        "game_id": game_id,
+        "score": platform.game_popularity_score(
+            game_id=game_id, caller_id=caller_id
+        ),
+    }
+
+
+@router.get("/games/versions")
+def list_game_versions(
+    request: Request, platform: Platform, caller_id: OptionalCallerId, refs: str = ""
+) -> list[GameOut]:
+    """Full games for the comma-separated [refs] query parameter, each ref of the
+    form `game_id@version`, in request order. The portal loads every visible
+    match's game this way in a single call; fetching them one by one was a top
+    slow-request pattern under load (some 250 slow calls on 2026-10-30).
+    Unknown, malformed, or not-visible refs are skipped rather than failing the
+    whole batch, and duplicates collapse. Declared before /games/{game_id} so
+    "versions" is not taken for a game id.
+    """
+    wanted: list[tuple[str, int]] = []
+    seen: set[tuple[str, int]] = set()
+    for part in refs.split(","):
+        game_id, at, version_text = part.strip().rpartition("@")
+        if not at or not game_id:
+            continue
+        try:
+            ref = (game_id, int(version_text))
+        except ValueError:
+            continue
+        if ref not in seen:
+            seen.add(ref)
+            wanted.append(ref)
+    if len(wanted) > 200:
+        raise InvalidRequestError("at most 200 game versions per request")
+    games = platform.get_game_versions(wanted, caller_id=caller_id)
+    if len(games) != len(wanted) or any(not game.published or game.deleted for game in games):
+        return Response(_GAME_VERSION_LIST.dump_json([GameOut.of(game) for game in games]),
+                        media_type="application/json", headers={"Cache-Control": "private, no-store"})
+    payload = cached_public_payload(
+        platform, ("game-version-batch", tuple(wanted)),
+        lambda: PublicPayload.build(_GAME_VERSION_LIST.dump_json([GameOut.of(game) for game in games])),
+    )
+    return payload.response(request)
+
+
+@router.post("/games/{game_id}/unpublish")
+def unpublish_game(platform: Platform, capability: GameWriteCapability, game_id: str) -> GameOut:
+    return GameOut.of(platform.unpublish_game(game_id=game_id))
+
+
+@router.get("/games/{game_id}")
+def get_game(request: Request, platform: Platform, game_id: str, caller_id: OptionalCallerId) -> GameOut:
+    def render():
+        game = platform.get_game(game_id, caller_id=caller_id)
+        return PublicPayload.build(GameOut.of(game).model_dump_json().encode())
+    return cached_public_payload(platform, ("game-detail", game_id), render).response(request)
+
+
+@router.get("/games/{game_id}/versions/{version}")
+def get_game_version(request: Request, platform: Platform, game_id: str, version: int, caller_id: OptionalCallerId) -> GameOut:
+    game = platform.get_game_version(game_id, version, caller_id=caller_id)
+    if not game.published or game.deleted:
+        return GameOut.of(game)
+    payload = cached_public_payload(platform, ("game-version", game_id, version),
+                                    lambda: PublicPayload.build(GameOut.of(game).model_dump_json().encode()))
+    return payload.response(request)
+
+
+@router.get("/games/{game_id}/versions/{version}/strings")
+def get_game_strings(
+    request: Request,
+    platform: Platform,
+    game_id: str,
+    version: int,
+    caller_id: OptionalCallerId,
+    lang: str | None = None,
+) -> GameStringsOut:
+    """The texts of this game version in the viewer's language (`lang`, else their saved
+    language, else Accept-Language): its name, description and the game's own string
+    table. A text is translated the first time it is asked for, then remembered. What
+    cannot be translated comes back as the game wrote it, so a game can always show it."""
+    locale = request.state.locale
+
+    def strings():
+        return GameStringsOut.of(platform.game_strings(game_id, version, locale, caller_id=caller_id))
+
+    game = platform.get_game_version(game_id, version, caller_id=caller_id, include_code=False)
+    if not game.published or game.deleted:
+        return strings()
+    payload = cached_public_payload(
+        platform, ("i18n-game-version", locale, game_id, version),
+        lambda: PublicPayload.build(strings().model_dump_json().encode()),
+    )
+    return payload.response(request)
+
+
+@router.get("/games/{game_id}/versions/{version}/cover")
+def get_game_cover(
+    request: Request, platform: Platform, game_id: str, version: int,
+    caller_id: OptionalCallerId,
+) -> Response:
+    """The game's cover image (the first image of its import package), as SVG.
+    Imported games always carry their cover in the package."""
+    game = platform.get_game_version(
+        game_id, version, caller_id=caller_id, include_code=False, allow_stale_public_cover=True,
+    )
+    if game.version != version:
+        # Cached catalog cards can outlive an unpinned version. Redirect to the
+        # current public cover without caching that choice under the old URL.
+        return RedirectResponse(
+            GameSummaryOut.of(game, include_schemas=False).cover_url,
+            headers={"Cache-Control": "private, no-store"},
+        )
+    images = (game.import_package or {}).get("images") or []
+    if not images:
+        raise HTTPException(404, "No approved cover")
+    image = images[0]
+    if isinstance(image, dict) and isinstance(image.get("svg"), str) and isinstance(image.get("caption"), str):
+        svg, etag = _validated_cover(image["svg"], image["caption"])
+    else:
+        svg, etag = _encode_cover(image)
+    headers = {
+        "Content-Security-Policy": "default-src 'none'; sandbox", "X-Content-Type-Options": "nosniff",
+        # Visibility may change, so public covers have a bounded lifetime rather
+        # than immutable caching. Private/retired covers must never be shared.
+        "Cache-Control": "public, max-age=3600" if game.published and not game.deleted else "private, no-store",
+        "ETag": etag,
+    }
+    # Resolve visibility before accepting a validator from an earlier response.
+    if game.published and not game.deleted:
+        payload = _public_cover_payload(svg)
+        return payload.response(request, media_type="image/svg+xml", headers=headers)
+    if _etag_matches(request.headers.get("if-none-match"), etag):
+        return Response(status_code=HTTPStatus.NOT_MODIFIED, headers=headers)
+    return Response(svg, media_type="image/svg+xml", headers=headers)
+
+
+@lru_cache(maxsize=256)
+def _validated_cover(svg: str, caption: str) -> tuple[bytes, str]:
+    """Validate and encode a cover once per exact image, after visibility checks."""
+    return _encode_cover({"svg": svg, "caption": caption})
+
+
+@lru_cache(maxsize=64)
+def _public_cover_payload(svg: bytes) -> PublicPayload:
+    return PublicPayload.build(svg)
+
+
+def _encode_cover(image) -> tuple[bytes, str]:
+    from game_platform.game_artifacts import validate_cover
+
+    validate_cover(image)
+    body = image["svg"].encode()
+    return body, '"' + hashlib.sha256(body).hexdigest() + '"'
+
+
+@router.delete("/games/{game_id}", status_code=HTTPStatus.NO_CONTENT)
+def delete_game(platform: Platform, capability: GameWriteCapability, game_id: str) -> None:
+    platform.delete_game(game_id=game_id)
+
+
+# Matches
+
+
+# Feedback
+
+
+@router.post("/feedback", status_code=HTTPStatus.CREATED)
+def send_feedback(
+    platform: Platform, caller_id: CallerId, body: FeedbackCreate, response: Response
+) -> FeedbackOut:
+    """Sends feedback on a user, a game, a match or the platform: a bug, a suggestion
+    (or feature request) or a problem (problematic content), in your own words (5 to
+    1000 characters). Any logged-in user, guests included; not on yourself or your own
+    game. At most 20 a day (then 429); sending the same kind of feedback on the same
+    target within 24 hours replaces your earlier text (200 instead of 201). Feedback is
+    private: only admins see it."""
+    feedback, created = platform.send_feedback(
+        caller_id=caller_id,
+        kind=body.kind,
+        target_type=body.target_type,
+        target_id=body.target_id,
+        text=body.text,
+        page=body.page,
+    )
+    if not created:
+        response.status_code = HTTPStatus.OK
+    return FeedbackOut.of(feedback)
+
+
+@router.post("/matches", status_code=HTTPStatus.CREATED)
+def create_match(
+    platform: Platform, caller_id: CallerId, body: MatchCreate
+) -> MatchOut:
+    match = platform.create_match(
+        caller_id=caller_id,
+        game_id=body.game_id,
+        bet_per_player=body.effective_bet_per_player,
+        turn_seconds=body.turn_seconds,
+        client_match_id=body.client_match_id,
+        target_player_count=body.target_player_count,
+    )
+    return _match_out(platform, match, caller_id=caller_id)
+
+
+@router.get("/matches")
+def list_matches(
+    platform: Platform,
+    caller_id: CallerId,
+    status: MatchStatus | None = None,
+    game_id: str | None = None,
+) -> list[MatchSummaryOut]:
+    matches = platform.list_matches(caller_id=caller_id, status=status, game_id=game_id)
+    return [_match_summary_out(platform, match) for match in matches]
+
+
+@router.post("/matches/random-opponent")
+def match_random_opponent(platform: Platform, caller_id: CallerId, body: RandomOpponentMatch) -> MatchOut:
+    extra = {"request_id": body.request_id} if getattr(platform._store, "scalable", False) else {}
+    match = platform.match_random_opponent(
+        caller_id=caller_id, game_id=body.game_id, target_player_count=body.target_player_count,
+        **extra,
+    )
+    return _match_out(platform, match, caller_id=caller_id)
+
+
+@router.get("/matches/random-opponent/bracket")
+def matchmaking_bracket(platform: Platform, caller_id: CallerId, game_id: str) -> dict[str, int]:
+    return platform.matchmaking_bracket(caller_id=caller_id, game_id=game_id)
+
+
+@router.post("/matches/single-player-sync")
+def sync_single_player(platform: Platform, caller_id: CallerId, body: SinglePlayerSync) -> MatchOut:
+    match = platform.sync_single_player(
+        caller_id=caller_id, snapshot=body.match, expected_revision=body.expected_revision)
+    return _match_out(platform, match, caller_id=caller_id)
+
+
+@router.get("/matches/{match_id}")
+def get_match(platform: Platform, match_id: str, caller_id: OptionalCallerId,
+              x_visitor_id: Annotated[str | None, Header()] = None,
+              x_link_open: Annotated[str | None, Header()] = None) -> MatchOut:
+    return _match_out(
+        platform, platform.get_match(match_id, caller_id=caller_id, visitor_id=x_visitor_id,
+                                     track_open=x_link_open == "1", ensure_invite=True),
+        caller_id=caller_id,
+    )
+
+
+@router.get("/matches/{match_id}/game")
+def get_match_game(platform: Platform, match_id: str, caller_id: OptionalCallerId) -> GameOut:
+    """The retained game package, subject to the match's viewing permissions."""
+    return GameOut.of(platform.get_match_game(match_id, caller_id=caller_id))
+
+
+@router.delete("/matches/{match_id}", status_code=HTTPStatus.NO_CONTENT)
+def delete_match(platform: Platform, caller_id: CallerId, match_id: str) -> None:
+    platform.delete_match(caller_id=caller_id, match_id=match_id)
+
+
+@router.post("/matches/bulk-remove")
+def remove_matches(platform: Platform, caller_id: CallerId,
+                   body: MatchRemovalBatch) -> list[MatchRemovalResult]:
+    results = []
+    unique = {target.id: target for target in body.matches}
+    # Commit each independently so a stale or unauthorized match does not
+    # roll back the rest of the player's confirmed selection.
+    for target in unique.values():
+        try:
+            hide = platform.remove_confirmed_match(
+                caller_id=caller_id, match_id=target.id, updated_at=target.updated_at)
+        except (ForbiddenError, NotFoundError, ConflictError, InvalidRequestError):
+            results.append(MatchRemovalResult(id=target.id, removed=False))
+        else:
+            results.append(MatchRemovalResult(id=target.id, removed=True, hide_permanently=hide))
+    return results
+
+
+@router.post("/matches/{match_id}/share", status_code=HTTPStatus.NO_CONTENT)
+def share_match(platform: Platform, caller_id: OptionalCallerId, match_id: str,
+                body: MatchShare, x_visitor_id: Annotated[str | None, Header()] = None) -> None:
+    """Record an observed device sharing action, not recipient delivery."""
+    platform.share_match(caller_id=caller_id, match_id=match_id,
+                         channel=body.channel, visitor_id=x_visitor_id)
+
+
+@router.post("/matches/{match_id}/join")
+def join_match(platform: Platform, caller_id: CallerId, match_id: str,
+               x_visitor_id: Annotated[str | None, Header()] = None) -> MatchOut:
+    return _match_out(
+        platform, platform.join_match(caller_id=caller_id, match_id=match_id, visitor_id=x_visitor_id),
+        caller_id=caller_id,
+    )
+
+
+@router.put("/friends/{user_code}")
+def add_friend(platform: Platform, caller_id: CallerId, user_code: str) -> UserOut:
+    return UserOut.of(platform.friend_by_code(caller_id, user_code))
+
+
+@router.get("/matches/{match_id}/previous-opponents")
+def list_match_opponents(platform: Platform, caller_id: CallerId, match_id: str,
+                         response: Response) -> list[PreviousOpponentOut]:
+    response.headers["Cache-Control"] = "private, no-store"
+    return [
+        PreviousOpponentOut(user_id=user.id, user_code=platform.ensure_user_code(user).user_code,
+                            display_name=user.display_name, picture_url=user.picture_url,
+                            rating=rating, invited=invited, is_friend=is_friend)
+        for user, rating, invited, is_friend in platform.list_match_opponents(caller_id=caller_id, match_id=match_id)
+    ]
+
+
+@router.post("/matches/{match_id}/invite-opponent")
+def invite_previous_opponent(
+    platform: Platform, caller_id: CallerId, match_id: str, body: OpponentInvite,
+) -> MatchOut:
+    match = platform.invite_previous_opponent(caller_id=caller_id, match_id=match_id, user_id=body.user_id)
+    return _match_out(platform, match, caller_id=caller_id)
+
+
+@router.post("/matches/{match_id}/rematch")
+def request_rematch(
+    platform: Platform, caller_id: CallerId, match_id: str
+) -> MatchOut:
+    match = platform.request_rematch(caller_id=caller_id, match_id=match_id)
+    return _match_out(platform, match, caller_id=caller_id)
+
+
+@router.post("/matches/{match_id}/decline-rematch", status_code=HTTPStatus.NO_CONTENT)
+def decline_rematch(platform: Platform, caller_id: CallerId, match_id: str) -> None:
+    platform.decline_rematch(caller_id=caller_id, match_id=match_id)
+
+
+@router.post("/matches/{match_id}/start")
+def start_match(
+    platform: Platform,
+    caller_id: CallerId,
+    match_id: str,
+) -> MatchOut:
+    match = platform.start_match(caller_id=caller_id, match_id=match_id)
+    return _match_out(platform, match, caller_id=caller_id)
+
+
+@router.post("/matches/{match_id}/leave")
+def leave_match(platform: Platform, caller_id: CallerId, match_id: str) -> MatchOut:
+    return _match_out(
+        platform, platform.leave_match(caller_id=caller_id, match_id=match_id),
+        caller_id=caller_id,
+    )
+
+
+@router.post("/matches/{match_id}/maybeLeave")
+def maybe_leave(platform: Platform, caller_id: CallerId, match_id: str) -> MatchOut:
+    """Previews leaving an ongoing v2 match: the response's
+    pending_leave_payout is what leaving would pay the caller. The preview
+    is stored on the match and changes nothing else."""
+    return _match_out(
+        platform, platform.maybe_leave(caller_id=caller_id, match_id=match_id),
+        caller_id=caller_id,
+    )
+
+
+@router.post("/matches/{match_id}/playerLeft")
+def player_left(platform: Platform, caller_id: CallerId, match_id: str) -> MatchOut:
+    """Applies the caller's leave preview from maybeLeave, exactly as
+    previewed."""
+    return _match_out(
+        platform, platform.confirm_leave(caller_id=caller_id, match_id=match_id),
+        caller_id=caller_id,
+    )
+
+
+@router.post("/matches/{match_id}/moves", status_code=HTTPStatus.CREATED)
+def make_move(
+    platform: Platform, caller_id: CallerId, match_id: str, body: MoveCreate,
+    idempotency_key: str | None = Header(default=None, max_length=128),
+) -> MatchOut:
+    extra = {"request_id": idempotency_key} if getattr(platform._store, "scalable", False) else {}
+    match = platform.make_move(
+        **extra,
+        caller_id=caller_id,
+        match_id=match_id,
+        expected_move_count=body.expected_move_count,
+        move=body.move,
+    )
+    return _match_out(platform, match, caller_id=caller_id)
+
+
+@router.delete("/matches/{match_id}/players/{user_id}")
+def remove_player(
+    platform: Platform, caller_id: CallerId, match_id: str, user_id: str
+) -> MatchOut:
+    """The owner removes a player from a match that hasn't started (like that
+    player leaving), and they can't join it again."""
+    match = platform.remove_player(caller_id=caller_id, match_id=match_id, user_id=user_id)
+    return _match_out(platform, match, caller_id=caller_id)
+
+
+@router.get("/matches/{match_id}/history")
+def get_match_history(platform: Platform, match_id: str, caller_id: OptionalCallerId) -> MatchHistoryOut:
+    # One match's moves: the query store reads them in bounded chunks behind
+    # the lazy history, so the full list costs no dataset-sized read. Every
+    # state is the caller's own view of it (see GamePlatform.view_history):
+    # a full state never leaves the server.
+    match = platform.get_match(match_id, caller_id=caller_id)
+    initial_view, move_views = platform.view_history(match, caller_id)
+    return MatchHistoryOut.of(match, initial_view, move_views, caller_id=caller_id)
+
+
+@router.get("/matches/{match_id}/moves")
+def list_moves(platform: Platform, match_id: str, caller_id: OptionalCallerId) -> list[MoveOut]:
+    match = platform.get_match(match_id, caller_id=caller_id)
+    _, move_views = platform.view_history(match, caller_id)
+    return [
+        MoveOut.of(move, caller_id=caller_id).model_copy(update={"new_state": view})
+        for move, view in zip(match.moves, move_views)
+    ]
+
+
+# Every match has a permanent sharing URL.
+
+
+def _public_base_url(request: Request) -> str:
+    """Where invite links point: the configured public address, else this request's."""
+    configured: str = request.app.state.public_base_url
+    return configured or str(request.base_url)
+
+
+@router.post("/matches/{match_id}/invites", status_code=HTTPStatus.CREATED)
+def create_invite(
+    platform: Platform,
+    request: Request,
+    caller_id: CallerId,
+    match_id: str,
+    body: InviteCreate | None = None,
+) -> InviteOut:
+    """Returns the match's automatically assigned invite link."""
+    body = body if body is not None else InviteCreate()
+    invite = platform.create_invite(
+        caller_id=caller_id,
+        match_id=match_id,
+        expires_in_seconds=body.expires_in_seconds,
+        max_uses=body.max_uses,
+        recipient_user_id=body.recipient_user_id,
+    )
+    return InviteOut.of_invite(invite, base_url=_public_base_url(request))
+
+
+@router.get("/users/me/invites")
+def list_invites(
+    platform: Platform, request: Request, caller_id: CallerId, match_id: str | None = None
+) -> list[InviteOut]:
+    """The match invites the caller created, optionally for one match. (/admin/referrals is
+    the backoffice's referral dashboard page.)"""
+    base_url = _public_base_url(request)
+    return [
+        InviteOut.of_invite(invite, base_url=base_url)
+        for invite in platform.list_invites(caller_id=caller_id, match_id=match_id)
+    ]
+
+
+@router.get("/invites/{token}")
+def view_invite(platform: Platform, request: Request, token: str, caller_id: OptionalCallerId,
+                x_visitor_id: Annotated[str | None, Header()] = None,
+                x_link_open: Annotated[str | None, Header()] = None) -> InviteViewOut:
+    """What an invite link opens: the match and who invited you. Public: the token is
+    the secret. Each call counts as a view in the creator's referral stats."""
+    view = platform.view_invite(token, caller_id=caller_id, visitor_id=x_visitor_id,
+                                track_open=x_link_open != "0")
+    reason = code = None
+    if view.problem is not None:
+        reason, code, _ = i18n.localize_error(view.problem, request.state.locale)
+    return InviteViewOut(
+        token=view.invite.token,
+        match=_match_out(platform, view.match, caller_id=caller_id),
+        game_name=view.game_name,
+        created_by_user_id=view.inviter.id,
+        created_by_display_name=view.inviter.display_name,
+        expires_at=view.invite.expires_at,
+        usable=view.problem is None,
+        unusable_reason=reason,
+        unusable_code=code,
+    )
+
+
+@router.post("/invites/{token}/accept")
+def accept_invite(platform: Platform, caller_id: CallerId, token: str,
+                  x_visitor_id: Annotated[str | None, Header()] = None) -> MatchOut:
+    """Takes a seat in the invite's match. New users can sign up with POST /users
+    {invite_token} first, which credits the inviter with the referral."""
+    return _match_out(
+        platform, platform.accept_invite(caller_id=caller_id, token=token, visitor_id=x_visitor_id),
+        caller_id=caller_id,
+    )
+
+
+@router.post("/invites/{token}/revoke")
+def revoke_invite(
+    platform: Platform, request: Request, caller_id: CallerId, token: str
+) -> InviteOut:
+    """Stops the link from seating anyone else (its creator or the match's owner).
+    The referral record is kept."""
+    invite = platform.revoke_invite(caller_id=caller_id, token=token)
+    return InviteOut.of_invite(invite, base_url=_public_base_url(request))
+
+
+# Languages: the catalogs of texts that frontends show, so they all share translations.
+
+i18n_router = APIRouter(prefix="/i18n")
+
+
+@i18n_router.get("/locales")
+def list_locales(request: Request) -> LocalesOut:
+    """The supported languages: the code to pass as `lang` (or to save on a user), the
+    language's own name for a picker, and its writing direction."""
+    return _locale_payload().response(request)
+
+
+@lru_cache(maxsize=1)
+def _locale_payload() -> PublicPayload:
+    locales = LocalesOut(default=i18n.DEFAULT_LOCALE,
+                         locales=[LocaleOut.of(locale) for locale in i18n.LOCALES])
+    return PublicPayload.build(locales.model_dump_json().encode())
+
+
+@i18n_router.get("/games/{locale}")
+def get_games_text(request: Request, platform: Platform, locale: str) -> GamesTextOut:
+    """The names and descriptions of every published game in [locale], for a portal's game
+    cards. Translated the first time they are asked for, then remembered; whatever cannot be
+    translated is as its author wrote it."""
+    code = i18n.normalize_locale(locale)
+    if code is None:
+        raise NotFoundError(f"language not supported: {locale}")
+    def render():
+        status, games = platform.games_text(code)
+        result = GamesTextOut(
+            locale=code,
+            direction=i18n.get_locale(code).direction,
+            status=status,  # type: ignore[arg-type]
+            games={game_id: GameTextOut(**text) for game_id, text in games.items()},
+        )
+        return PublicPayload.build(result.model_dump_json().encode())
+
+    return cached_public_payload(platform, ("i18n-games", code), render).response(request)
+
+
+def _etag_matches(header: str | None, etag: str) -> bool:
+    """Whether an If-None-Match header names [etag] (a strong comparison, as for GET)."""
+    if not header:
+        return False
+    tags = [tag.strip() for tag in header.split(",")]
+    return "*" in tags or etag in tags or f"W/{etag}" in tags
+
+
+@i18n_router.get("/bundle/{locale}", response_model=BundleOut)
+def get_bundle(request: Request, platform: Platform, locale: str) -> Response:
+    """Everything a frontend needs in one language, in one response: the interface catalog
+    (as `GET /i18n/{locale}`), and for every published game its name, description and the
+    translated string table of its latest version. Replaces a request per game.
+
+    Texts that have no translation yet are returned as the game wrote them, and the
+    `status` (of the whole bundle and of each game) says so; the server translates them in
+    the background, within the daily budget, and a later request has them. The ETag is a
+    hash of the answer, so it changes when anything in it does (a new or corrected
+    translation, a game published): send it back as If-None-Match to get a `304`. It is
+    the same for every viewer, since only published games are included; a version the
+    viewer is allowed to see but is not the latest published one is still answered by
+    `GET /games/{id}/versions/{v}/strings`."""
+    code = i18n.normalize_locale(locale)
+    if code is None:
+        raise NotFoundError(f"language not supported: {locale}")
+    payload = cached_public_payload(
+        platform, ("i18n-bundle", code), lambda: _render_game_bundle(platform, code),
+    )
+    return payload.response(request, headers={"Cache-Control": "no-cache"})
+
+
+def preload_language_bundles(platform: GamePlatform) -> int:
+    """Fill the HTTP bundle cache from the catalog and saved translations."""
+    seed = getattr(platform._store, "seed_language_bundle", None)
+    if seed is None or platform._bundle_games_ttl_seconds <= 0:
+        return 0
+    loaded = 0
+    for code in i18n.LOCALE_CODES:
+        try:
+            bundle = platform.translation_bundle(code, request_translation=False)
+            seed(code, _encode_game_bundle(bundle, code),
+                 refresh_on_read=(platform._translation.enabled
+                                  and bundle.status in ("partial", "unavailable")))
+            loaded += 1
+        except Exception:
+            logging.getLogger(__name__).exception("Could not preload language bundle %s", code)
+    return loaded
+
+
+def _render_game_bundle(platform: GamePlatform, code: str) -> PublicPayload:
+    return _encode_game_bundle(platform.translation_bundle(code), code)
+
+
+def _encode_game_bundle(bundle, code: str) -> PublicPayload:
+    catalog = CatalogOut(
+        locale=code,
+        direction=i18n.get_locale(code).direction,
+        version=i18n.catalog_version(code),
+        messages=i18n.messages(code),
+    )
+    body = json.dumps(
+        BundleOut.of(bundle, catalog).model_dump(),
+        ensure_ascii=False,
+        sort_keys=True,
+        separators=(",", ":"),
+    ).encode()
+    return PublicPayload.build(body)
+
+
+@i18n_router.get("/{locale}", response_model=CatalogOut)
+def get_catalog(
+    request: Request, locale: str, prefix: str = "", fallback: bool = True
+) -> Response:
+    """Every text in one language, keyed by name: `error.*` (the platform's error
+    messages), `status.*`, `end_reason.*` and `seat.*` (labels for API values) and `ui.*`
+    (common portal and builder labels). `prefix` keeps only keys starting with it, e.g.
+    `ui.`. Keys missing from a language are filled in from English unless `fallback` is
+    false. Cacheable: send the ETag back as If-None-Match to get a 304 while nothing changed."""
+    code = i18n.normalize_locale(locale)
+    if code is None:
+        raise NotFoundError(f"language not supported: {locale}")
+    if len(prefix) > 128:
+        payload, version = _catalog_payload.__wrapped__(code, prefix, fallback)
+    else:
+        payload, version = _catalog_payload(code, prefix, fallback)
+    return payload.response(request, headers={"ETag": f'"{version}"', "Cache-Control": "no-cache"})
+
+
+@lru_cache(maxsize=64)
+def _catalog_payload(code: str, prefix: str, fallback: bool) -> tuple[PublicPayload, str]:
+    version = i18n.catalog_version(code, fallback=fallback, prefix=prefix)
+    body = CatalogOut(locale=code, direction=i18n.get_locale(code).direction, version=version,
+                      messages=i18n.messages(code, fallback=fallback, prefix=prefix))
+    return PublicPayload.build(body.model_dump_json().encode()), version
+
+
+# Web push notifications: browsers register subscriptions; the platform notifies them.
+
+push_router = APIRouter(prefix="/push")
+
+
+def _push_config_of(request: Request) -> PushConfig:
+    config = request.app.state.push_config
+    assert isinstance(config, PushConfig)
+    return config
+
+
+@push_router.get("/config")
+def push_config(request: Request) -> PushConfigOut:
+    """Whether web push is set up, and the VAPID public key the browser subscribes
+    with (applicationServerKey). Public information."""
+    config = _push_config_of(request)
+    return PushConfigOut(
+        enabled=config.provider != "log",
+        native_enabled=config.native_enabled,
+        vapid_public_key=vapid_public_key(config.vapid_private_key)
+        if config.vapid_private_key
+        else "",
+    )
+
+
+@push_router.post("/subscriptions")
+def subscribe_push(
+    platform: Platform, caller_id: CallerId, body: PushSubscribe, response: Response,
+    request: Request,
+) -> PushSubscriptionOut:
+    """Registers (201) or refreshes (200) the caller's browser subscription, keyed by
+    endpoint: a browser re-subscribing, or a different login on the same browser,
+    updates the existing record."""
+    if _push_config_of(request).provider == "webpush":
+        from game_platform.push import validate_push_endpoint
+        try:
+            validate_push_endpoint(body.endpoint)
+        except ValueError as error:
+            raise HTTPException(HTTPStatus.UNPROCESSABLE_ENTITY, str(error)) from None
+    subscription, created = platform.subscribe_push(
+        caller_id=caller_id,
+        endpoint=body.endpoint,
+        p256dh=body.keys.p256dh,
+        auth=body.keys.auth,
+        expiration_time=body.expiration_time,
+    )
+    if created:
+        response.status_code = HTTPStatus.CREATED
+    return PushSubscriptionOut.of(subscription)
+
+
+@push_router.post("/native-subscriptions")
+def subscribe_native_push(
+    platform: Platform, caller_id: CallerId, body: NativePushSubscribe,
+    response: Response, request: Request,
+) -> PushSubscriptionOut:
+    if not _push_config_of(request).native_enabled:
+        raise HTTPException(HTTPStatus.SERVICE_UNAVAILABLE, "native notifications are not enabled")
+    subscription, created = platform.subscribe_push(
+        caller_id=caller_id, endpoint="expo:" + body.token,
+        p256dh="", auth="", expiration_time=None,
+        delivery="expo", platform=body.platform,
+    )
+    if created:
+        response.status_code = HTTPStatus.CREATED
+    return PushSubscriptionOut.of(subscription)
+
+
+@push_router.get("/subscriptions")
+def list_push_subscriptions(
+    platform: Platform, caller_id: CallerId
+) -> list[PushSubscriptionOut]:
+    """The caller's own subscriptions (one per browser that signed up)."""
+    return [
+        PushSubscriptionOut.of(subscription)
+        for subscription in platform.list_push_subscriptions(caller_id=caller_id)
+    ]
+
+
+@push_router.delete("/subscriptions/{subscription_id}", status_code=HTTPStatus.NO_CONTENT)
+def delete_push_subscription(
+    platform: Platform, caller_id: CallerId, subscription_id: str
+) -> None:
+    platform.delete_push_subscription(caller_id=caller_id, subscription_id=subscription_id)
+
+
+@push_router.delete("/subscriptions", status_code=HTTPStatus.NO_CONTENT)
+def delete_push_subscription_by_endpoint(
+    platform: Platform, caller_id: CallerId, endpoint: str
+) -> None:
+    """Unsubscribes a browser, which knows its endpoint but not the server's id.
+    Idempotent: deleting an unknown endpoint succeeds too."""
+    platform.delete_push_subscription_by_endpoint(caller_id=caller_id, endpoint=endpoint)
+
+
+@push_router.post("/test", status_code=HTTPStatus.ACCEPTED)
+def push_test(platform: Platform, caller_id: CallerId) -> None:
+    """Queues a test notification to the caller's subscriptions (404 when they have
+    none). With the "log" provider it's written to the server log instead."""
+    platform.send_test_push(caller_id=caller_id)
+
+
+# Debugging tools: an API console and a browser of all data. They're hidden from the
+# OpenAPI schema because they're not part of the product API.
+
+_STATIC_DIR: Final = Path(__file__).parent / "static"
+
+debug_router = APIRouter(include_in_schema=False)
+
+
+def _admin_browser_request(request: Request) -> bool:
+    return bool(request.headers.get("sec-fetch-mode") or request.headers.get("sec-fetch-site")
+                or "text/html" in request.headers.get("accept", "").lower())
+
+
+async def _admin_api_basic(request: Request) -> HTTPBasicCredentials | None:
+    # Ignore old/malformed browser Basic credentials entirely. Google sign-in
+    # is the only interactive admin login, including after a cookie expires.
+    if _admin_browser_request(request):
+        return None
+    return await _basic_auth(request)
+
+
+def _has_admin_master_password(request: Request, credentials: HTTPBasicCredentials | None) -> bool:
+    master = request.app.state.master_password
+    return bool(master) and credentials is not None and secrets.compare_digest(
+        credentials.password.encode(), master.encode()
+    )
+
+
+def _check_admin_automation(
+    request: Request,
+    credentials: Annotated[HTTPBasicCredentials | None, Depends(_admin_api_basic)],
+) -> None:
+    if not _has_admin_master_password(request, credentials):
+        raise HTTPException(HTTPStatus.UNAUTHORIZED, "An admin API credential is required.")
+    _check_master_write_origin(request)
+
+
+def _check_master_password(
+    request: Request,
+    credentials: Annotated[HTTPBasicCredentials | None, Depends(_admin_api_basic)],
+) -> None:
+    """Authorize course Google sessions, or existing non-browser API automation.
+
+    Browser requests never use a remembered Basic credential as a substitute
+    for the Google course allowlist, nor receive a native password prompt.
+    """
+    if _has_admin_master_password(request, credentials):
+        _check_master_write_origin(request)
+        return
+    from game_platform.admin_auth import admin_session_user_id
+
+    if admin_session_user_id(request) is not None:
+        _check_master_write_origin(request)
+        return
+    if _admin_browser_request(request):
+        raise HTTPException(HTTPStatus.UNAUTHORIZED, "Google sign-in with a course admin account is required.")
+    if not request.app.state.master_password:
+        raise HTTPException(HTTPStatus.SERVICE_UNAVAILABLE, "Admin API automation is not configured.")
+    raise HTTPException(
+        status_code=HTTPStatus.UNAUTHORIZED,
+        detail="An admin API credential is required.",
+        headers={"WWW-Authenticate": f'Basic realm="{_MASTER_PASSWORD_REALM}"'},
+    )
+
+
+MasterPassword = Depends(_check_master_password)
+MaintenanceAutomation = Depends(_check_admin_automation)
+
+
+def _maintenance_store(platform: Platform):
+    store = platform._store
+    if not getattr(store, "scalable", False):
+        raise HTTPException(HTTPStatus.SERVICE_UNAVAILABLE, "Query storage is required.")
+    return store
+
+
+@router.get("/admin/maintenance", dependencies=[MaintenanceAutomation], include_in_schema=False)
+def maintenance_health(platform: Platform):
+    store = _maintenance_store(platform)
+    if store.health() is not None:
+        raise HTTPException(HTTPStatus.SERVICE_UNAVAILABLE, "Query storage is unavailable.")
+    return {"mode": "check-config", "storage": "ok", "namespace": store.namespace,
+            "write_mode": "ram-first" if getattr(store.client, "ram_first", False) else "synchronous"}
+
+
+@router.delete("/admin/maintenance/game-versions/{game_id}/{version}",
+               dependencies=[MaintenanceAutomation], include_in_schema=False,
+               status_code=HTTPStatus.NO_CONTENT)
+def retire_old_game_version(platform: Platform, game_id: str, version: int) -> None:
+    store = _maintenance_store(platform)
+    with platform._lock:
+        current = store.get_game_without_code(game_id)
+        if current is None or version >= current.version:
+            raise HTTPException(HTTPStatus.CONFLICT, "Only older game versions can be retired.")
+        if store.get_game_version_without_code(game_id, version) is None:
+            return
+        try:
+            store.delete_game_version(game_id, version)
+        except ValueError as exc:
+            raise HTTPException(HTTPStatus.CONFLICT, str(exc)) from exc
+
+
+@router.post("/admin/maintenance/account-deletions", dependencies=[MaintenanceAutomation],
+             include_in_schema=False)
+def maintenance_account_deletions(
+    platform: Platform,
+    limit: int = Query(25, ge=1, le=100),
+    max_steps: int = Query(50_000, ge=1, le=100_000),
+    max_seconds: int = Query(1800, ge=1, le=3000),
+):
+    from game_platform.account_deletion_worker import sweep
+
+    _maintenance_store(platform)
+    return sweep(platform, limit=limit, max_steps=max_steps, max_seconds=max_seconds)
+
+
+@router.post("/admin/maintenance/match-codes", dependencies=[MaintenanceAutomation],
+             include_in_schema=False)
+def backfill_match_codes(platform: Platform, cursor: str | None = None):
+    store = _maintenance_store(platform)
+    page = store.page("matches", limit=20, cursor=cursor)
+    checked = 0
+    for item in page.items:
+        with platform._lock:
+            match = store.get_match(item.id)
+            if match is not None:
+                platform._ensure_match_invite(match)
+                checked += 1
+    if page.next_cursor is None:
+        store.flush()
+    return {"checked": checked, "next_cursor": page.next_cursor}
+
+
+@debug_router.get("/")
+def index() -> FileResponse:
+    """The web build of the shared React Native player application."""
+    return FileResponse(_STATIC_DIR / "app/index.html")
+
+
+@debug_router.get("/console")
+def console() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "console.html")
+
+
+@debug_router.get("/portal")
+@debug_router.get("/auth/app-login", include_in_schema=False)
+def portal() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "app/index.html")
+
+
+@debug_router.get("/portal-entry.json", include_in_schema=False)
+def current_portal_entry() -> FileResponse:
+    # This URL is outside the service worker's precached app directory.
+    return FileResponse(_STATIC_DIR / "app/entry.json", headers={"Cache-Control": "no-store"})
+
+
+@debug_router.get("/game/{game_id}")
+def game_page(game_id: str) -> FileResponse:
+    if re.fullmatch(r"[A-Za-z0-9_-]{1,128}", game_id) is None:
+        raise HTTPException(404, "game not found")
+    return FileResponse(_STATIC_DIR / "app/index.html", headers={"Cache-Control": "no-store"})
+
+
+@debug_router.get("/user/{code}")
+def user_link(code: str) -> FileResponse:
+    if re.fullmatch(r"[a-z]{4,}", code) is None:
+        raise HTTPException(404, "user code not found")
+    return FileResponse(_STATIC_DIR / "app/index.html", headers={"Cache-Control": "no-store"})
+
+
+@debug_router.get("/match/{code}")
+def match_invite_link(code: str) -> FileResponse:
+    """Keep the invite path intact for browser routing and native app links."""
+    if re.fullmatch(r"[a-z]+", code) is None:
+        raise HTTPException(404, "invite not found")
+    return FileResponse(_STATIC_DIR / "app/index.html", headers={"Cache-Control": "no-store"})
+
+
+@debug_router.get("/.well-known/apple-app-site-association")
+def apple_app_site_association() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "app-links/apple-app-site-association",
+                        media_type="application/json", headers={"Cache-Control": "public, max-age=3600"})
+
+
+@debug_router.get("/.well-known/assetlinks.json")
+def android_asset_links() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "app-links/assetlinks.json",
+                        media_type="application/json", headers={"Cache-Control": "public, max-age=3600"})
+
+
+@debug_router.get("/static/portal.html")
+@debug_router.get("/static/welcome.html")
+def legacy_portal_entry() -> FileResponse:
+    # Old bookmarks, invites and installed PWAs keep their URL and storage origin.
+    return FileResponse(_STATIC_DIR / "app/index.html")
+
+
+@debug_router.get("/portal-worker.js")
+@debug_router.get("/static/portal-sw.js")
+def shared_portal_worker() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "app/worker.js", media_type="text/javascript",
+                        headers={"Service-Worker-Allowed": "/", "Cache-Control": "no-cache"})
+
+
+@debug_router.get("/static/portal.webmanifest")
+def legacy_portal_manifest() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "app/manifest.webmanifest", media_type="application/manifest+json")
+
+
+@debug_router.get("/browse", dependencies=[MasterPassword])
+def browse() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "browse.html")
+
+
+@debug_router.get("/stats", dependencies=[MasterPassword])
+def stats_page() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "stats.html")
+
+
+@debug_router.get("/admin/referrals", dependencies=[MasterPassword])
+def invites_page() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "invites.html")
+
+
+@debug_router.get("/feedback", dependencies=[MasterPassword])
+def feedback_page() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "feedback.html")
+
+
+@debug_router.get("/bug-reports", dependencies=[MasterPassword])
+def bug_reports_page() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "bug-reports.html")
+
+
+@debug_router.get("/admin", dependencies=[MasterPassword])
+def admin() -> FileResponse:
+    """Hub page for the super-admin tools (API console, data browser,
+    statistics, API docs), shown as tabs."""
+    return FileResponse(_STATIC_DIR / "admin.html")
+
+
+@debug_router.get("/privacy")
+def privacy() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "privacy.html")
+
+
+@debug_router.get("/delete-account")
+def delete_account() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "delete-account.html")
+
+
+@debug_router.get("/admin/game-input-metrics", dependencies=[MasterPassword])
+def admin_game_input_metrics() -> list[dict[str, str | int]]:
+    """Process-local counts of per-game JSON Schema input failures."""
+    return game_input_metrics()
+
+
+@debug_router.get("/admin/stats", dependencies=[MasterPassword])
+def admin_stats(platform: Platform) -> dict[str, JsonValue]:
+    """Counts about users, games and matches (the backoffice's statistics page)."""
+    return platform.stats()
+
+
+@debug_router.get("/admin/translations", dependencies=[MasterPassword])
+def admin_list_translations(platform: Platform, locale: str | None = None) -> list[TranslationOut]:
+    """Every remembered translation of games' texts (of one language), to review them."""
+    return [TranslationOut.of(item) for item in platform.list_translations(locale)]
+
+
+@debug_router.put("/admin/translations", dependencies=[MasterPassword])
+def admin_set_translation(platform: Platform, body: TranslationSet) -> TranslationOut:
+    """Writes the translation of a text, replacing the machine one for good."""
+    return TranslationOut.of(
+        platform.set_translation(locale=body.locale, source=body.source, text=body.text)
+    )
+
+
+@debug_router.delete(
+    "/admin/translations/{locale}/{source_hash}",
+    dependencies=[MasterPassword],
+    status_code=HTTPStatus.NO_CONTENT,
+)
+def admin_delete_translation(platform: Platform, locale: str, source_hash: str) -> None:
+    """Forgets a translation: the text is machine-translated again when next asked for."""
+    platform.delete_translation(locale, source_hash)
+
+
+@debug_router.get("/admin/monitoring", dependencies=[MasterPassword])
+def admin_monitoring(request: Request) -> dict[str, JsonValue]:
+    """What the monitor sees now: requests in flight, sign-ups in the last minute,
+    memory, and the alert thresholds."""
+    return request.app.state.monitor.snapshot()
+
+
+@debug_router.post("/admin/alerts/test", dependencies=[MasterPassword])
+def admin_test_alert(
+    request: Request, tier: Literal["minor", "major"] = "minor"
+) -> dict[str, JsonValue]:
+    """Writes a test alert to the log, to check that it reaches the right people: a
+    "minor" one should send an email, a "major" one should page. Nothing else happens."""
+    observability.log_event(
+        "alert_test",
+        f"this is a test of a {tier} alert; nobody needs to act",
+        level=logging.CRITICAL if tier == "major" else logging.WARNING,
+        alert=tier,
+        test=True,
+    )
+    return {"logged": "alert_test", "alert": tier, "request_id": request.state.request_id}
+
+
+@debug_router.get("/admin/experiments", dependencies=[MasterPassword])
+def admin_experiment_stats(platform: Platform) -> dict[str, JsonValue]:
+    return platform.experiment_stats()
+
+
+@debug_router.post(
+    "/admin/experiments/campaign-links",
+    dependencies=[MasterPassword],
+    status_code=HTTPStatus.CREATED,
+)
+def admin_create_campaign_link(
+    platform: Platform, request: Request, body: CampaignLinkCreate
+) -> dict[str, JsonValue]:
+    _, variant = platform.add_experiment_variant(
+        experiment_id=CAMPAIGN_EXPERIMENT_ID,
+        name=body.name,
+        key=body.key,
+        budget_usd=body.budget_usd,
+    )
+    base_url = (
+        request.app.state.public_base_url.rstrip("/")
+        or str(request.base_url).rstrip("/")
+    )
+    return {
+        "variant_id": variant.id,
+        "name": variant.name,
+        "key": variant.key,
+        "url": f"{base_url}/c/{variant.key}",
+        "budget_usd": variant.budget_usd,
+    }
+
+
+@debug_router.patch(
+    "/admin/experiments/campaign-links/{variant_id}",
+    dependencies=[MasterPassword],
+)
+def admin_set_campaign_spend(
+    platform: Platform, variant_id: str, body: CampaignSpendUpdate
+) -> dict[str, JsonValue]:
+    variant = platform.set_campaign_spend(
+        variant_id=variant_id, spend_usd=body.spend_usd
+    )
+    return {
+        "variant_id": variant.id,
+        "name": variant.name,
+        "budget_usd": variant.budget_usd,
+        "spend_usd": variant.spend_usd,
+    }
+
+
+@debug_router.delete(
+    "/admin/experiments/{experiment_id}/variants/{variant_id}",
+    dependencies=[MasterPassword],
+    status_code=HTTPStatus.NO_CONTENT,
+)
+def admin_delete_experiment_variant(
+    platform: Platform, experiment_id: str, variant_id: str
+) -> None:
+    platform.delete_experiment_variant(
+        experiment_id=experiment_id, variant_id=variant_id
+    )
+
+
+@debug_router.patch(
+    "/admin/experiments/{experiment_id}",
+    dependencies=[MasterPassword],
+)
+def admin_set_experiment_active(
+    platform: Platform, experiment_id: str, body: ExperimentActiveUpdate
+) -> dict[str, JsonValue]:
+    experiment = platform.set_experiment_active(
+        experiment_id=experiment_id, active=body.active
+    )
+    return {
+        "id": experiment.id,
+        "name": experiment.name,
+        "kind": experiment.kind,
+        "active": experiment.active,
+    }
+
+
+@debug_router.get("/admin/recruitment/{user_id}", dependencies=[MasterPassword])
+def historical_recruitment(platform: Platform, user_id: str) -> dict:
+    from game_platform.recruitment_history import record_node, inviter_chain
+    with platform._lock:
+        if (platform._store.get_analytics("recruitment_nodes", user_id) is None
+                and platform._store.get_user(user_id) is None):
+            raise HTTPException(HTTPStatus.NOT_FOUND, "user not found")
+        node = record_node(platform._store, user_id)
+        return {"user_id": user_id, "node": node,
+                "inviter_chain": inviter_chain(platform._store, user_id)}
+
+
+@debug_router.get("/admin/conversion-funnel", dependencies=[MasterPassword])
+def historical_conversion_funnel(platform: Platform, owner_user_id: str | None = None,
+                                match_id: str | None = None) -> dict:
+    from game_platform.conversion_funnel import summary
+    return summary(platform._store, owner_user_id=owner_user_id, match_id=match_id)
+
+
+@debug_router.get("/admin/conversion-funnel/invites", dependencies=[MasterPassword])
+def historical_invite_allocations(platform: Platform, owner_user_id: str | None = None,
+                                  match_id: str | None = None,
+                                  limit: int = 50, cursor: str | None = None) -> dict:
+    filters = []
+    if owner_user_id:
+        filters.append(("owner_user_id", "==", owner_user_id))
+    if match_id:
+        filters.append(("match_id", "==", match_id))
+    try:
+        page = platform._store.page_analytics("invite_history", filters=filters, limit=limit, cursor=cursor)
+    except ValueError as exc:
+        raise InvalidRequestError(str(exc)) from exc
+    return {"items": page.items, "next_cursor": page.next_cursor}
+
+
+@debug_router.get("/admin/conversion-funnel/events", dependencies=[MasterPassword])
+def historical_conversion_events(platform: Platform, owner_user_id: str | None = None,
+                                 match_id: str | None = None,
+                                 limit: int = 50, cursor: str | None = None) -> dict:
+    filters = []
+    if owner_user_id:
+        filters.append(("owner_user_id", "==", owner_user_id))
+    if match_id:
+        filters.append(("match_id", "==", match_id))
+    try:
+        page = platform._store.page_analytics("funnel_events", filters=filters, limit=limit, cursor=cursor)
+    except ValueError as exc:
+        raise InvalidRequestError(str(exc)) from exc
+    return {"items": page.items, "next_cursor": page.next_cursor}
+
+
+@debug_router.get("/admin/invites", dependencies=[MasterPassword])
+def admin_invites(platform: Platform) -> dict[str, JsonValue]:
+    """The invite tree: who brought whom, with direct and total (transitive)
+    invites per user (the backoffice's invites page)."""
+    return platform.invite_stats()
+
+
+@debug_router.get("/admin/feedback", dependencies=[MasterPassword])
+def admin_feedback(
+    platform: Platform,
+    kind: str | None = None,
+    target_type: str | None = None,
+    target_id: str | None = None,
+    status: str | None = None,
+) -> dict[str, JsonValue]:
+    """Users' feedback, newest first, and the targets with the most "problem" reports.
+    Filters: kind (bug, suggestion, problem), target_type (user, game, match, platform)
+    with an optional target_id, and status."""
+    return platform.admin_feedback(
+        kind=kind or None,
+        target_type=target_type or None,
+        target_id=target_id or None,
+        status=status or None,
+    )
+
+
+@debug_router.post("/admin/feedback/{feedback_id}/status", dependencies=[MasterPassword])
+def admin_set_feedback_status(
+    platform: Platform,
+    feedback_id: str,
+    body: FeedbackStatusChange,
+    credentials: Annotated[HTTPBasicCredentials | None, Depends(_admin_api_basic)],
+) -> dict[str, JsonValue]:
+    """Marks one feedback "reviewed" or "dismissed", or reopens it ("open"), recording
+    who and when. API automation can provide an audit name in its credential's
+    username; otherwise the historical default is "admin". Returns the listed feedback."""
+    return platform.admin_set_feedback_status(
+        feedback_id=feedback_id,
+        status=body.status,
+        changed_by=credentials.username if credentials else "",
+    )
+
+
+@debug_router.delete(
+    "/admin/users/{user_id}",
+    dependencies=[MasterPassword],
+    status_code=HTTPStatus.NO_CONTENT,
+)
+def admin_delete_user(platform: Platform, user_id: str) -> None:
+    platform.admin_delete_user(user_id)
+
+
+@debug_router.delete(
+    "/admin/games/{game_id}",
+    dependencies=[MasterPassword],
+    status_code=HTTPStatus.NO_CONTENT,
+)
+def admin_delete_game(platform: Platform, game_id: str) -> None:
+    platform.admin_delete_game(game_id)
+
+
+@debug_router.delete(
+    "/admin/matches/{match_id}",
+    dependencies=[MasterPassword],
+    status_code=HTTPStatus.NO_CONTENT,
+)
+def admin_delete_match(platform: Platform, match_id: str) -> None:
+    platform.admin_delete_match(match_id)
+
+
+def _error_body(request: Request, message: str) -> dict[str, object]:
+    """`detail` is the message in the request's language, `code` names it in every
+    language, and `params` holds the values the message mentions."""
+    locale = getattr(request.state, "locale", i18n.DEFAULT_LOCALE)
+    text, code, params = i18n.localize_error(message, locale)
+    body: dict[str, object] = {"detail": text, "code": code}
+    if params:
+        body["params"] = params
+    return body
+
+
+async def _game_message_body(request: Request, exc: GameMessageError) -> dict[str, object]:
+    """A text the game's server wrote: `detail` is translated through the game version's
+    table when a template matches (as written otherwise), `code` is `game_message`, and
+    `message_key` and `params` name the template and the values it captured."""
+    locale = getattr(request.state, "locale", i18n.DEFAULT_LOCALE)
+    platform = request.app.state.platform
+    text = None
+    if locale != i18n.DEFAULT_LOCALE and exc.template is not None:
+        text = await run_in_threadpool(platform.translate_game_message, exc, locale)
+    body: dict[str, object] = {"detail": text or str(exc), "code": "game_message"}
+    if exc.key is not None:
+        body["message_key"] = exc.key
+        if exc.params:
+            body["params"] = exc.params
+    return body
+
+
+async def _handle_platform_error(request: Request, exc: Exception) -> JSONResponse:
+    status = next(
+        (status for kind, status in _STATUS_OF_ERROR if isinstance(exc, kind)),
+        HTTPStatus.INTERNAL_SERVER_ERROR,
+    )
+    if isinstance(exc, GameMessageError):
+        return JSONResponse(status_code=status, content=await _game_message_body(request, exc))
+    return JSONResponse(status_code=status, content=_error_body(request, str(exc)))
+
+
+async def _handle_unexpected_exception(request: Request, exc: Exception) -> Response:
+    """A bug: request logging retains diagnostics, with private evidence omitted.
+    The caller gets only the request id to quote when reporting it."""
+    request_id = getattr(request.state, "request_id", None)
+    if _is_html_navigation(request):
+        from game_platform.site_pages import admin_document
+
+        content = (
+            ""
+            if request.method == "HEAD"
+            else _error_page_content(HTTPStatus.INTERNAL_SERVER_ERROR, _page_locale(request),
+                                     admin=admin_document(request.url.path) or request.url.path.startswith("/admin/"))
+        )
+        return HTMLResponse(
+            content,
+            status_code=HTTPStatus.INTERNAL_SERVER_ERROR,
+            headers={
+                "Cache-Control": "no-store",
+                "Content-Language": _page_locale(request),
+                "Vary": "Accept-Language, X-User-Id",
+                **({"X-Request-Id": request_id} if request_id else {}),
+            },
+        )
+    return JSONResponse(
+        status_code=HTTPStatus.INTERNAL_SERVER_ERROR,
+        content={"detail": "internal server error", "code": "internal_error", "request_id": request_id},
+        headers={"Cache-Control": "private, no-store", **({"X-Request-Id": request_id} if request_id else {})},
+    )
+
+
+async def _handle_http_exception(request: Request, exc: Exception) -> Response:
+    """Like Starlette's default handler, but with a localized `detail` and a `code`."""
+    assert isinstance(exc, StarletteHTTPException)
+    if exc.status_code in {HTTPStatus.NO_CONTENT, HTTPStatus.NOT_MODIFIED}:
+        return Response(status_code=exc.status_code, headers=exc.headers)
+    detail = exc.detail
+    body = _error_body(request, detail) if isinstance(detail, str) else {"detail": detail}
+    return JSONResponse(body, status_code=exc.status_code, headers=exc.headers)
+
+
+def _is_html_navigation(request: Request) -> bool:
+    """Only turn errors into pages when the caller asked to navigate to a page.
+
+    App API calls use the default */* or application/json Accept header and keep
+    their structured responses. Direct browser navigation asks for text/html.
+    """
+    accept = request.headers.get("accept", "").lower()
+    return request.method in {"GET", "HEAD"} and (
+        "text/html" in accept or request.headers.get("sec-fetch-dest") == "document"
+    )
+
+
+# Operational routes that people open in a browser on purpose (a health check, the API
+# description, the admin tools): they keep their raw replies, errors included, instead of
+# being redirected to the portal or dressed up as a page.
+_RAW_PATHS: Final = frozenset({
+    "/health",
+    "/openapi.json",
+    "/.well-known/apple-app-site-association",
+    "/.well-known/assetlinks.json",
+})
+
+
+def _wants_raw_reply(request: Request) -> bool:
+    """True for the operational routes, and for any address with ?raw=1."""
+    path = request.url.path
+    return (
+        path in _RAW_PATHS
+        or path.startswith("/admin/")
+        or request.query_params.get("raw") == "1"
+    )
+
+
+def _page_locale(request: Request) -> str:
+    """The language of a page the server builds: the one the request negotiated, else
+    (when the error happened before that ran) the browser's own preference."""
+    locale = getattr(request.state, "locale", None)
+    if locale:
+        return str(locale)
+    return i18n.negotiate(
+        explicit=request.query_params.get("lang"),
+        saved=None,
+        accept_language=request.headers.get("accept-language"),
+    )
+
+
+def _error_page_content(status_code: int, locale: str = i18n.DEFAULT_LOCALE, *, admin: bool = False) -> str:
+    """The branded error page, written in [locale]."""
+
+    def text(key: str, /, **params: object) -> str:
+        return i18n.translate(key, locale, **params)
+
+    if status_code == HTTPStatus.NOT_FOUND:
+        kind = "not_found"
+    elif status_code in {HTTPStatus.UNAUTHORIZED, HTTPStatus.FORBIDDEN}:
+        kind = "denied"
+    elif status_code == HTTPStatus.SERVICE_UNAVAILABLE:
+        kind = "unavailable"
+    else:
+        kind = "error"
+    title = text(f"ui.error_page.title_{kind}")
+    message = text(f"ui.error_page.message_{kind}")
+    label = text(f"ui.error_page.label_{kind}", code=status_code)
+    direction = i18n.get_locale(locale).direction
+    app_name = text("ui.app_name")
+    from game_platform.site_pages import reporting_markup
+    reporting = reporting_markup(admin).decode()
+
+    return f"""<!doctype html>
+<html lang="{locale}" dir="{direction}">
+  <head>
+    {reporting}
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#10131d" />
+    <title>{html.escape(label)} · {html.escape(app_name)}</title>
+    <link rel="stylesheet" href="/static/common.css?v=19" />
+    <link rel="stylesheet" href="/static/error.css?v=1" />
+  </head>
+  <body class="error-page-body">
+    <header class="topbar error-topbar">
+      <a class="app-home-link" href="/portal" aria-label="{html.escape(text("ui.portal.home_aria"))}">
+        <span class="app-brand-mark" aria-hidden="true">✳</span>
+        <h1>{html.escape(app_name)}</h1>
+      </a>
+      <nav aria-label="{html.escape(app_name)}">
+        <a href="/portal" aria-current="page">{html.escape(text("ui.error_page.play_games"))}</a>
+      </nav>
+      <span class="spacer"></span>
+    </header>
+    <main class="error-main">
+      <section class="error-card" aria-labelledby="error-title">
+        <div class="error-art" aria-hidden="true">
+          <span class="error-orbit error-orbit-one"></span>
+          <span class="error-orbit error-orbit-two"></span>
+          <span class="error-spark error-spark-one">✦</span>
+          <span class="error-spark error-spark-two">✧</span>
+          <span class="error-game-mark">✳</span>
+          <span class="error-code">{status_code}</span>
+        </div>
+        <p class="error-eyebrow">{html.escape(label)}</p>
+        <h2 id="error-title">{html.escape(title)}</h2>
+        <p class="error-message">{html.escape(message)}</p>
+        <a class="error-home-button" href="/portal">{html.escape(text("ui.error_page.back"))} <span aria-hidden="true">{"←" if direction == "rtl" else "→"}</span></a>
+        <p class="error-footnote">{html.escape(text("ui.error_page.footnote"))}</p>
+      </section>
+    </main>
+  </body>
+</html>"""
+
+
+async def _branded_browser_responses(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Show a friendly HTML page instead of raw response data during navigation."""
+    response = await call_next(request)
+    if not _is_html_navigation(request) or _wants_raw_reply(request):
+        return response
+
+    content_type = response.headers.get("content-type", "").lower()
+    headers = {
+        key: value
+        for key, value in response.headers.items()
+        if key.lower() in {"www-authenticate", "x-request-id", "retry-after"}
+    }
+    if response.status_code >= 400:
+        from game_platform.site_pages import admin_document
+
+        headers["Cache-Control"] = "no-store"
+        locale = _page_locale(request)
+        headers["Content-Language"] = locale
+        headers["Vary"] = "Accept-Language, X-User-Id"
+        content = "" if request.method == "HEAD" else _error_page_content(
+            response.status_code, locale,
+            admin=admin_document(request.url.path) or request.url.path.startswith("/admin/"))
+        return HTMLResponse(content, status_code=response.status_code, headers=headers)
+
+    # JSON routes are for the app's fetch calls, not standalone web pages. When
+    # somebody opens one in the address bar, send them to the playable portal.
+    if "json" in content_type:
+        return RedirectResponse(
+            "/portal",
+            status_code=HTTPStatus.SEE_OTHER,
+            headers={"Cache-Control": "no-store"},
+        )
+    return response
+
+
+async def _choose_locale(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Picks the language of the response: the `lang` query parameter, else the language
+    saved on the user named by X-User-Id, else Accept-Language, else English. The user
+    isn't authenticated here (it only picks a language)."""
+    platform = _get_platform(request)
+    user_id = request.headers.get("x-user-id")
+    saved = platform.cached_saved_locale(user_id)
+    if saved is None:
+        # A database read: on the event loop it would stall every request behind it.
+        saved = await run_in_threadpool(platform.saved_locale, user_id)
+    request.state.locale = i18n.negotiate(
+        explicit=request.query_params.get("lang"),
+        saved=saved,
+        accept_language=request.headers.get("accept-language"),
+    )
+    response = await call_next(request)
+    if response.headers.get("content-type", "").startswith("application/json"):
+        response.headers["Content-Language"] = request.state.locale
+        # GZip/CORS read a single Vary field when extending it. Consolidate
+        # existing fields so they cannot discard the language/cache identity.
+        response.headers["Vary"] = ", ".join(
+            [*response.headers.getlist("vary"), "Accept-Language, X-User-Id"]
+        )
+    return response
+
+
+class _PrivateResponseCacheMiddleware:
+    """Prevent HTTP caches from retaining credentials, private views and admin data."""
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if scope["type"] != "http":
+            await self.app(scope, receive, send)
+            return
+        path = scope["path"]
+        headers = {name.lower() for name, _ in scope.get("headers", ())}
+        sensitive = bool(headers & {b"x-user-id", b"x-user-password", b"x-game-secret", b"authorization"}) or (
+            path == "/users" and scope["method"] == "POST"
+            or (path == "/games" or path.startswith("/games/"))
+            and scope["method"] not in ("GET", "HEAD", "OPTIONS")
+            or path == "/batch"
+            or any(path == prefix or path.startswith(prefix + "/")
+                   for prefix in ("/auth", "/matches", "/v2/matches", "/admin", "/v2/admin", "/browse", "/stats", "/feedback", "/invites", "/game-test", "/game-server-bugs", "/bug-reports"))
+        )
+
+        async def send_private(message: Message) -> None:
+            if sensitive and message["type"] == "http.response.start":
+                MutableHeaders(scope=message)["Cache-Control"] = "private, no-store"
+            await send(message)
+
+        await self.app(scope, receive, send_private)
+
+
+class _VersionedStaticCacheMiddleware:
+    """Immutable caching for versioned static files.
+
+    The pages reference their scripts and styles with a ?v= version in the
+    URL, so a changed file is a changed URL: a browser may keep a versioned
+    response for a year and never revalidate it. Unversioned static files
+    keep the default revalidation behaviour (see [_revalidate_pages]).
+    """
+
+    def __init__(self, app: ASGIApp) -> None:
+        self.app = app
+
+    async def __call__(self, scope: Scope, receive: Receive, send: Send) -> None:
+        if (
+            scope["type"] != "http"
+            or not scope["path"].startswith("/static/")
+            or b"v=" not in scope.get("query_string", b"")
+        ):
+            await self.app(scope, receive, send)
+            return
+
+        async def send_immutable(message: Message) -> None:
+            if message["type"] == "http.response.start":
+                headers = MutableHeaders(scope=message)
+                # Admin HTML may have a version query too. It must reauthorize
+                # every visit instead of being reused as an immutable asset.
+                if not headers.get("content-type", "").lower().startswith("text/html") and not scope["path"].endswith(".html"):
+                    headers["Cache-Control"] = "public, max-age=31536000, immutable"
+            await send(message)
+
+        await self.app(scope, receive, send_immutable)
+
+
+async def _revalidate_pages(
+    request: Request, call_next: Callable[[Request], Awaitable[Response]]
+) -> Response:
+    """Makes browsers check for newer pages and scripts on every load. Otherwise they
+    may keep using a cached old script with a new page, which breaks it."""
+    response = await call_next(request)
+    if (request.method == "GET" and request.scope.get("endpoint") is get_game_cover
+            and response.status_code in (HTTPStatus.OK, HTTPStatus.NOT_MODIFIED)):
+        # The cover endpoint explicitly chooses public caching or private
+        # no-store after checking visibility. Other game data stays private.
+        return response
+    if request.url.path.startswith(("/games/", "/legacy/", "/matches/", "/users/me/")):
+        response.headers["Cache-Control"] = "private, no-store"
+    elif request.method == "GET" and not response.headers.get(
+        "content-type", ""
+    ).startswith("application/json"):
+        response.headers["Cache-Control"] = "no-cache"
+        # FileResponse already sends an ETag (mtime+size) but never answers
+        # 304 itself: return one here so an unchanged page costs no body.
+        # The service worker fetches portal.html with cache:"no-cache", so the
+        # browser still revalidates on every load and a deploy changes the
+        # ETag; only an unchanged file gets the empty 304.
+        etag = response.headers.get("etag")
+        if etag and request.headers.get("if-none-match") == etag:
+            return Response(
+                status_code=HTTPStatus.NOT_MODIFIED,
+                headers={"ETag": etag, "Cache-Control": "no-cache"},
+            )
+    return response
+
+
+def create_app(
+    platform: GamePlatform | None = None,
+    *,
+    debug_tools: bool = True,
+    master_password: str = "",
+    admin_google_emails: Sequence[str] = (),
+    auth_config: AuthConfig | None = None,
+    bug_report_config: BugReportConfig | None = None,
+    push_config: PushConfig | None = None,
+    sms_sender: CodeSender | None = None,
+    voice_sender: CodeSender | None = None,
+    verify_client: TwilioVerifyClient | None = None,
+    email_sender: CodeSender | None = None,
+    cors_allow_origins: Sequence[str] = ("*",),
+    public_base_url: str = "",
+    browser_audit_enabled: bool = False,
+    monitor: observability.Monitor | None = None,
+) -> FastAPI:
+    """[debug_tools] adds the web pages (/, /portal, /admin, /console, /browse)
+    and the backoffice's /stats and /admin/* endpoints; the admin user pages
+    expose private operational data. Admin HTML and browser API requests need
+    a verified Google session from the fixed email allowlist. Non-browser
+    operational API clients use [master_password], which also authorizes
+    game-content operations.
+
+    [cors_allow_origins] are the origins whose pages may call the API from a browser;
+    empty adds no CORS headers, for when a reverse proxy already adds them (two
+    `Access-Control-Allow-Origin` headers make browsers reject the response).
+
+    [public_base_url] is where invite links point; empty uses the
+    address each request came to.
+
+    [monitor] counts requests and raises alerts (see docs/monitoring.md); every request
+    is also given an id (the X-Request-Id header) and logged when it is slow or fails."""
+    # Windows registry associations can otherwise break service-worker loading.
+    mimetypes.init()
+    mimetypes.add_type("text/javascript", ".js")
+    app = FastAPI(title="BuildPlay")
+    # Allow REST API requests from other domains (browser cross-origin requests).
+    # Player API auth uses explicit headers. The admin cookie is same-site only,
+    # state-changing admin requests check origins, and credentialed cross-origin
+    # cookie responses are not enabled.
+    if cors_allow_origins:
+        app.add_middleware(
+            CORSMiddleware,
+            allow_origins=list(cors_allow_origins),
+            allow_methods=["*"],
+            allow_headers=["*"],
+        )
+    # The import endpoint validates at most two games at a time (POST /games);
+    # a third concurrent import gets 429 with Retry-After 15.
+    app.state.import_slots = threading.BoundedSemaphore(2)
+    app.state.platform = platform if platform is not None else GamePlatform()
+    app.state.master_password = master_password
+    app.state.browser_audit_enabled = browser_audit_enabled
+    app.state.admin_google_emails = frozenset(email.strip().casefold() for email in admin_google_emails if email.strip())
+    monitor = monitor if monitor is not None else observability.Monitor()
+    app.state.monitor = monitor
+    observability.set_current(monitor)
+    app.state.public_base_url = public_base_url
+    app.state.started_at = time.monotonic()
+    app.state.auth_config = auth_config if auth_config is not None else AuthConfig()
+    app.state.bug_report_config = bug_report_config if bug_report_config is not None else BugReportConfig()
+    app.state.push_config = push_config if push_config is not None else PushConfig()
+    app.state.sms_sender = sms_sender if sms_sender is not None else LogSender()
+    app.state.voice_sender = voice_sender if voice_sender is not None else LogSender()
+    app.state.verify_client = verify_client
+    app.state.email_sender = email_sender if email_sender is not None else LogSender()
+    from game_platform.agent_import import make_router as make_import_router
+    app.include_router(make_import_router(_get_platform))
+    from game_platform.declarative_ui import make_router as make_declarative_router
+    app.include_router(make_declarative_router(_get_caller_id_or_anonymous))
+    from game_platform.game_traces import make_router as make_game_test_router
+    app.include_router(make_game_test_router(_get_platform))
+    from game_platform.game_browser_audit import make_router as make_browser_audit_router
+    app.include_router(make_browser_audit_router(_get_platform))
+    from game_platform.game_proposals import make_router as make_proposals_router
+    app.include_router(make_proposals_router(_get_platform, _check_master_password))
+    from game_platform.bug_reports import make_router as make_bug_reports_router
+    app.include_router(make_bug_reports_router(
+        _get_platform, _check_master_password, _get_caller_id_or_anonymous, _check_admin_automation))
+    app.include_router(router)
+    from game_platform.scaling_api import install as install_scaling_api
+    install_scaling_api(app, debug_tools=debug_tools)
+    from game_platform.messenger import install as install_messenger
+    install_messenger(app)
+    app.include_router(auth_router)
+    from game_platform.app_auth import make_router as make_app_auth_router
+    app.include_router(make_app_auth_router(_get_platform, _get_caller_id))
+    app.include_router(i18n_router)
+    app.include_router(push_router)
+    app.middleware("http")(_choose_locale)
+    if debug_tools:
+        from game_platform.admin_auth import install as install_admin_auth
+        install_admin_auth(app, platform_dependency=_get_platform,
+                           write_origin_check=_check_master_write_origin)
+        from game_platform.student_dashboard import make_router as make_student_dashboard_router
+        app.include_router(make_student_dashboard_router(_get_platform, _check_master_password))
+        app.include_router(debug_router)
+        # Build environments may symlink the packaged files.
+        static_files = StaticFiles(directory=_STATIC_DIR, follow_symlink=True)
+        app.mount("/static", static_files, name="static")
+        app.middleware("http")(_revalidate_pages)
+    app.middleware("http")(_branded_browser_responses)
+    from game_platform.site_pages import SitePagesMiddleware
+    app.add_middleware(SitePagesMiddleware, debug_tools=debug_tools)
+    app.add_exception_handler(PlatformError, _handle_platform_error)
+    app.add_exception_handler(StarletteHTTPException, _handle_http_exception)
+    app.add_exception_handler(Exception, _handle_unexpected_exception)
+    # Added after the other middleware, so it wraps and times them.
+    app.add_middleware(observability.RequestLogMiddleware, monitor=lambda: monitor)
+    # Compression and static caching wrap the logged response on its way
+    # out, so the request log above keeps recording readable bodies at
+    # their full size while browsers receive gzipped bytes and may keep
+    # versioned static files without revalidating them. (The locale
+    # middleware streams responses without a content length, so every
+    # response a client accepts gzip for is compressed; a small body
+    # grows by a few bytes of gzip framing, which the large payloads —
+    # game lists, match lists, the portal script — repay many times over.)
+    app.add_middleware(_VersionedStaticCacheMiddleware)
+    app.add_middleware(GZipMiddleware, compresslevel=6)
+    app.add_middleware(_PrivateResponseCacheMiddleware)
+    return app

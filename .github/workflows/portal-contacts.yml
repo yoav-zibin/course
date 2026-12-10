@@ -1,0 +1,36 @@
+name: Native contact import
+on:
+  workflow_dispatch:
+    inputs:
+      build_run:
+        description: Portal apps run containing the APK to verify
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  contacts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: BuildPlay-android-apk
+          run-id: ${{ inputs.build_run }}
+          github-token: ${{ github.token }}
+      - run: sudo chmod a+rw /dev/kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          emulator-options: -no-window -gpu swiftshader -no-snapshot -noaudio -no-boot-anim
+          script: python3 scripts/verify-native-contacts.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-contact-verification
+          path: contact-results/

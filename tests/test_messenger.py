@@ -1,0 +1,214 @@
+"""Messenger delivery, incremental reads, contact discovery and blocking."""
+import uuid
+from game_platform.tests.fake_firestore import query_store
+from game_platform.tests.helpers import Api
+from game_platform.messenger_feed import PAGE
+
+
+def test_chat_call_block_and_unblock():
+    api = Api(store=query_store("messenger"))
+    alice, bob = [api.new_user(name) for name in ("Alice", "Bob")]
+    room = api.ok("POST", "/messenger/rooms", as_user=alice, json={"members": [bob]})
+    path = "/messenger/rooms/" + room["id"]
+    text = {"kind": "text", "text": "Ready to play?", "nonce": str(uuid.uuid4())}
+    api.ok("POST", path, as_user=alice, json=text)
+    api.ok("POST", path, as_user=alice, json=text)
+    first = api.ok("GET", path, as_user=bob)
+    assert [m["text"] for m in first["items"]] == [text["text"]]
+    delta = path + "?after=" + str(first["latest"])
+    assert not api.ok("GET", delta, as_user=bob)["items"]
+    block = "/messenger/blocks/" + alice
+    api.ok("PUT", block, as_user=bob)
+    blocked = {**text, "nonce": str(uuid.uuid4())}
+    assert api.request("POST", path, as_user=alice, json=blocked).status_code == 403
+    assert not api.ok("GET", delta, as_user=bob)["items"]
+    api.ok("PUT", block + "?blocked=false", as_user=bob)
+    call_id = str(uuid.uuid4())
+    api.ok("POST", path, as_user=alice, json={"kind": "video", "nonce": call_id})
+    call = f"{path}/calls/{call_id}"
+    for uid in (alice, bob):
+        assert api.ok("POST", call + "/join", as_user=uid)["iceServers"]
+    assert len(api.ok("GET", call, as_user=alice)["peers"]) == 2
+    api.ok("DELETE", call, as_user=bob)
+    assert api.ok("GET", call, as_user=alice)["peers"] == [alice]
+    assert [i["kind"] for i in api.ok("GET", delta, as_user=bob)["items"]] == ["video"]
+
+
+def test_timestamp_page_boundaries():
+    from game_platform.messenger_feed import append, read
+    store = query_store("timeline")
+    for i in range(PAGE * 2 + 3):
+        append(store, "inbox/player", {"id": i})
+    latest = read(store, "inbox/player")
+    assert len(latest["items"]) == 3
+    middle = read(store, "inbox/player", before=latest["older"])
+    cursor = middle["items"][-1]["stamp"]
+    assert read(store, "inbox/player", after=cursor)["items"] == latest["items"]
+    assert read(store, "inbox/player", after=latest["latest"])["items"] == []
+
+
+def test_contact_import_returns_only_matched_verified_identifiers():
+    api = Api(store=query_store("contacts"))
+    me = api.new_user("Guest")
+    friend, _ = api.platform.login_with_linked_account(kind="phone", identifier="+12125550123", display_name="Friend")
+    api.platform.login_with_linked_account(kind="email", identifier="friend@example.test",
+                                          display_name="Friend", as_user_id=friend.id)
+    body = {"identifiers": ["+12125550123", "FRIEND@example.test", "unregistered@example.test"]}
+    rows = api.ok("POST", "/messenger/contacts", as_user=me, json=body)
+    assert {r["identifier"] for r in rows} == {"+12125550123", "friend@example.test"}
+    assert {r["id"] for r in rows} == {friend.id}
+
+
+def test_saved_contacts_are_private_and_notify_once_when_a_contact_joins():
+    api = Api(store=query_store("saved_contacts"))
+    owner, other = [api.new_user(name) for name in ("Owner", "Other")]
+    contact = {"name": "Private nickname", "identifiers": ["later@example.test"]}
+    for _ in range(2):
+        api.ok("PUT", "/messenger/contacts", as_user=owner, json={"contacts": [contact]})
+    refresh = "/messenger/contacts/refresh"
+    assert api.ok("POST", refresh, as_user=owner) == {"contacts": [contact], "matches": [], "next": None}
+    assert api.ok("POST", refresh, as_user=other)["contacts"] == []
+    player_id = api.new_user("Player")
+    friend, _ = api.platform.login_with_linked_account(kind="email", identifier=contact["identifiers"][0],
+                                                      display_name="Player", as_user_id=player_id)
+    for _ in range(2):
+        assert api.ok("POST", refresh, as_user=owner)["matches"][0]["id"] == friend.id
+    items = api.ok("GET", "/users/me/notifications", as_user=owner)["items"]
+    notices = [n for n in items if n["event"] == "contact_on_buildplay"]
+    assert [n["body"] for n in notices] == ["Player"]
+    assert all(n["event"] != "contact_on_buildplay" for n in api.ok("GET", "/users/me/notifications", as_user=friend.id)["items"])
+
+
+def test_group_picker_combines_selected_people_and_user_codes():
+    api = Api(store=query_store("recipient_groups"))
+    owner, selected, typed = [api.new_user(name) for name in ("Host", "Selected", "Typed")]
+    code = api.platform.get_user(typed).user_code
+    room = api.ok("POST", "/messenger/rooms", as_user=owner,
+                  json={"members": [selected], "member_codes": [code.upper(), code]})
+    assert set(room["members"]) == {owner, selected, typed}
+    assert api.platform.get_user(owner).friend_ids == {typed}
+    for kind in ("audio", "video"):
+        api.ok("POST", "/messenger/rooms/" + room["id"], as_user=owner,
+               json={"nonce": str(uuid.uuid4()), "kind": kind})
+    for uid in (typed, selected):
+        inbox = api.ok("GET", "/messenger/inbox", as_user=uid)
+        assert {row["kind"] for row in inbox["items"]} == {"audio", "video"}
+
+
+def test_group_receipts_follow_first_recipient_and_only_sync_changes():
+    api = Api(store=query_store("group_receipts"))
+    sender, first, second, outsider = [api.new_user(n) for n in ("Sender", "First", "Second", "Other")]
+    room = api.ok("POST", "/messenger/rooms", as_user=sender, json={"members": [first, second], "title": "Friday"})
+    path = "/messenger/rooms/" + room["id"]
+    nonce = str(uuid.uuid4())
+    api.ok("POST", path, as_user=sender, json={"nonce": nonce, "text": "See you soon"})
+    message = {"room": room["id"], "sender": sender, "id": nonce}
+    cursor = api.ok("GET", path, as_user=sender)["latest"]
+    delta = path + f"?after={cursor}&status_after=0"
+    def ack(user, state):
+        api.ok("POST", "/messenger/acknowledge", as_user=user, json={"messages": [message], "state": state})
+    ack(sender, "read")
+    ack(outsider, "read")
+    assert api.ok("GET", delta, as_user=sender)["receipts"]["items"] == []
+    ack(first, "delivered")
+    notice = api.ok("GET", "/users/me/notifications", as_user=second)["items"][0]
+    assert notice["body"] == "See you soon" and "Friday" in notice["title"]
+    api.ok("POST", f"/users/me/notifications/{notice['id']}/read", as_user=second)
+    ack(first, "delivered")
+    changes = api.ok("GET", delta, as_user=sender)
+    assert changes["items"] == []
+    assert [r["status"] for r in changes["receipts"]["items"]] == ["delivered", "read"]
+    assert api.ok("GET", path, as_user=sender)["items"][0]["status"] == "read"
+
+
+def test_user_code_recruits_only_a_new_account():
+    api = Api(store=query_store("chat_recruitment"))
+    inviter = api.new_user("Host")
+    code = api.platform.get_user(inviter).user_code
+    guest = api.ok("POST", "/users", json={"display_name": "New", "invite_user_code": code})
+    recruited = api.platform.get_user(guest["id"])
+    assert (recruited.invited_by_user_id, recruited.invite_source, recruited.invited_via_match_id) == (inviter, 2, None)
+    existing, _ = api.platform.login_with_linked_account(kind="email", identifier="existing@example.test", display_name="Existing")
+    again, _ = api.platform.login_with_linked_account(kind="email", identifier="existing@example.test", display_name="Existing", invite_user_code=code)
+    assert existing.id == again.id and again.invited_by_user_id is None
+
+
+def test_presence_expires_without_a_foreground_heartbeat():
+    store = query_store("presence")
+    api = Api(store=store)
+    me, friend = [api.new_user(n) for n in ("Me", "Friend")]
+    def online(viewer, players):
+        return api.ok("POST", "/messenger/presence", as_user=viewer, json={"players": players})["online"]
+    assert online(me, [friend]) == [me]
+    online(friend, [])
+    assert friend in online(me, [friend])
+    store.raw_put(store.ref("messenger_discovery", "presence/" + friend), {"owner": friend, "seen": 0})
+    assert friend not in online(me, [friend])
+
+
+def test_chat_push_preview_and_browser_display_receipt():
+    from game_platform.tests.test_push import FakeNotifier, _subscribe_ok
+    notifier = FakeNotifier()
+    api = Api(store=query_store("chat_push"), push_notifier=notifier)
+    sender, recipient = [api.new_user(n) for n in ("Writer", "Reader")]
+    _subscribe_ok(api, recipient, "https://push.example.com/chat-reader")
+    room = api.ok("POST", "/messenger/rooms", as_user=sender, json={"members": [recipient]})
+    path = "/messenger/rooms/" + room["id"]
+    for kind in ("text", "audio", "video"):
+        nonce = str(uuid.uuid4())
+        api.ok("POST", path, as_user=sender, json={"kind": kind, "nonce": nonce, "text": "Hello from chat"})
+        push = notifier.messages[-1]
+        assert push.subscription.user_id == recipient and push.title == "Writer"
+        assert push.body == "Hello from chat" if kind == "text" else "Incoming " + kind + " call" in push.body
+        receipt = {"room": room["id"], "sender": sender, "id": nonce, "recipient": recipient}
+        api.ok("POST", "/messenger/push-delivered", json={**receipt, "proof": "x" * 43})
+        assert "status" not in api.ok("GET", path, as_user=sender)["items"][-1]
+        api.ok("POST", "/messenger/push-delivered", json={**receipt, "proof": push.delivery_proof})
+        assert api.ok("GET", path, as_user=sender)["items"][-1]["status"] == "delivered"
+    assert len({msg.tag for msg in notifier.messages}) == 3
+
+
+def test_list_previews_keep_private_unread_counts_and_mute_calls():
+    from game_platform.tests.test_push import FakeNotifier, _subscribe_ok
+    notifier = FakeNotifier()
+    api = Api(store=query_store("list_previews"), push_notifier=notifier)
+    sender, first, second, other = [api.new_user(n) for n in ("S", "A", "B", "Outside")]
+    room = api.ok("POST", "/messenger/rooms", as_user=sender, json={"members": [first, second]})["id"]
+    path = "/messenger/rooms/" + room
+    for uid in (first, second):
+        _subscribe_ok(api, uid, "https://push.example.com/" + uid)
+    def snapshot(uid):
+        return api.ok("GET", "/messenger/inbox?summary_after=-1", as_user=uid)
+    def send(kind):
+        msg = {"id": str(uuid.uuid4()), "room": room, "sender": sender}
+        payload = {"nonce": msg["id"], "kind": kind, "text": "Hello"}
+        for _ in range(2):
+            api.ok("POST", path, as_user=sender, json=payload)
+        return msg
+    def read(uid, msg):
+        api.ok("POST", "/messenger/acknowledge", as_user=uid, json={"state": "read", "messages": [msg]})
+    def summary(uid):
+        return snapshot(uid)["summaries"]["rooms"][room]
+    first_message = send("text")
+    assert api.request("PUT", path + "/mute?muted=true", as_user=other).status_code == 404
+    api.ok("PUT", path + "/mute?muted=true", as_user=first)
+    second_message = send("video")
+    saved = snapshot(sender)
+    assert len(notifier.messages) == 3 and notifier.messages[-1].subscription.user_id == second
+    assert summary(first)["muted"] and summary(first)["unread"] == summary(second)["unread"] == 2
+    assert summary(sender)["unread"] == 0
+    read(second, second_message)
+    read(second, second_message)
+    assert summary(second)["unread"] == 1 and summary(first)["unread"] == 2
+    # The sender receives new checks without downloading a message or moving the room.
+    query = f"?after={saved['latest']}&summary_after={saved['summaries']['cursor']}"
+    delta = api.ok("GET", "/messenger/inbox" + query, as_user=sender)
+    assert delta["items"] == []
+    assert delta["summaries"]["rooms"][room]["status"] == "read"
+    read(first, second_message)
+    read(first, first_message)
+    assert summary(first)["unread"] == 0
+    api.ok("PUT", path + "/mute?muted=false", as_user=first)
+    send("audio")
+    assert len(notifier.messages) == 5
+    assert [i["kind"] for i in api.ok("GET", path, as_user=first)["items"]] == ["text", "video", "audio"]

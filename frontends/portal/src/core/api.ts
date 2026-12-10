@@ -1,0 +1,51 @@
+import {visitorId} from './visitor';
+import {rememberDiagnosticSecrets,startDiagnosticRequest} from './diagnostics';
+import type { Account } from './types';
+import { readCampaignCode } from './attribution';
+export class ApiError extends Error { constructor(public status: number, message: string, public detail?: any) { super(message); } }
+export class ApiTimeoutError extends Error { name='ApiTimeoutError'; }
+export class InactiveSignInError extends Error { name='InactiveSignInError'; }
+export class PortalApi {
+  constructor(public baseUrl: string, private locale: () => string = () => 'en', public fetcher: typeof fetch = fetch) {}
+  async request<T = any>(method: string, path: string, body?: any, account?: Account | null, requestId?: string, linkOpen?:boolean, timeoutMs=20000): Promise<T> {
+    if (!path.startsWith('/') || path.startsWith('//') || /[\r\n]/.test(path)) throw new Error('Invalid API path');
+    if(account)rememberDiagnosticSecrets([account.password]);
+    const started=performance.now();
+    const payload=body===undefined?undefined:JSON.stringify(body);
+    const finish=startDiagnosticRequest(method,path,{authenticated:Boolean(account),requestId,requestBytes:payload?.length??0});
+    let received=false;
+    let fetchStarted:number|undefined,responseResolved:number|undefined;
+    const timings=(finished:number)=>({
+      prepareMs:Math.round((fetchStarted??finished)-started),
+      fetchMs:fetchStarted===undefined?undefined:Math.round((responseResolved??finished)-fetchStarted),
+      readMs:responseResolved===undefined?undefined:Math.round(finished-responseResolved),
+    });
+    const controller = new AbortController(); const timeout = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const headers: Record<string, string> = { 'Accept-Language': this.locale(), 'X-Visitor-Id': await visitorId() };
+      const campaign=await readCampaignCode();
+      if(campaign&&campaign!==account?.password)headers['X-Campaign-Code']=campaign;
+      if (account) { headers['X-User-Id'] = account.id; headers['X-User-Password'] = account.password; }
+      if (requestId) headers['Idempotency-Key'] = requestId;
+      if (linkOpen!==undefined) headers['X-Link-Open'] = linkOpen?'1':'0';
+      if (body !== undefined) headers['Content-Type'] = 'application/json';
+      // Browser fetch is a Web IDL function: invoking it as this.fetcher binds
+      // the PortalApi instance and throws Illegal invocation before networking.
+      const fetcher = this.fetcher;
+      fetchStarted=performance.now();
+      const response = await fetcher(`${this.baseUrl}${path}`, { method, headers, body: payload, signal: controller.signal, cache: 'no-store' });
+      responseResolved=performance.now();
+      const text = await response.text(); let value: any;
+      received=true;finish(response.status,{...timings(performance.now()),responseBytes:text.length,requestId:response.headers.get('x-request-id')||requestId,serverTiming:response.headers.get('server-timing')?.slice(0,300)});
+      try { value = text ? JSON.parse(text) : null; } catch { throw new ApiError(response.status || 502, 'Invalid server response'); }
+      if (!response.ok) { const detail = value?.detail; throw new ApiError(response.status, typeof detail === 'string' ? detail : detail?.message || response.statusText || 'Request failed', detail); }
+      return value;
+    } catch(error) {
+      const failure=controller.signal.aborted&&!received
+        ? new ApiTimeoutError('The server did not respond in time. Try again.')
+        : error;
+      if(!received)finish(null,{...timings(performance.now()),error:failure instanceof Error?failure.name:'RequestError'});
+      throw failure;
+    } finally { clearTimeout(timeout); }
+  }
+}

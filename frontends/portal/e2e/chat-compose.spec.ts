@@ -1,0 +1,156 @@
+import {expect,test} from '@playwright/test';
+import {createUser,loginAs,uniqueName} from './helpers';
+
+test('chat creation requires another player and sends each recipient once',async({page,request})=>{
+  const account=await createUser(request,uniqueName('Chat player'));
+  await loginAs(page,account);
+  await page.route('**/messenger/inbox*',route=>route.fulfill({json:{items:[],older:null}}));
+  await page.route('**/messenger/people',route=>route.fulfill({json:[
+    {id:'friend',name:'My friend',user_code:'kymf',is_friend:true},
+    {id:'opponent',name:'Previous player',user_code:'hnak',is_friend:false},
+  ]}));
+  await page.addInitScript(()=>{
+    Object.defineProperty(navigator,'share',{value:async(data:ShareData)=>{
+      document.documentElement.dataset.sharedUrl=data.url;
+    }});
+  });
+  await page.route('**/messenger/rooms',route=>route.fulfill({json:{
+    id:'test-room',title:'',members:{[account.id]:'Chat player','other-player':'Other player'},
+  }}));
+  await page.goto('/portal#chats');
+  await page.getByRole('button',{name:'New chat',exact:true}).click();
+  await expect(page.getByText('My friend',{exact:true})).toBeVisible();
+  await expect(page.getByText('Previous player',{exact:true})).toBeVisible();
+  for (const code of ['kymf','hnak']) await expect(page.getByText(code,{exact:true})).toHaveCount(0);
+  await page.getByRole('button',{name:'Invite friends',exact:true}).click();
+  await expect(page.locator('html')).toHaveAttribute('data-shared-url',new URL('/user/'+account.user_code,page.url()).href);
+  await expect(page.getByText('Your user code · '+account.user_code,{exact:true})).toBeVisible();
+  await expect(page.getByLabel('User codes',{exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Share code',exact:true})).toHaveCount(0);
+  const open=page.getByRole('button',{name:'Open conversation',exact:true});
+  await expect(open).toBeDisabled();
+  const search=page.getByLabel('Search people',{exact:true});
+  await search.fill('My friend');
+  await page.getByRole('button',{name:'Select',exact:true}).click();
+  await search.fill('Previous player');
+  await page.getByRole('button',{name:'Select',exact:true}).click();
+  await expect(open).toBeEnabled();
+  const [submitted]=await Promise.all([
+    page.waitForRequest(request=>new URL(request.url()).pathname==='/messenger/rooms'&&request.method()==='POST'),
+    open.click(),
+  ]);
+  expect(submitted.postDataJSON().members).toEqual(['friend','opponent']);
+});
+
+test('Google contacts are saved on click and matched contacts are shown',async({page,request})=>{
+  const account=await createUser(request,uniqueName('Contact importer'));
+  await loginAs(page,account);
+  await page.route('**/auth/config',route=>route.fulfill({json:{google_client_id:'fixture-client'}}));
+  await page.addInitScript(()=>{
+    (window as any).google={accounts:{oauth2:{
+      initTokenClient:({callback,scope}:any)=>({requestAccessToken:()=>{
+        if(scope!=='https://www.googleapis.com/auth/contacts.readonly')throw Error('Unexpected permission');
+        callback({access_token:'fixture-token'});
+      }}),
+      hasGrantedAllScopes:()=>true,
+    }}};
+  });
+  let reads=0, matches=0;
+  await page.route('https://people.googleapis.com/**',route=>{
+    reads++;
+    return route.fulfill({json:{connections:[{names:[{displayName:'Private contact name'}],emailAddresses:[{value:'Friend@Example.org'}]}]}});
+  });
+  await page.route('**/messenger/contacts',route=>{
+    matches++;
+    expect(route.request().method()).toBe('PUT');
+    expect(route.request().postDataJSON()).toEqual({contacts:[{name:'Private contact name',identifiers:['friend@example.org']}]});
+    return route.fulfill({json:{saved:true}});
+  });
+  await page.route('**/messenger/contacts/refresh',route=>{
+    return route.fulfill({json:{next:null,contacts:matches?[{name:'Private contact name',identifiers:['friend@example.org']}]:[],
+      matches:matches?[{id:'friend',name:'BuildPlay friend',identifier:'friend@example.org'}]:[]}});
+  });
+  await page.goto('/portal#chats');
+  const button=page.getByRole('button',{name:'Import Google contacts',exact:true});
+  await expect(button).toBeEnabled();
+  expect([reads,matches]).toEqual([0,0]);
+  await button.click();
+  await expect(page.getByText('BuildPlay friend',{exact:true})).toBeVisible();
+  await expect(page.getByText('1 on BuildPlay · 0 to invite')).toBeVisible();
+  expect([reads,matches]).toEqual([1,1]);
+});
+
+test('a shared user link adds a friend and opens their conversation', async ({page,request})=>{
+  const owner=await createUser(request,uniqueName('Link recipient'));
+  const friend=await createUser(request,uniqueName('Link sender'));
+  await loginAs(page,owner);
+  await page.route('**/messenger/rooms',route=>route.fulfill({json:{
+    id:'test-room',title:'',members:{[owner.id]:owner.display_name,[friend.id]:friend.display_name},
+  }}));
+  await page.goto('/user/'+friend.user_code);
+  await expect(page.getByText(friend.display_name,{exact:true}).first()).toBeVisible();
+  const people=await request.get('/messenger/people',{headers:{'X-User-Id':owner.id,'X-User-Password':owner.password}});
+  expect(await people.json()).toEqual(expect.arrayContaining([expect.objectContaining({id:friend.id,is_friend:true})]));
+});
+
+test('a cached conversation resumes both cursors and applies a read receipt without fetching history',async({page,request})=>{
+  const user=await createUser(request,uniqueName('Sender'));
+  await loginAs(page,user);
+  const room={id:'a'.repeat(64),members:{[user.id]:'Sender',other:'Friend'},title:''};
+  const thread='/messenger/rooms/'+room.id;
+  const message={id:'33bac57c-ae59-478a-ad5e-c428cc475f50',sender:user.id,room,kind:'text',text:'Cached message',stamp:123};
+  await page.addInitScript(({userId,thread,message})=>{
+    const scope=JSON.stringify([location.origin,userId]);
+    localStorage.setItem('buildplay.chat.'+JSON.stringify([scope,thread]),JSON.stringify({
+      state:{items:[message],room:message.room,older:null},cursor:123,statusCursor:94,
+    }));
+  },{userId:user.id,thread,message});
+  const requested:string[]=[];
+  await page.route('**/messenger/inbox*',route=>route.fulfill({json:{items:[],older:null}}));
+  await page.route('**'+thread+'/info',route=>route.fulfill({json:room}));
+  await page.route(new RegExp(thread+'(?:[?].*)?$'),route=>{
+    const params=new URL(route.request().url()).searchParams;
+    requested.push(params.toString());
+    return route.fulfill({json:{items:[],room,older:null,receipts:{items:params.get('status_after')==='94'?
+      [{id:message.id,status:'read',stamp:95}]:[]}}});
+  });
+  await page.goto('/portal#chat='+room.id);
+  await expect(page.getByText(message.text,{exact:true})).toBeVisible();
+  await expect(page.getByLabel('Read',{exact:true})).toBeVisible();
+  expect(requested[0]).toBe('after=123&status_after=94');
+  expect(requested.every(query=>query.includes('after=123'))).toBe(true);
+});
+
+test('chat rows show last activity, own checks, unread count and mute state',async({page,request})=>{
+  const me=await createUser(request,uniqueName('List owner'));
+  await loginAs(page,me);
+  const group={id:'a'.repeat(64),members:{[me.id]:'Me',peer:'Ada',third:'Bo'},title:'Friday group'};
+  const direct={id:'b'.repeat(64),members:{[me.id]:'Me',other:'Eli'},title:''};
+  const yesterday=new Date();yesterday.setDate(yesterday.getDate()-1);
+  const calls={id:'82e1b5c1-bc34-4021-bfba-b04e24968292',sender:'peer',room:group,kind:'audio',text:'',stamp:+yesterday};
+  const own={id:'c157c25b-95c4-4a1a-8fe1-02e7ac8cea81',sender:me.id,room:direct,kind:'text',text:'See you there',stamp:Date.now()};
+  let muted=true;
+  const groupInfo=()=>({room:group.id,latest:calls.id,sender:calls.sender,unread:3,muted,status:null});
+  await page.route('**/messenger/inbox*',route=>{
+    const first=!new URL(route.request().url()).searchParams.has('after');
+    return route.fulfill({json:{items:first?[calls,own]:[],older:null,summaries:{cursor:1,rooms:{
+      [group.id]:groupInfo(),[direct.id]:{room:direct.id,latest:own.id,sender:me.id,unread:0,muted:false,status:'read'},
+    }}}});
+  });
+  await page.route('**/messenger/acknowledge',route=>route.fulfill({json:{ok:true}}));
+  await page.route(new RegExp('/messenger/rooms/'+group.id+'(?:[?].*)?$'),route=>route.fulfill({json:{
+    items:new URL(route.request().url()).searchParams.has('after')?[]:[calls],older:null,room:group,
+  }}));
+  await page.route('**/mute?muted=false',route=>{muted=false;return route.fulfill({json:groupInfo()});});
+  await page.goto('/portal#chats');
+  const row=page.getByRole('button').filter({has:page.getByText('Friday group',{exact:true})}).first();
+  await expect(row.getByText('Yesterday',{exact:true})).toBeVisible();
+  await expect(row.getByLabel('Muted',{exact:true})).toBeVisible();
+  await expect(row.getByLabel('3 unread messages')).toBeVisible();
+  await expect(page.getByLabel('Read',{exact:true})).toBeVisible();
+  await row.click();
+  await expect(page.getByText('Incoming · Audio call',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Unmute chat',exact:true}).click();
+  await expect(page.getByRole('button',{name:'Mute chat',exact:true})).toBeVisible();
+  expect(muted).toBe(false);
+});

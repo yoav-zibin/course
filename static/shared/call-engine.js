@@ -1,0 +1,94 @@
+/* The browser and the system WebView use the same WebRTC signaling protocol. */
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory();
+  else root.BuildPlayCall = factory();
+})(globalThis, function () {
+  function start({me, video, request, changed, ended}) {
+    const peers = new Map(), streams = new Map(), waiting = new Map();
+    let local, joined = false, stopped = false, timer, sequence = 0, hadPeer = false;
+    const send = (peer, kind, data) => request('POST', '', {peer, kind, data:JSON.stringify(data)});
+    function publish() { if (!stopped) changed(Object.fromEntries(streams)); }
+    function close() {
+      if (stopped) return;
+      stopped = true;
+      clearTimeout(timer);
+      for (const {pc} of peers.values()) pc.close();
+      local?.getTracks().forEach(t => t.stop());
+      if (joined) void request('DELETE', '').catch(() => {});
+    }
+    async function run() {
+      if (!navigator.mediaDevices?.getUserMedia) throw Error('Microphone access is unavailable on this device.');
+      local = await navigator.mediaDevices.getUserMedia({audio:true, video});
+      if (stopped) { local.getTracks().forEach(t => t.stop()); return; }
+      streams.set(me, local); publish();
+      const {iceServers} = await request('POST', '/join');
+      joined = true;
+      if (stopped) { await request('DELETE',''); return; }
+      function peerFor(id) {
+        if (peers.has(id)) return peers.get(id).pc;
+        const pc = new RTCPeerConnection({iceServers:iceServers.slice(0,1)});
+        peers.set(id, {pc, started:Date.now(), relayed:false});
+        local.getTracks().forEach(track => pc.addTrack(track, local));
+        pc.ontrack = event => { if (event.streams[0]) { streams.set(id, event.streams[0]); publish(); } };
+        pc.onicecandidate = e => {
+          if (!stopped && e.candidate) void send(id,'candidate',e.candidate.toJSON()).catch(() => {});
+        };
+        return pc;
+      }
+      async function poll() {
+        const page = await request('GET', '?after=' + sequence);
+        if (stopped) return;
+        const others = page.peers.filter(id => id !== me);
+        if (hadPeer && !others.length) { close(); ended('Call ended'); return; }
+        if (others.length) hadPeer = true;
+        for (const id of others) {
+          if (peers.has(id)) continue;
+          const pc=peerFor(id);
+          if (me < id) {
+            await pc.setLocalDescription(await pc.createOffer());
+            await send(id, 'offer', pc.localDescription);
+          }
+        }
+        for (const [id, state] of peers) {
+          const pc=state.pc;
+          if (!others.includes(id)) {
+            pc.close(); peers.delete(id); waiting.delete(id); streams.delete(id); publish();
+          } else if (me < id && !state.relayed && iceServers.length > 1 && pc.signalingState === 'stable'
+              && !['connected','completed'].includes(pc.iceConnectionState) && Date.now()-state.started >= 7500) {
+            state.relayed=true;
+            pc.setConfiguration({iceServers});
+            await pc.setLocalDescription(await pc.createOffer({iceRestart:true}));
+            await send(id,'offer',pc.localDescription);
+          }
+        }
+        for (const event of page.events) {
+          sequence=event.seq;
+          if (!others.includes(event.peer)) continue;
+          const pc=peerFor(event.peer), data=JSON.parse(event.data);
+          if (event.kind === 'candidate') {
+            if (pc.remoteDescription) await pc.addIceCandidate(data);
+            else waiting.set(event.peer,[...(waiting.get(event.peer)||[]),data]);
+          } else {
+            if (event.kind === 'offer' && pc.remoteDescription) pc.setConfiguration({iceServers});
+            await pc.setRemoteDescription(data);
+            for (const candidate of waiting.get(event.peer)||[]) await pc.addIceCandidate(candidate);
+            waiting.delete(event.peer);
+            if (event.kind === 'offer') {
+              await pc.setLocalDescription(await pc.createAnswer());
+              await send(event.peer,'answer',pc.localDescription);
+            }
+          }
+        }
+        if (!stopped) timer=setTimeout(() => void poll().catch(fail), 900);
+      }
+      await poll();
+    }
+    function fail(error) {
+      if (!stopped) { close(); ended(error.message || 'Call disconnected'); }
+    }
+    void run().catch(fail);
+    return {close, mute(value){local?.getAudioTracks().forEach(t => t.enabled=!value);},
+      camera(value){local?.getVideoTracks().forEach(t => t.enabled=value);}};
+  }
+  return {start};
+});

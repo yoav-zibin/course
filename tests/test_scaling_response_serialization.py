@@ -1,0 +1,173 @@
+"""Paginated responses keep their JSON contract on the native serialization path."""
+
+import datetime as dt
+import json
+from dataclasses import replace
+from unittest.mock import patch
+
+import pytest
+from fastapi.encoders import jsonable_encoder
+from google.api_core.exceptions import DeadlineExceeded
+from starlette.requests import Request
+from starlette.responses import Response
+
+from game_platform.scaling_service import ScalablePlatform
+from game_platform.tests.fake_firestore import query_store
+from game_platform.tests.helpers import Api, FakeClock
+from game_platform.tests.test_server_matches import COUNTER_GAME
+
+
+@pytest.fixture
+def paginated_api():
+    store = query_store("response_serialization")
+    api = Api(store=store)
+    api.platform = ScalablePlatform(
+        store=store, clock=FakeClock(), computer_move_delay_seconds=0,
+    )
+    api.client.app.state.platform = api.platform
+    owner = api.new_user("owner")
+    other = api.new_user("other")
+    games = [api.new_game(owner=owner) for _ in range(2)]
+    schemas = {
+        "state": {
+            "type": "object",
+            "properties": {
+                f"field_{index}": {
+                    "description": "Unicode café, quotes \" and a newline\n",
+                    "default": {"nested": [None, True, 1.25, 2**60]},
+                    "anyOf": [{"type": "string"}, {"type": "null"}],
+                }
+                for index in range(32)
+            },
+        },
+        "move": True,
+        "view": True,
+    }
+    for game_id in games:
+        store.put_game_version(replace(store.get_game(game_id), game_schemas=schemas))
+        api.ok("PUT", f"/v2/users/me/saved-games/{game_id}", as_user=owner)
+    match_id = api.new_match(owner=owner, game_id=games[0])
+    # Match responses include server_time; hold it constant for encoder parity.
+    api.platform._clock = lambda: dt.datetime(2026, 1, 2, tzinfo=dt.timezone.utc)
+    try:
+        yield api, store, owner, other, games, match_id
+    finally:
+        api.platform.close_workers()
+        api.client.close()
+        store.close()
+
+
+@pytest.mark.parametrize(
+    "path",
+    [
+        "/v2/games",
+        "/v2/builder/games",
+        "/v2/users/me/saved-games",
+        "/v2/matches",
+    ],
+)
+def test_pages_keep_encoder_json_without_python_response_traversal(paginated_api, path):
+    api, _, owner, _, _, _ = paginated_api
+    route = next(route for route in api.client.app.routes if getattr(route, "path", None) == path)
+    arguments = {"platform": api.platform, "limit": 1, "cursor": None}
+    if path == "/v2/games":
+        arguments["q"] = ""
+    elif path != "/v2/builder/games":
+        arguments["caller_id"] = owner
+    if path == "/v2/matches":
+        arguments.update(status=None, game_id=None)
+    if path in ("/v2/games", "/v2/builder/games"):
+        arguments["request"] = Request({"type": "http", "method": "GET", "path": path, "headers": []})
+    result = route.endpoint(**arguments)
+    expected = json.loads(result.body) if isinstance(result, Response) else jsonable_encoder(result)
+    assert expected["items"]
+    with patch(
+        "fastapi.routing.jsonable_encoder",
+        side_effect=AssertionError("page fell back to Python JSON traversal"),
+    ):
+        response = api.ok("GET", path, as_user=owner, params={"limit": "1"})
+    assert response == expected
+    assert all("code" not in item and "server_code" not in item for item in response["items"])
+
+
+def test_catalog_alias_preserves_public_visibility_and_shared_cursors(paginated_api):
+    api, store, owner, other, games, _ = paginated_api
+    assert api.ok("GET", "/v2/builder/games")["items"]
+    first = api.ok("GET", "/v2/builder/games", as_user=owner, params={"limit": "1"})
+    assert first["next_cursor"]
+    second = api.ok(
+        "GET", "/v2/builder/games", as_user=owner,
+        params={"limit": "1", "cursor": first["next_cursor"]},
+    )
+    assert {item["id"] for item in first["items"] + second["items"]} == set(games)
+    assert second["next_cursor"] is None
+    assert api.ok(
+        "GET", "/v2/builder/games", as_user=other,
+        params={"cursor": first["next_cursor"]},
+    )["items"] == second["items"]
+    assert api.ok(
+        "GET", "/v2/games", params={"cursor": first["next_cursor"]},
+    )["items"] == second["items"]
+
+    # Warm public and library reads must still reflect a committed unpublish.
+    api.ok("GET", "/v2/games")
+    api.ok("PUT", f"/v2/users/me/saved-games/{games[0]}", as_user=other)
+    api.ok("GET", "/v2/users/me/saved-games", as_user=other)
+    store.put_game_version(replace(store.get_game(games[0]), published=False))
+    assert [item["id"] for item in api.ok("GET", "/v2/games")["items"]] == [games[1]]
+    assert api.ok("GET", "/v2/users/me/saved-games", as_user=other)["items"] == []
+    assert [item["id"] for item in api.ok("GET", "/v2/builder/games", as_user=owner)["items"]] == [games[1]]
+
+
+@pytest.mark.parametrize("recovers", [True, False])
+def test_public_catalog_retries_firestore_deadline_once(paginated_api, recovers):
+    api, store, _, _, games, _ = paginated_api
+    deadline = DeadlineExceeded("catalog query timed out")
+    result = store.page("games", filters=[("deleted", "==", False), ("published", "==", True)],
+                        limit=50, cursor=None, scope="public") if recovers else deadline
+    with patch.object(store, "page", side_effect=[deadline, result]) as page:
+        response = api.request("GET", "/v2/games")
+    assert page.call_count == 2
+    if recovers:
+        assert response.status_code == 200
+        assert {item["id"] for item in response.json()["items"]} == set(games)
+    else:
+        assert response.status_code == 503
+        assert response.headers["Retry-After"] == "1"
+
+
+def test_catalog_indexes_alternative_name_prefixes(paginated_api):
+    api, store, _, _, games, _ = paginated_api
+    game = store.get_game(games[0])
+    store.add_game_version(replace(game, version=game.version + 1,
+                                   alternative_names=("Ajedrez", "Échecs"),
+                                   hidden_alternative_names=("Former Counter",)))
+
+    for query in ("AJED", "e\u0301ch", "form"):
+        results = api.ok("GET", "/v2/games", params={"q": query})["items"]
+        assert [result["id"] for result in results] == [game.id]
+        assert results[0]["alternative_names"] == ["Ajedrez", "Échecs"]
+        assert results[0]["hidden_alternative_names"] == ["Former Counter"]
+
+
+def test_match_pages_preserve_membership_and_player_state_views(paginated_api):
+    api, store, owner, other, _, _ = paginated_api
+    outsider = api.new_user("outsider")
+    game_id = api.create_game({
+        "name": "Counter", "code": "<div></div>",
+        "allowed_player_counts": [2], "server_code": COUNTER_GAME,
+    }, owner)["id"]
+    match_id = api.new_match(owner=owner, game_id=game_id, joiners=[other])
+
+    assert api.request("GET", "/v2/matches").status_code == 401
+    for caller in (owner, other):
+        page = api.ok("GET", "/v2/matches", as_user=caller, params={"game_id": game_id})
+        assert page["next_cursor"] is None
+        assert len(page["items"]) == 1
+        match = page["items"][0]
+        assert match["id"] == match_id and "private" not in match
+        assert match["state"] == {"count": 0, "your_secret": f"secret-of-{caller}"}
+        assert not {"seed", "initial_state", "moves", "pending_leave_state"} & match.keys()
+    assert api.ok("GET", "/v2/matches", as_user=outsider)["items"] == []
+    spectator = api.ok("GET", f"/matches/{match_id}", as_user=outsider)
+    assert spectator["state"] == {"count": 0}

@@ -1,0 +1,81 @@
+import {test,expect} from '@playwright/test';
+import {ensureMatchMenuClosed,ensureMatchMenuOpen,createGame,createUser,loginAs,uniqueName} from './helpers';
+
+test.use({serviceWorkers:'allow'});
+
+test.beforeEach(async({baseURL})=>{
+  if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Offline match checks require a disposable loopback server.');
+});
+
+test('match names and playable packages download without catalog entries and survive an offline restart',async({page,request,context},info)=>{
+  test.setTimeout(90000);
+  const name=uniqueName('Offline library game'),gameId=await createGame(request,name);
+  const player=await createUser(request,uniqueName('Offline library player'));
+  const opponent=await createUser(request,uniqueName('Offline library opponent'));
+  const headers={'X-User-Id':opponent.id,'X-User-Password':opponent.password};
+  const created=await request.post('/matches',{headers,data:{game_id:gameId}});
+  expect(created.ok(),await created.text()).toBeTruthy();const match=await created.json();
+  const joined=await request.post(`/matches/${match.id}/join`,{headers:{'X-User-Id':player.id,'X-User-Password':player.password},data:{}});
+  expect(joined.ok(),await joined.text()).toBeTruthy();
+
+  expect(await joined.json()).toMatchObject({status:'ongoing',move_count:0,turn_of_player_indices:[0]});
+
+  // None of the visible catalog/library lists can provide this match's title.
+  let offline=false;
+  const catalogPaths=new Set(['/games','/v2/games','/games/popular','/v2/games/popular','/users/me/recent-games','/v2/users/me/recent-games','/users/me/saved-games','/v2/users/me/saved-games']);
+  await page.context().route(url=>catalogPaths.has(url.pathname)||url.pathname.startsWith('/v2/games/carousels'),route=>{
+    if(offline)return route.abort('internetdisconnected');
+    const url=new URL(route.request().url());
+    const paged=url.pathname.startsWith('/v2/')&&url.pathname!=='/v2/games/carousels';
+    return route.fulfill({json:paged?{items:[],next_cursor:null}:[]});
+  });
+  await loginAs(page,player);await page.goto('/portal#matches');
+  await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
+  const cardTitle=page.getByTestId(`match-card-${match.id}`).getByRole('heading',{name:`${name} against ${opponent.display_name}`,exact:true});
+  await expect(cardTitle).toBeVisible({timeout:30000});
+
+  const downloaded=()=>page.evaluate(({userId,matchId,gameId,version})=>{
+    const key=Object.keys(localStorage).find(key=>key.startsWith('buildplay.shared.v1.')&&key.endsWith(`.${userId}`));
+    const data=key?JSON.parse(localStorage.getItem(key)!):null,responses=data?.responses||{};
+    const snapshot=responses[`/matches/${matchId}`],game=responses[`/games/${gameId}/versions/${version}`];
+    return {
+      indexed:Array.isArray(responses['/matches'])&&responses['/matches'].some((item:any)=>item.id===matchId),
+      snapshot:!!snapshot&&Object.hasOwn(snapshot,'state')&&snapshot.move_count===0,
+      package:game?.id===gameId&&game.version===version&&!!game.server_code&&!!game.declarative_ui,
+      name:responses['/portal/match-games']?.[`${gameId}@${version}`]?.name,
+      catalogHasGame:(responses['/games']||[]).some((item:any)=>item.id===gameId),
+    };
+  },{userId:player.id,matchId:match.id,gameId,version:match.game_version});
+  await expect.poll(downloaded,{timeout:30000}).toEqual({indexed:true,snapshot:true,package:true,name,catalogHasGame:false});
+  await page.evaluate(async()=>{await navigator.serviceWorker.ready;});
+  await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+
+  offline=true;await context.setOffline(true);await page.reload();
+  await expect(page.getByRole('heading',{name:'Matches',exact:true})).toBeVisible();
+  await expect(cardTitle).toBeVisible();
+  await page.getByRole('button',{name:'Open match',exact:true}).click();await ensureMatchMenuOpen(page);
+  await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();await ensureMatchMenuClosed(page);
+  await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Cell 1',exact:true}).click();
+  await expect(page.getByTestId('history-status')).toHaveText('Saved locally · waiting to sync');
+  await ensureMatchMenuOpen(page);
+  await expect(page.getByText(/Your move is saved and waiting for server confirmation/)).toBeVisible();
+  const queued=()=>page.evaluate(({userId,matchId,gameId,version})=>{
+    const key=Object.keys(localStorage).find(key=>key.startsWith('buildplay.shared.v1.')&&key.endsWith(`.${userId}`));
+    const data=key?JSON.parse(localStorage.getItem(key)!):null;
+    return {moves:data?.queues?.[matchId]?.map((item:any)=>item.body),packageSaved:!!data?.responses?.[`/games/${gameId}/versions/${version}`]?.server_code};
+  },{userId:player.id,matchId:match.id,gameId,version:match.game_version});
+  await expect.poll(queued).toEqual({moves:[{move:{cell:0},expected_move_count:0}],packageSaved:true});
+  await page.reload();await ensureMatchMenuOpen(page);
+  await expect(page.getByRole('heading',{name,exact:true})).toBeVisible();
+  await expect(page.getByText(/Your move is saved and waiting for server confirmation/)).toBeVisible();
+  await expect.poll(queued).toEqual({moves:[{move:{cell:0},expected_move_count:0}],packageSaved:true});
+  await page.screenshot({path:info.outputPath('downloaded-offline-match.png')});
+  offline=false;
+  await context.setOffline(false);
+  await expect.poll(async()=>{
+    const response=await request.get(`/matches/${match.id}`,{headers});
+    const current=await response.json();
+    return {count:current.move_count,turn:current.turn_of_player_indices};
+  },{timeout:30000}).toEqual({count:1,turn:[1]});
+});

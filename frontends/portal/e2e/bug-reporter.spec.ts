@@ -1,0 +1,294 @@
+import {selectDrawerItem,checkDrawer,createUser,E2E_ADMIN_HEADERS,loginAs,uniqueName} from './helpers';
+import {test,expect} from '@playwright/test';
+import {verifiedSignInFixtures,logoutAndSignIn} from './auth-fixtures';
+
+test.beforeEach(async({baseURL})=>{if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Bug reporter tests require a disposable loopback server.');});
+const label='Report a bug or request a feature';
+
+test.describe('HTTP error reporting with an active service worker',()=>{
+  test.use({serviceWorkers:'allow'});
+  test('the active service worker skips 404s and reports other script HTTP errors',async({page,context})=>{
+    const sent:any[]=[];
+    await page.route('**/bug-reports',route=>{
+      sent.push(route.request().postDataJSON());
+      return route.fulfill({status:201,json:{id:'automatic-http-fixture',status:'open'}});
+    });
+    await page.goto('/portal');
+    await expect(page.locator('#site-bug-button')).toHaveCount(0);
+    await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);
+    const missing='/missing-automatic-http-fixture';
+    const workerResponse=page.waitForResponse(response=>new URL(response.url()).pathname===missing&&response.fromServiceWorker());
+    const result=await page.evaluate(async path=>{
+      const response=await fetch(path+'?private=fixture-query-value');
+      const xhrStatus=await new Promise<number>((resolve,reject)=>{
+        const xhr=new XMLHttpRequest();
+        xhr.open('POST',path);
+        xhr.onload=()=>resolve(xhr.status);
+        xhr.onerror=()=>reject(new Error('Fixture XHR did not return an HTTP response'));
+        xhr.send();
+      });
+      return [response.status,xhrStatus];
+    },missing);
+    expect(result).toEqual([404,404]);
+    expect((await workerResponse).status()).toBe(404);
+    expect(await page.evaluate(()=>fetch('/health?private=fixture-query-value',{method:'POST'}).then(response=>response.status))).toBe(405);
+    await expect.poll(()=>sent.filter(body=>body.diagnostics.automatic_error.kind==='http_error').map(body=>body.text).sort()).toEqual([
+      'Automatic client error (http_error): HTTP 405 POST /health',
+    ]);
+    expect(JSON.stringify(sent)).not.toContain('fixture-query-value');
+
+    await context.setOffline(true);
+    expect(await page.evaluate(()=>fetch('/offline-automatic-http-fixture').then(()=>false,()=>true))).toBe(true);
+    await context.setOffline(false);
+    expect((await page.goto('/navigation-automatic-http-fixture'))?.status()).toBe(404);
+    expect(sent.some(body=>/offline-automatic-http-fixture|navigation-automatic-http-fixture/.test(body.text))).toBe(false);
+  });
+});
+
+test('Portal unexpected errors silently upload automatic diagnostics with the active account',async({page,request})=>{
+  const user=await createUser(request,uniqueName('Automatic report account'));
+  await loginAs(page,user);
+  const sent:any[]=[];
+  await page.route('**/bug-reports',route=>{
+    sent.push({body:route.request().postDataJSON(),headers:route.request().headers()});
+    return route.fulfill({status:503,json:{detail:'Intentional unavailable-report fixture'}});
+  });
+  await page.goto('/portal');
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(user.display_name));
+  await expect(page.getByTestId('bug-report-button')).toHaveCount(1);
+  await expect(page.locator('#site-bug-button')).toHaveCount(0);
+  await page.evaluate(()=>{
+    // A full non-ASCII history exceeds fetch's keepalive body limit. The
+    // automatic upload must still reach the network, including on a second error.
+    for(let index=0;index<100;index++)console.warn('界'.repeat(1000)+index);
+    const message='Portal automatic marker password=private-automatic-value';
+    for(let index=0;index<2;index++)window.dispatchEvent(new ErrorEvent('error',{message,error:new Error(message)}));
+    void Promise.reject(new Error('Portal rejected-promise automatic marker'));
+  });
+  await expect.poll(()=>sent.length).toBe(2);
+  expect(Buffer.byteLength(JSON.stringify(sent[0].body),'utf8')).toBeGreaterThan(65536);
+  expect(sent.every(row=>row.body.automatic===true&&row.body.screenshot===null)).toBe(true);
+  expect(sent.every(row=>row.headers['x-user-id']===user.id)).toBe(true);
+  expect(sent.map(row=>row.body.diagnostics.automatic_error.kind).sort()).toEqual(['script_error','unhandled_rejection']);
+  expect(JSON.stringify(sent.map(row=>row.body))).not.toContain('private-automatic-value');
+  await expect(page.locator('dialog[open]')).toHaveCount(0);
+  await expect(page.locator('#page-error')).toHaveCount(0);
+  await expect(page.getByRole('button',{name:label,exact:true})).toBeVisible();
+});
+
+test('switching accounts keeps an earlier private report and diagnostics out of the new report',async({page,request})=>{
+  const alice=await createUser(request,uniqueName('Private Alice'));
+  const bob=await createUser(request,uniqueName('Private Bob'));
+  await verifiedSignInFixtures(page,[alice,bob]);
+  await page.addInitScript(accounts=>{
+    localStorage.setItem('game-platform.accounts.v1',JSON.stringify(accounts));
+    localStorage.setItem('game-platform.current-account.v1',accounts[0].id);
+  },[alice,bob]);
+  await page.goto('/portal');
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(alice.display_name));
+  await page.evaluate(()=>console.error('private-account-alice-diagnostic-marker'));
+  const bug=page.getByRole('button',{name:label,exact:true});
+  const input=page.getByRole('textbox',{name:'Bug or feature request'});
+  await bug.click();await input.fill('Alice private match report must stay with Alice.');
+  const earlierScreenshot=await page.getByRole('img',{name:'Screenshot captured before opening this report'}).getAttribute('src');
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await logoutAndSignIn(page,bob);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(bob.display_name));
+  await bug.click();await expect(input).toHaveValue('');
+  expect(await page.getByRole('img',{name:'Screenshot captured before opening this report'}).getAttribute('src')).not.toBe(earlierScreenshot);
+  await input.fill('Bob has a different report for his own session.');
+  const sent=page.waitForRequest(request=>request.method()==='POST'&&new URL(request.url()).pathname==='/bug-reports');
+  await page.getByRole('button',{name:'Send report',exact:true}).click();
+  const submitted=await sent,body=submitted.postDataJSON();
+  expect(submitted.headers()['x-user-id']).toBe(bob.id);
+  expect(body.diagnostics.context.user.id).toBe(bob.id);
+  expect(JSON.stringify(body.diagnostics)).not.toContain('private-account-alice-diagnostic-marker');
+  expect(JSON.stringify(body)).not.toContain('Alice private match report');
+  await expect(page.getByText('Thanks! Your report was sent.')).toBeVisible();
+  await page.getByRole('button',{name:'Close',exact:true}).click();
+  await logoutAndSignIn(page,alice);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(alice.display_name));
+  await bug.click();await expect(input).toHaveValue('Alice private match report must stay with Alice.');
+});
+
+test('an account change cancels a screenshot captured for the previous account',async({page,request})=>{
+  const alice=await createUser(request,uniqueName('Capture Alice'));
+  const bob=await createUser(request,uniqueName('Capture Bob'));
+  await verifiedSignInFixtures(page,[alice,bob]);
+  await page.addInitScript(accounts=>{
+    localStorage.setItem('game-platform.accounts.v1',JSON.stringify(accounts));
+    localStorage.setItem('game-platform.current-account.v1',accounts[0].id);
+  },[alice,bob]);
+  await page.goto('/portal');
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(alice.display_name));
+  await page.evaluate(()=>{
+    const decode=HTMLImageElement.prototype.decode;
+    HTMLImageElement.prototype.decode=function(){
+      if(this.src.startsWith('data:image/svg+xml'))return new Promise<void>((resolve,reject)=>{
+        (window as any).__releasePrivateCapture=()=>decode.call(this).then(resolve,reject);
+      });
+      return decode.call(this);
+    };
+  });
+  await page.getByRole('button',{name:label,exact:true}).click();
+  await expect.poll(()=>page.evaluate(()=>typeof(window as any).__releasePrivateCapture)).toBe('function');
+  await logoutAndSignIn(page,bob);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(bob.display_name));
+  await page.evaluate(()=>(window as any).__releasePrivateCapture());
+  await expect(page.getByRole('textbox',{name:'Bug or feature request'})).toHaveCount(0);
+});
+
+test('a rejected capture from a previous account cannot enter the next report diagnostics',async({page,request})=>{
+  const alice=await createUser(request,uniqueName('Rejected capture Alice'));
+  const bob=await createUser(request,uniqueName('Rejected capture Bob'));
+  await verifiedSignInFixtures(page,[alice,bob]);
+  await page.addInitScript(accounts=>{
+    localStorage.setItem('game-platform.accounts.v1',JSON.stringify(accounts));
+    localStorage.setItem('game-platform.current-account.v1',accounts[0].id);
+  },[alice,bob]);
+  await page.goto('/portal');
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(alice.display_name));
+  await page.evaluate(()=>{
+    const decode=HTMLImageElement.prototype.decode;let hold=true;
+    HTMLImageElement.prototype.decode=function(){
+      if(hold&&this.src.startsWith('data:image/svg+xml')){
+        hold=false;return new Promise<void>((_resolve,reject)=>{
+          (window as any).__rejectPrivateCapture=()=>reject(new Error('alice-private-capture-failure-marker'));
+        });
+      }
+      return decode.call(this);
+    };
+  });
+  const bug=page.getByRole('button',{name:label,exact:true});await bug.click();
+  await expect.poll(()=>page.evaluate(()=>typeof(window as any).__rejectPrivateCapture)).toBe('function');
+  await logoutAndSignIn(page,bob);
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(bob.display_name));
+  await page.evaluate(()=>(window as any).__rejectPrivateCapture());
+  await bug.click();
+  await page.getByRole('textbox',{name:'Bug or feature request'}).fill('Bob report must exclude the old capture failure.');
+  const sent=page.waitForRequest(request=>request.method()==='POST'&&new URL(request.url()).pathname==='/bug-reports');
+  await page.getByRole('button',{name:'Send report',exact:true}).click();
+  const submitted=await sent;expect(submitted.headers()['x-user-id']).toBe(bob.id);
+  expect(JSON.stringify(submitted.postDataJSON().diagnostics)).not.toContain('alice-private-capture-failure-marker');
+  await expect(page.getByText('Thanks! Your report was sent.')).toBeVisible();
+});
+
+test('a late report success preserves a newer reopened draft',async({page})=>{
+  let respond:(()=>Promise<void>)|undefined;
+  await page.route('**/bug-reports',route=>{respond=()=>route.fulfill({status:201,json:{id:'delayed-report',status:'open'}});});
+  await page.goto('/portal');
+  const bug=page.getByRole('button',{name:label,exact:true});
+  const input=page.getByRole('textbox',{name:'Bug or feature request'});
+  await bug.click();await input.fill('The first report is still being sent.');
+  const finished=page.waitForResponse(response=>response.request().method()==='POST'&&new URL(response.url()).pathname==='/bug-reports');
+  await page.getByRole('button',{name:'Send report',exact:true}).click();
+  await expect.poll(()=>Boolean(respond)).toBe(true);
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await bug.click();const nextDraft='Keep this newer unsent draft after the earlier report finishes.';
+  await input.fill(nextDraft);await respond!();await (await finished).finished();
+  await expect(input).toHaveValue(nextDraft);
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();await bug.click();
+  await expect(input).toHaveValue(nextDraft);
+  // A successful send still clears its own unchanged draft.
+  respond=undefined;await page.getByRole('button',{name:'Send report',exact:true}).click();
+  await expect.poll(()=>Boolean(respond)).toBe(true);await respond!();
+  await expect(page.getByText('Thanks! Your report was sent.')).toBeVisible();
+  await page.getByRole('button',{name:'Close',exact:true}).click();await bug.click();
+  await expect(input).toHaveValue('');
+});
+
+test('fast draft edits retain their input and survive closing above the account modal without sending',async({page})=>{
+  let sent=0;page.on('request',request=>{if(request.method()==='POST'&&new URL(request.url()).pathname==='/bug-reports')sent++;});
+  await page.goto('/portal');await selectDrawerItem(page,'account');
+  await page.getByRole('button',{name:label,exact:true}).click();
+  const input=page.getByRole('textbox',{name:'Bug or feature request'}),draft='Local smoke draft with quick edits and no lost characters.';
+  await expect(input).toBeVisible();await input.click();
+  await input.evaluate(node=>{(window as any).__draftInput=node;});
+  await input.pressSequentially(draft,{delay:0});await expect(input).toHaveValue(draft);await expect(input).toBeFocused();
+  // A surrounding app render must reconcile this same field, not replace it.
+  const viewport=page.viewportSize()!;await page.setViewportSize({...viewport,height:viewport.height-40});
+  expect(await input.evaluate(node=>(window as any).__draftInput===node)).toBe(true);await expect(input).toHaveValue(draft);
+  await page.getByRole('dialog',{name:'Report a bug or feature request',exact:true}).getByRole('button',{name:'Close dialog',exact:true}).click();await expect(input).toHaveCount(0);
+  await page.getByRole('button',{name:label,exact:true}).click();await expect(input).toHaveValue(draft);
+  await input.click();await input.press('ControlOrMeta+End');await input.pressSequentially(' Still here.',{delay:0});
+  await expect(input).toHaveValue(draft+' Still here.');await expect(input).toBeFocused();expect(sent).toBe(0);
+});
+
+test('captures before opening, sends real screenshot with recent diagnostics, and remains above modal and the board-only match',async({page,request})=>{
+  await page.goto('/portal');await selectDrawerItem(page,'account');
+  const bug=page.getByRole('button',{name:label,exact:true});await expect(bug).toBeVisible();
+  // A shared account modal must never cover or disable the always-visible icon.
+  await expect.poll(()=>bug.evaluate(node=>{const r=node.getBoundingClientRect();return node.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();
+  const owner=await request.post('/users',{data:{display_name:'Report owner'}});expect(owner.ok(),await owner.text()).toBeTruthy();const account=await owner.json();await page.addInitScript(account=>{if(window!==window.top)return;localStorage.setItem('game-platform.accounts.v1',JSON.stringify([account]));localStorage.setItem('game-platform.current-account.v1',account.id);},account);
+  // A hash-only navigation keeps the running app, so reload to adopt this fixture.
+  await page.goto('/portal#local');await page.reload();await checkDrawer(page,()=>expect(page.getByTestId('header-account')).toHaveAccessibleName('Account menu'));
+  await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(account.display_name));
+  await page.getByRole('button',{name:'Pass and play',exact:true}).click();
+  await expect(page.getByTestId('game-stage')).toBeVisible();await expect(page.getByTestId('drawer-items')).toHaveCount(0);await expect(bug).toBeVisible();
+  const menu=page.getByTestId('match-menu-button');await menu.click();await expect(page.getByText('Saved in the cloud',{exact:true})).toBeVisible();await menu.click();
+  await page.evaluate(()=>{const pane=document.createElement('div');pane.id='scroll-screenshot-proof';pane.style.cssText='position:fixed;left:60px;top:100px;width:100px;height:80px;overflow:auto;z-index:2147483646';pane.innerHTML='<div style="height:1000px;background:black"></div><div style="height:80px;background:rgb(255,0,255)"></div>';document.body.appendChild(pane);pane.scrollTop=1000;});
+  await page.evaluate(()=>console.error('Visible diagnostic marker password=do-not-copy'));
+  const capture=page.waitForRequest(request=>request.method()==='POST'&&new URL(request.url()).pathname==='/bug-reports');
+  await bug.click();await expect(page.getByRole('textbox',{name:'Bug or feature request'})).toBeVisible();
+  const image=page.getByRole('img',{name:'Screenshot captured before opening this report'});await expect(image).toBeVisible();
+  const uri=await image.getAttribute('src');expect(uri).toMatch(/^data:image\/jpeg;base64,/);expect(uri!.length).toBeLessThanOrEqual(500000);
+  const pixels=await image.evaluate(async node=>{const image=node as HTMLImageElement;await image.decode();const canvas=document.createElement('canvas');canvas.width=image.naturalWidth;canvas.height=image.naturalHeight;const c=canvas.getContext('2d')!;c.drawImage(image,0,0);const data=c.getImageData(0,0,canvas.width,canvas.height).data;const colors=new Set<string>();for(let i=0;i<data.length;i+=400)colors.add(`${data[i]},${data[i+1]},${data[i+2]}`);return {width:canvas.width,height:canvas.height,colors:colors.size,sample:Array.from(c.getImageData(90,130,1,1).data)};});
+  expect(pixels.width).toBeGreaterThan(300);expect(pixels.height).toBeGreaterThan(200);expect(pixels.colors).toBeGreaterThan(10);expect(pixels.sample[0]).toBeGreaterThan(235);expect(pixels.sample[1]).toBeLessThan(20);expect(pixels.sample[2]).toBeGreaterThan(235);
+  await page.evaluate(()=>document.getElementById('scroll-screenshot-proof')?.remove());
+  await page.getByRole('textbox',{name:'Bug or feature request'}).fill('The game board needs a clearer turn marker.');await page.getByRole('button',{name:'Send report',exact:true}).click();
+  const submitted=(await capture).postDataJSON();expect(submitted.screenshot).toBe(uri);expect(submitted.diagnostics.context.matchId).toBeTruthy();expect(submitted.diagnostics.pages.some((row:any)=>row.page.matchMenuOpen)).toBe(true);expect(submitted.diagnostics.apiCalls.length).toBeGreaterThan(0);
+  const reportLayout=submitted.diagnostics.events.find((row:any)=>row.name==='bug_form_laid_out');
+  expect(reportLayout.metadata.capture_ms).toBeGreaterThanOrEqual(0);
+  expect(reportLayout.metadata.total_ms).toBeGreaterThanOrEqual(reportLayout.metadata.capture_ms);
+  expect(submitted.diagnostics.apiCalls.some((row:any)=>row.fetchMs>=0 && row.readMs>=0 && /^app;dur=/.test(row.serverTiming))).toBe(true);
+  expect(submitted.diagnostics.context.webAssets.some((asset:string)=>asset.startsWith('/static/app/_expo/static/js/web/index-'))).toBe(true);
+  expect(JSON.stringify(submitted.diagnostics)).toContain('Visible diagnostic marker');expect(JSON.stringify(submitted.diagnostics)).not.toContain('do-not-copy');
+  await expect(page.getByText('Thanks! Your report was sent.')).toBeVisible();
+  const listed=await request.get('/admin/bug-reports?status=open',{headers:E2E_ADMIN_HEADERS});expect(listed.ok()).toBe(true);const rows=await listed.json();const reports=rows.items||rows.reports||rows.bug_reports;expect(reports.some((row:any)=>row.text===submitted.text)).toBe(true);
+});
+
+test('bug icon works above a browser modal and fullscreen without Array.at',async({page,isMobile})=>{
+  await page.addInitScript(()=>{Reflect.deleteProperty(Array.prototype,'at');});
+  await page.goto('/portal');
+  await expect(page.getByTestId('match-menu-button')).toBeVisible();
+  const bug=page.getByRole('button',{name:label,exact:true});await expect(bug).toBeVisible();
+  await page.evaluate(()=>{const dialog=document.createElement('dialog');dialog.id='blocking-dialog';dialog.style.cssText='position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;background:black;';dialog.textContent='Blocking native browser dialog';document.body.appendChild(dialog);dialog.showModal();});
+  await expect.poll(()=>bug.evaluate(node=>{const r=node.getBoundingClientRect();return node.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);
+  await bug.click();await page.getByRole('textbox',{name:'Bug or feature request'}).fill('Report while native browser dialog is still open.');
+  await expect(bug).toHaveCount(0);
+  await expect(page.getByRole('textbox',{name:'Bug or feature request'})).toHaveValue('Report while native browser dialog is still open.');
+  await page.evaluate(()=>{(document.getElementById('blocking-dialog') as HTMLDialogElement).close();});
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await expect(bug).toBeVisible();
+  if(!isMobile){
+    await page.evaluate(async()=>{const full=document.createElement('div');full.id='full-screen';full.style.cssText='position:fixed;inset:0;background:black';document.body.appendChild(full);await full.requestFullscreen();});
+    await expect(bug).toBeVisible();await expect.poll(()=>bug.evaluate(node=>{const r=node.getBoundingClientRect();return node.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2));})).toBe(true);
+    await bug.click();await page.getByRole('textbox',{name:'Bug or feature request'}).fill('Report while the browser is still in fullscreen.');
+    await page.getByRole('button',{name:'Send report',exact:true}).click();await expect(page.getByText('Thanks! Your report was sent.')).toBeVisible();
+    await page.evaluate(()=>document.exitFullscreen());
+  }
+});
+
+test('capture failure still allows a report, and reconnect retries a lost upload with the same evidence',async({page,context})=>{
+  await page.goto('/portal');await page.evaluate(()=>{HTMLCanvasElement.prototype.toDataURL=()=>{throw new Error('Screenshot test failure');};});
+  await page.getByRole('button',{name:label,exact:true}).click();await expect(page.getByText(/Screenshot unavailable:/)).toBeVisible();
+  const text='Keep this report when the connection fails.';
+  const attempts:{id:string;body:any}[]=[];
+  await page.route('**/bug-reports',route=>{
+    const body=route.request().postDataJSON();
+    if(body.text!==text)return route.continue();
+    attempts.push({id:route.request().headers()['idempotency-key'],body});
+    return attempts.length===1?route.abort('internetdisconnected'):route.fulfill({status:201,json:{id:'retried-report',status:'open'}});
+  });
+  await page.getByRole('textbox',{name:'Bug or feature request'}).fill(text);
+  await page.getByRole('button',{name:'Send report',exact:true}).click();
+  await expect(page.getByText('Report saved on this device. It will send when you reconnect.')).toBeVisible();
+  expect(attempts).toHaveLength(1);
+  await context.setOffline(true);
+  await expect(page.getByText(/^Offline ·/)).toBeVisible();
+  await context.setOffline(false);
+  await expect.poll(()=>attempts.length).toBe(2);
+  expect(attempts[0].id).toBeTruthy();
+  expect(attempts[1]).toEqual(attempts[0]);
+});

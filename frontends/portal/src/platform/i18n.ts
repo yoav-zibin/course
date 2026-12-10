@@ -1,0 +1,131 @@
+import * as storage from './storage';
+import {isQuotaError,touchTranslationCache,translationEvictions} from './recoverable-cache';
+import {reportCacheFailure} from './cache-diagnostics';
+let locale = 'en';
+let messages: Record<string, string> = {};
+let bundle: any = null;
+let direction: 'ltr' | 'rtl' = 'ltr';
+let baseUrl = '';
+let offlineOnly = false;
+let localeRequest = 0;
+let locales: any[] = [{ code: 'en', name: 'English', direction: 'ltr' }, { code: 'es', name: 'Español', direction: 'ltr' }, { code: 'fr', name: 'Français', direction: 'ltr' }, { code: 'de', name: 'Deutsch', direction: 'ltr' }, { code: 'pt', name: 'Português', direction: 'ltr' }, { code: 'zh', name: '中文', direction: 'ltr' }, { code: 'hi', name: 'हिन्दी', direction: 'ltr' }, { code: 'ar', name: 'العربية', direction: 'rtl' }];
+const listeners = new Set<() => void>();
+// Renderer terminology can survive in older game packages and cached catalogs.
+// Clean only displayed copy; source packages, identifiers and move values stay intact.
+export function playerText(source: string): string {
+  if (!/declarative/i.test(source)) return source;
+  return source.replace(/[\[(]\s*declarative\s*[\])]/gi, '')
+    .replace(/declarative/gi, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .replace(/[ \t]+([.,;:!?])/g, '$1')
+    .replace(/^[ \t]*[-–—:|]+[ \t]*|[ \t]*[-–—:|]+[ \t]*$/g, '')
+    .trim();
+}
+// Explicitly authored interface copy only. Game text and account names enter
+// through parameters and are never used as translation keys.
+export function copyText(source: string, params: Record<string, any> = {}): string {
+  const value = locale === 'en' ? source : (require('./ui-copy.json') as Record<string,Record<string,string>>)[source]?.[locale] ?? source;
+  return playerText(value.replace(/\{(\w+)\}/g, (match, name) => Object.hasOwn(params, name) ? String(params[name]) : match));
+}
+export function playerCountLabel(count: number | string): string {
+  return count === 1 ? copyText('1 player') : copyText('{count} players', {count});
+}
+
+export function moveCountLabel(count: number): string {
+  return count === 1 ? copyText('1 move') : copyText('{count} moves', {count});
+}
+
+export function t(key: string, params: Record<string, any> = {}, fallback = key): string {
+  return playerText((messages[key] ?? copyText(fallback)).replace(/\{(\w+)\}/g, (match, name) => Object.hasOwn(params, name) ? String(params[name]) : match));
+}
+export function plural(key: string, count: number, params: Record<string, any> = {}, fallbacks: Record<string, string> = {}): string {
+  const form = new Intl.PluralRules(locale).select(count); return t(`${key}_${form}`, { count, ...params }, fallbacks[form] ?? fallbacks.many ?? key);
+}
+export const getLocale = () => locale;
+export const getDirection = () => direction;
+export const getLocales = () => locales;
+export const subscribeI18n = (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; };
+export function gameTexts(game: any): any {
+  const translated = bundle?.games?.[game?.id]; if (translated?.version === game?.version) return translated;
+  // A pinned older package includes translations for its own immutable version;
+  // the latest catalog bundle must never substitute another version's strings.
+  const pinned = game?.translations?.[locale]; return pinned && typeof pinned === 'object' ? { ...pinned, strings: pinned.client_strings ?? pinned.strings ?? {} } : null;
+}
+export function localizeGame<T extends { id: string; version: number; name: string; description: string; [key: string]: any }>(game: T): T {
+  const previous=game._sourceText||{},original=(key:string,fallback:any)=>Object.hasOwn(previous,key)?previous[key]:fallback;
+  const source={name:original('name',game.name),description:original('description',game.description),
+    game_logic_rules:original('game_logic_rules',game.game_logic_rules??game.rules),
+    game_ui_rules:original('game_ui_rules',game.game_ui_rules??game.ui_instructions),
+    tutorial_text:original('tutorial_text',game.tutorial_text??game.tutorial?.text)};
+  const texts=gameTexts(game),authored=locale==='en'?null:game.translations?.[locale];
+  const translated=(value:unknown)=>typeof value==='string'&&value.trim()?value:undefined;
+  const display=(value:any)=>typeof value==='string'?playerText(value):value;
+  return {...game,_sourceText:source,name:display(translated(texts?.name)||translated(texts?.display_name)||source.name),description:display(translated(texts?.description)||translated(texts?.short_description)||source.description),
+    game_logic_rules:display(translated(authored?.game_logic_rules)||source.game_logic_rules),
+    game_ui_rules:display(translated(authored?.game_ui_rules)||source.game_ui_rules),
+    tutorial_text:display(translateTutorial(source.tutorial_text,authored?.tutorial_strings))};
+}
+function translateTutorial(source:unknown,table:unknown):unknown {
+  if(typeof source!=='string'||!table||typeof table!=='object')return source;
+  const entries=Object.entries(table).filter(([key,value])=>key&&typeof value==='string'&&value&&source.includes(key));
+  if(!entries.length)return source;
+  const values=Object.fromEntries(entries),pattern=entries.map(([key])=>key).sort((a,b)=>b.length-a.length).map(key=>key.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|');
+  // One literal pass: translated output must never become another source key.
+  return source.replace(new RegExp(pattern,'g'),key=>values[key] as string);
+}
+async function cacheGet(key: string) { try { const text = await storage.getItem(key); if (!text) return null; const value = JSON.parse(text); await touchTranslationCache(storage,key); return value; } catch(error) { reportCacheFailure('translation-read',error);return null; } }
+async function cacheSet(key: string, value: any) {
+  let candidates:Awaited<ReturnType<typeof translationEvictions>>|null=null;
+  for(;;){
+    try {await storage.setItem(key,JSON.stringify(value));await touchTranslationCache(storage,key);return;}
+    catch(error){
+      if(!isQuotaError(error)){reportCacheFailure('translation-write',error);return;}
+      candidates??=(await translationEvictions(storage)).filter(entry=>entry.key!==key).sort((a,b)=>a.at-b.at||a.key.localeCompare(b.key));
+      const oldest=candidates.shift();
+      if(!oldest){reportCacheFailure('translation-write',error);return;}
+      try{await storage.removeItem(oldest.key);}catch(cleanupError){reportCacheFailure('eviction',cleanupError);}
+    }
+  }
+}
+function adopt(value: any) { bundle = value; messages = value.catalog?.messages ?? value.messages ?? {}; direction = value.direction ?? value.catalog?.direction ?? 'ltr'; listeners.forEach(fn => fn()); }
+const LOCALE_CHOICE_KEY = 'game-platform.locale.v1';
+function savedLocale(raw: string | null): string | undefined {
+  if (!raw) return undefined;
+  let value: unknown = raw;
+  try { value = JSON.parse(raw); } catch { /* Older Portal versions stored a bare locale. */ }
+  // The cached locale list can be incomplete at startup.
+  return typeof value === 'string' && /^[a-z]{2,3}(?:[-_][a-z0-9]{2,8})*$/i.test(value) ? value : undefined;
+}
+export async function configureI18n(base: string, preferred?: string, localOnly = false, onCached?:()=>void): Promise<void> {
+  baseUrl = base; offlineOnly = localOnly;
+  const [savedLocales,stored] = await Promise.all([cacheGet('game-platform.i18n-locales.v1'),storage.getItem(LOCALE_CHOICE_KEY).catch(()=>null)]);
+  locales = (Array.isArray(savedLocales) ? savedLocales : savedLocales?.locales) ?? locales;
+  const value = preferred || savedLocale(stored) || 'en';
+  async function updateLocales() {
+    if(localOnly)return;
+    try {
+      const response=await fetch(`${base}/i18n/locales`);
+      if(!response.ok)return;
+      const data=await response.json();
+      if(baseUrl!==base||offlineOnly||!Array.isArray(data.locales))return;
+      locales=data.locales;
+      if(!bundle){direction=locales.find(item=>item.code===locale)?.direction??'ltr';listeners.forEach(fn=>fn());}
+      await cacheSet('game-platform.i18n-locales.v1',data);
+    } catch { /* retain the local list */ }
+  }
+  await Promise.all([setLocale(value,onCached,stored!==JSON.stringify(value)),updateLocales()]);
+}
+export async function setLocale(value: string, onCached?:()=>void, persist=true): Promise<boolean> {
+  const request = ++localeRequest, base = baseUrl, localOnly = offlineOnly;
+  const current = () => request === localeRequest;
+  locale = value; direction = locales.find(item => item.code === value)?.direction ?? 'ltr';
+  if(persist)await storage.setItem(LOCALE_CHOICE_KEY, JSON.stringify(value)).catch(error => reportCacheFailure('locale',error));
+  if (!current()) return false;
+  const key = `game-platform.i18n-bundle.v1:${value}`;
+  const saved = await cacheGet(key); if (!current()) return false;
+  if (saved?.data) adopt(saved.data); else { messages = {}; bundle = null; listeners.forEach(fn => fn()); }
+  onCached?.();
+  if (!localOnly) try { const response = await fetch(`${base}/i18n/bundle/${encodeURIComponent(value)}`); if (response.ok && current()) { const data = await response.json(); if (!current()) return false; adopt(data); await cacheSet(key, { data }); } } catch { /* cached catalogs and supplied English fallbacks remain usable */ }
+  return current();
+}
+export const I18n = { t, plural, code: getLocale, direction: getDirection, locales: getLocales, gameTexts, setLocale };

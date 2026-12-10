@@ -1,0 +1,783 @@
+"""Bounded game creation and authenticated, field-specific partial updates."""
+import asyncio
+import copy
+import json
+import secrets
+import subprocess
+import sys
+import unicodedata
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends, HTTPException, Request
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, ValidationError, create_model, field_validator, model_validator
+from starlette.concurrency import run_in_threadpool
+
+from game_platform.game_artifacts import text, validate_artifact, validate_test_rosters
+from game_platform.game_catalog import NEW_GAMES_CATEGORY, game_categories
+from game_platform.i18n import LOCALE_CODES as LANGUAGES
+from game_platform.game_logic import GameLogicError
+from game_platform.public_game_state import verify_public_view
+from game_platform.models import GameRules, package_secret_hash, with_package_secret_hash
+from game_platform.schemas import GameOut, Name, PlayerCounts
+from game_platform.service import InvalidRequestError
+
+MAX_BODY_BYTES = 900_000
+MAX_CODE_BYTES = 200_000
+MAX_IMAGE_BYTES = 120_000
+MAX_PACKAGE_BYTES = 400_000
+UPLOAD_TIMEOUT_SECONDS = 15
+
+
+def validate_alternative_names(names: list[str] | None) -> list[str] | None:
+    # The partial-update model reports nulls in its shared field validation.
+    if names is None:
+        return None
+    names = [unicodedata.normalize('NFC', name) for name in names]
+    if any(not any(char.isalnum() for char in name) for name in names):
+        raise ValueError('each alternative name needs a letter or number')
+    if len({name.casefold() for name in names}) != len(names):
+        raise ValueError('alternative names must be distinct')
+    return names
+
+
+AlternativeNames = Annotated[
+    list[Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=80)]],
+    AfterValidator(validate_alternative_names),
+]
+
+
+class GameTranslation(BaseModel):
+    """One language's translation of a game's player-facing texts, in the shape the
+    Builder's final approval produces, so the published game serves them directly."""
+    model_config = ConfigDict(extra='forbid', strict=True)
+    display_name: Name
+    short_description: str = Field(min_length=1, max_length=2000)
+    game_logic_rules: str = Field(min_length=1, max_length=20000)
+    game_ui_rules: str = Field(min_length=1, max_length=20000)
+    tutorial_strings: dict[str, str]
+    client_strings: dict[str, str]
+
+
+class WalkthroughStep(BaseModel):
+    """One step of a game's optional guided walkthrough: the blurb shown while
+    the step is on screen, and the move the walkthrough plays to reach it.
+    [text] is the blurb's source-language string; like every tutorial string it
+    is its own key in the translations' tutorial_strings table. A null [move]
+    only narrates: the board stays as the previous step left it."""
+    model_config = ConfigDict(extra='forbid', strict=True)
+    text: str = Field(min_length=1, max_length=2000)
+    move: dict | None = None
+
+
+class Walkthrough(BaseModel):
+    """An optional guided walkthrough: a short scripted lesson the portal plays
+    on the game's real board, one step at a time, starting from the game's real
+    initial state. Steps are replayed against the game's server code during
+    validation (see game_walkthrough), so every scripted move must be legal in
+    sequence. Games without one behave exactly as before."""
+    model_config = ConfigDict(extra='forbid', strict=True)
+    steps: list[WalkthroughStep] = Field(min_length=1, max_length=50)
+
+
+GameCategoryId = Literal[tuple(row.id for row in game_categories() if row.id != NEW_GAMES_CATEGORY)]
+
+
+class GameImport(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True)
+    name: Name
+    alternative_names: AlternativeNames = Field(
+        max_length=16, description='Other established names or spellings. Supply [] if there are none.')
+    hidden_alternative_names: AlternativeNames = Field(
+        default_factory=list, max_length=16,
+        description='Search aliases that are never displayed by the Portal.')
+    category: GameCategoryId | None = Field(
+        default=None, exclude_if=lambda value: value is None,
+        description="Portal category ID from GET /v2/games/carousels. New Games is automatic.")
+    description: str = Field(min_length=1, max_length=2000)
+    allowed_player_counts: PlayerCounts
+    allows_leave_mid_match: bool = False
+    allows_join_mid_match: bool = False
+    all_state_public: bool = Field(default=False, description=(
+        'Whether players may see the entire rules state.'))
+    pass_and_play_handoff: bool | None = Field(
+        default=None, exclude_if=lambda value: value is None,
+        description='Show the device handoff in pass-and-play. Set only for hidden-state games. '
+                    'Omit to show the handoff by default for hidden-state games.')
+    client_code: str | None = Field(default=None, min_length=1, max_length=MAX_CODE_BYTES)
+    # Every new game uses a portable renderer. Compatibility HTML, while older
+    # clients still need it, is generated by the platform from this package.
+    declarative_ui: dict = Field(
+        description='Portable BuildPlay UI v1 package; schema at /games/declarative/schema. Omit client_code for this format.')
+    server_code: str = Field(min_length=1, max_length=MAX_CODE_BYTES)
+    language: str = Field(default='en', min_length=2, max_length=16)
+    rules: str = Field(min_length=1, max_length=20000)
+    ui_instructions: str = Field(min_length=1, max_length=20000)
+    tutorial: dict
+    # Optional guided walkthrough (see Walkthrough). Stored in the import
+    # package and served with the game detail; the portal offers it next to
+    # How to play. Omit it and the game has no walkthrough.
+    walkthrough: Walkthrough | None = None
+    images: list[dict] = Field(min_length=4, max_length=6)
+    unit_tests: dict
+    # The game's texts translated into every language but the one it is written in:
+    # name, description, rules, UI instructions, tutorial strings and the client
+    # string table. The source language's entry is synthesized server-side, so the
+    # published game is translated in all 8 languages from this one POST.
+    translations: dict[str, GameTranslation]
+    # A string the agent picks when creating the game (a long random secret).
+    # Creation requires a random secret of at least 16 characters. Shorter
+    # credentials are allowed in a test payload for master-password updates;
+    # the HTTP endpoints authenticate them before recording or applying it.
+    # Updates use PATCH and the game ID, and only the hash is ever stored.
+    game_addition_request_id_and_secret: str = Field(min_length=1, max_length=200, repr=False)
+    # Optional targeting hint for a test-page payload; PATCH's path identifies
+    # the target. POST rejects it because POST only creates games.
+    game_id: str | None = Field(default=None, min_length=1, max_length=100)
+
+    @model_validator(mode='after')
+    def _translations_cover_every_other_language(self):
+        if self.language not in LANGUAGES:
+            raise ValueError(f'Unsupported language: {self.language!r}')
+        required = set(LANGUAGES) - {self.language}
+        provided = set(self.translations)
+        if provided != required:
+            missing = sorted(required - provided)
+            extra = sorted(provided - required)
+            detail = []
+            if missing:
+                detail.append('missing translations for ' + ', '.join(missing))
+            if extra:
+                detail.append('unexpected translations for ' + ', '.join(extra))
+            raise ValueError('translations must cover every language but the source language: ' + '; '.join(detail))
+        return self
+
+    @field_validator('pass_and_play_handoff')
+    @classmethod
+    def _handoff_is_boolean(cls, value):
+        if value is None:
+            raise ValueError('pass_and_play_handoff cannot be null; omit it to use the default')
+        return value
+
+    @model_validator(mode='after')
+    def _check_pass_and_play_handoff(self):
+        if self.pass_and_play_handoff is not None and self.all_state_public:
+            raise ValueError('pass_and_play_handoff is only for games with hidden state')
+        return self
+
+    @model_validator(mode='after')
+    def _normalize_presentation(self):
+        if self.declarative_ui is None:
+            raise ValueError('declarative_ui is required; HTML games are read-only')
+        from game_platform.declarative_ui import (
+            validate_spec, client_document, accepted_platform_host,
+        )
+        validate_spec(self.declarative_ui)
+        generated = client_document(self.declarative_ui)
+        if self.client_code is not None and not accepted_platform_host(self.declarative_ui, self.client_code):
+            raise ValueError('declarative games must omit client_code; the platform generates it')
+        if self.client_code is None:
+            self.client_code = generated
+        return self
+
+    def game_schemas(self):
+        return {key: self.unit_tests[key + "_schema"] for key in ("state", "move", "view")}
+
+    def game_rules(self):
+        return GameRules(allowed_player_counts=tuple(self.allowed_player_counts),
+                         allows_leave_mid_match=self.allows_leave_mid_match,
+                         allows_join_mid_match=self.allows_join_mid_match)
+
+
+class _PartialGame(BaseModel):
+    model_config = ConfigDict(extra='forbid', strict=True, json_schema_extra={
+        'examples': [{'game_addition_request_id_and_secret': 'game-secret-or-master-password',
+                      'name': 'Updated game'}]})
+
+    @model_validator(mode='after')
+    def _reject_nulls(self):
+        for field in sorted(self.model_fields_set):
+            if getattr(self, field) is None:
+                raise ValueError(f'{field} cannot be null; omit it to keep its value')
+        return self
+
+
+# Share the import field constraints without inheriting validators that require
+# a complete new package. A master password need not satisfy creation's minimum
+# random-secret length. The game ID comes from the PATCH path.
+_update_fields = {}
+for _name, _field in GameImport.model_fields.items():
+    _info = copy.deepcopy(_field)
+    _info.default_factory = None
+    _info.default = None
+    _update_fields[_name] = (_field.annotation | None, _info)
+_update_fields['game_addition_request_id_and_secret'] = (
+    str, Field(min_length=1, max_length=200, repr=False))
+_update_fields['cover'] = (dict | None, Field(
+    default=None, description='Replace just the first image. Omit images when using cover.'))
+GameUpdate = create_model('GameUpdate', __base__=_PartialGame, **_update_fields)
+
+LOGIC_FIELDS = frozenset({'server_code', 'unit_tests', 'allowed_player_counts',
+                          'allows_leave_mid_match', 'allows_join_mid_match'})
+PRESENTATION_FIELDS = frozenset({'declarative_ui', 'client_code'})
+BROWSER_AUDIT_FIELDS = LOGIC_FIELDS | PRESENTATION_FIELDS
+METADATA_FIELDS = frozenset({'alternative_names', 'hidden_alternative_names', 'category', 'pass_and_play_handoff'})
+
+
+def merge_update(game, patch):
+    """Merge validated supplied fields with a detached copy of the stored version.
+
+    Retained artifacts were validated when published; do not run complete-import
+    validators on them for an unrelated metadata edit (including older packages).
+    """
+    package = copy.deepcopy(game.import_package or {})
+    translations = package.get('translations', {})
+    language = package.get('language')
+    if language is None:
+        language = next((locale for locale, item in translations.items()
+                         if item.get('display_name') == game.name
+                         and item.get('short_description') == game.description
+                         and item.get('game_logic_rules') == package.get('rules_text')), 'en')
+    values = dict(
+        name=game.name, description=game.description,
+        alternative_names=list(game.alternative_names),
+        hidden_alternative_names=list(game.hidden_alternative_names),
+        category=game.category,
+        allowed_player_counts=list(game.rules.allowed_player_counts),
+        allows_leave_mid_match=game.rules.allows_leave_mid_match,
+        allows_join_mid_match=game.rules.allows_join_mid_match,
+        all_state_public=game.all_state_public,
+        pass_and_play_handoff=game.pass_and_play_handoff,
+        client_code=game.code, server_code=game.server_code,
+        declarative_ui=package.get('declarative_ui'), language=language,
+        rules=package.get('rules_text', ''), ui_instructions=package.get('ui_text', ''),
+        tutorial=package.get('tutorial', {}), images=package.get('images', []),
+        walkthrough=(Walkthrough.model_validate(package['walkthrough'])
+                     if package.get('walkthrough') is not None else None),
+        unit_tests=package.get('unit_tests', {}),
+        translations={locale: GameTranslation.model_construct(**item)
+                      for locale, item in translations.items() if locale != language},
+        game_id=game.id,
+        game_addition_request_id_and_secret=patch.game_addition_request_id_and_secret,
+    )
+    supplied = patch.model_dump(exclude_unset=True)
+    if 'cover' in supplied:
+        if 'images' in supplied:
+            raise InvalidRequestError('Supply either cover or images')
+        if not values['images']:
+            raise InvalidRequestError('Supply images to add a cover and supporting images')
+        supplied['images'] = [supplied.pop('cover'), *values['images'][1:]]
+    current = dict(values)
+    current['translations'] = {locale: item.model_dump()
+                               for locale, item in values['translations'].items()}
+    if values['walkthrough'] is not None:
+        current['walkthrough'] = values['walkthrough'].model_dump()
+    changed = {name for name, value in supplied.items()
+               if name not in {'game_id', 'game_addition_request_id_and_secret'}
+               and value != current[name]}
+    values.update(supplied)
+    if values['all_state_public'] and 'pass_and_play_handoff' not in supplied:
+        values['pass_and_play_handoff'] = None
+    if 'translations' in supplied:
+        values['translations'] = patch.translations
+    if 'walkthrough' in supplied:
+        values['walkthrough'] = patch.walkthrough
+    body = GameImport.model_construct(**values)
+    body._check_pass_and_play_handoff()
+    if 'translations' not in changed:
+        # A changed source text invalidates its old translation. Fall back to
+        # that new source until the author supplies replacement translations.
+        for source, translated in (
+            ('name', 'display_name'), ('description', 'short_description'),
+            ('rules', 'game_logic_rules'), ('ui_instructions', 'game_ui_rules'),
+        ):
+            if source in changed:
+                for item in body.translations.values():
+                    setattr(item, translated, getattr(body, source))
+    if changed & PRESENTATION_FIELDS:
+        # Regenerate the compatibility host whenever its portable spec changes.
+        # A supplied host must correspond to the resulting spec.
+        if 'declarative_ui' in changed and 'client_code' not in patch.model_fields_set:
+            body.client_code = None
+        body._normalize_presentation()
+    if body.all_state_public and changed & {'all_state_public', 'server_code'} and 'unit_tests' not in changed:
+        schemas = game.game_schemas or {}
+        if schemas.get('view') != schemas.get('state'):
+            raise InvalidRequestError('Public rules state uses the same schema for state and view')
+    if body.language not in LANGUAGES:
+        raise InvalidRequestError(f'Unsupported language: {body.language!r}')
+    return body, changed
+
+
+def _validate_translations(body, table, tutorial_vocab):
+    """The caller-supplied translations must cover the game's own strings exactly and
+    keep every placeholder, so the published game is translated in every language
+    from the first request. Returns the package's translations dict, including the
+    source language synthesized from the game's own texts."""
+    from game_platform import translation as translation_module
+    from game_platform.game_tutorial import validate_translations
+    translations = {}
+    for locale, translation in body.translations.items():
+        try:
+            validate_translations(table, translation.client_strings)
+            validate_translations({s: s for s in tutorial_vocab}, translation.tutorial_strings)
+        except ValueError as exc:
+            raise InvalidRequestError(f'Translation for {locale} is incomplete: {exc}') from exc
+        for field, source in (('display_name', body.name), ('short_description', body.description),
+                              ('game_logic_rules', body.rules), ('game_ui_rules', body.ui_instructions)):
+            value = getattr(translation, field)
+            if translation_module.placeholders_of(value) != translation_module.placeholders_of(source):
+                raise InvalidRequestError(f'Translation for {locale} changed placeholders in {field}')
+        translations[locale] = translation.model_dump()
+    translations[body.language] = {
+        'display_name': body.name,
+        'short_description': body.description,
+        'game_logic_rules': body.rules,
+        'game_ui_rules': body.ui_instructions,
+        'tutorial_strings': {s: s for s in tutorial_vocab},
+        'client_strings': dict(table),
+    }
+    return translations
+
+
+def prepare(body, *, changed_fields=None):
+    """Validate without writes. Run in a killable process, including user schemas."""
+    creating = changed_fields is None
+    changed = set(GameImport.model_fields) if creating else set(changed_fields)
+    check_visibility = creating or bool(changed & (LOGIC_FIELDS | PRESENTATION_FIELDS | {'all_state_public'}))
+    public_rules_state = check_visibility and body.all_state_public
+    if public_rules_state:
+        if body.unit_tests.get('view_schema') != body.unit_tests.get('state_schema'):
+            raise InvalidRequestError('Public rules state uses the same schema for state and view')
+        try:
+            verify_public_view(body.server_code)
+        except GameLogicError as exc:
+            raise InvalidRequestError(str(exc)) from exc
+
+    for code in (body.client_code, body.server_code):
+        if len(code.encode('utf-8')) > MAX_CODE_BYTES:
+            raise InvalidRequestError('Each code field must be at most 200000 UTF-8 bytes')
+    values = {
+        'understanding': {'text': body.rules, 'questions': []},
+        'identity': {'display_name': body.name, 'short_description': body.description},
+        'logic': {'text': body.rules, 'allowed_player_counts': body.allowed_player_counts,
+                  'allows_leave_mid_match': body.allows_leave_mid_match,
+                  'allows_join_mid_match': body.allows_join_mid_match},
+        'ui': {'text': body.ui_instructions}, 'tutorial': body.tutorial,
+        'images': {'images': body.images}, 'tests': body.unit_tests,
+    }
+    artifact_fields = {
+        'understanding': {'rules'}, 'identity': {'name', 'description'},
+        'logic': {'rules', 'allowed_player_counts', 'allows_leave_mid_match', 'allows_join_mid_match'},
+        'ui': {'ui_instructions'}, 'tutorial': {'tutorial'}, 'images': {'images'},
+        'tests': {'unit_tests'},
+    }
+    for step, value in values.items():
+        if not changed & artifact_fields[step]:
+            continue
+        try:
+            if step == 'identity' and not creating:
+                # Older published games may have an empty description. A name
+                # edit validates the name without revalidating retained text.
+                for field in ('name', 'description'):
+                    if field in changed:
+                        text(getattr(body, field), field)
+            else:
+                validate_artifact(step, value)
+        except Exception as exc:
+            # The shared validator can embed user schema values in its message.
+            # Identify the failing artifact without reflecting that content.
+            raise InvalidRequestError(f'Invalid {step} artifact; see the game artifact contract') from exc
+    # The translations are trusted as supplied (they are checked structurally here,
+    # not machine-translated), and they count toward the package size limit below.
+    from game_platform.game_tutorial import vocabulary
+    from game_platform.game_text import StringsError, extract_strings
+    translation_fields = {'translations', 'declarative_ui', 'client_code', 'tutorial', 'language', 'walkthrough'}
+    if creating or changed & translation_fields:
+        body._translations_cover_every_other_language()
+        try:
+            table = extract_strings(body.client_code)
+        except StringsError as exc:
+            raise InvalidRequestError(str(exc)) from exc
+        if table is None:
+            raise InvalidRequestError('Game is missing its translation string table')
+        # Walkthrough blurbs localize through the same tutorial_strings table
+        # as the tutorial page, so they join the tutorial vocabulary: every
+        # supplied translation must cover them exactly, and the synthesized
+        # source-language entry maps each blurb to itself.
+        tutorial_vocab = vocabulary(body.tutorial['html'])
+        if body.walkthrough is not None:
+            for step in body.walkthrough.steps:
+                if step.text not in tutorial_vocab:
+                    tutorial_vocab.append(step.text)
+        translations = _validate_translations(body, table, tutorial_vocab)
+    else:
+        translations = {locale: item.model_dump() for locale, item in body.translations.items()}
+        # Retain supplied translations without making unrelated edits depend on
+        # the tutorial or client runtime. The source texts follow the new values.
+        if translations:
+            from game_platform import translation as translation_module
+            for source_field, target_field in (
+                ('name', 'display_name'), ('description', 'short_description'),
+                ('rules', 'game_logic_rules'), ('ui_instructions', 'game_ui_rules'),
+            ):
+                if source_field in changed:
+                    for item in translations.values():
+                        if translation_module.placeholders_of(item[target_field]) != translation_module.placeholders_of(getattr(body, source_field)):
+                            raise InvalidRequestError(f'Translations must keep placeholders in {source_field}')
+            source_vocab = vocabulary(body.tutorial.get('html', ''))
+            if body.walkthrough is not None:
+                for step in body.walkthrough.steps:
+                    if step.text not in source_vocab:
+                        source_vocab.append(step.text)
+            translations[body.language] = {
+                'display_name': body.name, 'short_description': body.description,
+                'game_logic_rules': body.rules, 'game_ui_rules': body.ui_instructions,
+                'tutorial_strings': {s: s for s in source_vocab},
+                'client_strings': extract_strings(body.client_code) or {},
+            }
+    # The import package is the game's durable metadata: translations, the
+    # resubmission secret, rules/UI text, tutorial, images and unit tests.
+    # (The service stores only the secret's hash — see import_agent_game.)
+    # There is no workflow around it anymore (no job, approvals or history).
+    package = {
+        'language': body.language,
+        'translations': translations,
+        'game_addition_request_id_and_secret': body.game_addition_request_id_and_secret,
+        'rules_text': body.rules,
+        'ui_text': body.ui_instructions,
+        'tutorial': body.tutorial,
+        'images': body.images,
+        'unit_tests': body.unit_tests,
+    }
+    if body.walkthrough is not None:
+        package['walkthrough'] = body.walkthrough.model_dump()
+    if public_rules_state:
+        package['public_rules_state'] = True
+    if body.declarative_ui is not None:
+        from game_platform.declarative_ui import verify_example_presentations
+        if creating or changed & (PRESENTATION_FIELDS | {'unit_tests'}):
+            try:
+                verify_example_presentations(body.declarative_ui, body.unit_tests['cases'])
+            except ValueError as exc:
+                raise InvalidRequestError(str(exc)) from exc
+        package['declarative_ui'] = body.declarative_ui
+    for image in [*body.images, *(i for case in body.unit_tests.get('cases', []) for i in case.get('images', []))]:
+        if len(image['svg'].encode('utf-8')) > MAX_IMAGE_BYTES:
+            raise InvalidRequestError('Each SVG must be at most 120000 UTF-8 bytes')
+    if len(json.dumps(package).encode()) > MAX_PACKAGE_BYTES:
+        raise InvalidRequestError('Combined metadata and images exceed 400000 bytes')
+    stored_content = {'import_package': package,
+                      'game_schemas': body.game_schemas() if body.unit_tests else None,
+                      'code': body.client_code, 'server_code': body.server_code,
+                      'name': body.name, 'description': body.description}
+    if len(json.dumps(stored_content).encode()) > MAX_BODY_BYTES:
+        raise InvalidRequestError('Stored game package exceeds 900000 bytes; reduce code or schemas')
+    from game_platform.game_checks import run_checks
+    # Every test case's roster must be a seat count the rules allow; a
+    # human plus a computer is two seats, so a one-seat roster can never
+    # take turns correctly.
+    if creating or changed & LOGIC_FIELDS:
+        validate_test_rosters(body.allowed_player_counts, body.unit_tests)
+    selected = set()
+    if creating or changed & LOGIC_FIELDS:
+        selected.update({'approved_examples', 'settlement_probes', 'move_agreement', 'random_walks'})
+    if creating or changed & (PRESENTATION_FIELDS | {'server_code'}):
+        selected.add('localization')
+    from game_platform.game_checks import CHECKS
+    checks = run_checks(body.client_code, body.server_code,
+                       {**values, 'public_rules_state': public_rules_state}, body.game_rules(),
+                       skip={name for name, _ in CHECKS} - selected) if selected else {}
+    failed = [name for name, result in checks.items() if not result['passed']]
+    if failed:
+        # Say exactly what failed and how to reproduce it, not just which
+        # check: the game is not inserted, and the author needs the seed,
+        # the ctx, the arguments, the result and the cost to fix it.
+        detail_lines = []
+        for name in failed:
+            detail_lines.append(f"[{name}]")
+            detail_lines.append(str(checks[name]['details']))
+        raise InvalidRequestError(
+            'Game verification failed:\n' + '\n'.join(detail_lines)
+        )
+    if body.walkthrough is not None:
+        # A walkthrough is a promise about real play: replay its script
+        # against the game's own rules before the game can be published.
+        from game_platform.game_walkthrough import replay_walkthrough
+        problems = replay_walkthrough(body.server_code, body.game_schemas(),
+                                      body.walkthrough.model_dump(),
+                                      body.allowed_player_counts)
+        if problems:
+            raise InvalidRequestError(
+                'Walkthrough validation failed:\n' + '\n'.join(problems))
+    # No approval digests, build status or publication claims are trusted.
+    return package
+
+
+def verify_submission(body, *, changed_fields=None):
+    submission = body.model_dump_json() if changed_fields is None else json.dumps({
+        'body': body.model_dump(), 'changed_fields': sorted(changed_fields)})
+    try:
+        result = subprocess.run([sys.executable, '-m', 'game_platform.agent_import'],
+                                input=submission, text=True,
+                                capture_output=True, timeout=200, check=False)
+    except subprocess.TimeoutExpired as exc:
+        raise HTTPException(422, 'Game validation exceeded the 200 second limit') from exc
+    if result.returncode:
+        raise HTTPException(422, 'Game validation failed; check schemas, images and code')
+    response = json.loads(result.stdout)
+    if 'error' in response:
+        raise HTTPException(422, response['error'])
+    return response['package']
+
+
+def _request_schema(model):
+    """Inline model-local definitions inside a manually parsed OpenAPI body."""
+    schema = model.model_json_schema()
+    if model is GameImport:
+        schema['properties']['game_addition_request_id_and_secret']['minLength'] = 16
+    definitions = schema.pop('$defs', {})
+
+    def inline(value):
+        if isinstance(value, dict):
+            ref = value.get('$ref', '')
+            if ref.startswith('#/$defs/'):
+                return inline({**definitions[ref.removeprefix('#/$defs/')],
+                               **{key: item for key, item in value.items() if key != '$ref'}})
+            return {key: inline(item) for key, item in value.items()}
+        if isinstance(value, list):
+            return [inline(item) for item in value]
+        return value
+
+    return inline(schema)
+
+
+def is_master(request, presented):
+    password = request.app.state.master_password
+    return bool(password) and secrets.compare_digest(presented.encode(), password.encode())
+
+
+def game_edit_target(request, platform, game_id, presented):
+    from game_platform.game_traces import secret_hash
+
+    target = platform.find_game_by_id(game_id)
+    if target is None:
+        raise HTTPException(404, 'game not found')
+    if not is_master(request, presented) and not secrets.compare_digest(
+            package_secret_hash(target.import_package) or '', secret_hash(presented)):
+        raise HTTPException(403, 'a game secret or master password is required')
+    return target
+
+
+def make_router(platform_dependency):
+    router = APIRouter()
+
+    def validation_slot(request: Request):
+        slots = request.app.state.import_slots
+        if not slots.acquire(blocking=False):
+            raise HTTPException(429, 'Validation capacity is busy', headers={'Retry-After': '15'})
+        try:
+            yield
+        finally:
+            slots.release()
+
+    async def read_upload(request, model):
+        if request.headers.get('content-type', '').split(';')[0].lower() != 'application/json':
+            raise HTTPException(415, 'Use application/json')
+        if request.headers.get('content-encoding', 'identity').lower() != 'identity':
+            raise HTTPException(415, 'Compressed request bodies are not supported')
+        length = request.headers.get('content-length')
+        if length is not None:
+            try:
+                declared_length = int(length)
+            except ValueError as exc:
+                raise HTTPException(400, 'Invalid Content-Length') from exc
+            if declared_length < 0:
+                raise HTTPException(400, 'Invalid Content-Length')
+            if declared_length > MAX_BODY_BYTES:
+                raise HTTPException(413, 'Request exceeds 900000 bytes')
+        data = bytearray()
+        try:
+            async with asyncio.timeout(UPLOAD_TIMEOUT_SECONDS):
+                async for chunk in request.stream():
+                    if len(data) + len(chunk) > MAX_BODY_BYTES:
+                        raise HTTPException(413, 'Request exceeds 900000 bytes')
+                    data.extend(chunk)
+        except TimeoutError as exc:
+            raise HTTPException(408, 'Upload exceeded the 15 second limit') from exc
+        try:
+            return model.model_validate_json(data)
+        except ValidationError as exc:
+            raise HTTPException(422, [{'loc': ['body', *e['loc']], 'msg': e['msg'], 'type': e['type']}
+                                      for e in exc.errors(include_input=False, include_context=False)]) from exc
+
+    @router.post('/games/declarative', status_code=201, response_model=GameOut,
+                 summary='Create a portable declarative game',
+                 openapi_extra={'requestBody': {'required': True, 'content': {
+                     'application/json': {'schema': _request_schema(GameImport)}}}})
+    @router.post('/games', status_code=201, response_model=GameOut,
+                 summary='Create a complete published game; use PATCH to update',
+                 openapi_extra={'requestBody': {'required': True, 'content': {
+                     'application/json': {'schema': _request_schema(GameImport)}}}})
+    async def import_game(request: Request, platform=Depends(platform_dependency),
+                          slot=Depends(validation_slot)):
+        body = await read_upload(request, GameImport)
+        if body.game_id is not None or is_master(request, body.game_addition_request_id_and_secret):
+            raise HTTPException(422, 'To update an existing game, use PATCH /games/{game_id} '
+                                'with the game secret or master password')
+        if len(body.game_addition_request_id_and_secret) < 16:
+            raise HTTPException(422, 'a new game secret must be 16 to 200 characters')
+        existing = await run_in_threadpool(platform.find_game_by_addition_request_id,
+                                           body.game_addition_request_id_and_secret)
+        if existing is not None:
+            raise HTTPException(409, f'This secret already belongs to a game; use PATCH /games/{existing.id}')
+        from game_platform import game_traces
+        try:
+            await run_in_threadpool(game_traces.assert_complete, platform, body)
+        except InvalidRequestError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        package = await run_in_threadpool(verify_submission, body)
+        game = await run_in_threadpool(platform.import_agent_game,
+            name=body.name, description=body.description, rules=body.game_rules(),
+            alternative_names=tuple(body.alternative_names),
+            hidden_alternative_names=tuple(body.hidden_alternative_names),
+            category=body.category,
+            all_state_public=body.all_state_public,
+            pass_and_play_handoff=body.pass_and_play_handoff,
+            code=body.client_code, server_code=body.server_code,
+            game_schemas=body.game_schemas(), import_package=package,
+            request_id=body.game_addition_request_id_and_secret, _create_only=True)
+        return GameOut.of(game)
+
+    @router.post('/game-test/browser-audit/edits/{game_id}', status_code=202,
+                 summary='Validate and queue the merged candidate for a gameplay edit',
+                 openapi_extra={'requestBody': {'required': True, 'content': {
+                     'application/json': {'schema': _request_schema(GameUpdate)}}}})
+    async def prepare_edit(request: Request, game_id: str, platform=Depends(platform_dependency),
+                           slot=Depends(validation_slot)):
+        from game_platform import game_browser_audit, game_traces
+
+        if not request.app.state.browser_audit_enabled or not game_traces.traces_supported(platform._store):
+            raise HTTPException(404, 'Browser audit is disabled')
+        body, changed, target = await edit_candidate(request, platform, game_id)
+        if not changed & BROWSER_AUDIT_FIELDS:
+            return {'browser_audit': {'state': 'not_required'}}
+        current = await run_in_threadpool(game_browser_audit.status_for, platform._store, body,
+                                          game_id=game_id, version=target.version + 1)
+        if current['state'] in {'pending', 'passed'}:
+            return {'browser_audit': current}
+        verified = await run_in_threadpool(verify_submission, body, changed_fields=changed)
+        row = await run_in_threadpool(game_traces.record_submission, platform._store,
+                                      secret=body.game_addition_request_id_and_secret, game_name=body.name,
+                                      body_dict=body.model_dump(), browser_version=target.version + 1,
+                                      public_rules_state=verified.get('public_rules_state', False),
+                                      runtime_schemas=None if changed & LOGIC_FIELDS else target.game_schemas)
+        return {'submission_id': row['id'], 'browser_audit': {'state': 'pending'}}
+
+    async def edit_candidate(request, platform, game_id):
+        patch = await read_upload(request, GameUpdate)
+        if patch.game_id is not None and patch.game_id != game_id:
+            raise HTTPException(422, 'game_id must match the PATCH path')
+        target = await run_in_threadpool(game_edit_target, request, platform, game_id,
+                                         patch.game_addition_request_id_and_secret)
+        try:
+            body, changed = await run_in_threadpool(merge_update, target, patch)
+        except (InvalidRequestError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+        return body, changed, target
+
+    @router.patch('/games/{game_id}', response_model=GameOut,
+                  summary='Update only supplied game fields using its secret or the master password',
+                  openapi_extra={'requestBody': {'required': True, 'content': {
+                      'application/json': {'schema': _request_schema(GameUpdate)}}}})
+    async def update_game(request: Request, game_id: str, platform=Depends(platform_dependency),
+                          slot=Depends(validation_slot)):
+        from game_platform import game_traces
+
+        body, changed, target = await edit_candidate(request, platform, game_id)
+        try:
+            if not changed:
+                return GameOut.of(target)
+            if changed & PRESENTATION_FIELDS:
+                await run_in_threadpool(game_traces.assert_complete, platform, body)
+            # These metadata fields do not modify any verified artifacts.
+            verified = None
+            if changed - METADATA_FIELDS:
+                verified = await run_in_threadpool(verify_submission, body, changed_fields=changed)
+        except (InvalidRequestError, ValueError) as exc:
+            raise HTTPException(422, str(exc)) from exc
+        # Preserve package extensions and the original secret, including when an
+        # administrator supplies the master password. Never persist that password.
+        package = copy.deepcopy(target.import_package or {})
+        schemas = body.game_schemas() if changed & LOGIC_FIELDS else target.game_schemas
+        if verified is not None:
+            if verified.get('public_rules_state'):
+                package['public_rules_state'] = True
+            elif not body.all_state_public:
+                package.pop('public_rules_state', None)
+            for key, field in {
+                'language': 'language', 'translations': 'translations', 'rules_text': 'rules',
+                'ui_text': 'ui_instructions', 'tutorial': 'tutorial', 'images': 'images',
+                'unit_tests': 'unit_tests', 'declarative_ui': 'declarative_ui',
+                'walkthrough': 'walkthrough',
+            }.items():
+                if key in package or field in changed:
+                    package[key] = verified[key]
+            # Older complete imports did not store their source language explicitly.
+            if package.get('translations'):
+                package['language'] = body.language
+            persisted_package = with_package_secret_hash(package, package_secret_hash(target.import_package))
+            if len(json.dumps(persisted_package).encode()) > MAX_PACKAGE_BYTES:
+                raise HTTPException(422, 'Combined metadata and images exceed 400000 bytes')
+            stored_content = {'import_package': persisted_package, 'game_schemas': schemas,
+                              'code': body.client_code, 'server_code': body.server_code,
+                              'name': body.name, 'description': body.description,
+                              'alternative_names': body.alternative_names,
+                              'hidden_alternative_names': body.hidden_alternative_names}
+            if len(json.dumps(stored_content).encode()) > MAX_BODY_BYTES:
+                raise HTTPException(422, 'Stored game package exceeds 900000 bytes; reduce code or schemas')
+        # Authored translations stay inside the capability-protected package.
+        # Global reviewed translation memory belongs to administrators.
+        game = await run_in_threadpool(platform.import_agent_game,
+            name=body.name, description=body.description,
+            alternative_names=tuple(body.alternative_names),
+            hidden_alternative_names=tuple(body.hidden_alternative_names),
+            category=body.category,
+            all_state_public=body.all_state_public,
+            pass_and_play_handoff=body.pass_and_play_handoff,
+            rules=body.game_rules(), code=body.client_code, server_code=body.server_code,
+            game_schemas=schemas, import_package=package, existing_game_id=game_id,
+            preserve_secret=True, _expected_game=target)
+        return GameOut.of(game)
+
+    public_schema = _request_schema(GameImport)
+
+    @router.get('/games/schema')
+    def schema():
+        return public_schema
+
+    return router
+
+
+
+if __name__ == '__main__':
+    try:
+        # Update envelopes are created by the server after bounded PATCH parsing.
+        # Merging can expand a small PATCH beyond its upload size, so bound this
+        # internal representation separately from external request bodies.
+        submission = json.loads(sys.stdin.buffer.read(4 * MAX_BODY_BYTES + 1))
+        if 'body' in submission:
+            values = submission['body']
+            values['translations'] = {locale: GameTranslation.model_construct(**item)
+                                      for locale, item in values['translations'].items()}
+            if values.get('walkthrough') is not None:
+                values['walkthrough'] = Walkthrough.model_validate(values['walkthrough'])
+            prepared = prepare(GameImport.model_construct(**values),
+                               changed_fields=set(submission['changed_fields']))
+        else:
+            prepared = prepare(GameImport.model_validate(submission))
+        print(json.dumps({'package': prepared}))
+    except InvalidRequestError as exc:
+        print(json.dumps({'error': str(exc)}))
+    except Exception:
+        # Never echo submitted code, paths, credentials or internal exception details.
+        print(json.dumps({'error': 'Invalid game artifacts or failed verification; check the game schemas, images and code against the game development guide'}))

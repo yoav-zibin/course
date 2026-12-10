@@ -1,0 +1,247 @@
+import {PresenceDot} from './Presence';
+import {NavigationGlyph} from './NavigationGlyph';
+import {FRAME_RING} from './cosmetics';
+import {matchPlayerLabel} from '../core/player-label';
+import {copyText,moveCountLabel,playerCountLabel} from '../platform/i18n';
+import React,{useCallback,useEffect,useRef,useState,type ReactNode} from 'react';
+import {ActivityIndicator,Image,Platform,StyleSheet,View,useWindowDimensions} from 'react-native';
+import {shareInvite} from '../platform/share';
+import {matchInviteUrl} from '../core/links';
+import {performInviteShare,type InviteShareChannel} from '../core/invite-sharing';
+import {GameRenderer} from '../game/GameRenderer';
+import {GAME_SOUND_PREFERENCE_KEY,unlockGameSounds} from '../game/gameSound';
+import * as storage from '../platform/storage';
+import {preparePresentationRuntime} from '../game/preparePresentationResponse';
+import {BACKGAMMON_GAME_ID,backgammonMatchPresentation} from '../game/backgammonMatchPresentation';
+import {CHECKERS_GAME_ID,CHESS_GAME_ID,fillsMatchLandscape,matchBoardPresentation} from '../game/matchBoardLayout';
+import {Button,Card,Copy,Dialog,Empty,Notice,Row,Title,colors} from './components';
+import {text,useApp} from './context';
+import {reportClientIssue} from '../core/reporting';
+import {MatchOutcome} from './MatchOutcome';
+import {TurnClock} from './TurnClock';
+import {GameInstructions} from './GameInstructions';
+import {isSinglePlayerMatch, matchKind} from './match-kind';
+import {RemoveSavedMatch} from './RemoveSavedMatch';
+import type {MatchHistoryController} from './matchHistory';
+import {matchGameName,matchHandoffNotice} from './match-game';
+import {PreviousOpponents} from './PreviousOpponents';
+
+const THREE_MINUTE_CHESS_ID='a2e9e477-2404-4ec1-afe0-f24940d87f61';
+
+export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHeader,menuExtras,history,onMenuDismissed}:{invitePrompt?:boolean;menuOpen?:boolean;onCloseMenu:()=>void;menuHeader?:ReactNode;menuExtras?:ReactNode;history:MatchHistoryController;onMenuDismissed?:()=>void}) {
+  const {p,run,navigate,notify,openAccount,openMatch,showSelectedMatch}=useApp(),t=(key:string,fallback:string)=>text(p,key,fallback);
+  const match=p.selectedMatch!, game=p.game;
+  const gameTitle=game?.name||matchGameName(match,p,copyText('Tic-tac-toe'))||copyText('Match');
+  const backgammon=game?.id===BACKGAMMON_GAME_ID;
+  const {width,height}=useWindowDimensions();
+  const fillBoard=fillsMatchLandscape(match.game_id,width,height);
+  const checkers=match.game_id===CHECKERS_GAME_ID;
+  const checkersDrag=checkers&&game?.declarative_ui?.ui_code?.includes("checkers-drop-");
+  const chessDrag=match.game_id===CHESS_GAME_ID&&game?.declarative_ui?.ui_code?.includes("chess-drop-");
+  const blitzChessDrag=match.game_id===THREE_MINUTE_CHESS_ID&&match.game_version>=2;
+  const boardPresentation=backgammon?backgammonMatchPresentation:matchBoardPresentation(match.game_id,fillBoard);
+  const hasInstructions=Boolean(game&&(game.tutorial_text||game.game_logic_rules||game.game_ui_rules));
+  const sharingScope=JSON.stringify([p.baseUrl,p.account?.id,match.id]),currentSharingScope=useRef(sharingScope);currentSharingScope.current=sharingScope;
+  const [confirm,setConfirm]=useState(''),[rendererError,setRendererError]=useState('');
+  const [help,setHelp]=useState(false);
+  const [soundEnabled,setSoundEnabled]=useState(false),[soundPreferenceLoaded,setSoundPreferenceLoaded]=useState(false);
+  const [rematching,setRematching]=useState(false);
+  const rematchInFlight=useRef(false);
+  const [frameHeight,setFrameHeight]=useState<number>();
+  const declined=match.end_reason==='rematch_declined';
+  const fittedBoard=match.status!=='waiting_for_players'&&!match.awaitingHandoff;
+  useEffect(()=>{
+    if(Platform.OS!=='ios'||game||!fittedBoard)return;
+    // The match identifies a board while its versioned package is in flight.
+    const idle=requestIdleCallback(()=>{void Promise.resolve().then(preparePresentationRuntime).catch(()=>{});});
+    return ()=>cancelIdleCallback(idle);
+  },[game,fittedBoard]);
+  const singlePlayer=isSinglePlayerMatch(match),randomOpponent=Boolean(match.random_opponent);
+  const sendingMove=!singlePlayer&&p.sendingMoveIds.includes(match.id);
+  const creatingMatch=p.creatingMatchIds.includes(match.id);
+  const boardInput=useCallback((view:React.ComponentRef<typeof View>|null)=>{
+    if(Platform.OS==='web'&&view) (view as unknown as HTMLElement).inert=sendingMove;
+  },[sendingMove]);
+  const owner=Boolean(p.account&&[p.account.id,p.account.canonical_user_id,p.profile?.id].includes(match.owner_user_id)),local=Boolean(match.localMode),seat=match.players.find(player=>player.active!==false&&(match.localMode==='computer'?player.kind==='human':player.user_id===p.account?.id)),participant=local||Boolean(seat),waiting=match.status==='waiting_for_players',over=match.status==='over';
+  const canPlayAgain=over&&(singlePlayer?(owner||local):participant);
+  const canDeletePrivate=singlePlayer&&(owner||local);
+  const deleteDisabled=p.loading||!p.network||Boolean(match.cloud_pending||match.pending||match.conflict);
+  const activePlayers=match.players.filter(player=>player.active!==false).length;
+  const privateReady=activePlayers===1?t('ui.match.ready_one','Ready to start with 1 player.'):text(p,'ui.match.ready_many','Ready to start with {count} players.',{count:activePlayers});
+  const awaitingRematch=Boolean(match.awaiting_rematch_confirmation);
+  const targetPlayers=match.target_player_count??(game?Math.max(...game.allowed_player_counts):null);
+  const practiceWhileWaiting=()=>run(async()=>{
+    if(!targetPlayers||targetPlayers<2||!game?.server_code)return;
+    const practice=await p.actions.startPractice(match.game_id,{humans:1,computers:targetPlayers-1,
+      gameVersion:match.game_version,sourceMatchId:match.id,humanSeat:Math.floor(Math.random()*targetPlayers)});
+    showSelectedMatch(practice.id,practice.invite_code);
+  });
+  const availableSeat=!singlePlayer&&!randomOpponent&&waiting&&(awaitingRematch?Boolean(match.can_respond_to_rematch):targetPlayers!==null&&activePlayers<targetPlayers);
+  const canLeave=over?Boolean(p.account&&match.players.some(player=>player.kind==='human'&&player.user_id===p.account?.id)):participant&&(waiting||Boolean(game?.allows_leave_mid_match));
+  const turns=match.turn_of_player_indices||[],yourTurn=participant&&Boolean(seat&&turns.includes(seat.player_index));
+  const conflict=p.conflicts[match.id],pending=match.pending||0;
+  const message=p.actions.presentationMessage();
+  const feedback = p.actions.localTurnFeedback();
+  const feedbackText = feedback?.kind === 'card_drawn' ? copyText("You drew {card}.", {card:feedback.card})
+    : feedback?.kind === 'question_answered' ? (feedback.answer ? copyText("The answer is yes.") : copyText("The answer is no."))
+    : feedback?.kind === 'memory_mismatch' ? copyText("You flipped {first} and {second}.", feedback) : null;
+  const handoffNotice=match.awaitingHandoff&&p.replayIndex===null&&message
+    ?matchHandoffNotice(message.view?.handoff_notice,{...game?.declarative_ui?.strings,...message.strings},message.players)
+    :undefined;
+  useEffect(()=>{setHelp(false);setConfirm('');setRendererError('');},[match.id,p.account?.id,p.baseUrl]);
+  useEffect(()=>{
+    let current=true;
+    void storage.getItem(GAME_SOUND_PREFERENCE_KEY).then(value=>{
+      if(current)setSoundEnabled(value==='on');
+    }).catch(()=>{}).finally(()=>{if(current)setSoundPreferenceLoaded(true);});
+    return()=>{current=false;};
+  },[]);
+  useEffect(()=>{if(!menuOpen){setHelp(false);setConfirm('');}},[menuOpen]);
+  const inviteUrl=match.invite_code?matchInviteUrl(match.invite_code,p.baseUrl):null;
+  const recordShare=(channel:InviteShareChannel)=>p.account&&currentSharingScope.current===sharingScope?p.actions.recordInviteShare(match.id,channel):Promise.resolve();
+  const shareMatch=()=>run(async()=>{if(inviteUrl&&await performInviteShare('share_link',()=>shareInvite(inviteUrl),recordShare)==='copied')notify(copyText('Invite link copied.'));});
+  const shareButton=<Button icon={<NavigationGlyph kind="share"/>} compact secondary disabled={!inviteUrl} onPress={shareMatch}>{copyText('Share match')}</Button>;
+  const toggleGameSounds=()=>{
+    if(!soundPreferenceLoaded)return;
+    const enabled=!soundEnabled;
+    setSoundEnabled(enabled);
+    if(enabled)unlockGameSounds();
+    void storage.setItem(GAME_SOUND_PREFERENCE_KEY,enabled?'on':'off').catch(()=>{});
+  };
+  const submit=async(move:any)=>{if(local)await p.actions.practiceMove(move,{waitForSave:false});else await p.actions.submitMove(move);};
+  const playAgain=()=>run(async()=>{
+    if(rematchInFlight.current)return;
+    rematchInFlight.current=true;
+    setRematching(true);
+    try {
+      if(!singlePlayer){
+        const next=await p.actions.requestRematch(match);
+        onCloseMenu();
+        await openMatch(next.id,next);return;
+      }
+      const computers=match.players.filter(player=>player.kind==='computer').length;
+      const humanSeat=computers?Math.floor(Math.random()*(computers+1)):0;
+      const next=await p.actions.startPractice(match.game_id,{humans:match.players.length-computers,computers,humanSeat,
+        gameVersion:match.game_version,sourceMatchId:local?undefined:match.id,presentOpening:true,
+        ...(computers?{}:{names:match.players.map(player=>player.name||copyText('Player'))})});
+      onCloseMenu();
+      showSelectedMatch(next.id,next.invite_code);
+      const previousHuman=match.players.find(player=>player.kind==='human');
+      const opener=next.players.find(player=>player.player_index===next.initialTurn?.[0]);
+      if(computers&&previousHuman?.player_index!==humanSeat&&opener?.name)
+        notify(copyText('{name} opens the rematch.',{name:opener.name}));
+    } finally {
+      rematchInFlight.current=false;
+      setRematching(false);
+    }
+  });
+  const playAgainLabel=singlePlayer?copyText('Play again')
+    :match.rematch_match_id?copyText('Open rematch')
+    :match.bet_per_player?copyText('Rematch · {v0} tokens',{v0:match.bet_per_player}):copyText('Play again');
+  const playAgainButton=canPlayAgain?<Button icon={<NavigationGlyph kind="earlier" color={colors.ink}/>} compact disabled={sendingMove||rematching||p.loading||(!singlePlayer&&(Boolean(match.cloud_pending)||!p.network))} onPress={playAgain}>
+    {playAgainLabel}</Button>:null;
+  const privateMatchActions=canDeletePrivate&&<Row>
+    <Button icon={<NavigationGlyph kind="back"/>} compact secondary onPress={()=>navigate('matches')}>{copyText('Back to matches')}</Button>
+    <Button icon={<NavigationGlyph kind="trash"/>} compact secondary disabled={deleteDisabled} onPress={()=>setConfirm('delete')}>{t('ui.action.delete','Delete')}</Button>
+    {over&&playAgainButton}
+  </Row>;
+  const deletePrivateMatch=()=>{
+    if(!canDeletePrivate||deleteDisabled)return;
+    const id=match.id;
+    navigate('matches');
+    void run(()=>p.actions.deleteLocal(id));
+  };
+  const details=<View testID="match-details" style={{gap:22}}>
+    <View style={{gap:8}}><Row><Title>{gameTitle}</Title><View style={{flex:1}}/>{over?<MatchOutcome match={match}/>:<Copy style={{color:yourTurn?colors.accent:colors.blue,fontWeight:'700'}}>{waiting?singlePlayer?privateReady:copyText("Waiting for players"):yourTurn?copyText("Your turn"):copyText("Game in progress")}</Copy>}</Row><Copy small muted>{moveCountLabel(match.move_count)}{' · '}{playerCountLabel(match.players.length)}{' · '}{matchKind(match)==='computer'?copyText('Against computers'):matchKind(match)==='pass_and_play'?copyText('Pass and play'):randomOpponent?copyText('Random opponent'):copyText('Multiplayer')}<TurnClock deadline={match.turn_deadline} serverTime={match.server_time}/></Copy></View>
+    {!singlePlayer&&match.cloud_pending&&<Notice busy={creatingMatch}>
+      {creatingMatch
+        ?copyText('Saving match…')
+        :copyText('Match saved locally. Connect to save it in the cloud and get an invite link.')}
+    </Notice>}
+    {singlePlayer&&<Copy small muted>{match.saving_on_device?copyText('Saving on this device…'):match.cloud_pending?copyText('Saved locally · waiting to sync'):copyText('Saved in the cloud')}</Copy>}
+    {(singlePlayer||(!participant&&!canLeave))&&<Button icon={<NavigationGlyph kind="back"/>} secondary onPress={()=>navigate('matches')}>{t('ui.match.leave','Leave match')}</Button>}
+    {local&&matchKind(match)==='computer'&&!over&&!waiting&&<Button icon={<NavigationGlyph kind="flag"/>} danger onPress={()=>setConfirm('resign')}>{copyText('Resign')}</Button>}
+    <Row>{match.players.map(player=>{const profile=player.user_id?p.profiles[player.user_id]:null;const label=matchPlayerLabel(player,p);const ring=profile?.frame?FRAME_RING[profile.frame]:undefined;return <Card key={player.player_index} style={{padding:12,flexGrow:1,flexBasis:150,borderColor:turns.includes(player.player_index)?colors.accent:colors.border}}>
+      <Row><PresenceDot id={player.user_id}/>{profile?.picture_url&&<Image source={{uri:new URL(profile.picture_url,p.baseUrl).href}} style={{width:32,height:32,borderRadius:16,borderWidth:ring?3:0,borderColor:ring}}/>}<Copy style={{fontWeight:'600',color:profile?.name_color||undefined}}>{player.kind==='computer'?'◈ ':''}{label}</Copy>{player.rating!=null&&<Copy small muted>{copyText('{v0} Elo',{v0:player.rating})}</Copy>}{player.active===false&&<Copy small muted>{copyText("Left")}</Copy>}</Row>
+      {turns.includes(player.player_index)&&!waiting&&!over&&<Copy small style={{color:colors.accent,fontWeight:'700'}}>{copyText('Current turn')}</Copy>}
+      {!singlePlayer&&player.user_id&&player.user_id!==p.account?.id&&<Row>{owner&&waiting&&!awaitingRematch&&!randomOpponent&&<Button icon={<NavigationGlyph kind="trash"/>} danger compact onPress={()=>run(()=>p.actions.removePlayer(player.user_id!))}>{copyText("Remove")}</Button>}</Row>}
+    </Card>;})}</Row>
+    {conflict&&<Notice error>{conflict.message}</Notice>}
+    {conflict&&<Button icon={<NavigationGlyph kind="earlier"/>} danger disabled={sendingMove} onPress={()=>setConfirm('resolve')}>{copyText("Use server version…")}</Button>}
+    {singlePlayer&&<RemoveSavedMatch match={match} onRemoved={()=>navigate('matches')}/>}
+    {!singlePlayer&&pending>0&&<Notice>{copyText("Your move is saved and waiting for server confirmation. The board stays paused so another action cannot conflict with it.")}</Notice>}
+    {!singlePlayer&&<Card style={{padding:16}}><Row><Copy style={{fontWeight:'700'}}>{match.bet_per_player?copyText("{v0} tokens per person",{v0:match.bet_per_player}):copyText("Free match")}</Copy><View style={{flex:1}}/><Copy muted>{match.token_pot||0} {copyText("tokens in the pot")}</Copy></Row>{over&&match.token_payouts&&seat&&<Copy style={{color:colors.accent}}>{copyText("Your payout:")} {match.token_payouts[String(seat.player_index)]||0} {copyText("tokens")}</Copy>}
+      {waiting&&match.turn_seconds>0&&<Copy small muted>{copyText('{v0} seconds per turn',{v0:match.turn_seconds})}</Copy>}
+      <Row>{availableSeat&&!seat&&(p.account||!invitePrompt)&&<Button icon={<NavigationGlyph kind="check" color={colors.ink}/>} disabled={p.loading||Boolean(match.cloud_pending)||!p.network} onPress={()=>p.account?run(()=>p.actions.matchAction('join')):openAccount()}>
+        {awaitingRematch?copyText('Accept rematch'):match.can_accept_opponent_invite?copyText('Accept invitation'):p.account?t('ui.match.join','Join match'):copyText('Log in to join')}</Button>}
+        {awaitingRematch&&match.can_respond_to_rematch&&<Button icon={<NavigationGlyph kind="close"/>} secondary disabled={p.loading||!p.network} onPress={()=>run(async()=>{await p.actions.matchAction('decline-rematch');navigate('matches');})}>{copyText('Decline rematch')}</Button>}
+        {waiting&&owner&&!awaitingRematch&&!randomOpponent&&<Button icon={<NavigationGlyph kind="play" color={colors.ink}/>} disabled={Boolean(match.cloud_pending)||!p.network||activePlayers<2||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}
+        {(participant||canLeave)&&<Button icon={<NavigationGlyph kind="leave"/>} danger disabled={sendingMove||!canLeave||Boolean(match.cloud_pending)||!p.network} onPress={()=>setConfirm('leave')}>{t('ui.match.leave','Leave match')}</Button>}
+        {playAgainButton}
+      </Row>
+    </Card>}
+    {!singlePlayer&&!randomOpponent&&waiting&&!awaitingRematch&&inviteUrl&&<Card><Title small>{copyText('Invite friends')}</Title><Copy selectable style={{direction:'ltr'}}>{inviteUrl}</Copy><Row><Button icon={<NavigationGlyph kind="share" color={colors.ink}/>} onPress={shareMatch}>{copyText('Share link')}</Button></Row><Copy small muted>{copyText('Friends who open this link join an available seat or watch the match.')}</Copy>
+      {owner&&<PreviousOpponents key={sharingScope} match={match}/>}
+    </Card>}
+    {hasInstructions&&<Row><View style={{flex:1}}/><Button icon={<NavigationGlyph kind="help"/>} compact secondary onPress={()=>setHelp(true)}>{t('ui.game.rules','How to play')}</Button></Row>}
+    </View>;
+  if(declined)return <Card><Title>{gameTitle}</Title><Notice>{copyText('Rematch declined. Any stakes were returned.')}</Notice>
+    <Button icon={<NavigationGlyph kind="back"/>} secondary onPress={()=>navigate('matches')}>{copyText('Matches')}</Button>{shareButton}</Card>;
+  const showBoardOutcome=match.end_reason!=='timed_out'||Boolean(match.outcome);
+  return <View style={fittedBoard?{flex:1,minHeight:0,minWidth:0}:{gap:22,minWidth:0}}>
+    {waiting&&details}
+    {over&&
+      <Row style={{paddingHorizontal:14,paddingVertical:6,justifyContent:'space-between',backgroundColor:colors.surface}}>
+        {!singlePlayer&&showBoardOutcome&&<MatchOutcome match={match} testID="finished-board-outcome"/>}
+        {playAgainButton}{shareButton}
+      </Row>}
+    {singlePlayer&&waiting?<Card>{owner&&<Button icon={<NavigationGlyph kind="play" color={colors.ink}/>} disabled={p.loading||Boolean(match.cloud_pending)||!p.network||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}</Card>
+      :awaitingRematch?<Card><Title small>{copyText('Waiting for rematch confirmation')}</Title><Copy muted>{copyText('The match starts once every original player accepts the stake.')}</Copy></Card>
+      :!singlePlayer&&waiting?<Card style={randomOpponent?{padding:24,borderColor:colors.accent}:undefined}><Title small={!randomOpponent}>{randomOpponent?copyText("Waiting for opponents"):owner?copyText("Your lobby is ready"):copyText("Waiting for the host")}</Title>
+        {targetPlayers!==null&&<Copy muted>{copyText("{joined} of {total} seats filled. The match starts automatically when all seats are filled.",{joined:activePlayers,total:targetPlayers})}</Copy>}
+        {randomOpponent&&participant&&<>
+          <Copy>{copyText('You’ll get a notification when the match starts. You can practice or play another game while you wait.')}</Copy>
+          <Row><Button disabled={p.loading||!game?.server_code||!targetPlayers} onPress={practiceWhileWaiting}>{copyText('Play against the computer')}</Button>
+            <Button secondary onPress={()=>navigate('games')}>{copyText('Play another game')}</Button></Row>
+        </>}
+        {owner&&!randomOpponent&&game?.allowed_player_counts.some(count=>count>=2&&targetPlayers!==null&&count<targetPlayers)&&<Copy small muted>{copyText("You can start early when enough players have joined.")}</Copy>}
+        {owner&&!randomOpponent&&!game?.allowed_player_counts.includes(activePlayers)&&<Copy small muted>{copyText("This game needs")} {game?.allowed_player_counts.filter(count=>targetPlayers===null||count<=targetPlayers).join(', ')} {copyText("players.")}</Copy>}</Card>
+      :match.awaitingHandoff&&feedbackText?<Card style={{alignItems:'center',padding:40}}>
+        <Title small>{feedbackText}</Title>
+        <Button onPress={p.actions.dismissLocalTurnFeedback}>{copyText("Pass the device")}</Button>
+      </Card>
+      :match.awaitingHandoff?<Card style={{alignItems:'center',padding:40}}><Title small>{copyText("Pass the device")}</Title>{handoffNotice&&<Copy>{handoffNotice}</Copy>}<Copy muted>{copyText("The next player’s board stays hidden until they are ready.")}</Copy><Button onPress={()=>run(()=>p.actions.revealLocal())}>{copyText("I’m ready")}</Button></Card>
+      :(game?.declarative_ui&&message||sendingMove)?<View testID={game?.declarative_ui&&message?'game-stage':undefined} style={[{backgroundColor:colors.surface,width:'100%',minWidth:0},fittedBoard&&{flex:1,minHeight:0}]} onLayout={event=>{if(fittedBoard)setFrameHeight(event.nativeEvent.layout.height);}}>
+        <View ref={boardInput} pointerEvents={sendingMove?'none':'auto'} accessibilityElementsHidden={sendingMove}
+          importantForAccessibility={sendingMove?'no-hide-descendants':'auto'} style={fittedBoard?{flex:1,minHeight:0}:undefined}>
+          {game?.declarative_ui&&message?<GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} showDestinationsAfterSelection={backgammon||chessDrag||checkersDrag||blitzChessDrag} publicView={game.all_state_public===true} omitPieceId={backgammon&&hasInstructions?'help':undefined} boardPresentation={boardPresentation} frameHeight={fittedBoard?frameHeight:undefined} fillFrame={fillBoard&&backgammon} soundEnabled={Platform.OS==='web'&&soundEnabled} presentationHistory={p.actions.presentationHistory()} contextKey={`${p.account?.id||'visitor'}:${match.id}:${game.version}`} onMove={submit} onAnimationStateChange={history.onAnimationStateChange} onScene={history.onScene} onError={error=>{history.stopPlayback();setRendererError(error.message);reportClientIssue('game_error',error);}}/>
+            :<Empty>{copyText("Loading the match’s saved game version…")}</Empty>}
+        </View>
+        {sendingMove&&<View testID="sending-move" style={[StyleSheet.absoluteFill,styles.moveOverlay]} accessible accessibilityRole="progressbar"
+          accessibilityLabel={copyText('Sending move…')} accessibilityLiveRegion="polite">
+          <View style={styles.moveSpinner}><ActivityIndicator color={colors.accent} size="large"/></View>
+        </View>}
+      </View>:<Empty>{copyText("Loading the match’s saved game version…")}</Empty>}
+    {rendererError&&<Notice error>{rendererError}</Notice>}
+    {history.error&&history.error!==p.error&&<Notice error>{history.error}</Notice>}
+    <Dialog drawer instant visible={menuOpen||help||Boolean(confirm)} title={confirm?confirm==='resolve'?copyText("Use server version?"):confirm==='resign'?copyText('Resign this match?'):confirm==='delete'?copyText('Delete this match?'):copyText('Leave this match?'):help?t('ui.game.rules','How to play'):copyText('Match menu')} onClose={()=>{if(confirm)setConfirm('');else if(help)setHelp(false);else onCloseMenu();}} onDismiss={onMenuDismissed} wide bottomClearance={96}>
+      {confirm==='resign'?<>
+      <Copy>{copyText('This ends the match and records a loss.')}</Copy>
+      <Button icon={<NavigationGlyph kind="flag"/>} danger onPress={()=>run(async()=>{await p.actions.resignPractice(match.id);setConfirm('');})}>{copyText('Resign')}</Button>
+      </>:confirm==='delete'?<>
+      <Copy>{copyText('This deletes your match from your account and this device.')}</Copy>
+      <Button icon={<NavigationGlyph kind="trash"/>} danger disabled={deleteDisabled} onPress={deletePrivateMatch}>{t('ui.action.delete','Delete')}</Button>
+      </>:confirm?<>
+      <Copy>{confirm==='resolve'?copyText("Your pending branch will be kept in an archive before loading the server board."):over?copyText("This removes the match from your list. Other players can still see it."):waiting&&randomOpponent?copyText("Your seat will become available to another player."):waiting&&owner?copyText("Leaving closes this lobby for everyone and refunds any tokens."):copyText("Your seat will leave the match. The server calculates any token settlement.")}</Copy>
+      {confirm==='leave'&&!waiting&&!over&&match.pending_leave_payout!==null&&match.pending_leave_payout!==undefined&&<Copy>{copyText("Your payout:")} {match.pending_leave_payout} {copyText("tokens")}</Copy>}
+      <Button icon={<NavigationGlyph kind={confirm==='resolve'?'earlier':'leave'}/>} danger disabled={sendingMove} onPress={()=>run(async()=>{if(confirm==='resolve')await p.actions.resolveConflict(match.id);else if(waiting||over){await p.actions.leaveMatch();navigate('matches');}else if(match.pending_leave_player_id)await p.actions.leaveMatch();else{await p.actions.matchAction('maybeLeave');return;}setConfirm('');})}>{confirm==='resolve'?copyText("Use server version"):!waiting&&!over&&!match.pending_leave_player_id?copyText("Preview leaving"):copyText("Confirm leaving")}</Button>
+      </>:help&&game?<GameInstructions game={game} summaryFirst/>:<>{menuHeader}{menuExtras}{privateMatchActions}{Platform.OS==='web'&&<View style={{gap:6}}><Button icon={<NavigationGlyph kind={soundEnabled?'sound':'muted'}/>} testID="match-sound-toggle" compact secondary selected={soundEnabled} disabled={!soundPreferenceLoaded} onPress={toggleGameSounds}>{soundEnabled?copyText('Sound on'):copyText('Sound off')}</Button><Copy small muted>{copyText('Sound effects are quiet and only play for new moves.')}</Copy></View>}{details}{shareButton}</>}
+    </Dialog>
+  </View>;
+}
+const styles=StyleSheet.create({
+  moveOverlay: {alignItems:'center', justifyContent:'center', zIndex:1},
+  moveSpinner: {padding:12, borderRadius:30, backgroundColor:colors.surface},
+});
+
+export {preparePresentationRuntime};

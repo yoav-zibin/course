@@ -1,0 +1,283 @@
+name: Deploy tested main revision
+
+on:
+  workflow_dispatch:
+    inputs:
+      ci_run_id:
+        description: Fully successful push-to-main CI/CD run whose exact revision and web artifact to deploy
+        required: true
+        type: string
+      firestore_write_mode:
+        description: Firestore write mode to use on the production VM
+        type: choice
+        default: keep
+        options:
+          - keep
+          - ram-first
+
+concurrency:
+  group: workflow-deploy-tested
+  cancel-in-progress: false
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main' && github.repository == 'yoav-zibin/course'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    concurrency: deploy
+    steps:
+      - name: Verify successful CI provenance and exact web artifact
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_RUN_ID: ${{ inputs.ci_run_id }}
+        run: |
+          python3 - <<'PY'
+          import hashlib, io, json, os, pathlib, re, subprocess, tarfile, zipfile
+          repo, run_id = os.environ['GITHUB_REPOSITORY'], os.environ['CI_RUN_ID']
+          assert repo == 'yoav-zibin/course' and re.fullmatch(r'[1-9][0-9]{0,19}', run_id)
+          def api(path):
+              return json.loads(subprocess.check_output(['gh', 'api', f'repos/{repo}/{path}']))
+          run = api(f'actions/runs/{run_id}')
+          assert run['repository']['full_name'] == repo and run['head_repository']['full_name'] == repo
+          assert (run['name'], run['path'], run['event'], run['head_branch'], run['status'], run['conclusion']) == (
+              'CI/CD', '.github/workflows/ci.yml', 'push', 'main', 'completed', 'success')
+          sha = run['head_sha']
+          assert re.fullmatch(r'[0-9a-f]{40}', sha)
+          comparison = api(f'compare/{sha}...main')
+          assert comparison['merge_base_commit']['sha'] == sha and comparison['status'] in ('ahead', 'identical')
+          jobs = api(f'actions/runs/{run_id}/jobs?filter=latest&per_page=100')
+          assert jobs['total_count'] <= 100
+          for name in ('Shared portal and web build', 'production-runtime', 'unit-tests', 'ui-tests'):
+              selected = [job for job in jobs['jobs'] if job['name'] == name]
+              assert len(selected) == 1 and selected[0]['conclusion'] == 'success', name
+          listed = api(f'actions/runs/{run_id}/artifacts?per_page=100')
+          assert listed['total_count'] <= 100
+          selected = [item for item in listed['artifacts'] if item['name'] == 'BuildPlay-web']
+          assert len(selected) == 1
+          artifact = selected[0]
+          provenance = artifact['workflow_run']
+          assert not artifact['expired'] and 0 < artifact['size_in_bytes'] < 100_000_000
+          assert provenance['id'] == int(run_id) and provenance['head_sha'] == sha and provenance['head_branch'] == 'main'
+          assert provenance['repository_id'] == provenance['head_repository_id'] == run['repository']['id']
+          archive = subprocess.check_output(['gh', 'api', '--allow-escape-sequences', f'repos/{repo}/actions/artifacts/{artifact["id"]}/zip'])
+          assert artifact['digest'] == 'sha256:' + hashlib.sha256(archive).hexdigest()
+          with zipfile.ZipFile(io.BytesIO(archive)) as zipped:
+              assert zipped.namelist() == ['portal-web.tar.gz'] and zipped.getinfo('portal-web.tar.gz').file_size < 100_000_000
+              payload = zipped.read('portal-web.tar.gz')
+          with tarfile.open(fileobj=io.BytesIO(payload), mode='r:gz') as tar:
+              members = tar.getmembers()
+              assert 0 < len(members) <= 50_000 and sum(item.size for item in members) < 300_000_000
+              names = [item.name for item in members]
+              assert len(names) == len(set(names))
+              for item in members:
+                  path = pathlib.PurePosixPath(item.name)
+                  assert not path.is_absolute() and path.parts[0] == 'app' and '..' not in path.parts and '\\' not in item.name
+                  assert item.name.rstrip('/') == str(path), 'Archive paths must be canonical'
+                  assert item.isfile() or item.isdir(), 'Links and special files are forbidden'
+              assert tar.getmember('app').isdir()
+              for required in ('app/version.json', 'app/entry.json', 'app/index.html'):
+                  assert tar.getmember(required).isfile()
+              assert json.load(tar.extractfile('app/version.json'))['commit'] == sha
+              scripts = json.load(tar.extractfile('app/entry.json'))['scripts']
+              assert scripts and all(re.fullmatch(r'/static/app/_expo/static/js/web/[A-Za-z0-9._-]+\.js', value) for value in scripts)
+              assert all(tar.getmember('app/' + value.removeprefix('/static/app/')).isfile() for value in scripts)
+          pathlib.Path('portal-web.tar.gz').write_bytes(payload)
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              output.write(f'TESTED_SHA={sha}\nCI_RUN_ID={run_id}\nARCHIVE_SHA={hashlib.sha256(payload).hexdigest()}\n')
+          print(f'Validated successful CI run {run_id} and artifact for {sha}.')
+          PY
+      - name: Deploy exact tested source and web build, preserving private configuration
+        env:
+          VM_HOST: ${{ secrets.GCP_VM_HOST }}
+          VM_USER: ${{ secrets.GCP_VM_USER }}
+          VM_SSH_KEY: ${{ secrets.GCP_VM_SSH_KEY }}
+          FIRESTORE_WRITE_MODE: ${{ inputs.firestore_write_mode }}
+        run: |
+          set -Eeuo pipefail
+          case "$FIRESTORE_WRITE_MODE" in keep|ram-first) ;; *) exit 1 ;; esac
+          umask 077
+          install -m 700 -d ~/.ssh
+          key="$RUNNER_TEMP/deploy-tested-key"
+          trap 'rm -f "$key"' EXIT
+          printf '%s\n' "$VM_SSH_KEY" > "$key"
+          ssh-keyscan -H "$VM_HOST" >> ~/.ssh/known_hosts
+          staging=$(ssh -i "$key" "$VM_USER@$VM_HOST" 'umask 077; mktemp -d /tmp/buildplay-tested.XXXXXXXX')
+          [[ "$staging" =~ ^/tmp/buildplay-tested\.[A-Za-z0-9]{8}$ ]]
+          scp -i "$key" portal-web.tar.gz "$VM_USER@$VM_HOST:$staging/portal-web.tar.gz"
+          ssh -i "$key" "$VM_USER@$VM_HOST" \
+            "sudo bash -s -- '$TESTED_SHA' '$ARCHIVE_SHA' '$CI_RUN_ID' '$staging' '$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT' '$FIRESTORE_WRITE_MODE'" <<'REMOTE'
+          set -Eeuo pipefail
+          sha=$1; archive_sha=$2; ci_run=$3; staging=$4; deployment=$5; write_mode=$6
+          case "$write_mode" in keep|ram-first) ;; *) exit 1 ;; esac
+          mode_marker=/opt/game-platform/ram-write-back.enabled
+          previous_ram_first=false
+          if [ -f "$mode_marker" ]; then previous_ram_first=true; fi
+          [[ "$sha" =~ ^[0-9a-f]{40}$ && "$archive_sha" =~ ^[0-9a-f]{64}$ && "$ci_run" =~ ^[0-9]+$ ]]
+          [[ "$staging" =~ ^/tmp/buildplay-tested\.[A-Za-z0-9]{8}$ && "$deployment" =~ ^[0-9]+-[0-9]+$ ]]
+          cd /opt/game-platform/game_platform
+          git diff --quiet
+          git diff --cached --quiet
+          git fetch --quiet origin main >/dev/null 2>&1 || { echo 'Production source fetch failed.'; exit 1; }
+          git merge-base --is-ancestor "$sha" origin/main
+          if [ "$write_mode" = ram-first ]; then
+            git cat-file -e "$sha:firestore_write_mode.py"
+            if systemctl is-active --quiet game-platform-browser-audit.service; then
+              echo 'Stop the direct-writing browser audit worker before changing Firestore ownership.'
+              exit 1
+            fi
+          fi
+          previous=$(git rev-parse HEAD)
+          git merge-base --is-ancestor "$previous" "$sha" || { echo 'Refusing to roll production back or cross unrelated history.'; exit 1; }
+          test -L static/app
+          previous_app=$(readlink static/app)
+          printf '%s  %s\n' "$archive_sha" "$staging/portal-web.tar.gz" | sha256sum --check --status
+          # Save only revision/link identifiers, privately, before changing source or serving assets.
+          record="/opt/game-platform/release-state/tested-$deployment"
+          umask 077
+          test ! -e "$record"
+          install -d -m 700 "$record"
+          printf '%s\n' "$previous" > "$record/previous-head"
+          printf '%s\n' "$previous_app" > "$record/previous-app"
+          printf '%s\n' "$sha" "$ci_run" "$archive_sha" > "$record/tested-release"
+          release="/opt/game-platform/web-builds/tested-$deployment-$sha"
+          test ! -e "$release"
+          install -d -m 755 "$release"
+          tar -xzf "$staging/portal-web.tar.gz" -C "$release" --no-same-owner --no-same-permissions
+          chmod -R a+rX "$release"
+          git show "$sha:requirements.txt" > "$staging/requirements.txt"
+          git show "$previous:requirements.txt" > "$staging/previous-requirements.txt"
+          if git cat-file -e "$sha:deploy/switch-quickjs.sh"; then
+            git show "$sha:deploy/switch-quickjs.sh" > "$staging/switch-quickjs.sh"
+          fi
+          install_requirements() {
+            local requirements=$1 python=/opt/game-platform/.venv/bin/python
+            if [ -f "$staging/switch-quickjs.sh" ]; then
+              bash "$staging/switch-quickjs.sh" "$python" "$(sed -nE '/^quickjs(-ng)?[<=>]/p' "$requirements")" || return
+            fi
+            "$python" -m pip install --disable-pip-version-check --quiet -r "$requirements"
+          }
+          rollback() {
+            status=$?
+            trap - ERR
+            set +e
+            current=$(git rev-parse HEAD)
+            if [ "$current" != "$sha" ] && [ "$current" != "$previous" ]; then
+              echo 'Deployment failed; refusing rollback because production source moved unexpectedly.'
+              exit "$status"
+            fi
+            restored=true
+            if [ "$write_mode" != keep ]; then
+              if [ "$previous_ram_first" = true ]; then
+                install -m 644 /dev/null "$mode_marker" || restored=false
+              else
+                rm -f "$mode_marker" || restored=false
+              fi
+            fi
+            git -c core.hooksPath=/dev/null checkout --quiet --detach "$previous" || restored=false
+            ln -s "$previous_app" "static/.app-rollback-$deployment" || restored=false
+            mv -Tf "static/.app-rollback-$deployment" static/app || restored=false
+            install_requirements "$staging/previous-requirements.txt" >/dev/null 2>&1 || restored=false
+            if [ -f /usr/local/lib/buildplay/slot-manager.py ]; then
+              python3 /usr/local/lib/buildplay/slot-manager.py rollback || restored=false
+            else
+              systemctl restart game-platform.service || restored=false
+            fi
+            test "$(git rev-parse HEAD)" = "$previous" || restored=false
+            test "$(readlink static/app)" = "$previous_app" || restored=false
+            if [ "$restored" = true ]; then echo 'Deployment failed; restored prior revision and web link.';
+            else echo 'Deployment failed; automatic recovery was incomplete. Private recovery records are retained.'; fi
+            exit "$status"
+          }
+          if git cat-file -e "$sha:deploy/prepare-startup.sh"; then
+            git show "$sha:deploy/prepare-startup.sh" | bash -s -- "$sha"
+          fi
+          trap rollback ERR
+          install_requirements "$staging/requirements.txt"
+          git diff --quiet
+          git diff --cached --quiet
+          git -c core.hooksPath=/dev/null checkout --quiet --detach "$sha"
+          case "$write_mode" in
+            ram-first) install -m 644 /dev/null "$mode_marker" ;;
+          esac
+          ln -s "$release/app" "static/.app-tested-$deployment"
+          mv -Tf "static/.app-tested-$deployment" static/app
+          if [ -f deploy/reload-production.sh ]; then bash deploy/reload-production.sh;
+          else systemctl restart game-platform.service; fi
+          test "$(git rev-parse HEAD)" = "$sha"
+          test "$(readlink static/app)" = "$release/app"
+          git diff --quiet
+          git diff --cached --quiet
+          EXPECTED_REVISION="$sha" EXPECTED_WRITE_MODE="$write_mode" python3 - <<'PY'
+          import base64, http.client, json, os, re, time, urllib.request
+          def read(path):
+              with urllib.request.urlopen('https://buildplay.fun' + path, timeout=10) as response:
+                  return response.read()
+          deadline = time.monotonic() + 180
+          while time.monotonic() < deadline:
+              try:
+                  read('/health')
+                  assert json.loads(read('/static/app/version.json'))['commit'] == os.environ['EXPECTED_REVISION']
+                  assert '/static/app/_expo/static/js/web/' in read('/portal').decode()
+                  assert json.loads(read('/games/schema'))['properties']['all_state_public']['type'] == 'boolean'
+                  asset = json.loads(read('/static/app/entry.json'))['scripts'][0]
+                  assert re.fullmatch(r'/static/app/_expo/static/js/web/[A-Za-z0-9._-]+\.js', asset)
+                  read(asset)
+                  mode = os.environ['EXPECTED_WRITE_MODE']
+                  if mode != 'keep':
+                      with open('/opt/game-platform/config.json') as stream:
+                          config = json.load(stream)
+                      port = config.get('server', {}).get('port', 8000)
+                      password = ('maintenance:' + config['master_password']).encode()
+                      connection = http.client.HTTPConnection('127.0.0.1', port, timeout=10)
+                      try:
+                          connection.request('GET', '/admin/maintenance', headers={
+                              'Authorization': 'Basic ' + base64.b64encode(password).decode(),
+                              'Accept': 'application/json',
+                          })
+                          reply = connection.getresponse()
+                          assert reply.status == 200 and json.load(reply)['write_mode'] == mode
+                      finally:
+                          connection.close()
+                      print('Verified Firestore write mode:', mode)
+                  print('Verified exact deployed revision, health, portal asset and public-state API schema.')
+                  break
+              except Exception:
+                  time.sleep(5)
+          else:
+              raise SystemExit('Deployed service verification failed; prior revision/link are retained privately in release-state.')
+          PY
+          trap - ERR
+          if [ -f deploy/install-account-deletion-timer.sh ]; then
+            bash deploy/install-account-deletion-timer.sh
+          fi
+          if [ -f deploy/migrate-match-codes.sh ]; then
+            bash deploy/migrate-match-codes.sh
+          fi
+          if [ -f tools/game_alternative_names.py ] && [ ! -f ../release-state/game-alternative-names-v1 ]; then
+            (cd .. && .venv/bin/python -m game_platform.tools.game_alternative_names --config config.json &&
+              touch release-state/game-alternative-names-v1)
+          fi
+          if [ -f tools/publish_four_player_chess_piece_update.py ]; then
+            (
+              cd ..
+              .venv/bin/python - <<'PUBLISH'
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          script = Path('/opt/game-platform/game_platform/tools/publish_four_player_chess_piece_update.py')
+          source = subprocess.check_output(
+              ['git', '-C', '/opt/game-platform/game_platform', 'show',
+               'origin/main:tools/publish_four_player_chess_piece_update.py'], text=True
+          )
+          sys.argv = [str(script), '--config', '/opt/game-platform/config.json']
+          exec(compile(source, str(script), 'exec'), {'__name__': '__main__', '__file__': str(script)})
+          PUBLISH
+            )
+          fi
+          rm -rf "$staging"
+          REMOTE

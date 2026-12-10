@@ -1,0 +1,282 @@
+import {selectDrawerItem,ensureMatchMenuClosed,ensureMatchMenuOpen,createGame,createUser,loginAs,uniqueName} from './helpers';
+import {test,expect,type APIRequestContext,type Page} from '@playwright/test';
+import {logoutAndSignIn,seedAccounts,verifiedSignInFixtures} from './auth-fixtures';
+
+const headers=(user:any)=>({'X-User-Id':user.id,'X-User-Password':user.password});
+async function createMatch(request:APIRequestContext,user:any,gameId:string) {
+  const response=await request.post('/matches',{headers:headers(user),data:{game_id:gameId}});
+  expect(response.ok(),await response.text()).toBeTruthy();return response.json();
+}
+async function acceptInvite(request:APIRequestContext,host:any,guest:any,matchId:string) {
+  const invite=await (await request.post(`/matches/${matchId}/invites`,{headers:headers(host),data:{}})).json();
+  const accepted=await request.post(`/invites/${invite.token}/accept`,{headers:headers(guest)});expect(accepted.ok()).toBeTruthy();
+}
+async function inbox(request:APIRequestContext,user:any) {
+  const response=await request.get('/users/me/notifications',{headers:headers(user)});
+  expect(response.ok(),await response.text()).toBeTruthy();return response.json();
+}
+async function move(request:APIRequestContext,user:any,matchId:string,cell:number,expectedMoveCount:number) {
+  const response=await request.post(`/matches/${matchId}/moves`,{headers:headers(user),data:{move:{cell},expected_move_count:expectedMoveCount}});
+  expect(response.ok(),await response.text()).toBeTruthy();return response.json();
+}
+async function fakeWebPush(page:Page) {
+  const vapid=Buffer.alloc(65).toString('base64url');
+  await page.route('**/push/config',route=>route.fulfill({json:{enabled:true,native_enabled:false,vapid_public_key:vapid}}));
+  await page.addInitScript(()=>{
+    let subscription:any=null;
+    (window as any).__notificationPrompts=0;
+    class NotificationStub {
+      static permission='default';
+      static async requestPermission(){(window as any).__notificationPrompts++;this.permission='granted';return 'granted';}
+    }
+    Object.defineProperty(window,'Notification',{configurable:true,value:NotificationStub});
+    Object.defineProperty(window,'PushManager',{configurable:true,value:class {}});
+    const b64=(length:number)=>btoa(String.fromCharCode(...new Uint8Array(length))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+    const registration={pushManager:{
+      getSubscription:async()=>subscription,
+      subscribe:async(options:any)=>subscription={endpoint:`https://fcm.googleapis.com/fcm/send/e2e-${Math.random().toString(16).slice(2)}`,options,expirationTime:null,toJSON(){return {endpoint:this.endpoint,keys:{p256dh:b64(65),auth:b64(16)}};},async unsubscribe(){subscription=null;return true;}},
+    }};
+    const worker=new EventTarget() as any;
+    worker.register=async()=>registration;worker.getRegistration=async()=>registration;worker.ready=Promise.resolve(registration);
+    Object.defineProperty(navigator,'serviceWorker',{configurable:true,value:worker});
+  });
+}
+
+test.beforeEach(async({baseURL})=>{if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Notification acceptance uses only a disposable loopback server.');});
+
+test('a current account still sees a failed notification enrollment',async({page,request})=>{
+  const alice=await createUser(request,uniqueName('Current enrollment'));
+  await fakeWebPush(page);await loginAs(page,alice);
+  await page.route('**/push/subscriptions',route=>route.fulfill(route.request().method()==='POST'?{status:503,json:{detail:'Current device enrollment failed.'}}:{json:[]}));
+  await page.goto('/portal');await selectDrawerItem(page,'account');
+  await page.getByRole('button',{name:'Enable on this device',exact:true}).click();
+  await expect(page.getByText('Not enabled on this device',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await expect(page.getByText('Current device enrollment failed.',{exact:true})).toBeVisible();
+});
+
+test('a rejected enrollment from the previous account stays out of the next account and report',async({page,request})=>{
+  const alice=await createUser(request,uniqueName('Enrollment Alice')),bob=await createUser(request,uniqueName('Enrollment Bob'));
+  const marker='private-alice-enrollment-failure';
+  await fakeWebPush(page);await verifiedSignInFixtures(page,[alice,bob]);await seedAccounts(page,[alice,bob]);
+  let release!:()=>void,entered!:()=>void;
+  const held=new Promise<void>(resolve=>{release=resolve;}),requested=new Promise<void>(resolve=>{entered=resolve;});
+  const subscriptions=new Map<string,any>();
+  await page.route('**/push/subscriptions',async route=>{
+    const id=route.request().headers()['x-user-id'];
+    if(route.request().method()==='POST'){
+      if(id===alice.id){entered();await held;return route.fulfill({status:403,json:{detail:marker}});}
+      subscriptions.set(id,route.request().postDataJSON());
+    }
+    return route.fulfill({json:subscriptions.has(id)?[subscriptions.get(id)]:[]});
+  });
+  await page.goto('/portal');await selectDrawerItem(page,'account');
+  await page.getByRole('button',{name:'Enable on this device',exact:true}).click();await requested;
+  await logoutAndSignIn(page,bob);
+  const failed=page.waitForResponse(response=>response.url().endsWith('/push/subscriptions')&&response.request().method()==='POST'&&response.status()===403);
+  release();await failed;
+  // A completed current-account enrollment proves that the old operation has
+  // finished and the controller queue advanced, without a timing-only wait.
+  await selectDrawerItem(page,'account');
+  await expect(page.getByText('Enabled on this device',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();
+  await expect(page.getByText(marker,{exact:false})).toHaveCount(0);
+  let report:any;
+  await page.route('**/bug-reports',async route=>{report=route.request().postDataJSON();return route.fulfill({status:201,json:{id:'notification-privacy-fixture'}});});
+  await page.getByRole('button',{name:'Report a bug or request a feature',exact:true}).click();
+  await page.getByRole('textbox',{name:'Bug or feature request',exact:true}).fill('Bob reports a separate issue after changing accounts.');
+  await page.getByRole('button',{name:'Send report',exact:true}).click();
+  await expect.poll(()=>report).toBeTruthy();
+  expect(JSON.stringify(report)).not.toContain(marker);
+});
+
+test('a turn update appears in-app with push disabled and opens its match',async({page,request})=>{
+  const alice=await createUser(request,uniqueName('Match host')),bob=await createUser(request,uniqueName('Match opponent'));
+  await request.patch(`/users/${bob.id}`,{headers:headers(bob),data:{notifications_enabled:false}});
+  const match=await createMatch(request,bob,await createGame(request,uniqueName('Turn notification game')));
+  await acceptInvite(request,bob,alice,match.id);
+  await loginAs(page,bob);await page.goto('/portal');
+  await move(request,alice,match.id,0,0);
+  const entry=(await inbox(request,bob)).items.find((item:any)=>item.event==='turn');expect(entry).toBeTruthy();
+  await selectDrawerItem(page,'notifications');
+  const notification=page.getByTestId(`notification-${entry.id}`);await expect(notification).toBeVisible();await notification.click();
+  await expect(page).toHaveURL(new RegExp(`/match/${match.invite_code}$`));
+  await expect(page.getByRole('heading',{name:'Notifications',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeVisible();
+  expect((await inbox(request,bob)).items.some((item:any)=>item.id===entry.id)).toBe(false);
+});
+
+test('a free rematch starts with both players and the opponent can open it from the inbox',async({page,request})=>{
+  const alice=await createUser(request,uniqueName('Rematch host')),bob=await createUser(request,uniqueName('Rematch recipient'));
+  const match=await createMatch(request,bob,await createGame(request,uniqueName('Rematch game')));await acceptInvite(request,bob,alice,match.id);
+  for(const [index,cell]of [0,3,1,4,2].entries()){
+    const moved=await request.post(`/matches/${match.id}/moves`,{headers:headers(index%2?bob:alice),data:{move:{cell},expected_move_count:index}});expect(moved.ok(),await moved.text()).toBeTruthy();
+  }
+  const requester=await page.context().newPage();
+  await loginAs(requester,alice);await requester.goto(`/portal#match=${match.id}`);
+  const created=requester.waitForResponse(response=>response.request().method()==='POST'&&
+    new URL(response.url()).pathname===`/matches/${match.id}/rematch`);
+  await requester.getByTestId('match-menu-button').click();
+  await requester.getByRole('dialog',{name:'Match menu',exact:true}).getByRole('button',{name:'Play again',exact:true}).click();
+  const rematch=await created;expect(rematch.ok()).toBeTruthy();const next=await rematch.json();
+  expect(next.status).toBe('ongoing');
+  expect(next.players.map((player:any)=>player.user_id)).toEqual([alice.id,bob.id]);
+  await expect(requester).toHaveURL(new RegExp(`/match/${next.invite_code}$`));
+  await requester.close();
+  const entry=(await inbox(request,bob)).items.find((item:any)=>item.event==='rematch_started');expect(entry).toBeTruthy();
+  await loginAs(page,bob);await page.goto('/portal');await selectDrawerItem(page,'notifications');
+  await page.getByTestId(`notification-${entry.id}`).click();
+  await expect(page).toHaveURL(new RegExp(`/match/${next.invite_code}$`));
+  await expect(page.getByTestId('game-stage')).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Notifications',exact:true})).toHaveCount(0);
+  expect((await inbox(request,bob)).items.some((item:any)=>item.id===entry.id)).toBe(false);
+  await move(request,alice,next.id,0,0);
+  await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeEnabled();
+});
+
+test('opening a paid rematch request leaves the stake untouched until the opponent accepts',async({page,request},info)=>{
+  const wallet=(name:string)=>({id:`paid-rematch-${info.project.name}-${info.retry}-${name}`,password:'paid-match-test-wallet'});
+  const alice=wallet('alice'),bob=wallet('bob'),gameId=await createGame(request,uniqueName('Paid rematch'));
+  const original=await request.post('/matches',{headers:headers(bob),data:{game_id:gameId,bet_per_player:1}});
+  expect(original.ok(),await original.text()).toBeTruthy();
+  const match=await original.json();
+  await acceptInvite(request,bob,alice,match.id);
+  for(const [index,cell]of [0,3,1,4,2].entries())await move(request,index%2?bob:alice,match.id,cell,index);
+  const profile=async()=>(await request.get(`/users/${bob.id}`,{headers:headers(bob)})).json();
+  const before=await profile();
+  const response=await request.post(`/matches/${match.id}/rematch`,{headers:headers(alice)});
+  expect(response.ok(),await response.text()).toBeTruthy();
+  const next=await response.json();
+  const entry=(await inbox(request,bob)).items.find((item:any)=>item.event==='rematch_request'&&item.match_id===next.id);
+  expect(entry).toBeTruthy();
+  await loginAs(page,{...before,...bob});await page.goto('/portal#matches');
+  await selectDrawerItem(page,'notifications');
+  await page.getByTestId(`notification-${entry.id}`).click();
+  await expect(page).toHaveURL(new RegExp(`/match/${next.invite_code}$`));
+  await page.reload();
+  await expect(page.getByText('1 tokens per person',{exact:true})).toBeVisible();
+  await expect(page.getByRole('button',{name:'Decline rematch',exact:true})).toBeVisible();
+  expect((await profile()).token_balance).toBe(before.token_balance);
+  await page.getByRole('button',{name:'Accept rematch',exact:true}).click();
+  await expect(page.getByTestId('game-stage')).toBeVisible();
+  expect((await profile()).token_balance).toBe(before.token_balance-1);
+});
+
+test('the inbox updates automatically, keeps one named opponent update per match, and clears it when opened',async({page,request})=>{
+  test.setTimeout(90000);
+  const alice=await createUser(request,uniqueName('Moving opponent')),bob=await createUser(request,uniqueName('Inbox player'));
+  const match=await createMatch(request,bob,await createGame(request,uniqueName('Live inbox game')));await acceptInvite(request,bob,alice,match.id);
+  // This fixture starts with the host's join notification already read.
+  const joined=(await inbox(request,bob)).items.find((item:any)=>item.event==='player_joined');
+  const read=await request.post(`/users/me/notifications/${joined.id}/read`,{headers:headers(bob)});
+  expect(read.ok()).toBeTruthy();
+  await loginAs(page,bob);await page.goto('/portal');await selectDrawerItem(page,'notifications');
+  const dialog=page.getByRole('dialog'),rows=dialog.locator('[data-testid^="notification-"]');
+  await expect(page.getByText('No notifications yet.',{exact:true})).toBeVisible();
+  for(const name of ['Refresh','Open','Mark read'])await expect(dialog.getByRole('button',{name,exact:true})).toHaveCount(0);
+
+  await move(request,alice,match.id,0,0);
+  const first=(await inbox(request,bob)).items[0];expect(first.event).toBe('turn');
+  await expect(page.getByTestId(`notification-${first.id}`)).toBeVisible({timeout:15000});
+  await expect(rows).toHaveCount(1);
+  await move(request,bob,match.id,3,1);await move(request,alice,match.id,1,2);
+  const updated=await inbox(request,bob);expect(updated.items).toHaveLength(1);
+  const latest=updated.items[0];expect(latest.id).not.toBe(first.id);
+  expect(latest.body).toContain(`${alice.display_name} moved. Your turn`);
+  const notification=page.getByTestId(`notification-${latest.id}`);
+  await expect(notification).toBeVisible({timeout:15000});await expect(rows).toHaveCount(1);
+  await expect(page.getByTestId(`notification-${first.id}`)).toHaveCount(0);
+  await expect(notification).toContainText(`${alice.display_name} moved. Your turn`);
+
+  let refused=false;
+  await page.route(`**/users/me/notifications/${latest.id}/read`,route=>{
+    if(!refused){refused=true;return route.fulfill({status:503,json:{detail:'Please try opening this notification again.'}});}
+    return route.continue();
+  });
+  await notification.click();await expect(notification).toContainText('Please try opening this notification again.');
+  expect((await inbox(request,bob)).items.map((item:any)=>item.id)).toEqual([latest.id]);
+  await notification.click();await expect(page).toHaveURL(new RegExp(`/match/${match.invite_code}$`));
+  await expect(page.getByRole('heading',{name:'Notifications',exact:true})).toHaveCount(0);
+  expect((await inbox(request,bob)).items).toEqual([]);
+  await ensureMatchMenuOpen(page);
+  await selectDrawerItem(page,'notifications');
+  await expect(page.getByText('No notifications yet.',{exact:true})).toBeVisible();await expect(rows).toHaveCount(0);
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();await page.reload();await ensureMatchMenuOpen(page);
+  await selectDrawerItem(page,'notifications');
+  await expect(page.getByText('No notifications yet.',{exact:true})).toBeVisible();
+
+  await move(request,bob,match.id,4,3);await move(request,alice,match.id,8,4);
+  const next=(await inbox(request,bob)).items[0];expect(next.id).not.toBe(latest.id);
+  await expect(page.getByTestId(`notification-${next.id}`)).toBeVisible({timeout:15000});await expect(rows).toHaveCount(1);
+});
+
+test('first confirmed turn handoff asks once and profile controls register and disable web push',async({page,request})=>{
+  const alice=await createUser(request,uniqueName('Notification player')),bob=await createUser(request,uniqueName('Other player'));
+  const match=await createMatch(request,bob,await createGame(request,uniqueName('Consent game')));await acceptInvite(request,bob,alice,match.id);
+  await fakeWebPush(page);await loginAs(page,alice);await page.goto(`/portal#match=${match.id}`);
+  const playCell=async(name:string)=>{
+    const [response]=await Promise.all([
+      page.waitForResponse(response=>response.request().method()==='POST'&&new URL(response.url()).pathname===`/matches/${match.id}/moves`),
+      page.getByRole('button',{name,exact:true}).click(),
+    ]);
+    expect(response.ok(),await response.text()).toBeTruthy();
+  };
+  await playCell('Cell 1');
+  await expect(page.getByRole('dialog',{name:'Match menu',exact:true})).toHaveCount(0);
+  await expect(page.getByRole('heading',{name:'Know when it’s your turn',exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>(window as any).__notificationPrompts)).toBe(0);
+  await page.getByRole('button',{name:'Not now',exact:true}).click();
+  await ensureMatchMenuClosed(page);
+  const moved=await request.post(`/matches/${match.id}/moves`,{headers:headers(bob),data:{move:{cell:3},expected_move_count:1}});expect(moved.ok()).toBeTruthy();
+  await playCell('Cell 2');
+  await expect(page.getByRole('heading',{name:'Know when it’s your turn',exact:true})).toHaveCount(0);
+  await ensureMatchMenuOpen(page);
+  await selectDrawerItem(page,'account');
+  const toggle=page.getByRole('switch',{name:'Push notifications',exact:true});await expect(toggle).toBeChecked();
+  await toggle.click();await expect(toggle).not.toBeChecked();
+  await expect.poll(async()=>(await (await request.get(`/users/${alice.id}`,{headers:headers(alice)})).json()).notifications_enabled).toBe(false);
+  await toggle.click();await expect(toggle).toBeChecked();await expect(page.getByText('Enabled on this device',{exact:true})).toBeVisible();
+  expect(await page.evaluate(()=>(window as any).__notificationPrompts)).toBe(1);
+  const subscriptions=await request.get('/push/subscriptions',{headers:headers(alice)});expect((await subscriptions.json()).length).toBe(1);
+  await toggle.click();await expect(toggle).not.toBeChecked();
+  await expect.poll(async()=>(await (await request.get('/push/subscriptions',{headers:headers(alice)})).json()).length).toBe(0);
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();await page.reload();
+  await expect(page.getByRole('heading',{name:'Know when it’s your turn',exact:true})).toHaveCount(0);
+});
+
+test('a late refresh of the previous match cannot undo opening a turn notification',async({page,request})=>{
+  const owner=await createUser(request,uniqueName('Notification recipient'));
+  const other=await createUser(request,uniqueName('Notification opponent'));
+  const game=await createGame(request,uniqueName('Notification navigation'));
+  const waiting=await createMatch(request,owner,game);
+  const ongoing=await createMatch(request,owner,game);
+  await acceptInvite(request,owner,other,ongoing.id);
+  await move(request,other,ongoing.id,0,0);
+  const item=(await inbox(request,owner)).items.find((entry:any)=>entry.event==='turn'&&entry.match_id===ongoing.id);
+  expect(item).toBeTruthy();
+  await loginAs(page,owner);
+  await page.goto('/portal#match='+waiting.id);
+  await expect(page).toHaveURL(new RegExp('/match/'+waiting.invite_code+'$'));
+  await selectDrawerItem(page,'notifications');
+  let releaseNew!:()=>void,releaseOld!:()=>void;
+  const opening=new Promise<void>(resolve=>{releaseNew=resolve;});
+  const polling=new Promise<void>(resolve=>{releaseOld=resolve;});
+  const previewPath='/invites/'+ongoing.invite_code;
+  await page.route('**'+previewPath,async route=>{await opening;await route.continue();});
+  const requested=page.waitForRequest(request=>new URL(request.url()).pathname===previewPath);
+  await page.getByTestId('notification-'+item.id).click();
+  await requested;
+  const oldPoll=page.waitForRequest(request=>new URL(request.url()).pathname==='/matches/'+waiting.id);
+  await page.route('**/matches/'+waiting.id,async route=>{await polling;await route.continue();});
+  try {
+    await oldPoll;
+    releaseNew();
+    await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeEnabled();
+    const finished=page.waitForResponse(response=>new URL(response.url()).pathname==='/matches/'+waiting.id);
+    releaseOld();await (await finished).finished();
+    // The next poll must follow the notification's board after the old response settles.
+    const next=await page.waitForRequest(request=>new URL(request.url()).pathname.match(/^\/matches\/[^/]+$/)!==null);
+    expect(new URL(next.url()).pathname).toBe('/matches/'+ongoing.id);
+    await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeEnabled();
+  } finally {releaseNew();releaseOld();}
+});

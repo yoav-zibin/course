@@ -1,0 +1,1694 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://buildplay.fun/games/declarative/schema",
+  "title": "BuildPlay Declarative UI v1",
+  "description": "Portable JSON scene contract. The reducer is pure ES2020 JavaScript defining gameUI.reduce(message, localState). No game HTML or browser APIs are required. Geometry uses viewport logical units; positions are relative to a board. Grid cell IDs are row-major decimal strings. Hex, graph and track boards provide explicit cells. Reference and size checks also apply at submission/runtime. Optional gameUI.getLastMoveAnimations(view, scene) supplies ordered piece paths from the last accepted move in the filtered view. Reducer responses may opt into explicit scene animations for local interactions and accepted moves.",
+  "type": "object",
+  "properties": {
+    "format": {
+      "const": "buildplay-ui"
+    },
+    "version": {
+      "const": 1
+    },
+    "viewport": {
+      "type": "object",
+      "properties": {
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "camera_enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Whether users can zoom or pan the board using pinch, wheel, background drag or keyboard camera shortcuts. False keeps the automatically fitted board fixed while preserving piece interactions. Two-finger gestures cancel unfinished piece interactions in either mode."
+        },
+        "camera_controls": {
+          "type": "boolean",
+          "default": false,
+          "description": "Opt in to visible zoom and reset buttons when camera movement is enabled."
+        }
+      },
+      "required": [
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    },
+    "motion": {
+      "type": "object",
+      "description": "Optional timing policy. Automatic movement animates opponent moves; explicit response animations can opt into own-turn and local interaction animation. Timings never authorize or compute moves.",
+      "properties": {
+        "move_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "roll_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "roll_settle_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "turn_pause_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "animate_own": {
+          "type": "boolean",
+          "description": "Accepted for compatibility only; ignored during live play. Use explicit response animations to opt into own-turn animation."
+        },
+        "scene_transitions": {
+          "type": "boolean",
+          "description": "Animate visible pieces entering, changing or leaving on opponent moves."
+        },
+        "easing": {
+          "enum": [
+            "ease-out",
+            "ease-in-out-quad"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "assets": {
+      "type": "object",
+      "maxProperties": 128,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "pattern": "^[A-Za-z0-9_.:-]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/asset"
+      }
+    },
+    "boards": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/board"
+      },
+      "maxItems": 32,
+      "minItems": 1
+    },
+    "piece_types": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 128,
+      "propertyNames": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 80,
+        "pattern": "^[A-Za-z0-9_.:-]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/piece_type"
+      }
+    },
+    "strings": {
+      "type": "object",
+      "maxProperties": 400,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+      },
+      "additionalProperties": {
+        "type": "string",
+        "maxLength": 1000
+      }
+    },
+    "ui_code": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200000
+    }
+  },
+  "required": [
+    "format",
+    "version",
+    "viewport",
+    "boards",
+    "piece_types",
+    "ui_code"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "asset": {
+      "type": "object",
+      "properties": {
+        "uri": {
+          "type": "string",
+          "maxLength": 240000,
+          "pattern": "^data:image/(png|jpeg|svg\\+xml);base64,[A-Za-z0-9+/=]+$"
+        },
+        "media_type": {
+          "enum": [
+            "image/png",
+            "image/jpeg",
+            "image/svg+xml"
+          ]
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "alt": {
+          "type": "string",
+          "maxLength": 4000
+        }
+      },
+      "required": [
+        "uri",
+        "media_type"
+      ],
+      "additionalProperties": false
+    },
+    "point": {
+      "type": "object",
+      "properties": {
+        "x": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "position": {
+      "type": "object",
+      "properties": {
+        "cell": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "x": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "oneOf": [
+        {
+          "required": [
+            "cell"
+          ],
+          "not": {
+            "anyOf": [
+              {
+                "required": [
+                  "x"
+                ]
+              },
+              {
+                "required": [
+                  "y"
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "required": [
+            "x",
+            "y"
+          ],
+          "not": {
+            "required": [
+              "cell"
+            ]
+          }
+        }
+      ]
+    },
+    "cell": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "x": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+        }
+      },
+      "required": [
+        "id",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "board": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "kind": {
+          "enum": [
+            "grid",
+            "hex",
+            "graph",
+            "track",
+            "free",
+            "zone"
+          ]
+        },
+        "x": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "rows": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "columns": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+        },
+        "alternate_color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+        },
+        "line_color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+        },
+        "background_asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "cells": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cell"
+          },
+          "maxItems": 2048
+        },
+        "links": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "from": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              },
+              "to": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 80,
+                "pattern": "^[A-Za-z0-9_.:-]+$"
+              }
+            },
+            "required": [
+              "from",
+              "to"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "x",
+        "y",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "grid"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rows",
+              "columns"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "enum": [
+                  "hex",
+                  "graph",
+                  "track"
+                ]
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "cells"
+            ]
+          }
+        }
+      ]
+    },
+    "piece_type": {
+      "type": "object",
+      "properties": {
+        "shape": {
+          "enum": [
+            "circle",
+            "hex",
+            "rect",
+            "card",
+            "dice",
+            "image",
+            "text",
+            "card_pile",
+            "counter",
+            "group"
+          ]
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "height": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+        },
+        "text_color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+        },
+        "border_color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "back_asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "description": "Artwork for face=back. Front artwork and text must remain hidden when the piece is face down."
+        },
+        "action_outline": {
+          "enum": [
+            "rect",
+            "ellipse",
+            "none"
+          ],
+          "description": "Host action outline shape; none is appropriate for artwork already styled as a button. Does not change accessibility or legal actions."
+        },
+        "font_size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "shape"
+      ],
+      "additionalProperties": false
+    },
+    "piece": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "type": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "board": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "aria_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "z": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "face": {
+          "enum": [
+            "front",
+            "back"
+          ]
+        },
+        "move_targets": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "^[A-Za-z0-9_.:-]+$"
+          },
+          "maxItems": 2048,
+          "uniqueItems": true
+        },
+        "actions": {
+          "type": "array",
+          "description": "Available piece operations, used by hosts to show persistent action hints. rotate offers clockwise and counterclockwise 90-degree tools; flip offers a mirror tool. Nonempty move_targets always implies move. Omit for legacy tap behavior; use [] and no move_targets for a passive piece. Rotation/scale presentation values alone do not grant actions.",
+          "items": {
+            "enum": [
+              "tap",
+              "move",
+              "rotate",
+              "flip",
+              "scale"
+            ]
+          },
+          "maxItems": 5,
+          "uniqueItems": true
+        },
+        "selected": {
+          "type": "boolean"
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "draggable": {
+          "type": "boolean",
+          "description": "Deprecated compatibility field. Declare movement with move_targets.",
+          "deprecated": true
+        },
+        "animation": {
+          "type": "object",
+          "description": "Optional host-rendered visual event. Keep the key stable for the same event. Roll, notice, pulse and card-flip effects are visual only; they do not alter game state or grant actions.",
+          "properties": {
+            "kind": {
+              "enum": [
+                "roll",
+                "move",
+                "notice",
+                "pulse",
+                "flip"
+              ]
+            },
+            "duration_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5000
+            },
+            "delay_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5000
+            },
+            "key": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80,
+              "pattern": "^[A-Za-z0-9_.:-]+$"
+            },
+            "z": {
+              "type": "number",
+              "minimum": -1000000,
+              "maximum": 1000000,
+              "description": "Temporary painter order during playback. Defaults to 100001 above stationary artwork and scene decorations. Values through 100000 draw inline with pieces; larger values draw in the animation overlay. Resting Piece.z is restored after playback."
+            }
+          },
+          "required": [
+            "kind",
+            "key"
+          ],
+          "additionalProperties": false
+        },
+        "parent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "description": "ID of a same-board parent. Children use local x/y from its artwork center. The root owns group actions."
+        },
+        "pivot": {
+          "$ref": "#/$defs/point",
+          "description": "Local offset from the artwork center to the pivot located at position, before scale and rotation."
+        },
+        "mirror_x": {
+          "type": "boolean",
+          "description": "Reflect horizontally in local coordinates before rotation. Descendants inherit the reflection."
+        },
+        "mirror_y": {
+          "type": "boolean",
+          "description": "Reflect vertically in local coordinates before rotation. Descendants inherit the reflection."
+        },
+        "count": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000000,
+          "description": "Public item count. Required for a card_pile. Also available on counter pieces."
+        },
+        "die_value": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 6,
+          "description": "Public die face. Zero draws a blank, one through six draw pips."
+        },
+        "hand": {
+          "type": "object",
+          "properties": {
+            "index": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 2047
+            },
+            "count": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2048
+            },
+            "columns": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 2048
+            },
+            "spacing": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            },
+            "row_spacing": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 100000
+            }
+          },
+          "required": [
+            "index",
+            "count",
+            "spacing"
+          ],
+          "additionalProperties": false,
+          "description": "Board layout for one card. The anchor centers the first row. Index starts at zero and must be below count."
+        }
+      },
+      "required": [
+        "id",
+        "type",
+        "board",
+        "position"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "actions"
+            ],
+            "properties": {
+              "actions": {
+                "contains": {
+                  "const": "move"
+                }
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "move_targets"
+            ],
+            "properties": {
+              "move_targets": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "hit_area": {
+          "type": "object",
+          "description": "Optional interaction rectangle in logical units relative to the target center. It expands declared tap/drop geometry without changing the visible marker or granting a move.",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            },
+            "y": {
+              "type": "number",
+              "minimum": -100000,
+              "maximum": 100000
+            },
+            "width": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100000
+            },
+            "height": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 100000
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height"
+          ],
+          "additionalProperties": false
+        },
+        "hit_shape": {
+          "description": "Optional line or polygon interaction zone, with coordinates in logical units relative to the target position. The host draws the shape as the marker. It replaces hit_area (declaring both is invalid) and does not grant a move.",
+          "oneOf": [
+            {
+              "type": "object",
+              "description": "A line segment with rounded ends; taps within width/2 of the segment hit it.",
+              "properties": {
+                "kind": {
+                  "const": "line"
+                },
+                "from": {
+                  "$ref": "#/$defs/point"
+                },
+                "to": {
+                  "$ref": "#/$defs/point"
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100000
+                }
+              },
+              "required": [
+                "kind",
+                "from",
+                "to",
+                "width"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "description": "A filled polygon of 3 to 32 corners; taps inside it hit it.",
+              "properties": {
+                "kind": {
+                  "const": "polygon"
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 32,
+                  "items": {
+                    "$ref": "#/$defs/point"
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "points"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "board": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "aria_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4000
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+        },
+        "preview": {
+          "type": "array",
+          "description": "Ghost cells the host draws on this target's board while the destination is hovered, focused, dragged over or armed by a first touch tap (the second tap places). Presentation only: the server still validates the move.",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "$ref": "#/$defs/preview_cell"
+          }
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$",
+          "description": "Optional inert artwork for the destination marker, fitted into hit_area or the default marker bounds. Label remains the accessible name."
+        }
+      },
+      "required": [
+        "id",
+        "board",
+        "position"
+      ],
+      "not": {
+        "required": [
+          "hit_area",
+          "hit_shape"
+        ]
+      },
+      "additionalProperties": false
+    },
+    "preview_cell": {
+      "type": "object",
+      "properties": {
+        "position": {
+          "$ref": "#/$defs/position"
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+        },
+        "asset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    "control": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "kind": {
+          "enum": [
+            "button",
+            "number",
+            "choice",
+            "text"
+          ]
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ]
+        },
+        "min": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "max": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "step": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              },
+              "label": {
+                "type": "string",
+                "maxLength": 4000
+              }
+            },
+            "required": [
+              "value",
+              "label"
+            ],
+            "additionalProperties": false
+          },
+          "maxItems": 100
+        },
+        "disabled": {
+          "type": "boolean"
+        },
+        "clock_deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "label",
+        "kind"
+      ],
+      "dependentSchemas": {
+        "clock_deadline_ms": {
+          "properties": {
+            "kind": {
+              "const": "button"
+            }
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "label": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "x": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "y": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+        },
+        "clock_deadline_ms": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "font_size": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "id",
+        "text",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "path": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          },
+          "maxItems": 4096,
+          "minItems": 2
+        },
+        "color": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$"
+        },
+        "width": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100000
+        }
+      },
+      "required": [
+        "id",
+        "points"
+      ],
+      "additionalProperties": false
+    },
+    "scene": {
+      "type": "object",
+      "properties": {
+        "pieces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/piece"
+          },
+          "maxItems": 2048
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/target"
+          },
+          "maxItems": 2048
+        },
+        "labels": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/label"
+          },
+          "maxItems": 128
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          },
+          "maxItems": 128
+        },
+        "paths": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/path"
+          },
+          "maxItems": 128
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "response": {
+      "type": "object",
+      "properties": {
+        "scene": {
+          "$ref": "#/$defs/scene"
+        },
+        "local_state": {},
+        "make_move": {},
+        "last_move_animations": {
+          "description": "Optional result of getLastMoveAnimations(view, scene). Ordered, sequential piece paths ending in the final scene. Null or omission uses legacy inference; [] suppresses positional animation. Hosts animate known opponent moves only. Total duration is at most 30000ms.",
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/moveAnimation"
+              },
+              "maxItems": 128
+            }
+          ]
+        },
+        "animations": {
+          "type": "array",
+          "description": "Optional explicit per-response animations from declared transforms to the final scene, running in parallel. May animate local interactions and accepted own moves; overrides automatic opponent animation for this response. [] updates immediately. Repeated per-piece keys do not replay; initial/reload, reduced motion and unsafe history jumps settle immediately and consume keys.",
+          "items": {
+            "$ref": "#/$defs/sceneAnimation"
+          },
+          "maxItems": 128
+        },
+        "timeline": {
+          "$ref": "#/$defs/timeline"
+        }
+      },
+      "required": [
+        "scene"
+      ],
+      "additionalProperties": false,
+      "not": {
+        "required": [
+          "timeline",
+          "animations"
+        ]
+      }
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "tap",
+            "drop",
+            "change",
+            "rotate",
+            "flip",
+            "scale"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "piece_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "target_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "value": {
+          "type": [
+            "string",
+            "number",
+            "boolean",
+            "null"
+          ],
+          "maxLength": 4000
+        },
+        "delta": {
+          "type": "number",
+          "description": "Requested relative clockwise rotation in degrees. The reducer applies or rejects it; the host never changes authoritative state.",
+          "minimum": -360,
+          "maximum": 360,
+          "not": {
+            "const": 0
+          }
+        },
+        "factor": {
+          "type": "number",
+          "description": "Requested positive relative scale multiplier. The reducer owns the resulting scene or move.",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "type",
+        "id"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "drop"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "piece_id",
+              "target_id"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "rotate"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "delta"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "delta"
+              ]
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "scale"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "factor"
+            ]
+          },
+          "else": {
+            "not": {
+              "required": [
+                "factor"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "state_changed": {
+      "type": "object",
+      "description": "The existing platform Game API viewer message. Only the viewer-filtered state/view belongs here; never send authoritative hidden state. Additional platform metadata is permitted for forwards compatibility.",
+      "properties": {
+        "type": {
+          "const": "state_changed"
+        },
+        "state": {},
+        "view": {},
+        "status": {
+          "enum": [
+            "ongoing",
+            "over"
+          ]
+        },
+        "my_player_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 9
+        },
+        "acting_for_player_index": {
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 9
+        },
+        "move_count": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "last_move_player_index": {
+          "description": "Actor of the last accepted move, independent of whose turn is next. Unknown or no move is null. During live play, hosts animate only known opponent actors and the viewer's own moves update immediately unless the reducer explicitly returns animations. Legacy inferred history animations may show every actor; game-declared paths animate only forward adjacent opponent moves.",
+          "type": [
+            "integer",
+            "null"
+          ],
+          "minimum": 0,
+          "maximum": 9
+        },
+        "players": {
+          "type": "array",
+          "maxItems": 10,
+          "items": {
+            "type": "object"
+          }
+        },
+        "turn_of_player_indices": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 9
+          },
+          "maxItems": 10,
+          "uniqueItems": true
+        },
+        "strings": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string",
+            "maxLength": 4000
+          },
+          "maxProperties": 400
+        },
+        "locale": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "direction": {
+          "enum": [
+            "ltr",
+            "rtl"
+          ]
+        },
+        "presentation_history": {
+          "type": "array",
+          "maxItems": 12,
+          "description": "Recent ordered viewer-filtered presentation snapshots, never authoritative hidden state or acting permissions. Consumers only use entries at or before the current move_count; metadata may be omitted.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "view": {},
+              "move_count": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "last_move_player_index": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0,
+                "maximum": 9
+              }
+            },
+            "required": [
+              "view",
+              "move_count"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "type",
+        "view",
+        "status",
+        "acting_for_player_index"
+      ],
+      "additionalProperties": true
+    },
+    "ui_event": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "const": "ui_event"
+        },
+        "event": {
+          "$ref": "#/$defs/event"
+        },
+        "state_changed": {
+          "$ref": "#/$defs/state_changed"
+        }
+      },
+      "required": [
+        "type",
+        "event",
+        "state_changed"
+      ],
+      "additionalProperties": false
+    },
+    "message": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/state_changed"
+        },
+        {
+          "$ref": "#/$defs/ui_event"
+        }
+      ]
+    },
+    "moveAnimationPoint": {
+      "type": "object",
+      "properties": {
+        "board": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        }
+      },
+      "required": [
+        "board",
+        "position"
+      ],
+      "additionalProperties": false
+    },
+    "moveAnimation": {
+      "type": "object",
+      "properties": {
+        "piece_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "path": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/moveAnimationPoint"
+          },
+          "minItems": 2,
+          "maxItems": 64
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000,
+          "description": "Temporary painter order during playback. Defaults to 100001 above stationary artwork and scene decorations. Values through 100000 draw inline with pieces; larger values draw in the animation overlay. Resting Piece.z is restored after playback."
+        }
+      },
+      "required": [
+        "piece_id",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "sceneAnimationFrom": {
+      "type": "object",
+      "description": "Transform overrides. A board qualifies a position on a root piece or an exit. Child positions within the scene use local x/y.",
+      "properties": {
+        "board": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "position": {
+          "$ref": "#/$defs/position"
+        },
+        "rotation": {
+          "type": "number",
+          "minimum": -100000,
+          "maximum": 100000
+        },
+        "scale": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 100
+        },
+        "opacity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "required": [
+            "position"
+          ]
+        },
+        {
+          "required": [
+            "rotation"
+          ]
+        },
+        {
+          "required": [
+            "scale"
+          ]
+        },
+        {
+          "required": [
+            "opacity"
+          ]
+        }
+      ],
+      "dependentRequired": {
+        "board": [
+          "position"
+        ]
+      }
+    },
+    "sceneAnimation": {
+      "type": "object",
+      "properties": {
+        "piece_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "from": {
+          "$ref": "#/$defs/sceneAnimationFrom"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "delay_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000,
+          "description": "Temporary painter order during playback. Defaults to 100001 above stationary artwork and scene decorations. Values through 100000 draw inline with pieces; larger values draw in the animation overlay. Resting Piece.z is restored after playback."
+        }
+      },
+      "required": [
+        "piece_id",
+        "key",
+        "from"
+      ],
+      "additionalProperties": false
+    },
+    "animationClip": {
+      "type": "object",
+      "properties": {
+        "piece_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "from": {
+          "$ref": "#/$defs/sceneAnimationFrom"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "delay_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5000
+        },
+        "z": {
+          "type": "number",
+          "minimum": -1000000,
+          "maximum": 1000000,
+          "description": "Temporary painter order during playback. Defaults to 100001 above stationary artwork and scene decorations. Values through 100000 draw inline with pieces; larger values draw in the animation overlay. Resting Piece.z is restored after playback."
+        },
+        "to": {
+          "$ref": "#/$defs/sceneAnimationFrom"
+        },
+        "exit": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "piece_id"
+      ],
+      "additionalProperties": false,
+      "description": "Animate local transforms. Repeat a target in later steps for keyframes. An exit uses previously visible artwork. The final clip of a surviving piece ends at its scene pose."
+    },
+    "timeline": {
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "steps": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/animationClip"
+            },
+            "minItems": 1,
+            "maxItems": 128
+          },
+          "minItems": 1,
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "key",
+        "steps"
+      ],
+      "additionalProperties": false,
+      "description": "A keyed series of steps. Clips in a step play together. Each subsequent step waits for the preceding step to finish."
+    }
+  }
+}

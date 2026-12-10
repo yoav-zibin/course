@@ -1,0 +1,84 @@
+import {expect, test, type Route} from '@playwright/test';
+import {createGame, createUser, loginAs, uniqueName} from './helpers';
+
+test('Random opponent plays and rematches in viewable matches', async ({page, request}) => {
+  const first = await createUser(request, uniqueName('First player'));
+  const second = await createUser(request, uniqueName('Second player'));
+  const gameId = await createGame(request, uniqueName('Random opponent game'));
+  await loginAs(page, first);
+  await page.goto(`/portal#game=${gameId}`);
+  await expect(page.getByTestId('play-random')).toContainText('1500–1599');
+  const waiting = page.waitForResponse(response =>
+    response.request().method() === 'POST' && new URL(response.url()).pathname === '/matches/random-opponent');
+  await page.getByTestId('play-random').getByRole('button', {name: 'Random opponent', exact: true}).click();
+  const queued = await waiting;
+  expect(queued.ok(), await queued.text()).toBeTruthy();
+  const lobby = await queued.json();
+  await expect(page.getByText('Waiting for opponents', {exact: true})).toBeVisible();
+  await expect(page.getByRole('button', {name: 'Share link', exact: true})).toHaveCount(0);
+  await expect(page.getByRole('button', {name: 'Start match', exact: true})).toHaveCount(0);
+  await expect(page.getByRole('button', {name: 'Play against the computer', exact: true})).toBeEnabled();
+  await expect(page).toHaveURL(/\/match\/[a-z]+$/);
+
+  const started = await request.post('/matches/random-opponent', {
+    headers: {'X-User-Id': second.id, 'X-User-Password': second.password},
+    data: {game_id: gameId, target_player_count: 2},
+  });
+  expect(started.ok(), await started.text()).toBeTruthy();
+  expect(await started.json()).toMatchObject({id: lobby.id, status: 'ongoing', invite_code: lobby.invite_code});
+  await expect(page.getByText('Waiting for opponents', {exact: true})).toHaveCount(0);
+  await expect(page.getByTestId('match-menu-button')).toBeVisible();
+  await expect(page).toHaveURL(/\/match\/[a-z]+$/);
+
+  for (const [index, cell] of [0, 3, 1, 4, 2].entries()) {
+    const player = index % 2 ? first : second;
+    const moved = await request.post(`/matches/${lobby.id}/moves`, {
+      headers: {'X-User-Id': player.id, 'X-User-Password': player.password},
+      data: {move: {cell}, expected_move_count: index},
+    });
+    expect(moved.ok(), await moved.text()).toBeTruthy();
+  }
+  await expect(page.getByTestId('finished-board-outcome')).toHaveText(/^You (won|lost)\b/);
+  const rematchPath = `/matches/${lobby.id}/rematch`;
+  const rematchRoute = (url: URL) => url.pathname === rematchPath;
+  const blockRematchRead = (route: Route) => route.abort();
+  await page.route(rematchRoute, async route => {
+    const response = await route.fetch();
+    if (response.ok()) {
+      const next = await response.json();
+      await page.route(`**/matches/${next.id}`, blockRematchRead);
+    }
+    await route.fulfill({response});
+  });
+  const rematched = page.waitForResponse(response => response.request().method() === 'POST'
+    && new URL(response.url()).pathname === rematchPath);
+  const playAgain = page.getByRole('button', {name: 'Play again', exact: true});
+  await playAgain.click();
+  const response = await rematched;
+  expect(response.ok(), await response.text()).toBeTruthy();
+  const next = await response.json();
+  expect(next).toMatchObject({status: 'ongoing', invite_code: expect.stringMatching(/^[a-z]+$/), random_opponent: true});
+  expect(next.id).not.toBe(lobby.id);
+  await expect(playAgain).toHaveCount(0);
+  await expect(page).toHaveURL(/\/match\/[a-z]+$/);
+  await page.unroute(`**/matches/${next.id}`, blockRematchRead);
+  expect((await request.get(`/matches/${next.id}`)).status()).toBe(200);
+});
+
+test('practice leaves an existing random-opponent request waiting', async ({page, request}) => {
+  const player = await createUser(request, uniqueName('Waiting player'));
+  const gameId = await createGame(request, uniqueName('Practice while waiting'));
+  await loginAs(page, player);
+  await page.goto(`/portal#game=${gameId}`);
+  const queued = page.waitForResponse(response =>
+    response.request().method() === 'POST' && new URL(response.url()).pathname === '/matches/random-opponent');
+  await page.getByTestId('play-random').getByRole('button', {name: 'Random opponent', exact: true}).click();
+  const lobby = await (await queued).json();
+  await page.getByRole('button', {name: 'Play against the computer', exact: true}).click();
+  await expect(page).toHaveURL(/\/match\/[a-z]+$/);
+  const stillWaiting = await request.get(`/matches/${lobby.id}`, {
+    headers: {'X-User-Id': player.id, 'X-User-Password': player.password},
+  });
+  expect(stillWaiting.ok()).toBeTruthy();
+  expect(await stillWaiting.json()).toMatchObject({status: 'waiting_for_players', random_opponent: true});
+});

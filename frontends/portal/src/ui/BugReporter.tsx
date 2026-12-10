@@ -1,0 +1,111 @@
+import {visibleErrorMessage} from '../core/account-scope';
+import {copyText} from '../platform/i18n';
+import React,{useEffect,useRef,useState} from 'react';
+import {Image,Platform,View,useWindowDimensions} from 'react-native';
+import Constants from 'expo-constants';
+import {Button,Copy,Field,Notice} from './components';
+import {BugReportDialog} from './BugReportDialog';
+import {configureBugControl} from './bugControl';
+import {captureBugScreenshot} from '../platform/screenshot';
+import {diagnosticPath,diagnosticSnapshot,recordDiagnosticEvent,recordDiagnosticLog} from '../core/diagnostics';
+import {portalBugReports} from '../core/bug-report-outbox';
+import type {PortalState} from '../core/types';
+
+// Unsent text remains recoverable when returning to an account in this app
+// session. Images and diagnostics are always captured again for that account.
+const accountDrafts=new Map<string,{current:string}>();
+type CaptureContext = {
+  context: Record<string,unknown>;
+  capturedAt: string;
+  started: number;
+  captureMs: number;
+};
+
+// Native reports are presented inside the already-open Modal. Keep the input's
+// state in that rendered tree: relaying each controlled value through the
+// parent/modal effect can overwrite newer native keystrokes with an older value.
+function BugReportForm({p,screenshot,captureError,captured,draft,onClose,onSent}: {
+  p:PortalState;screenshot:string|null;captureError:string;captured:CaptureContext;
+  draft:{current:string};onClose:()=>void;onSent:(submittedText:string)=>void;
+}) {
+  const [text,setText]=useState(draft.current),[error,setError]=useState(''),[sent,setSent]=useState<{id?:string}|null>(null);
+  const [submitting,setSubmitting]=useState(false);
+  const sending=useRef(false);
+  const layoutRecorded=useRef(false);
+  return sent?<><Notice>{sent.id?copyText("Thanks! Your report was sent."):copyText("Report saved on this device. It will send when you reconnect.")}</Notice>{sent.id&&<Copy small muted>{copyText("Report {v0}",{v0:sent.id})}</Copy>}<Button onPress={onClose}>{copyText("Close")}</Button></>:<>
+    <View collapsable={false} onLayout={()=>{
+      if(layoutRecorded.current)return;
+      layoutRecorded.current=true;
+      recordDiagnosticEvent('bug_form_laid_out',{capture_ms:captured.captureMs,total_ms:Math.round(performance.now()-captured.started)});
+    }}>
+    <Copy muted>{copyText("Describe what happened, what you expected, or the feature you would like.")}</Copy>
+    </View>
+    {screenshot&&<Image source={{uri:screenshot}} accessibilityLabel={copyText("Screenshot captured before opening this report")} resizeMode="contain" style={{width:'100%',height:220,borderRadius:8,backgroundColor:'#10141f'}}/>}
+    {captureError&&<Notice error>{copyText("Screenshot unavailable: {v0}",{v0:captureError})}</Notice>}
+    <Field label={copyText("Bug or feature request")} multiline value={text} onChangeText={value=>{draft.current=value;setText(value);}} maxLength={10000}/>
+    {error&&<Notice error>{error}</Notice>}
+    <Button disabled={text.trim().length<5||submitting||!p.ready||!p.baseUrl} onPress={async()=>{
+      if(sending.current)return;
+      sending.current=true;setSubmitting(true);setError('');
+      try {
+        let safeText=text.trim();
+        for(const account of p.accounts)if(account.password)safeText=safeText.split(account.password).join('[redacted]');
+        const result=await portalBugReports(p.baseUrl,p.account,p.locale).submit({
+          text:safeText,screenshot,diagnostics:diagnosticSnapshot({...captured.context,screenshotCapturedAt:captured.capturedAt}),
+        });
+        recordDiagnosticEvent(result?.id?'bug_report_sent':'bug_report_queued',result?.id?{id:result.id}:undefined);
+        onSent(text);
+        setSent(result??{});
+      } catch(e){setError(visibleErrorMessage(e)??'');}
+      finally{sending.current=false;setSubmitting(false);}
+    }}>{submitting?copyText("Sending…"):copyText("Send report")}</Button>
+  </>;
+}
+
+export function BugReporter({p,screen}: {p:PortalState;screen:string}) {
+  const [report,setReport]=useState<{screenshot:string|null;error:string;captured:CaptureContext}|null>(null);
+  const scope=JSON.stringify([p.baseUrl,p.account?.id??'visitor']);
+  if(!accountDrafts.has(scope))accountDrafts.set(scope,{current:''});
+  const draft=useRef(accountDrafts.get(scope)!).current;
+  const busy=useRef(false),opened=useRef(false);
+  const current=useRef({p,screen});current.current={p,screen};
+  const mounted=useRef(true);
+  useEffect(()=>{mounted.current=true;return()=>{mounted.current=false;};},[]);
+  const dimensions=useWindowDimensions();
+  useEffect(()=>configureBugControl(()=>{
+    if(busy.current||opened.current)return;
+    busy.current=true;
+    const started=performance.now();
+    recordDiagnosticEvent('bug_capture_started');
+    const context=current.current;
+    void (async()=>{
+      let image:string|null=null,failure='',captureFailed=false,failureDetail:unknown;
+      try{let timer:ReturnType<typeof setTimeout>;try{image=await Promise.race([captureBugScreenshot(),new Promise<never>((_,reject)=>{timer=setTimeout(()=>reject(new Error('Screenshot capture timed out. You can still send the report.')),8000);})]);}finally{clearTimeout(timer!);}}catch(e){failure=e instanceof Error?e.message:String(e);captureFailed=true;failureDetail=e;}
+      if(!mounted.current||context.p.baseUrl!==current.current.p.baseUrl||context.p.account?.id!==current.current.p.account?.id){busy.current=false;return;}
+      const captureMs=Math.round(performance.now()-started);
+      const capturedAt=new Date().toISOString();
+      recordDiagnosticEvent('bug_capture_finished',{duration_ms:captureMs,succeeded:!captureFailed});
+      if(captureFailed)recordDiagnosticLog('error','screenshot_capture',failureDetail);
+      const reportContext={platform:Platform.OS,platformVersion:Platform.Version,appVersion:Constants.expoConfig?.version,expoSdk:Constants.expoConfig?.sdkVersion,
+        nativeBuild:Platform.OS==='ios'?Constants.platform?.ios?.buildNumber:Platform.OS==='android'?Constants.platform?.android?.versionCode:undefined,
+        user:context.p.account?{id:context.p.account.id,displayName:context.p.account.display_name}:null,locale:context.p.locale,screen:context.screen,
+        gameId:context.p.game?.id||context.p.selectedGameId,gameVersion:context.p.game?.version,matchId:context.p.selectedMatch?.id,matchStatus:context.p.selectedMatch?.status,moveCount:context.p.selectedMatch?.move_count,
+        network:context.p.network,pending:context.p.pending,viewport:dimensions,screenshotError:failure||undefined,
+        ...(Platform.OS==='web'?{userAgent:navigator.userAgent,timeZone:Intl.DateTimeFormat().resolvedOptions().timeZone,online:navigator.onLine,
+          webAssets:Array.from(document.scripts).filter(script=>script.src&&new URL(script.src).origin===location.origin).map(script=>diagnosticPath(script.src)).slice(0,20)}:{}),
+      };
+      // Keep the screen context from this capture. Build the full diagnostics
+      // payload only when sending, so the form can render without that work.
+      opened.current=true;
+      setReport({screenshot:image,error:failure,captured:{context:reportContext,capturedAt,started,captureMs}});
+      busy.current=false;
+    })();
+  }),[dimensions.width,dimensions.height]);
+  const close=()=>{opened.current=false;setReport(null);recordDiagnosticEvent('bug_report_closed');};
+  return <BugReportDialog visible={report!==null} title={copyText("Report a bug or feature request")} onClose={close} wide>
+    {report&&<BugReportForm p={p} screenshot={report.screenshot} captureError={report.error} captured={report.captured} draft={draft} onClose={close} onSent={submittedText=>{
+      // A late response must not erase edits made while it was in flight.
+      if(draft.current===submittedText)draft.current='';
+    }}/>}
+  </BugReportDialog>;
+}
