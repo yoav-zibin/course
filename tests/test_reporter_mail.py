@@ -150,7 +150,8 @@ def test_backlog_alert_starts_at_61_and_rearms_at_60(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
     mail = import_module("reporter_mail")
     send = Mock(return_value="confirmed")
-    monkeypatch.setattr(mail, "rate_limited_delivery", send)
+    monkeypatch.setattr(mail, "deliver", send)
+    monkeypatch.setattr(mail, "rate_limited_delivery", Mock(side_effect=AssertionError("Alert used reporter limit")))
     queues = {"receipt": list(range(59)), "release": [59]}
     api = Mock()
     api.mail_queue.side_effect = queues.__getitem__
