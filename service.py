@@ -333,7 +333,12 @@ VERIFICATION_MAX_STARTS_PER_HOUR_TOTAL: Final = 1000
 # Survivor precedence when two accounts merge: the user with the strongest
 # login method survives, so a Google account is never merged away into a guest
 # account. Guests have no linked accounts.
-_ACCOUNT_KIND_RANK: Final = {"google": 3, "phone": 2, "email": 1}
+_ACCOUNT_KIND_RANK: Final = {
+    "google": 3, "apple": 3, "microsoft": 3,
+    "phone": 2, "instagram": 2, "facebook": 2, "github": 2, "x": 2,
+    "discord": 2, "tiktok": 2, "linkedin": 2, "wechat": 2,
+    "email": 1,
+}
 
 
 def _account_rank(user: User) -> int:

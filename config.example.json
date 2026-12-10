@@ -76,7 +76,8 @@
       "smtp_password": "",
       "smtp_from_address": "",
       "smtp_use_tls": true
-    }
+    },
+    "oauth": {}
   },
   "bug_reports": {
     "unlimited_user_ids": []

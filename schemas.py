@@ -407,6 +407,32 @@ class AuthConfigOut(BaseModel):
     phone_login_enabled: bool
     phone_call_enabled: bool = False
     email_login_enabled: bool
+    # Names of the generic OAuth providers (oauth_providers.PROVIDERS) whose
+    # client_id is configured. Unconfigured providers are never listed, so
+    # the portal shows no dead login buttons.
+    oauth_providers: list[str] = []
+
+
+class MagicLinkStart(_Request):
+    model_config = _example({"email": "player@example.com"})
+
+    email: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+
+
+class MagicLinkConsume(_Request):
+    model_config = _example({"token": "<signed token from the emailed link>"})
+
+    token: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1)]
+    # The new account's display name, used only on first login with this address.
+    display_name: Name | None = None
+    invite_user_code: str | None = None
+    invite_match_id: str | None = None
+    invite_token: str | None = None
+
+
+class MagicLinkStarted(BaseModel):
+    # The link stops working this many seconds after it was sent.
+    expires_in_seconds: int
 
 
 # Web push
