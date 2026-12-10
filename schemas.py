@@ -154,6 +154,7 @@ class UserUpdate(_Request):
 
     display_name: Name | None = None
     locale: LocaleCode | None = None
+    picture_url: str | None = None
     notifications_enabled: StrictBool | None = None
     notification_prompt_seen: StrictBool | None = None
     snooze_notification_reminder: StrictBool | None = None
@@ -278,6 +279,15 @@ class CosmeticOut(BaseModel):
 
 def cosmetics_catalog() -> list[CosmeticOut]:
     return [CosmeticOut.of(cosmetic) for cosmetic in COSMETICS]
+
+
+class StorePurchaseRequest(_Request):
+    item_id: str
+    idempotency_key: str = ""
+
+
+class AvatarChoiceRequest(_Request):
+    picture_url: str
 
 
 class StoreOut(BaseModel):

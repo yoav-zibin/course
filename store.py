@@ -19,6 +19,8 @@ from game_platform.models import (
     ExperimentEvent,
     Game,
     GamePopularity,
+    PlayerStats,
+    DailyChallengeProgress,
     GameTestSeeds,
     Translation,
     GameVersionError,
@@ -272,6 +274,20 @@ class Store(Protocol):
         self, limit: int, after: tuple[int, str] | None = None
     ) -> list[tuple[str, int, str]]: ...
 
+    def put_player_stats(self, stats: PlayerStats) -> None: ...
+
+    def get_player_stats(self, user_id: str) -> PlayerStats | None: ...
+
+    def list_player_stats(self, *, limit: int = 100) -> list[PlayerStats]: ...
+
+    def put_daily_challenge_progress(self, progress: DailyChallengeProgress) -> None: ...
+
+    def get_daily_challenge_progress(self, progress_id: str) -> DailyChallengeProgress | None: ...
+
+    def list_daily_challenge_progress(self, *, user_id: str, day: str) -> list[DailyChallengeProgress]: ...
+
+    def get_token_movement(self, movement_id: str) -> TokenMovement | None: ...
+
     def put_feedback(self, feedback: Feedback) -> None: ...
 
     def get_feedback(self, feedback_id: str) -> Feedback | None: ...
@@ -321,6 +337,9 @@ class Snapshot:
     feedback: tuple[Feedback, ...] = ()
     game_popularity: tuple[GamePopularity, ...] = ()
     token_movements: tuple[TokenMovement, ...] = ()
+    # Optional so existing data files load without a migration.
+    player_stats: tuple[PlayerStats, ...] = ()
+    daily_challenge_progress: tuple[DailyChallengeProgress, ...] = ()
     # Durable ID-only recruitment and invitation history, independent of the
     # lifecycle of account credentials, matches, and reusable URL codes.
     recruitment_nodes: tuple[dict[str, Any], ...] = ()
@@ -374,6 +393,8 @@ class InMemoryStore:
         self._experiment_events: dict[str, ExperimentEvent] = {}
         # One small aggregate per game, also persisted by snapshot stores.
         self._game_popularity: dict[str, tuple[int, int]] = {}
+        self._player_stats: dict[str, PlayerStats] = {}
+        self._daily_challenge_progress: dict[str, DailyChallengeProgress] = {}
         self._feedback: dict[str, Feedback] = {}
 
     @classmethod
@@ -423,6 +444,10 @@ class InMemoryStore:
             row.game_id: (row.matches_started, row.score)
             for row in snapshot.game_popularity
         }
+        for stats in snapshot.player_stats:
+            store.put_player_stats(stats)
+        for progress in snapshot.daily_challenge_progress:
+            store.put_daily_challenge_progress(progress)
         return store
 
     def snapshot(self) -> Snapshot:
@@ -461,6 +486,8 @@ class InMemoryStore:
                 GamePopularity(game_id=game_id, matches_started=matches, score=score)
                 for game_id, (matches, score) in sorted(self._game_popularity.items())
             ),
+            player_stats=tuple(self._player_stats.values()),
+            daily_challenge_progress=tuple(self._daily_challenge_progress.values()),
         )
 
     def get_analytics(self, kind, identity):
@@ -562,6 +589,35 @@ class InMemoryStore:
             if after is None or (score, game_id) < after
         ]
         return sorted(rows, key=lambda row: (row[1], row[2]), reverse=True)[:limit]
+
+    def put_player_stats(self, stats: PlayerStats) -> None:
+        self._player_stats[stats.user_id] = stats
+
+    def get_player_stats(self, user_id: str) -> PlayerStats | None:
+        return self._player_stats.get(user_id)
+
+    def list_player_stats(self, *, limit: int = 100) -> list[PlayerStats]:
+        if not 1 <= limit <= 100:
+            raise ValueError("player stats limit must be between 1 and 100")
+        return sorted(
+            self._player_stats.values(),
+            key=lambda stats: (-stats.wins, stats.losses, stats.user_id),
+        )[:limit]
+
+    def put_daily_challenge_progress(self, progress: DailyChallengeProgress) -> None:
+        self._daily_challenge_progress[progress.id] = progress
+
+    def get_daily_challenge_progress(self, progress_id: str) -> DailyChallengeProgress | None:
+        return self._daily_challenge_progress.get(progress_id)
+
+    def list_daily_challenge_progress(self, *, user_id: str, day: str) -> list[DailyChallengeProgress]:
+        return [
+            progress for progress in self._daily_challenge_progress.values()
+            if progress.user_id == user_id and progress.day == day
+        ]
+
+    def get_token_movement(self, movement_id: str) -> TokenMovement | None:
+        return self._token_movements.get(movement_id)
 
     def put_feedback(self, feedback: Feedback) -> None:
         self._feedback[feedback.id] = feedback
