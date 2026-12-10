@@ -794,7 +794,15 @@ def auth_config(request: Request) -> AuthConfigOut:
 @auth_router.get("/me")
 def auth_me(platform: Platform, caller_id: CallerId) -> AuthResponse:
     """The caller's own profile, including linked logins."""
-    return AuthResponse.of(platform.get_user(caller_id))
+    response = AuthResponse.of(platform.get_user(caller_id))
+    store = platform._store
+    if getattr(store, "scalable", False):
+        for login in response.linked_accounts:
+            if login.kind == "google":
+                contact = store.raw_get(store.ref("messenger_discovery", "subject/" + login.identifier))
+                if contact:
+                    login.google_email = contact.get("email")
+    return response
 
 
 @auth_router.post("/daily-login")

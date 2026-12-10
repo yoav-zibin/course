@@ -303,6 +303,7 @@ class LinkedAccountOut(BaseModel):
     kind: str
     identifier: str
     linked_at: dt.datetime
+    google_email: str | None = None
 
     @classmethod
     def of(cls, account: LinkedAccount) -> "LinkedAccountOut":

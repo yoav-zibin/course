@@ -4579,5 +4579,41 @@
     "zh": "玩家 ID",
     "hi": "खिलाड़ी आईडी",
     "ar": "معرّف اللاعب"
+  },
+  "Google login verified and linked.": {
+    "es": "Acceso con Google verificado y vinculado.",
+    "fr": "Connexion Google vérifiée et associée.",
+    "de": "Google-Anmeldung bestätigt und verknüpft.",
+    "pt": "Login do Google verificado e vinculado.",
+    "zh": "Google 登录已验证并关联。",
+    "hi": "Google लॉगिन सत्यापित और लिंक हो गया।",
+    "ar": "تم التحقق من تسجيل الدخول باستخدام Google وربطه."
+  },
+  "Login verified and linked.": {
+    "es": "Acceso verificado y vinculado.",
+    "fr": "Connexion vérifiée et associée.",
+    "de": "Anmeldung bestätigt und verknüpft.",
+    "pt": "Login verificado e vinculado.",
+    "zh": "登录方式已验证并关联。",
+    "hi": "लॉगिन सत्यापित और लिंक हो गया।",
+    "ar": "تم التحقق من تسجيل الدخول وربطه."
+  },
+  "Email verified and linked: {v0}": {
+    "es": "Correo verificado y vinculado: {v0}",
+    "fr": "Adresse e-mail vérifiée et associée : {v0}",
+    "de": "E-Mail-Adresse bestätigt und verknüpft: {v0}",
+    "pt": "E-mail verificado e vinculado: {v0}",
+    "zh": "邮箱已验证并关联：{v0}",
+    "hi": "ईमेल सत्यापित और लिंक हो गया: {v0}",
+    "ar": "تم التحقق من البريد الإلكتروني وربطه: {v0}"
+  },
+  "Phone number verified and linked: {v0}": {
+    "es": "Número de teléfono verificado y vinculado: {v0}",
+    "fr": "Numéro de téléphone vérifié et associé : {v0}",
+    "de": "Telefonnummer bestätigt und verknüpft: {v0}",
+    "pt": "Número de telefone verificado e vinculado: {v0}",
+    "zh": "电话号码已验证并关联：{v0}",
+    "hi": "फ़ोन नंबर सत्यापित और लिंक हो गया: {v0}",
+    "ar": "تم التحقق من رقم الهاتف وربطه: {v0}"
   }
 }

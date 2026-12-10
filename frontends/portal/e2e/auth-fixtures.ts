@@ -13,10 +13,15 @@ export async function verifiedSignInFixtures(page:Page,accounts:any[]){
       renderButton(holder:HTMLElement){const button=document.createElement('button');button.textContent='Test Google sign-in';button.onclick=()=>state.current?.({credential:state.token});holder.appendChild(button);},
     }}};
   });
+  await page.route('**/auth/me',route=>{
+    const account=accounts.find(a=>a.id===route.request().headers()['x-user-id']);
+    return account?route.fulfill({json:{...account,linked_accounts:account.linked??[]}}):route.fallback();
+  });
   await page.route('**/auth/google',async route=>{
     const account=accounts.find(account=>account.id===route.request().postDataJSON().id_token);
     if(!account)return route.fulfill({status:401,json:{detail:'Unknown disposable provider fixture'}});
-    await route.fulfill({json:{...account,user_id:account.id,linked_accounts:account.linked?.length?account.linked:[{kind:'google'}]}});
+    if(!account.linked?.some((link:any)=>link.kind==='google'))account.linked=[...account.linked??[],{kind:'google',identifier:'fixture-subject',google_email:'player@google.example'}];
+    await route.fulfill({json:{...account,user_id:account.id,linked_accounts:account.linked}});
   });
 }
 

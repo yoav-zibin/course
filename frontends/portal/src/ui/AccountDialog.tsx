@@ -13,6 +13,8 @@ import {accountDeletion} from '../core/account-deletion';
 import {AccountDeletionStatus} from './AccountDeletion';
 import {InactiveSignInError} from '../core/api';
 
+type LinkedLogin = {kind:string; identifier?:string; google_email?:string};
+
 export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>void}) {
   const {p}=useApp(), t=(key:string,fallback:string)=>text(p,key,fallback);
   const [method,setMethod]=useState('google'),[name,setName]=useState(''),[identifier,setIdentifier]=useState(''),[code,setCode]=useState(''),[verification,setVerification]=useState('');
@@ -22,6 +24,21 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
   if(current.current.scope!==scope||current.current.visible!==visible)current.current={scope,visible,epoch:current.current.epoch+1,dialog:current.current.dialog+(current.current.visible!==visible?1:0)};
   const epoch=current.current.epoch;
   useEffect(()=>{++revision.current;setMethod('google');setName(p.account?.display_name||'');setIdentifier('');setVerification('');setCode('');setError('');setConfirmDeletion(false);setConfirmLink(null);setApprovedLink(null);setPrivacy(false);},[visible,scope]);
+  const [success,setSuccess]=useState('');
+  const savedLinks=p.account?.linked??p.account?.linked_accounts;
+  const [fresh,setFresh]=useState<{epoch:number;source:unknown;links:LinkedLogin[]}|null>(null);
+  useEffect(()=>{
+    setSuccess('');
+  },[visible,scope]);
+  useEffect(()=>{
+    if(!visible||!p.account||!p.network)return;
+    let active=true;
+    p.actions.request('GET','/auth/me').then(result=>{
+      if(active&&Array.isArray(result.linked_accounts))setFresh({epoch,source:savedLinks,links:result.linked_accounts});
+    }).catch(()=>{});
+    return ()=>{active=false;};
+  },[epoch,p.network,savedLinks]);
+  const linked:LinkedLogin[]=fresh?.epoch===epoch&&fresh.source===savedLinks?fresh.links:savedLinks??[];
   const deletion=accountDeletion(p.account,p.profile);
   const close=()=>{++revision.current;setConfirmDeletion(false);setConfirmLink(null);setApprovedLink(null);setPrivacy(false);onClose();};
   const verifiedMethods=[...(p.authConfig?.google_client_id?[{value:'google',label:'Google'}]:[]),...(p.authConfig?.email_login_enabled?[{value:'email',label:t('ui.auth.email','Email')}]:[]),...(p.authConfig?.phone_login_enabled?[{value:'phone',label:t('ui.auth.phone','Phone')}]:[])];
@@ -30,11 +47,22 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
   const allowed=!p.account||approvedLink===epoch;
   const act=async(task:()=>Promise<unknown>)=>{const own=current.current,rev=revision.current;setError('');try{await task();}catch(e){if(current.current===own&&current.current.visible&&revision.current===rev)setError(visibleErrorMessage(e)??'');}};
   const authGuard=()=>{const own=current.current,rev=revision.current;return()=>{if(current.current!==own||!own.visible||revision.current!==rev||p.account&&approvedLink!==own.epoch)throw new InactiveSignInError(copyText('This sign-in request is no longer active. Try again.'));};};
-  const authenticate=(task:(guard:()=>void)=>Promise<unknown>)=>{const dialog=current.current.dialog,guard=authGuard();return act(async()=>{guard();const result=await task(guard);if(result!==false&&current.current.visible&&current.current.dialog===dialog)onClose();});};
+  const authenticate=(task:(guard:()=>void)=>Promise<unknown>,confirmation?:string)=>{
+    const dialog=current.current.dialog,guard=authGuard();
+    return act(async()=>{
+      guard();
+      const result=await task(guard);
+      if(result===false||!current.current.visible||current.current.dialog!==dialog)return;
+      if(!p.account||!confirmation){onClose();return;}
+      setVerification('');setIdentifier('');setCode('');setApprovedLink(null);
+      setSuccess(confirmation);
+    });
+  };
+  const googleSuccess=copyText('Google login verified and linked.');
   return <Dialog visible={visible} title={p.account?t('ui.auth.account','Your account'):t('ui.auth.log_in','Welcome to BuildPlay')} onClose={close}>
     {error&&<Notice error>{error}</Notice>}
     <Choices label={t('ui.language.label','Language')} value={p.locale} options={getLocales().map(item=>({value:item.code,label:item.native_name||item.name||item.code}))} onChange={value=>act(()=>p.actions.setLocale(value))}/>
-    {p.account&&<Card style={{padding:16}}><Row><PresenceDot id={p.account.canonical_user_id||p.account.id}/>{p.account.picture_url&&<Image source={{uri:new URL(p.account.picture_url,p.baseUrl).href}} style={{width:52,height:52,borderRadius:26}}/>}<View style={{flex:1,gap:4}}><Title small>{p.account.display_name}</Title><Copy small muted>{p.account.linked?.length?copyText("Verified account"):copyText("Guest account")} · {p.profile?.token_balance??0} {copyText("tokens")}</Copy></View></Row>
+    {p.account&&<Card style={{padding:16}}><Row><PresenceDot id={p.account.canonical_user_id||p.account.id}/>{p.account.picture_url&&<Image source={{uri:new URL(p.account.picture_url,p.baseUrl).href}} style={{width:52,height:52,borderRadius:26}}/>}<View style={{flex:1,gap:4}}><Title small>{p.account.display_name}</Title><Copy small muted>{linked.length?copyText("Verified account"):copyText("Guest account")} · {p.profile?.token_balance??0} {copyText("tokens")}</Copy></View></Row>
       <Row><Button compact secondary onPress={()=>setEditing(!editing)}>{t('ui.auth.edit_name','Edit profile')}</Button><Button compact secondary onPress={()=>act(async()=>{await p.actions.logout();onClose();})}>{t('ui.auth.log_out','Log out')}</Button></Row>
       {deletion.pending?<AccountDeletionStatus onUndo={()=>act(()=>p.actions.cancelAccountDeletion())}/>:confirmDeletion?<View testID="account-deletion-confirmation" style={{gap:14}}>
         <Title small>{copyText('Delete this account?')}</Title>
@@ -50,27 +78,37 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
     {p.account&&<NotificationPreferences/>}
     {!p.account&&p.accounts.length>0&&<View style={{gap:10}}><Copy small muted>{copyText('Saved accounts on this device')}</Copy>{p.accounts.map(a=><Button key={a.id} secondary onPress={()=>authenticate(guard=>p.actions.switchAccount(a.id,guard))}>{copyText('Sign in as {v0}',{v0:a.display_name})}</Button>)}</View>}
     {p.account&&<><Title small>{copyText('Link a verified login')}</Title><Copy small muted>{copyText('To use a different BuildPlay account, log out first.')}</Copy>
-      {verifiedMethods.length>0&&!allowed&&<>{confirmLink===epoch?<Card testID="confirm-login-link"><Title small>{copyText('Link this login to your current account?')}</Title><Copy>{copyText('All linked login methods open the same BuildPlay account, with the same profile, matches and tokens.')}</Copy><Row><Button onPress={()=>{if(current.current.epoch===epoch&&current.current.visible){setApprovedLink(epoch);setConfirmLink(null);}}}>{copyText('Confirm link')}</Button><Button secondary onPress={()=>setConfirmLink(null)}>{copyText('Cancel')}</Button></Row></Card>:<Button secondary onPress={()=>setConfirmLink(epoch)}>{copyText('Link a verified login')}</Button>}</>}
+      {success&&<Notice>{success}</Notice>}
+      <Card><Title small>{t('ui.auth.linked_logins','Linked logins')}</Title>
+        {['google','email','phone'].map(kind=>{
+          const entries=linked.filter(login=>login.kind===kind);
+          const label=kind==='google'?'Google':kind==='email'?t('ui.auth.email','Email'):t('ui.auth.phone','Phone number');
+          return <View key={kind} style={{gap:4}}><Copy>{label} ({entries.length})</Copy>
+            {entries.map((login,index)=><Copy key={login.identifier??index} small muted>{login.google_email||login.identifier}</Copy>)}
+          </View>;
+        })}
+      </Card>
+      {verifiedMethods.length>0&&!allowed&&<>{confirmLink===epoch?<Card testID="confirm-login-link"><Title small>{copyText('Link this login to your current account?')}</Title><Copy>{copyText('All linked login methods open the same BuildPlay account, with the same profile, matches and tokens.')}</Copy><Row><Button onPress={()=>{if(current.current.epoch===epoch&&current.current.visible){setApprovedLink(epoch);setConfirmLink(null);}}}>{copyText('Confirm link')}</Button><Button secondary onPress={()=>setConfirmLink(null)}>{copyText('Cancel')}</Button></Row></Card>:<Button secondary onPress={()=>{setSuccess('');setConfirmLink(epoch);}}>{copyText('Link a verified login')}</Button>}</>}
       {verifiedMethods.length===0&&<Copy muted>{copyText('Verified login methods are unavailable right now.')}</Copy>}
     </>}
-    {(!p.account||!p.account.linked?.length)&&<Copy small muted testID="verified-login-bonus">{t('ui.auth.verified_bonus','Get 10 tokens with your first verified login, then 10 on each later day you visit, up to 100 free tokens total. Days do not need to be consecutive. Guests receive no free tokens.')}</Copy>}
+    {(!p.account||!linked.length)&&<Copy small muted testID="verified-login-bonus">{t('ui.auth.verified_bonus','Get 10 tokens with your first verified login, then 10 on each later day you visit, up to 100 free tokens total. Days do not need to be consecutive. Guests receive no free tokens.')}</Copy>}
     {allowed&&methods.length>0&&<>
       <Choices label={t('ui.auth.login_method','Continue with')} value={selected} options={methods} onChange={value=>{++revision.current;setMethod(value);setIdentifier('');setVerification('');setCode('');setError('');}}/>
       {selected==='google'?<GoogleLogin
         clientId={p.authConfig.google_client_id}
-        onToken={token=>authenticate(guard=>p.actions.google(token,Boolean(p.account),guard))}
-        onBrowserLogin={()=>authenticate(guard=>p.actions.browserLogin(Boolean(p.account),guard,true))}
+        onToken={token=>authenticate(guard=>p.actions.google(token,Boolean(p.account),guard),googleSuccess)}
+        onBrowserLogin={()=>authenticate(guard=>p.actions.browserLogin(Boolean(p.account),guard,true),copyText('Login verified and linked.'))}
         onNativeLogin={getToken=>authenticate(async guard=>{
           const token=await getToken();
           if(token===null)return false;
           guard();
           await p.actions.google(token,Boolean(p.account),guard);
-        })}
+        },googleSuccess)}
       />
       :selected==='guest'?<><Field label={t('ui.auth.display_name','Your name')} value={name} onChangeText={setName} maxLength={200} autoComplete="name"/><Button disabled={!name.trim()||!p.network} onPress={()=>authenticate(guard=>p.actions.guest(name.trim(),guard))}>{t('ui.auth.continue_guest','Continue as guest')}</Button></>
       :<><Field label={selected==='phone'?t('ui.auth.phone','Phone number'):t('ui.auth.email','Email')} value={identifier} onChangeText={setIdentifier} hint={selected==='phone'&&!verification?copyText('Include + and the country code.'):undefined} keyboardType={selected==='phone'?'phone-pad':'email-address'} autoComplete={selected==='phone'?'tel':'email'} autoCapitalize="none" editable={!verification}/>
         {!verification?<Row><Button disabled={!identifier.trim()||!p.network} onPress={()=>{const guard=authGuard();return act(async()=>{guard();const result=await p.actions.requestCode(selected as 'email'|'phone',identifier.trim());guard();setVerification(result.verification_id||result.id||identifier.trim());});}}>{t('ui.auth.send_code','Send verification code')}</Button>{selected==='phone'&&p.authConfig.phone_call_enabled&&<Button secondary disabled={!identifier.trim()} onPress={()=>{const guard=authGuard();return act(async()=>{guard();const result=await p.actions.requestCode('phone',identifier.trim(),'call');guard();setVerification(result.verification_id||result.id||identifier.trim());});}}>{copyText('Call me')}</Button>}</Row>
-          :<><Field label={t('ui.auth.code','Verification code')} secureTextEntry value={code} onChangeText={setCode} keyboardType="number-pad" autoComplete="one-time-code" maxLength={12}/><Button disabled={!code.trim()||!p.network} onPress={()=>authenticate(guard=>p.actions.verifyCode(selected as 'email'|'phone',verification,code.trim(),name.trim()||'Player',Boolean(p.account),guard))}>{t('ui.auth.verify','Verify and continue')}</Button><Button secondary onPress={()=>{++revision.current;setVerification('');setCode('');}}>{copyText('Use another address or resend')}</Button></>}
+          :<><Field label={t('ui.auth.code','Verification code')} secureTextEntry value={code} onChangeText={setCode} keyboardType="number-pad" autoComplete="one-time-code" maxLength={12}/><Button disabled={!code.trim()||!p.network} onPress={()=>authenticate(guard=>p.actions.verifyCode(selected as 'email'|'phone',verification,code.trim(),name.trim()||'Player',Boolean(p.account),guard),copyText(selected==='phone'?'Phone number verified and linked: {v0}':'Email verified and linked: {v0}',{v0:identifier.trim()}))}>{t('ui.auth.verify','Verify and continue')}</Button><Button secondary onPress={()=>{++revision.current;setVerification('');setCode('');}}>{copyText('Use another address or resend')}</Button></>}
       </>}
     </>}
     <Button secondary compact onPress={()=>setPrivacy(true)}>{t('ui.privacy.title','Privacy')}</Button>

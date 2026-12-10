@@ -22,11 +22,12 @@ test('signed-out players see the verified bonus and can still create a zero-toke
 
 for(const method of ['email','phone'] as const)test(`linking ${method} confirms first, stays on the same account, and shows the verified balance`,async({page,request},info)=>{
   const user=await createUser(request,`Auth ${method} fixture`);await seedAccounts(page,[user]);await verifiedSignInFixtures(page,[user]);
+  const identifier=method==='email'?'player@example.test':'+15555550123';
   let balance=0;const authCalls:{path:string;caller:string|undefined}[]=[];
   page.on('request',request=>{if(/^\/auth\/(email|phone)\/(start|verify)$/.test(new URL(request.url()).pathname))authCalls.push({path:new URL(request.url()).pathname,caller:request.headers()['x-user-id']});});
   await page.route(`**/users/${user.id}`,async route=>{const response=await route.fetch();await route.fulfill({response,json:{...await response.json(),token_balance:balance,is_verified:balance>0,free_tokens_granted:balance>0?10:0,last_token_grant_day:balance>0?new Date().toISOString().slice(0,10):null}});});
   await page.route(`**/auth/${method}/start`,route=>route.fulfill({json:{verification_id:'fixture-verification'}}));
-  await page.route(`**/auth/${method}/verify`,route=>{balance=10;return route.fulfill({json:{...user,user_id:user.id,token_balance:balance,is_verified:true,free_tokens_granted:10,last_token_grant_day:new Date().toISOString().slice(0,10),linked_accounts:[{kind:method}]}});});
+  await page.route(`**/auth/${method}/verify`,route=>{balance=10;user.linked=[{kind:method,identifier}];return route.fulfill({json:{...user,user_id:user.id,token_balance:balance,is_verified:true,free_tokens_granted:10,last_token_grant_day:new Date().toISOString().slice(0,10),linked_accounts:user.linked}});});
   await page.goto('/portal');await selectDrawerItem(page,'account');
   await expect(page.getByRole('button',{name:'Continue with: Guest',exact:true})).toHaveCount(0);
   await page.getByRole('button',{name:'Link a verified login',exact:true}).click();
@@ -44,9 +45,13 @@ for(const method of ['email','phone'] as const)test(`linking ${method} confirms 
     await page.getByLabel('Verification code',{exact:true}).fill('123456');
     await page.getByRole('button',{name:'Verify',exact:true}).click();
     await expect(page.getByRole('button',{name:'Confirm link',exact:true})).toHaveCount(0);
+    await expect(page.getByRole('alert')).toContainText(`${label} verified and linked: ${identifier}`);
+    await expect(page.getByText(`${label} (1)`,{exact:true})).toBeVisible();
+    await page.getByRole('button',{name:'Close dialog',exact:true}).click();
     await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(user.display_name));
     expect(authCalls.filter(call=>call.path.endsWith('/verify')).at(-1)?.caller).toBe(user.id);
     await selectDrawerItem(page,'account');
+    await expect(page.getByText(identifier,{exact:true})).toBeVisible();
     await expect(page.getByRole('dialog').getByText(/ · 10 tokens$/)).toBeVisible();
     await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
   }
@@ -75,6 +80,11 @@ test('verified-account Google linking requires confirmation, ignores closed call
   await page.getByRole('button',{name:'Test Google sign-in',exact:true}).click();
   await expect(page.getByRole('button',{name:'Test Google sign-in',exact:true})).toHaveCount(0);
   expect(requests).toEqual([{caller:user.id,body:{id_token:user.id}}]);
+  await expect(page.getByText('Google login verified and linked.')).toBeVisible();
+  await expect(page.getByText('Google (1)',{exact:true})).toBeVisible();
+  await expect(page.getByText('Email (1)',{exact:true})).toBeVisible();
+  await expect(page.getByText('player@google.example',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Close dialog',exact:true}).click();
   await checkDrawer(page,()=>expect(page.getByRole('button',{name:'Account menu',exact:true})).toHaveAccessibleDescription(user.display_name));
   await selectDrawerItem(page,'account');
   await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
