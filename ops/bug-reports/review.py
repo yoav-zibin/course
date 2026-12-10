@@ -210,6 +210,11 @@ def correspondence_address(state, config, row):
         sent = json.loads(conversation.read_text())
         if sent.get("reporter_user_id") == uid and sent.get("address"):
             return sent["address"]
+    selected = state / "decision-updates" / (report_id(row["id"]) + ".json")
+    if selected.exists():
+        entry = json.loads(selected.read_text())
+        if entry["reporter_user_id"] == uid:
+            return entry["address"]
     if stored_decision(config, row) != "declined":
         return None
     if row.get("decline_contact_email"):

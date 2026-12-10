@@ -82,12 +82,22 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
         if kind == "receipt" and stage != "receipt":
             return
         if kind != "receipt":
-            new_thread = kind == "decline" and not parent and stage is None
+            new_thread = kind in ("decision-update", "decline") and not parent and stage is None
             if not new_thread and (not parent or not re.fullmatch(r"<[^<>\s@]+@[^<>\s@]+>", parent)):
                 raise ValueError("Use the Message-ID of the matching mailbox thread")
             if stage == "receipt":
                 raise ValueError("Wait for the acceptance email before replying")
-            message = body.read_text().strip()
+            if kind == "decision-update":
+                selected = json.loads((state / "decision-updates" / (identifier + ".json")).read_text())
+                if (selected["reporter_user_id"] != row["reporter_user_id"] or selected["address"] != address
+                        or selected["updated_at"] != row["updated_at"] or selected["stage"] != row["workflow_stage"]):
+                    raise ValueError("Review the changed report before sending its decision update")
+                if row["workflow_stage"] == "rolled_out" and not review.includes_revision(
+                        config, row.get("commit"), review.live_web_revision(api)):
+                    raise ValueError("The recorded fixing revision is not verified on the website")
+                message = selected["message"]
+            else:
+                message = body.read_text().strip()
             if not 5 <= len(message) <= 4000:
                 raise ValueError("Write a 5–4000 character player-facing message")
             payload["text"] = message
@@ -105,6 +115,9 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
                 event += "-" + row["authorization"]["decided_at"]
                 payload["text"] += ("\n\nPlease reply to this email if you disagree, if we misunderstood "
                                     "what happened, or if you have another example. Codex will review your reply.")
+            elif kind == "decision-update":
+                payload["text"] += ("\n\nWould you like us to change something, or did we misunderstand your report? "
+                                    "Reply here with what you would like to work differently. Codex will review your reply.")
             elif kind == "reply":
                 event += "-" + hashlib.sha256(parent.encode()).hexdigest()
             else:
@@ -125,7 +138,7 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
             payload["text"], attachments = receipt_content(row, report_text)
             if attachments:
                 payload["attachments"] = attachments
-        elif kind == "decline" and new_thread:
+        elif kind == "decision-update" or (kind == "decline" and new_thread):
             details, attachments = submission_content(row, report_text, address)
             payload["text"] = f"Response from Codex\n\n{payload['text']}\n\n{details}"
             if attachments:
@@ -144,12 +157,20 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
             review.save_json(path, history)
             entry["provider_id"] = rate_limited_delivery(config, payload, "report/" + identifier + "/" + event)
             review.save_json(path, history)
-        if kind == "decline":
+        if kind in ("decline", "decision-update"):
             conversations = state / "decline-conversations"
             conversations.mkdir(mode=0o700, exist_ok=True)
             review.save_json(conversations / (identifier + ".json"), {"event": event, "reporter_user_id": row["reporter_user_id"], "address": address})
         if kind in ("receipt", "release"):
             api.request("/admin/bug-reports/" + identifier + "/mail/" + kind, method="POST")
+
+
+def pending_decision_updates(state):
+    for path in sorted((state / "decision-updates").glob("*.json")):
+        ledger = state / "reporter-mail" / path.name
+        if ledger.exists() and json.loads(ledger.read_text()).get("decision-update", {}).get("provider_id"):
+            continue
+        yield review.report_id(path.stem)
 
 
 def pending_declines(state, config, api):
@@ -175,6 +196,7 @@ def check_queue(state, config, api):
         receipts = set(api.mail_queue("receipt"))
         releases = set(api.mail_queue("release"))
         total = len(receipts | releases) + sum(1 for _ in pending_declines(state, config, api))
+        total += sum(1 for _ in pending_decision_updates(state))
         if total <= 60:
             marker.unlink(missing_ok=True)
             return total
@@ -237,8 +259,18 @@ def main():
                 send(args.state_dir, config, api, identifier, "receipt")
             except (ValueError, OSError, RuntimeError):
                 failures += 1
+        parents = args.state_dir / "latest-two-parents.json"
+        for identifier in pending_decision_updates(args.state_dir):
+            selected = json.loads((args.state_dir / "decision-updates" / (identifier + ".json")).read_text())
+            parent = json.loads(parents.read_text()).get(identifier) if parents.exists() else None
+            if selected["thread_exists"] and not parent:
+                continue
+            try:
+                send(args.state_dir, config, api, identifier, "decision-update", parent=parent)
+            except (ValueError, OSError, RuntimeError):
+                failures += 1
         if failures:
-            raise RuntimeError(f"{failures} report receipts require retry or mailbox reconciliation")
+            raise RuntimeError(f"{failures} report emails require retry or mailbox reconciliation")
     else:
         send(args.state_dir, config, api, args.id, args.command, body=args.body,
              screenshot=getattr(args, "screenshot", None), parent=args.parent)
