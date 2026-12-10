@@ -40,6 +40,17 @@ for(const method of ['email','phone'] as const)test(`linking ${method} confirms 
     await expect(page.getByRole('button',{name:'Continue as guest',exact:true})).toHaveCount(0);
     const label=method==='email'?'Email':'Phone number';
     await page.getByRole('button',{name:`Continue with: ${label}`,exact:true}).click();
+    if(method==='phone'&&attempt===0){
+      const number=page.getByRole('textbox',{name:label,exact:true});
+      await number.fill('5555550123');
+      await page.getByRole('button',{name:'Send code',exact:true}).click();
+      const error=page.getByTestId('verification-request-error');
+      await expect(error).toHaveText('Enter your phone number with + and the country code.');
+      expect(await error.evaluate(node=>node.previousElementSibling?.querySelector('input')?.getAttribute('aria-label'))).toBe(label);
+      expect(authCalls).toEqual([]);
+      await number.fill('+15555550123');
+      await expect(error).toHaveCount(0);
+    }
     await page.getByRole('textbox',{name:label,exact:true}).fill(method==='email'?'player@example.test':'+15555550123');
     await page.getByRole('button',{name:'Send code',exact:true}).click();
     await page.getByLabel('Verification code',{exact:true}).fill('123456');

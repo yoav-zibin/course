@@ -18,12 +18,13 @@ type LinkedLogin = {kind:string; identifier?:string; google_email?:string};
 export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>void}) {
   const {p}=useApp(), t=(key:string,fallback:string)=>text(p,key,fallback);
   const [method,setMethod]=useState('google'),[name,setName]=useState(''),[identifier,setIdentifier]=useState(''),[code,setCode]=useState(''),[verification,setVerification]=useState('');
+  const [codeRequestError,setCodeRequestError]=useState('');
   const [editing,setEditing]=useState(false),[error,setError]=useState(''),[confirmLink,setConfirmLink]=useState<number|null>(null),[approvedLink,setApprovedLink]=useState<number|null>(null);
   const [confirmDeletion,setConfirmDeletion]=useState(false),[privacy,setPrivacy]=useState(false);
   const scope=JSON.stringify([p.baseUrl,p.account?.id]),current=useRef({scope,visible,epoch:0,dialog:0}),revision=useRef(0);
   if(current.current.scope!==scope||current.current.visible!==visible)current.current={scope,visible,epoch:current.current.epoch+1,dialog:current.current.dialog+(current.current.visible!==visible?1:0)};
   const epoch=current.current.epoch;
-  useEffect(()=>{++revision.current;setMethod('google');setName(p.account?.display_name||'');setIdentifier('');setVerification('');setCode('');setError('');setConfirmDeletion(false);setConfirmLink(null);setApprovedLink(null);setPrivacy(false);},[visible,scope]);
+  useEffect(()=>{++revision.current;setMethod('google');setName(p.account?.display_name||'');setIdentifier('');setVerification('');setCode('');setError('');setCodeRequestError('');setConfirmDeletion(false);setConfirmLink(null);setApprovedLink(null);setPrivacy(false);},[visible,scope]);
   const [success,setSuccess]=useState('');
   const savedLinks=p.account?.linked??p.account?.linked_accounts;
   const [fresh,setFresh]=useState<{epoch:number;source:unknown;links:LinkedLogin[]}|null>(null);
@@ -45,8 +46,22 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
   const methods=[...verifiedMethods,...(!p.account?[{value:'guest',label:t('ui.auth.guest','Guest')}]:[])];
   const selected=methods.some(item=>item.value===method)?method:methods[0]?.value;
   const allowed=!p.account||approvedLink===epoch;
-  const act=async(task:()=>Promise<unknown>)=>{const own=current.current,rev=revision.current;setError('');try{await task();}catch(e){if(current.current===own&&current.current.visible&&revision.current===rev)setError(visibleErrorMessage(e)??'');}};
+  const act=async(task:()=>Promise<unknown>,showError=setError)=>{
+    const own=current.current,rev=revision.current;
+    showError('');
+    try{await task();}catch(e){if(current.current===own&&current.current.visible&&revision.current===rev)showError(visibleErrorMessage(e)??'');}
+  };
   const authGuard=()=>{const own=current.current,rev=revision.current;return()=>{if(current.current!==own||!own.visible||revision.current!==rev||p.account&&approvedLink!==own.epoch)throw new InactiveSignInError(copyText('This sign-in request is no longer active. Try again.'));};};
+  const requestVerification=(delivery: 'sms' | 'call' = 'sms')=>{
+    if(selected!=='phone'&&selected!=='email')return;
+    const guard=authGuard(),value=identifier.trim();
+    return act(async()=>{
+      guard();
+      const result=await p.actions.requestCode(selected,value,delivery);
+      guard();
+      setVerification(result.verification_id||result.id||value);
+    },setCodeRequestError);
+  };
   const authenticate=(task:(guard:()=>void)=>Promise<unknown>,confirmation?:string)=>{
     const dialog=current.current.dialog,guard=authGuard();
     return act(async()=>{
@@ -93,7 +108,7 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
     </>}
     {(!p.account||!linked.length)&&<Copy small muted testID="verified-login-bonus">{t('ui.auth.verified_bonus','Get 10 tokens with your first verified login, then 10 on each later day you visit, up to 100 free tokens total. Days do not need to be consecutive. Guests receive no free tokens.')}</Copy>}
     {allowed&&methods.length>0&&<>
-      <Choices label={t('ui.auth.login_method','Continue with')} value={selected} options={methods} onChange={value=>{++revision.current;setMethod(value);setIdentifier('');setVerification('');setCode('');setError('');}}/>
+      <Choices label={t('ui.auth.login_method','Continue with')} value={selected} options={methods} onChange={value=>{++revision.current;setMethod(value);setIdentifier('');setVerification('');setCode('');setError('');setCodeRequestError('');}}/>
       {selected==='google'?<GoogleLogin
         clientId={p.authConfig.google_client_id}
         onToken={token=>authenticate(guard=>p.actions.google(token,Boolean(p.account),guard),googleSuccess)}
@@ -106,8 +121,9 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
         },googleSuccess)}
       />
       :selected==='guest'?<><Field label={t('ui.auth.display_name','Your name')} value={name} onChangeText={setName} maxLength={200} autoComplete="name"/><Button disabled={!name.trim()||!p.network} onPress={()=>authenticate(guard=>p.actions.guest(name.trim(),guard))}>{t('ui.auth.continue_guest','Continue as guest')}</Button></>
-      :<><Field label={selected==='phone'?t('ui.auth.phone','Phone number'):t('ui.auth.email','Email')} value={identifier} onChangeText={setIdentifier} hint={selected==='phone'&&!verification?copyText('Include + and the country code.'):undefined} keyboardType={selected==='phone'?'phone-pad':'email-address'} autoComplete={selected==='phone'?'tel':'email'} autoCapitalize="none" editable={!verification}/>
-        {!verification?<Row><Button disabled={!identifier.trim()||!p.network} onPress={()=>{const guard=authGuard();return act(async()=>{guard();const result=await p.actions.requestCode(selected as 'email'|'phone',identifier.trim());guard();setVerification(result.verification_id||result.id||identifier.trim());});}}>{t('ui.auth.send_code','Send verification code')}</Button>{selected==='phone'&&p.authConfig.phone_call_enabled&&<Button secondary disabled={!identifier.trim()} onPress={()=>{const guard=authGuard();return act(async()=>{guard();const result=await p.actions.requestCode('phone',identifier.trim(),'call');guard();setVerification(result.verification_id||result.id||identifier.trim());});}}>{copyText('Call me')}</Button>}</Row>
+      :<><Field label={selected==='phone'?t('ui.auth.phone','Phone number'):t('ui.auth.email','Email')} value={identifier} onChangeText={value=>{++revision.current;setIdentifier(value);setCodeRequestError('');}} hint={selected==='phone'&&!verification?copyText('Include + and the country code.'):undefined} keyboardType={selected==='phone'?'phone-pad':'email-address'} autoComplete={selected==='phone'?'tel':'email'} autoCapitalize="none" editable={!verification}/>
+        {codeRequestError&&<View testID="verification-request-error"><Notice error>{codeRequestError}</Notice></View>}
+        {!verification?<Row><Button disabled={!identifier.trim()||!p.network} onPress={()=>requestVerification()}>{t('ui.auth.send_code','Send verification code')}</Button>{selected==='phone'&&p.authConfig.phone_call_enabled&&<Button secondary disabled={!identifier.trim()||!p.network} onPress={()=>requestVerification('call')}>{copyText('Call me')}</Button>}</Row>
           :<><Field label={t('ui.auth.code','Verification code')} secureTextEntry value={code} onChangeText={setCode} keyboardType="number-pad" autoComplete="one-time-code" maxLength={12}/><Button disabled={!code.trim()||!p.network} onPress={()=>authenticate(guard=>p.actions.verifyCode(selected as 'email'|'phone',verification,code.trim(),name.trim()||'Player',Boolean(p.account),guard),copyText(selected==='phone'?'Phone number verified and linked: {v0}':'Email verified and linked: {v0}',{v0:identifier.trim()}))}>{t('ui.auth.verify','Verify and continue')}</Button><Button secondary onPress={()=>{++revision.current;setVerification('');setCode('');}}>{copyText('Use another address or resend')}</Button></>}
       </>}
     </>}
