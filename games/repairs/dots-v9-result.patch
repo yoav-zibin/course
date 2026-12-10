@@ -1,0 +1,15 @@
+--- a/ui.js
++++ b/ui.js
+@@ -64,7 +64,11 @@
+     const live = m.status === "ongoing" && !m.replay;
+     const active = live && Number.isInteger(turn)
+       && turn === m.my_player_index && turn === m.acting_for_player_index;
+-    const winners = view.winners || [];
++    // A filled board ends Dots by capture score. Earlier replay frames and
++    // matches closed before the board fills have no score-based outcome.
++    const finalBoard = view.board.length === view.size * view.size && !view.board.includes(-1);
++    const bestScore = finalBoard ? Math.max(...view.captured) : null;
++    const winners = view.captured.flatMap((score, seat) => score === bestScore ? [seat] : []);
+     let status;
+     if (winners.length === 1) status = t("wins", { name: playerName(winners[0]) });
+     else if (winners.length > 1) status = t("tie");
