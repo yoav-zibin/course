@@ -26,6 +26,24 @@ def connect(settings):
     return mail
 
 
+def report_folders(mail):
+    # connect() selected INBOX. Discover the special-use folder by its flag
+    # because Gmail localizes folder names. Preserve the IMAP quoting.
+    yield "Inbox"
+    status, folders = mail.list()
+    if status != "OK":
+        raise RuntimeError("Cannot discover report mail folders")
+    for row in folders:
+        if not isinstance(row, bytes):
+            continue
+        flags, _, location = row.partition(b") ")
+        if b"\\junk" in flags.lower().lstrip(b"(").split():
+            _, _, name = location.partition(b" ")
+            if not name or mail.select(name, readonly=True)[0] != "OK":
+                raise RuntimeError("Cannot open the spam folder for report lookup")
+            yield "Spam"
+
+
 def matching(mail, subject):
     status, data = mail.uid("search", None, "SUBJECT", '"' + subject + '"')
     if status != "OK":
@@ -33,7 +51,7 @@ def matching(mail, subject):
     return data[0].split()
 
 
-def read_thread(mail, subject, contact):
+def read_thread(mail, subject, contact, folder):
     messages = []
     for uid in matching(mail, subject)[-50:]:
         status, data = mail.uid("fetch", uid, "(BODY.PEEK[]<0.262144>)")
@@ -51,7 +69,7 @@ def read_thread(mail, subject, contact):
             if str(message.get("Subject", "")).casefold().split(":")[-1].strip() != subject.casefold():
                 continue
             body = message.get_body(preferencelist=("plain", "html"))
-            messages.append({"sender": sender[0], "date": str(message.get("Date", "")),
+            messages.append({"folder": folder, "sender": sender[0], "date": str(message.get("Date", "")),
                              "message_id": str(message.get("Message-ID", "")),
                              "text": str(body.get_content())[:16000] if body else ""})
     return messages
@@ -85,15 +103,18 @@ def main():
             print("Send an email from another account to admin@buildplay.fun with this subject:")
             print(subject)
         elif args.command == "verify":
-            if not matching(mail, json.loads(probe.read_text())["subject"]):
-                raise SystemExit("The routing check has not arrived in INBOX.")
+            subject = json.loads(probe.read_text())["subject"]
+            if not any(matching(mail, subject) for _ in report_folders(mail)):
+                raise SystemExit("The routing check was not found in the report folders.")
             print("Verified incoming mail at admin@buildplay.fun.")
         elif args.command == "thread":
             identifier = review.report_id(args.report_id)
             row = review.BugAPI(review.configuration(state)).get(identifier)
             if row.get("automatic") is not False or not row.get("contact_email"):
                 raise ValueError("This report has no email conversation")
-            messages = read_thread(mail, "BuildPlay report " + identifier, row["contact_email"].lower())
+            messages = []
+            for folder in report_folders(mail):
+                messages.extend(read_thread(mail, "BuildPlay report " + identifier, row["contact_email"].lower(), folder))
             with tempfile.NamedTemporaryFile(mode="w", dir=state, prefix="mail-thread-", delete=False) as out:
                 json.dump(messages, out)
             print(f"{len(messages)} matching messages in {out.name}")
