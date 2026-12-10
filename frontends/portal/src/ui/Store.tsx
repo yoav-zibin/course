@@ -1,9 +1,10 @@
 import React, {useEffect, useState} from 'react';
 import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
-import {Button, Card, Copy, Notice, Title, colors} from './components';
+import {Button, Card, Copy, Notice, Title, colors, usePendingAction} from './components';
 import {useApp} from './context';
 import {copyText,t} from '../platform/i18n';
 import {CosmeticFrame} from './CosmeticFrame';
+import {ApiError} from '../core/api';
 
 // The token store: spend tokens on frames, name colors and profile pictures, then
 // wear them. The server decides what is bought and worn; this screen shows the answers.
@@ -36,6 +37,7 @@ export function Store() {
   const wallet = loadedWallet?.scope === scope ? loadedWallet.value : null;
   const [profile, setProfile] = useState<Profile | null>(null);
   const [error, setError] = useState('');
+  const {pending, perform} = usePendingAction();
 
   useEffect(() => {
     let current = true;
@@ -61,12 +63,23 @@ export function Store() {
 
   // Buy, wear or take off. The profile is reloaded too, so the preview shows the change.
   // The header's account picture follows the worn avatar, so the portal profile is refreshed.
-  const change = (method: 'POST' | 'PUT' | 'DELETE', id: string) => run(async () => {
+  const change = (method: 'POST' | 'PUT' | 'DELETE', {id, price}: Cosmetic) => perform(() => run(async () => {
+    if (!wallet || (method === 'POST' && (wallet.token_balance < price || wallet.owned_cosmetic_ids.includes(id)))) return;
     const path = method === 'POST' ? `/users/me/cosmetics/${id}` : `/users/me/equipped/${id}`;
-    setWallet({scope, value: await p.actions.request(method, path)});
+    let next: Wallet;
+    try {
+      next = await p.actions.request(method, path);
+    } catch (failure) {
+      if (!(method === 'POST' && failure instanceof ApiError && failure.status === 409)) throw failure;
+      const current: Wallet = await p.actions.request('GET', '/users/me/store');
+      setWallet({scope, value: current});
+      if (current.owned_cosmetic_ids.includes(id) || current.token_balance < price) return;
+      throw failure;
+    }
+    setWallet({scope, value: next});
     if (me) setProfile(await p.actions.request('GET', `/users/${encodeURIComponent(me)}`));
     await p.actions.refreshProfile();
-  });
+  }));
 
   if (!account) {
     return <View style={s.panel}>
@@ -92,18 +105,19 @@ export function Store() {
   const renderItem = (item: Cosmetic) => {
     const isOwned = owned.has(item.id);
     const isWorn = worn.has(item.id);
+    const canAfford = balance !== undefined && balance >= item.price;
     const status = isWorn
       ? t('ui.store.worn', {}, 'Wearing')
       : isOwned
         ? t('ui.store.owned', {}, 'Owned')
-        : balance === undefined || balance >= item.price ? '' : t('ui.store.not_enough', {}, 'Not enough tokens yet');
+        : balance === undefined || canAfford ? '' : t('ui.store.not_enough', {}, 'Not enough tokens yet');
     const action = !isOwned
-      ? <Button disabled={!wallet} onPress={() => change('POST', item.id)}>
+      ? <Button disabled={!canAfford || pending} onPress={() => change('POST', item)}>
           {t('ui.store.buy_price', {price: item.price}, `Buy · ${item.price} tokens`)}
         </Button>
       : isWorn
-        ? <Button secondary onPress={() => change('DELETE', item.id)}>{t('ui.store.take_off', {}, 'Take off')}</Button>
-        : <Button onPress={() => change('PUT', item.id)}>{t('ui.store.wear', {}, 'Wear')}</Button>;
+        ? <Button secondary disabled={pending} onPress={() => change('DELETE', item)}>{t('ui.store.take_off', {}, 'Take off')}</Button>
+        : <Button disabled={pending} onPress={() => change('PUT', item)}>{t('ui.store.wear', {}, 'Wear')}</Button>;
     return <Card key={item.id} testID={`store-item-${item.id}`} style={isWorn ? [s.item, s.worn] : s.item}>
       {renderSample(item)}
       <Text style={s.itemName}>{item.name}</Text>

@@ -21,13 +21,19 @@ test('the Store shows the exact wallet balance and updates it when a purchase su
   await loginAs(page,user);
   let ready!:()=>void;
   const loading=new Promise<void>(resolve=>{ready=resolve;});
+  let wallet={token_balance:1245,owned_cosmetic_ids:[] as string[],equipped_cosmetic_ids:[] as string[]};
   await page.route('**/users/me/store',async route=>{
     await loading;
-    await route.fulfill({json:{token_balance:1245,owned_cosmetic_ids:[],equipped_cosmetic_ids:[]}});
+    await route.fulfill({json:wallet});
   });
-  await page.route('**/users/me/cosmetics/frame-bronze',route=>route.fulfill({
-    json:{token_balance:1225,owned_cosmetic_ids:['frame-bronze'],equipped_cosmetic_ids:[]},
-  }));
+  await page.route('**/users/me/cosmetics/frame-bronze',route=>{
+    wallet={...wallet,token_balance:1225,owned_cosmetic_ids:['frame-bronze']};
+    return route.fulfill({json:wallet});
+  });
+  await page.route('**/users/me/cosmetics/frame-silver',route=>{
+    wallet={...wallet,token_balance:15};
+    return route.fulfill({status:409,json:{detail:"you don't have enough tokens"}});
+  });
   await page.goto('/portal');
   await page.getByTestId('toolbar-store').click();
   const balance=page.getByTestId('store-token-balance');
@@ -40,6 +46,10 @@ test('the Store shows the exact wallet balance and updates it when a purchase su
   await expect(balance.getByText('1,245',{exact:true})).toBeVisible();
   await page.getByTestId('store-item-frame-bronze').getByRole('button',{name:/Buy/}).click();
   await expect(balance.getByText('1,225',{exact:true})).toBeVisible();
+  const silver=page.getByTestId('store-item-frame-silver');
+  await silver.getByRole('button',{name:/Buy/}).click();
+  await expect(balance.getByText('15',{exact:true})).toBeVisible();
+  await expect(silver.getByRole('button',{name:/Buy/})).toBeDisabled();
 });
 
 async function closeTopDialog(page:Page,label='Close dialog'){await page.getByRole('dialog').last().getByRole('button',{name:label,exact:true}).click();}
