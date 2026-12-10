@@ -103,7 +103,7 @@ test('a slow profile lookup shows a loading label until the opponent name arrive
   try{
     await page.goto(`/portal#match=${match.id}`);
     await expect(page.getByTestId('game-stage')).toBeVisible();
-    await expect(page.getByTestId('history-status')).toHaveText('Waiting for Loading…');
+    await expect(page.getByTestId('history-status')).toHaveText('Current turn · Loading…');
   }finally{releaseProfile();}
   await expect(page.getByTestId('history-status')).toHaveText(`Waiting for ${opponent.display_name}`);
 });

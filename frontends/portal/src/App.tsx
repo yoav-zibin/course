@@ -493,8 +493,10 @@ export default function App() {
     return player?matchPlayerLabel(player,p):copyText('Player {v0}',{v0:index+1});
   })?.join(', ');
   const turnPlayer=turnSeats?.length===1?match?.players.find(player=>player.player_index===turnSeats[0]):undefined;
-  const waitingForPlayer=match?.status==='ongoing'&&!isSinglePlayerMatch(match)&&turnPlayer?.user_id&&
-    ![p.account?.id,p.account?.canonical_user_id,p.profile?.id].includes(turnPlayer.user_id);
+  const turnUserId=turnPlayer?.user_id;
+  const waitingForPlayer=match?.status==='ongoing'&&!isSinglePlayerMatch(match)&&turnUserId&&
+    (turnPlayer.name||p.profiles[turnUserId]?.display_name||!p.network)&&
+    ![p.account?.id,p.account?.canonical_user_id,p.profile?.id].includes(turnUserId);
   const matchStatus=p.replayIndex!==null?copyText('Move {v0} of {v1}',{v0:history.controls.position,v1:history.controls.total}):
     match?.status==='over'?(match.end_reason==='timed_out'?copyText('Time expired'):undefined):
     match?.pending&&!isSinglePlayerMatch(match)&&!match.conflict?copyText('Saved locally · waiting to sync'):
