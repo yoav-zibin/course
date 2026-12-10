@@ -7,6 +7,7 @@
   "error.unauthorized": "ترويستا X-User-Id / X-User-Password مفقودتان أو غير صالحتين",
   "error.master_password_required": "كلمة المرور الرئيسية مطلوبة (أي اسم مستخدم)",
   "error.user_not_found": "لم يتم العثور على المستخدم",
+  "ui.games.category.popular": "الألعاب الرائجة",
   "error.no_streak_to_revive": "لا توجد سلسلة لاستعادتها",
   "error.streak_freeze_limit": "لديك بالفعل الحد الأقصى من حمايات السلسلة",
   "error.not_enough_tokens": "ليست لديك رموز كافية",

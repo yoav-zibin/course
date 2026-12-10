@@ -274,6 +274,14 @@ class Store(Protocol):
         self, limit: int, after: tuple[int, str] | None = None
     ) -> list[tuple[str, int, str]]: ...
 
+    def get_weekly_players(self, game_id: str) -> dict:
+        """A game's recent players by day (see engagement.add_player)."""
+        ...
+
+    def put_weekly_players(self, game_id: str, days: dict) -> None: ...
+
+    def list_weekly_players(self) -> dict[str, dict]: ...
+
     def get_leaderboard(self, game_id: str) -> list[dict]:
         """A game's ranked players, best first (see engagement.ranked)."""
         ...
@@ -347,6 +355,7 @@ class Snapshot:
     game_popularity: tuple[GamePopularity, ...] = ()
     game_votes: tuple[GameVote, ...] = ()
     leaderboards: dict[str, list[dict]] = field(default_factory=dict)
+    weekly_players: dict[str, dict] = field(default_factory=dict)
     token_movements: tuple[TokenMovement, ...] = ()
     # Durable ID-only recruitment and invitation history, independent of the
     # lifecycle of account credentials, matches, and reusable URL codes.
@@ -403,6 +412,7 @@ class InMemoryStore:
         self._game_popularity: dict[str, tuple[int, int]] = {}
         self._game_votes: dict[tuple[str, str], GameVote] = {}
         self._leaderboards: dict[str, list[dict]] = {}
+        self._weekly_players: dict[str, dict] = {}
         self._game_vote_totals: dict[str, GameVoteTotals] = {}
         self._feedback: dict[str, Feedback] = {}
 
@@ -457,6 +467,7 @@ class InMemoryStore:
             store._game_votes[(vote.game_id, vote.user_id)] = vote
         store._game_vote_totals = store._count_game_votes()
         store._leaderboards = {game: list(rows) for game, rows in snapshot.leaderboards.items()}
+        store._weekly_players = dict(snapshot.weekly_players)
         return store
 
     def snapshot(self) -> Snapshot:
@@ -497,6 +508,7 @@ class InMemoryStore:
             ),
             game_votes=tuple(self._game_votes.values()),
             leaderboards=dict(self._leaderboards),
+            weekly_players=dict(self._weekly_players),
         )
 
     def get_analytics(self, kind, identity):
@@ -598,6 +610,15 @@ class InMemoryStore:
             if after is None or (score, game_id) < after
         ]
         return sorted(rows, key=lambda row: (row[1], row[2]), reverse=True)[:limit]
+
+    def get_weekly_players(self, game_id: str) -> dict:
+        return {day: list(players) for day, players in self._weekly_players.get(game_id, {}).items()}
+
+    def put_weekly_players(self, game_id: str, days: dict) -> None:
+        self._weekly_players[game_id] = {day: list(players) for day, players in days.items()}
+
+    def list_weekly_players(self) -> dict[str, dict]:
+        return dict(self._weekly_players)
 
     def get_leaderboard(self, game_id: str) -> list[dict]:
         return [dict(row) for row in self._leaderboards.get(game_id, [])]

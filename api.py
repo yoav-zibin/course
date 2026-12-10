@@ -698,6 +698,13 @@ def revive_streak(platform: Platform, caller_id: CallerId) -> dict[str, JsonValu
     return platform.revive_streak(caller_id=caller_id)
 
 
+@router.get("/leaderboards/weekly")
+def weekly_leaderboard(platform: Platform, caller_id: OptionalCallerId) -> dict[str, JsonValue]:
+    """Mission points since Monday (UTC): the site's ranking and, when signed in,
+    the caller's ranking among friends."""
+    return platform.weekly_leaderboard(caller_id=caller_id)
+
+
 @router.get("/users/me/referrals")
 def referrals(platform: Platform, request: Request, caller_id: CallerId) -> ReferralsOut:
     """The caller's invite links and the people who came through them."""

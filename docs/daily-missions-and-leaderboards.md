@@ -16,7 +16,9 @@ needs two players online at once.
 | Make a move in a match with a friend | 1 | 0 |
 | Win a multiplayer match | 1 | 1 |
 
-- Tokens (at most 2 a day) go only to verified accounts whose opponents are all
+- Finishing all five missions in a day adds a bonus of 2 tokens, provided both
+  multiplayer missions were paid.
+- Tokens (at most 4 a day with the bonus) go only to verified accounts whose opponents are all
   verified accounts. They are outside the 100-token free login cap and are
   recorded as `mission_reward` movements.
 - A win counts only after at least 4 moves, so instant resignations earn nothing.
@@ -45,6 +47,19 @@ after 5 rated (multiplayer) matches, showing the top 50 and the caller's place.
 - Each game's ranking is one document holding at most 200 rows, so no new index
   is needed. A player below that cut reappears after their next rated match.
 
+## Weekly mission points
+
+- One point per mission finished, so at most 35 a week. Weeks start Monday (UTC).
+- Equal points: each point remembers how long after midnight (UTC) it was earned,
+  and the smaller total ranks first. Midnight UTC is evening in the Americas, so
+  this favours players who are awake just after it.
+- `GET /leaderboards/weekly` returns the top 50 of everyone and, when signed in,
+  the caller among their friends. Blocked accounts are left out.
+- Points include computer matches, which run on the player's device, so the
+  board carries no reward.
+- The site's ranking is one document per week, written when someone finishes a
+  mission. Revisit if that becomes more than about one write a second.
+
 ## API
 
 | Request | Result |
@@ -53,3 +68,4 @@ after 5 rated (multiplayer) matches, showing the top 50 and the caller's place.
 | `POST /users/me/daily/freeze` | buy a freeze |
 | `POST /users/me/daily/revive` | buy back a lost streak |
 | `GET /games/{id}/leaderboard` | ranking and the caller's standing |
+| `GET /leaderboards/weekly` | this week's mission points, everyone and friends |

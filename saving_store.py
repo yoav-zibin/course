@@ -494,6 +494,19 @@ class SavingStore:
             self._inner.delete_experiment_event(event_id)
             self._set_dirty()
 
+    def get_weekly_players(self, game_id: str) -> dict:
+        with self._lock:
+            return self._inner.get_weekly_players(game_id)
+
+    def put_weekly_players(self, game_id: str, days: dict) -> None:
+        with self._lock:
+            self._inner.put_weekly_players(game_id, days)
+            self._set_dirty()
+
+    def list_weekly_players(self) -> dict[str, dict]:
+        with self._lock:
+            return self._inner.list_weekly_players()
+
     def get_leaderboard(self, game_id: str) -> list[dict]:
         with self._lock:
             return self._inner.get_leaderboard(game_id)

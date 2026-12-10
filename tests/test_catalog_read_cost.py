@@ -407,7 +407,8 @@ def test_carousel_pages_share_catalog_reads_and_patch_visibility_changes():
         root = '/v2/games/carousels'
         sections = api.ok('GET', root)
         assert sections[0] == {'id': 'new', 'title': 'New Games'}
-        assert sections[1] == {'id': 'board', 'title': 'Classical Board Games'}
+        assert sections[1] == {'id': 'popular', 'title': 'Popular Games'}
+        assert sections[2] == {'id': 'board', 'title': 'Classical Board Games'}
         assert sections[-1]['title'] == 'Miscellaneous'
         with patch.object(store, '_run_query', wraps=store._run_query) as query:
             board = api.ok('GET', f'{root}/board')

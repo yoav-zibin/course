@@ -437,7 +437,7 @@ export class PortalStore {
     guard();
     if (!Array.isArray(items)) throw new Error('Invalid game carousel response');
     // The rolling New Games window can expire cards from any previously loaded page.
-    const keepTail = !more && paged && kind !== categoryKey('new') &&
+    const keepTail = !more && paged && kind !== categoryKey('new') && kind !== categoryKey('popular') &&
       this.expandedCarouselGeneration[kind] === this.generation;
     const refreshedIds = new Set(items.map(game => game.id));
     const games = (more ? unique([...previous, ...items]) :

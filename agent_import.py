@@ -13,7 +13,7 @@ from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstra
 from starlette.concurrency import run_in_threadpool
 
 from game_platform.game_artifacts import text, validate_artifact, validate_test_rosters
-from game_platform.game_catalog import NEW_GAMES_CATEGORY, game_categories
+from game_platform.game_catalog import COMPUTED_CATEGORIES, game_categories
 from game_platform.i18n import LOCALE_CODES as LANGUAGES
 from game_platform.game_logic import GameLogicError
 from game_platform.public_game_state import verify_public_view
@@ -79,7 +79,7 @@ class Walkthrough(BaseModel):
     steps: list[WalkthroughStep] = Field(min_length=1, max_length=50)
 
 
-GameCategoryId = Literal[tuple(row.id for row in game_categories() if row.id != NEW_GAMES_CATEGORY)]
+GameCategoryId = Literal[tuple(row.id for row in game_categories() if row.id not in COMPUTED_CATEGORIES)]
 
 
 class GameImport(BaseModel):

@@ -99,11 +99,12 @@ def test_authenticated_complete_import_is_published_and_translated(api):
 def test_category_assignment_and_metadata_only_move_between_carousels(api):
     body = payload()
     root = '/v2/games/carousels'
-    allowed = {row['id'] for row in api.ok('GET', root)} - {'new'}
+    # New and Popular are computed rows: a game cannot be assigned to them.
+    allowed = {row['id'] for row in api.ok('GET', root)} - {'new', 'popular'}
     category_schema = api.ok('GET', '/games/schema')['properties']['category']
     assert set(category_schema['anyOf'][0]['enum']) == allowed
 
-    for invalid in ('new', 'unknown'):
+    for invalid in ('new', 'popular', 'unknown'):
         assert api.client.post('/games/declarative', json={**body, 'category': invalid}).status_code == 422
 
     api.platform._clock = lambda: dt.datetime(2026, 12, 2, tzinfo=dt.UTC)

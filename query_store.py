@@ -97,6 +97,7 @@ INTERNAL_COLLECTIONS = ANALYTICS_KINDS | frozenset(
         "game_votes",
         "game_vote_totals",
         "leaderboards",
+        "weekly_players",
         "feedback_limits",
         "feedback_targets",
         "game_test_traces",
@@ -812,6 +813,28 @@ class QueryStore:
         if feedback.kind == "problem":
             stats["last_reported_at"] = feedback.created_at
         self.raw_put(ref, stats)
+
+    # Weekly players: one bounded document per game. Ranking reads them all in
+    # pages ordered by document id (at most one per game), so no index is needed.
+
+    def get_weekly_players(self, game_id):
+        data = self.raw_get(self.ref("weekly_players", game_id)) or {}
+        return dict(data.get("days", {}))
+
+    def put_weekly_players(self, game_id, days):
+        with self.atomic():
+            self.raw_put(self.ref("weekly_players", game_id), {"game_id": game_id, "days": days})
+
+    def list_weekly_players(self):
+        games, after = {}, None
+        while True:
+            docs = self._query("weekly_players", limit=LEGACY_LIMIT, after=after)
+            for doc in docs:
+                if data := doc.to_dict():
+                    games[data["game_id"]] = data.get("days", {})
+            if len(docs) < LEGACY_LIMIT:
+                return games
+            after = docs[-1].id
 
     # Leaderboards: one bounded document per game, so showing one is a single read
     # and needs no new index.
@@ -1857,7 +1880,9 @@ class QueryStore:
 
         def build():
             filters = [("deleted", "==", False), ("published", "==", True)]
-            return GameCatalog.build(self._list_all("games", filters, detail=False, fresh=True))
+            catalog = GameCatalog.build(self._list_all("games", filters, detail=False, fresh=True))
+            catalog.weekly_players.update(self.list_weekly_players())
+            return catalog
 
         # Coalesce simultaneous first-page requests on a cold process.
         with self._game_catalog_lock:

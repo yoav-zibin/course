@@ -2,8 +2,8 @@
 import React, {useEffect, useState} from 'react';
 import {Pressable, StyleSheet, View} from 'react-native';
 import {copyText, playerText} from '../platform/i18n';
-import {type DailyStatus, type Leaderboard, canBuyFreeze, canRevive, missionLabel, standing} from '../core/daily';
-import {Button, Card, Copy, Dialog, Row, Title, colors} from './components';
+import {type DailyStatus, type Leaderboard, type WeeklyBoard, bonusLabel, canBuyFreeze, canRevive, missionLabel, standing} from '../core/daily';
+import {Button, Card, Choices, Copy, Dialog, Row, Title, colors} from './components';
 import {useApp} from './context';
 
 function useAnswer<T>(path: string | null) {
@@ -52,6 +52,9 @@ export function DailyBadge() {
         </Row>
         <View style={styles.track}><View style={[styles.fill, {width: `${Math.round(100 * mission.progress / mission.target)}%`}]}/></View>
       </View>)}
+      <View testID="daily-bonus" style={[styles.bonus, daily.bonus.done && styles.bonusDone]}>
+        <Copy style={{fontWeight: '700'}}>{`🎁 ${bonusLabel(daily, copyText)}`}</Copy>
+      </View>
       <Copy small muted>{daily.rewards_eligible ? copyText('Tokens are paid when your opponents are also signed in with Google, email or phone.')
         : copyText('Log in with Google, email or phone to earn mission tokens.')}</Copy>
       {daily.lost_streak > 0 && <View testID="daily-revive" style={styles.lost}>
@@ -65,6 +68,33 @@ export function DailyBadge() {
           {copyText('Buy a freeze · {price} tokens', {price: daily.freeze_price})}</Button>
       </Row>
       <Copy small muted>{copyText('A freeze covers one missed day, and you earn one every 7 days. Days change at midnight UTC.')}</Copy>
+    </Dialog>
+  </>;
+}
+
+/** The week's mission points, for everyone or among friends. */
+export function WeeklyBadge() {
+  const [open, setOpen] = useState(false);
+  const [scope, setScope] = useState<'everyone' | 'friends'>('everyone');
+  const {value: board} = useAnswer<WeeklyBoard>(open ? '/leaderboards/weekly' : null);
+  const rows = board && (scope === 'friends' && board.friends ? board.friends : board.everyone);
+  return <>
+    <Pressable testID="weekly-badge" accessibilityRole="button" hitSlop={8}
+      accessibilityLabel={copyText('Weekly leaderboard')} onPress={() => setOpen(true)}
+      style={({pressed}) => [styles.flame, pressed && {opacity: 0.7}]}>
+      <Copy style={{fontWeight: '800'}}>🏆</Copy>
+    </Pressable>
+    <Dialog visible={open} title={copyText('Weekly leaderboard')} onClose={() => setOpen(false)}>
+      {board?.friends && <Choices label={copyText('Show')} value={scope} onChange={setScope}
+        options={[{value: 'everyone' as const, label: copyText('Everyone')}, {value: 'friends' as const, label: copyText('Friends')}]}/>}
+      {rows?.length === 0 && <Copy muted>{copyText('No points yet this week.')}</Copy>}
+      {rows?.map(row => <Row key={`${scope}:${row.rank}`} style={row.you ? [styles.row, styles.mine] : styles.row}>
+        <Copy style={styles.rank}>{row.rank <= 3 && row.points > 0 ? ['🥇', '🥈', '🥉'][row.rank - 1] : `#${row.rank}`}</Copy>
+        <Copy numberOfLines={1} style={{flex: 1, fontWeight: row.you ? '800' : '400'}}>{playerText(row.display_name)}</Copy>
+        <Copy style={{fontWeight: '800'}}>{String(row.points)}</Copy>
+      </Row>)}
+      {board?.you && <Copy style={{color: colors.blue}}>{copyText('Your points this week: {count}', {count: board.you.points})}</Copy>}
+      <Copy small muted>{copyText('One point per daily mission. Ties go to whoever finishes earlier in the day. Resets Monday (UTC).')}</Copy>
     </Dialog>
   </>;
 }
@@ -97,6 +127,8 @@ const styles = StyleSheet.create({
   flameLit: {backgroundColor: colors.accent, borderColor: colors.accent},
   track: {height: 8, borderRadius: 4, backgroundColor: colors.raised, overflow: 'hidden'},
   fill: {height: 8, backgroundColor: colors.accent},
+  bonus: {padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border},
+  bonusDone: {borderColor: colors.accent, backgroundColor: colors.raised},
   lost: {gap: 8, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.pink},
   row: {flexWrap: 'nowrap', alignItems: 'center', gap: 12, paddingVertical: 6, paddingHorizontal: 8, borderRadius: 8},
   mine: {backgroundColor: colors.raised},

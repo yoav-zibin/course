@@ -2569,7 +2569,9 @@ class GamePlatform:
         if cached is not None:
             return cached()
         read = getattr(self._store, "list_games_without_code", self._store.list_games)
-        return GameCatalog.build(self._plain_read(read))
+        catalog = GameCatalog.build(self._plain_read(read))
+        catalog.weekly_players.update(self._store.list_weekly_players())
+        return catalog
 
     def page_game_category(self, category: str, *, limit: int, cursor: str | None,
                            catalog: GameCatalog | None = None) -> Page[Game]:
@@ -6536,15 +6538,27 @@ class GamePlatform:
         return self._clock().astimezone(dt.timezone.utc).date()
 
     def _record_daily(self, user_id: str, events: dict[str, int], *, match_id: str,
-                      pays: bool) -> None:
+                      pays: bool, game_id: str) -> None:
         """Add mission progress, paying a verified account for newly finished
         paying missions. Saves only when something changed."""
         user = self._store.get_user(user_id)
         if user is None or user.replaced_by_user_id is not None or user.deletion_started_at is not None:
             return
-        state, earned = engagement.record(user.daily, self._utc_today(), events)
-        if not pays or not user.linked_accounts:
-            earned = 0
+        now = self._clock().astimezone(dt.timezone.utc)
+        today = now.date()
+        before = engagement.roll(user.daily, today)["points"]
+        state, earned = engagement.record(
+            user.daily, today, events, pays=pays and bool(user.linked_accounts),
+            seconds=now.hour * 3600 + now.minute * 60 + now.second)
+        if state["points"] != before:
+            board = self._week_board(state["week"])
+            self._store.put_leaderboard(board, engagement.ranked_week(
+                self._store.get_leaderboard(board), user.id, state["points"], state["seconds"]))
+        # The account remembers today's games, so each counts the player once a
+        # day without reading the game's document on every move.
+        if events.get("moves") and game_id not in state.get("played", []):
+            self._record_weekly_player(game_id, user.id, today)
+            state["played"] = [*state.get("played", []), game_id][-200:]
         if state == user.daily and not earned:
             return
         self._record_token_movement(user, earned, reason="mission_reward", match_id=match_id)
@@ -6589,7 +6603,8 @@ class GamePlatform:
                 (other_user := self._store.get_user(other)) is not None and other_user.linked_accounts
                 for other in others
             )
-            self._record_daily(user_id, events, match_id=match.id, pays=people and verified)
+            self._record_daily(user_id, events, match_id=match.id, pays=people and verified,
+                               game_id=match.game_id)
 
     def _record_single_player_missions(self, previous: Match | None, snapshot: dict, caller_id: str) -> None:
         """Progress from a synced device match. It never pays tokens: the rules ran
@@ -6605,7 +6620,71 @@ class GamePlatform:
                 and outcome.get("kind") == "win" and mine.intersection(outcome["winner_indices"])):
             events["computer_win"] = 1
         if events:
-            self._record_daily(caller_id, events, match_id=snapshot["id"], pays=False)
+            self._record_daily(caller_id, events, match_id=snapshot["id"], pays=False,
+                               game_id=snapshot["game_id"])
+
+    # ---- Weekly mission points ----
+
+    @staticmethod
+    def _week_board(monday: str) -> str:
+        # Shares the per-game leaderboard storage; no game has such an id.
+        return "weekly:" + monday
+
+    def weekly_leaderboard(self, *, caller_id: str | None) -> dict:
+        """This week's mission points: everyone's, and the caller's among friends."""
+        today = self._utc_today()
+        monday = engagement.week_of(today)
+        caller = self._store.get_user(caller_id) if caller_id else None
+        if caller is not None:
+            caller = self._resolve_replaced(caller)
+        hidden = caller.blocked_user_ids if caller is not None else frozenset()
+
+        def visible(user):
+            return (user is not None and user.replaced_by_user_id is None
+                    and user.deletion_started_at is None and user.id not in hidden)
+
+        def shown(rank, user, points):
+            return {"rank": rank, "display_name": user.display_name, "picture_url": user.picture_url,
+                    "points": points, "you": caller is not None and user.id == caller.id}
+
+        everyone, rank, mine = [], 0, None
+        for row in self._store.get_leaderboard(self._week_board(monday)):
+            if len(everyone) >= engagement.WEEKLY_SHOWN and (caller is None or mine is not None):
+                break
+            user = self._store.get_user(row["user_id"])
+            if not visible(user):
+                continue
+            rank += 1
+            if caller is not None and user.id == caller.id:
+                mine = rank
+            if len(everyone) < engagement.WEEKLY_SHOWN:
+                everyone.append(shown(rank, user, row["points"]))
+
+        friends, points = None, 0
+        if caller is not None:
+            rows, users = [], {}
+            for user_id in [caller.id, *sorted(caller.friend_ids)[:200]]:
+                user = caller if user_id == caller.id else self._store.get_user(user_id)
+                if not visible(user) or user.id in users:
+                    continue
+                users[user.id] = user
+                state = engagement.roll(user.daily, today)
+                rows.append({"user_id": user.id, "points": state["points"], "seconds": state["seconds"]})
+            rows.sort(key=engagement.weekly_order)
+            friends = [shown(index, users[row["user_id"]], row["points"])
+                       for index, row in enumerate(rows, 1)]
+            points = engagement.roll(caller.daily, today)["points"]
+        return {"week_start": monday, "everyone": everyone, "friends": friends,
+                "you": None if caller is None else {"rank": mine, "points": points}}
+
+    # ---- Popular games this week ----
+
+    def _record_weekly_player(self, game_id: str, user_id: str, today: dt.date) -> None:
+        # Only a digest is kept: the count needs no account identity.
+        player = hashlib.sha256(user_id.encode()).hexdigest()[:16]
+        days = engagement.add_player(self._store.get_weekly_players(game_id), today, player)
+        if days is not None:
+            self._store.put_weekly_players(game_id, days)
 
     def daily_status(self, *, caller_id: str) -> dict:
         user = self._resolve_replaced(self._require_user(caller_id))

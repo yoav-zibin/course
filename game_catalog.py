@@ -2,15 +2,19 @@
 
 import json
 from dataclasses import dataclass, field, replace
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from functools import cached_property, lru_cache
 from pathlib import Path
 
+from game_platform import engagement
 from game_platform.models import Game
 
 NEW_GAMES_CATEGORY = "new"
 NEW_GAMES_WINDOW = timedelta(days=7)
 NEW_GAMES_LIMIT = 5
+# Ranked from recent play (see category_ids), so it has no manifest entries.
+POPULAR_CATEGORY = "popular"
+COMPUTED_CATEGORIES = (NEW_GAMES_CATEGORY, POPULAR_CATEGORY)
 
 
 @dataclass(frozen=True)
@@ -33,6 +37,8 @@ def game_categories() -> tuple[GameCategory, ...]:
 class GameCatalog:
     games: dict[str, Game]
     rows: dict[str, tuple[str, ...]]
+    # Each game's recent players by day, as of this snapshot (see engagement.py).
+    weekly_players: dict[str, dict] = field(default_factory=dict, compare=False, repr=False)
     response_revision: object = field(default_factory=object, init=False, compare=False, repr=False)
 
     def without_game(self, game_id: str) -> "GameCatalog":
@@ -43,6 +49,7 @@ class GameCatalog:
             {key: game for key, game in self.games.items() if key != game_id},
             {key: tuple(item for item in ids if item != game_id)
              for key, ids in self.rows.items()},
+            self.weekly_players,
         )
 
     @cached_property
@@ -54,6 +61,9 @@ class GameCatalog:
         ))
 
     def category_ids(self, category: str, *, now: datetime) -> tuple[str, ...]:
+        if category == POPULAR_CATEGORY:
+            ranked = engagement.popular_ranking(self.weekly_players, now.astimezone(timezone.utc).date())
+            return tuple(game_id for game_id in ranked if game_id in self.games)[:engagement.POPULAR_LIMIT]
         cutoff = now - NEW_GAMES_WINDOW
         newest = []
         for game_id in self._ids_by_creation:
@@ -84,7 +94,7 @@ class GameCatalog:
             if game.is_declarative and game.published and not game.deleted
         }
         categories = game_categories()
-        assigned = {row.id: [] for row in categories if row.id != NEW_GAMES_CATEGORY}
+        assigned = {row.id: [] for row in categories if row.id not in COMPUTED_CATEGORIES}
         remaining = set(playable)
         for game in sorted(playable.values(), key=lambda game: (game.created_at, game.id), reverse=True):
             if game.category in assigned:

@@ -4975,5 +4975,104 @@
     "zh": "收起任务",
     "hi": "मिशन छिपाएँ",
     "ar": "إخفاء المهام"
+  },
+  "All missions done! Bonus +{count} earned.": {
+    "es": "¡Todas las misiones completadas! Bono +{count} ganado.",
+    "fr": "Toutes les missions terminées ! Bonus +{count} obtenu.",
+    "de": "Alle Aufgaben erledigt! Bonus +{count} erhalten.",
+    "pt": "Todas as missões concluídas! Bônus +{count} ganho.",
+    "zh": "全部任务完成！已获得 +{count} 奖励。",
+    "hi": "सभी मिशन पूरे! +{count} बोनस मिला।",
+    "ar": "أُنجزت كل المهام! حصلت على مكافأة +{count}."
+  },
+  "All missions done!": {
+    "es": "¡Todas las misiones completadas!",
+    "fr": "Toutes les missions terminées !",
+    "de": "Alle Aufgaben erledigt!",
+    "pt": "Todas as missões concluídas!",
+    "zh": "全部任务完成！",
+    "hi": "सभी मिशन पूरे!",
+    "ar": "أُنجزت كل المهام!"
+  },
+  "Finish every mission for a +{count} token bonus.": {
+    "es": "Completa todas las misiones y gana +{count} fichas extra.",
+    "fr": "Terminez toutes les missions pour un bonus de +{count} jetons.",
+    "de": "Erfülle alle Aufgaben für +{count} Bonus-Tokens.",
+    "pt": "Conclua todas as missões e ganhe +{count} fichas de bônus.",
+    "zh": "完成全部任务可额外获得 +{count} 代币。",
+    "hi": "सभी मिशन पूरे करें और +{count} टोकन बोनस पाएँ।",
+    "ar": "أكمل كل المهام لتحصل على مكافأة +{count} رموز."
+  },
+  "Finish every mission to complete the day.": {
+    "es": "Completa todas las misiones para cerrar el día.",
+    "fr": "Terminez toutes les missions pour boucler la journée.",
+    "de": "Erfülle alle Aufgaben, um den Tag abzuschließen.",
+    "pt": "Conclua todas as missões para fechar o dia.",
+    "zh": "完成全部任务，圆满收官。",
+    "hi": "दिन पूरा करने के लिए सभी मिशन पूरे करें।",
+    "ar": "أكمل كل المهام لإتمام اليوم."
+  },
+  "Weekly leaderboard": {
+    "es": "Clasificación semanal",
+    "fr": "Classement de la semaine",
+    "de": "Wochenrangliste",
+    "pt": "Classificação semanal",
+    "zh": "每周排行榜",
+    "hi": "साप्ताहिक लीडरबोर्ड",
+    "ar": "لوحة المتصدرين الأسبوعية"
+  },
+  "Show": {
+    "es": "Mostrar",
+    "fr": "Afficher",
+    "de": "Anzeigen",
+    "pt": "Mostrar",
+    "zh": "显示",
+    "hi": "दिखाएँ",
+    "ar": "عرض"
+  },
+  "Everyone": {
+    "es": "Todos",
+    "fr": "Tout le monde",
+    "de": "Alle",
+    "pt": "Todos",
+    "zh": "所有人",
+    "hi": "सभी",
+    "ar": "الجميع"
+  },
+  "Friends": {
+    "es": "Amigos",
+    "fr": "Amis",
+    "de": "Freunde",
+    "pt": "Amigos",
+    "zh": "好友",
+    "hi": "दोस्त",
+    "ar": "الأصدقاء"
+  },
+  "No points yet this week.": {
+    "es": "Aún no hay puntos esta semana.",
+    "fr": "Aucun point cette semaine.",
+    "de": "Diese Woche noch keine Punkte.",
+    "pt": "Ainda sem pontos esta semana.",
+    "zh": "本周暂无积分。",
+    "hi": "इस सप्ताह अभी कोई अंक नहीं।",
+    "ar": "لا نقاط هذا الأسبوع بعد."
+  },
+  "Your points this week: {count}": {
+    "es": "Tus puntos esta semana: {count}",
+    "fr": "Vos points cette semaine : {count}",
+    "de": "Deine Punkte diese Woche: {count}",
+    "pt": "Seus pontos esta semana: {count}",
+    "zh": "你本周的积分：{count}",
+    "hi": "इस सप्ताह आपके अंक: {count}",
+    "ar": "نقاطك هذا الأسبوع: {count}"
+  },
+  "One point per daily mission. Ties go to whoever finishes earlier in the day. Resets Monday (UTC).": {
+    "es": "Un punto por misión diaria. En empate gana quien las termina antes en el día. Se reinicia el lunes (UTC).",
+    "fr": "Un point par mission. À égalité, l’avantage va à qui termine plus tôt dans la journée. Remise à zéro le lundi (UTC).",
+    "de": "Ein Punkt pro Tagesaufgabe. Bei Gleichstand zählt, wer früher am Tag fertig ist. Neustart montags (UTC).",
+    "pt": "Um ponto por missão. No empate, vence quem termina mais cedo no dia. Reinicia na segunda (UTC).",
+    "zh": "每完成一个每日任务得 1 分。同分时当天更早完成者靠前。每周一（UTC）重置。",
+    "hi": "हर दैनिक मिशन पर एक अंक। बराबरी पर दिन में पहले पूरा करने वाला आगे। सोमवार (UTC) को रीसेट।",
+    "ar": "نقطة لكل مهمة يومية. عند التعادل يتقدم من ينهي أبكر في اليوم. تُصفَّر يوم الاثنين (UTC)."
   }
 }

@@ -7,6 +7,7 @@
   "error.unauthorized": "faltan las cabeceras X-User-Id / X-User-Password o no son válidas",
   "error.master_password_required": "se requiere la contraseña maestra (cualquier nombre de usuario)",
   "error.user_not_found": "usuario no encontrado",
+  "ui.games.category.popular": "Juegos populares",
   "error.no_streak_to_revive": "no hay ninguna racha que recuperar",
   "error.streak_freeze_limit": "ya tienes el máximo de protectores de racha",
   "error.not_enough_tokens": "no tienes suficientes tokens",

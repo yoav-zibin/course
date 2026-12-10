@@ -4,7 +4,10 @@
 Portal carousels. The order of the rows and of the entries within each row
 matters. Use IDs as the keys and current catalog names as the labels for
 reviewers. A game appears in one public category at a time. New Games shows
-up to five games created in the past seven days, newest first. All other
+up to five games created in the past seven days, newest first. Popular Games,
+right below it, shows up to ten games ranked by how many different accounts
+made a move in them in the past seven days; it is hidden until there is play. The ranking
+is part of the catalog snapshot, so it follows the same refresh interval. All other
 games appear in their assigned categories. Unassigned games appear
 alphabetically at the end of Miscellaneous, the last row. The Portal hides
 New Games when the window is empty.

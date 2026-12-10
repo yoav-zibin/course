@@ -5,6 +5,11 @@
     "games": {}
   },
   {
+    "id": "popular",
+    "title": "Popular Games",
+    "games": {}
+  },
+  {
     "id": "board",
     "title": "Classical Board Games",
     "games": {

@@ -7,6 +7,7 @@
   "error.unauthorized": "缺少 X-User-Id / X-User-Password 请求头，或其无效",
   "error.master_password_required": "需要主密码（用户名任意）",
   "error.user_not_found": "找不到该用户",
+  "ui.games.category.popular": "热门游戏",
   "error.no_streak_to_revive": "没有可以恢复的连续记录",
   "error.streak_freeze_limit": "你持有的连续记录保护已达上限",
   "error.not_enough_tokens": "代币不足",

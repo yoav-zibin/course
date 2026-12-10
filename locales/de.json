@@ -7,6 +7,7 @@
   "error.unauthorized": "die Header X-User-Id / X-User-Password fehlen oder sind ungültig",
   "error.master_password_required": "das Master-Passwort ist erforderlich (beliebiger Benutzername)",
   "error.user_not_found": "Benutzer nicht gefunden",
+  "ui.games.category.popular": "Beliebte Spiele",
   "error.no_streak_to_revive": "es gibt keine Serie wiederherzustellen",
   "error.streak_freeze_limit": "du hast schon die maximale Zahl an Serienschutz",
   "error.not_enough_tokens": "du hast nicht genug Token",

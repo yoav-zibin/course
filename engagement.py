@@ -20,6 +20,9 @@ MISSIONS = (
     ("friend_move", 1, 0),
     ("people_win", 1, 1),
 )
+# Extra for finishing every mission in a day, to accounts whose games against
+# people were paid.
+ALL_MISSIONS_BONUS = 2
 FREEZE_PRICE = 10          # one day's login reward
 REVIVE_PRICE = 30          # three days' worth
 MAX_FREEZES = 2
@@ -34,9 +37,22 @@ PLACEMENT_MATCHES = 5
 LEADERBOARD_STORED = 200
 LEADERBOARD_SHOWN = 50
 
+# The site-wide weekly ranking shows this many; weeks start on Monday (UTC).
+WEEKLY_SHOWN = 50
+
+# Popular games: ranked by how many different accounts played in the last week.
+POPULAR_DAYS = 7
+POPULAR_LIMIT = 10
+# Bounds one game's document; a game this busy is at the top regardless.
+POPULAR_PLAYERS_PER_DAY = 1000
+
 
 def _day(value: str) -> dt.date:
     return dt.date.fromisoformat(value)
+
+
+def week_of(day: dt.date) -> str:
+    return (day - dt.timedelta(days=day.weekday())).isoformat()
 
 
 def roll(state: dict | None, today: dt.date) -> dict:
@@ -46,8 +62,11 @@ def roll(state: dict | None, today: dt.date) -> dict:
     for key, default in (("streak", 0), ("best", 0), ("freezes", 0), ("lost", 0),
                          ("last_day", None), ("lost_day", None)):
         state.setdefault(key, default)
+    monday = week_of(today)
+    if state.get("week") != monday:
+        state.update(week=monday, points=0, seconds=0)
     if state.get("day") != today.isoformat():
-        state.update(day=today.isoformat(), progress={}, done=[])
+        state.update(day=today.isoformat(), progress={}, done=[], paid=[], bonus=False, played=[])
     yesterday = today - dt.timedelta(days=1)
     if state["streak"] and state["last_day"] and _day(state["last_day"]) < yesterday:
         last = _day(state["last_day"])
@@ -64,14 +83,19 @@ def roll(state: dict | None, today: dt.date) -> dict:
     return state
 
 
-def record(state: dict | None, today: dt.date, events: dict[str, int]) -> tuple[dict, int]:
+def record(state: dict | None, today: dt.date, events: dict[str, int],
+           pays: bool = True, seconds: int = 0) -> tuple[dict, int]:
     """Add mission progress. Returns the new state and the tokens newly earned.
+    [pays] says whether this activity may earn tokens. Each mission finished is one
+    weekly point, remembered with [seconds], the time since midnight, so that
+    equal points rank the player who finishes earlier in the day first.
 
     A day joins the streak once any mission is complete and the player has made a
     move that day: a win that lands while they are away does not count by itself.
     """
     state = roll(state, today)
     progress, done = dict(state["progress"]), list(state["done"])
+    paid = list(state.get("paid", []))
     earned = 0
     for mission, target, reward in MISSIONS:
         amount = events.get(mission, 0)
@@ -80,8 +104,18 @@ def record(state: dict | None, today: dt.date, events: dict[str, int]) -> tuple[
         progress[mission] = min(target, progress.get(mission, 0) + amount)
         if progress[mission] >= target:
             done.append(mission)
-            earned += reward
-    state.update(progress=progress, done=done)
+            state["points"] += 1
+            state["seconds"] += seconds
+            if reward and pays:
+                earned += reward
+                paid.append(mission)
+    state.update(progress=progress, done=done, paid=paid)
+    # The last mission to finish may be one that never pays, so the bonus looks at
+    # how the paying ones were earned, not at this activity.
+    if (not state.get("bonus") and len(done) == len(MISSIONS)
+            and all(mission in paid for mission, _, reward in MISSIONS if reward)):
+        earned += ALL_MISSIONS_BONUS
+        state["bonus"] = True
     moved = progress.get("moves", 0) > 0
     if done and moved and state["last_day"] != today.isoformat():
         state["streak"] += 1
@@ -134,6 +168,8 @@ def view(state: dict | None, today: dt.date) -> dict:
         "lost_streak": state["lost"],
         "revive_until": until,
         "revive_price": REVIVE_PRICE,
+        "bonus": {"reward": ALL_MISSIONS_BONUS, "done": len(state["done"]) == len(MISSIONS),
+                  "paid": bool(state.get("bonus"))},
         "missions": [{
             "id": mission, "target": target, "reward": reward,
             "progress": state["progress"].get(mission, 0), "done": mission in state["done"],
@@ -159,4 +195,39 @@ def ranked(entries: list[dict], user_id: str, rating: int, matches: int) -> list
     if matches >= PLACEMENT_MATCHES:
         rows.append({"user_id": user_id, "rating": rating, "matches": matches})
     rows.sort(key=lambda row: (-row["rating"], -row["matches"], row["user_id"]))
+    return rows[:LEADERBOARD_STORED]
+
+
+def add_player(days: dict | None, today: dt.date, player: str) -> dict | None:
+    """A game's last week of players with [player] added today, or None when that
+    changes nothing. Older days are dropped."""
+    oldest = (today - dt.timedelta(days=POPULAR_DAYS - 1)).isoformat()
+    kept = {day: list(players) for day, players in (days or {}).items() if day >= oldest}
+    players = kept.setdefault(today.isoformat(), [])
+    if player in players or len(players) >= POPULAR_PLAYERS_PER_DAY:
+        return None
+    players.append(player)
+    return kept
+
+
+def popular_ranking(games: dict[str, dict], today: dt.date) -> list[str]:
+    """Game ids by distinct players in the last week, most first."""
+    oldest = (today - dt.timedelta(days=POPULAR_DAYS - 1)).isoformat()
+    counts = {}
+    for game_id, days in games.items():
+        players = {player for day, names in days.items() if day >= oldest for player in names}
+        if players:
+            counts[game_id] = len(players)
+    return sorted(counts, key=lambda game_id: (-counts[game_id], game_id))
+
+
+def weekly_order(row: dict) -> tuple:
+    """Most points first, then the smaller total of completion times."""
+    return (-row["points"], row["seconds"], row["user_id"])
+
+
+def ranked_week(entries: list[dict], user_id: str, points: int, seconds: int) -> list[dict]:
+    rows = [row for row in entries if row["user_id"] != user_id]
+    rows.append({"user_id": user_id, "points": points, "seconds": seconds})
+    rows.sort(key=weekly_order)
     return rows[:LEADERBOARD_STORED]

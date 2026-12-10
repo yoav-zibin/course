@@ -9,6 +9,7 @@ export interface DailyStatus {
   freezes: number; max_freezes: number; freeze_price: number;
   lost_streak: number; revive_until: string | null; revive_price: number;
   missions: Mission[]; token_balance: number; rewards_eligible: boolean;
+  bonus: { reward: number; done: boolean; paid: boolean };
 }
 
 /** GET /games/{id}/leaderboard */
@@ -16,6 +17,13 @@ export interface Leaderboard {
   game_id: string; placement_matches: number;
   entries: { rank: number; display_name: string; picture_url: string; rating: number; matches: number; you: boolean }[];
   you: { rank: number | null; rating: number | null; matches: number } | null;
+}
+
+/** GET /leaderboards/weekly. [friends] and [you] are null for visitors. */
+export interface WeeklyRow { rank: number; display_name: string; picture_url: string; points: number; you: boolean }
+export interface WeeklyBoard {
+  week_start: string; everyone: WeeklyRow[]; friends: WeeklyRow[] | null;
+  you: { rank: number | null; points: number } | null;
 }
 
 type Format = (source: string, params?: Record<string, any>) => string;
@@ -27,6 +35,14 @@ export function missionLabel(mission: Pick<Mission, 'id' | 'target'>, format: Fo
   if (mission.id === 'friend_move') return format('Make a move in a game with a friend');
   if (mission.id === 'people_win') return format('Win a game against people');
   return mission.id;
+}
+
+/** The line for the extra reward for finishing every mission. */
+export function bonusLabel(daily: Pick<DailyStatus, 'bonus' | 'rewards_eligible'>, format: Format): string {
+  if (daily.bonus.paid) return format('All missions done! Bonus +{count} earned.', {count: daily.bonus.reward});
+  if (daily.bonus.done) return format('All missions done!');
+  return daily.rewards_eligible ? format('Finish every mission for a +{count} token bonus.', {count: daily.bonus.reward})
+    : format('Finish every mission to complete the day.');
 }
 
 /** Whether the account can pay [price], and may buy at all. */
