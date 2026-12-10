@@ -75,3 +75,22 @@ test('native fetch reports HTTP failures other than 404 without consuming the re
     assert.deepEqual(telemetry,['HTTP 503 POST /missing']);
   }finally{configureReporter(()=>{});}
 });
+
+test('native transport defers only cosmetic purchase conflicts to the Store',async()=>{
+  const reports:string[]=[];
+  configureReporter((kind,error)=>{if(kind==='http_error')reports.push(String(error));});
+  try{
+    let status=409;
+    const observed=observeHttpResponses(async()=>new Response('server detail',{status}));
+    const conflict=await observed('https://example.test/users/me/cosmetics/frame-bronze',{method:'POST'});
+    assert.equal(conflict.status,409);
+    assert.equal(await conflict.text(),'server detail');
+    await observed('https://example.test/users/me/equipped/frame-bronze',{method:'PUT'});
+    status=503;
+    await observed('https://example.test/users/me/cosmetics/frame-bronze',{method:'POST'});
+    assert.deepEqual(reports,[
+      'HTTP 409 PUT /users/me/equipped/frame-bronze',
+      'HTTP 503 POST /users/me/cosmetics/frame-bronze',
+    ]);
+  }finally{configureReporter(()=>{});}
+});

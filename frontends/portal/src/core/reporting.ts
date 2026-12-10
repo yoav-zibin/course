@@ -42,7 +42,13 @@ export function reportHttpError(method:string,url:string,status:number) {
   if(!Number.isInteger(status)||status<400||status===404||status>=600)return;
   const path=diagnosticPath(url);
   if(/^\/(?:bug-reports|client-errors)\/?$/.test(path))return;
-  const message=`HTTP ${status} ${method.toUpperCase()} ${path}`;
+  const verb=method.toUpperCase();
+  const message=`HTTP ${status} ${verb} ${path}`;
+  if(status===409&&verb==='POST'&&/^\/users\/me\/cosmetics\/[^/]+\/?$/.test(path)){
+    // The Store refreshes the wallet and reports conflicts it cannot explain.
+    recordDiagnosticLog('warn',message);
+    return;
+  }
   if(!report&&startupHttpErrors.size<5)startupHttpErrors.add(redactDiagnostic(message));
   reportClientIssue('http_error',message);
 }

@@ -5,6 +5,7 @@ import {useApp} from './context';
 import {copyText,t} from '../platform/i18n';
 import {CosmeticFrame} from './CosmeticFrame';
 import {ApiError} from '../core/api';
+import {reportClientIssue} from '../core/reporting';
 
 // The token store: spend tokens on frames, name colors and profile pictures, then
 // wear them. The server decides what is bought and worn; this screen shows the answers.
@@ -71,10 +72,15 @@ export function Store() {
       next = await p.actions.request(method, path);
     } catch (failure) {
       if (!(method === 'POST' && failure instanceof ApiError && failure.status === 409)) throw failure;
-      const current: Wallet = await p.actions.request('GET', '/users/me/store');
-      setWallet({scope, value: current});
-      if (current.owned_cosmetic_ids.includes(id) || current.token_balance < price) return;
-      throw failure;
+      try {
+        const current: Wallet = await p.actions.request('GET', '/users/me/store');
+        setWallet({scope, value: current});
+        if (current.owned_cosmetic_ids.includes(id) || current.token_balance < price) return;
+        throw failure;
+      } catch (unresolved) {
+        reportClientIssue('http_error', `HTTP 409 POST ${path} (could not reconcile the Store wallet)`);
+        throw unresolved;
+      }
     }
     setWallet({scope, value: next});
     if (me) setProfile(await p.actions.request('GET', `/users/${encodeURIComponent(me)}`));
