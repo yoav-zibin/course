@@ -36,11 +36,11 @@ test('Android retries a 504 once for affected public reads',async()=>{
   }
 });
 
-test('Android keeps the error after a second 504 and leaves other requests alone',async()=>{
+test('Android keeps the error after a second origin-marked 504 and leaves other requests alone',async()=>{
   let attempts=0;
   const fetcher=observeHttpResponses(async()=>{
     attempts++;
-    return new Response(null,{status:504});
+    return new Response(null,{status:504,headers:{via:'1.1 Caddy'}});
   },true);
   const config='https://buildplay.fun/auth/config';
   assert.equal((await fetcher(config)).status,504);
@@ -56,4 +56,25 @@ test('Android keeps the error after a second 504 and leaves other requests alone
   await fetcher(config,{signal:abort.signal});
   await fetcher('https://buildplay.fun/v2/games/carousels/trick-taking/extra');
   assert.equal(attempts,10);
+});
+
+test('Android revalidates a public read once after two unmarked 504s',async()=>{
+  const attempts:RequestInit[]=[];
+  const fetcher=observeHttpResponses(async(_input,options)=>{
+    attempts.push(options!);
+    if(attempts.length<3)return new Response(null,{status:504});
+    return new Response(null,{status:200,headers:{via:'1.1 Caddy'}});
+  },true);
+  const input=new Request('https://buildplay.fun/v2/games/carousels/trick-taking',{
+    headers:{'Accept-Language':'es'},
+  });
+  assert.equal((await fetcher(input)).status,200);
+  assert.equal(attempts.length,3);
+  const headers=new Headers(attempts[2].headers);
+  assert.equal(headers.get('Accept-Language'),'es');
+  assert.equal(headers.get('Cache-Control'),'no-cache');
+  assert.equal(attempts[2].cache,'no-store');
+  const event=diagnosticSnapshot().events.at(-1) as {metadata:{revalidated:{status:number,caddy:boolean}}};
+  assert.equal(event.metadata.revalidated.status,200);
+  assert.equal(event.metadata.revalidated.caddy,true);
 });

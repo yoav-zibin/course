@@ -13,6 +13,20 @@ function gatewayResponse(response:Response){
   };
 }
 
+function waitToRetry(delay:number,signal?:AbortSignal|null):Promise<boolean>{
+  if(signal?.aborted)return Promise.resolve(false);
+  return new Promise(resolve=>{
+    const done=(retry:boolean)=>{
+      clearTimeout(timer);
+      signal?.removeEventListener('abort',abort);
+      resolve(retry);
+    };
+    const abort=()=>done(false);
+    const timer=setTimeout(()=>done(true),delay);
+    signal?.addEventListener('abort',abort,{once:true});
+  });
+}
+
 export function observeHttpResponses(transport:typeof fetch,retryGatewayTimeout=false):typeof fetch {
   return async(input,options)=>{
     let response=await transport(input,options);
@@ -22,17 +36,28 @@ export function observeHttpResponses(transport:typeof fetch,retryGatewayTimeout=
         const method=options?.method||(typeof input==='object'&&'method' in input?input.method:'GET');
         if(retryGatewayTimeout&&response.status===504&&method.toUpperCase()==='GET'){
           const signal=options?.signal??(typeof input==='object'&&'signal' in input?input.signal:null);
-          if(publicRead.test(url)&&!signal?.aborted){
-            await new Promise(resolve=>setTimeout(resolve,150));
-            if(!signal?.aborted){
-              const first=response;
-              let retryResponse:Response|null=null;
-              try {retryResponse=await transport(input,options);response=retryResponse;}
-              catch {/* Retain the original gateway response if the retry cannot connect. */}
-              recordDiagnosticEvent('public_read_gateway_retry',{
-                status:response.status,first:gatewayResponse(first),retry:retryResponse?gatewayResponse(retryResponse):null,
-              });
+          if(publicRead.test(url)&&await waitToRetry(150,signal)&&!signal?.aborted){
+            const first=gatewayResponse(response);
+            let retry:ReturnType<typeof gatewayResponse>|null=null;
+            let revalidated:ReturnType<typeof gatewayResponse>|null=null;
+            try {response=await transport(input,options);retry=gatewayResponse(response);}
+            catch {/* Retain the original gateway response if the retry cannot connect. */}
+            // An unmarked response can come from outside our proxy. Keep the
+            // normal quick retry, then revalidate once if both responses lack
+            // origin markers. Never replay writes or retry proxy-marked errors again.
+            if(retry?.status===504&&!first.caddy&&!first.requestId&&!retry.caddy&&!retry.requestId&&
+                await waitToRetry(900,signal)&&!signal?.aborted){
+              const requestHeaders=typeof input==='object'&&'headers' in input?input.headers:undefined;
+              const headers=new Headers(options?.headers??requestHeaders);
+              headers.set('Cache-Control','no-cache');
+              try {
+                response=await transport(input,{...options,headers,cache:'no-store'});
+                revalidated=gatewayResponse(response);
+              } catch {/* Keep the received 504 when the final attempt cannot connect. */}
             }
+            recordDiagnosticEvent('public_read_gateway_retry',{
+              status:response.status,first,retry,...(revalidated?{revalidated}:{}),
+            });
           }
         }
         if(response.status>=400&&response.status<600)reportHttpError(method,url,response.status);
