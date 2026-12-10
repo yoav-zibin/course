@@ -25,3 +25,12 @@ export async function executeGame(game: {server_code: string; game_schemas?: unk
   if (!value || value.ok !== true) throw new Error(value?.message || 'Local game rules failed');
   return value.result;
 }
+
+/* One platform-built program in the same isolated runtime, for bounded
+ * batch work (walkthrough drafts) that must not spin up a fresh iframe or
+ * worker per simulated move. The source is built by platform code around
+ * a game's rules, exactly as rulesSource builds a single call, and the
+ * executor's source, output, and time limits apply unchanged. */
+export async function executeIsolatedSource(source: string): Promise<string> {
+  return evaluate(source);
+}
