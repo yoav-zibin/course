@@ -3,7 +3,7 @@ import {Image, ScrollView, StyleSheet, Text, View} from 'react-native';
 import {Button, Card, Copy, Notice, Title, colors} from './components';
 import {useApp} from './context';
 import {copyText,t} from '../platform/i18n';
-import {FRAME_RING} from './cosmetics';
+import {CosmeticFrame} from './CosmeticFrame';
 
 // The token store: spend tokens on frames, name colors and profile pictures, then
 // wear them. The server decides what is bought and worn; this screen shows the answers.
@@ -30,8 +30,10 @@ export function Store() {
   const {p, run, openAccount} = useApp();
   const account = p.account;
   const me = account?.canonical_user_id || account?.id;
+  const scope = JSON.stringify([p.baseUrl, account?.id, me]);
   const [catalog, setCatalog] = useState<Cosmetic[]>([]);
-  const [wallet, setWallet] = useState<Wallet | null>(null);
+  const [loadedWallet, setWallet] = useState<{scope: string; value: Wallet | null} | null>(null);
+  const wallet = loadedWallet?.scope === scope ? loadedWallet.value : null;
   const [profile, setProfile] = useState<Profile | null>(null);
   const [error, setError] = useState('');
 
@@ -45,7 +47,7 @@ export function Store() {
           : [null, null];
         if (!current) return;
         setCatalog(items);
-        setWallet(owned);
+        setWallet({scope, value: owned});
         setProfile(record);
         setError('');
       } catch (failure) {
@@ -55,13 +57,13 @@ export function Store() {
     return () => {
       current = false;
     };
-  }, [me, p.baseUrl]);
+  }, [me, p.baseUrl, scope]);
 
   // Buy, wear or take off. The profile is reloaded too, so the preview shows the change.
   // The header's account picture follows the worn avatar, so the portal profile is refreshed.
   const change = (method: 'POST' | 'PUT' | 'DELETE', id: string) => run(async () => {
     const path = method === 'POST' ? `/users/me/cosmetics/${id}` : `/users/me/equipped/${id}`;
-    setWallet(await p.actions.request(method, path));
+    setWallet({scope, value: await p.actions.request(method, path)});
     if (me) setProfile(await p.actions.request('GET', `/users/${encodeURIComponent(me)}`));
     await p.actions.refreshProfile();
   });
@@ -79,10 +81,10 @@ export function Store() {
   const frame = catalog.find(item => item.kind === 'frame' && worn.has(item.id));
   const nameColor = catalog.find(item => item.kind === 'name_color' && worn.has(item.id));
   const picture = absolute(profile?.picture_url ?? account.picture_url ?? '', p.baseUrl);
-  const balance = wallet?.token_balance ?? 0;
+  const balance = wallet?.token_balance;
 
   const renderSample = (item: Cosmetic) => {
-    if (item.kind === 'frame') return <View style={[s.frameSample, {borderColor: FRAME_RING[item.id]}]}/>;
+    if (item.kind === 'frame') return <CosmeticFrame id={item.id} size={56}/>;
     if (item.kind === 'name_color') return <Text style={[s.colorSample, {color: item.color}]}>Aa</Text>;
     return <Image source={{uri: absolute(item.picture, p.baseUrl)}} accessibilityLabel={item.name} style={s.picture}/>;
   };
@@ -94,7 +96,7 @@ export function Store() {
       ? t('ui.store.worn', {}, 'Wearing')
       : isOwned
         ? t('ui.store.owned', {}, 'Owned')
-        : balance >= item.price ? '' : t('ui.store.not_enough', {}, 'Not enough tokens yet');
+        : balance === undefined || balance >= item.price ? '' : t('ui.store.not_enough', {}, 'Not enough tokens yet');
     const action = !isOwned
       ? <Button disabled={!wallet} onPress={() => change('POST', item.id)}>
           {t('ui.store.buy_price', {price: item.price}, `Buy · ${item.price} tokens`)}
@@ -112,13 +114,18 @@ export function Store() {
 
   return <ScrollView contentContainerStyle={s.page}>
     {error ? <Notice error>{error}</Notice> : null}
+    <Card testID="store-token-balance" style={s.wallet}>
+      <Title small>{t('ui.store.balance', {}, 'Your tokens')}</Title>
+      <Text accessibilityLiveRegion="polite" style={s.balance}>
+        {balance === undefined ? '—' : new Intl.NumberFormat(p.locale).format(balance)}
+      </Text>
+    </Card>
     <Card testID="store-preview" style={s.preview}>
       <Title small>{t('ui.store.your_look', {}, 'Your look')}</Title>
-      <View style={[s.avatar, frame && {borderWidth: 4, borderColor: FRAME_RING[frame.id]}]}>
+      <CosmeticFrame id={frame?.id} size={128} style={s.avatar}>
         {picture ? <Image source={{uri: picture}} accessibilityLabel={profile?.display_name ?? account.display_name} style={s.avatarImage}/> : null}
-      </View>
+      </CosmeticFrame>
       <Text style={[s.name, nameColor && {color: nameColor.color}]}>{profile?.display_name ?? account.display_name}</Text>
-      <Copy muted>{`${t('ui.store.balance', {}, 'Your tokens')}: ${balance}`}</Copy>
     </Card>
     {SECTIONS.map(([kind, key, fallback]) => <View key={kind} style={s.section}>
       <Title small>{t(key, {}, fallback)}</Title>
@@ -130,8 +137,10 @@ export function Store() {
 const s = StyleSheet.create({
   panel: {padding: 16, gap: 12},
   page: {padding: 16, gap: 20, width: '100%', maxWidth: 960, alignSelf: 'center'},
+  wallet: {alignItems: 'flex-start', gap: 4},
+  balance: {fontSize: 32, fontWeight: '800', color: colors.accent, fontVariant: ['tabular-nums']},
   preview: {alignItems: 'center', gap: 8},
-  avatar: {width: 128, height: 128, borderRadius: 64, overflow: 'hidden', backgroundColor: '#26321c', marginVertical: 8},
+  avatar: {marginVertical: 8},
   avatarImage: {width: '100%', height: '100%'},
   name: {fontSize: 18, fontWeight: '700', color: colors.text},
   section: {gap: 10},
@@ -139,7 +148,6 @@ const s = StyleSheet.create({
   item: {flexBasis: 170, flexGrow: 1, minWidth: 150, alignItems: 'center', gap: 8, padding: 14},
   worn: {borderColor: colors.accent},
   itemName: {fontWeight: '700', color: colors.text, textAlign: 'center'},
-  frameSample: {width: 56, height: 56, borderRadius: 28, borderWidth: 4, backgroundColor: '#26321c'},
   colorSample: {fontSize: 26, fontWeight: '800'},
   picture: {width: 72, height: 72, borderRadius: 36, backgroundColor: '#26321c'},
 });

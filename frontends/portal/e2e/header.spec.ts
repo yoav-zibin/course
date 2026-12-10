@@ -16,6 +16,32 @@ const avatar='data:image/svg+xml;base64,'+Buffer.from('<svg xmlns="http://www.w3
 const translated=(source:string,locale:string)=>locale==='en'?source:(copy as Record<string,Record<string,string>>)[source]?.[locale]??source;
 test.beforeEach(async({baseURL})=>{if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Header checks require a disposable loopback server.');});
 
+test('the Store shows the exact wallet balance and updates it when a purchase succeeds', async ({page,request})=>{
+  const user=await createUser(request,'Store wallet fixture');
+  await loginAs(page,user);
+  let ready!:()=>void;
+  const loading=new Promise<void>(resolve=>{ready=resolve;});
+  await page.route('**/users/me/store',async route=>{
+    await loading;
+    await route.fulfill({json:{token_balance:1245,owned_cosmetic_ids:[],equipped_cosmetic_ids:[]}});
+  });
+  await page.route('**/users/me/cosmetics/frame-bronze',route=>route.fulfill({
+    json:{token_balance:1225,owned_cosmetic_ids:['frame-bronze'],equipped_cosmetic_ids:[]},
+  }));
+  await page.goto('/portal');
+  await page.getByTestId('toolbar-store').click();
+  const balance=page.getByTestId('store-token-balance');
+  try {
+    await expect(balance.getByText('Your tokens',{exact:true})).toBeVisible();
+    await expect(balance.getByText('—',{exact:true})).toBeVisible();
+  } finally {
+    ready();
+  }
+  await expect(balance.getByText('1,245',{exact:true})).toBeVisible();
+  await page.getByTestId('store-item-frame-bronze').getByRole('button',{name:/Buy/}).click();
+  await expect(balance.getByText('1,225',{exact:true})).toBeVisible();
+});
+
 async function closeTopDialog(page:Page,label='Close dialog'){await page.getByRole('dialog').last().getByRole('button',{name:label,exact:true}).click();}
 async function openMatchMenu(page:Page){const menu=page.getByTestId('match-menu-button');if(await menu.getAttribute('aria-expanded')!=='true')await menu.click();await expect(page.getByTestId('drawer-items')).toBeVisible();}
 
