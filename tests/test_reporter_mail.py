@@ -152,6 +152,7 @@ def test_backlog_alert_starts_at_61_and_rearms_at_60(tmp_path, monkeypatch):
     send = Mock(return_value="confirmed")
     monkeypatch.setattr(mail, "deliver", send)
     monkeypatch.setattr(mail, "rate_limited_delivery", Mock(side_effect=AssertionError("Alert used reporter limit")))
+    monkeypatch.setattr(mail, "pending_declines", lambda *_: ())
     queues = {"receipt": list(range(59)), "release": [59]}
     api = Mock()
     api.mail_queue.side_effect = queues.__getitem__
@@ -160,3 +161,32 @@ def test_backlog_alert_starts_at_61_and_rearms_at_60(tmp_path, monkeypatch):
         assert mail.check_queue(tmp_path, {}, api) == count
         assert send.call_count == expected_alerts
     assert send.call_args_list[0].args[2] != send.call_args_list[1].args[2]
+
+def test_decline_notice_and_reporter_reply_are_independently_idempotent(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    mail = import_module("reporter_mail")
+    api = Mock()
+    config = {"repository": "course", "branch": "main", "api_base": "https://example.test",
+              "thread_id": "12345678-1234-1234-1234-123456789abc"}
+    row = {"id": "abc", "reporter_user_id": "user", "user": {"id": "user", "is_guest": False,
+           "linked_account_kinds": ["google"], "email": "alice@example.test"}, "automatic": False,
+           "authorization": {"decision": "declined", "decided_at": "2026-12-01T12:00:00Z",
+           "scope": mail.review.authorization_scope(config), "reporter_user_id": "user"},
+           "created_at": "2026-12-01T10:00:00Z", "text": "Please change the rules."}
+    api.get.return_value = row
+    delivered = Mock(return_value="provider-id")
+    monkeypatch.setattr(mail, "rate_limited_delivery", delivered)
+    body = tmp_path / "response"
+    body.write_text("We declined because this would change the rules for all players.")
+    for _ in range(2):
+        mail.send(tmp_path, config, api, "abc", "decline", body=body)
+    assert delivered.call_count == 1
+    payload = delivered.call_args.args[1]
+    assert "Please reply" in payload["text"] and row["text"] in payload["text"]
+    assert "headers" not in payload
+    row["authorization"]["decision"] = "approved"
+    body.write_text("Thank you for explaining which version you played.")
+    for _ in range(2):
+        mail.send(tmp_path, config, api, "abc", "reply", body=body, parent="<reply@example.test>")
+    assert delivered.call_count == 2
+    assert delivered.call_args.args[1]["headers"]["In-Reply-To"] == "<reply@example.test>"

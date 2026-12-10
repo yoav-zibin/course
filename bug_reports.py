@@ -412,7 +412,17 @@ def make_router(platform_dependency, master_dependency, caller_dependency, autom
         if row is None:
             raise HTTPException(404, "no bug report with that id")
         user = platform._store.get_user(row["reporter_user_id"]) if row.get("reporter_user_id") else None
-        return {**reviewed_report(row), "trusted_reporter": user.trusted_reporter if user else False}
+        result = {**reviewed_report(row), "trusted_reporter": user.trusted_reporter if user else False}
+        # Older email-code logins kept the verified email in linked_accounts.
+        # Resolve only credential links already present at submission.
+        if (not row.get("contact_email") and row.get("automatic") is False
+                and (row.get("authorization") or {}).get("decision") == "declined"
+                and user and not user.replaced_by_user_id and (row.get("user") or {}).get("id") == user.id
+                and "email" in (row["user"].get("linked_account_kinds") or [])):
+            submitted = dt.datetime.fromisoformat(row["created_at"])
+            result["decline_contact_email"] = next((a.identifier for a in user.linked_accounts
+                if a.kind == "email" and a.linked_at <= submitted), None)
+        return result
 
     @private.put("/admin/report-trust/{user_id}", dependencies=[Depends(automation_dependency)])
     def set_trust(user_id: uuid.UUID, trusted: bool, platform=Depends(platform_dependency)):

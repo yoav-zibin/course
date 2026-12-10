@@ -3,10 +3,13 @@ import argparse
 from email import policy
 from email.parser import BytesParser
 from email.utils import getaddresses
+import fcntl
 import getpass
+import hashlib
 import imaplib
 import json
 import os
+import re
 import secrets
 import ssl
 import tempfile
@@ -89,9 +92,69 @@ def read_thread(mail, subject, contact, folder):
     return messages
 
 
+def decline_replies(mail, state):
+    """Discover new reporter messages in all decline conversations with one search per folder."""
+    path = state / "decline-inbox.json"
+    config = review.configuration(state)
+    api = review.BugAPI(config)
+    with (state / "decline-inbox.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        saved = json.loads(path.read_text()) if path.exists() else {"folders": {}, "pending": {}}
+        for folder in report_folders(mail):
+            validity = mail.response("UIDVALIDITY")[1][0].decode()
+            previous = saved["folders"].get(folder, {})
+            after = previous.get("uid", 0) if previous.get("validity") == validity else 0
+            # Snapshot UIDNEXT at SELECT, before SEARCH; later arrivals get the next pass.
+            end = int(mail.response("UIDNEXT")[1][0]) - 1
+            if end <= after:
+                continue
+            status, data = mail.uid("search", None, "UID", f"{after + 1}:{end}",
+                                    "SUBJECT", '"BuildPlay report"', "NOT", "FROM", '"admin@buildplay.fun"')
+            if status != "OK":
+                raise RuntimeError("Could not check BuildPlay replies")
+            for uid in data[0].split():
+                status, data = mail.uid("fetch", uid, "(BODY.PEEK[HEADER.FIELDS (SUBJECT FROM MESSAGE-ID)])")
+                if status != "OK":
+                    raise RuntimeError("Could not fetch report reply headers")
+                for part in data:
+                    if not isinstance(part, tuple):
+                        continue
+                    message = BytesParser(policy=policy.default).parsebytes(part[1])
+                    match = re.fullmatch(r"(?:Re:\s*)*BuildPlay report ([a-f0-9]{32})",
+                                         str(message.get("Subject", "")).strip(), re.I)
+                    if not match:
+                        continue
+                    identifier = match[1].lower()
+                    if not (state / "decline-conversations" / (identifier + ".json")).exists():
+                        continue
+                    row = api.get(identifier)
+                    address = review.correspondence_address(state, config, row)
+                    senders = [addr.casefold() for _, addr in getaddresses(message.get_all("From", []))]
+                    parent = str(message.get("Message-ID", "")).strip()
+                    if (address and senders == [address.casefold()] and
+                            re.fullmatch(r"<[^<>\s@]+@[^<>\s@]+>", parent)):
+                        saved["pending"].setdefault(identifier, {})[parent] = True
+                saved["folders"][folder] = {"validity": validity, "uid": int(uid)}
+                review.save_json(path, saved)
+            saved["folders"][folder] = {"validity": validity, "uid": end}
+            review.save_json(path, saved)
+        for identifier, parents in list(saved["pending"].items()):
+            ledger = state / "reporter-mail" / (identifier + ".json")
+            history = json.loads(ledger.read_text()) if ledger.exists() else {}
+            for parent in list(parents):
+                key = "reply-" + hashlib.sha256(parent.encode()).hexdigest()
+                if history.get(key, {}).get("provider_id"):
+                    del parents[parent]
+            if parents:
+                print(identifier)
+            else:
+                del saved["pending"][identifier]
+        review.save_json(path, saved)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("command", choices=("setup", "check", "probe", "verify", "thread"))
+    parser.add_argument("command", choices=("setup", "check", "probe", "verify", "thread", "decline-replies"))
     parser.add_argument("report_id", nargs="?")
     args = parser.parse_args()
     os.umask(0o077)
@@ -117,19 +180,23 @@ def main():
     if settings_path.stat().st_mode & 0o077:
         raise ValueError("Mailbox settings must be private (mode 600)")
     with connect(json.loads(settings_path.read_text())) as mail:
-        if args.command == "verify":
+        if args.command == "decline-replies":
+            decline_replies(mail, state)
+        elif args.command == "verify":
             subject = json.loads(probe.read_text())["subject"]
             if not any(matching(mail, subject) for _ in report_folders(mail)):
                 raise SystemExit("The routing check was not found in the report folders.")
             print("Verified incoming mail at admin@buildplay.fun.")
         elif args.command == "thread":
             identifier = review.report_id(args.report_id)
-            row = review.BugAPI(review.configuration(state)).get(identifier)
-            if row.get("automatic") is not False or not row.get("contact_email"):
+            config = review.configuration(state)
+            row = review.BugAPI(config).get(identifier)
+            address = review.correspondence_address(state, config, row)
+            if not address:
                 raise ValueError("This report has no email conversation")
             messages = []
             for folder in report_folders(mail):
-                messages.extend(read_thread(mail, "BuildPlay report " + identifier, row["contact_email"].lower(), folder))
+                messages.extend(read_thread(mail, "BuildPlay report " + identifier, address.lower(), folder))
             with tempfile.NamedTemporaryFile(mode="w", dir=state, prefix="mail-thread-", delete=False) as out:
                 json.dump(messages, out)
             print(f"{len(messages)} matching messages in {out.name}")

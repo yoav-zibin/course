@@ -498,3 +498,9 @@ The admin-only setting applies to existing open reports on their next review.
 The existing private student roster provides the default until an account has
 an explicit setting. Trust affects review only. It grants no site administration
 permissions and does not change submission quotas.
+
+Explicit declines receive a player-facing explanation and an invitation to
+reply. The hourly reviewer checks pending declines and new replies to existing
+decline conversations, including archived threads. The private mail ledger
+tracks the decision timestamp and the incoming Message-ID to prevent duplicate
+responses. A player can provide new evidence or disagree by replying directly.

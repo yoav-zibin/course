@@ -196,6 +196,34 @@ def stored_decision(config, report):
     return None
 
 
+def correspondence_address(state, config, row):
+    consistent, uid = reporter_identity(row)
+    user = row.get("user") or {}
+    kinds = set(user.get("linked_account_kinds", []))
+    if (not consistent or not uid or row.get("automatic") is not False or user.get("is_guest") is not False
+            or not kinds.intersection({"google", "email"})):
+        return None
+    if row.get("contact_email"):
+        return row["contact_email"]
+    conversation = state / "decline-conversations" / (report_id(row["id"]) + ".json")
+    if conversation.exists():
+        sent = json.loads(conversation.read_text())
+        if sent.get("reporter_user_id") == uid and sent.get("address"):
+            return sent["address"]
+    if stored_decision(config, row) != "declined":
+        return None
+    if row.get("decline_contact_email"):
+        return row["decline_contact_email"]
+    if "google" in kinds and user.get("email"):
+        return user["email"]
+    # Private migration record for old email-login reports whose snapshot
+    # omitted the linked address. Bind the verified address to the exact ID.
+    path = state / "legacy-decline-addresses.json"
+    if "email" in kinds and path.exists():
+        return json.loads(path.read_text()).get(uid)
+    return None
+
+
 def decision_covers_question(config, report, question):
     if not question or question["report_id"] != report["id"] or not stored_decision(config, report):
         return False
@@ -746,11 +774,13 @@ def watch(state_dir, *, dry_run=False, now=None):
     identifiers = actionable_review_ids(state_dir, config, api, authorizations(state_dir, config), identifiers)
     if config.get("reporter_mail"):
         identifiers.update(api.mail_queue("release"))
+        identifiers.update(authorizations(state_dir, config)["declined"])
+        identifiers.update(p.stem for p in (state_dir / "decline-conversations").glob("*.json"))
         # Include unresolved conversations even when an evidence checkpoint
         # suppressed their unchanged report. Email replies arrive independently.
         for status in ("open", "handling", "escalated"):
             for page in api.pages(status=status):
-                identifiers.update(report_id(row["id"]) for row in page if row.get("contact_email"))
+                identifiers.update(report_id(row["id"]) for row in page if row.get("contact_email") or stored_decision(config, row) == "declined")
     receipt = state_dir / "pending.json"
     if not identifiers:
         if not dry_run:
