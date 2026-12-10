@@ -22,11 +22,18 @@ function isTransferredAncestor(remote:Match, snapshot:Match):boolean {
     && equal(saved.turn_of_player_indices,frame?frame.next_turn_player_indices:snapshot.initialTurn);
 }
 
-/** Snapshot uploads hold no storage lock during networking. A player can keep
- * taking turns while a slow request is in flight; its acknowledgement marks
- * only the submitted revision saved and the next upload catches up. */
-export async function syncSinglePlayerMatches(api: PortalApi, repository: AccountRepository, account: Account,
-  options: {guard(): void; matchId?: string}): Promise<void> {
+type SinglePlayerSyncOptions = {guard(): void; matchId?: string};
+
+/** Windows share an upload queue. Local turns and multiplayer requests use
+ * separate locks and can still advance while a snapshot is uploading. */
+export function syncSinglePlayerMatches(api: PortalApi, repository: AccountRepository, account: Account,
+  options: SinglePlayerSyncOptions): Promise<void> {
+  return repository.lockMatchSync(account.id, 'single-player', () => uploadSnapshots(api, repository, account, options));
+}
+
+async function uploadSnapshots(api: PortalApi, repository: AccountRepository, account: Account,
+  options: SinglePlayerSyncOptions): Promise<void> {
+  options.guard();
   const initial = await repository.read(account.id); options.guard();
   // Checking a clean match must not parse the entire account file again.
   // Each queued mutation requests another sync and dirty saves are rechecked
@@ -92,20 +99,24 @@ export async function syncSinglePlayerMatches(api: PortalApi, repository: Accoun
         if(error.status===409 && server && local.owner_user_id!==snapshot.owner_user_id && isTransferredAncestor(server,snapshot)) {
           await repository.mutate(account.id,current=>{
             options.guard();const latest=current.local[id];
-            if(!latest?.cloud_inflight || !equal(latest.cloud_inflight.snapshot,snapshot))return;
+            if (!latest?.cloud_inflight || !equal(latest.cloud_inflight, inflight)) return;
             latest.cloud_inflight.expected_revision=server!.cloud_revision!;
             latest.cloud_revision=server!.cloud_revision;
             latest.owner_user_id=snapshot.owner_user_id;
           });
           continue;
         }
-        await repository.mutate(account.id, current => {
-          options.guard(); if (!current.local[id]) return;
+        const recorded = await repository.mutate(account.id, current => {
+          options.guard();
+          // A superseded response cannot turn a newer saved upload into a conflict.
+          if (!equal(current.local[id]?.cloud_inflight, inflight) || current.conflicts[id]) return false;
           current.conflicts[id] = {message: error.status === 409
             ? 'This match changed on another device. Your saved turns are preserved; review them before using the cloud version.'
             : `Cloud saving needs attention: ${error.message}. Your saved turns are preserved.`, ...(server ? {remote: server} : {})};
+          return true;
         });
-        break;
+        if (recorded) break;
+        continue;
       }
       await repository.mutate(account.id, current => {
         options.guard(); const latest = current.local[id]; if (!latest) return;

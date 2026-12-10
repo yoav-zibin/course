@@ -25,7 +25,7 @@ export async function syncAccount(api: PortalApi, repository: AccountRepository,
     await syncMatchCreations(api, repository, account, {...options,onSending: options.onCreating});
     await syncSinglePlayerMatches(api, repository, account, options);
   }
-  return repository.lockMoveSync(account.id, async () => {
+  return repository.lockMatchSync(account.id, 'move', async () => {
     let data = await repository.read(account.id);
     for (const id of options.matchId ? [options.matchId] : Object.keys(data.queues)) {
       const path = `/matches/${encodeURIComponent(id)}`;

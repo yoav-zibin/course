@@ -80,6 +80,50 @@ test('a cloud conflict preserves the complete device branch and blocks an automa
   await syncSinglePlayerMatches(api,repository,account,{guard(){}});assert.equal(calls,2);
 });
 
+test('two Portal windows share one single-player upload queue', async () => {
+  const {repository, storage} = await fixture();
+  const otherWindow = new AccountRepository('https://match.test', storage);
+  let started!: () => void;
+  let finishUpload!: () => void;
+  const uploadStarted = new Promise<void>(resolve => { started = resolve; });
+  const uploadGate = new Promise<void>(resolve => { finishUpload = resolve; });
+  let uploads = 0;
+  const api = mockApi(async body => {
+    uploads++;
+    started();
+    await uploadGate;
+    return cloud(body.match, 1);
+  });
+  const first = syncSinglePlayerMatches(api, repository, account, {guard() {}});
+  await uploadStarted;
+  const second = syncSinglePlayerMatches(api, otherWindow, account, {guard() {}});
+  await new Promise<void>(resolve => setImmediate(resolve));
+  finishUpload();
+  await Promise.all([first, second]);
+  assert.equal(uploads, 1);
+  assert.equal(needsCloudSave((await repository.read('alice')).local['local-offline']), false);
+});
+
+test('a stale upload failure cannot flag an already acknowledged snapshot as conflicted', async () => {
+  const {repository} = await fixture();
+  const api = {request: async (method: string) => {
+    if (method === 'POST') throw new ApiError(409, 'Revision changed');
+    return repository.mutate(account.id, data => {
+      const latest = data.local['local-offline'];
+      latest.cloud_revision = 2;
+      latest.synced_local_revision = latest.local_revision;
+      latest.cloud_pending = false;
+      delete latest.cloud_inflight;
+      return cloud(singlePlayerSnapshot(latest, account.id), 2);
+    });
+  }} as unknown as PortalApi;
+  await syncSinglePlayerMatches(api, repository, account, {guard() {}});
+  const data = await repository.read(account.id);
+  assert.equal(data.conflicts['local-offline'], undefined);
+  assert.equal(data.local['local-offline'].cloud_revision, 2);
+  assert.equal(needsCloudSave(data.local['local-offline']), false);
+});
+
 test('an account switch after upload leaves its acknowledgement in the original account only',async()=>{
   const {repository}=await fixture();let changed=false;
   const api=mockApi(body=>{changed=true;return cloud(body.match,1);});
