@@ -102,6 +102,7 @@ test('native fetch reports only its final response and direct XHR is still repor
     request.send();
     return new Response(null,{status:request.status,headers:{via:'1.1 Caddy'}});
   };
+  configureReporter(()=>{}); // Drain startup reports from the other fixtures.
   configureReporter((kind,error)=>{if(kind==='http_error')reports.push(String(error));});
   try {
     installNativeHttpDiagnostics(true);
