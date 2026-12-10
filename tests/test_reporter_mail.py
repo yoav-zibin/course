@@ -190,3 +190,33 @@ def test_decline_notice_and_reporter_reply_are_independently_idempotent(tmp_path
         mail.send(tmp_path, config, api, "abc", "reply", body=body, parent="<reply@example.test>")
     assert delivered.call_count == 2
     assert delivered.call_args.args[1]["headers"]["In-Reply-To"] == "<reply@example.test>"
+
+
+def test_decision_update_requires_selected_account_and_current_decision(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    mail = import_module("reporter_mail")
+    api = Mock()
+    row = {"id": "abc", "text": "My turn was skipped.", "reporter_user_id": "user",
+           "user": {"id": "user", "is_guest": False, "linked_account_kinds": ["email"]},
+           "automatic": False, "created_at": "2026-12-01T10:00:00Z",
+           "updated_at": "2026-12-02T10:00:00Z", "workflow_stage": "handled"}
+    api.get.return_value = row
+    selected = {"reporter_user_id": "user", "address": "alice@example.test", "stage": "handled",
+                "updated_at": row["updated_at"], "message": "The match history shows a draw penalty."}
+    directory = tmp_path / "decision-updates"
+    directory.mkdir()
+    mail.review.save_json(directory / "abc.json", selected)
+    delivery = Mock(return_value="confirmed")
+    monkeypatch.setattr(mail, "rate_limited_delivery", delivery)
+    row["workflow_stage"] = "unhandled"
+    with pytest.raises(ValueError, match="changed report"):
+        mail.send(tmp_path, {}, api, "abc", "decision-update")
+    delivery.assert_not_called()
+    row["workflow_stage"] = "handled"
+    mail.send(tmp_path, {}, api, "abc", "decision-update")
+    payload = delivery.call_args.args[1]
+    assert payload["to"] == ["alice@example.test"]
+    assert row["text"] in payload["text"] and selected["message"] in payload["text"]
+    assert "Reply here" in payload["text"]
+    assert list(mail.pending_decision_updates(tmp_path)) == []
+    assert (tmp_path / "decline-conversations" / "abc.json").exists()
