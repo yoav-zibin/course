@@ -492,10 +492,13 @@ export default function App() {
     const player=match?.players.find(seat=>seat.player_index===index);
     return player?matchPlayerLabel(player,p):copyText('Player {v0}',{v0:index+1});
   })?.join(', ');
+  const turnPlayer=turnSeats?.length===1?match?.players.find(player=>player.player_index===turnSeats[0]):undefined;
+  const waitingForPlayer=match?.status==='ongoing'&&!isSinglePlayerMatch(match)&&turnPlayer?.user_id&&
+    ![p.account?.id,p.account?.canonical_user_id,p.profile?.id].includes(turnPlayer.user_id);
   const matchStatus=p.replayIndex!==null?copyText('Move {v0} of {v1}',{v0:history.controls.position,v1:history.controls.total}):
     match?.status==='over'?(match.end_reason==='timed_out'?copyText('Time expired'):undefined):
     match?.pending&&!isSinglePlayerMatch(match)&&!match.conflict?copyText('Saved locally · waiting to sync'):
-    turnNames?`${copyText('Current turn')} · ${turnNames}`:copyText('Waiting for a move');
+    turnNames?(waitingForPlayer?copyText('Waiting for {v0}',{v0:turnNames}):`${copyText('Current turn')} · ${turnNames}`):copyText('Waiting for a move');
   const embedded=Platform.OS==='web'?document.getElementById('declarative-spec'):null;
   const EmbeddedGameHost=embedded?(require('./game/EmbeddedGameHost') as typeof import('./game/EmbeddedGameHost')).EmbeddedGameHost:null;
   return <NativeGestureRoot>

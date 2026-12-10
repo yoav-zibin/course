@@ -154,4 +154,4 @@ const styles=StyleSheet.create({position:{position:'absolute',flexDirection:'row
   pressHighlight:{position:'absolute',left:0,top:0,backgroundColor:'#465572',borderRadius:7},
   button:{flex:1,minWidth:0,alignItems:'center',justifyContent:'center',borderRadius:7},disabled:{opacity:.35},
   historySummary:{flex:1,minWidth:0,alignSelf:'center',alignItems:'flex-end',marginHorizontal:8},
-  historyStatus:{maxWidth:'100%',fontSize:13,textAlign:'right',color:'#d7e0ed'}});
+  historyStatus:{maxWidth:'100%',fontSize:14,fontWeight:'600',textAlign:'right',color:'#d7e0ed'}});
