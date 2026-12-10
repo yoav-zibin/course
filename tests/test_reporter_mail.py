@@ -52,3 +52,31 @@ def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="ineligible"):
         mail.send(tmp_path, {}, api, "one", "question", body=body, parent="<copy@example.test>")
     assert delivered.call_count == 1
+
+
+def test_concurrent_report_emails_share_one_minute_even_after_provider_timeout(tmp_path, monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    mail = import_module("reporter_mail")
+    uptime = [100.0]
+    attempts = []
+
+    def advance(seconds):
+        uptime[0] += seconds
+
+    def provider(config, payload, key):
+        attempts.append(uptime[0])
+        advance(2)
+        if len(attempts) == 1:
+            raise TimeoutError("response lost")
+        return key
+
+    monkeypatch.setattr(mail.time, "clock_gettime", lambda _: uptime[0])
+    monkeypatch.setattr(mail.time, "sleep", advance)
+    monkeypatch.setattr(mail, "deliver", provider)
+    with ThreadPoolExecutor(max_workers=3) as workers:
+        deliveries = [workers.submit(mail.rate_limited_delivery, tmp_path, {}, {}, event)
+                      for event in ("receipt-one", "question-two", "release-three")]
+        assert sum(isinstance(result.exception(), TimeoutError) for result in deliveries) == 1
+    assert attempts == [100, 162, 224]

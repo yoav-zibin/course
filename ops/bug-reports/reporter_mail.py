@@ -34,6 +34,31 @@ def deliver(config, payload, key):
         return str(uuid.UUID(json.load(response)["id"]))
 
 
+def rate_limited_delivery(state, config, payload, key):
+    # All report IDs and message kinds share this lock. A separate lock file
+    # keeps the inode stable while save_json atomically replaces the timestamp.
+    timestamp = state / "mail-last-delivery.json"
+    with (state / "mail-delivery.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        boot = Path("/proc/sys/kernel/random/boot_id").read_text().strip()
+        if timestamp.exists():
+            previous = json.loads(timestamp.read_text())
+            # After a reboot, waiting until uptime reaches one minute also
+            # covers a delivery made immediately before the machine stopped.
+            last = previous["uptime"] if previous["boot"] == boot else 0
+            while (remaining := last + 60 - time.clock_gettime(time.CLOCK_BOOTTIME)) > 0:
+                time.sleep(remaining)
+        def record_attempt():
+            review.save_json(timestamp, {"boot": boot, "uptime": time.clock_gettime(time.CLOCK_BOOTTIME)})
+
+        record_attempt()
+        try:
+            return deliver(config, payload, key)
+        finally:
+            # An ambiguous provider response also consumes the minute.
+            record_attempt()
+
+
 def send(state, config, api, identifier, kind, *, body=None, screenshot=None, parent=None):
     directory = state / "reporter-mail"
     directory.mkdir(mode=0o700, exist_ok=True)
@@ -90,7 +115,7 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
                 raise ValueError("Reconcile the previous delivery attempt with the mailbox before retrying")
             entry["digest"] = digest
             review.save_json(path, history)
-            entry["provider_id"] = deliver(config, payload, "report/" + identifier + "/" + event)
+            entry["provider_id"] = rate_limited_delivery(state, config, payload, "report/" + identifier + "/" + event)
             review.save_json(path, history)
         if kind in ("receipt", "release"):
             api.request("/admin/bug-reports/" + identifier + "/mail/" + kind, method="POST")

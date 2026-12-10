@@ -481,7 +481,8 @@ To disable future checks, run
 
 New manual reports from a Google or verified email account with an email address
 queue an acceptance email when the report is saved. The VM checks for receipts
-every minute, including after a restart. Replies and an admin copy go to
+every minute, including after a restart. Receipts, questions, and release replies share one
+outbound slot per 60 seconds across all reporters. Excess messages wait their turn. Replies and an admin copy go to
 admin@buildplay.fun. The hourly reviewer checks that mailbox for replies.
 A question leaves the report open. A release reply requires a verified live
 revision, a player-facing explanation, and a screenshot of the fix on the website.
