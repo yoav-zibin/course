@@ -3,13 +3,6 @@
 The catalog stores complete versioned packages. These diffs preserve the
 changed source for games whose full packages are maintained in the catalog.
 
-### Dots v10
-
-Export `declarative_ui.ui_code` from [pinned v9](https://buildplay.fun/games/9dc613de-a407-4699-9500-6bc1c1c88554/versions/9)
-as `ui.js` and apply [the result display patch](dots-v9-result.patch) with
-`patch -p1 --fuzz=0`. On a filled board, the status shows the capture-score
-winner or tie. A match that ends with open points keeps its generic end label.
-
 ### Stack Duel v2
 
 Export [pinned v1](https://buildplay.fun/games/3988e799-53c0-4e22-8049-7ae8e94cf5da/versions/1)
