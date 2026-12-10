@@ -4624,5 +4624,122 @@
     "zh": "电话号码已验证并关联：{v0}",
     "hi": "फ़ोन नंबर सत्यापित और लिंक हो गया: {v0}",
     "ar": "تم التحقق من رقم الهاتف وربطه: {v0}"
+  },
+  "Thumbs up": {
+    "es": "Me gusta",
+    "fr": "J'aime",
+    "de": "Daumen hoch",
+    "pt": "Gostei",
+    "zh": "赞",
+    "hi": "पसंद आया",
+    "ar": "أعجبني"
+  },
+  "Thumbs down": {
+    "es": "No me gusta",
+    "fr": "Je n'aime pas",
+    "de": "Daumen runter",
+    "pt": "Não gostei",
+    "zh": "踩",
+    "hi": "पसंद नहीं आया",
+    "ar": "لم يعجبني"
+  },
+  "What could be better?": {
+    "es": "¿Qué se podría mejorar?",
+    "fr": "Qu’est-ce qui pourrait être mieux ?",
+    "de": "Was könnte besser sein?",
+    "pt": "O que poderia ser melhor?",
+    "zh": "哪里可以做得更好？",
+    "hi": "क्या बेहतर हो सकता है?",
+    "ar": "ما الذي يمكن تحسينه؟"
+  },
+  "Optional · {count}/{max}": {
+    "es": "Opcional · {count}/{max}",
+    "fr": "Facultatif · {count}/{max}",
+    "de": "Optional · {count}/{max}",
+    "pt": "Opcional · {count}/{max}",
+    "zh": "选填 · {count}/{max}",
+    "hi": "वैकल्पिक · {count}/{max}",
+    "ar": "اختياري · {count}/{max}"
+  },
+  "Send": {
+    "es": "Enviar",
+    "fr": "Envoyer",
+    "de": "Senden",
+    "pt": "Enviar",
+    "zh": "发送",
+    "hi": "भेजें",
+    "ar": "إرسال"
+  },
+  "Skip": {
+    "es": "Omitir",
+    "fr": "Passer",
+    "de": "Überspringen",
+    "pt": "Pular",
+    "zh": "跳过",
+    "hi": "छोड़ें",
+    "ar": "تخطٍّ"
+  },
+  "Did you enjoy {game}?": {
+    "es": "¿Te gustó {game}?",
+    "fr": "Avez-vous aimé {game} ?",
+    "de": "Hat dir {game} gefallen?",
+    "pt": "Você gostou de {game}?",
+    "zh": "你喜欢{game}吗？",
+    "hi": "क्या आपको {game} पसंद आया?",
+    "ar": "هل استمتعت بـ{game}؟"
+  },
+  "Thanks for rating {game}!": {
+    "es": "¡Gracias por valorar {game}!",
+    "fr": "Merci d’avoir noté {game} !",
+    "de": "Danke für deine Bewertung von {game}!",
+    "pt": "Obrigado por avaliar {game}!",
+    "zh": "感谢你为{game}评分！",
+    "hi": "{game} को रेट करने के लिए धन्यवाद!",
+    "ar": "شكرًا لتقييمك {game}!"
+  },
+  "{percent}% 👍 · {count} ratings": {
+    "es": "{percent}% 👍 · {count} valoraciones",
+    "fr": "{percent} % 👍 · {count} avis",
+    "de": "{percent} % 👍 · {count} Bewertungen",
+    "pt": "{percent}% 👍 · {count} avaliações",
+    "zh": "{percent}% 👍 · {count} 个评分",
+    "hi": "{percent}% 👍 · {count} रेटिंग",
+    "ar": "{percent}% 👍 · {count} تقييمًا"
+  },
+  "You rated this 👍": {
+    "es": "Lo valoraste 👍",
+    "fr": "Vous avez noté 👍",
+    "de": "Deine Bewertung: 👍",
+    "pt": "Você avaliou 👍",
+    "zh": "你的评价：👍",
+    "hi": "आपकी रेटिंग: 👍",
+    "ar": "قيّمتها 👍"
+  },
+  "You rated this 👎": {
+    "es": "Lo valoraste 👎",
+    "fr": "Vous avez noté 👎",
+    "de": "Deine Bewertung: 👎",
+    "pt": "Você avaliou 👎",
+    "zh": "你的评价：👎",
+    "hi": "आपकी रेटिंग: 👎",
+    "ar": "قيّمتها 👎"
+  },
+  "Change": {
+    "es": "Cambiar",
+    "fr": "Modifier",
+    "de": "Ändern",
+    "pt": "Alterar",
+    "zh": "更改",
+    "hi": "बदलें",
+    "ar": "تغيير"
+  },
+  "Your rating:": {
+    "es": "Tu valoración:",
+    "fr": "Votre note :",
+    "de": "Deine Bewertung:",
+    "pt": "Sua avaliação:",
+    "zh": "你的评价：",
+    "hi": "आपकी रेटिंग:",
+    "ar": "تقييمك:"
   }
 }

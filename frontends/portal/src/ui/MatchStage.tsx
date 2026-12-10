@@ -25,6 +25,7 @@ import {RemoveSavedMatch} from './RemoveSavedMatch';
 import type {MatchHistoryController} from './matchHistory';
 import {matchGameName,matchHandoffNotice} from './match-game';
 import {PreviousOpponents} from './PreviousOpponents';
+import {GameVoteCard} from './GameVote';
 
 const THREE_MINUTE_CHESS_ID='a2e9e477-2404-4ec1-afe0-f24940d87f61';
 
@@ -195,6 +196,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
         {!singlePlayer&&showBoardOutcome&&<MatchOutcome match={match} testID="finished-board-outcome"/>}
         {playAgainButton}{shareButton}
       </Row>}
+    {over&&p.account&&<GameVoteCard match={match} gameTitle={gameTitle}/>}
     {singlePlayer&&waiting?<Card>{owner&&<Button icon={<NavigationGlyph kind="play" color={colors.ink}/>} disabled={p.loading||Boolean(match.cloud_pending)||!p.network||!game?.allowed_player_counts.includes(activePlayers)} onPress={()=>run(()=>p.actions.matchAction('start'))}>{t('ui.match.start_match','Start match')}</Button>}</Card>
       :awaitingRematch?<Card><Title small>{copyText('Waiting for rematch confirmation')}</Title><Copy muted>{copyText('The match starts once every original player accepts the stake.')}</Copy></Card>
       :!singlePlayer&&waiting?<Card style={randomOpponent?{padding:24,borderColor:colors.accent}:undefined}><Title small={!randomOpponent}>{randomOpponent?copyText("Waiting for opponents"):owner?copyText("Your lobby is ready"):copyText("Waiting for the host")}</Title>

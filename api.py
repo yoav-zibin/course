@@ -2380,6 +2380,11 @@ def admin_game_vote_comments(platform: Platform, game_id: str) -> dict[str, Json
     return platform.admin_game_vote_comments(game_id=game_id)
 
 
+@debug_router.get("/admin/ratings", dependencies=[MasterPassword])
+def ratings_page() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "ratings.html")
+
+
 @debug_router.post("/admin/feedback/{feedback_id}/status", dependencies=[MasterPassword])
 def admin_set_feedback_status(
     platform: Platform,
