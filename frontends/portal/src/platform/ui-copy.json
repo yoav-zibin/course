@@ -4427,14 +4427,14 @@
     "hi": "चैट और कॉल। सही खातों तक सामग्री पहुँचाने के लिए BuildPlay आपके संदेश, बातचीत के सदस्य, साझा किए गए खेल और ब्लॉक सेटिंग सहेजता है। सदस्य अपनी प्रतियाँ रख सकते हैं। कॉल में शामिल होने पर सदस्य BuildPlay के ज़रिए कनेक्शन की जानकारी साझा करते हैं। ऑडियो और वीडियो सीधे सदस्यों के बीच या हमारे रिले सर्वर से जाते हैं। हम कॉल रिकॉर्ड नहीं करते।",
     "ar": "المحادثات والمكالمات. يحفظ BuildPlay رسائلك وعضوية المحادثات والألعاب المشتركة وإعدادات الحظر لإيصال المحتوى إلى الحسابات المقصودة. يمكن للمشاركين الاحتفاظ بنسخهم. عند الانضمام إلى مكالمة، يتبادل المشاركون معلومات الاتصال عبر BuildPlay. ينتقل الصوت والفيديو مباشرة بين المشاركين أو عبر خادم الترحيل لدينا. لا نسجّل المكالمات."
   },
-  "Last updated: December 9, 2026.": {
-    "es": "Última actualización: 9 de diciembre de 2026.",
-    "fr": "Dernière mise à jour : 9 décembre 2026.",
-    "de": "Zuletzt aktualisiert: 9. Dezember 2026.",
-    "pt": "Última atualização: 9 de dezembro de 2026.",
-    "zh": "最后更新：2026年12月9日。",
-    "hi": "अंतिम अपडेट: 9 दिसंबर 2026।",
-    "ar": "آخر تحديث: 9 ديسمبر 2026."
+  "Last updated: December 10, 2026.": {
+    "es": "Última actualización: 10 de diciembre de 2026.",
+    "fr": "Dernière mise à jour : 10 décembre 2026.",
+    "de": "Zuletzt aktualisiert: 10. Dezember 2026.",
+    "pt": "Última atualização: 10 de dezembro de 2026.",
+    "zh": "最后更新：2026年12月10日。",
+    "hi": "अंतिम अपडेट: 10 दिसंबर 2026।",
+    "ar": "آخر تحديث: 10 ديسمبر 2026."
   },
   "Data protection": {
     "es": "Protección de datos",
@@ -4453,6 +4453,15 @@
     "zh": "有限使用：BuildPlay 访问的 Google 用户数据（您导入的 Google 联系人）仅用于提供上述联系人匹配功能。不会用于开发、改进或训练 AI/ML 模型，也不会传输给任何第三方 AI/ML 服务。",
     "hi": "सीमित उपयोग: BuildPlay जिन Google उपयोगकर्ता डेटा तक पहुँचता है (आपके आयातित Google संपर्क), उसका उपयोग केवल ऊपर वर्णित संपर्क-मिलान सुविधा प्रदान करने के लिए किया जाता है। इसका उपयोग AI/ML मॉडल विकसित करने, सुधारने या प्रशिक्षित करने के लिए नहीं किया जाता, और इसे किसी तृतीय-पक्ष AI/ML सेवा को हस्तांतरित नहीं किया जाता।",
     "ar": "الاستخدام المحدود: تُستخدم بيانات مستخدم Google التي يصل إليها BuildPlay (جهات اتصال Google المستوردة الخاصة بك) فقط لتوفير ميزة مطابقة جهات الاتصال الموضحة أعلاه. ولا تُستخدم لتطوير نماذج الذكاء الاصطناعي/تعلم الآلة أو تحسينها أو تدريبها، ولا تُنقل إلى أي خدمة ذكاء اصطناعي/تعلم آلة تابعة لجهة خارجية."
+  },
+  "The use of raw or derived user data received from Workspace APIs will adhere to the Google User Data Policy, including the Limited Use requirements.": {
+    "es": "El uso de datos de usuario sin procesar o derivados recibidos de las API de Workspace cumplirá la Política de Datos de Usuario de Google, incluidos los requisitos de uso limitado.",
+    "fr": "L’utilisation des données utilisateur brutes ou dérivées reçues des API Workspace respectera les règles de Google relatives aux données utilisateur, y compris les exigences d’utilisation limitée.",
+    "de": "Die Verwendung von unbearbeiteten oder abgeleiteten Nutzerdaten aus den Workspace-APIs erfolgt gemäß der Google-Richtlinie für Nutzerdaten, einschließlich der Anforderungen an die eingeschränkte Verwendung.",
+    "pt": "O uso de dados de usuário brutos ou derivados recebidos das APIs do Workspace seguirá a Política de Dados do Usuário do Google, incluindo os requisitos de uso limitado.",
+    "zh": "使用从 Workspace API 收到的原始或衍生用户数据时，我们将遵守《Google 用户数据政策》，包括其中的有限使用要求。",
+    "hi": "Workspace API से प्राप्त कच्चे या व्युत्पन्न उपयोगकर्ता डेटा का इस्तेमाल Google की उपयोगकर्ता डेटा नीति के अनुसार किया जाएगा, जिसमें सीमित उपयोग की आवश्यकताएँ भी शामिल हैं।",
+    "ar": "سيخضع استخدام بيانات المستخدم الأولية أو المشتقة الواردة من واجهات برمجة تطبيقات Workspace لسياسة Google بشأن بيانات المستخدم، بما في ذلك متطلبات الاستخدام المحدود."
   },
   "We protect the Google user data we access: it is sent over encrypted connections (HTTPS) and stored in our database under your BuildPlay account, accessible only to you. Other players never see your imported contacts — only the match result the feature is for. We do not sell this data, use it for advertising, or share it beyond the providers listed above.": {
     "es": "Protegemos los datos de usuario de Google a los que accedemos: se envían a través de conexiones cifradas (HTTPS) y se almacenan en nuestra base de datos bajo su cuenta de BuildPlay, accesible solo para usted. Otros jugadores nunca ven sus contactos importados, solo el resultado de coincidencia para el que está prevista la función. No vendemos estos datos, no los usamos para publicidad ni los compartimos más allá de los proveedores indicados arriba.",

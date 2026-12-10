@@ -7,7 +7,7 @@
     },
     {
       "kind": "paragraph",
-      "text": "Last updated: December 9, 2026."
+      "text": "Last updated: December 10, 2026."
     },
     {
       "kind": "paragraph",
@@ -70,6 +70,10 @@
     {
       "kind": "paragraph",
       "text": "Limited Use: the Google user data BuildPlay accesses (your imported Google Contacts) is used only to provide the contact-matching feature described above. It is not used to develop, improve, or train AI/ML models, and it is not transferred to any third-party AI/ML service."
+    },
+    {
+      "kind": "paragraph",
+      "text": "The use of raw or derived user data received from Workspace APIs will adhere to the Google User Data Policy, including the Limited Use requirements."
     },
     {
       "kind": "heading",
