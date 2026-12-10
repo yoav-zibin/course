@@ -31,6 +31,7 @@ def test_only_verified_manual_reports_queue_receipts_and_trust_is_private(api):
 def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
     mail = import_module("reporter_mail")
+    monkeypatch.setattr(mail.review, "DEFAULT_STATE", tmp_path)
     api = Mock()
     row = {"text": "The dialog freezes.\nThen the close button disappears.", "id": "one", "reporter_user_id": "user", "user": {"id": "user", "is_guest": False,
            "linked_account_kinds": ["email"]}, "contact_email": "example@example.test",
@@ -72,7 +73,7 @@ def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
             monkeypatch.setattr(mail.review, "includes_revision", lambda *args: True)
             image.write_bytes(b"\x89PNG\r\n\x1a\n")
         mail.send(tmp_path, {}, api, "one", kind, body=body, parent="<copy@example.test>", screenshot=image)
-        email = delivered.call_args.args[2]["text"]
+        email = delivered.call_args.args[1]["text"]
         assert "Response from Codex\n\n" + message in email
         assert quoted in email
 
@@ -82,6 +83,7 @@ def test_concurrent_report_emails_share_one_minute_even_after_provider_timeout(t
 
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
     mail = import_module("reporter_mail")
+    monkeypatch.setattr(mail.review, "DEFAULT_STATE", tmp_path)
     uptime = [100.0]
     attempts = []
 
@@ -99,7 +101,7 @@ def test_concurrent_report_emails_share_one_minute_even_after_provider_timeout(t
     monkeypatch.setattr(mail.time, "sleep", advance)
     monkeypatch.setattr(mail, "deliver", provider)
     with ThreadPoolExecutor(max_workers=3) as workers:
-        deliveries = [workers.submit(mail.rate_limited_delivery, tmp_path, {}, {}, event)
+        deliveries = [workers.submit(mail.rate_limited_delivery, {}, {}, event)
                       for event in ("receipt-one", "question-two", "release-three")]
         assert sum(isinstance(result.exception(), TimeoutError) for result in deliveries) == 1
     assert attempts == [100, 162, 224]
@@ -115,3 +117,30 @@ def test_receipt_attaches_submitted_image_and_identifies_reporter(monkeypatch, m
     assert "Alex (reporter@example.test)" in text and "Report ID: report-1" in text
     assert attachments == [{"filename": f"submitted-screenshot.{extension}", "content": "cGljdHVyZQ=="}]
     assert attachments[0]["filename"] in text
+
+def test_mailbox_commands_share_read_limit_across_connections(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    inbox = import_module("report_inbox")
+    monkeypatch.setattr(inbox.review, "DEFAULT_STATE", tmp_path)
+    now = [100.0]
+    calls = []
+
+    def advance(seconds):
+        now[0] += seconds
+
+    def command(connection, name, *args):
+        calls.append((name, now[0]))
+        if name == "LIST":
+            raise TimeoutError("response lost")
+        return "OK", []
+
+    monkeypatch.setattr(inbox.review.time, "clock_gettime", lambda _: now[0])
+    monkeypatch.setattr(inbox.review.time, "sleep", advance)
+    monkeypatch.setattr(inbox.imaplib.IMAP4_SSL, "_simple_command", command)
+    first = object.__new__(inbox.ReportMailbox)
+    second = object.__new__(inbox.ReportMailbox)
+    with pytest.raises(TimeoutError):
+        first._simple_command("LIST")
+    second._simple_command("UID", "SEARCH")
+    first._simple_command("UID", "FETCH")
+    assert calls == [("LIST", 100), ("UID", 160), ("UID", 220)]

@@ -14,8 +14,16 @@ import tempfile
 import review
 
 
+class ReportMailbox(imaplib.IMAP4_SSL):
+    def _simple_command(self, name, *args):
+        # imaplib uses this path for handshake, login, folder selection, LIST,
+        # UID SEARCH, individual UID FETCH requests, and logout.
+        with review.mail_slot("read"):
+            return super()._simple_command(name, *args)
+
+
 def connect(settings):
-    mail = imaplib.IMAP4_SSL(settings["host"], timeout=20, ssl_context=ssl.create_default_context())
+    mail = ReportMailbox(settings["host"], timeout=20, ssl_context=ssl.create_default_context())
     try:
         mail.login(settings["username"], settings["password"])
         if mail.select("INBOX", readonly=True)[0] != "OK":
@@ -99,16 +107,17 @@ def main():
             review.save_json(settings_path, settings)
         print("Saved verified mailbox access.")
         return
+    probe = state / "mailbox-probe.json"
+    if args.command == "probe":
+        subject = "BuildPlay routing check " + secrets.token_hex(8)
+        review.save_json(probe, {"subject": subject})
+        print("Send an email from another account to admin@buildplay.fun with this subject:")
+        print(subject)
+        return
     if settings_path.stat().st_mode & 0o077:
         raise ValueError("Mailbox settings must be private (mode 600)")
     with connect(json.loads(settings_path.read_text())) as mail:
-        probe = state / "mailbox-probe.json"
-        if args.command == "probe":
-            subject = "BuildPlay routing check " + secrets.token_hex(8)
-            review.save_json(probe, {"subject": subject})
-            print("Send an email from another account to admin@buildplay.fun with this subject:")
-            print(subject)
-        elif args.command == "verify":
+        if args.command == "verify":
             subject = json.loads(probe.read_text())["subject"]
             if not any(matching(mail, subject) for _ in report_folders(mail)):
                 raise SystemExit("The routing check was not found in the report folders.")
