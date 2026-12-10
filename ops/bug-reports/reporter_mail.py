@@ -106,6 +106,12 @@ def send(state, config, api, identifier, kind, *, body=None, screenshot=None, pa
                 payload["attachments"] = [{"filename": "buildplay-fix.png",
                                            "content": base64.b64encode(evidence).decode()}]
                 event += "-" + row["commit"]
+        report_text = row.get("text")
+        if not isinstance(report_text, str) or not report_text.strip():
+            raise ValueError("The submitted report text is missing")
+        quoted_report = "\n".join("> " + line for line in report_text.split("\n"))
+        heading = "Automatic acknowledgment from BuildPlay" if kind == "receipt" else "Response from Codex"
+        payload["text"] = f"{heading}\n\n{payload['text']}\n\nYour submitted report\n\n{quoted_report}"
         path = directory / (identifier + ".json")
         history = json.loads(path.read_text()) if path.exists() else {}
         entry = history.setdefault(event, {"started": time.time()})

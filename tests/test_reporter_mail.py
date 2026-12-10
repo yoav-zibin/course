@@ -32,7 +32,7 @@ def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
     mail = import_module("reporter_mail")
     api = Mock()
-    row = {"id": "one", "reporter_user_id": "user", "user": {"id": "user", "is_guest": False,
+    row = {"text": "The dialog freezes.\nThen the close button disappears.", "id": "one", "reporter_user_id": "user", "user": {"id": "user", "is_guest": False,
            "linked_account_kinds": ["email"]}, "contact_email": "example@example.test",
            "automatic": False, "status": "open", "mail_stage": "receipt"}
     api.get.return_value = row
@@ -43,6 +43,9 @@ def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
         mail.send(tmp_path, {}, api, "one", "receipt")
     mail.send(tmp_path, {}, api, "one", "receipt")
     assert delivered.call_count == 1
+    quoted = "> The dialog freezes.\n> Then the close button disappears."
+    receipt = delivered.call_args.args[1]["text"]
+    assert quoted in receipt and "Automatic acknowledgment from BuildPlay" in receipt
     body = tmp_path / "message.txt"
     body.write_text("We fixed the dialog.")
     row.update(status="handling", mail_stage="sent")
@@ -52,6 +55,24 @@ def test_mail_retry_and_live_release_gate(tmp_path, monkeypatch):
     with pytest.raises(ValueError, match="ineligible"):
         mail.send(tmp_path, {}, api, "one", "question", body=body, parent="<copy@example.test>")
     assert delivered.call_count == 1
+
+    row["automatic"] = False
+    monkeypatch.setattr(mail, "rate_limited_delivery", delivered)
+    api.request.side_effect = None
+    for kind, message in (("question", "Which button did you press before the dialog froze?"),
+                          ("release", "The dialog now closes when you tap Close.")):
+        body.write_text(message)
+        image = tmp_path / "fix.png"
+        if kind == "release":
+            row.update(status="handled", mail_stage="release", workflow_stage="rolled_out",
+                       rolled_out_at="today", commit="a" * 40)
+            monkeypatch.setattr(mail.review, "live_web_revision", lambda api: row["commit"])
+            monkeypatch.setattr(mail.review, "includes_revision", lambda *args: True)
+            image.write_bytes(b"\x89PNG\r\n\x1a\n")
+        mail.send(tmp_path, {}, api, "one", kind, body=body, parent="<copy@example.test>", screenshot=image)
+        email = delivered.call_args.args[2]["text"]
+        assert "Response from Codex\n\n" + message in email
+        assert quoted in email
 
 
 def test_concurrent_report_emails_share_one_minute_even_after_provider_timeout(tmp_path, monkeypatch):
