@@ -31,7 +31,7 @@ test('Carioca: a full match against the computer ends with a result',async({page
   const id=(await submitted.json()).id;
   await loginAs(page,{...await createUser(request,'Ana'),linked:[],picture_url:''});
   await page.goto(`/portal#game=${id}`);
-  await page.getByTestId('play-computer').getByRole('button',{name:'Players: 2',exact:true}).click();
+  await page.getByRole('button',{name:'Players: 2',exact:true}).click();
   await page.getByTestId('play-computer').getByRole('button',{name:'Play against the computer',exact:true}).click();
   // The match menu is a panel over the board: open it only at the end.
   const stage=page.getByTestId('game-stage');
