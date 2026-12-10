@@ -2121,6 +2121,11 @@ def privacy() -> FileResponse:
     return FileResponse(_STATIC_DIR / "privacy.html")
 
 
+@debug_router.get("/google0a476c9d4d6a02ef.html")
+def google_site_verification() -> FileResponse:
+    return FileResponse(_STATIC_DIR / "google0a476c9d4d6a02ef.html")
+
+
 @debug_router.get("/delete-account")
 def delete_account() -> FileResponse:
     return FileResponse(_STATIC_DIR / "delete-account.html")
