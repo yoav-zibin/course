@@ -1,0 +1,104 @@
+// The home page's streak badge and daily missions, and a game page's leaderboard.
+import React, {useEffect, useState} from 'react';
+import {Pressable, StyleSheet, View} from 'react-native';
+import {copyText, playerText} from '../platform/i18n';
+import {type DailyStatus, type Leaderboard, canBuyFreeze, canRevive, missionLabel, standing} from '../core/daily';
+import {Button, Card, Copy, Dialog, Row, Title, colors} from './components';
+import {useApp} from './context';
+
+function useAnswer<T>(path: string | null) {
+  const {p} = useApp();
+  const [answer, setAnswer] = useState<{scope: string; value: T} | null>(null);
+  const scope = JSON.stringify([p.baseUrl, p.account?.id, path]);
+  const [version, setVersion] = useState(0);
+  useEffect(() => {
+    if (!path || !p.network) return;
+    let current = true;
+    p.actions.request('GET', path)
+      .then((value: T) => { if (current) setAnswer({scope, value}); })
+      .catch(() => {});  // Extras stay quiet when they cannot load.
+    return () => { current = false; };
+  }, [scope, p.network, version]);
+  return {value: answer?.scope === scope ? answer.value : null, set: (value: T) => setAnswer({scope, value}),
+    reload: () => setVersion(count => count + 1)};
+}
+
+/** A streak badge beside the home heading; it adds no height above the game rows,
+ * which load as they near the screen. Missions open in a dialog. */
+export function DailyBadge() {
+  const {p, run} = useApp();
+  const {value: daily, set, reload} = useAnswer<DailyStatus>(p.account ? '/users/me/daily' : null);
+  const [open, setOpen] = useState(false);
+  if (!daily) return null;
+  const finished = daily.missions.filter(mission => mission.done).length;
+  const buy = (what: 'freeze' | 'revive') => run(async () => set(await p.actions.request('POST', `/users/me/daily/${what}`, {})));
+  return <>
+    <Pressable testID="daily-badge" accessibilityRole="button" hitSlop={8}
+      accessibilityLabel={`${copyText('Daily missions')}, ${copyText('{count}-day streak', {count: daily.streak})}`}
+      onPress={() => { reload(); setOpen(true); }}
+      style={({pressed}) => [styles.flame, daily.counted_today && styles.flameLit, pressed && {opacity: 0.7}]}>
+      <Copy style={{fontWeight: '800', color: daily.counted_today ? colors.ink : colors.text}}>
+        {`${daily.lost_streak > 0 ? '💔' : '🔥'} ${daily.streak}  ·  ${finished}/${daily.missions.length}`}
+      </Copy>
+    </Pressable>
+    <Dialog visible={open} title={copyText('Daily missions')} onClose={() => setOpen(false)}>
+      <Copy testID="daily-streak" style={{fontWeight: '800', fontSize: 22}}>{`🔥 ${copyText('{count}-day streak', {count: daily.streak})}`}</Copy>
+      <Copy muted small>{daily.counted_today ? copyText('Today counts toward your streak.')
+        : copyText('Finish one mission today to keep your streak.')}</Copy>
+      {daily.missions.map(mission => <View key={mission.id} testID={`mission-${mission.id}`} style={{gap: 4}}>
+        <Row style={{justifyContent: 'space-between', flexWrap: 'nowrap'}}>
+          <Copy style={{flexShrink: 1}}>{`${mission.done ? '✅ ' : ''}${missionLabel(mission, copyText)}`}</Copy>
+          <Copy small muted>{`${mission.progress}/${mission.target}${mission.reward && daily.rewards_eligible ? `  ·  +${mission.reward} ✦` : ''}`}</Copy>
+        </Row>
+        <View style={styles.track}><View style={[styles.fill, {width: `${Math.round(100 * mission.progress / mission.target)}%`}]}/></View>
+      </View>)}
+      <Copy small muted>{daily.rewards_eligible ? copyText('Tokens are paid when your opponents are also signed in with Google, email or phone.')
+        : copyText('Log in with Google, email or phone to earn mission tokens.')}</Copy>
+      {daily.lost_streak > 0 && <View testID="daily-revive" style={styles.lost}>
+        <Copy style={{fontWeight: '700'}}>{copyText('You lost your {count}-day streak.', {count: daily.lost_streak})}</Copy>
+        <Row><Button compact disabled={!canRevive(daily)} onPress={() => buy('revive')}>
+          {copyText('Revive it · {price} tokens', {price: daily.revive_price})}</Button></Row>
+      </View>}
+      <Row style={{alignItems: 'center', justifyContent: 'space-between'}}>
+        <Copy small>{`🧊 ${copyText('Streak freezes: {count} of {max}', {count: daily.freezes, max: daily.max_freezes})}  ·  ${daily.token_balance} ✦`}</Copy>
+        <Button compact secondary testID="daily-buy-freeze" disabled={!canBuyFreeze(daily)} onPress={() => buy('freeze')}>
+          {copyText('Buy a freeze · {price} tokens', {price: daily.freeze_price})}</Button>
+      </Row>
+      <Copy small muted>{copyText('A freeze covers one missed day, and you earn one every 7 days. Days change at midnight UTC.')}</Copy>
+    </Dialog>
+  </>;
+}
+
+const SHOWN = 10;
+
+export function GameLeaderboard({gameId}: {gameId: string}) {
+  const {value: board} = useAnswer<Leaderboard>(`/games/${encodeURIComponent(gameId)}/leaderboard`);
+  const [all, setAll] = useState(false);
+  if (!board) return null;
+  const line = standing(board, copyText);
+  const rows = all ? board.entries : board.entries.filter(row => row.rank <= SHOWN || row.you);
+  return <Card testID="game-leaderboard">
+    <Title small>{`🏆 ${copyText('Leaderboard')}`}</Title>
+    {rows.length === 0 && <Copy muted>{copyText('No ranked players yet.')}</Copy>}
+    {rows.map(row => <Row key={row.rank} style={row.you ? [styles.row, styles.mine] : styles.row}>
+      <Copy style={styles.rank}>{row.rank <= 3 ? ['🥇', '🥈', '🥉'][row.rank - 1] : `#${row.rank}`}</Copy>
+      <Copy numberOfLines={1} style={{flex: 1, fontWeight: row.you ? '800' : '400'}}>{playerText(row.display_name)}</Copy>
+      <Copy style={{fontWeight: '800'}}>{String(row.rating)}</Copy>
+    </Row>)}
+    {board.entries.length > SHOWN && <Row><Button compact secondary expanded={all} onPress={() => setAll(value => !value)}>
+      {all ? copyText('Show less') : copyText('Show more')}</Button></Row>}
+    {line && <Copy testID="leaderboard-standing" style={{color: colors.blue}}>{line}</Copy>}
+    <Copy small muted>{copyText('Ranked by rating in matches against people, after {count} placement matches.', {count: board.placement_matches})}</Copy>
+  </Card>;
+}
+
+const styles = StyleSheet.create({
+  flame: {borderRadius: 999, paddingHorizontal: 12, paddingVertical: 6, borderWidth: 1, borderColor: colors.border},
+  flameLit: {backgroundColor: colors.accent, borderColor: colors.accent},
+  track: {height: 8, borderRadius: 4, backgroundColor: colors.raised, overflow: 'hidden'},
+  fill: {height: 8, backgroundColor: colors.accent},
+  lost: {gap: 8, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.pink},
+  row: {flexWrap: 'nowrap', alignItems: 'center', gap: 12, paddingVertical: 6, paddingHorizontal: 8, borderRadius: 8},
+  mine: {backgroundColor: colors.raised},
+  rank: {width: 40},
+});

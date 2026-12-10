@@ -274,6 +274,12 @@ class Store(Protocol):
         self, limit: int, after: tuple[int, str] | None = None
     ) -> list[tuple[str, int, str]]: ...
 
+    def get_leaderboard(self, game_id: str) -> list[dict]:
+        """A game's ranked players, best first (see engagement.ranked)."""
+        ...
+
+    def put_leaderboard(self, game_id: str, entries: list[dict]) -> None: ...
+
     def get_game_vote(self, game_id: str, user_id: str) -> tuple[GameVote | None, GameVoteTotals]:
         """[user_id]'s vote for [game_id] (None if they haven't voted) and the game's
         totals, in one read."""
@@ -340,6 +346,7 @@ class Snapshot:
     feedback: tuple[Feedback, ...] = ()
     game_popularity: tuple[GamePopularity, ...] = ()
     game_votes: tuple[GameVote, ...] = ()
+    leaderboards: dict[str, list[dict]] = field(default_factory=dict)
     token_movements: tuple[TokenMovement, ...] = ()
     # Durable ID-only recruitment and invitation history, independent of the
     # lifecycle of account credentials, matches, and reusable URL codes.
@@ -395,6 +402,7 @@ class InMemoryStore:
         # One small aggregate per game, also persisted by snapshot stores.
         self._game_popularity: dict[str, tuple[int, int]] = {}
         self._game_votes: dict[tuple[str, str], GameVote] = {}
+        self._leaderboards: dict[str, list[dict]] = {}
         self._game_vote_totals: dict[str, GameVoteTotals] = {}
         self._feedback: dict[str, Feedback] = {}
 
@@ -448,6 +456,7 @@ class InMemoryStore:
         for vote in snapshot.game_votes:
             store._game_votes[(vote.game_id, vote.user_id)] = vote
         store._game_vote_totals = store._count_game_votes()
+        store._leaderboards = {game: list(rows) for game, rows in snapshot.leaderboards.items()}
         return store
 
     def snapshot(self) -> Snapshot:
@@ -487,6 +496,7 @@ class InMemoryStore:
                 for game_id, (matches, score) in sorted(self._game_popularity.items())
             ),
             game_votes=tuple(self._game_votes.values()),
+            leaderboards=dict(self._leaderboards),
         )
 
     def get_analytics(self, kind, identity):
@@ -588,6 +598,12 @@ class InMemoryStore:
             if after is None or (score, game_id) < after
         ]
         return sorted(rows, key=lambda row: (row[1], row[2]), reverse=True)[:limit]
+
+    def get_leaderboard(self, game_id: str) -> list[dict]:
+        return [dict(row) for row in self._leaderboards.get(game_id, [])]
+
+    def put_leaderboard(self, game_id: str, entries: list[dict]) -> None:
+        self._leaderboards[game_id] = [dict(row) for row in entries]
 
     def _count_game_votes(self) -> dict[str, GameVoteTotals]:
         """Totals recounted from the votes (only when loading a saved snapshot)."""

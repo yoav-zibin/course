@@ -7,6 +7,8 @@
   "error.unauthorized": "les en-têtes X-User-Id / X-User-Password sont absents ou invalides",
   "error.master_password_required": "le mot de passe maître est requis (n'importe quel nom d'utilisateur)",
   "error.user_not_found": "utilisateur introuvable",
+  "error.no_streak_to_revive": "aucune série à restaurer",
+  "error.streak_freeze_limit": "vous avez déjà le maximum de protections de série",
   "error.not_enough_tokens": "vous n'avez pas assez de jetons",
   "error.cosmetic_already_owned": "vous possédez déjà ce cosmétique",
   "error.cosmetic_not_found": "cosmétique introuvable",

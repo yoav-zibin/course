@@ -4741,5 +4741,239 @@
     "zh": "你的评价：",
     "hi": "आपकी रेटिंग:",
     "ar": "تقييمك:"
+  },
+  "Daily missions": {
+    "es": "Misiones diarias",
+    "fr": "Missions du jour",
+    "de": "Tägliche Aufgaben",
+    "pt": "Missões diárias",
+    "zh": "每日任务",
+    "hi": "दैनिक मिशन",
+    "ar": "المهام اليومية"
+  },
+  "{count}-day streak": {
+    "es": "Racha de {count} días",
+    "fr": "Série de {count} jours",
+    "de": "{count}-Tage-Serie",
+    "pt": "Sequência de {count} dias",
+    "zh": "连续 {count} 天",
+    "hi": "{count} दिन की स्ट्रीक",
+    "ar": "سلسلة {count} يوم"
+  },
+  "Today counts toward your streak.": {
+    "es": "Hoy ya cuenta para tu racha.",
+    "fr": "Aujourd’hui compte pour votre série.",
+    "de": "Heute zählt für deine Serie.",
+    "pt": "Hoje já conta para a sua sequência.",
+    "zh": "今天已计入连续记录。",
+    "hi": "आज आपकी स्ट्रीक में गिना गया।",
+    "ar": "اليوم محسوب ضمن سلسلتك."
+  },
+  "Finish one mission today to keep your streak.": {
+    "es": "Completa una misión hoy para mantener tu racha.",
+    "fr": "Terminez une mission aujourd’hui pour garder votre série.",
+    "de": "Erfülle heute eine Aufgabe, um deine Serie zu halten.",
+    "pt": "Conclua uma missão hoje para manter a sequência.",
+    "zh": "今天完成一个任务即可保持连续记录。",
+    "hi": "स्ट्रीक बनाए रखने के लिए आज एक मिशन पूरा करें।",
+    "ar": "أكمل مهمة اليوم للحفاظ على سلسلتك."
+  },
+  "Make {count} moves": {
+    "es": "Haz {count} jugadas",
+    "fr": "Jouez {count} coups",
+    "de": "Mache {count} Züge",
+    "pt": "Faça {count} jogadas",
+    "zh": "走 {count} 步",
+    "hi": "{count} चालें चलें",
+    "ar": "قم بـ {count} حركات"
+  },
+  "Win a game against the computer": {
+    "es": "Gana una partida contra la máquina",
+    "fr": "Gagnez une partie contre l’ordinateur",
+    "de": "Gewinne ein Spiel gegen den Computer",
+    "pt": "Vença um jogo contra o computador",
+    "zh": "在人机对局中获胜",
+    "hi": "कंप्यूटर के विरुद्ध एक खेल जीतें",
+    "ar": "اربح لعبة ضد الحاسوب"
+  },
+  "Make {count} moves against people": {
+    "es": "Haz {count} jugadas contra personas",
+    "fr": "Jouez {count} coups contre des joueurs",
+    "de": "Mache {count} Züge gegen Menschen",
+    "pt": "Faça {count} jogadas contra pessoas",
+    "zh": "在真人对局中走 {count} 步",
+    "hi": "लोगों के विरुद्ध {count} चालें चलें",
+    "ar": "قم بـ {count} حركات ضد لاعبين"
+  },
+  "Make a move in a game with a friend": {
+    "es": "Juega un turno en una partida con un amigo",
+    "fr": "Jouez un coup dans une partie avec un ami",
+    "de": "Mache einen Zug in einem Spiel mit Freunden",
+    "pt": "Faça uma jogada num jogo com um amigo",
+    "zh": "在与好友的对局中走一步",
+    "hi": "किसी दोस्त के साथ खेल में एक चाल चलें",
+    "ar": "قم بحركة في لعبة مع صديق"
+  },
+  "Win a game against people": {
+    "es": "Gana una partida contra personas",
+    "fr": "Gagnez une partie contre des joueurs",
+    "de": "Gewinne ein Spiel gegen Menschen",
+    "pt": "Vença um jogo contra pessoas",
+    "zh": "在真人对局中获胜",
+    "hi": "लोगों के विरुद्ध एक खेल जीतें",
+    "ar": "اربح لعبة ضد لاعبين"
+  },
+  "Log in with Google, email or phone to earn mission tokens.": {
+    "es": "Inicia sesión con Google, correo o teléfono para ganar fichas.",
+    "fr": "Connectez-vous avec Google, e-mail ou téléphone pour gagner des jetons.",
+    "de": "Melde dich mit Google, E-Mail oder Telefon an, um Tokens zu verdienen.",
+    "pt": "Entre com Google, e-mail ou telefone para ganhar fichas.",
+    "zh": "使用 Google、邮箱或手机登录即可赚取任务代币。",
+    "hi": "मिशन टोकन पाने के लिए Google, ईमेल या फ़ोन से लॉग इन करें।",
+    "ar": "سجّل الدخول عبر Google أو البريد أو الهاتف لكسب رموز المهام."
+  },
+  "You lost your {count}-day streak.": {
+    "es": "Perdiste tu racha de {count} días.",
+    "fr": "Vous avez perdu votre série de {count} jours.",
+    "de": "Du hast deine {count}-Tage-Serie verloren.",
+    "pt": "Você perdeu a sequência de {count} dias.",
+    "zh": "你中断了 {count} 天的连续记录。",
+    "hi": "आपकी {count} दिन की स्ट्रीक टूट गई।",
+    "ar": "فقدت سلسلتك ذات {count} يوم."
+  },
+  "Revive it · {price} tokens": {
+    "es": "Recuperarla · {price} fichas",
+    "fr": "La restaurer · {price} jetons",
+    "de": "Wiederherstellen · {price} Tokens",
+    "pt": "Recuperar · {price} fichas",
+    "zh": "恢复 · {price} 代币",
+    "hi": "वापस पाएँ · {price} टोकन",
+    "ar": "استعدها · {price} رموز"
+  },
+  "Streak freezes: {count} of {max}": {
+    "es": "Protectores de racha: {count} de {max}",
+    "fr": "Protections de série : {count} sur {max}",
+    "de": "Serienschutz: {count} von {max}",
+    "pt": "Proteções de sequência: {count} de {max}",
+    "zh": "连续记录保护：{count}/{max}",
+    "hi": "स्ट्रीक फ़्रीज़: {max} में से {count}",
+    "ar": "حمايات السلسلة: {count} من {max}"
+  },
+  "Buy a freeze · {price} tokens": {
+    "es": "Comprar protector · {price} fichas",
+    "fr": "Acheter une protection · {price} jetons",
+    "de": "Schutz kaufen · {price} Tokens",
+    "pt": "Comprar proteção · {price} fichas",
+    "zh": "购买保护 · {price} 代币",
+    "hi": "फ़्रीज़ खरीदें · {price} टोकन",
+    "ar": "اشترِ حماية · {price} رموز"
+  },
+  "A freeze covers one missed day, and you earn one every 7 days. Days change at midnight UTC.": {
+    "es": "Un protector cubre un día perdido y ganas uno cada 7 días. El día cambia a medianoche UTC.",
+    "fr": "Une protection couvre un jour manqué ; vous en gagnez une tous les 7 jours. Le jour change à minuit UTC.",
+    "de": "Ein Schutz deckt einen verpassten Tag ab; alle 7 Tage gibt es einen. Tageswechsel um Mitternacht UTC.",
+    "pt": "Uma proteção cobre um dia perdido e você ganha uma a cada 7 dias. O dia vira à meia-noite UTC.",
+    "zh": "一个保护可弥补一天缺席，每 7 天赠送一个。每日以 UTC 零点为界。",
+    "hi": "एक फ़्रीज़ एक छूटा दिन बचाता है, और हर 7 दिन में एक मिलता है। दिन UTC आधी रात को बदलता है।",
+    "ar": "تغطي الحماية يومًا فائتًا وتحصل على واحدة كل 7 أيام. يتغير اليوم عند منتصف الليل بتوقيت UTC."
+  },
+  "Leaderboard": {
+    "es": "Clasificación",
+    "fr": "Classement",
+    "de": "Rangliste",
+    "pt": "Classificação",
+    "zh": "排行榜",
+    "hi": "लीडरबोर्ड",
+    "ar": "لوحة المتصدرين"
+  },
+  "No ranked players yet.": {
+    "es": "Aún no hay jugadores clasificados.",
+    "fr": "Aucun joueur classé pour l’instant.",
+    "de": "Noch keine platzierten Spieler.",
+    "pt": "Ainda não há jogadores classificados.",
+    "zh": "暂无上榜玩家。",
+    "hi": "अभी कोई रैंक वाला खिलाड़ी नहीं।",
+    "ar": "لا يوجد لاعبون مصنفون بعد."
+  },
+  "You are ranked #{rank}.": {
+    "es": "Estás en el puesto {rank}.",
+    "fr": "Vous êtes {rank}e.",
+    "de": "Du bist auf Platz {rank}.",
+    "pt": "Você está em {rank}º lugar.",
+    "zh": "你当前排名第 {rank}。",
+    "hi": "आपकी रैंक #{rank} है।",
+    "ar": "ترتيبك رقم {rank}."
+  },
+  "Play {count} more rated matches to be ranked.": {
+    "es": "Juega {count} partidas puntuadas más para clasificarte.",
+    "fr": "Jouez encore {count} parties classées pour apparaître.",
+    "de": "Spiele noch {count} gewertete Partien, um platziert zu werden.",
+    "pt": "Jogue mais {count} partidas ranqueadas para entrar.",
+    "zh": "再完成 {count} 场积分对局即可上榜。",
+    "hi": "रैंक पाने के लिए {count} और रेटेड मैच खेलें।",
+    "ar": "العب {count} مباريات مصنفة أخرى لتظهر في الترتيب."
+  },
+  "Ranked by rating in matches against people, after {count} placement matches.": {
+    "es": "Orden por puntuación en partidas contra personas, tras {count} partidas de clasificación.",
+    "fr": "Classé selon la cote en parties contre des joueurs, après {count} parties de placement.",
+    "de": "Nach Wertung in Partien gegen Menschen, nach {count} Platzierungsspielen.",
+    "pt": "Ordenado pela pontuação em partidas contra pessoas, após {count} partidas de colocação.",
+    "zh": "按真人对局积分排名，需先完成 {count} 场定级赛。",
+    "hi": "लोगों के विरुद्ध मैचों की रेटिंग से क्रम, {count} प्लेसमेंट मैचों के बाद।",
+    "ar": "الترتيب حسب التقييم في المباريات ضد لاعبين، بعد {count} مباريات تحديد المستوى."
+  },
+  "Show more": {
+    "es": "Ver más",
+    "fr": "Voir plus",
+    "de": "Mehr anzeigen",
+    "pt": "Ver mais",
+    "zh": "显示更多",
+    "hi": "और दिखाएँ",
+    "ar": "عرض المزيد"
+  },
+  "Show less": {
+    "es": "Ver menos",
+    "fr": "Voir moins",
+    "de": "Weniger anzeigen",
+    "pt": "Ver menos",
+    "zh": "收起",
+    "hi": "कम दिखाएँ",
+    "ar": "عرض أقل"
+  },
+  "Tokens are paid when your opponents are also signed in with Google, email or phone.": {
+    "es": "Las fichas se pagan si tus rivales también entraron con Google, correo o teléfono.",
+    "fr": "Les jetons sont versés si vos adversaires sont aussi connectés avec Google, e-mail ou téléphone.",
+    "de": "Tokens gibt es, wenn deine Gegner auch mit Google, E-Mail oder Telefon angemeldet sind.",
+    "pt": "As fichas são pagas se os adversários também entraram com Google, e-mail ou telefone.",
+    "zh": "当对手也用 Google、邮箱或手机登录时才发放代币。",
+    "hi": "टोकन तब मिलते हैं जब विरोधी भी Google, ईमेल या फ़ोन से लॉग इन हों।",
+    "ar": "تُمنح الرموز عندما يكون منافسوك مسجلين أيضًا عبر Google أو البريد أو الهاتف."
+  },
+  "{done} of {total} missions done": {
+    "es": "{done} de {total} misiones completadas",
+    "fr": "{done} mission(s) sur {total} terminée(s)",
+    "de": "{done} von {total} Aufgaben erledigt",
+    "pt": "{done} de {total} missões concluídas",
+    "zh": "已完成 {done}/{total} 个任务",
+    "hi": "{total} में से {done} मिशन पूरे",
+    "ar": "أُنجزت {done} من {total} مهام"
+  },
+  "Show missions": {
+    "es": "Ver misiones",
+    "fr": "Voir les missions",
+    "de": "Aufgaben anzeigen",
+    "pt": "Ver missões",
+    "zh": "查看任务",
+    "hi": "मिशन दिखाएँ",
+    "ar": "عرض المهام"
+  },
+  "Hide missions": {
+    "es": "Ocultar misiones",
+    "fr": "Masquer les missions",
+    "de": "Aufgaben ausblenden",
+    "pt": "Ocultar missões",
+    "zh": "收起任务",
+    "hi": "मिशन छिपाएँ",
+    "ar": "إخفاء المهام"
   }
 }

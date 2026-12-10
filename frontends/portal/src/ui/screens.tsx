@@ -1,5 +1,6 @@
 import {PresenceDot} from './Presence';
 import {GameRating} from './GameVote';
+import {DailyBadge, GameLeaderboard} from './Daily';
 import {visibleErrorMessage} from '../core/account-scope';
 import {ApiError} from '../core/api';
 import {copyText,moveCountLabel,playerCountLabel,playerText} from '../platform/i18n';
@@ -134,7 +135,7 @@ export function Catalog({viewport}: {viewport: CatalogViewport}) {
   const [proposal,setProposal]=useState(false);
   const [name,setName]=useState(''),[description,setDescription]=useState(''),[rules,setRules]=useState('');
   return <CoversContext.Provider value={covers}>
-    <View style={{gap:10}}><Copy small style={s.eyebrow}>{copyText("YOUR NEXT GOOD GAME")}</Copy><Title>{t('ui.games.title','Let’s play.')}</Title><Copy muted>{copyText('Play against computers, pass the device, or invite friends. All matches save to your account across web, iPhone, and Android.')}</Copy></View>
+    <View style={{gap:10}}><Copy small style={s.eyebrow}>{copyText("YOUR NEXT GOOD GAME")}</Copy><Row style={{justifyContent:'space-between',alignItems:'center',flexWrap:'nowrap'}}><Title>{t('ui.games.title','Let’s play.')}</Title>{p.account&&<DailyBadge/>}</Row><Copy muted>{copyText('Play against computers, pass the device, or invite friends. All matches save to your account across web, iPhone, and Android.')}</Copy></View>
     {!p.account && <Card><Title small>{t('ui.auth.welcome','Make yourself at home')}</Title><Copy muted>{t('ui.portal.login_note','Log in or continue as a guest to create and join matches.')}</Copy><Row><Button onPress={openAccount}>{t('ui.auth.log_in','Log in / continue as guest')}</Button><Copy small muted>{copyText('Your account keeps every match saved in the cloud.')}</Copy></Row></Card>}
     {Platform.OS === 'web' && <a href="/privacy" style={{color:colors.blue,alignSelf:'flex-start'}}>{copyText('Privacy')}</a>}
     <GameSearch/>
@@ -297,6 +298,7 @@ export function GameDetail() {
       {Array.from({length:Math.ceil(modes.length/columns)},(_,row)=>
         <View key={row} style={columns>1?s.modeRow:undefined}>{modes.slice(row*columns,(row+1)*columns)}</View>)}
     </View>
+    {game.renderer_type!=='html'&&<GameLeaderboard gameId={game.id}/>}
     {onlineSetup&&!solo&&<Dialog visible title={multiplayerTitle} onClose={()=>{if(!creating.current)setOnlineSetup(false);}}>
       <Choices label={t('ui.stakes.entry_per_player','Tokens per person')} value={stake} options={[0,1,5,10,50,100].map(value=>({value,label:value?`${value} ✦`:t('ui.stakes.free','Free')}))} onChange={setStake}/>
       <Choices label={t('ui.speed.clock','Time per move')} value={speed} options={[{value:0,label:t('ui.speed.none','No clock')},...[60,180,300,600].map(value=>({value,label:`${value/60} min`}))]} onChange={setSpeed}/>

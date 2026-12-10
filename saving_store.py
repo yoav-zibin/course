@@ -494,6 +494,15 @@ class SavingStore:
             self._inner.delete_experiment_event(event_id)
             self._set_dirty()
 
+    def get_leaderboard(self, game_id: str) -> list[dict]:
+        with self._lock:
+            return self._inner.get_leaderboard(game_id)
+
+    def put_leaderboard(self, game_id: str, entries: list[dict]) -> None:
+        with self._lock:
+            self._inner.put_leaderboard(game_id, entries)
+            self._set_dirty()
+
     def get_game_vote(self, game_id: str, user_id: str) -> tuple[GameVote | None, GameVoteTotals]:
         with self._lock:
             return self._inner.get_game_vote(game_id, user_id)

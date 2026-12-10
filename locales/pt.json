@@ -7,6 +7,8 @@
   "error.unauthorized": "os cabeçalhos X-User-Id / X-User-Password estão ausentes ou são inválidos",
   "error.master_password_required": "a senha mestra é obrigatória (qualquer nome de usuário)",
   "error.user_not_found": "usuário não encontrado",
+  "error.no_streak_to_revive": "não há sequência para recuperar",
+  "error.streak_freeze_limit": "você já tem o máximo de proteções de sequência",
   "error.not_enough_tokens": "você não tem tokens suficientes",
   "error.cosmetic_already_owned": "você já possui este cosmético",
   "error.cosmetic_not_found": "cosmético não encontrado",

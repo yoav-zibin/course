@@ -6,7 +6,7 @@ matters, and raises a subclass of [PlatformError] when a request can't be honore
 
 import collections
 from game_platform.move_history import append_move, history_prefix
-from game_platform import conversion_funnel, ratings, recruitment_history
+from game_platform import conversion_funnel, engagement, ratings, recruitment_history
 import datetime as dt
 import hashlib
 import hmac
@@ -1860,6 +1860,11 @@ class GamePlatform:
             linked_accounts=(*into.linked_accounts, *moved),
             token_balance=into.token_balance + source.token_balance + refund,
             game_ratings=ratings.merge_ratings(into.game_ratings, source.game_ratings),
+            game_rated_counts={
+                game: into.game_rated_counts.get(game, 0) + source.game_rated_counts.get(game, 0)
+                for game in {*into.game_rated_counts, *source.game_rated_counts}
+            },
+            daily=engagement.merge(into.daily, source.daily),
             friend_ids=(into.friend_ids | source.friend_ids) - {into.id, *replaced_ids},
             previous_opponent_ids=(into.previous_opponent_ids | source.previous_opponent_ids)
             - {into.id, *replaced_ids} - into.friend_ids - source.friend_ids,
@@ -1914,6 +1919,8 @@ class GamePlatform:
                     old,
                     replaced_by_user_id=into_user_id,
                     game_ratings={},
+                    game_rated_counts={},
+                    daily={},
                     friend_ids=frozenset(),
                     previous_opponent_ids=frozenset(),
                     notifications=(),
@@ -3146,6 +3153,7 @@ class GamePlatform:
             match = self._assign_match_invite(match)
             self._store.put_match(match)
             self._record_recent_game_for_user(caller_id, game.id, occurred_at=match.updated_at)
+            self._record_single_player_missions(previous, snapshot, caller_id)
             return match
 
     def _ensure_bundled_game(self, version: int) -> None:
@@ -6507,16 +6515,154 @@ class GamePlatform:
                 seen.add(user.id)
         if len(players) < 2:
             return
+        board = self._store.get_leaderboard(match.game_id)
         before = {
             index: user.game_ratings.get(match.game_id, ratings.INITIAL_RATING)
             for index, user in players.items()
         }
         for index, rating in ratings.updated_ratings(before, order).items():
             user = players[index]
-            if rating != before[index] or match.game_id not in user.game_ratings:
-                self._store.put_user(replace(
-                    user, game_ratings={**user.game_ratings, match.game_id: rating},
-                ))
+            count = user.game_rated_counts.get(match.game_id, 0) + 1
+            self._store.put_user(replace(
+                user, game_ratings={**user.game_ratings, match.game_id: rating},
+                game_rated_counts={**user.game_rated_counts, match.game_id: count},
+            ))
+            board = engagement.ranked(board, user.id, rating, count)
+        self._store.put_leaderboard(match.game_id, board)
+
+    # ---- Daily missions and streaks (engagement.py) ----
+
+    def _utc_today(self) -> dt.date:
+        return self._clock().astimezone(dt.timezone.utc).date()
+
+    def _record_daily(self, user_id: str, events: dict[str, int], *, match_id: str,
+                      pays: bool) -> None:
+        """Add mission progress, paying a verified account for newly finished
+        paying missions. Saves only when something changed."""
+        user = self._store.get_user(user_id)
+        if user is None or user.replaced_by_user_id is not None or user.deletion_started_at is not None:
+            return
+        state, earned = engagement.record(user.daily, self._utc_today(), events)
+        if not pays or not user.linked_accounts:
+            earned = 0
+        if state == user.daily and not earned:
+            return
+        self._record_token_movement(user, earned, reason="mission_reward", match_id=match_id)
+        self._store.put_user(replace(user, daily=state, token_balance=user.token_balance + earned))
+
+    def _record_match_missions(
+        self, previous: Match, match: Match, payout_order: dict[int, int | Fraction] | None,
+    ) -> None:
+        """Credit the moves just made and, when the match just ended, its winner."""
+        people = match.effective_match_kind == "multiplayer"
+        humans = [s.user_id for s in match.seats if s.kind == "human" and s.user_id]
+        made: dict[str, int] = {}
+        for move in match.moves[len(previous.moves):]:
+            if move.made_by_user_id is not None and move.made_by_user_id in humans:
+                made[move.made_by_user_id] = made.get(move.made_by_user_id, 0) + 1
+        winners: set[str] = set()
+        if previous.status != "over" and match.status == "over" and len(match.moves) >= engagement.MIN_MOVES_FOR_WIN:
+            order = ratings.result_order(match, payout_order) or {}
+            best = max(order.values(), default=0)
+            places = {index for index, place in order.items() if best and place == best}
+            # Everyone sharing first place in a match nobody else is in is not a win.
+            if len(places) < len(match.seats):
+                winners = {s.user_id for s in match.seats if s.player_index in places and s.user_id}
+        for user_id in dict.fromkeys([*made, *winners]):
+            events: dict[str, int] = {}
+            count = made.get(user_id, 0)
+            others = [other for other in humans if other != user_id]
+            if count:
+                events["moves"] = count
+            if people and others:
+                if count:
+                    events["people_moves"] = count
+                    user = self._store.get_user(user_id)
+                    if user is not None and user.friend_ids.intersection(others):
+                        events["friend_move"] = 1
+                if user_id in winners:
+                    events["people_win"] = 1
+            elif user_id in winners and any(s.kind == "computer" for s in match.seats):
+                events["computer_win"] = 1
+            # Tokens need every opponent to be a verified account too.
+            verified = bool(others) and all(
+                (other_user := self._store.get_user(other)) is not None and other_user.linked_accounts
+                for other in others
+            )
+            self._record_daily(user_id, events, match_id=match.id, pays=people and verified)
+
+    def _record_single_player_missions(self, previous: Match | None, snapshot: dict, caller_id: str) -> None:
+        """Progress from a synced device match. It never pays tokens: the rules ran
+        on the player's device."""
+        mine = {p["player_index"] for p in snapshot["players"] if p["kind"] == "human"}
+        seen = len(previous.moves) if previous is not None else 0
+        count = sum(1 for move in snapshot["moves"][seen:] if move["player_index"] in mine)
+        events = {"moves": count} if count else {}
+        outcome = snapshot.get("outcome") or {}
+        if (snapshot["match_kind"] == "computer" and snapshot["status"] == "over"
+                and (previous is None or previous.status != "over")
+                and len(snapshot["moves"]) >= engagement.MIN_MOVES_FOR_WIN
+                and outcome.get("kind") == "win" and mine.intersection(outcome["winner_indices"])):
+            events["computer_win"] = 1
+        if events:
+            self._record_daily(caller_id, events, match_id=snapshot["id"], pays=False)
+
+    def daily_status(self, *, caller_id: str) -> dict:
+        user = self._resolve_replaced(self._require_user(caller_id))
+        return {**engagement.view(user.daily, self._utc_today()),
+                "token_balance": user.token_balance,
+                "rewards_eligible": bool(user.linked_accounts)}
+
+    def _buy_streak_item(self, caller_id: str, price: int, reason: TokenMovementReason, change) -> dict:
+        with self._lock:
+            user = self._resolve_replaced(self._require_user(caller_id))
+            try:
+                state = change(user.daily, self._utc_today())
+            except ValueError as error:
+                raise ConflictError(str(error)) from error
+            if user.token_balance < price:
+                raise ConflictError("you don't have enough tokens")
+            self._record_token_movement(user, -price, reason=reason)
+            self._store.put_user(replace(
+                user, daily=state, token_balance=user.token_balance - price, updated_at=self._clock(),
+            ))
+        return self.daily_status(caller_id=caller_id)
+
+    def buy_streak_freeze(self, *, caller_id: str) -> dict:
+        return self._buy_streak_item(caller_id, engagement.FREEZE_PRICE, "streak_freeze", engagement.add_freeze)
+
+    def revive_streak(self, *, caller_id: str) -> dict:
+        return self._buy_streak_item(caller_id, engagement.REVIVE_PRICE, "streak_revive", engagement.revive)
+
+    def game_leaderboard(self, *, game_id: str, caller_id: str | None) -> dict:
+        """The top players by rating, and where the caller stands."""
+        if self._store.get_game(game_id) is None:
+            raise NotFoundError("game not found")
+        caller = self._store.get_user(caller_id) if caller_id else None
+        if caller is not None:
+            caller = self._resolve_replaced(caller)
+        entries, you_rank, rank = [], None, 0
+        for row in self._store.get_leaderboard(game_id):
+            if len(entries) >= engagement.LEADERBOARD_SHOWN and you_rank is not None:
+                break
+            user = self._store.get_user(row["user_id"])
+            if user is None or user.replaced_by_user_id is not None or user.deletion_started_at is not None:
+                continue
+            rank += 1
+            you = caller is not None and user.id == caller.id
+            if you:
+                you_rank = rank
+            if len(entries) < engagement.LEADERBOARD_SHOWN:
+                entries.append({"rank": rank, "display_name": user.display_name, "picture_url": user.picture_url,
+                                "rating": row["rating"], "matches": row["matches"], "you": you})
+            elif caller is None:
+                break
+        mine = None
+        if caller is not None:
+            mine = {"rank": you_rank, "rating": caller.game_ratings.get(game_id),
+                    "matches": caller.game_rated_counts.get(game_id, 0)}
+        return {"game_id": game_id, "placement_matches": engagement.PLACEMENT_MATCHES,
+                "entries": entries, "you": mine}
 
     def _save(
         self, match: Match, *, payout_order: dict[int, int | Fraction] | None = None,
@@ -6554,5 +6700,11 @@ class GamePlatform:
         match = self._assign_match_invite(replace(match, updated_at=self._clock()))
         if match.effective_match_kind != "multiplayer":
             match = replace(match, cloud_revision=match.cloud_revision + 1)
+        before = previous
+        if before is None and match.moves and match.single_player_state is None:
+            before = self._store.get_match(match.id)
         self._store.put_match(match)
+        if before is not None and match.end_reason != "rematch_declined" and (
+                len(match.moves) > len(before.moves) or before.status != match.status):
+            self._record_match_missions(before, match, payout_order)
         return match

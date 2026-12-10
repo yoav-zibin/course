@@ -96,6 +96,7 @@ INTERNAL_COLLECTIONS = ANALYTICS_KINDS | frozenset(
         "game_popularity",
         "game_votes",
         "game_vote_totals",
+        "leaderboards",
         "feedback_limits",
         "feedback_targets",
         "game_test_traces",
@@ -811,6 +812,17 @@ class QueryStore:
         if feedback.kind == "problem":
             stats["last_reported_at"] = feedback.created_at
         self.raw_put(ref, stats)
+
+    # Leaderboards: one bounded document per game, so showing one is a single read
+    # and needs no new index.
+
+    def get_leaderboard(self, game_id):
+        data = self.raw_get(self.ref("leaderboards", game_id)) or {}
+        return [dict(row) for row in data.get("entries", [])]
+
+    def put_leaderboard(self, game_id, entries):
+        with self.atomic():
+            self.raw_put(self.ref("leaderboards", game_id), {"game_id": game_id, "entries": entries})
 
     # Game votes: one document per account and game, and one totals document per game
     # (like game_popularity), written together so the totals never need recounting.

@@ -7,6 +7,8 @@
   "error.unauthorized": "X-User-Id / X-User-Password हेडर गायब हैं या अमान्य हैं",
   "error.master_password_required": "मास्टर पासवर्ड आवश्यक है (कोई भी उपयोगकर्ता नाम)",
   "error.user_not_found": "उपयोगकर्ता नहीं मिला",
+  "error.no_streak_to_revive": "वापस पाने के लिए कोई स्ट्रीक नहीं है",
+  "error.streak_freeze_limit": "आपके पास पहले से अधिकतम स्ट्रीक फ़्रीज़ हैं",
   "error.not_enough_tokens": "आपके पास पर्याप्त टोकन नहीं हैं",
   "error.cosmetic_already_owned": "आपके पास यह कॉस्मेटिक पहले से है",
   "error.cosmetic_not_found": "कॉस्मेटिक नहीं मिला",

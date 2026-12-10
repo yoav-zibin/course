@@ -7,6 +7,8 @@
   "error.unauthorized": "faltan las cabeceras X-User-Id / X-User-Password o no son válidas",
   "error.master_password_required": "se requiere la contraseña maestra (cualquier nombre de usuario)",
   "error.user_not_found": "usuario no encontrado",
+  "error.no_streak_to_revive": "no hay ninguna racha que recuperar",
+  "error.streak_freeze_limit": "ya tienes el máximo de protectores de racha",
   "error.not_enough_tokens": "no tienes suficientes tokens",
   "error.cosmetic_already_owned": "ya tienes este cosmético",
   "error.cosmetic_not_found": "cosmético no encontrado",

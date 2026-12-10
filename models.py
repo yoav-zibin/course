@@ -25,6 +25,7 @@ LinkedAccountKind = Literal["google", "phone", "email"]
 TokenMovementReason = Literal[
     "sign_in_bonus", "daily_login", "started_match", "left_match", "match_ended",
     "match_payout", "account_merged", "account_deleted", "cosmetic_purchase",
+    "mission_reward", "streak_freeze", "streak_revive",
 ]
 
 
@@ -179,6 +180,12 @@ class User:
     opponent_groups_backfilled: bool = False
     token_balance: int = 0
     game_ratings: dict[str, int] = field(default_factory=dict)
+    # Rated multiplayer matches finished per game; the first few are placement
+    # matches before the player appears on that game's leaderboard.
+    game_rated_counts: dict[str, int] = field(default_factory=dict)
+    # Daily mission progress and streak (see engagement.py). Defaults to empty so
+    # older accounts load.
+    daily: dict[str, JsonValue] = field(default_factory=dict)
     # Awarded only after a successful Google, phone or email login. Persisted
     # separately from the balance so spending tokens cannot reset eligibility.
     # Older accounts receive the bonus on their next verified login.

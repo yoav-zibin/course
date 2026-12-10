@@ -680,6 +680,24 @@ def unequip_cosmetic(platform: Platform, caller_id: CallerId, cosmetic_id: str) 
     return StoreOut.of(platform.unequip_cosmetic(caller_id=caller_id, cosmetic_id=cosmetic_id))
 
 
+@router.get("/users/me/daily")
+def get_daily(platform: Platform, caller_id: CallerId) -> dict[str, JsonValue]:
+    """Today's missions, the streak and the price of protecting it."""
+    return platform.daily_status(caller_id=caller_id)
+
+
+@router.post("/users/me/daily/freeze")
+def buy_streak_freeze(platform: Platform, caller_id: CallerId) -> dict[str, JsonValue]:
+    """Buys a streak freeze, which covers one missed day."""
+    return platform.buy_streak_freeze(caller_id=caller_id)
+
+
+@router.post("/users/me/daily/revive")
+def revive_streak(platform: Platform, caller_id: CallerId) -> dict[str, JsonValue]:
+    """Buys back a streak lost in the last few days."""
+    return platform.revive_streak(caller_id=caller_id)
+
+
 @router.get("/users/me/referrals")
 def referrals(platform: Platform, request: Request, caller_id: CallerId) -> ReferralsOut:
     """The caller's invite links and the people who came through them."""
@@ -1125,6 +1143,12 @@ def list_popular_games(request: Request, platform: Platform, limit: int = 8) -> 
         summaries = [GameSummaryOut.of(game) for game in platform.list_popular_games(limit=limit)]
         return PublicPayload.build(_GAME_SUMMARY_LIST.dump_json(summaries))
     return cached_public_payload(platform, ("catalog-popular", "legacy", limit), render).response(request)
+
+
+@router.get("/games/{game_id}/leaderboard")
+def game_leaderboard(platform: Platform, game_id: str, caller_id: OptionalCallerId) -> dict[str, JsonValue]:
+    """Players ranked by their rating in this game, after their placement matches."""
+    return platform.game_leaderboard(game_id=game_id, caller_id=caller_id)
 
 
 @router.get("/games/{game_id}/vote")
