@@ -79,6 +79,8 @@ class Walkthrough(BaseModel):
     validation (see game_walkthrough), so every scripted move must be legal in
     sequence."""
     model_config = ConfigDict(extra='forbid', strict=True)
+    player_count: int | None = Field(default=None, ge=1, le=10, exclude_if=lambda value: value is None,
+                                    description="Choose a supported seat count for the example. Defaults to the smallest.")
     seed: int = Field(default=0, ge=0, le=0xffffffff, exclude_if=lambda value: value == 0,
                       description="Deterministic starting seed for this example.")
     vary_seed: bool = Field(default=False, exclude_if=lambda value: not value,
@@ -521,7 +523,8 @@ def prepare(body, *, changed_fields=None):
         from game_platform.game_walkthrough import replay_walkthrough
         problems = replay_walkthrough(body.server_code, body.game_schemas(),
                                       body.walkthrough.model_dump(),
-                                      body.allowed_player_counts, all_state_public=body.all_state_public)
+                                      body.allowed_player_counts, all_state_public=body.all_state_public,
+                                      retained_rules=not creating and not changed.intersection(LOGIC_FIELDS))
         if problems:
             raise InvalidRequestError(
                 'Walkthrough validation failed:\n' + '\n'.join(problems))

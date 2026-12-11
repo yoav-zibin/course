@@ -43,7 +43,7 @@ export function Walkthrough({game, data, onExit}: {game: Game; data: Walkthrough
   const t = (key: string, fallback: string, params: Record<string, unknown> = {}) => text(p, key, fallback, params);
   const sessionRef = useRef<{machine: WalkthroughMachine; players: ReturnType<typeof walkthroughPlayers>} | null>(null);
   if (!sessionRef.current) {
-    const players = walkthroughPlayers(Math.min(...game.allowed_player_counts));
+    const players = walkthroughPlayers(game.walkthrough?.player_count ?? Math.min(...game.allowed_player_counts));
     sessionRef.current = {
       players,
       machine: new WalkthroughMachine(
