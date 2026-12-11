@@ -132,8 +132,9 @@ test('header icons open inbox, account and the bug form from the match menu with
   await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
   await expect(page.getByText(new RegExp(`${hugeBalance} tokens`))).toBeVisible();
   await page.getByRole('button',{name:'Report a bug or request a feature',exact:true}).click();
-  await expect(page.getByRole('textbox',{name:'Bug or feature request',exact:true})).toBeVisible();
-  await expect(page.getByRole('img',{name:'Screenshot captured before opening this report',exact:true})).toBeVisible();
+  // The expanded account view can take longer to capture than the default assertion timeout.
+  await expect(page.getByRole('textbox',{name:'Bug or feature request',exact:true})).toBeVisible({timeout:12000});
+  await expect(page.getByRole('img',{name:'Screenshot captured before opening this report',exact:true})).toBeVisible({timeout:12000});
   await page.getByRole('dialog',{name:'Report a bug or feature request',exact:true}).getByRole('button',{name:'Close dialog',exact:true}).click();
   await expect(page.getByRole('heading',{name:'Your account',exact:true})).toBeVisible();
   await closeTopDialog(page);

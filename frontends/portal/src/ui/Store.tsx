@@ -6,10 +6,8 @@ import {copyText,t} from '../platform/i18n';
 import {CosmeticFrame} from './CosmeticFrame';
 import {ApiError} from '../core/api';
 import {reportClientIssue} from '../core/reporting';
-  const {pending, perform} = usePendingAction();
 import {requestId} from '../core/random-id';
 import {storePurchaseBody, type StoreCatalogData, type StoreCatalogItem} from '../core/feature-bundle';
-  const [v1Catalog, setV1Catalog] = useState<StoreCatalogData | null>(null);
 
 // The token store: spend tokens on frames, name colors and profile pictures, then
 // wear them. The server decides what is bought and worn; this screen shows the answers.
@@ -42,6 +40,8 @@ export function Store() {
   const wallet = loadedWallet?.scope === scope ? loadedWallet.value : null;
   const [profile, setProfile] = useState<Profile | null>(null);
   const [error, setError] = useState('');
+  const {pending, perform} = usePendingAction();
+  const [v1Catalog, setV1Catalog] = useState<StoreCatalogData | null>(null);
 
   useEffect(() => {
     let current = true;
