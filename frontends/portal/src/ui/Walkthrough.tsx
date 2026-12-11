@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react';
 import {View} from 'react-native';
+import {usesPublicRulesState} from '../core/public-game-state';
 import type {Game} from '../core/types';
 import {reportClientIssue} from '../core/reporting';
 import {executeGame} from '../game/runtime';
@@ -21,7 +22,8 @@ const WALKTHROUGH_SEED = 0;
 const WALKTHROUGH_NOW = 0;
 
 function walkthroughCall(game: Game, players: ReturnType<typeof walkthroughPlayers>): WalkthroughCall {
-  return (name, args, moveCount) => executeGame(
+  return (name, args, moveCount) =>
+    name === 'viewFor' && usesPublicRulesState(game) ? Promise.resolve(args[0]) : executeGame(
     {server_code: game.server_code!, game_schemas: game.game_schemas},
     name, args,
     {
@@ -31,7 +33,7 @@ function walkthroughCall(game: Game, players: ReturnType<typeof walkthroughPlaye
       })),
       pot: 0, move_count: moveCount,
     },
-    WALKTHROUGH_SEED, WALKTHROUGH_NOW);
+    name === 'applyMove' && game.walkthrough?.vary_seed ? moveCount + 1 : WALKTHROUGH_SEED, WALKTHROUGH_NOW);
 }
 
 export function Walkthrough({game, onExit}: {game: Game; onExit: () => void}) {

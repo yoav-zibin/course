@@ -27,7 +27,7 @@ def _players(count):
     } for seat in range(count)]
 
 
-def replay_walkthrough(server_code, game_schemas, walkthrough, allowed_player_counts):
+def replay_walkthrough(server_code, game_schemas, walkthrough, allowed_player_counts, *, all_state_public=False):
     """Replay [walkthrough] ({"steps": [{"text", "move"}, ...]}) against
     [server_code]. Returns a list of problems, each naming its step; an empty
     list means the walkthrough replays cleanly from the initial state."""
@@ -42,7 +42,10 @@ def replay_walkthrough(server_code, game_schemas, walkthrough, allowed_player_co
     except Exception as exc:
         return [f'walkthrough cannot start: newMatch failed: {exc}']
     state, turn = result.get('state'), result.get('turn')
-    problems = _check_views(logic, state, players, ctx, 'walkthrough step 1')
+    # Verified public games may omit the projection callback entirely. Older
+    # public games with derived views still replay their actual projection.
+    viewers = [] if all_state_public and logic.view_for_source() is None else players
+    problems = _check_views(logic, state, viewers, ctx, 'walkthrough step 1')
     if problems:
         return problems
     move_count = 0
@@ -56,7 +59,8 @@ def replay_walkthrough(server_code, game_schemas, walkthrough, allowed_player_co
         mover = turn[0]
         try:
             result = logic.call('applyMove', state, mover, move,
-                                ctx={**ctx, 'move_count': move_count}, seed=WALKTHROUGH_SEED)
+                                ctx={**ctx, 'move_count': move_count},
+                                seed=move_count + 1 if walkthrough.get('vary_seed') else WALKTHROUGH_SEED)
         except InvalidMoveError as exc:
             return [f'{label}: move rejected by the game rules: {exc}']
         except GameLogicError as exc:
@@ -65,7 +69,7 @@ def replay_walkthrough(server_code, game_schemas, walkthrough, allowed_player_co
             return [f'{label}: the game failed on this step\'s move: {exc}']
         move_count += 1
         state, turn = result.get('state'), result.get('turn')
-        problems = _check_views(logic, state, players, ctx, label)
+        problems = _check_views(logic, state, viewers, {**ctx, 'move_count': move_count}, label)
         if problems:
             return problems
     return []

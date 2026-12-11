@@ -76,6 +76,8 @@ class Walkthrough(BaseModel):
     validation (see game_walkthrough), so every scripted move must be legal in
     sequence. Games without one behave exactly as before."""
     model_config = ConfigDict(extra='forbid', strict=True)
+    vary_seed: bool = Field(default=False, exclude_if=lambda value: not value,
+                           description="Use a distinct deterministic dice or shuffle seed for each move.")
     steps: list[WalkthroughStep] = Field(min_length=1, max_length=50)
 
 
@@ -499,13 +501,13 @@ def prepare(body, *, changed_fields=None):
         raise InvalidRequestError(
             'Game verification failed:\n' + '\n'.join(detail_lines)
         )
-    if body.walkthrough is not None:
+    if body.walkthrough is not None and (creating or changed & (LOGIC_FIELDS | {'walkthrough', 'all_state_public'})):
         # A walkthrough is a promise about real play: replay its script
         # against the game's own rules before the game can be published.
         from game_platform.game_walkthrough import replay_walkthrough
         problems = replay_walkthrough(body.server_code, body.game_schemas(),
                                       body.walkthrough.model_dump(),
-                                      body.allowed_player_counts)
+                                      body.allowed_player_counts, all_state_public=body.all_state_public)
         if problems:
             raise InvalidRequestError(
                 'Walkthrough validation failed:\n' + '\n'.join(problems))
