@@ -214,7 +214,7 @@ jobs:
             ${{ runner.temp }}/interaction/results/*/*.xml
             ${{ runner.temp }}/interaction/results/*/*.log
             ${{ runner.temp }}/interaction/results/*/*.mov
-            ${{ runner.temp }}/interaction/results/*/report-keyboard.png
+            ${{ runner.temp }}/interaction/results/*/report-keyboard-attachments/*
             ${{ runner.temp }}/interaction/results/*/*.png
             ${{ runner.temp }}/interaction/phone.json
             ${{ runner.temp }}/interaction/host-architecture.txt

@@ -67,7 +67,7 @@ for action in "${actions[@]}"; do
     CommitChecker) verify_move "$results/legal-drop.json" ;;
     CommitLandscapeChecker) verify_move "$results/landscape-drop.json" ;;
     TapLandscapeChecker) verify_move "$results/landscape-tap.json" ;;
-    ReportKeyboard) xcrun simctl io "$sim" screenshot "$results/report-keyboard.png" ;;
+    ReportKeyboard) xcrun xcresulttool export attachments --path "$results/$action.xcresult" --output-path "$results/report-keyboard-attachments" ;;
     *) xcrun xcresulttool get test-results metrics --path "$results/$action.xcresult" > "$results/$action.json" ;;
   esac
 done
