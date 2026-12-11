@@ -588,7 +588,7 @@ def delivery_prompt(state_dir, config, count):
         "Investigate every report without approval. Proceed with routine fixes and ask only for a "
         "substantial Portal change or significant change to a game. Use fresh review.py get policy "
         "and preserve existing decisions. List each symptom and its next action. Group only shared causes. "
-        "An unrelated approval never blocks authorized work. Ask the reporter for missing observations. "
+        "An unrelated approval never blocks authorized work. Check the original symptom and client diagnostics for match ID, browser version and device details before asking for missing observations. "
         "Read owner approval replies and email grouped pending decisions using approval_mail.py. "
         "Integrate upstream main, preserve others' changes, push verified fixes directly to main, "
         "and confirm publication before handling each report. Never print or commit private evidence or credentials.\n"
