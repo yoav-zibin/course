@@ -441,7 +441,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   React.useImperativeHandle(headerNavigation,()=>({games:()=>navigate('games'),account:()=>openHeaderDialog('account'),notifications:()=>openHeaderDialog('inbox'),store:()=>navigate('store')}));
   const navigationProps={
     gamesLabel:t('ui.portal.nav_games','Games'),matchesLabel:t('ui.portal.nav_matches','Matches'),
-    onCalls:()=>navigate('calls'),onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),onLeaderboard:()=>navigate('leaderboard'),onChats:()=>{setFriendCode('');setFriend('');setChat('');navigate('chats');},
+    onCalls:()=>navigate('calls'),onGames:()=>navigate('games'),onMatches:()=>navigate('matches'),onLeaderboard:()=>navigate('leaderboard'),onRecord:()=>navigate('record'),onChats:()=>{setFriendCode('');setFriend('');setChat('');navigate('chats');},
   };
   const drawerItems=<PortalDrawerItems baseUrl={p.baseUrl} account={p.account} unread={p.unreadNotifications} ready={p.ready}
         {...navigationProps} selected={gameVisible||screen==='local'?'matches':screen}
@@ -489,6 +489,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   const Calls=screen==='calls'?(require('./ui/Chats') as typeof import('./ui/Chats')).Calls:null;
   const Store=screen==='store'?(require('./ui/Store') as typeof import('./ui/Store')).Store:null;
   const Leaderboard=screen==='leaderboard'?(require('./ui/Leaderboard') as typeof import('./ui/Leaderboard')).Leaderboard:null;
+  const Record=screen==='record'?(require('./ui/Record') as typeof import('./ui/Record')).Record:null;
   const AccountDialog=account!==null?(require('./ui/AccountDialog') as typeof import('./ui/AccountDialog')).AccountDialog:null;
   const CallOverlay=call?(require('./ui/CallOverlay') as typeof import('./ui/CallOverlay')).CallOverlay:null;
   const contentBody=<>
@@ -509,6 +510,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
       : Calls ? <Calls key={chatScope} onCall={enterCall}/>
       : Store ? <Store/>
       : Leaderboard ? <Leaderboard/>
+      : Record ? <Record/>
       : screen==='chats' ? chatView
       : screen==='matches' ? <Matches />
       : <LocalMatches />}

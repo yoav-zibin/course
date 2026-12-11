@@ -358,6 +358,10 @@ class StorePurchaseRequest(_Request):
     idempotency_key: str = ""
 
 
+class PassClaimRequest(_Request):
+    tier_id: str
+
+
 class AvatarChoiceRequest(_Request):
     picture_url: str
 

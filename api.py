@@ -110,6 +110,7 @@ from game_platform.schemas import (
     GameVoteOut,
     StorePurchaseRequest,
     AvatarChoiceRequest,
+    PassClaimRequest,
     GameRatingsOut,
 )
 from game_platform.service import (
@@ -716,6 +717,18 @@ def leaderboard(platform: Platform, caller_id: OptionalCallerId, scope: str = "g
 def daily_panel(platform: Platform, caller_id: CallerId) -> dict:
     """The caller's daily panel: streak, daily challenges and grant state."""
     return platform.daily_panel(caller_id=caller_id)
+
+
+@router.get("/me/record")
+def my_record(platform: Platform, caller_id: CallerId) -> dict:
+    """The caller's competitive record: totals, streak and per-game breakdown."""
+    return platform.my_record(caller_id=caller_id)
+
+
+@router.post("/me/pass/claim")
+def claim_pass_tier(platform: Platform, caller_id: CallerId, body: PassClaimRequest) -> dict:
+    """Claims one finished pass tier; returns the updated record."""
+    return platform.claim_pass_tier(caller_id=caller_id, tier_id=body.tier_id)
 
 
 @router.get("/store/catalog")

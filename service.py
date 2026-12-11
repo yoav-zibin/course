@@ -18,7 +18,7 @@ import threading
 import time
 import uuid
 from collections.abc import Callable, Iterable, Sequence
-from dataclasses import dataclass, replace
+from dataclasses import asdict, dataclass, replace
 from fractions import Fraction
 from typing import Any, Final, Literal
 from urllib.parse import parse_qs, urlsplit
@@ -59,6 +59,7 @@ from game_platform.models import (
     TokenMovement,
     TokenMovementReason,
     PlayerStats,
+    PerGameStats,
     DailyChallengeProgress,
     DailySeedAttempt,
     DailySeedDay,
@@ -7604,6 +7605,22 @@ class GamePlatform:
             user = self._resolve_replaced(user)
             won = seat.player_index in winners
             stats = self._store.get_player_stats(user.id) or PlayerStats(user_id=user.id)
+            prior = next((row for row in stats.per_game if row.game_id == match.game_id), None)
+            per_game = tuple(sorted(
+                (
+                    *(
+                        row for row in stats.per_game
+                        if row.game_id != match.game_id
+                    ),
+                    PerGameStats(
+                        game_id=match.game_id,
+                        wins=(prior.wins if prior else 0) + (1 if won else 0),
+                        losses=(prior.losses if prior else 0) + (0 if won or not winners else 1),
+                        draws=(prior.draws if prior else 0) + (1 if not winners else 0),
+                    ),
+                ),
+                key=lambda row: row.game_id,
+            ))
             stats = replace(
                 stats,
                 wins=stats.wins + (1 if won else 0),
@@ -7611,6 +7628,7 @@ class GamePlatform:
                 draws=stats.draws + (1 if not winners else 0),
                 matches_played=stats.matches_played + 1,
                 played_game_ids=tuple(dict.fromkeys((*stats.played_game_ids, match.game_id))),
+                per_game=per_game,
                 last_played_at=now,
             )
             count, last_day, best = core_rewards.updated_streak(user, today=today)
@@ -7713,6 +7731,120 @@ class GamePlatform:
                 })
             rows.sort(key=lambda r: (-r["wins"], r["losses"], r["user_id"]))
             return {"scope": scope, "entries": rows[:100]}
+
+    def my_record(self, *, caller_id: str) -> dict[str, Any]:
+        """The caller's competitive record: accrued totals, streak and per-game breakdown.
+
+        Built from PlayerStats only, never a match scan. A player with no
+        finished competitive matches gets a zeroed record, not an error.
+        Win rate is wins over matches played, and is null until the first
+        finished match.
+        """
+        with self._lock:
+            user = self._resolve_replaced(self._require_user(caller_id))
+            stats = self._store.get_player_stats(user.id) or PlayerStats(user_id=user.id)
+            played = [
+                {
+                    "game_id": row.game_id,
+                    "wins": row.wins,
+                    "losses": row.losses,
+                    "draws": row.draws,
+                    "matches": row.wins + row.losses + row.draws,
+                }
+                for row in stats.per_game
+            ]
+            played.sort(key=lambda row: (-row["matches"], row["game_id"]))
+            daily = self.daily_status(caller_id=caller_id)
+            return {
+                "user_id": user.id,
+                "display_name": user.display_name,
+                "picture_url": user.picture_url,
+                "wins": stats.wins,
+                "losses": stats.losses,
+                "draws": stats.draws,
+                "matches_played": stats.matches_played,
+                "win_rate": (stats.wins / stats.matches_played) if stats.matches_played else None,
+                "tokens_earned": stats.tokens_earned,
+                "streak": {
+                    "count": user.streak_count,
+                    "best": user.streak_best,
+                    "last_play_day": user.streak_last_play_day,
+                },
+                "last_played_at": stats.last_played_at.isoformat() if stats.last_played_at else None,
+                "played_games": played,
+                # The streak the player actually sees (home badge) with its
+                # freeze/revive safety nets, and the pass track. Both reuse
+                # the same sources as the daily panel and the store, so the
+                # record never shows a second, competing streak or reward
+                # number: the competitive streak above stays for history,
+                # the daily streak below is the one the player keeps alive.
+                "daily": daily,
+                "pass": self._pass_view(user, stats, streak_best=daily["best_streak"]),
+            }
+
+    def _pass_view(self, user: User, stats: PlayerStats, *, streak_best: int) -> dict[str, Any]:
+        """The pass track: every tier with progress, and how many are claimed."""
+        tiers = [asdict(state) for state in core_rewards.pass_tier_states(stats, streak_best=streak_best)]
+        return {
+            "tiers": tiers,
+            "claimed": sum(1 for tier in tiers if tier["claimed"]),
+            "total": len(tiers),
+        }
+
+    def claim_pass_tier(self, *, caller_id: str, tier_id: str) -> dict[str, Any]:
+        """Claim one finished pass tier. Token rewards mint (or defer for a
+        guest, like match wins); cosmetic rewards grant ownership free. A
+        cosmetic the player already owns pays its token price instead, so the
+        claim is never a wasted rung. Replaying a claim returns the current
+        record without paying again.
+        """
+        tier = core_rewards.PASS_TIER_BY_ID.get(tier_id)
+        if tier is None:
+            raise NotFoundError("pass tier not found")
+        with self._lock:
+            user = self._resolve_replaced(self._require_user(caller_id))
+            stats = self._store.get_player_stats(user.id) or PlayerStats(user_id=user.id)
+            if tier.id not in stats.claimed_pass_tiers:
+                daily = self.daily_status(caller_id=caller_id)
+                state = next(
+                    (row for row in core_rewards.pass_tier_states(stats, streak_best=daily["best_streak"])
+                     if row.id == tier.id),
+                    None,
+                )
+                if state is None or not state.done:
+                    raise ConflictError("this pass goal is not finished yet")
+                minted = 0
+                if tier.reward_item_id:
+                    item = core_rewards.STORE_ITEM_BY_ID[tier.reward_item_id]
+                    if item.id in user.owned_store_item_ids or item.id in user.owned_cosmetic_ids:
+                        minted = self._reward_or_defer(
+                            user, item.price, reason="pass_reward",
+                            source=f"pass:{tier.id}:duplicate", match_id=None, staked=False)
+                        user = self._store.get_user(user.id) or user
+                    else:
+                        owned_cosmetics = user.owned_cosmetic_ids
+                        if item.kind == "frame" and find_cosmetic(item.id) is not None and item.id not in owned_cosmetics:
+                            owned_cosmetics = (*owned_cosmetics, item.id)
+                        user = replace(
+                            user,
+                            owned_store_item_ids=(*user.owned_store_item_ids, item.id),
+                            owned_cosmetic_ids=owned_cosmetics,
+                            updated_at=self._clock(),
+                        )
+                        self._store.put_user(user)
+                else:
+                    minted = self._reward_or_defer(
+                        user, tier.reward_tokens, reason="pass_reward",
+                        source=f"pass:{tier.id}", match_id=None, staked=False)
+                    user = self._store.get_user(user.id) or user
+                stats = replace(
+                    stats,
+                    claimed_pass_tiers=(*stats.claimed_pass_tiers, tier.id),
+                    tokens_earned=stats.tokens_earned + minted,
+                )
+                self._store.put_player_stats(stats)
+        # A replayed claim changes nothing; the record below is current either way.
+        return self.my_record(caller_id=caller_id)
 
     def daily_panel(self, *, caller_id: str) -> dict[str, Any]:
         """The caller's daily panel: streak, challenges and grant state."""

@@ -27,7 +27,7 @@ TokenMovementReason = Literal[
     "match_payout", "account_merged", "account_deleted", "cosmetic_purchase",
     "mission_reward", "streak_freeze", "streak_revive",
     "match_win", "challenge_reward", "streak_bonus", "store_purchase",
-    "daily_seed_prize",
+    "daily_seed_prize", "pass_reward",
 ]
 
 
@@ -164,6 +164,19 @@ class DailySeedStreak:
     last_day: str | None = None
 
 
+class PerGameStats:
+    """One player's competitive record in a single game.
+
+    Accrued with the totals in PlayerStats, so per-game breakdowns never
+    scan the match history (listings cap at 100).
+    """
+
+    game_id: str
+    wins: int = 0
+    losses: int = 0
+    draws: int = 0
+
+
 @dataclass(frozen=True, kw_only=True)
 class PlayerStats:
     """One player's incremental competitive record.
@@ -180,7 +193,12 @@ class PlayerStats:
     matches_played: int = 0
     tokens_earned: int = 0
     played_game_ids: tuple[str, ...] = ()
+    per_game: tuple[PerGameStats, ...] = ()
     last_played_at: dt.datetime | None = None
+    # Pass tiers already claimed, by tier id. A claim that is replayed finds
+    # its tier here and pays nothing again; old records without the field
+    # validate with the empty default.
+    claimed_pass_tiers: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, kw_only=True)

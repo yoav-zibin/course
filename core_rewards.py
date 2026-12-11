@@ -143,6 +143,100 @@ STORE_CATALOG: tuple[StoreItem, ...] = (
 STORE_ITEM_BY_ID = {item.id: item for item in STORE_CATALOG}
 
 
+@dataclass(frozen=True, kw_only=True)
+class PassTier:
+    """One rung of the pass: a lifetime goal and what claiming it pays.
+
+    Goals are lifetime, never seasonal, because every progress source here is
+    already accrued: PlayerStats totals and the daily streak's best. A season
+    with a reset would need weekly win accrual, which does not exist yet.
+    Rewards are tokens at the low rungs and store cosmetics higher up; a skin
+    rung would need a skin system first (none exists in this checkout).
+    """
+
+    id: str
+    name: str
+    goal: str  # "matches" | "wins" | "games" | "streak"
+    target: int
+    reward_tokens: int = 0
+    reward_item_id: str = ""  # a STORE_CATALOG id, granted free on claim
+
+
+def _first_avatar_item_id() -> str:
+    for item in STORE_CATALOG:
+        if item.kind == "avatar":
+            return item.id
+    return ""
+
+
+PASS_TIERS: tuple[PassTier, ...] = (
+    PassTier(id="first-match", name="Play your first match", goal="matches", target=1, reward_tokens=5),
+    PassTier(id="first-win", name="Win your first game", goal="wins", target=1, reward_tokens=5),
+    PassTier(id="three-games", name="Play 3 different games", goal="games", target=3, reward_tokens=10),
+    PassTier(id="five-wins", name="Win 5 games", goal="wins", target=5, reward_tokens=15),
+    PassTier(id="three-day-streak", name="Reach a 3-day streak", goal="streak", target=3, reward_tokens=20),
+    PassTier(id="ten-wins", name="Win 10 games", goal="wins", target=10, reward_item_id="frame-bronze"),
+    PassTier(id="five-games", name="Play 5 different games", goal="games", target=5, reward_tokens=25),
+    PassTier(id="seven-day-streak", name="Reach a 7-day streak", goal="streak", target=7, reward_item_id="frame-silver"),
+    PassTier(id="twenty-five-wins", name="Win 25 games", goal="wins", target=25, reward_item_id="frame-gold"),
+    PassTier(id="ten-games", name="Play 10 different games", goal="games", target=10, reward_item_id=_first_avatar_item_id()),
+    PassTier(id="fifty-wins", name="Win 50 games", goal="wins", target=50, reward_item_id="frame-platinum"),
+)
+PASS_TIER_BY_ID = {tier.id: tier for tier in PASS_TIERS}
+
+
+def pass_reward_name(tier: PassTier) -> str:
+    """What the player sees for a tier's reward, e.g. "+20 tokens" or "Gold frame"."""
+    if tier.reward_item_id:
+        item = STORE_ITEM_BY_ID.get(tier.reward_item_id)
+        if item is not None:
+            return item.name
+    return f"+{tier.reward_tokens} tokens"
+
+
+@dataclass(frozen=True, kw_only=True)
+class PassTierState:
+    id: str
+    name: str
+    target: int
+    progress: int
+    done: bool
+    claimed: bool
+    reward_tokens: int
+    reward_item_id: str
+    reward_name: str
+
+
+def pass_tier_states(stats, *, streak_best: int) -> tuple[PassTierState, ...]:
+    """Every pass tier with the caller's progress, from accrued stats only.
+
+    [streak_best] is the daily streak's best (the streak the player sees on
+    the home badge), not the competitive streak: a player who plays daily
+    should see the streak rungs move even when they lose.
+    """
+    claimed = set(stats.claimed_pass_tiers)
+    values = {
+        "matches": stats.matches_played,
+        "wins": stats.wins,
+        "games": len(stats.played_game_ids),
+        "streak": streak_best,
+    }
+    return tuple(
+        PassTierState(
+            id=tier.id,
+            name=tier.name,
+            target=tier.target,
+            progress=min(values[tier.goal], tier.target),
+            done=values[tier.goal] >= tier.target,
+            claimed=tier.id in claimed,
+            reward_tokens=tier.reward_tokens,
+            reward_item_id=tier.reward_item_id,
+            reward_name=pass_reward_name(tier),
+        )
+        for tier in PASS_TIERS
+    )
+
+
 def updated_streak(user: User, *, today: str) -> tuple[int, str | None, int]:
     """The streak fields after playing on New York day [today].
 

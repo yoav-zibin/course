@@ -232,6 +232,75 @@ def test_daily_panel_endpoint_shape():
     assert panel["streak"]["count"] == 0
 
 
+def test_finish_accrues_per_game_breakdown():
+    store = InMemoryStore()
+    platform = GamePlatform(store=store)
+    alice = _verified(platform, "alice")
+    bob = _verified(platform, "bob")
+    _finish(platform, match_id="pg1", game_id="tic-tac-toe", winner=alice, loser=bob)
+    _finish(platform, match_id="pg2", game_id="tic-tac-toe", winner=alice, loser=bob)
+    _finish(platform, match_id="pg3", game_id="gomoku", winner=bob, loser=alice)
+    alice_stats = store.get_player_stats(alice.id)
+    assert (alice_stats.wins, alice_stats.losses, alice_stats.matches_played) == (2, 1, 3)
+    assert [(row.game_id, row.wins, row.losses, row.draws) for row in alice_stats.per_game] == [
+        ("gomoku", 0, 1, 0),
+        ("tic-tac-toe", 2, 0, 0),
+    ]
+    bob_stats = store.get_player_stats(bob.id)
+    assert [(row.game_id, row.wins, row.losses, row.draws) for row in bob_stats.per_game] == [
+        ("gomoku", 1, 0, 0),
+        ("tic-tac-toe", 0, 2, 0),
+    ]
+
+
+def test_my_record_endpoint_shape():
+    api = Api()
+    alice = api.new_user("alice")
+    bob = api.new_user("bob")
+    platform = api.platform
+    store = platform._store
+    alice_user = store.get_user(alice)
+    bob_user = store.get_user(bob)
+    _finish(platform, match_id="rec1", game_id="tic-tac-toe", winner=alice_user, loser=bob_user)
+    _finish(platform, match_id="rec2", game_id="tic-tac-toe", winner=alice_user, loser=bob_user)
+    _finish(platform, match_id="rec3", game_id="gomoku", winner=bob_user, loser=alice_user)
+    record = api.ok("GET", "/me/record", as_user=alice)
+    assert record["user_id"] == alice
+    assert record["display_name"] == "alice"
+    assert (record["wins"], record["losses"], record["draws"], record["matches_played"]) == (2, 1, 0, 3)
+    assert record["win_rate"] == 2 / 3
+    assert record["streak"]["count"] == 1
+    assert record["last_played_at"] is not None
+    assert record["played_games"] == [
+        {"game_id": "tic-tac-toe", "wins": 2, "losses": 0, "draws": 0, "matches": 2},
+        {"game_id": "gomoku", "wins": 0, "losses": 1, "draws": 0, "matches": 1},
+    ]
+
+
+def test_my_record_for_new_player_is_zeroed():
+    api = Api()
+    alice = api.new_user("alice")
+    record = api.ok("GET", "/me/record", as_user=alice)
+    assert (record["wins"], record["losses"], record["draws"], record["matches_played"]) == (0, 0, 0, 0)
+    assert record["win_rate"] is None
+    assert record["played_games"] == []
+    assert record["streak"] == {"count": 0, "best": 0, "last_play_day": None}
+    assert record["last_played_at"] is None
+
+
+def test_player_stats_adapter_reads_records_without_per_game():
+    import json
+
+    from game_platform.query_store import ADAPTERS
+
+    old_shape = {"user_id": "u1", "wins": 2, "losses": 1, "draws": 0,
+                 "matches_played": 3, "tokens_earned": 5,
+                 "played_game_ids": ["tic-tac-toe"], "last_played_at": None}
+    stats = ADAPTERS["player_stats"].validate_json(json.dumps(old_shape))
+    assert stats.per_game == ()
+    assert (stats.wins, stats.losses, stats.matches_played) == (2, 1, 3)
+
+
 def test_store_catalog_and_idempotent_purchase():
     api = Api()
     alice = api.new_user("alice", tokens=100)
@@ -314,6 +383,147 @@ def test_snapshot_round_trip_keeps_stats_and_progress():
     rows = restored.list_daily_challenge_progress(user_id=alice.id, day=core_rewards.day_ny(dt.datetime(2026, 12, 9, 15, 0, tzinfo=UTC)))
     assert any(row.challenge_id == "win-1" and row.completed for row in rows)
     assert restored.get_user(alice.id).streak_count == 1
+
+
+def test_my_record_includes_daily_and_pass():
+    api = Api()
+    alice = api.new_user("alice")
+    record = api.ok("GET", "/me/record", as_user=alice)
+    assert record["daily"]["streak"] == 0
+    assert record["daily"]["freezes"] == 0
+    assert record["daily"]["freeze_price"] == 10
+    assert record["daily"]["revive_price"] == 30
+    assert {mission["id"] for mission in record["daily"]["missions"]} == {
+        "moves", "computer_win", "people_moves", "friend_move", "people_win"}
+    assert record["pass"]["total"] == 11
+    assert record["pass"]["claimed"] == 0
+    first = record["pass"]["tiers"][0]
+    assert first["id"] == "first-match"
+    assert first["progress"] == 0 and first["done"] is False and first["claimed"] is False
+    assert first["reward_name"] == "+5 tokens"
+    assert record["pass"]["tiers"][-1]["id"] == "fifty-wins"
+    assert record["pass"]["tiers"][-1]["reward_name"] == "Platinum frame"
+
+
+def test_pass_progress_from_accrued_stats():
+    from game_platform.models import PlayerStats
+
+    stats = PlayerStats(user_id="u1", wins=5, losses=2, matches_played=7,
+                        played_game_ids=("tic-tac-toe", "gomoku", "reversi"))
+    states = {row.id: row for row in core_rewards.pass_tier_states(stats, streak_best=3)}
+    assert states["first-match"].progress == 1 and states["first-match"].done is True
+    assert states["five-wins"].progress == 5 and states["five-wins"].done is True
+    assert states["ten-wins"].progress == 5 and states["ten-wins"].done is False
+    assert states["three-games"].done is True
+    assert states["five-games"].progress == 3 and states["five-games"].done is False
+    assert states["three-day-streak"].done is True
+    assert states["seven-day-streak"].done is False
+    # A claimed tier still shows its progress; only the flag changes.
+    claimed = replace(stats, claimed_pass_tiers=("first-match",))
+    again = {row.id: row for row in core_rewards.pass_tier_states(claimed, streak_best=3)}
+    assert again["first-match"].claimed is True and again["first-match"].done is True
+
+
+def _link(platform: GamePlatform, user_id: str):
+    """Link an email to an Api-created guest, so rewards mint instead of deferring."""
+    user = platform._store.get_user(user_id)
+    linked = LinkedAccount(kind="email", identifier=f"{user.display_name}@example.com", linked_at=user.created_at)
+    platform._store.put_user(replace(user, linked_accounts=(linked,)))
+    return platform._store.get_user(user_id)
+
+
+def test_pass_claim_pays_tokens_once():
+    api = Api()
+    alice = api.new_user("alice")
+    bob = api.new_user("bob")
+    platform = api.platform
+    _link(platform, alice)
+    _finish(platform, match_id="pc1", game_id="tic-tac-toe",
+            winner=platform._store.get_user(alice), loser=platform._store.get_user(bob))
+    # Win 5 plus the win-1 challenge 5 are already minted.
+    assert platform._store.get_user(alice).token_balance == 10
+    record = api.ok("POST", "/me/pass/claim", as_user=alice, json={"tier_id": "first-match"})
+    assert platform._store.get_user(alice).token_balance == 15
+    assert record["tokens_earned"] == 15
+    assert record["pass"]["claimed"] == 1
+    tier = next(t for t in record["pass"]["tiers"] if t["id"] == "first-match")
+    assert tier["claimed"] is True
+    replay = api.ok("POST", "/me/pass/claim", as_user=alice, json={"tier_id": "first-match"})
+    assert platform._store.get_user(alice).token_balance == 15
+    assert replay["pass"]["claimed"] == 1
+    store = platform._store
+    rewards = [m for m in store.list_token_movements(limit=100) if m.reason == "pass_reward"]
+    assert len(rewards) == 1 and rewards[0].amount == 5
+
+
+def test_pass_claim_before_done_is_conflict():
+    api = Api()
+    alice = api.new_user("alice")
+    response = api.request("POST", "/me/pass/claim", as_user=alice, json={"tier_id": "five-wins"})
+    assert error(response)[0] == 409
+    response = api.request("POST", "/me/pass/claim", as_user=alice, json={"tier_id": "no-such-tier"})
+    assert error(response)[0] == 404
+
+
+def test_pass_claim_frame_grants_ownership():
+    api = Api()
+    alice = api.new_user("alice")
+    bob = api.new_user("bob")
+    platform = api.platform
+    _link(platform, alice)
+    for index in range(10):
+        _finish(platform, match_id=f"pf{index}", game_id="tic-tac-toe",
+                winner=platform._store.get_user(alice), loser=platform._store.get_user(bob))
+    before = platform._store.get_user(alice).token_balance
+    assert before == 55  # 10 wins of 5, plus the win-1 challenge 5.
+    record = api.ok("POST", "/me/pass/claim", as_user=alice, json={"tier_id": "ten-wins"})
+    user = platform._store.get_user(alice)
+    assert user.token_balance == before  # the frame is free, not bought.
+    assert "frame-bronze" in user.owned_store_item_ids
+    assert "frame-bronze" in user.owned_cosmetic_ids
+    tier = next(t for t in record["pass"]["tiers"] if t["id"] == "ten-wins")
+    assert tier["claimed"] is True and tier["reward_name"] == "Bronze frame"
+
+
+def test_pass_claim_duplicate_item_pays_its_price():
+    api = Api()
+    alice = api.new_user("alice", tokens=100)
+    bob = api.new_user("bob")
+    platform = api.platform
+    _link(platform, alice)
+    api.ok("POST", "/store/purchase", as_user=alice,
+           json={"item_id": "frame-bronze", "idempotency_key": "buy-bronze"})
+    for index in range(10):
+        _finish(platform, match_id=f"pd{index}", game_id="tic-tac-toe",
+                winner=platform._store.get_user(alice), loser=platform._store.get_user(bob))
+    balance = platform._store.get_user(alice).token_balance
+    assert balance == 100 - 20 + 50 + 5
+    api.ok("POST", "/me/pass/claim", as_user=alice, json={"tier_id": "ten-wins"})
+    # Already owned: the claim pays the frame's 20-token price instead.
+    assert platform._store.get_user(alice).token_balance == balance + 20
+    user = platform._store.get_user(alice)
+    assert user.owned_store_item_ids.count("frame-bronze") == 1
+
+
+def test_pass_streak_tier_reads_the_daily_streak():
+    api = Api()
+    alice = api.new_user("alice")
+    platform = api.platform
+    _link(platform, alice)
+    today = dt.datetime.now(dt.timezone.utc).date()
+    user = platform._store.get_user(alice)
+    # Three daily-streak days, best 3: the streak rung is done even though
+    # the player has never finished a competitive match.
+    platform._store.put_user(replace(user, daily={
+        "streak": 3, "best": 3, "last_day": today.isoformat(),
+        "freezes": 0, "lost": 0, "day": today.isoformat(),
+        "progress": {}, "done": [], "paid": [], "played": [],
+    }))
+    record = api.ok("GET", "/me/record", as_user=alice)
+    tier = next(t for t in record["pass"]["tiers"] if t["id"] == "three-day-streak")
+    assert tier["done"] is True and tier["progress"] == 3
+    record = api.ok("POST", "/me/pass/claim", as_user=alice, json={"tier_id": "three-day-streak"})
+    assert platform._store.get_user(alice).token_balance == 20
 
 
 def test_winner_derivation_matches_result_out_logic():

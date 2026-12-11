@@ -3,6 +3,8 @@
 // shapes mirror the backend responses exactly. This module is pure data and
 // helpers, so tests can pin the contract without rendering any UI.
 
+import type {DailyStatus} from './daily';
+
 export interface LeaderboardEntry {
   user_id: string;
   display_name: string;
@@ -47,6 +49,56 @@ export interface AvatarCatalogEntry {
 export interface AvatarPanelData {
   picture_url: string;
   catalog: AvatarCatalogEntry[];
+}
+
+// GET /me/record: the caller's accrued competitive record. The shape mirrors
+// the backend response exactly; per-game rows arrive sorted by matches played.
+export interface RecordGameEntry {
+  game_id: string;
+  wins: number;
+  losses: number;
+  draws: number;
+  matches: number;
+}
+
+export interface RecordData {
+  user_id: string;
+  display_name: string;
+  picture_url: string;
+  wins: number;
+  losses: number;
+  draws: number;
+  matches_played: number;
+  win_rate: number | null;
+  tokens_earned: number;
+  streak: {count: number; best: number; last_play_day: string | null};
+  last_played_at: string | null;
+  played_games: RecordGameEntry[];
+  // The streak the player keeps alive (home badge), with its freeze/revive
+  // safety nets — the same answer as GET /users/me/daily.
+  daily: DailyStatus;
+  // The pass track: lifetime goals with progress and claimable rewards.
+  pass: PassData;
+}
+
+/** One pass rung, with the caller's progress. [reward_name] is "+5 tokens" or
+ * the cosmetic's name, e.g. "Bronze frame". */
+export interface PassTierState {
+  id: string;
+  name: string;
+  target: number;
+  progress: number;
+  done: boolean;
+  claimed: boolean;
+  reward_tokens: number;
+  reward_item_id: string;
+  reward_name: string;
+}
+
+export interface PassData {
+  tiers: PassTierState[];
+  claimed: number;
+  total: number;
 }
 
 export interface StoreCatalogItem {
