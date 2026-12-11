@@ -50,7 +50,7 @@ export class CatalogCovers extends CoverQueue {
 
 export const CoversContext = createContext<CatalogCovers | null>(null);
 
-export function GameCover({uri,label}:{uri?:string;label:string}) {
+export function GameCover({uri,label,height}:{uri?:string;label:string;height?:number}) {
   const covers = useContext(CoversContext)!;
   const image = useSyncExternalStore(listener => covers.subscribe(uri,listener), () => covers.image(uri));
   const art = useMemo(() => {
@@ -58,13 +58,16 @@ export function GameCover({uri,label}:{uri?:string;label:string}) {
     try { return parse(image); }
     catch { if (uri) recordDiagnosticLog('warn','game_cover_load_failed',diagnosticPath(uri)); return null; }
   },[image,uri]);
-  return <View style={styles.cover}>
+  // The default box is the catalog card's 132-tall cover. A caller may pass a
+  // shorter height for a compact thumbnail (same art, same queue); the width
+  // still comes from the parent.
+  return <View style={height===undefined?styles.cover:[styles.cover,{height}]}>
     {Platform.OS === 'web' && image
       ? <Image source={{uri:image}} style={StyleSheet.absoluteFill} resizeMode="contain" accessibilityLabel={label}/>
       : art?.tag === 'svg'
         ? <SvgAst ast={art} override={{width:'100%',height:'100%',preserveAspectRatio:'xMidYMid meet',
             accessible:true,accessibilityRole:'image',accessibilityLabel:label}}/>
-        : <Copy style={styles.placeholder}>◇</Copy>}
+        : <Copy style={height===undefined?styles.placeholder:[styles.placeholder,{fontSize:Math.max(16,Math.round(44*height/132))}]}>◇</Copy>}
   </View>;
 }
 

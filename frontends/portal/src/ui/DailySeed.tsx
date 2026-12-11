@@ -1,6 +1,7 @@
-import React, {useEffect, useState} from 'react';
+import React, {useContext, useEffect, useState} from 'react';
 import {View} from 'react-native';
 import {Button, Card, Choices, Copy, Dialog, Row, Title, colors} from './components';
+import {CoversContext, GameCover} from './GameCover';
 import {useApp} from './context';
 import {copyText} from '../platform/i18n';
 import type {Game, LocalMatch, Match} from '../core/types';
@@ -15,6 +16,8 @@ import type {Game, LocalMatch, Match} from '../core/types';
 // The card is deliberately compact, like DailyPanel: the catalog's game
 // rows lazy-load within a small margin of the first screen, so a tall
 // card on top would push the first row out of that margin on phones.
+// The game's cover therefore appears as a small side thumbnail (the
+// catalog cover art at 104x59), never as a full-width cover.
 
 export interface DailySeedResult {
   kind: string; margin: number | null; moves: number;
@@ -54,6 +57,7 @@ function findGame(p: any, gameId: string): Game | undefined {
 
 export function DailySeedCard() {
   const {p, run, openAccount} = useApp();
+  const covers = useContext(CoversContext);
   const [today, setToday] = useState<DailySeedToday | null>(null);
   const [error, setError] = useState('');
   const [boardOpen, setBoardOpen] = useState(false);
@@ -74,6 +78,19 @@ export function DailySeedCard() {
     })();
     return () => { current = false; };
   }, [accountId, p.baseUrl, p.network]);
+
+  // The game's cover art comes from the catalog data the portal already
+  // holds (the today payload carries the game id, not image fields). Like
+  // the catalog rows, the load is registered with the shared cover queue;
+  // the card is at the top of the catalog, so its cover counts as visible.
+  const todayGame = today ? findGame(p, today.game_id) : undefined;
+  const coverUri = todayGame?.cover_url ? new URL(todayGame.cover_url, p.baseUrl).href : undefined;
+  useEffect(() => {
+    if (!covers || !coverUri) return undefined;
+    const uri = coverUri;
+    return covers.row('daily-seed', () => [{key: uri, visible: true,
+      load: (signal: AbortSignal) => covers.load(uri, signal)}]);
+  }, [covers, coverUri]);
 
   if (!p.account) {
     // A slim strip, not a full card: for signed-out visitors the catalog's
@@ -101,7 +118,7 @@ export function DailySeedCard() {
       <Copy muted>{copyText('Loading today’s challenge…')}</Copy>
     </Card>;
   }
-  const game = findGame(p, today.game_id);
+  const game = todayGame;
   const statusLine = today.status === 'ranked' && today.result
     ? copyText('You finished: {v0} · Rank #{v1} · Streak {v2}', {v0: resultLabel(today.result.kind), v1: today.result.rank ?? '—', v2: today.streak.current})
     : today.status === 'started'
@@ -112,11 +129,18 @@ export function DailySeedCard() {
       <Copy small style={{fontWeight: '800', color: colors.accent}}>{copyText('DAILY SEED')}</Copy>
       <Copy small muted>{today.date} · {copyText('Seed {v0}', {v0: today.seed})}</Copy>
     </Row>
-    <Row style={{justifyContent: 'space-between'}}>
-      <Title small>{today.game_name}</Title>
-      <Copy small muted>{copyText('{v0} tokens · 30/20/10', {v0: today.prize_pool_tokens})}</Copy>
+    <Row style={{flexWrap: 'nowrap', gap: 12}}>
+      <View style={{width: 104}}>
+        {game
+          ? <GameCover uri={coverUri} label={today.game_name} height={59}/>
+          : <View style={{height: 59, borderRadius: 8, backgroundColor: colors.raised}}/>}
+      </View>
+      <View style={{flex: 1, gap: 2}}>
+        <Title small>{today.game_name}</Title>
+        <Copy small>{statusLine}</Copy>
+        <Copy small muted>{copyText('{v0} tokens · 30/20/10', {v0: today.prize_pool_tokens})}</Copy>
+      </View>
     </Row>
-    <Copy small>{statusLine}</Copy>
     <Row>
       <Button compact testID="daily-seed-play" disabled={!game} onPress={() => game && run(() => p.actions.startDailySeedChallenge(game))}>
         {today.status === 'ranked' ? copyText('Play again (practice)') : copyText('Play today’s challenge')}
