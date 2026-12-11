@@ -277,7 +277,11 @@ def test_update_user_rejects_non_catalog_picture():
 
 def test_snapshot_round_trip_keeps_stats_and_progress():
     store = InMemoryStore()
-    platform = GamePlatform(store=store)
+    # Pin the platform clock to the match day used by _finish: challenge
+    # progress is recorded under the clock day, and this test queries the
+    # 2026-12-09 rows explicitly. With the real clock the test fails on any
+    # later date (verified failing on the unmerged core branch on 2026-12-10).
+    platform = GamePlatform(store=store, clock=lambda: dt.datetime(2026, 12, 9, 15, 0, tzinfo=UTC))
     alice = _verified(platform, "mona")
     bob = _verified(platform, "noah")
     _finish(platform, match_id="snap1", game_id="g1", winner=alice, loser=bob)
