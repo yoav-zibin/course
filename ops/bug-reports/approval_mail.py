@@ -1,7 +1,6 @@
 """Private owner approval digests. Verify forwarded owner replies in the report mailbox."""
 import argparse
 import fcntl
-import html
 import json
 import os
 import re
@@ -13,6 +12,7 @@ from email.parser import BytesParser
 from email.utils import getaddresses
 from pathlib import Path
 
+import report_digest
 import report_inbox
 import reporter_mail
 import review
@@ -67,32 +67,26 @@ def digest(directory, state, config, api):
         if (report["status"] != "handled" and not review.decision_covers_question(config, report, q)
                 and review.reporter_identity(report) == (True, q["reporter_user_id"])):
             rows.append((q, report))
-            if len(rows) == 15:
-                break
     if not rows:
         return {"new_rows": 0}
     token = secrets.token_hex(12)
     subject = PREFIX + token
     instructions = "Reply with your decisions by row, for example “approve 1, decline 2”. Omitted rows stay pending."
     lines = []
-    table = []
+    blocks = []
     attachments = []
     for number, (q, report) in enumerate(rows, 1):
         user = report.get("user") or {}
         methods = user.get("linked_account_kinds") if user.get("is_guest") is False else []
-        fields = [str(number), q["summary"], q["reporter_name"], ", ".join(methods or []) or "None recorded", q["report_id"]]
-        if report.get("screenshot"):
-            _, images = reporter_mail.submission_content({**report, "user": user}, "", "")
-            for image in images:
-                image["filename"] = f"row-{number}-" + image["filename"]
-                attachments.append(image)
-        lines.append(" | ".join(fields))
-        table.append("<tr>" + "".join("<td>" + html.escape(value) + "</td>" for value in fields) + "</tr>")
-    headings = ["Row", "Decision requested", "Reporter", "Linked sign-in methods", "Report ID"]
+        address = report.get("contact_email") or user.get("email")
+        reply = f"{q['summary']}\nSubmitted by: {q['reporter_name']}\nLinked sign-in methods: {', '.join(methods or []) or 'None recorded'}"
+        text, block, files = report_digest.section(report, address, "Awaiting your approval", reply, f"Decision {number}")
+        lines.append(text)
+        blocks.append(block)
+        attachments.extend(files)
     payload = {"from": f"BuildPlay <{reporter_mail.SENDER}>", "to": [OWNER], "reply_to": reporter_mail.SENDER,
-               "subject": subject, "text": instructions + "\n\n" + " | ".join(headings) + "\n" + "\n".join(lines),
-               "html": "<p>" + instructions + "</p><table><tr>" + "".join("<th>" + h + "</th>" for h in headings)
-                       + "</tr>" + "".join(table) + "</table>", "attachments": attachments}
+               "subject": subject, "text": "\n\n".join(lines + [instructions]),
+               "html": "".join(blocks) + "<p>" + instructions + "</p>", "attachments": attachments}
     record = {"scope": review.authorization_scope(config), "created": time.time(), "rows": [q for q, _ in rows],
               "payload": payload, "replies": {}}
     path = directory / ("digest-" + token + ".json")

@@ -241,7 +241,7 @@ def test_owner_digest_replies_exclude_quotes_and_other_senders(monkeypatch):
     assert mail.owner_reply(message, subject) is None
 
 
-def test_approval_digest_defers_overflow_and_repeated_runs(tmp_path, monkeypatch):
+def test_approval_digest_groups_all_pending_rows_and_skips_repeated_runs(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
     mail = import_module("approval_mail")
     config = {"repository": "course", "branch": "main", "api_base": "https://example.test",
@@ -255,10 +255,10 @@ def test_approval_digest_defers_overflow_and_repeated_runs(tmp_path, monkeypatch
     monkeypatch.setattr(mail.time, "time", clock)
     send = Mock(return_value="provider-id")
     monkeypatch.setattr(mail.reporter_mail, "rate_limited_delivery", send)
-    for now, count in [(10000, 15), (13599, 0), (13600, 3), (17200, 0)]:
+    for now, count in [(10000, 18), (13599, 0), (13600, 0), (17200, 0)]:
         clock.return_value = now
         assert mail.digest(tmp_path, tmp_path, config, api) == {"new_rows": count}
-    assert send.call_count == 2
+    assert send.call_count == 1
     for delivery in send.call_args_list:
         assert delivery.args[1]["to"] == ["yoav.zibin@gmail.com"]
         assert delivery.args[1]["reply_to"] == "admin@buildplay.fun"
@@ -296,3 +296,34 @@ def test_forwarded_approval_requires_an_intact_gmail_signature(monkeypatch):
     assert mail.signed_owner_reply(raw, subject) is None
     assert mail.signed_owner_reply(signed.replace(b"Approve 1.", b"Approve 2."), subject) is None
     assert mail.signed_owner_reply(b"Subject: Re: something else\r\n" + signed, subject) is None
+
+
+def test_hourly_digest_groups_by_reporter_and_retries_once(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    digest = import_module("report_digest")
+    api = Mock()
+    rows = {}
+    manifest = {}
+    for identifier, uid in [("one", "alice"), ("two", "alice"), ("three", "bob")]:
+        rows[identifier] = {"id": identifier, "reporter_user_id": uid, "user": {"id": uid, "is_guest": False,
+                            "linked_account_kinds": ["email"]}, "contact_email": uid + "@example.test",
+                            "automatic": False, "workflow_stage": "awaiting_approval", "updated_at": "now",
+                            "text": "<original " + identifier + ">", "screenshot": "data:image/png;base64,aW1hZ2U=",
+                            "diagnostics": {"context": {"platform": "web", "userAgent": "Firefox/100.0"}}}
+        manifest[identifier] = {"updated_at": "now", "reason": "Decision needed", "reply": "Investigated."}
+    api.get.side_effect = rows.__getitem__
+    send = Mock(return_value="sent")
+    monkeypatch.setattr(digest.review, "configuration", lambda _: {})
+    monkeypatch.setattr(digest.review, "BugAPI", lambda _: api)
+    monkeypatch.setattr(digest.reporter_mail, "rate_limited_delivery", send)
+    for _ in range(2):
+        digest.run(tmp_path, "2026-12-11T17", manifest)
+    assert send.call_count == 2
+    alice = send.call_args_list[0].args[1]
+    assert alice["to"] == ["alice@example.test"]
+    assert "<original three>" not in alice["text"]
+    assert alice["html"].count("<strong>Awaiting approval") == 2
+    assert alice["html"].index("&lt;original one&gt;") < alice["html"].index("<strong>")
+    assert "Browser: Firefox 100.0" in alice["text"]
+    assert [a["filename"] for a in alice["attachments"] if a["filename"].endswith(".png")] == [
+        "one-original.png", "two-original.png"]

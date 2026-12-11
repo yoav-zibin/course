@@ -589,7 +589,7 @@ def delivery_prompt(state_dir, config, count):
         "substantial Portal change or significant change to a game. Use fresh review.py get policy "
         "and preserve existing decisions. List each symptom and its next action. Group only shared causes. "
         "An unrelated approval never blocks authorized work. Check the original symptom and client diagnostics for match ID, browser version and device details before asking for missing observations. "
-        "Read owner approval replies and email grouped pending decisions using approval_mail.py. "
+        "After the final arrival check, send one report_digest.py email per reporting user with updates, original submissions first and bold outcomes. Read owner approval replies and email grouped pending decisions using approval_mail.py. "
         "Integrate upstream main, preserve others' changes, push verified fixes directly to main, "
         "and confirm publication before handling each report. Never print or commit private evidence or credentials.\n"
         "Scheduler state directory: " + str(state_dir.resolve()) + ".\n"
@@ -802,6 +802,7 @@ def watch(state_dir, *, dry_run=False, now=None):
         identifiers.update(api.mail_queue("release"))
         identifiers.update(authorizations(state_dir, config)["declined"])
         identifiers.update(p.stem for p in (state_dir / "decline-conversations").glob("*.json"))
+        identifiers.update(p.stem for p in (state_dir / "digest-threads").glob("*.json"))
         # Include unresolved conversations even when an evidence checkpoint
         # suppressed their unchanged report. Email replies arrive independently.
         for status in ("open", "handling", "escalated"):

@@ -125,7 +125,8 @@ def decline_replies(mail, state):
                     if not match:
                         continue
                     identifier = match[1].lower()
-                    if not (state / "decline-conversations" / (identifier + ".json")).exists():
+                    if not any((state / directory / (identifier + ".json")).exists()
+                               for directory in ("decline-conversations", "digest-threads")):
                         continue
                     row = api.get(identifier)
                     address = review.correspondence_address(state, config, row)
@@ -195,8 +196,11 @@ def main():
             if not address:
                 raise ValueError("This report has no email conversation")
             messages = []
+            thread = state / "digest-threads" / (identifier + ".json")
+            anchors = json.loads(thread.read_text()) if thread.exists() else []
             for folder in report_folders(mail):
-                messages.extend(read_thread(mail, "BuildPlay report " + identifier, address.lower(), folder))
+                for anchor in dict.fromkeys([identifier, *anchors]):
+                    messages.extend(read_thread(mail, "BuildPlay report " + review.report_id(anchor), address.lower(), folder))
             with tempfile.NamedTemporaryFile(mode="w", dir=state, prefix="mail-thread-", delete=False) as out:
                 json.dump(messages, out)
             print(f"{len(messages)} matching messages in {out.name}")

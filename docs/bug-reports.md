@@ -342,7 +342,7 @@ runs `approval_mail.py replies` before reviewing reports and `digest` after the
 final arrival check. Numbered rows identify the proposal, reporter, server-linked
 sign-in methods and report ID. Available screenshots are attached by row.
 The hourly reviewer sends at most one new approval request per hour to Yoav's personal Gmail.
-Each digest contains up to 15 pending proposals. Additional proposals wait for a later batch.
+Each digest numbers all newly pending proposals and includes their original submissions and screenshots.
 Replies go to admin@buildplay.fun. The reviewer reads the forwarded copies from the gaming
 mailbox and verifies the original Gmail signature before recording an owner decision.
 The review VM requires the Ubuntu packages python3-dkim and python3-dnspython.
@@ -488,7 +488,7 @@ outbound slot per 60 seconds across all reporters. Excess messages wait their tu
 admin@buildplay.fun. The hourly reviewer checks that mailbox for replies. Above 60 queued
 report emails, the reviewer sends one alert to Yoav’s personal Gmail using the shared delivery slot.
 The alert rearms when the queue returns to 60 or fewer.
-A question leaves the report open. A release reply requires a verified live
+After review, the worker sends one digest per reporting user with updates, including original evidence, a bold status and reason, findings, and any open questions for each report. Replies can identify a report by number or ID. A question leaves the report open. A release reply requires a verified live
 revision, a player-facing explanation, and a screenshot of the fix on the website.
 
 Change standing bug-report approval for a canonical account on the review VM:
