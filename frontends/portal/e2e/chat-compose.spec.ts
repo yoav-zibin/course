@@ -240,7 +240,9 @@ test('a chat message sent offline survives navigation and is delivered once on r
   const input=page.getByLabel('Message',{exact:true});
   await input.fill('Saved for Ada');
   await context.setOffline(true);
-  await page.getByRole('button',{name:'Send',exact:true}).click();
+  await input.dispatchEvent('keydown',{key:'Enter',isComposing:true});
+  await expect(input).toHaveValue('Saved for Ada');
+  await input.press('Enter');
   await expect(input).toHaveValue('');
   await expect(page.getByText('Saved locally · waiting to sync',{exact:true})).toBeVisible();
   expect(nonces).toEqual([]);

@@ -208,6 +208,14 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
     return()=>{live=false;clearTimeout(timer);};
   },[query,games,p.actions]);
   const {pending:sendingText,perform:sendText}=usePendingAction();
+  const submitDraft=()=>{
+    if(!draft.trim())return;
+    return sendText(()=>run(async()=>{
+      const value=draft;
+      await p.actions.queueChat(room.id,randomUUID(),value);
+      setDraft(current=>current===value?'':current);
+    }));
+  };
   const [picked,setPicked]=useState<DraftItem[]>([]);
   const mediaAction=usePendingAction();
   const queued=[...(shared??[]),...picked];
@@ -338,8 +346,10 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
       onPhoto={photo=>{
         if((photo.size??0)>MAX_CHAT_ATTACHMENT_BYTES){notify('Choose a photo of 32 MB or less.');return;}
         setPicked(rows=>[...rows,{...photo,id:randomUUID()}]);
-      }}><TextInput accessibilityLabel="Message" placeholder="Message" placeholderTextColor={colors.muted} style={s.composer} value={draft} maxLength={2000} onChangeText={setDraft}/></PhotoPaste>
-      <Button compact disabled={sendingText||!draft.trim()} onPress={()=>sendText(()=>run(async()=>{const value=draft;await p.actions.queueChat(room.id,randomUUID(),value);setDraft(current=>current===value?'':current);} ))}>Send</Button></Row>
+      }}><TextInput accessibilityLabel="Message" placeholder="Message" placeholderTextColor={colors.muted} style={s.composer}
+        value={draft} maxLength={2000} onChangeText={setDraft} returnKeyType="send" blurOnSubmit={false}
+        onSubmitEditing={submitDraft}/></PhotoPaste>
+      <Button compact disabled={sendingText||!draft.trim()} onPress={submitDraft}>Send</Button></Row>
   </View>;
 }
 
