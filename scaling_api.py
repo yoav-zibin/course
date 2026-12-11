@@ -2,12 +2,11 @@
 
 import re
 from dataclasses import replace
-from fastapi import Body, HTTPException, Query, Request, Response
+from fastapi import HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
 from google.api_core.exceptions import DeadlineExceeded, ServiceUnavailable
-from pydantic import StrictBool
 from game_platform.schemas import (
-    CursorPageOut, GameSummaryOut, MatchOut, UserOut, UserWithPasswordOut, MoveOut,
+    CursorPageOut, GameSummaryOut, MatchOut, ReferralTestAccountUpdate, UserOut, UserWithPasswordOut, MoveOut,
 )
 from game_platform.game_catalog import game_categories
 from game_platform.move_history import history_prefix
@@ -334,10 +333,10 @@ def install(app, *, debug_tools):
             dependencies=[MasterPassword],
             include_in_schema=False,
         )
-        def set_test_account(platform: Platform, user_id: str, is_test_account: StrictBool = Body(embed=True)):
+        def set_test_account(platform: Platform, user_id: str, body: ReferralTestAccountUpdate):
             store_of(platform)
-            platform.set_test_account(user_id=user_id, is_test_account=is_test_account)
-            return {"is_test_account": is_test_account}
+            platform.set_test_account(user_id=user_id, is_test_account=body.is_test_account)
+            return {"is_test_account": body.is_test_account}
 
         @app.get(
             "/v2/admin/referrals/summary",
