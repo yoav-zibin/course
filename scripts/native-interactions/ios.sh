@@ -60,14 +60,21 @@ for action in "${actions[@]}"; do
     xcrun simctl io "$sim" recordVideo --codec=h264 "$results/drag.mov" >"$results/recording.log" 2>&1 &
     record_pid=$!
   fi
-  "${build[@]}" test-without-building "-only-testing:InteractionTests/BoardTests/test$action" \
-    -resultBundlePath "$results/$action.xcresult" | tee "$results/$action.log"
+  suite=BoardTests
+  if [[ "$action" == ReportKeyboard ]]; then suite=ReportTests; fi
+  test_status=0
+  "${build[@]}" test-without-building "-only-testing:InteractionTests/$suite/test$action" \
+    -resultBundlePath "$results/$action.xcresult" | tee "$results/$action.log" || test_status=$?
   stop_recording
+  if [[ "$action" == ReportKeyboard ]]; then
+    xcrun xcresulttool export attachments --path "$results/$action.xcresult" --output-path "$results/report-keyboard-attachments"
+  fi
+  if (( test_status != 0 )); then exit "$test_status"; fi
   case "$action" in
     CommitChecker) verify_move "$results/legal-drop.json" ;;
     CommitLandscapeChecker) verify_move "$results/landscape-drop.json" ;;
     TapLandscapeChecker) verify_move "$results/landscape-tap.json" ;;
-    ReportKeyboard) xcrun xcresulttool export attachments --path "$results/$action.xcresult" --output-path "$results/report-keyboard-attachments" ;;
+    ReportKeyboard) ;;
     *) xcrun xcresulttool get test-results metrics --path "$results/$action.xcresult" > "$results/$action.json" ;;
   esac
 done

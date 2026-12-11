@@ -158,24 +158,6 @@ final class BoardTests: XCTestCase {
         // The host checks the persisted counts and owners, including any unintended extra move.
     }
 
-    func testReportKeyboard() {
-        element("Report a bug or request a feature").tap()
-        let input = app.textViews["Bug or feature request"].firstMatch
-        XCTAssertTrue(input.waitForExistence(timeout: 10))
-        input.tap()
-        let keyboard = app.keyboards.firstMatch
-        XCTAssertTrue(keyboard.waitForExistence(timeout: 8))
-        input.typeText("Keyboard layout check")
-        let send = app.buttons["Send report"].firstMatch
-        XCTAssertTrue(send.waitForExistence(timeout: 5))
-        XCTAssertTrue(send.isHittable)
-        XCTAssertLessThanOrEqual(send.frame.maxY, keyboard.frame.minY + 1)
-        let proof = XCTAttachment(screenshot: app.screenshot())
-        proof.name = "Send report above the keyboard"
-        proof.lifetime = .keepAlways
-        add(proof)
-    }
-
     func testOpenReport() {
         let bug = element("Report a bug or request a feature"), close = element("Close dialog")
         sample {
