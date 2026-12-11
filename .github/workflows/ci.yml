@@ -366,3 +366,44 @@ jobs:
               raise SystemExit("Production admin API did not reject the retired key")
           key_file.unlink()
           PY
+      - name: Sync OAuth provider config
+        if: steps.revision.outputs.current == 'true'
+        continue-on-error: true
+        env:
+          VM_HOST: ${{ secrets.GCP_VM_HOST }}
+          VM_USER: ${{ secrets.GCP_VM_USER }}
+          GH_OAUTH_SECRET: <redacted>
+          DC_OAUTH_SECRET: <redacted>
+        run: |
+          if [ -z "$GH_OAUTH_SECRET" ] || [ -z "$DC_OAUTH_SECRET" ]; then
+            echo "OAuth secrets not configured; skipping config sync."
+            exit 0
+          fi
+          python3 - "$GH_OAUTH_SECRET" "$DC_OAUTH_SECRET" <<'PYEOF'
+          import json, sys
+          payload = {
+              "github": {"client_id": "Ov23lihX9sg3FKIjK475", "client_secret": sys.argv[1], "redirect_uri": "https://buildplay.fun/auth/oauth/github/callback"},
+              "discord": {"client_id": "1580951231487283350", "client_secret": sys.argv[2], "redirect_uri": "https://buildplay.fun/auth/oauth/discord/callback"},
+          }
+          with open("/tmp/buildplay-oauth-payload.json", "w") as f:
+              json.dump(payload, f)
+          PYEOF
+          chmod 600 /tmp/buildplay-oauth-payload.json
+          scp -i ~/.ssh/id_deploy /tmp/buildplay-oauth-payload.json "$VM_USER@$VM_HOST:/tmp/buildplay-oauth-payload.json"
+          rm -f /tmp/buildplay-oauth-payload.json
+          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" "chmod 600 /tmp/buildplay-oauth-payload.json"
+          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
+            "sudo python3 - /tmp/buildplay-oauth-payload.json" < deploy/sync_oauth_config.py
+          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
+            "sudo systemctl reload-or-restart game-platform.service && systemctl is-active game-platform.service"
+          deadline=$((SECONDS + 120))
+          while [ "$SECONDS" -lt "$deadline" ]; do
+            if curl --fail --silent --max-time 10 https://buildplay.fun/auth/config | grep -q '"github"' && \
+               curl --fail --silent --max-time 10 https://buildplay.fun/auth/config | grep -q '"discord"'; then
+              echo "GitHub and Discord OAuth providers are live."
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "OAuth providers did not appear in /auth/config in time."
+          exit 1
