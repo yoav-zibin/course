@@ -75,6 +75,47 @@ test('a not-yet-deployed save route backs off without parking the save or markin
   } finally {restore();}
 });
 
+test('public gateway timeouts leave independent catalog reads available', async () => {
+  browserStorage();
+  let authAttempts = 0;
+  let boardAttempts = 0;
+  let cardAttempts = 0;
+  const restore = mockedFetch(url => {
+    if (url.pathname === '/storage/capabilities') return {pagination:true,catalog_carousels:true};
+    if (url.pathname === '/auth/config') {
+      if (++authAttempts === 1) throw new ApiError(504,'Gateway Timeout');
+      return {};
+    }
+    if (url.pathname === '/v2/games/carousels') return [
+      {id:'board',name:'Board games'},
+      {id:'cards',name:'Card games'},
+    ];
+    if (url.pathname === '/v2/games/carousels/board') {
+      if (++boardAttempts === 1) throw new ApiError(504,'Gateway Timeout');
+      return {items:[],next_cursor:null};
+    }
+    if (url.pathname === '/v2/games/carousels/cards') {
+      cardAttempts++;
+      return {items:[],next_cursor:null};
+    }
+  });
+  try {
+    const store = new PortalStore(testRuntime());
+    await store.bootstrap('https://local.test');
+    assert.equal(authAttempts,1);
+    assert.equal(store.getSnapshot().network,true);
+    await assert.rejects(store.actions.prefetchGamesCarousel('category-board'), error =>
+      error instanceof ApiError && error.status === 504);
+    assert.equal(store.getSnapshot().network,true);
+    await store.actions.prefetchGamesCarousel('category-cards');
+    await store.actions.prefetchGamesCarousel('category-board');
+    assert.equal(cardAttempts,1);
+    assert.equal(boardAttempts,2);
+  } finally {
+    restore();
+  }
+});
+
 test('an explicit local-only native test launch plays and resumes without an account or network calls',async()=>{
   browserStorage();let requests=0;const restore=mockedFetch(()=>{requests++;});
   try {

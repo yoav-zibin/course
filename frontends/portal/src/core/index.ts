@@ -335,7 +335,20 @@ export class PortalStore {
       if (matchId && unknown && this.unknownOnlineMoves.get(matchId) === unknown && result?.id === matchId &&
         (result.move_count > unknown.moveCount || result.status === 'over')) this.unknownOnlineMoves.delete(matchId);
       let saved = await this.cache(path, this.preserveOwnDeletion(path,result,revision)); guard(); const latest=this.preserveOwnDeletion(path,saved,revision); if(!equal(saved,latest)){saved=await this.cache(path,latest);guard();} return ownProfile && revision !== this.profileRevision && this.state.profile ? this.state.profile : saved; }
-    catch (error) { guard(); if ((retryTimeout&&!retryTimeout())||(error instanceof ApiError&&error.status<500)) throw error; if (Date.now() >= this.retryAfter) this.retryAfter = Date.now() + 10000; this.patch({ network: false }); if (allowCached && Object.hasOwn(this.data.responses, path)) return this.cached(path); throw error; }
+    catch (error) {
+      guard();
+      if ((retryTimeout && !retryTimeout()) || (error instanceof ApiError && error.status < 500)) throw error;
+      // A public catalog or sign-in configuration timeout does not establish
+      // loss of connectivity for other independent reads.
+      const publicGatewayTimeout = error instanceof ApiError && error.status === 504 &&
+        /^\/(?:auth\/config|(?:v2\/)?games\/(?:popular|carousels(?:\/[^/?]+)?))(?:\?|$)/.test(path);
+      if (!publicGatewayTimeout) {
+        if (Date.now() >= this.retryAfter) this.retryAfter = Date.now() + 10000;
+        this.patch({network: false});
+      }
+      if (allowCached && Object.hasOwn(this.data.responses, path)) return this.cached(path);
+      throw error;
+    }
   }
   private async list(kind: ListKind, more = false): Promise<void> {
     const guard = this.capture(); const search = this.state.query; const query = new URLSearchParams(); query.set('limit', '50');
