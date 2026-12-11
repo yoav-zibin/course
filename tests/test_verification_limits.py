@@ -6,19 +6,23 @@ looping over phone numbers could send unlimited texts)."""
 import contextlib
 import datetime as dt
 import types
+from unittest.mock import Mock
 
 import pytest
 
 import game_platform.service as service_module
+from game_platform.config import AuthConfig, EmailAuthConfig, SmsAuthConfig
+from game_platform.senders import SenderError
 from game_platform.scaling_service import ScalablePlatform
 from game_platform.service import (
     VERIFICATION_MAX_STARTS_PER_CLIENT_PER_HOUR,
     ConflictError,
     GamePlatform,
+    VerificationCapacityError,
 )
 from game_platform.store import InMemoryStore
 from game_platform.tests.test_auth import Clock, _sms_api
-from game_platform.tests.helpers import error
+from game_platform.tests.helpers import Api, error
 
 
 def _platform() -> tuple[GamePlatform, Clock]:
@@ -49,6 +53,31 @@ def test_the_whole_server_sends_at_most_the_global_number_of_codes(
         platform.start_verification(kind="email", identifier="u9@x.com", client="10.0.0.9")
     clock.advance(minutes=61)
     platform.start_verification(kind="email", identifier="u9@x.com", client="10.0.0.9")
+
+
+def test_global_cap_alerts_on_each_blocked_login_code(monkeypatch: pytest.MonkeyPatch) -> None:
+    email, sms = Mock(), Mock()
+    api = Api(
+        auth_config=AuthConfig(email=EmailAuthConfig(provider="smtp"), sms=SmsAuthConfig(provider="twilio")),
+        email_sender=email, sms_sender=sms,
+    )
+    monkeypatch.setattr(service_module, "VERIFICATION_MAX_STARTS_PER_HOUR_TOTAL", 5)
+    address = {"email": "player@example.com"}
+    for _ in range(5):
+        api.ok("POST", "/auth/email/start", json=address)
+    assert email.send_login_code.call_count == 5
+    # This address already exhausted its personal allowance.
+    assert api.request("POST", "/auth/email/start", json=address).status_code == 409
+    email.send_message.assert_not_called()
+
+    response = api.request("POST", "/auth/phone/start", json={"phone_number": "+15550001234"})
+    assert response.status_code == 409
+    sms.send_login_code.assert_not_called()
+    email.send_message.side_effect = SenderError("SMTP unavailable")
+    response = api.request("POST", "/auth/email/start", json={"email": "new@example.com"})
+    assert response.status_code == 409
+    assert email.send_login_code.call_count == 5
+    assert [call.args[0] for call in email.send_message.call_args_list] == ["yoavzibin@gmail.com"] * 2
 
 
 def test_old_request_records_are_forgotten() -> None:
@@ -125,7 +154,7 @@ def test_the_firestore_service_applies_the_same_limits(monkeypatch: pytest.Monke
 
     monkeypatch.setattr(scaling_module, "VERIFICATION_MAX_STARTS_PER_HOUR_TOTAL", 12)
     start("+15557777777", "9.9.9.9")
-    with pytest.raises(ConflictError):
+    with pytest.raises(VerificationCapacityError):
         start("+15556666666", "8.8.8.8")
     clock.advance(minutes=61)
     start("+15556666666", "8.8.8.8")

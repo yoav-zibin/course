@@ -16,6 +16,7 @@ from game_platform.push import NativeFirstPush, PushMessage, RoutedPushNotifier,
 from game_platform.service import (
     GamePlatform,
     ConflictError,
+    VerificationCapacityError,
     InvalidRequestError,
     NotFoundError,
     _normalize_identifier,
@@ -820,11 +821,12 @@ class ScalablePlatform(GamePlatform):
             ]
             sent_this_hour = (self._store.raw_get(global_ref) or {}).get("count", 0)
             if (
-                sent_this_hour >= VERIFICATION_MAX_STARTS_PER_HOUR_TOTAL
-                or len(client_starts) >= VERIFICATION_MAX_STARTS_PER_CLIENT_PER_HOUR
+                len(client_starts) >= VERIFICATION_MAX_STARTS_PER_CLIENT_PER_HOUR
                 or len(starts) >= VERIFICATION_MAX_STARTS_PER_HOUR
             ):
                 raise ConflictError("too many codes requested; try again later")
+            if sent_this_hour >= VERIFICATION_MAX_STARTS_PER_HOUR_TOTAL:
+                raise VerificationCapacityError()
             if client_ref is not None:
                 self._store.raw_put(
                     client_ref,

@@ -204,6 +204,13 @@ class ConflictError(PlatformError):
     """The resource's current state doesn't allow this transition."""
 
 
+class VerificationCapacityError(ConflictError):
+    """The site-wide hourly login-code allowance is exhausted."""
+
+    def __init__(self) -> None:
+        super().__init__("too many codes requested; try again later")
+
+
 class TooManyRequestsError(PlatformError):
     """The caller did this too often; trying again later works."""
 
@@ -364,7 +371,7 @@ VERIFICATION_MAX_STARTS_PER_HOUR: Final = 5
 # the whole server sends at most this many: a script looping over phone numbers
 # can't run up a bill.
 VERIFICATION_MAX_STARTS_PER_CLIENT_PER_HOUR: Final = 10
-VERIFICATION_MAX_STARTS_PER_HOUR_TOTAL: Final = 1000
+VERIFICATION_MAX_STARTS_PER_HOUR_TOTAL: Final = 60
 
 # Survivor precedence when two accounts merge: the user with the strongest
 # login method survives, so a Google account is never merged away into a guest
@@ -1450,12 +1457,12 @@ class GamePlatform:
             starts = self._verification_starts.get(normalized, [])
             client_starts = self._verification_client_starts.get(client or "", [])
             if (
-                sum(map(len, self._verification_starts.values()))
-                >= VERIFICATION_MAX_STARTS_PER_HOUR_TOTAL
-                or (client and len(client_starts) >= VERIFICATION_MAX_STARTS_PER_CLIENT_PER_HOUR)
+                (client and len(client_starts) >= VERIFICATION_MAX_STARTS_PER_CLIENT_PER_HOUR)
                 or len(starts) >= VERIFICATION_MAX_STARTS_PER_HOUR
             ):
                 raise ConflictError("too many codes requested; try again later")
+            if sum(map(len, self._verification_starts.values())) >= VERIFICATION_MAX_STARTS_PER_HOUR_TOTAL:
+                raise VerificationCapacityError()
             for verification_id, verification in list(self._verifications.items()):
                 if verification.identifier == normalized:
                     del self._verifications[verification_id]

@@ -111,7 +111,9 @@ from game_platform.schemas import (
 )
 from game_platform.service import (
     CAMPAIGN_EXPERIMENT_ID,
+    VERIFICATION_MAX_STARTS_PER_HOUR_TOTAL,
     VERIFICATION_TTL_SECONDS,
+    VerificationCapacityError,
     ConflictError,
     ForbiddenError,
     GamePlatform,
@@ -983,6 +985,28 @@ def _client_address(request: Request) -> str | None:
     return request.client.host if request.client else None
 
 
+def _start_login_code(
+    platform: GamePlatform, request: Request, kind: LinkedAccountKind, identifier: str
+) -> tuple[str, str, str]:
+    try:
+        return platform.start_verification(kind=kind, identifier=identifier, client=_client_address(request))
+    except VerificationCapacityError:
+        try:
+            send_alert = getattr(request.app.state.email_sender, "send_message", None)
+            if send_alert is None:
+                raise SenderError("Configured email sender cannot send alerts")
+            send_alert(
+                "yoavzibin@gmail.com",
+                "BuildPlay hourly login-code limit reached",
+                f"A {kind} login-code request was blocked because BuildPlay reached its "
+                f"site-wide limit of {VERIFICATION_MAX_STARTS_PER_HOUR_TOTAL} codes per hour. "
+                "The user will need to request a new code when capacity is available.",
+            )
+        except SenderError:
+            logging.getLogger(__name__).exception("Could not email the login-code limit alert")
+        raise
+
+
 @auth_router.post("/phone/start")
 def phone_start(
     platform: Platform, request: Request, body: PhoneStart
@@ -997,8 +1021,8 @@ def phone_start(
             HTTPStatus.NOT_IMPLEMENTED, "phone login is not configured"
         )
 
-    verification_id, local_code, number = platform.start_verification(
-        kind="phone", identifier=body.phone_number, client=_client_address(request)
+    verification_id, local_code, number = _start_login_code(
+        platform, request, "phone", body.phone_number
     )
     try:
         if config.provider == "verify":
@@ -1082,8 +1106,8 @@ def email_start(
         raise HTTPException(
             HTTPStatus.NOT_IMPLEMENTED, "email login is not configured"
         )
-    verification_id, code, normalized = platform.start_verification(
-        kind="email", identifier=body.email, client=_client_address(request)
+    verification_id, code, normalized = _start_login_code(
+        platform, request, "email", body.email
     )
     try:
         request.app.state.email_sender.send_login_code(normalized, code)
