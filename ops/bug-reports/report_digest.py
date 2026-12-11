@@ -17,7 +17,7 @@ import reporter_mail
 import review
 
 
-def original(report, address):
+def original(report, address, reporter_name=None):
     identifier = report["id"]
     user = report.get("user") or {}
     diagnostics = report.get("diagnostics") or {}
@@ -41,7 +41,8 @@ def original(report, address):
         created = datetime.fromisoformat(created).astimezone(ZoneInfo("America/New_York")).strftime("%b %d, %Y %I:%M %p %Z")
     lines = [report.get("text") or "No feedback text recorded", "",
              f"Report ID: {identifier}", f"Submitted: {created or 'Unknown'}",
-             f"Submitted by: {user.get('display_name') or 'Unknown'} ({address or 'No email recorded'})",
+             f"Submitted by: {user.get('display_name') or reporter_name or 'Unknown'} ({address or 'No email recorded'})",
+             f"Linked sign-in methods: {', '.join(user.get('linked_account_kinds') or []) or 'None recorded'}",
              f"Client: {'Native ' if native else ''}{platform}",
              f"Browser: {browser}"]
     for key, label in [('platformVersion', 'OS version'), ('appVersion', 'App version'),
@@ -65,8 +66,8 @@ def original(report, address):
     return "\n".join(lines), attachments
 
 
-def section(report, address, status, reply, heading):
-    details, files = original(report, address)
+def section(report, address, status, reply, heading, reporter_name=None):
+    details, files = original(report, address, reporter_name)
     text = f"{heading}\nOriginal submission\n{details}\n\nStatus: {status}\nCodex investigation and reply\n{reply}"
     def escaped(value):
         return html.escape(value).replace("\n", "<br>")
@@ -127,7 +128,7 @@ def deliver(path, record, state, config, api):
     for event in record["events"]:
         row = api.get(event["id"])
         if (row.get("reporter_user_id") != event["user"]
-                or review.correspondence_address(state, config, row) != event["address"]):
+                or (review.correspondence_address(state, config, row) or "").casefold() != event["address"].casefold()):
             raise ValueError("Reporter identity or address changed")
     if not record.get("provider_id"):
         if time.time() - record["created"] >= 23 * 3600:
@@ -177,17 +178,18 @@ def run(state, batch, items):
             report = api.get(review.report_id(identifier))
             address = review.correspondence_address(state, config, report)
             if address:
-                groups[(report["reporter_user_id"], address)].append((report, item))
+                groups[(report["reporter_user_id"], address.casefold())].append((report, item))
         failures = []
-        for (uid, address), entries in groups.items():
+        for (uid, normalized_address), entries in groups.items():
             try:
-                key = hashlib.sha256(json.dumps([batch, uid, address.casefold()]).encode()).hexdigest()
+                key = hashlib.sha256(json.dumps([batch, uid, normalized_address]).encode()).hexdigest()
                 path = directory / ("reporter-" + key + ".json")
                 if path.exists():
                     record = json.loads(path.read_text())
                     if {r["id"] for r in record["events"]} != {r["id"] for r, _ in entries}:
                         raise ValueError("Retry the original batch manifest")
                 else:
+                    address = review.correspondence_address(state, config, entries[0][0])
                     record = prepare(config, api, entries, address)
                     review.save_json(path, record)
                 deliver(path, record, state, config, api)

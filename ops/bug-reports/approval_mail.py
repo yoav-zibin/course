@@ -77,10 +77,9 @@ def digest(directory, state, config, api):
     attachments = []
     for number, (q, report) in enumerate(rows, 1):
         user = report.get("user") or {}
-        methods = user.get("linked_account_kinds") if user.get("is_guest") is False else []
         address = report.get("contact_email") or user.get("email")
-        reply = f"{q['summary']}\nSubmitted by: {q['reporter_name']}\nLinked sign-in methods: {', '.join(methods or []) or 'None recorded'}"
-        text, block, files = report_digest.section(report, address, "Awaiting your approval", reply, f"Decision {number}")
+        text, block, files = report_digest.section(report, address, "Awaiting your approval",
+                                                  q["summary"], f"Decision {number}", q["reporter_name"])
         lines.append(text)
         blocks.append(block)
         attachments.extend(files)
