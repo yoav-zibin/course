@@ -6225,7 +6225,7 @@ class GamePlatform:
         with self._lock:
             user = self._require_user(user_id)
             if user.replaced_by_user_id is not None:
-                raise NotFoundError("canonical user not found")
+                raise NotFoundError("user not found")
             if user.is_test_account != is_test_account:
                 self._store.put_user(replace(user, is_test_account=is_test_account))
 

@@ -745,6 +745,8 @@
   "ui.admin.feedback": "Commentaires",
   "ui.admin.loaded": "Chargé : {time}",
   "ui.admin.load_failed": "Impossible de charger les données : {message}",
+  "ui.admin.test_account": "Compte de test (exclure des parrainages)",
+  "ui.admin.test_account_save_failed": "Impossible d’enregistrer le statut de compte de test.",
   "ui.admin.feedback_load_failed": "Impossible de charger les commentaires : {message}",
   "ui.admin.stats_load_failed": "Impossible de charger les statistiques : {message}",
   "ui.admin.none_yet": "Aucun pour l'instant.",

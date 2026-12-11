@@ -745,6 +745,8 @@
   "ui.admin.feedback": "Feedback",
   "ui.admin.loaded": "Carregado: {time}",
   "ui.admin.load_failed": "Não foi possível carregar os dados: {message}",
+  "ui.admin.test_account": "Conta de teste (excluir de Indicações)",
+  "ui.admin.test_account_save_failed": "Não foi possível salvar a marcação de conta de teste.",
   "ui.admin.feedback_load_failed": "Não foi possível carregar o feedback: {message}",
   "ui.admin.stats_load_failed": "Não foi possível carregar as estatísticas: {message}",
   "ui.admin.none_yet": "Nenhum ainda.",

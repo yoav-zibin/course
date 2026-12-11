@@ -745,6 +745,8 @@
   "ui.admin.feedback": "反馈",
   "ui.admin.loaded": "加载于 {time}",
   "ui.admin.load_failed": "无法加载数据：{message}",
+  "ui.admin.test_account": "测试账号（从推荐统计中排除）",
+  "ui.admin.test_account_save_failed": "无法保存测试账号标记。",
   "ui.admin.feedback_load_failed": "无法加载反馈：{message}",
   "ui.admin.stats_load_failed": "无法加载统计数据：{message}",
   "ui.admin.none_yet": "暂无。",

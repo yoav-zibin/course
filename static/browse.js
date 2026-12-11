@@ -81,7 +81,7 @@ async function refreshPagedBrowse() {
               headers: {"Content-Type": "application/json"},
               body: JSON.stringify({is_test_account: isTest}),
             });
-            if (!response.ok) throw new Error("Test-account tag was not saved");
+            if (!response.ok) throw new Error(String(response.status));
             row.is_test_account = isTest;
             detail.querySelector("pre").textContent = JSON.stringify(row, null, 2);
           } catch {

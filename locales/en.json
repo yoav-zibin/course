@@ -745,6 +745,8 @@
   "ui.admin.feedback": "Feedback",
   "ui.admin.loaded": "Loaded {time}",
   "ui.admin.load_failed": "Couldn't load data: {message}",
+  "ui.admin.test_account": "Test account (exclude from Referrals)",
+  "ui.admin.test_account_save_failed": "Couldn’t save the test-account tag.",
   "ui.admin.feedback_load_failed": "Couldn't load the feedback: {message}",
   "ui.admin.stats_load_failed": "Couldn't load statistics: {message}",
   "ui.admin.none_yet": "None yet.",

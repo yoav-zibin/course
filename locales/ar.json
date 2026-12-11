@@ -745,6 +745,8 @@
   "ui.admin.feedback": "الملاحظات",
   "ui.admin.loaded": "تم التحميل: {time}",
   "ui.admin.load_failed": "تعذّر تحميل البيانات: {message}",
+  "ui.admin.test_account": "حساب اختبار (يُستبعد من الإحالات)",
+  "ui.admin.test_account_save_failed": "تعذّر حفظ وسم حساب الاختبار.",
   "ui.admin.feedback_load_failed": "تعذّر تحميل الملاحظات: {message}",
   "ui.admin.stats_load_failed": "تعذّر تحميل الإحصاءات: {message}",
   "ui.admin.none_yet": "لا شيء بعد.",

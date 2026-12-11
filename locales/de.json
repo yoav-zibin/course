@@ -745,6 +745,8 @@
   "ui.admin.feedback": "Feedback",
   "ui.admin.loaded": "Geladen: {time}",
   "ui.admin.load_failed": "Die Daten konnten nicht geladen werden: {message}",
+  "ui.admin.test_account": "Testkonto (aus Empfehlungen ausschließen)",
+  "ui.admin.test_account_save_failed": "Die Testkonto-Markierung konnte nicht gespeichert werden.",
   "ui.admin.feedback_load_failed": "Das Feedback konnte nicht geladen werden: {message}",
   "ui.admin.stats_load_failed": "Die Statistiken konnten nicht geladen werden: {message}",
   "ui.admin.none_yet": "Noch keine.",
