@@ -12,7 +12,6 @@ import {Button, Card, Choices, Copy, Dialog, Empty, Field, LoadingSpinner, Notic
 import {text, useApp} from './context';
 import {MatchOutcome} from './MatchOutcome';
 import {GameInstructions} from './GameInstructions';
-import {Walkthrough} from './Walkthrough';
 import {walkthroughOf} from '../game/walkthrough';
 import {matchGameName} from './match-game';
 import {GameSearch} from './GameSearch';
@@ -60,7 +59,10 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
     if (next === visible.current) return;
     visible.current = next;
     setNear(next);
-    if (next) setRevealed(true);
+    if (next) {
+      setRevealed(true);
+      if (Platform.OS === 'web' && layout.current) setRowWidth(layout.current.width);
+    }
   }, []);
   const updateVisibility = useCallback(() => {
     const row = layout.current;
@@ -123,7 +125,7 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
   };
   return <View ref={element} style={hidden ? {height:1,marginBottom:-23} : {gap:22}} onLayout={event=>{
     layout.current=event.nativeEvent.layout;
-    if(Platform.OS==='web')setRowWidth(event.nativeEvent.layout.width);
+    if(Platform.OS==='web'&&visible.current)setRowWidth(event.nativeEvent.layout.width);
     covers.schedule();
     if (!observesElement) updateVisibility();
   }}>
@@ -310,8 +312,10 @@ export function GameDetail() {
         <View style={s.modeAction}><Button disabled={Boolean(starting)||!p.network} onPress={()=>chooseMode('random')}>{starting==='random'?copyText('Finding a match…'):randomLabel}</Button></View>
     </Card>,
   ].filter(Boolean);
-  if(walkthroughOpen&&hasWalkthrough)
+  if(walkthroughOpen&&hasWalkthrough){
+    const {Walkthrough}=require('./Walkthrough') as typeof import('./Walkthrough');
     return <Walkthrough key={`${game.id}:${game.version}`} game={game} onExit={()=>setWalkthroughOpen(false)}/>;
+  }
   return <>
     <Card style={{borderTopWidth:3,borderTopColor:colors.purple}}>
       <Row style={{justifyContent:'space-between',alignItems:'flex-start',flexWrap:'nowrap'}}><View style={{flex:1,minWidth:0,gap:8}}><Title>{game.name}</Title><Copy muted>{game.description}</Copy>{game.renderer_type!=='html'&&<GameRating gameId={game.id}/>}{counts.length===1&&<Copy small style={{color:colors.blue}}>{playerCountLabel(counts[0])}</Copy>}</View>{game.renderer_type!=='html'&&<Pressable testID="game-favorite-toggle" accessibilityRole="button" accessibilityLabel={favoriteLabel} accessibilityState={{checked:isFavorite,busy:favoriteSaving,disabled:favoriteSaving}} disabled={favoriteSaving} onPress={toggleFavorite} style={({pressed})=>[s.favoriteButton,pressed&&{opacity:0.7}]}><Copy style={{fontSize:32,lineHeight:38,fontWeight:'700',color:isFavorite?'#ffd43b':'#fff',textShadowColor:'#000',textShadowOffset:{width:0,height:1},textShadowRadius:2}}>{isFavorite?'★':'☆'}</Copy></Pressable>}</Row>
