@@ -1,4 +1,7 @@
 {
+  "error.daily_seed_no_eligible_game": "no game is eligible for today's Daily Seed",
+  "error.unknown_theme": "unknown theme",
+  "error.daily_seed_invalid_day": "day must be 'today' or 'yesterday'",
   "error.notifications_off": "notifications are turned off",
   "error.notification_not_found": "notification not found",
   "error.invitee_already_joined": "this player is already in the match",

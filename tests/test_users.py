@@ -37,6 +37,7 @@ def test_create_and_get_a_guest_user(api: Api) -> None:
         "is_verified": False,
         "frame": "",
         "name_color": "",
+        "theme": "",
         "created_at": "2026-01-01T00:01:00Z",
         "updated_at": "2026-01-01T00:01:00Z",
     }

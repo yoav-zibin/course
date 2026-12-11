@@ -118,7 +118,7 @@ HIDDEN_FIXTURES.update({
     "wink_murder", "word_chain", "wordle", "would_you_rather",
     "zwikken",
     # The market reserve and tile racks carry private state.
-    "junction_words", "spectrum_ladder",
+    "junction_words", "scrabble", "spectrum_ladder",
     # Original mobile replacements serve a player-specific view.
     "alibi_archive", "barnyard_relay", "crossroads_journal",
     "era_weavers", "four_seasons_commons", "impossible_postcards",

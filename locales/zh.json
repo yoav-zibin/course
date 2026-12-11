@@ -1,4 +1,7 @@
 {
+  "error.daily_seed_no_eligible_game": "没有游戏符合今天每日种子挑战的条件",
+  "error.unknown_theme": "未知主题",
+  "error.daily_seed_invalid_day": "日期必须为今天或昨天",
   "error.notifications_off": "通知已关闭",
   "error.notification_not_found": "未找到通知",
   "error.invitee_already_joined": "此玩家已在对局中",

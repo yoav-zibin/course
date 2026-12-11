@@ -1,4 +1,7 @@
 {
+  "error.daily_seed_no_eligible_game": "لا توجد لعبة مؤهلة لتحدي Daily Seed اليوم",
+  "error.unknown_theme": "سمة غير معروفة",
+  "error.daily_seed_invalid_day": "يجب أن يكون اليوم هو اليوم الحالي أو الأمس",
   "error.notifications_off": "الإشعارات متوقفة",
   "error.notification_not_found": "لم يتم العثور على الإشعار",
   "error.invitee_already_joined": "هذا اللاعب موجود بالفعل في المباراة",

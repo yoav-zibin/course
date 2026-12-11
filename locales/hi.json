@@ -1,4 +1,7 @@
 {
+  "error.daily_seed_no_eligible_game": "आज की डेली सीड चुनौती के लिए कोई गेम योग्य नहीं है",
+  "error.unknown_theme": "अज्ञात थीम",
+  "error.daily_seed_invalid_day": "दिन आज या कल होना चाहिए",
   "error.notifications_off": "सूचनाएँ बंद हैं",
   "error.notification_not_found": "सूचना नहीं मिली",
   "error.invitee_already_joined": "यह खिलाड़ी पहले से मैच में है",

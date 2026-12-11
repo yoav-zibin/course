@@ -1,4 +1,7 @@
 {
+  "error.daily_seed_no_eligible_game": "kein Spiel ist für die heutige Daily-Seed-Herausforderung geeignet",
+  "error.unknown_theme": "unbekanntes Design",
+  "error.daily_seed_invalid_day": "als Tag ist nur heute oder gestern zulässig",
   "error.notifications_off": "Benachrichtigungen sind deaktiviert",
   "error.notification_not_found": "Benachrichtigung nicht gefunden",
   "error.invitee_already_joined": "dieser Spieler ist bereits in der Partie",
