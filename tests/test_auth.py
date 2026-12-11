@@ -19,6 +19,7 @@ from game_platform.config import (
 )
 from game_platform.json_file_store import JsonFileStore
 from game_platform.models import GameRules
+from game_platform.senders import SmtpSender
 from game_platform.service import (
     ConflictError,
     GamePlatform,
@@ -259,7 +260,11 @@ def test_email_login_needs_configuration() -> None:
     (b"Sender domain is not verified.", 502),
 ])
 def test_smtp_recipient_rejection_is_a_client_error(route, reply, status) -> None:
-    api = Api(auth_config=AuthConfig(email=EmailAuthConfig(provider="smtp")))
+    sender = SmtpSender(
+        host="smtp.example.test", port=587, username="", password="",
+        from_address="login@example.test", use_tls=True,
+    )
+    api = Api(auth_config=AuthConfig(email=EmailAuthConfig(provider="smtp")), email_sender=sender)
     with patch("game_platform.senders.smtplib.SMTP") as smtp:
         smtp.return_value.__enter__.return_value.send_message.side_effect = (
             smtplib.SMTPDataError(550, reply)
