@@ -3234,13 +3234,11 @@ class GamePlatform:
             return reaction
 
     def recent_match_reactions(
-        self, match_id: str, *, caller_id: str | None = None
+        self, match_id: str, *, now: dt.datetime
     ) -> list[MatchReaction]:
         """Reactions from the last REACTION_TTL_SECONDS, for the match
         detail response. Anyone who can view the match can see them."""
         with self._lock:
-            self._get_match(match_id)
-            now = self._clock()
             self._prune_match_reactions(match_id, now)
             return list(self._match_reactions.get(match_id, []))
 

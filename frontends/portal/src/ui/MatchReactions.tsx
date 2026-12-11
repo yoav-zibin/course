@@ -99,7 +99,7 @@ export function MatchReactions({match}: {match: Match}) {
         </Animated.View>
       ))}
     </View>
-    <View style={styles.picker}>
+    <View pointerEvents="box-none" style={styles.picker}>
       {pickerOpen && <View testID="reaction-picker" style={styles.emoteRow}>
         {REACTION_EMOTES.map(emote => (
           <Pressable key={emote} testID={`reaction-pick-${emote}`} accessibilityRole="button"

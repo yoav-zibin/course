@@ -50,6 +50,7 @@ def test_create_a_human_match(api: Api) -> None:
         "turn_seconds": None,
         "turn_deadline": None,
         "timeouts": [],
+        "recent_reactions": [],
         "server_time": "2026-01-01T00:04:00Z",
     }
 

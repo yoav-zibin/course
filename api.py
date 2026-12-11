@@ -528,10 +528,9 @@ def _match_out(
     snapshot = (platform.single_player_snapshot(match)
                 if caller_id == match.owner_user_id and match.effective_match_kind != "multiplayer"
                 else None)
-    result = MatchOut.of(
-        replace(match, state=platform.view_state(match, caller_id), single_player_state=snapshot),
-        now=platform.now(),
-    )
+    view = replace(match, state=platform.view_state(match, caller_id), single_player_state=snapshot)
+    now = platform.now()
+    result = MatchOut.of(view, now=now)
     if include_ratings:
         by_user = {}
         for player in result.players:
@@ -552,7 +551,7 @@ def _match_out(
     result.can_accept_opponent_invite = platform.has_match_opponent_invite(match, caller_id)
     result.recent_reactions = [
         MatchReactionOut.of(reaction)
-        for reaction in platform.recent_match_reactions(match.id, caller_id=caller_id)
+        for reaction in platform.recent_match_reactions(match.id, now=now)
     ]
     return result
 
