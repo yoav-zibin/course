@@ -560,7 +560,7 @@ test('two browser players share turns, a lost reply cannot duplicate a move, and
   const response=await request.post('/matches',{headers,data:{game_id:created.id}});expect(response.ok()).toBeTruthy();const match=await response.json();
   await restore(page,a);await page.goto(`/portal#match=${match.id}`);
   const partner=await browser.newContext({baseURL});const bob=await partner.newPage();await restore(bob,b);await bob.goto(`/portal#match=${match.id}`);
-  await page.getByRole('button',{name:'Join match',exact:true}).click();
+  await page.getByRole('button',{name:'Join match',exact:true,disabled:false}).click();
   await expect(page.getByRole('button',{name:'Cell 1',exact:true})).toBeVisible();
   let lost=false;
   await page.context().route(`**/matches/${match.id}/moves`,async route=>{if(route.request().method()==='POST'&&!lost){lost=true;await route.fetch();await route.abort('failed');}else await route.continue();});

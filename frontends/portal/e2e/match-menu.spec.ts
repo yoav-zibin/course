@@ -268,7 +268,7 @@ test('a multiplayer lobby starts on the final join and exposes names, navigation
   const guestContext=await browser.newContext({baseURL});
   try{
     const guestPage=await guestContext.newPage();await loginAs(guestPage,guest);await guestPage.goto(`/portal#match=${match.id}`);
-    await expect(guestPage.getByTestId('match-menu-button')).toBeVisible();await guestPage.getByRole('button',{name:'Join match',exact:true}).click();
+    await expect(guestPage.getByTestId('match-menu-button')).toBeVisible();await guestPage.getByRole('button',{name:'Join match',exact:true,disabled:false}).click();
     for(const playerPage of [page,guestPage]){
       await expect(playerPage.getByTestId('game-stage')).toBeVisible();await expect(playerPage.getByTestId('drawer-items')).toHaveCount(0);
       await expect(playerPage.getByTestId('match-menu-button')).toHaveAttribute('aria-expanded','false');
