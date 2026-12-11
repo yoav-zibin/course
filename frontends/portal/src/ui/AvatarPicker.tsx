@@ -1,17 +1,25 @@
 import React, {useEffect, useState} from 'react';
 import {Image, Pressable, StyleSheet, View} from 'react-native';
-import {Card, Copy, Notice, Title, colors} from './components';
+import {Button, Card, Copy, Notice, Row, Title, colors} from './components';
 import {useApp} from './context';
 import {copyText} from '../platform/i18n';
 import type {AvatarPanelData} from '../core/feature-bundle';
 
 // The avatar picker: GET /me/avatar lists the catalog with ownership and the
 // current choice; POST /me/avatar persists an owned choice on the account.
+// The catalog holds every generated avatar (about a thousand entries), so the
+// grid renders one page at a time: mounting a thousand images inside the
+// account dialog makes the whole dialog sluggish and breaks page capture.
+// The current picture always leads the first page, and Show more reveals the
+// rest, so every catalog entry stays reachable.
+const AVATAR_PAGE_SIZE = 48;
+
 export function AvatarPicker() {
   const {p, run} = useApp();
   const [panel, setPanel] = useState<AvatarPanelData | null>(null);
   const [error, setError] = useState('');
   const [note, setNote] = useState('');
+  const [expanded, setExpanded] = useState(false);
   const accountId = p.account?.id;
 
   const load = async () => {
@@ -23,6 +31,7 @@ export function AvatarPicker() {
     let current = true;
     setPanel(null);
     setError('');
+    setExpanded(false);
     if (!accountId) return () => {
       current = false;
     };
@@ -62,6 +71,11 @@ export function AvatarPicker() {
     }
   };
 
+  const entries = panel
+    ? [...panel.catalog.filter(entry => entry.selected), ...panel.catalog.filter(entry => !entry.selected)]
+    : [];
+  const visibleEntries = expanded ? entries : entries.slice(0, AVATAR_PAGE_SIZE);
+
   return <Card testID="avatar-picker" style={s.card}>
     <Title small>{copyText('Profile picture')}</Title>
     <Copy small muted>{copyText('Choose a picture you own. Buy more pictures in the store.')}</Copy>
@@ -69,7 +83,7 @@ export function AvatarPicker() {
     {note ? <Copy small muted>{note}</Copy> : null}
     {!panel && !error ? <Copy muted>{copyText('Loading…')}</Copy> : null}
     {panel ? <View style={s.grid}>
-      {panel.catalog.map(entry => <Pressable
+      {visibleEntries.map(entry => <Pressable
         key={entry.picture_url}
         testID={`avatar-choice-${entry.picture_url}`}
         accessibilityRole="button"
@@ -80,6 +94,9 @@ export function AvatarPicker() {
         <Image source={{uri: absolute(entry.picture_url)}} style={s.picture}/>
       </Pressable>)}
     </View> : null}
+    {panel && entries.length > AVATAR_PAGE_SIZE ? <Row>
+      <Button compact secondary onPress={() => setExpanded(!expanded)}>{expanded ? copyText('Show less') : copyText('Show more')}</Button>
+    </Row> : null}
   </Card>;
 }
 
