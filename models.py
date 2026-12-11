@@ -164,6 +164,7 @@ class DailySeedStreak:
     last_day: str | None = None
 
 
+@dataclass(frozen=True, kw_only=True)
 class PerGameStats:
     """One player's competitive record in a single game.
 
