@@ -2,13 +2,13 @@ import {PresenceDot} from './Presence';
 import React,{useEffect,useRef,useState} from 'react';
 import {PanResponder,PermissionsAndroid,Platform,View} from 'react-native';
 import {WebView} from 'react-native-webview';
-import {PortalApi} from '../core/api';
+import {ApiError,PortalApi} from '../core/api';
 import {useApp} from './context';
 import {Button,Copy,Row,Title,colors} from './components';
 import type {Call} from './CallOverlay';
 
 type Point={x:number;y:number};
-type Props={call:Call;hangup:()=>void;play:()=>void};
+type Props={call:Call;hangup:(invitationEnded?:boolean)=>void;play:()=>void};
 function DragTarget({label,point,move}:{label:string;point:Point;move:(p:Point)=>void}){
   const live=useRef({point,move});live.current={point,move};
   const responder=React.useMemo(()=>{
@@ -24,6 +24,7 @@ function DragTarget({label,point,move}:{label:string;point:Point;move:(p:Point)=
 export function CallOverlay({call,hangup,play}:Props){
   const {p,notify}=useApp(),account=p.account!,me=account.canonical_user_id||account.id;
   const browser=useRef<WebView<object>>(null),disposed=useRef(false),started=useRef(false);
+  const invitationEnded=useRef(false);
   const path=`/messenger/rooms/${call.room}/calls/${call.id}`;
   const api=React.useMemo(()=>new PortalApi(p.baseUrl),[p.baseUrl]);
   const url=p.baseUrl+'/static/call-media.html';
@@ -68,10 +69,13 @@ export function CallOverlay({call,hangup,play}:Props){
         const value=await api.request(msg.method,path+msg.suffix,msg.body,account);
         if(!disposed.current)dispatch({type:'result',id:msg.id,value});
         else if(msg.suffix==='/join')void api.request('DELETE',path,undefined,account).catch(()=>{});
-      }catch(e){dispatch({type:'result',id:msg.id,error:e instanceof Error?e.message:'Call unavailable'});}
+      }catch(error){
+        if(msg.method==='POST'&&msg.suffix==='/join'&&error instanceof ApiError&&error.status===410)invitationEnded.current=true;
+        if(!disposed.current)dispatch({type:'result',id:msg.id,error:error instanceof Error?error.message:'Call unavailable'});
+      }
     }else if(msg.type==='streams'&&Array.isArray(msg.ids)){
       setIds(msg.ids.filter((id:string)=>Object.hasOwn(call.members,id)));
-    }else if(msg.type==='ended'){notify(msg.error||'Call ended');hangup();}
+    }else if(msg.type==='ended'){notify(msg.error||'Call ended');hangup(invitationEnded.current);}
   }
   const leave=()=>{dispatch({type:'close'});hangup();};
   return <View pointerEvents={compact?'box-none':'auto'}

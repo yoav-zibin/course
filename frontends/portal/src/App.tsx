@@ -104,6 +104,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   const [chat,setChat]=useState(''),[friend,setFriend]=useState(''),[friendCode,setFriendCode]=useState('');
   const [incomingCall,setIncomingCall]=useState<(Call & {owner:string; caller:string; url:string; notificationId?:string})|null>(null);
   const [call,setCall]=useState<(Call & {owner:string})|null>(null);
+  const [endedCalls,setEndedCalls]=useState<{scope:string;ids:ReadonlySet<string>}|null>(null);
   const chatScope=JSON.stringify([p.baseUrl,p.account?.id]);
   useEffect(()=>{setCall(null);setIncomingCall(null);},[chatScope]);
   // OAuth callbacks and magic links hand the session back on the web: a
@@ -472,6 +473,16 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     setIncomingCall(null);setCallInvite(null);
     setCall({...next,owner:chatScope});
   };
+  const finishCall=(invitationEnded?:boolean)=>{
+    if(invitationEnded&&call?.owner===chatScope){
+      const key=call.room+'/'+call.id;
+      setEndedCalls(previous=>{
+        const ids=previous?.scope===chatScope?Array.from(previous.ids):[];
+        return {scope:chatScope,ids:new Set([...ids,key].slice(-64))};
+      });
+    }
+    setCall(null);
+  };
   const respondToCall=async(accept:boolean)=>{
     if(!incomingCall)return;
     const next=incomingCall;
@@ -485,7 +496,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
       if(next.notificationId&&notificationScope.current===next.owner)await p.actions.readNotification(next.notificationId);
     });
   };
-  const chatView=Chats&&<Chats key={shareSession} shared={shared?.items} removeShared={removeShared} readable={!account&&!inbox&&!matchMenuOpen&&!call&&!incomingCall&&!p.notificationPromptReady} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={enterCall}/>;
+  const chatView=Chats&&<Chats key={shareSession} shared={shared?.items} removeShared={removeShared} readable={!account&&!inbox&&!matchMenuOpen&&!call&&!incomingCall&&!p.notificationPromptReady} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={enterCall} endedCalls={endedCalls?.scope===chatScope?endedCalls.ids:undefined}/>;
   const Calls=screen==='calls'?(require('./ui/Chats') as typeof import('./ui/Chats')).Calls:null;
   const Store=screen==='store'?(require('./ui/Store') as typeof import('./ui/Store')).Store:null;
   const Leaderboard=screen==='leaderboard'?(require('./ui/Leaderboard') as typeof import('./ui/Leaderboard')).Leaderboard:null;
@@ -549,7 +560,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
         <Row><Button onPress={()=>respondToCall(true)}>{copyText('Accept call')}</Button>
           <Button danger onPress={()=>respondToCall(false)}>{copyText('Decline call')}</Button></Row>
       </Dialog>}
-      {CallOverlay&&call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{setPickGame(v=>v+1);navigate('chats');setFriendCode('');setFriend('');setChat(call.room);}}/>}
+      {CallOverlay&&call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={finishCall} play={()=>{setPickGame(v=>v+1);navigate('chats');setFriendCode('');setFriend('');setChat(call.room);}}/>}
       {!matchMenuOpen&&!account&&!inbox&&!incomingCall&&!call&&<NotificationPrompt/>}
       {AccountDialog&&account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}
       {inbox!==null&&<NotificationInbox visible={inbox} onClose={()=>setInbox(false)} onOpen={openNotification}/>}

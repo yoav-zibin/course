@@ -151,7 +151,7 @@ function Avatar({label,index=0,id}:{label:string;index?:number;id?:string}){
   return <View style={[s.avatar,{backgroundColor:['#bacbff','#b3eddf','#efc5e9','#f5d4a1'][index%4]}]}>
     <Copy style={{color:'#192438',fontWeight:'800'}}>{label.trim().slice(0,1).toUpperCase()}</Copy><PresenceDot id={id} overlay/></View>;
 }
-type ShareProps={shared?:DraftItem[];removeShared?:(id?:string)=>Promise<void>};
+type ShareProps={shared?:DraftItem[];removeShared?:(id?:string)=>Promise<void>;endedCalls?:ReadonlySet<string>};
 function FriendCode({open}:{open:(ids:string[])=>Promise<void>}){
   const {p,run}=useApp(),api=p.actions.messengerRequest;
   const [code,setCode]=useState(''),[error,setError]=useState('');
@@ -185,7 +185,7 @@ function DraftPhoto({item}:{item:DraftItem}){
   },[item.file]);
   return uri?<Image source={{uri}} accessibilityLabel="Photo attachment preview" resizeMode="contain" style={{width:160,height:120}}/>:null;
 }
-function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,back,onPeople,pickGame,muted,setMuted}:ShareProps & {muted:boolean;setMuted:(muted:boolean)=>Promise<void>;readable:boolean;pickGame:number;room:Room;me:string;scope:string;onCall:(v:Call)=>void;openInvite:(code:string)=>Promise<void>;back:()=>void;onPeople:()=>void}){
+function Thread({shared,removeShared,endedCalls,room,me,scope,readable,onCall,openInvite,back,onPeople,pickGame,muted,setMuted}:ShareProps & {muted:boolean;setMuted:(muted:boolean)=>Promise<void>;readable:boolean;pickGame:number;room:Room;me:string;scope:string;onCall:(v:Call)=>void;openInvite:(code:string)=>Promise<void>;back:()=>void;onPeople:()=>void}){
   const {p,run,openMatch,notify,callGame}=useApp();
   const path='/messenger/rooms/'+room.id, feed=useFeed(path,scope);
   const [draft,setDraft]=useState(''),[games,setGames]=useState(false),[query,setQuery]=useState('');
@@ -321,7 +321,7 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
         <View style={{gap:4}}><Row><NavigationGlyph kind={i.kind==='video'?'video':'calls'} size={18}/>
           <Copy>{copyText(i.sender===me?'Outgoing':'Incoming')} · {copyText(summary(i))}</Copy></Row>
           <Copy small muted>{new Date(i.stamp).toLocaleDateString(p.locale)}</Copy>
-          {Date.now()-i.stamp<180000?<Button compact secondary onPress={()=>onCall({room:room.id,id:i.id,video:i.kind==='video',members:room.members})}>Join call</Button>:
+          {Date.now()-i.stamp<180000&&!endedCalls?.has(room.id+'/'+i.id)?<Button compact secondary onPress={()=>onCall({room:room.id,id:i.id,video:i.kind==='video',members:room.members})}>Join call</Button>:
             <Button compact secondary onPress={()=>run(()=>send(i.kind))}>Call again</Button>}</View>}
         {i.sender===me&&<Checks status={i.status}/>}
       </View>)}</View>
@@ -353,10 +353,10 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
   </View>;
 }
 
-export function Chats({shared,removeShared,initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0}:ShareProps & {readable?:boolean;pickGame?:number;initialRoom:string;friend:string;friendCode:string;onCall:(v:Call)=>void;openInvite:(v:string)=>Promise<void>}){
+export function Chats({shared,removeShared,endedCalls,initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0}:ShareProps & {readable?:boolean;pickGame?:number;initialRoom:string;friend:string;friendCode:string;onCall:(v:Call)=>void;openInvite:(v:string)=>Promise<void>}){
   const {p,openAccount}=useApp();
   if(!p.account)return <View style={s.panel}><Title>Chats</Title><Copy>Message friends, make a call, or play a game together.</Copy><Button onPress={openAccount}>Continue to chats</Button></View>;
-  return <Inbox key={JSON.stringify([p.baseUrl,p.account.id])} {...{shared,removeShared,initialRoom,friend,friendCode,onCall,openInvite,readable,pickGame}}/>;
+  return <Inbox key={JSON.stringify([p.baseUrl,p.account.id])} {...{shared,removeShared,endedCalls,initialRoom,friend,friendCode,onCall,openInvite,readable,pickGame}}/>;
 }
 export function Calls({onCall}:{onCall:(call:Call)=>void}){
   const {p,openAccount}=useApp();
@@ -395,7 +395,7 @@ function CallList({onCall}:{onCall:(call:Call)=>void}){
     {!!feed.page.older&&<Button compact secondary icon={<NavigationGlyph kind="earlier"/>} onPress={()=>run(feed.older)}>{copyText('Earlier activity')}</Button>}
   </View>;
 }
-function Inbox({shared,removeShared,initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0}:Parameters<typeof Chats>[0]){
+function Inbox({shared,removeShared,endedCalls,initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0}:Parameters<typeof Chats>[0]){
   const {p,run}=useApp(),scope=JSON.stringify([p.baseUrl,p.account!.id]);
   const me=p.account!.canonical_user_id||p.account!.id,wide=useWindowDimensions().width>=820;
   const [room,setRoom]=useState<Room|null>(null),[compose,setCompose]=useState(false),[title,setTitle]=useState('');
@@ -492,7 +492,7 @@ function Inbox({shared,removeShared,initialRoom,friend,friendCode,onCall,openInv
     </Dialog>}
     {room&&!compose?<Thread key={room.id} muted={inbox.page.summaries?.[room.id]?.muted??false}
       setMuted={muted=>changeMute(room,muted)}
-      {...{shared,removeShared,room,me,scope,onCall,openInvite,pickGame,readable}} back={()=>setRoom(null)} onPeople={()=>setCompose(true)}/>:
+      {...{shared,removeShared,endedCalls,room,me,scope,onCall,openInvite,pickGame,readable}} back={()=>setRoom(null)} onPeople={()=>setCompose(true)}/>:
      wide&&<View style={[s.panel,s.empty]}><Title small>Choose a conversation</Title><Copy muted>Messages, calls, and shared games appear here.</Copy></View>}
   </View>;
 }

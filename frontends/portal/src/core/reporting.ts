@@ -49,6 +49,10 @@ export function reportHttpError(method:string,url:string,status:number) {
     recordDiagnosticLog('warn',message);
     return;
   }
+  if(status===410&&verb==='POST'&&/^\/messenger\/rooms\/[^/]+\/calls\/[^/]+\/join\/?$/.test(path)){
+    recordDiagnosticLog('warn',message);
+    return;
+  }
   if(!report&&startupHttpErrors.size<5)startupHttpErrors.add(redactDiagnostic(message));
   reportClientIssue('http_error',message);
 }

@@ -2,7 +2,7 @@ import {PresenceDot} from './Presence';
 import React,{useEffect,useRef,useState} from 'react';
 import {Animated,PanResponder,View,useWindowDimensions} from 'react-native';
 import {Video} from '../platform/call-media';
-import {PortalApi} from '../core/api';
+import {ApiError,PortalApi} from '../core/api';
 import {useApp} from './context';
 import {Button,Copy,Title,Row,colors} from './components';
 
@@ -28,7 +28,7 @@ function Tile({stream,label,local,index}:{stream:any;label:string;local:boolean;
   </Animated.View>;
 }
 
-export function CallOverlay({call,hangup,play}:{call:Call;hangup:()=>void;play:()=>void}) {
+export function CallOverlay({call,hangup,play}:{call:Call;hangup:(invitationEnded?:boolean)=>void;play:()=>void}) {
   const {p,notify}=useApp();
   const me=p.account?.canonical_user_id||p.account!.id;
   const [minimized,setMinimized]=useState(false);
@@ -40,8 +40,18 @@ export function CallOverlay({call,hangup,play}:{call:Call;hangup:()=>void;play:(
   useEffect(()=>{
     const path=`/messenger/rooms/${call.room}/calls/${call.id}`,api=new PortalApi(p.baseUrl),account=p.account;
     const engine=require('../../../../static/shared/call-engine.js');
-    const live=engine.start({me,video:call.video,changed:setStreams,ended:(message:string)=>{alert.current(message);finish.current();},
-      request:(method:string,suffix:string,body?:unknown)=>api.request(method,path+suffix,body,account)});
+    let invitationEnded=false;
+    const live=engine.start({me,video:call.video,changed:setStreams,ended:(message:string)=>{
+      alert.current(message);
+      finish.current(invitationEnded);
+    },request:async(method:string,suffix:string,body?:unknown)=>{
+      try{
+        return await api.request(method,path+suffix,body,account);
+      }catch(error){
+        if(method==='POST'&&suffix==='/join'&&error instanceof ApiError&&error.status===410)invitationEnded=true;
+        throw error;
+      }
+    }});
     session.current=live;
     return ()=>{live.close();session.current=null;};
   },[call.id,me,p.baseUrl,p.account?.id]);
@@ -65,7 +75,7 @@ export function CallOverlay({call,hangup,play}:{call:Call;hangup:()=>void;play:(
       <Row><Button compact secondary onPress={()=>{session.current?.mute(!muted);setMuted(!muted);}}>{muted?'Unmute':'Mute'}</Button>
       {call.video&&<Button compact secondary onPress={()=>{session.current?.camera(!camera);setCamera(!camera);}}>{camera?'Camera off':'Camera on'}</Button>}
       <Button compact secondary onPress={()=>{setMinimized(true);play();}}>Play a game</Button>
-      {!p.selectedMatch&&<Button compact secondary onPress={()=>setMinimized(!minimized)}>{compact?'Expand':'Minimize'}</Button>}<Button compact danger onPress={hangup}>End call</Button></Row>
+      {!p.selectedMatch&&<Button compact secondary onPress={()=>setMinimized(!minimized)}>{compact?'Expand':'Minimize'}</Button>}<Button compact danger onPress={()=>hangup()}>End call</Button></Row>
     </View>
   </View>;
 }

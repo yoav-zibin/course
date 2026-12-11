@@ -94,3 +94,23 @@ test('native transport defers only cosmetic purchase conflicts to the Store',asy
     ]);
   }finally{configureReporter(()=>{});}
 });
+
+test('an expired call join keeps the 410 response without filing an automatic report',async()=>{
+  const reports:string[]=[];
+  configureReporter((kind,error)=>{if(kind==='http_error')reports.push(String(error));});
+  try{
+    let status=410;
+    const observed=observeHttpResponses(async()=>new Response('Call ended',{status}));
+    const call='https://example.test/messenger/rooms/room/calls/call';
+    const join=await observed(call+'/join',{method:'POST'});
+    assert.equal(join.status,410);
+    assert.equal(await join.text(),'Call ended');
+    await observed(call,{method:'POST'});
+    status=503;
+    await observed(call+'/join',{method:'POST'});
+    assert.deepEqual(reports,[
+      'HTTP 410 POST /messenger/rooms/room/calls/call',
+      'HTTP 503 POST /messenger/rooms/room/calls/call/join',
+    ]);
+  }finally{configureReporter(()=>{});}
+});
