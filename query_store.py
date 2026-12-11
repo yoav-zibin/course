@@ -40,6 +40,8 @@ from game_platform.models import (
     Feedback,
     User,
     TokenMovement,
+    PlayerStats,
+    DailyChallengeProgress,
     WebPushSubscription,
     Translation,
     GameVote,
@@ -69,6 +71,8 @@ TYPES = {
     "game_version_errors": GameVersionError,
     "game_test_seeds": GameTestSeeds,
     "feedback": Feedback,
+    "player_stats": PlayerStats,
+    "daily_challenge_progress": DailyChallengeProgress,
 }
 INTERNAL_COLLECTIONS = ANALYTICS_KINDS | frozenset(
     {
@@ -1630,6 +1634,7 @@ class QueryStore:
             "balance_before": movement.balance_before,
             "reason": movement.reason,
             "match_id": movement.match_id,
+            "source": movement.source,
             "created_at": movement.created_at,
         }
 
@@ -1687,6 +1692,40 @@ class QueryStore:
             raise ValueError("token ledger limit must be between 1 and 100")
         return [TOKEN_MOVEMENT_ADAPTER.validate_python(doc.to_dict()) for doc in
                 self._query("token_ledger", [("schema_version", "==", 2)], limit=limit)]
+
+    def put_player_stats(self, stats):
+        self._put("player_stats", stats.user_id, stats)
+
+    def get_player_stats(self, user_id):
+        return self._get("player_stats", user_id)
+
+    def list_player_stats(self, *, limit=100):
+        if not 1 <= limit <= 100:
+            raise ValueError("player stats limit must be between 1 and 100")
+        rows = self._list("player_stats")
+        return sorted(rows, key=lambda s: (-s.wins, s.losses, s.user_id))[:limit]
+
+    def put_daily_challenge_progress(self, progress):
+        self._put("daily_challenge_progress", progress.id, progress,
+                  user_id=progress.user_id, day=progress.day)
+
+    def get_daily_challenge_progress(self, progress_id):
+        return self._get("daily_challenge_progress", progress_id)
+
+    def list_daily_challenge_progress(self, *, user_id, day):
+        return [
+            record for doc in self._query(
+                "daily_challenge_progress",
+                [("user_id", "==", user_id), ("day", "==", day)], limit=100)
+            if (record := self._decode("daily_challenge_progress", doc.to_dict(), doc.reference)) is not None
+        ]
+
+    def get_token_movement(self, movement_id):
+        for kind in ("token_ledger_pending", "token_ledger"):
+            row = self.raw_get(self.ref(kind, movement_id))
+            if row is not None:
+                return TOKEN_MOVEMENT_ADAPTER.validate_python(row)
+        return None
 
     def has_game_membership(self, user_id, game_id, version):
         uow = getattr(self._local, "uow", None)

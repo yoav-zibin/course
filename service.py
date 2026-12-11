@@ -31,7 +31,8 @@ from game_platform.paging import Page, decode_cursor, encode_cursor, page_size
 import logging
 
 from game_platform import game_messages, game_text, i18n, observability
-from game_platform.avatars import user_avatar, USER_AVATARS, computer_avatar
+from game_platform.avatars import user_avatar, USER_AVATARS, STORE_AVATARS, computer_avatar
+from game_platform import core_rewards
 from game_platform.cosmetics import Cosmetic, display_picture, find_cosmetic, merged_cosmetics
 from game_platform.models import (
     Experiment,
@@ -57,6 +58,8 @@ from game_platform.models import (
     Translation,
     TokenMovement,
     TokenMovementReason,
+    PlayerStats,
+    DailyChallengeProgress,
     User,
     UserNotification,
     WebPushSubscription,
@@ -400,13 +403,18 @@ def _clean_display_name(name: str) -> str:
 def _refresh_profile_from_provider(
     user: User, *, display_name: str, email: str, picture_url: str
 ) -> User:
-    """Refreshes provider name/email while retaining the account's animal avatar."""
+    """Refreshes provider name/email while retaining the account's picture.
+
+    A picture the account already holds, whether a catalog avatar chosen in
+    the picker or a provider picture, is never discarded by a login refresh;
+    only a missing picture is filled from the catalog.
+    """
     updates: dict = {}
     if display_name and display_name != user.display_name:
         updates["display_name"] = display_name
     if email and email != user.email:
         updates["email"] = email
-    if user.picture_url not in USER_AVATARS:
+    if not user.picture_url:
         updates["picture_url"] = user_avatar(user.picture_url)
     return replace(user, **updates) if updates else user
 
@@ -1079,6 +1087,7 @@ class GamePlatform:
         user_id: str,
         display_name: str | None = None,
         locale: str | None = None,
+        picture_url: str | None = None,
         notifications_enabled: bool | None = None,
         notification_prompt_seen: bool | None = None,
         snooze_notification_reminder: bool | None = None,
@@ -1093,6 +1102,10 @@ class GamePlatform:
                 changes["display_name"] = display_name
             if locale is not None and locale != user.locale:
                 changes["locale"] = locale
+            if picture_url is not None and picture_url != user.picture_url:
+                if picture_url not in core_rewards.CATALOG_AVATARS:
+                    raise InvalidRequestError("picture_url is not a catalog avatar")
+                changes["picture_url"] = picture_url
             if notifications_enabled is not None:
                 changes["notifications_enabled"] = notifications_enabled
             if notification_prompt_seen is not None:
@@ -1290,7 +1303,10 @@ class GamePlatform:
             return
         with self._lock:
             for user in self._store.list_users():
-                if user.picture_url not in USER_AVATARS:
+                # Only a missing picture is backfilled. A catalog choice
+                # (picker or store avatar) and a provider picture are the
+                # user's own and survive startup untouched.
+                if not user.picture_url:
                     self._store.put_user(replace(user, picture_url=user_avatar(user.picture_url)))
 
     def _recruitment_match(self, *, invite_token: str | None = None,
@@ -1635,6 +1651,15 @@ class GamePlatform:
         """
         if not user.linked_accounts:
             return user
+        if user.unminted_reward_tokens:
+            # Backfill: rewards earned as a guest (or in staked matches) are
+            # minted once, now that the account can hold them. The ledger
+            # entry id is deterministic, so a replay cannot mint twice.
+            amount = user.unminted_reward_tokens
+            if self._award_tokens(user, amount, reason="match_win", source=f"backfill:{user.id}"):
+                user = replace(user, token_balance=user.token_balance + amount,
+                               unminted_reward_tokens=0, updated_at=self._clock())
+                self._store.put_user(user)
         user = self._record_verified_activity(user)
         issued = self._free_tokens_issued(user)
         first = not user.verified_login_bonus_granted
@@ -3603,20 +3628,51 @@ class GamePlatform:
 
     def _record_token_movement(
         self, user: User, amount: int, *, reason: TokenMovementReason,
-        match_id: str | None = None,
+        match_id: str | None = None, source: str = "",
     ) -> None:
         """Save a movement alongside its balance change, before background export.
 
         Query storage stages this durable event in the same transaction as the
         user and match. Its worker materializes the permanent, insert-only row.
+        Movements with a [source] get the deterministic id
+        sha256(user|reason|source) from core_rewards, which makes reward and
+        purchase entries idempotent; legacy movements keep random ids.
         """
         if not amount:
             return
+        entry_id = (
+            core_rewards.ledger_entry_id(user.id, reason, source)
+            if source else str(uuid.uuid4())
+        )
         self._store.append_token_movement(TokenMovement(
-            id=str(uuid.uuid4()), user_id=user.id, amount=amount,
+            id=entry_id, user_id=user.id, amount=amount,
             balance_before=user.token_balance, reason=reason, match_id=match_id,
+            source=source,
             created_at=self._clock(),
         ))
+
+    def _ledger_entry_exists(self, entry_id: str) -> bool:
+        getter = getattr(self._store, "get_token_movement", None)
+        if getter is not None:
+            return getter(entry_id) is not None
+        return any(m.id == entry_id for m in self._store.list_token_movements(limit=100))
+
+    def _award_tokens(
+        self, user: User, amount: int, *, reason: TokenMovementReason,
+        source: str, match_id: str | None = None,
+    ) -> bool:
+        """Record an idempotent reward entry for [user]; True when it is new.
+
+        The caller credits the balance only when this returns True, so a
+        replayed finish, challenge or backfill never pays twice.
+        """
+        if amount <= 0:
+            return False
+        entry_id = core_rewards.ledger_entry_id(user.id, reason, source)
+        if self._ledger_entry_exists(entry_id):
+            return False
+        self._record_token_movement(user, amount, reason=reason, source=source, match_id=match_id)
+        return True
 
     def _deduct_stake(self, user_id: str, amount: int, *, match_id: str) -> None:
         """Takes [amount] tokens from a player entering a paid match."""
@@ -6751,6 +6807,7 @@ class GamePlatform:
     def _save(
         self, match: Match, *, payout_order: dict[int, int | Fraction] | None = None,
     ) -> Match:
+        finish_previous = self._store.get_match(match.id) if match.status == "over" else None
         previous = None
         if match.effective_match_kind == "multiplayer" and (match.invite_code or match.end_reason != "rematch_declined"):
             previous = self._store.get_match(match.id)
@@ -6791,4 +6848,276 @@ class GamePlatform:
         if before is not None and match.end_reason != "rematch_declined" and (
                 len(match.moves) > len(before.moves) or before.status != match.status):
             self._record_match_missions(before, match, payout_order)
+        if match.status == "over" and (finish_previous is None or finish_previous.status != "over"):
+            self._record_match_finish(match)
         return match
+
+    # Core rewards (core_rewards.py): stats, streaks, challenges, minting.
+
+    def _record_match_finish(self, match: Match) -> None:
+        """Accrue stats, streak and challenge progress for a finished match.
+
+        Runs inside the finish transaction (the caller holds the platform
+        lock and has just saved the match). Only a finished match with at
+        least two human seats counts competitively. Guests and staked
+        matches never mint: their rewards accrue as unminted balance and
+        are paid when the account verifies (see _grant_verified_login_bonus).
+        """
+        if match.end_reason != "finished":
+            return
+        humans = [seat for seat in match.seats if seat.kind == "human" and seat.user_id]
+        if len({seat.user_id for seat in humans}) < 2:
+            return
+        winners = set(core_rewards.winner_seat_indices(match))
+        now = self._clock()
+        today = core_rewards.day_ny(now)
+        for seat in humans:
+            user = self._store.get_user(seat.user_id)
+            if user is None:
+                continue
+            user = self._resolve_replaced(user)
+            won = seat.player_index in winners
+            stats = self._store.get_player_stats(user.id) or PlayerStats(user_id=user.id)
+            stats = replace(
+                stats,
+                wins=stats.wins + (1 if won else 0),
+                losses=stats.losses + (0 if won or not winners else 1),
+                draws=stats.draws + (1 if not winners else 0),
+                matches_played=stats.matches_played + 1,
+                played_game_ids=tuple(dict.fromkeys((*stats.played_game_ids, match.game_id))),
+                last_played_at=now,
+            )
+            count, last_day, best = core_rewards.updated_streak(user, today=today)
+            if (count, last_day, best) != (user.streak_count, user.streak_last_play_day, user.streak_best):
+                user = replace(user, streak_count=count, streak_last_play_day=last_day,
+                               streak_best=best, updated_at=now)
+                self._store.put_user(user)
+            earned = 0
+            if won:
+                earned += self._reward_or_defer(
+                    user, core_rewards.WIN_REWARD_TOKENS, reason="match_win",
+                    source=f"match:{match.id}", match_id=match.id, staked=bool(match.bet_per_player))
+                user = self._store.get_user(user.id) or user
+            self._advance_challenges(user, match=match, won=won, today=today, staked=bool(match.bet_per_player))
+            user = self._store.get_user(user.id) or user
+            stats = replace(stats, tokens_earned=stats.tokens_earned + earned + self._last_challenge_earnings)
+            self._store.put_player_stats(stats)
+
+    _last_challenge_earnings: int = 0
+
+    def _reward_or_defer(
+        self, user: User, amount: int, *, reason: TokenMovementReason,
+        source: str, match_id: str | None, staked: bool,
+    ) -> int:
+        """Mint [amount] for a verified user in an unstaked context, else
+        accrue it as unminted. Returns the amount minted."""
+        if amount <= 0:
+            return 0
+        if staked or not user.linked_accounts:
+            self._store.put_user(replace(
+                user, unminted_reward_tokens=user.unminted_reward_tokens + amount,
+                updated_at=self._clock()))
+            return 0
+        if self._award_tokens(user, amount, reason=reason, source=source, match_id=match_id):
+            self._store.put_user(replace(
+                user, token_balance=user.token_balance + amount, updated_at=self._clock()))
+            return amount
+        return 0
+
+    def _advance_challenges(
+        self, user: User, *, match: Match, won: bool, today: str, staked: bool,
+    ) -> None:
+        self._last_challenge_earnings = 0
+        for definition in core_rewards.CHALLENGES:
+            progress_id = f"{user.id}|{today}|{definition.id}"
+            progress = self._store.get_daily_challenge_progress(progress_id) or DailyChallengeProgress(
+                id=progress_id, user_id=user.id, day=today,
+                challenge_id=definition.id, target=definition.target)
+            games_seen = progress.games_seen
+            value = progress.progress
+            if definition.id == "win-1":
+                value = max(value, 1 if won else value)
+            elif definition.id == "play-3-games":
+                games_seen = tuple(dict.fromkeys((*games_seen, match.game_id)))
+                value = len(games_seen)
+            elif definition.id == "keep-streak":
+                value = 1 if user.streak_count >= 2 else value
+            completed = progress.completed or value >= definition.target
+            rewarded = progress.rewarded
+            if completed and not rewarded:
+                current = self._store.get_user(user.id) or user
+                self._last_challenge_earnings += self._reward_or_defer(
+                    current, definition.reward, reason="challenge_reward",
+                    source=f"challenge:{today}:{definition.id}:{user.id}",
+                    match_id=match.id, staked=staked)
+                rewarded = True
+            self._store.put_daily_challenge_progress(replace(
+                progress, progress=value, games_seen=games_seen,
+                completed=completed, rewarded=rewarded))
+
+    def leaderboard(self, *, scope: str = "global", caller_id: str | None = None) -> dict[str, Any]:
+        """Player leaderboards from PlayerStats only (never a match scan)."""
+        with self._lock:
+            stats = self._store.list_player_stats(limit=100)
+            if scope == "friends":
+                if caller_id is None:
+                    raise UnauthorizedError("sign in to see the friends leaderboard")
+                caller = self._resolve_replaced(self._require_user(caller_id))
+                friend_ids = set(caller.friend_ids) | {caller.id}
+                for other in self._store.list_users():
+                    if other.invited_by_user_id == caller.id or caller.id == (other.invited_by_user_id or ""):
+                        friend_ids.add(other.id)
+                if caller.invited_by_user_id:
+                    friend_ids.add(caller.invited_by_user_id)
+                for match in self._store.list_matches_involving(caller.id):
+                    friend_ids.update(match.human_user_ids)
+                stats = [row for row in stats if row.user_id in friend_ids]
+            rows = []
+            for row in stats:
+                user = self._store.get_user(row.user_id)
+                rows.append({
+                    "user_id": row.user_id,
+                    "display_name": user.display_name if user else "",
+                    "picture_url": user.picture_url if user else "",
+                    "wins": row.wins, "losses": row.losses, "draws": row.draws,
+                    "matches_played": row.matches_played,
+                    "tokens_earned": row.tokens_earned,
+                })
+            rows.sort(key=lambda r: (-r["wins"], r["losses"], r["user_id"]))
+            return {"scope": scope, "entries": rows[:100]}
+
+    def daily_panel(self, *, caller_id: str) -> dict[str, Any]:
+        """The caller's daily panel: streak, challenges and grant state."""
+        with self._lock:
+            user = self._resolve_replaced(self._require_user(caller_id))
+            now = self._clock()
+            today = core_rewards.day_ny(now)
+            progress = {
+                row.challenge_id: row
+                for row in self._store.list_daily_challenge_progress(user_id=user.id, day=today)
+            }
+            issued = self._free_tokens_issued(user)
+            utc_today = now.astimezone(dt.timezone.utc).date().isoformat()
+            can_claim = bool(
+                user.linked_accounts and issued < core_rewards.DAILY_GRANT_LIFETIME_CAP
+                and (not user.verified_login_bonus_granted
+                     or not user.last_token_grant_day or user.last_token_grant_day < utc_today))
+            return {
+                "day": today,
+                "token_balance": user.token_balance,
+                "unminted_reward_tokens": user.unminted_reward_tokens,
+                "streak": {
+                    "count": user.streak_count,
+                    "best": user.streak_best,
+                    "last_play_day": user.streak_last_play_day,
+                },
+                "daily_grant": {
+                    "amount": core_rewards.DAILY_GRANT_TOKENS,
+                    "can_claim": can_claim,
+                    "lifetime_issued": issued,
+                    "lifetime_cap": core_rewards.DAILY_GRANT_LIFETIME_CAP,
+                },
+                "challenges": [
+                    {
+                        "id": definition.id,
+                        "name": definition.name,
+                        "target": definition.target,
+                        "reward": definition.reward,
+                        "progress": progress[definition.id].progress if definition.id in progress else 0,
+                        "completed": progress[definition.id].completed if definition.id in progress else False,
+                        "rewarded": progress[definition.id].rewarded if definition.id in progress else False,
+                    }
+                    for definition in core_rewards.CHALLENGES
+                ],
+            }
+
+    def store_catalog(self, *, caller_id: str | None = None) -> dict[str, Any]:
+        """The store v1 catalog, with the caller's ownership when known."""
+        owned: set[str] = set()
+        balance = None
+        if caller_id is not None:
+            with self._lock:
+                user = self._resolve_replaced(self._require_user(caller_id))
+                owned = set(user.owned_store_item_ids) | set(user.owned_cosmetic_ids)
+                balance = user.token_balance
+        return {
+            "token_balance": balance,
+            "items": [
+                {"id": item.id, "kind": item.kind, "name": item.name,
+                 "price": item.price, "picture": item.picture,
+                 "owned": item.id in owned}
+                for item in core_rewards.STORE_CATALOG
+            ],
+        }
+
+    def purchase_store_item(
+        self, *, caller_id: str, item_id: str, idempotency_key: str = "",
+    ) -> User:
+        """Buy a store v1 item. The purchase ledger entry id derives from
+        the idempotency key (or the item), so a replayed purchase returns
+        the current record without charging again."""
+        with self._lock:
+            user = self._resolve_replaced(self._require_user(caller_id))
+            item = core_rewards.STORE_ITEM_BY_ID.get(item_id)
+            if item is None:
+                raise NotFoundError("store item not found")
+            source = f"purchase:{idempotency_key}" if idempotency_key else f"store:{item.id}:{user.id}"
+            entry_id = core_rewards.ledger_entry_id(user.id, "store_purchase", source)
+            if self._ledger_entry_exists(entry_id):
+                return user
+            if item.id in user.owned_store_item_ids or item.id in user.owned_cosmetic_ids:
+                raise ConflictError("you already own this item")
+            if user.token_balance < item.price:
+                raise ConflictError("you don't have enough tokens")
+            self._record_token_movement(
+                user, -item.price, reason="store_purchase", source=source)
+            owned_cosmetics = user.owned_cosmetic_ids
+            if item.kind == "frame" and find_cosmetic(item.id) is not None and item.id not in owned_cosmetics:
+                owned_cosmetics = (*owned_cosmetics, item.id)
+            user = replace(
+                user,
+                token_balance=user.token_balance - item.price,
+                owned_store_item_ids=(*user.owned_store_item_ids, item.id),
+                owned_cosmetic_ids=owned_cosmetics,
+                updated_at=self._clock(),
+            )
+            self._store.put_user(user)
+            return user
+
+    def avatar_panel(self, *, caller_id: str) -> dict[str, Any]:
+        """The avatar picker: the catalog, what the caller owns, and their
+        current persisted choice."""
+        with self._lock:
+            user = self._resolve_replaced(self._require_user(caller_id))
+            owned_pictures = {
+                item.picture for item in core_rewards.STORE_CATALOG
+                if item.kind == "avatar" and item.id in user.owned_store_item_ids
+            }
+            owned_pictures |= {
+                cosmetic.picture for cosmetic in
+                (find_cosmetic(cid) for cid in user.owned_cosmetic_ids)
+                if cosmetic is not None and cosmetic.kind == "avatar"
+            }
+            return {
+                "picture_url": user.picture_url,
+                "catalog": [
+                    {"picture_url": picture,
+                     "owned": picture in USER_AVATARS or picture in owned_pictures,
+                     "selected": picture == user.picture_url}
+                    for picture in core_rewards.CATALOG_AVATARS
+                ],
+            }
+
+    def choose_avatar(self, *, caller_id: str, picture_url: str) -> User:
+        """Persist an allow-list avatar choice on the caller's record."""
+        with self._lock:
+            user = self._resolve_replaced(self._require_user(caller_id))
+            if picture_url not in core_rewards.CATALOG_AVATARS:
+                raise InvalidRequestError("picture_url is not a catalog avatar")
+            if picture_url in STORE_AVATARS:
+                panel = self.avatar_panel(caller_id=caller_id)
+                owned = {row["picture_url"] for row in panel["catalog"] if row["owned"]}
+                if picture_url not in owned:
+                    raise ConflictError("you don't own this avatar")
+            return self.update_user(
+                caller_id=caller_id, user_id=user.id, picture_url=picture_url)

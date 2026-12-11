@@ -103,6 +103,8 @@ from game_platform.schemas import (
     cosmetics_catalog,
     GameVoteCreate,
     GameVoteOut,
+    StorePurchaseRequest,
+    AvatarChoiceRequest,
 )
 from game_platform.service import (
     CAMPAIGN_EXPERIMENT_ID,
@@ -661,6 +663,47 @@ def unsave_game(platform: Platform, caller_id: CallerId, game_id: str) -> list[G
     ]
 
 
+@router.get("/leaderboard")
+def leaderboard(platform: Platform, caller_id: OptionalCallerId, scope: str = "global") -> dict:
+    """Player leaderboards: global, or friends (co-participants and the invite graph)."""
+    if scope not in ("global", "friends"):
+        raise InvalidRequestError("scope must be global or friends")
+    return platform.leaderboard(scope=scope, caller_id=caller_id)
+
+
+@router.get("/me/daily-panel")
+def daily_panel(platform: Platform, caller_id: CallerId) -> dict:
+    """The caller's daily panel: streak, daily challenges and grant state."""
+    return platform.daily_panel(caller_id=caller_id)
+
+
+@router.get("/store/catalog")
+def store_catalog(platform: Platform, caller_id: CallerId) -> dict:
+    """The store v1 catalog: avatar items and frames, with ownership."""
+    return platform.store_catalog(caller_id=caller_id)
+
+
+@router.post("/store/purchase")
+def store_purchase(platform: Platform, caller_id: CallerId, body: StorePurchaseRequest) -> StoreOut:
+    """Buy a store v1 item; the idempotency key prevents a double charge."""
+    user = platform.purchase_store_item(
+        caller_id=caller_id, item_id=body.item_id, idempotency_key=body.idempotency_key)
+    return StoreOut.of(user)
+
+
+@router.get("/me/avatar")
+def get_avatar(platform: Platform, caller_id: CallerId) -> dict:
+    """The avatar picker: catalog, ownership and the current choice."""
+    return platform.avatar_panel(caller_id=caller_id)
+
+
+@router.post("/me/avatar")
+def choose_avatar(platform: Platform, caller_id: CallerId, body: AvatarChoiceRequest) -> UserOut:
+    """Persist an allow-list avatar choice on the caller's record."""
+    user = platform.choose_avatar(caller_id=caller_id, picture_url=body.picture_url)
+    return UserOut.of(user, own=True)
+
+
 @router.get("/store/cosmetics")
 def list_cosmetics() -> list[CosmeticOut]:
     """Everything sold in the token store."""
@@ -779,6 +822,7 @@ def update_user(
         user_id=user_id,
         display_name=body.display_name,
         locale=body.locale,
+        picture_url=body.picture_url,
         notifications_enabled=body.notifications_enabled,
         notification_prompt_seen=body.notification_prompt_seen,
         snooze_notification_reminder=body.snooze_notification_reminder,

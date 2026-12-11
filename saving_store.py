@@ -29,6 +29,8 @@ from game_platform.models import (
     Feedback,
     User,
     TokenMovement,
+    PlayerStats,
+    DailyChallengeProgress,
     WebPushSubscription,
     GameVote,
     GameVoteTotals,
@@ -206,6 +208,36 @@ class SavingStore:
     def page_popularity(self, limit, after=None):
         with self._lock:
             return self._inner.page_popularity(limit, after)
+
+    def put_player_stats(self, stats: PlayerStats) -> None:
+        with self._lock:
+            self._inner.put_player_stats(stats)
+            self._set_dirty()
+
+    def get_player_stats(self, user_id: str):
+        with self._lock:
+            return self._inner.get_player_stats(user_id)
+
+    def list_player_stats(self, *, limit: int = 100):
+        with self._lock:
+            return self._inner.list_player_stats(limit=limit)
+
+    def put_daily_challenge_progress(self, progress: DailyChallengeProgress) -> None:
+        with self._lock:
+            self._inner.put_daily_challenge_progress(progress)
+            self._set_dirty()
+
+    def get_daily_challenge_progress(self, progress_id: str):
+        with self._lock:
+            return self._inner.get_daily_challenge_progress(progress_id)
+
+    def list_daily_challenge_progress(self, *, user_id: str, day: str):
+        with self._lock:
+            return self._inner.list_daily_challenge_progress(user_id=user_id, day=day)
+
+    def get_token_movement(self, movement_id: str):
+        with self._lock:
+            return self._inner.get_token_movement(movement_id)
 
     def user_code_is_claimed(self, code):
         with self._lock:

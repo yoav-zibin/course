@@ -26,6 +26,7 @@ TokenMovementReason = Literal[
     "sign_in_bonus", "daily_login", "started_match", "left_match", "match_ended",
     "match_payout", "account_merged", "account_deleted", "cosmetic_purchase",
     "mission_reward", "streak_freeze", "streak_revive",
+    "match_win", "challenge_reward", "streak_bonus", "store_purchase",
 ]
 
 
@@ -40,6 +41,12 @@ class TokenMovement:
     reason: TokenMovementReason
     created_at: dt.datetime
     match_id: str | None = None
+    # What produced the movement (a match id, a challenge source, a purchase
+    # key). Defaults to empty so ledger rows written before sources existed
+    # still load. Reward and purchase entries carry a deterministic id,
+    # sha256(user|reason|source), so a replayed grant or charge is absorbed
+    # by the insert-only ledger instead of paying twice (see core_rewards).
+    source: str = ""
 
 
 # Historical experiment kinds remain readable in persisted snapshots.
@@ -87,6 +94,40 @@ class GamePopularity:
     game_id: str
     matches_started: int
     score: int
+
+
+@dataclass(frozen=True, kw_only=True)
+class PlayerStats:
+    """One player's incremental competitive record.
+
+    Updated inside the match finish transaction (the GamePopularity
+    precedent): request handlers never scan the match history to build it,
+    because the query store caps match listings at 100.
+    """
+
+    user_id: str
+    wins: int = 0
+    losses: int = 0
+    draws: int = 0
+    matches_played: int = 0
+    tokens_earned: int = 0
+    played_game_ids: tuple[str, ...] = ()
+    last_played_at: dt.datetime | None = None
+
+
+@dataclass(frozen=True, kw_only=True)
+class DailyChallengeProgress:
+    """One user's progress on one daily challenge on one New York day."""
+
+    id: str
+    user_id: str
+    day: str
+    challenge_id: str
+    progress: int = 0
+    target: int = 0
+    completed: bool = False
+    rewarded: bool = False
+    games_seen: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -195,6 +236,18 @@ class User:
     free_tokens_granted: int | None = None
     # UTC calendar day of the most recent verified-login reward.
     last_token_grant_day: str | None = None
+    # Core rewards (see core_rewards): the current play streak, counted in
+    # America/New_York calendar days and updated lazily when a match
+    # finishes. Defaults so older data files load.
+    streak_count: int = 0
+    streak_last_play_day: str | None = None
+    streak_best: int = 0
+    # Store v1 items the user bought (core_rewards.STORE_CATALOG ids),
+    # oldest first. Distinct from the cosmetics store ids above.
+    owned_store_item_ids: tuple[str, ...] = ()
+    # Reward tokens earned while minting was not allowed (guest account, or
+    # a staked match). They are minted, once, when the account verifies.
+    unminted_reward_tokens: int = 0
     # The store cosmetics (see cosmetics.py) the user has bought, oldest first.
     # Defaults to empty so older data files load.
     owned_cosmetic_ids: tuple[str, ...] = ()
