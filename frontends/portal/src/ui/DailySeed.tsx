@@ -2,7 +2,6 @@ import React, {useEffect, useState} from 'react';
 import {View} from 'react-native';
 import {Button, Card, Choices, Copy, Dialog, Row, Title, colors} from './components';
 import {useApp} from './context';
-import {GameCover} from './GameCover';
 import {copyText} from '../platform/i18n';
 import type {Game, LocalMatch, Match} from '../core/types';
 
@@ -12,6 +11,10 @@ import type {Game, LocalMatch, Match} from '../core/types';
 // the server and starts the local computer match under the reserved id
 // and the day's seed. Results are recorded by the server only after the
 // finished match syncs back and its play is replayed and verified.
+//
+// The card is deliberately compact, like DailyPanel: the catalog's game
+// rows lazy-load within a small margin of the first screen, so a tall
+// card on top would push the first row out of that margin on phones.
 
 export interface DailySeedResult {
   kind: string; margin: number | null; moves: number;
@@ -73,11 +76,17 @@ export function DailySeedCard() {
   }, [accountId, p.baseUrl, p.network]);
 
   if (!p.account) {
-    return <Card testID="daily-seed-card">
-      <Copy small style={{fontWeight: '800', color: colors.accent}}>{copyText('DAILY SEED')}</Copy>
-      <Title small>{copyText("Today's seeded challenge")}</Title>
-      <Copy muted>{copyText('One game, one seed, everyone plays the same match against the computer. Log in to play your ranked attempt.')}</Copy>
-      <Row><Button compact secondary onPress={openAccount}>{copyText('Log in')}</Button></Row>
+    // A slim strip, not a full card: for signed-out visitors the catalog's
+    // first game row must stay within its lazy-load margin (see the note
+    // at the top of this file).
+    return <Card testID="daily-seed-card" style={{padding: 14, gap: 8}}>
+      <Row style={{justifyContent: 'space-between', flexWrap: 'nowrap'}}>
+        <View style={{flex: 1, gap: 2}}>
+          <Copy small style={{fontWeight: '800', color: colors.accent}}>{copyText('DAILY SEED')}</Copy>
+          <Title small>{copyText("Today's seeded challenge")}</Title>
+        </View>
+        <Button compact secondary onPress={openAccount}>{copyText('Log in to play')}</Button>
+      </Row>
     </Card>;
   }
   if (error && !today) {
@@ -94,27 +103,27 @@ export function DailySeedCard() {
   }
   const game = findGame(p, today.game_id);
   const statusLine = today.status === 'ranked' && today.result
-    ? copyText('You finished: {v0} · Rank #{v1}', {v0: resultLabel(today.result.kind), v1: today.result.rank ?? '—'})
+    ? copyText('You finished: {v0} · Rank #{v1} · Streak {v2}', {v0: resultLabel(today.result.kind), v1: today.result.rank ?? '—', v2: today.streak.current})
     : today.status === 'started'
-      ? copyText('Your ranked attempt is in progress — finish it today to make it count.')
-      : copyText('Your first play today is ranked. Later plays are practice.');
+      ? copyText('Ranked attempt in progress · Streak {v0} · Best {v1}', {v0: today.streak.current, v1: today.streak.best})
+      : copyText('First play today is ranked · Streak {v0} · Best {v1}', {v0: today.streak.current, v1: today.streak.best});
   return <Card testID="daily-seed-card">
     <Row style={{justifyContent: 'space-between'}}>
       <Copy small style={{fontWeight: '800', color: colors.accent}}>{copyText('DAILY SEED')}</Copy>
-      <Copy small muted>{today.date}</Copy>
+      <Copy small muted>{today.date} · {copyText('Seed {v0}', {v0: today.seed})}</Copy>
     </Row>
-    <Title small>{today.game_name}</Title>
-    {game && <GameCover uri={game.cover_url ? new URL(game.cover_url, p.baseUrl).href : undefined} label={today.game_name}/>}
-    <Copy muted>{copyText('Seed {v0} · Same setup for everyone today, against the computer.', {v0: today.seed})}</Copy>
-    <Copy>{statusLine}</Copy>
-    <Copy small muted>{copyText('Streak: {v0} day(s) · Best {v1} · Prizes: {v2} tokens split 30/20/10 to the top 3, paid at midnight ET.', {v0: today.streak.current, v1: today.streak.best, v2: today.prize_pool_tokens})}</Copy>
+    <Row style={{justifyContent: 'space-between'}}>
+      <Title small>{today.game_name}</Title>
+      <Copy small muted>{copyText('{v0} tokens · 30/20/10', {v0: today.prize_pool_tokens})}</Copy>
+    </Row>
+    <Copy small>{statusLine}</Copy>
     <Row>
-      <Button testID="daily-seed-play" disabled={!game} onPress={() => game && run(() => p.actions.startDailySeedChallenge(game))}>
+      <Button compact testID="daily-seed-play" disabled={!game} onPress={() => game && run(() => p.actions.startDailySeedChallenge(game))}>
         {today.status === 'ranked' ? copyText('Play again (practice)') : copyText('Play today’s challenge')}
       </Button>
-      <Button secondary onPress={() => setBoardOpen(true)}>{copyText('Leaderboard')}</Button>
+      <Button compact secondary onPress={() => setBoardOpen(true)}>{copyText('Leaderboard')}</Button>
+      {!game && <Copy small muted>{copyText('Loading the game…')}</Copy>}
     </Row>
-    {!game && <Copy small muted>{copyText('Loading the game…')}</Copy>}
     <DailySeedLeaderboardDialog visible={boardOpen} onClose={() => setBoardOpen(false)}/>
   </Card>;
 }
@@ -153,6 +162,7 @@ export function DailySeedLeaderboardDialog({visible, onClose}: {visible: boolean
         ? copyText('{v0} · {v1}', {v0: board.game_name, v1: board.date})
         : board.date}
         {board.finalized ? copyText(' · Final — prizes paid') : ''}</Copy>
+      <Copy small muted>{copyText('Ranked by result, then the game’s score, then fewest moves. The 60-token pool pays 30/20/10 to the top 3 at midnight ET; ties split.')}</Copy>
       {board.entries.length === 0 && <Copy muted>{copyText('No ranked results yet. Be the first to play today’s challenge.')}</Copy>}
       {board.entries.map(entry => (
         <View key={entry.user_id} style={{flexDirection: 'row', alignItems: 'center', gap: 10}}>
