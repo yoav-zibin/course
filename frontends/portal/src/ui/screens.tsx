@@ -13,8 +13,6 @@ import {text, useApp} from './context';
 import {MatchOutcome} from './MatchOutcome';
 import {GameInstructions} from './GameInstructions';
 import {Walkthrough} from './Walkthrough';
-import {WalkthroughDraft} from './WalkthroughDraft';
-import {WALKTHROUGH_DRAFT_COPY} from './walkthroughDraftExport';
 import {walkthroughOf} from '../game/walkthrough';
 import {matchGameName} from './match-game';
 import {GameSearch} from './GameSearch';
@@ -178,7 +176,6 @@ export function GameDetail() {
   const [ratingBracket,setRatingBracket]=useState<{scope:string;lower:number;upper:number}>();
   const [rulesExpanded,setRulesExpanded]=useState(false);
   const [walkthroughOpen,setWalkthroughOpen]=useState(false);
-  const [draftOpen,setDraftOpen]=useState(false);
   const bracketScope=JSON.stringify([p.baseUrl,p.account?.id,game?.id]);
   const bracketGameId=game?.allowed_player_counts.some(count=>count>1)?game.id:null;
   useEffect(()=>{
@@ -191,7 +188,7 @@ export function GameDetail() {
     }).catch(()=>{});
     return ()=>{current=false;};
   },[p.account?.id,p.network,p.actions,bracketGameId,bracketScope]);
-  useEffect(()=>{setRulesExpanded(false);setSelectedPlayers(null);setWalkthroughOpen(false);setDraftOpen(false);},[game?.id]);
+  useEffect(()=>{setRulesExpanded(false);setSelectedPlayers(null);setWalkthroughOpen(false);},[game?.id]);
   useEffect(()=>{setOnlineSetup(false);setSetupError('');},[game?.id,p.account?.id]);
   useEffect(()=>{
     if(Platform.OS==='web')return;
@@ -226,10 +223,6 @@ export function GameDetail() {
   // A walkthrough needs the full downloaded package: catalog summaries
   // carry neither the script's board nor the rules it plays through.
   const hasWalkthrough=Boolean(walkthroughOf(game)&&game.server_code&&game.declarative_ui);
-  // Drafting one needs the same full package, but nothing else: it is a
-  // local, read-only tool, so every person gets it for every such game,
-  // with or without a published walkthrough, account, or ownership.
-  const canDraftWalkthrough=Boolean(game.server_code&&game.declarative_ui&&game.allowed_player_counts?.length);
   const counts=game.allowed_player_counts;
   const multiplayerCounts=counts.filter(count=>count>1);
   const defaultPlayers=multiplayerCounts.length?Math.min(...multiplayerCounts):counts[0];
@@ -291,13 +284,10 @@ export function GameDetail() {
   ].filter(Boolean);
   if(walkthroughOpen&&hasWalkthrough)
     return <Walkthrough key={`${game.id}:${game.version}`} game={game} onExit={()=>setWalkthroughOpen(false)}/>;
-  if(draftOpen&&canDraftWalkthrough)
-    return <WalkthroughDraft key={`${game.id}:${game.version}:${p.locale}`} game={game} onExit={()=>setDraftOpen(false)}/>;
   return <>
     <Card style={{borderTopWidth:3,borderTopColor:colors.purple}}>
       <Row style={{justifyContent:'space-between',alignItems:'flex-start',flexWrap:'nowrap'}}><View style={{flex:1,minWidth:0,gap:8}}><Title>{game.name}</Title><Copy muted>{game.description}</Copy>{game.renderer_type!=='html'&&<GameRating gameId={game.id}/>}{counts.length===1&&<Copy small style={{color:colors.blue}}>{playerCountLabel(counts[0])}</Copy>}</View>{game.renderer_type!=='html'&&<Pressable testID="game-favorite-toggle" accessibilityRole="button" accessibilityLabel={favoriteLabel} accessibilityState={{checked:isFavorite,busy:favoriteSaving,disabled:favoriteSaving}} disabled={favoriteSaving} onPress={toggleFavorite} style={({pressed})=>[s.favoriteButton,pressed&&{opacity:0.7}]}><Copy style={{fontSize:32,lineHeight:38,fontWeight:'700',color:isFavorite?'#ffd43b':'#fff',textShadowColor:'#000',textShadowOffset:{width:0,height:1},textShadowRadius:2}}>{isFavorite?'★':'☆'}</Copy></Pressable>}</Row>
-      <Row><Button secondary compact testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button>{hasWalkthrough&&<Button compact testID="game-detail-walkthrough" onPress={()=>setWalkthroughOpen(true)}>{t('ui.portal.walkthrough','Walkthrough')}</Button>}{canDraftWalkthrough&&<Button secondary compact testID="game-detail-walkthrough-draft" onPress={()=>setDraftOpen(true)}>{copyText(WALKTHROUGH_DRAFT_COPY.suggest)}</Button>}</Row>
-      {canDraftWalkthrough&&<Copy small muted>{copyText(WALKTHROUGH_DRAFT_COPY.entryHint)}</Copy>}
+      <Row><Button secondary compact testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button>{hasWalkthrough&&<Button compact testID="game-detail-walkthrough" onPress={()=>setWalkthroughOpen(true)}>{t('ui.portal.walkthrough','Walkthrough')}</Button>}</Row>
       {rulesExpanded&&(hasInstructions
         ? <GameInstructions game={game}/>
         : <Copy muted accessibilityLiveRegion="polite">{p.selectedGameLoading
