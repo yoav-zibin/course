@@ -4,6 +4,6 @@ export function subscribeAuthHandoff(_baseUrl: string, _onAuth: (auth: any) => v
   return () => {};
 }
 
-export function takeStoredAuthResponse(): any | null {
+export async function takeStoredAuthResponse(): Promise<any | null> {
   return null;
 }

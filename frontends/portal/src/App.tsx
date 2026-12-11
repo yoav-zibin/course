@@ -101,12 +101,13 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   useEffect(()=>{setCall(null);setIncomingCall(null);},[chatScope]);
   // OAuth callbacks and magic links hand the session back on the web: a
   // buildplay-auth postMessage to this window, or the stored response the
-  // handoff page leaves in localStorage before returning to the portal.
+  // handoff page leaves in shared device storage before returning to the portal.
   useEffect(()=>{
     if(Platform.OS!=='web'||!p.ready||!p.baseUrl)return;
-    const stored=takeStoredAuthResponse();
-    if(stored)void p.actions.importLogin(stored).catch(()=>{});
-    return subscribeAuthHandoff(p.baseUrl,auth=>{void p.actions.importLogin(auth).catch(()=>{});});
+    let active=true;
+    void takeStoredAuthResponse().then(stored=>{if(active&&stored)void p.actions.importLogin(stored).catch(()=>{});}).catch(()=>{});
+    const unsubscribe=subscribeAuthHandoff(p.baseUrl,auth=>{void p.actions.importLogin(auth).catch(()=>{});});
+    return ()=>{active=false;unsubscribe();};
   },[p.ready,p.baseUrl]);
   const [account, setAccount] = useState<boolean|null>(null);
   const [menuDestination,setMenuDestination]=useState<'account'|'inbox'|null>(null);

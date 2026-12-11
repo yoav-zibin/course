@@ -3,9 +3,10 @@ import {
   authFromHandoffMessage,
   authFromStorageValue,
 } from '../core/feature-bundle';
+import {getItem, removeItem} from './storage';
 
 // Web delivery for OAuth and magic link sign-in. The server callback page
-// posts the session to its opener and also leaves it in localStorage, then
+// posts the session to its opener and also leaves it in shared device storage, then
 // navigates to the portal. Listen for the message and pick up the stored
 // copy on load; both paths hand the same AuthResponse to the caller.
 export function subscribeAuthHandoff(baseUrl: string, onAuth: (auth: any) => void): () => void {
@@ -18,10 +19,10 @@ export function subscribeAuthHandoff(baseUrl: string, onAuth: (auth: any) => voi
   return () => window.removeEventListener('message', receive);
 }
 
-export function takeStoredAuthResponse(): any | null {
+export async function takeStoredAuthResponse(): Promise<any | null> {
   try {
-    const raw = window.localStorage.getItem(AUTH_RESPONSE_STORAGE_KEY);
-    if (raw) window.localStorage.removeItem(AUTH_RESPONSE_STORAGE_KEY);
+    const raw = await getItem(AUTH_RESPONSE_STORAGE_KEY);
+    if (raw) await removeItem(AUTH_RESPONSE_STORAGE_KEY);
     return authFromStorageValue(raw);
   } catch {
     return null;

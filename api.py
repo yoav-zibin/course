@@ -1126,18 +1126,20 @@ def _public_base(request: Request) -> str:
 def _auth_handoff_response(auth: AuthResponse, request: Request) -> HTMLResponse:
     """Hands a fresh session to the portal page, following app_auth.py's
     browser handoff idea: the callback page posts the session to its opener
-    and also leaves it in localStorage for the portal to pick up, then goes
+    and also leaves it in shared device storage for the portal to pick up,
+    then goes
     to the portal. The credentials travel in the page body, never in a URL."""
     payload = json.dumps(auth.model_dump(mode="json")).replace("</", "<\\/")
     origin = json.dumps(_public_base(request))
     page = (
         "<!doctype html><html><head><meta charset=\"utf-8\">"
         "<title>Signing you in</title></head><body>"
-        "<p>Signing you in...</p><script>"
+        "<p>Signing you in...</p>"
+        "<script src=\"/static/shared/device-storage.js?v=1\"></script><script>"
         f"const auth = {payload};"
-        "try { localStorage.setItem('game-platform.auth-response', JSON.stringify(auth)); } catch (e) {}"
         f"try {{ if (window.opener) window.opener.postMessage({{type: 'buildplay-auth', auth}}, {origin}); }} catch (e) {{}}"
-        "location.replace('/portal');"
+        "const go = () => location.replace('/portal');"
+        "try { BuildPlayStorage.setItem('game-platform.auth-response', JSON.stringify(auth)).then(go, go); } catch (e) { go(); }"
         "</script></body></html>"
     )
     return HTMLResponse(page, headers={"Cache-Control": "no-store"})
