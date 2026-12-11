@@ -50,7 +50,8 @@ PY
 case "${SCENARIO:-board}" in
   board) actions=(SelectChecker OpenReport DragChecker CommitChecker) ;;
   landscape) actions=(CommitLandscapeChecker TapLandscapeChecker) ;;
-  *) echo "Expected board or landscape scenario" >&2; exit 2 ;;
+  report-keyboard) actions=(ReportKeyboard) ;;
+  *) echo "Expected board, landscape, or report-keyboard scenario" >&2; exit 2 ;;
 esac
 for action in "${actions[@]}"; do
   xcrun simctl terminate "$sim" "$bundle" 2>/dev/null || true
@@ -66,6 +67,7 @@ for action in "${actions[@]}"; do
     CommitChecker) verify_move "$results/legal-drop.json" ;;
     CommitLandscapeChecker) verify_move "$results/landscape-drop.json" ;;
     TapLandscapeChecker) verify_move "$results/landscape-tap.json" ;;
+    ReportKeyboard) xcrun simctl io "$sim" screenshot "$results/report-keyboard.png" ;;
     *) xcrun xcresulttool get test-results metrics --path "$results/$action.xcresult" > "$results/$action.json" ;;
   esac
 done
