@@ -113,7 +113,7 @@ def test_admin_test_account_tag_refreshes_live_referral_totals(ram_store):
         totals = api.ok("GET", summary)["summary"]
         assert totals["users"] == 2 and totals["invited_users"] == 0
         assert totals["biggest_tree"] == 1
-        assert api.ok("GET", users, params={"q": test_user})["items"] == []
+        assert api.ok("GET", users, params={"q": "test"})["items"] == []
         assert {row["id"] for row in api.ok("GET", users, params={"parent_id": ""})["items"]} == {inviter, recruit}
         assert store.get_user(recruit).invited_by_user_id == test_user
         admin_rows = api.ok("GET", "/v2/admin/users")["items"]
