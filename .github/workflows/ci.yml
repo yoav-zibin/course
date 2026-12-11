@@ -1,4 +1,4 @@
-# Unit tests + Playwright UI tests on every push/PR; deploys to the Google Cloud VM
+ Unit tests + Playwright UI tests on every push/PR; deploys to the Google Cloud VM
 # when both pass on a push to main.
 name: CI/CD
 
@@ -382,8 +382,8 @@ jobs:
           python3 - "$GH_OAUTH_SECRET" "$DC_OAUTH_SECRET" <<'PYEOF'
           import json, sys
           payload = {
-              "github": {"client_id": "Ov23lihX9sg3FKIjK475", "client_secret": sys.argv[1], "redirect_uri": "https://buildplay.fun/auth/oauth/github/callback"},
-              "discord": {"client_id": "1580951231487283350", "client_secret": sys.argv[2], "redirect_uri": "https://buildplay.fun/auth/oauth/discord/callback"},
+              "github": {"client_id": "Ov23liKlSJYaqX0WodN3", "client_secret": sys.argv[1], "redirect_uri": "https://buildplay.fun/auth/oauth/github/callback"},
+              "discord": {"client_id": "1581052895367921766", "client_secret": sys.argv[2], "redirect_uri": "https://buildplay.fun/auth/oauth/discord/callback"},
           }
           with open("/tmp/buildplay-oauth-payload.json", "w") as f:
               json.dump(payload, f)
