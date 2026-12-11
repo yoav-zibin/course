@@ -23,23 +23,30 @@ def load_repair(patch_name):
 
 def update_fields(game, repair):
     spec = copy.deepcopy(game["declarative_ui"])
+    schemas = game["game_schemas"]
     with tempfile.TemporaryDirectory() as working_dir:
         directory = Path(working_dir)
         ui = directory / "ui.js"
         server = directory / "server.js"
+        schema_file = directory / "game-schemas.json"
         ui.write_text(spec["ui_code"].rstrip("\n") + "\n", encoding="utf-8")
         server_source = game["server_code"].rstrip("\n") + "\n"
         server.write_text(server_source, encoding="utf-8")
+        schema_file.write_text(json.dumps(schemas, ensure_ascii=False, sort_keys=True, indent=2) + "\n",
+                               encoding="utf-8")
         subprocess.run(["patch", "--batch", "--fuzz=0", "-p1", "-i", str(REPAIRS / repair["patch"])],
                        cwd=working_dir, check=True, stdout=subprocess.DEVNULL)
         spec["ui_code"] = ui.read_text(encoding="utf-8")
         patched_server = server.read_text(encoding="utf-8")
+        patched_schemas = json.loads(schema_file.read_text(encoding="utf-8"))
     if source := repair.get("ui_source"):
         if spec["ui_code"] != (REPAIRS.parent / "declarative" / source).read_text(encoding="utf-8"):
             raise ValueError("The repair patch and authored reducer differ")
     fields = {"declarative_ui": spec}
     if patched_server != server_source:
         fields["server_code"] = patched_server
+    if patched_schemas != schemas:
+        fields["game_schemas"] = patched_schemas
     if strings := repair.get("strings"):
         (dictionary,) = re.findall(r"^const DICT = new Set\((\[[^\n]+\])\);$", game["server_code"], re.MULTILINE)
         marker = "__RULES_DICTIONARY__"

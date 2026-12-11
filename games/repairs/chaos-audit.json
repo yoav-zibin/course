@@ -44,5 +44,10 @@
     "id": "881012c7-c713-4dba-a617-0f7d9b82a48f",
     "version": 8,
     "patch": "azul-v8-final-scoring.patch"
+  },
+  {
+    "id": "77966bda-b2cc-443c-acf7-1e2c22a33f88",
+    "version": 3,
+    "patch": "hero-realms-v3-played-cards.patch"
   }
 ]
