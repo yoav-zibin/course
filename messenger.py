@@ -184,7 +184,7 @@ def thread(platform, members, title=""):
     return room
 
 
-def deliver(platform, room, sender, kind, text, nonce, *, notify=True):
+def deliver(platform, room, sender, kind, text, nonce, *, notify=True, attachment=None):
     store = platform._store
     previous = store.ref("messenger_receipts", json.dumps([room["id"], sender, str(nonce)]))
     if store.raw_get(previous):
@@ -194,6 +194,8 @@ def deliver(platform, room, sender, kind, text, nonce, *, notify=True):
     if len(users) == 2 and any(sender in u.blocked_user_ids or u.id in author.blocked_user_ids for u in users):
         raise HTTPException(403, "Conversation unavailable")
     event = {"id": str(nonce), "room": room, "sender": sender, "kind": kind, "text": text}
+    if attachment:
+        event["attachment"] = attachment
     push_proofs = {}
     recipients = []
     sender_page = None
@@ -216,7 +218,8 @@ def deliver(platform, room, sender, kind, text, nonce, *, notify=True):
         title = author.display_name[:80]
         if len(room["members"]) > 2:
             title += " · " + (room["title"] or "Group chat")
-        body = text[:180] + ("…" if len(text) > 180 else "") if kind == "text" else {"audio": "Incoming audio call · Tap to respond", "video": "Incoming video call · Tap to respond", "match": "Game invitation"}[kind]
+        body = text[:180] + ("…" if len(text) > 180 else "") if kind == "text" else {"audio": "Incoming audio call · Tap to respond", "video": "Incoming video call · Tap to respond", "match": "Game invitation",
+                    "photo": "Photo", "movie": "Video", "file": "File attachment"}[kind]
         entry = UserNotification(id=platform._new_notification_id(), event=kind, title=title,
                                  body=body, url=f"/portal#chat={room['id']}&sender={sender}&message={nonce}", created_at=platform._clock())
         if kind in ("audio", "video"):
@@ -454,3 +457,5 @@ def install(app):
 
     from game_platform.messenger_calls import install as install_calls
     install_calls(app)
+    from game_platform.messenger_media import install as install_media
+    install_media(app)

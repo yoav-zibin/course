@@ -14,7 +14,8 @@ def simulated_entitlements(identifier):
     if not isinstance(identifier, str) or not re.fullmatch(r'[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+', identifier):
         raise ValueError('Expected a resolved simulator bundle identifier')
     group = f'{SIMULATOR_PREFIX}.{identifier}'
-    return {'application-identifier': group, 'keychain-access-groups': [group]}
+    return {'application-identifier': group, 'keychain-access-groups': [group],
+            'com.apple.security.application-groups': ['group.' + identifier.removesuffix('.expo-sharing-extension')]}
 
 
 def prepare(directory, identifier, run=subprocess.run):
@@ -37,3 +38,4 @@ if __name__ == '__main__':
     parser.add_argument('bundle_identifier')
     arguments = parser.parse_args()
     prepare(arguments.directory, arguments.bundle_identifier)
+    prepare(arguments.directory / "extension", arguments.bundle_identifier + ".expo-sharing-extension")

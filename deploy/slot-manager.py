@@ -75,7 +75,7 @@ def worker(port, fd=None):
     slot = SLOTS / str(port)
     command = [str(slot / "venv/bin/python"), "-P", "-m", "game_platform.main",
                "--config", str(ROOT / "config.json"), "--slot-port", str(port)]
-    env = {**os.environ, "PYTHONPATH": str(slot)}
+    env = {**os.environ, "PYTHONPATH": str(slot), "BUILDPLAY_CHAT_MEDIA_DIR": "/var/lib/buildplay-chat-media"}
     env.pop("NOTIFY_SOCKET", None)
     if fd is None:
         return command, env

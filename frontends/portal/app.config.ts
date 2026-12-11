@@ -51,7 +51,11 @@ const config: ExpoConfig = {
     adaptiveIcon: { foregroundImage: './assets/icon.png', backgroundColor: '#10141f' }, allowBackup: false, versionCode: androidVersionCode },
   web: { bundler: 'metro', output: 'single', favicon: './assets/icon.png', name: 'BuildPlay' },
   experiments: { baseUrl: '/static/app' },
-  plugins: [['expo-contacts', {contactsPermission:'Find your friends on BuildPlay and choose whom to invite.'}], ['expo-secure-store', {configureAndroidBackup:false}], 'expo-status-bar',
+  plugins: [['expo-sharing', {
+    ios: {enabled: true, activationRule: {supportsText: true, supportsWebUrlWithMaxCount: 10,
+      supportsImageWithMaxCount: 10, supportsMovieWithMaxCount: 10, supportsFileWithMaxCount: 10, supportsAttachmentsWithMaxCount: 10}},
+    android: {enabled: true, singleShareMimeTypes: ['*/*'], multipleShareMimeTypes: ['*/*']},
+  }], ['expo-contacts', {contactsPermission:'Find your friends on BuildPlay and choose whom to invite.'}], ['expo-secure-store', {configureAndroidBackup:false}], 'expo-status-bar',
     ['expo-notifications', {defaultChannel: 'matches', enableRemoteNotifications: iosPushEnabled,
       mode: process.env.BUILDPLAY_APNS_ENVIRONMENT === 'development' ? 'development' : 'production'}], './plugins/withPortalNative'],
   extra: { apiUrl: process.env.EXPO_PUBLIC_API_URL || 'https://buildplay.fun',

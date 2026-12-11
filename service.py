@@ -1154,7 +1154,7 @@ class GamePlatform:
                 self._store.put_user(user)
             return user
 
-    def friend_by_code(self, caller_id: str, code: str) -> User:
+    def friend_by_code(self, caller_id: str, code: str, *, add: bool = True) -> User:
         with self._lock:
             uid = self._store.user_id_for_code(code.strip().lower())
             friend = self._opponent_account(uid) if uid else None
@@ -1167,7 +1167,7 @@ class GamePlatform:
             if friend.id == owner.id:
                 raise InvalidRequestError("choose another player's code")
             aliases = {friend.id, *friend.replaced_user_ids}
-            if friend.id not in owner.friend_ids or owner.previous_opponent_ids & aliases:
+            if add and (friend.id not in owner.friend_ids or owner.previous_opponent_ids & aliases):
                 self._store.put_user(replace(owner, friend_ids=(owner.friend_ids - aliases) | {friend.id},
                                              previous_opponent_ids=owner.previous_opponent_ids - aliases))
             return friend

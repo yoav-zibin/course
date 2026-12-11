@@ -4,6 +4,7 @@ Wants=network-online.target
 After=network-online.target game-platform.service
 
 [Service]
+Environment=BUILDPLAY_CHAT_MEDIA_DIR=/var/lib/buildplay-chat-media
 Type=oneshot
 User=root
 WorkingDirectory=/opt/game-platform
@@ -17,4 +18,5 @@ Nice=10
 NoNewPrivileges=true
 PrivateTmp=true
 ProtectSystem=strict
+ReadWritePaths=-/var/lib/buildplay-chat-media
 ProtectHome=read-only

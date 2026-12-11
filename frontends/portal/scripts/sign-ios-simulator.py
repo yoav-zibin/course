@@ -59,6 +59,12 @@ def simulator_metadata(app):
 def nested_code(app):
     targets = []
     for path in app.rglob("*"):
+        if path == app / "PlugIns/expo-sharing-extension.appex" and not path.is_symlink():
+            _, extension_id, _ = simulator_metadata(path)
+            if extension_id != simulator_metadata(app)[1] + ".expo-sharing-extension":
+                raise ValueError("Unexpected share extension identity")
+            targets.append(path)
+            continue
         if path.suffix in (".app", ".appex"):
             raise ValueError("Nested apps/extensions need their own signing identity")
         if path.suffix == ".framework" and path.is_dir() or path.suffix == ".dylib" and path.is_file():

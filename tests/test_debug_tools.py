@@ -152,6 +152,8 @@ def test_debug_endpoints_are_not_in_the_api_schema(api: Api) -> None:
         "/messenger/push-delivered",
         "/messenger/rooms",
         "/messenger/rooms/{room_id}",
+        "/messenger/rooms/{room_id}/attachments/{nonce}",
+        "/messenger/rooms/{room_id}/attachments/{sender}/{nonce}",
         "/messenger/rooms/{room_id}/calls/{call_id}",
         "/messenger/rooms/{room_id}/calls/{call_id}/join",
         "/messenger/rooms/{room_id}/info",

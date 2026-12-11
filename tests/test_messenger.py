@@ -239,3 +239,22 @@ def test_list_previews_keep_private_unread_counts_and_mute_calls():
     send("audio")
     assert len(notifier.messages) == 5
     assert [i["kind"] for i in api.ok("GET", path, as_user=first)["items"]] == ["text", "video", "audio"]
+
+
+def test_attachment_delivery_retry_and_recipient_access(tmp_path, monkeypatch):
+    monkeypatch.setenv("BUILDPLAY_CHAT_MEDIA_DIR", str(tmp_path))
+    api = Api(store=query_store("chat_files"))
+    alice, bob, other = [api.new_user(n) for n in ("Alice", "Bob", "Other")]
+    room = api.ok("POST", "/messenger/rooms", as_user=alice, json={"members": [bob]})
+    path = "/messenger/rooms/" + room["id"]
+    nonce = str(uuid.uuid4())
+    upload = path + "/attachments/" + nonce + "?filename=clip.mp4"
+    headers = {"X-User-Id": alice, "X-User-Password": api.passwords_by_user_id[alice], "Content-Type": "video/mp4"}
+    for _ in range(2):
+        assert api.client.put(upload, headers=headers, content=b"sample video").status_code == 200
+    assert api.client.put(upload, headers=headers, content=b"different video").status_code == 409
+    messages = api.ok("GET", path, as_user=bob)["items"]
+    assert [(m["kind"], m["text"]) for m in messages] == [("movie", "clip.mp4")]
+    download = path + "/attachments/" + alice + "/" + nonce
+    assert api.request("GET", download, as_user=other).status_code == 404
+    assert api.request("GET", download, as_user=bob).content == b"sample video"

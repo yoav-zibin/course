@@ -41,6 +41,18 @@ self.addEventListener('fetch',event=>{
   const url=new URL(request.url);
   if(url.origin!==location.origin)return;
 
+  if(url.pathname==='/portal/share'&&request.method==='POST'){
+    event.respondWith((async()=>{
+      const cache=await caches.open('buildplay-incoming');
+      for(const key of await cache.keys()){
+        if(Number(new URL(key.url).searchParams.get('at'))<Date.now()-86400000)await cache.delete(key);
+      }
+      const key='/portal/share/'+crypto.randomUUID()+'?at='+Date.now();
+      await cache.put(key,new Response(request.body,{headers:{'Content-Type':request.headers.get('Content-Type')}}));
+      return Response.redirect(new URL('/portal?incoming='+encodeURIComponent(key)+'#chats',url),303);
+    })());
+    return;
+  }
   const navigation=request.mode==='navigate';
   const page=navigation&&(['/','/portal','/static/portal.html','/static/welcome.html','/static/app/','/static/app/index.html'].includes(url.pathname)||new RegExp('^/(?:match/[a-z]+|game/[A-Za-z0-9_-]{1,128})/?$').test(url.pathname));
   if(page&&request.method==='GET'){

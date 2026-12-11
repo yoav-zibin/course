@@ -12,15 +12,15 @@ const FLAGS = [
 const unquote = value => String(value).replace(/^"|"$/g, '');
 const quoted = value => '"' + value.replace(/\\/g, '\\\\').replace(/"/g, '\\"') + '"';
 
-function configureProject(project, directory) {
-  const application = project.getTarget('com.apple.product-type.application');
-  if (!application || unquote(application.target.name) !== 'BuildPlay') throw new Error('Expected the BuildPlay application target');
+function configureProject(project, directory, extension=false) {
+  const application = project.getTarget(extension?'com.apple.product-type.app-extension':'com.apple.product-type.application');
+  if (!application || unquote(application.target.name) !== (extension?'expo-sharing-extension':'BuildPlay')) throw new Error('Expected the BuildPlay application target');
   const list = project.pbxXCConfigurationList()[application.target.buildConfigurationList];
   if (!list || !Array.isArray(list.buildConfigurations) || !list.buildConfigurations.length) throw new Error('Missing application build configurations');
   const all = project.pbxXCBuildConfigurationSection();
   const configurations = list.buildConfigurations.map(ref => all[ref.value]);
   for (const configuration of configurations) {
-    if (!configuration?.buildSettings || unquote(configuration.buildSettings.PRODUCT_BUNDLE_IDENTIFIER) !== 'edu.columbia.gameportal.starter') {
+    if (!configuration?.buildSettings || unquote(configuration.buildSettings.PRODUCT_BUNDLE_IDENTIFIER) !== 'edu.columbia.gameportal.starter'+(extension?'.expo-sharing-extension':'')) {
       throw new Error('Simulator preparation requires the starter app identity');
     }
   }
@@ -50,6 +50,7 @@ if (require.main === module) {
   const project = require('xcode').project(path.resolve(projectPath));
   project.parseSync();
   const count = configureProject(project, directory);
+  if(project.getTarget('com.apple.product-type.app-extension'))configureProject(project,path.join(directory,'extension'),true);
   fs.writeFileSync(projectPath, project.writeSync());
   process.stdout.write(`Prepared simulator-only linker sections for ${count} BuildPlay configurations\n`);
 }

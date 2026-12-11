@@ -23,6 +23,7 @@ def test_xml_and_der_are_generated_from_one_private_simulator_identity(tmp_path)
         assert plistlib.loads(Path(arguments[arguments.index('-i') + 1]).read_bytes()) == {
             'application-identifier': 'TESTTEAM00.edu.columbia.gameportal.starter',
             'keychain-access-groups': ['TESTTEAM00.edu.columbia.gameportal.starter'],
+            'com.apple.security.application-groups': ['group.edu.columbia.gameportal.starter'],
         }
         Path(arguments[arguments.index('-o') + 1]).write_bytes(b'der')
     xml, der = prepare.prepare(tmp_path / 'path with spaces', 'edu.columbia.gameportal.starter', run=run)

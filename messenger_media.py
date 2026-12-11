@@ -1,0 +1,82 @@
+"""Room attachments stay outside message pages and are served only to their recipients."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import tempfile
+import uuid
+
+from fastapi import HTTPException, Query, Request
+from fastapi.responses import FileResponse
+from starlette.concurrency import run_in_threadpool
+
+from game_platform.messenger import deliver, ensure_store, room_for
+
+LIMIT = 32 * 1024 * 1024
+INLINE_IMAGES = {"image/png", "image/jpeg", "image/gif", "image/webp", "image/avif", "image/heic", "image/heif"}
+VIDEOS = {"video/mp4", "video/webm", "video/quicktime", "video/3gpp", "video/x-m4v"}
+
+
+def owner_directory(store, sender):
+    root = Path(os.environ.get("BUILDPLAY_CHAT_MEDIA_DIR", Path.home() / ".local/share/buildplay/chat-media"))
+    return root / store.namespace / hashlib.sha256(sender.encode()).hexdigest()
+
+
+def install(app):
+    from game_platform.api import CallerId, Platform
+
+    @app.put("/messenger/rooms/{room_id}/attachments/{nonce}")
+    async def upload(room_id: str, nonce: uuid.UUID, request: Request, platform: Platform,
+                     caller_id: CallerId, filename: str = Query(min_length=1, max_length=200)):
+        store = ensure_store(platform)
+        await run_in_threadpool(room_for, platform, caller_id, room_id)
+        directory = owner_directory(store, caller_id)
+        directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+        mime = request.headers.get("content-type", "").split(";")[0].lower()
+        kind = "photo" if mime in INLINE_IMAGES else "movie" if mime in VIDEOS else "file"
+        media = {"name": Path(filename).name[:200], "mime": mime if kind != "file" else "application/octet-stream"}
+        size = 0
+        digest = hashlib.sha256()
+        with tempfile.NamedTemporaryFile(dir=directory) as temp:
+            async for chunk in request.stream():
+                size += len(chunk)
+                if size > LIMIT:
+                    raise HTTPException(413, "Choose a file of 32 MB or less")
+                digest.update(chunk)
+                temp.write(chunk)
+            if not size:
+                raise HTTPException(400, "The file is empty")
+            temp.flush()
+            def save():
+                with platform._lock:
+                    room = room_for(platform, caller_id, room_id)
+                    ref = store.ref("messenger_receipts", json.dumps([room_id, caller_id, str(nonce)]))
+                    previous = store.raw_get(ref)
+                    if previous:
+                        if previous.get("attachment_digest") != digest.hexdigest():
+                            raise HTTPException(409, "This message already exists")
+                        return
+                    deliver(platform, room, caller_id, kind, media["name"], nonce, attachment=media)
+                    receipt = store.raw_get(ref)
+                    target = directory / digest.hexdigest()
+                    try:
+                        os.link(temp.name, target)
+                    except FileExistsError:
+                        pass
+                    store.raw_put(ref, dict(receipt, attachment_digest=digest.hexdigest(), attachment=media))
+            await run_in_threadpool(save)
+        return {"sent": True}
+
+    @app.get("/messenger/rooms/{room_id}/attachments/{sender}/{nonce}")
+    def download(room_id: str, sender: str, nonce: uuid.UUID, platform: Platform, caller_id: CallerId):
+        store = ensure_store(platform)
+        receipt = store.raw_get(store.ref("messenger_receipts", json.dumps([room_id, sender, str(nonce)]))) or {}
+        if not receipt.get("attachment") or caller_id not in [sender, *receipt["recipients"]]:
+            raise HTTPException(404, "Attachment unavailable")
+        path = owner_directory(store, sender) / receipt["attachment_digest"]
+        if not path.is_file():
+            raise HTTPException(404, "Attachment unavailable")
+        media = receipt["attachment"]
+        return FileResponse(path, media_type=media["mime"], filename=media["name"],
+                            headers={"Cache-Control": "private, no-store", "X-Content-Type-Options": "nosniff",
+                                     "Content-Security-Policy": "sandbox; default-src 'none'"})

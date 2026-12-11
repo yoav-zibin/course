@@ -6,6 +6,8 @@ import {ActivityIndicator, AppState, BackHandler, Linking, Platform, ScrollView,
 import {SafeAreaProvider, SafeAreaView, useSafeAreaInsets} from 'react-native-safe-area-context';
 import {StatusBar} from 'expo-status-bar';
 import {usePortal} from './core';
+import {readIncomingShare} from './platform/chat-share';
+import type {IncomingShare} from './platform/chat-share-types';
 import {nativeLaunch} from './nativeLaunch';
 import {Button, Card, Copy, Dialog, Notice, Row, Title, colors} from './ui/components';
 import {Context, Screen, text} from './ui/context';
@@ -82,6 +84,14 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   const [localOnly]=useState(readLocalUiTest);
   const [screen, setScreen] = useState<Screen>('games');
   const [home,setHome]=useState(!localOnly&&(Platform.OS!=='web'||(!window.location.hash&&!window.location.search)));
+  const [shared,setShared]=useState<IncomingShare|null>(null);
+  const [shareSession,setShareSession]=useState(0);
+  const removeShared=async(id?:string)=>{
+    if(!shared)return;
+    const remaining=id?shared.items.filter(item=>item.id!==id):[];
+    if(!remaining.length)await shared.clear();
+    setShared(current=>current!==shared?current:remaining.length?{...shared,items:remaining}:null);
+  };
   const [pickGame,setPickGame]=useState(0);
   const [chat,setChat]=useState(''),[friend,setFriend]=useState(''),[friendCode,setFriendCode]=useState('');
   const [incomingCall,setIncomingCall]=useState<(Call & {owner:string; caller:string})|null>(null);
@@ -173,6 +183,14 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     onCloseMatchMenu();
     const target=playerLink(raw,routeBase);
     const homeUrl=new URL(raw,routeBase);
+    if(homeUrl.hostname==='expo-sharing'||(Platform.OS==='web'&&homeUrl.pathname==='/portal'&&homeUrl.searchParams.has('incoming'))){
+      const draft=await readIncomingShare();
+      if(draft?.items.length){
+        setShared(draft);setShareSession(n=>n+1);setChat('');setFriend('');setFriendCode('');
+        navigate('chats');setAccount(null);setInbox(null);
+      }
+      return;
+    }
     setHome(!localOnly&&['/','/portal','/portal/'].includes(homeUrl.pathname)&&!homeUrl.search&&!homeUrl.hash);
     if (Platform.OS === 'web' && target?.kind === 'app-login') { setAppSession(target.id); return; }
     if(!attributed)await p.actions.rememberAttribution(raw);
@@ -392,7 +410,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   </>;
   const chatHome=p.messengerAvailable&&home&&screen==='games'&&!p.selectedGameId&&!gameVisible;
   const Chats=(chatHome||screen==='chats')?(require('./ui/Chats') as typeof import('./ui/Chats')).Chats:null;
-  const chatView=Chats&&<Chats readable={!account&&!inbox&&!matchMenuOpen&&!call&&!incomingCall&&!p.notificationPromptReady} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={v=>setCall({...v,owner:chatScope})}/>;
+  const chatView=Chats&&<Chats key={shareSession} shared={shared?.items} removeShared={removeShared} readable={!account&&!inbox&&!matchMenuOpen&&!call&&!incomingCall&&!p.notificationPromptReady} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={v=>setCall({...v,owner:chatScope})}/>;
   const Calls=screen==='calls'?(require('./ui/Chats') as typeof import('./ui/Chats')).Calls:null;
   const Store=screen==='store'?(require('./ui/Store') as typeof import('./ui/Store')).Store:null;
   const CallOverlay=call?(require('./ui/CallOverlay') as typeof import('./ui/CallOverlay')).CallOverlay:null;

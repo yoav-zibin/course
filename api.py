@@ -1477,6 +1477,11 @@ def join_match(platform: Platform, caller_id: CallerId, match_id: str,
     )
 
 
+@router.get("/friends/{user_code}")
+def preview_friend(platform: Platform, caller_id: CallerId, user_code: str) -> UserOut:
+    return UserOut.of(platform.friend_by_code(caller_id, user_code, add=False))
+
+
 @router.put("/friends/{user_code}")
 def add_friend(platform: Platform, caller_id: CallerId, user_code: str) -> UserOut:
     return UserOut.of(platform.friend_by_code(caller_id, user_code))

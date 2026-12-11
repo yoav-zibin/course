@@ -1,7 +1,11 @@
+import {ChatAttachment} from './ChatAttachment';
+import {uploadFile} from '../platform/chat-share';
+import type {DraftItem} from '../platform/chat-share-types';
+import {getDocumentAsync} from 'expo-document-picker';
 import {PresenceDot} from './Presence';
 import {friendInviteUrl} from '../core/links';
 import React,{useCallback,useEffect,useRef,useState} from 'react';
-import {AppState,Dimensions,Platform,Pressable,StyleSheet,TextInput,View,useWindowDimensions} from 'react-native';
+import {AppState,Dimensions,Image,Linking,Platform,Pressable,StyleSheet,Text,TextInput,View,useWindowDimensions} from 'react-native';
 import {randomUUID} from 'expo-crypto';
 import {getItem,setItem} from '../platform/storage';
 import {readContacts,type PhoneContact} from '../platform/contact-book';
@@ -18,10 +22,10 @@ import {matchGameName} from './match-game';
 import {isSinglePlayerMatch} from './match-kind';
 
 type Room={id:string;title:string;members:Record<string,string>};
-type Item={id:string;stamp:number;room:Room;sender:string;kind:'text'|'match'|'audio'|'video';text:string;pageIndex?:number;status?:'delivered'|'read'|'pending'|'sent'};
+type Item={id:string;stamp:number;room:Room;sender:string;kind:'text'|'match'|'audio'|'video'|'photo'|'movie'|'file';text:string;pageIndex?:number;status?:'delivered'|'read'|'pending'|'sent'};
 type ListSummary={room:string;unread:number;muted:boolean;latest:string|null;sender:string|null;status?:Item['status']};
 type Page={summaries?:Record<string,ListSummary>;items:Item[];older:number|null;room?:Room};
-const summary=(i:Item)=>i.kind==='text'?i.text:i.kind==='match'?'Game invitation':i.kind==='video'?'Video call':'Audio call';
+const summary=(i:Item)=>i.kind==='text'?i.text:i.kind==='photo'?'Photo':i.kind==='movie'?'Video':i.kind==='file'?i.text:i.kind==='match'?'Game invitation':i.kind==='video'?'Video call':'Audio call';
 function messageDate(stamp:number,locale:string){
   const date=new Date(stamp),today=new Date();
   const day=(value:Date)=>Date.UTC(value.getFullYear(),value.getMonth(),value.getDate());
@@ -142,7 +146,31 @@ function Avatar({label,index=0,id}:{label:string;index?:number;id?:string}){
   return <View style={[s.avatar,{backgroundColor:['#bacbff','#b3eddf','#efc5e9','#f5d4a1'][index%4]}]}>
     <Copy style={{color:'#192438',fontWeight:'800'}}>{label.trim().slice(0,1).toUpperCase()}</Copy><PresenceDot id={id} overlay/></View>;
 }
-function Thread({room,me,scope,readable,onCall,openInvite,back,onPeople,pickGame,muted,setMuted}:{muted:boolean;setMuted:(muted:boolean)=>Promise<void>;readable:boolean;pickGame:number;room:Room;me:string;scope:string;onCall:(v:Call)=>void;openInvite:(code:string)=>Promise<void>;back:()=>void;onPeople:()=>void}){
+type ShareProps={shared?:DraftItem[];removeShared?:(id?:string)=>Promise<void>};
+function FriendCode({open}:{open:(ids:string[])=>Promise<void>}){
+  const {p,run}=useApp(),api=p.actions.messengerRequest;
+  const [code,setCode]=useState(''),[error,setError]=useState('');
+  const [person,setPerson]=useState<{id:string;display_name:string;picture_url:string;name_color:string}|null>(null);
+  const {pending,perform}=usePendingAction();
+  useEffect(()=>{
+    if(!/^[a-z]{4,128}$/.test(code))return;
+    let active=true;
+    const timer=setTimeout(()=>void api('GET','/friends/'+code).then(result=>{
+      if(active)setPerson(result);
+    },err=>{if(active)setError(err.message);}),200);
+    return ()=>{active=false;clearTimeout(timer);};
+  },[api,code]);
+  return <View style={{gap:8}}><Field label="Friend’s user code" autoCapitalize="none" autoCorrect={false} maxLength={128}
+    value={code} onChangeText={value=>{setPerson(null);setError('');setCode(value.trim().toLowerCase());}}/>
+    {!!error&&<Notice error>{error}</Notice>}
+    {person&&<Row>{person.picture_url?<Image accessibilityLabel={person.display_name} source={{uri:new URL(person.picture_url,p.baseUrl).href}} style={{width:40,height:40,borderRadius:20}}/>:<Avatar label={person.display_name}/>}
+      <PresenceDot id={person.id}/><Copy style={{color:person.name_color||colors.text}}>{person.display_name}</Copy>
+      <Button compact disabled={pending} onPress={()=>perform(()=>run(async()=>{
+        const friend=await api('PUT','/friends/'+code);await open([friend.id]);
+      }))}>Start chat</Button></Row>}
+  </View>;
+}
+function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,back,onPeople,pickGame,muted,setMuted}:ShareProps & {muted:boolean;setMuted:(muted:boolean)=>Promise<void>;readable:boolean;pickGame:number;room:Room;me:string;scope:string;onCall:(v:Call)=>void;openInvite:(code:string)=>Promise<void>;back:()=>void;onPeople:()=>void}){
   const {p,run,openMatch}=useApp();
   const path='/messenger/rooms/'+room.id, feed=useFeed(path,scope);
   const [draft,setDraft]=useState(''),[games,setGames]=useState(false),[query,setQuery]=useState('');
@@ -164,6 +192,25 @@ function Thread({room,me,scope,readable,onCall,openInvite,back,onPeople,pickGame
     return()=>{live=false;clearTimeout(timer);};
   },[query,games,p.actions]);
   const {pending:sendingText,perform:sendText}=usePendingAction();
+  const [picked,setPicked]=useState<DraftItem[]>([]);
+  const mediaAction=usePendingAction();
+  const queued=[...(shared??[]),...picked];
+  const removeItem=async(item:DraftItem)=>{
+    if(shared?.some(row=>row.id===item.id))await removeShared?.(item.id);
+    else setPicked(rows=>rows.filter(row=>row.id!==item.id));
+  };
+  const sendItem=async(item:DraftItem)=>{
+    if(item.text){
+      await p.actions.messengerRequest('POST',path,{nonce:item.id,kind:'text',text:item.text});
+    }else{
+      if((item.size??0)>32*1024*1024)throw new Error('Choose a file of 32 MB or less');
+      const account=p.account!;
+      const url=p.baseUrl+path+'/attachments/'+item.id+'?filename='+encodeURIComponent((item.name||'Attachment').slice(0,200));
+      const result=await uploadFile(url,{'X-User-Id':account.id,'X-User-Password':account.password,'Content-Type':item.mime||'application/octet-stream'},item);
+      if(!result.ok)throw new Error('Could not send attachment ('+result.status+').');
+    }
+    await removeItem(item);await feed.refresh();
+  };
   const [outgoing,setOutgoing]=useState<Item[]>([]);
   const bubbles=useRef(new Map<string,React.ComponentRef<typeof View>>());
   const seen=useRef(new Set<string>());
@@ -238,7 +285,8 @@ function Thread({room,me,scope,readable,onCall,openInvite,back,onPeople,pickGame
       {!earlierMatches.length&&!timeline.length&&<Copy muted>Send the first message or invite the group to a game.</Copy>}
       {timeline.map(i=><View key={messageKey(i)} collapsable={false} ref={view=>{if(view)bubbles.current.set(messageKey(i),view);else bubbles.current.delete(messageKey(i));}} style={[s.bubble,i.sender===me?s.mine:s.theirs]}>
         <Row><PresenceDot id={i.sender}/><Copy small muted>{room.members[i.sender]} · {new Date(i.stamp).toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})}</Copy></Row>
-        {i.kind==='text'?<Copy selectable>{i.text}</Copy>:i.kind==='match'?<Button compact onPress={()=>run(()=>openInvite(i.text))}>Open game invitation</Button>:
+        {['photo','movie','file'].includes(i.kind)?<ChatAttachment name={i.text} kind={i.kind} url={p.baseUrl+path+'/attachments/'+encodeURIComponent(i.sender)+'/'+i.id}/>:
+        i.kind==='text'?<Copy selectable>{i.text.split(/(https?:\/\/[^\s]+)/gi).map((part,index)=>/^https?:\/\//i.test(part)?<Text accessibilityRole="link" key={index} onPress={()=>run(()=>Linking.openURL(part))} style={{textDecorationLine:'underline'}}>{part}</Text>:part)}</Copy>:i.kind==='match'?<Button compact onPress={()=>run(()=>openInvite(i.text))}>Open game invitation</Button>:
         <View style={{gap:4}}><Row><NavigationGlyph kind={i.kind==='video'?'video':'calls'} size={18}/>
           <Copy>{copyText(i.sender===me?'Outgoing':'Incoming')} · {copyText(summary(i))}</Copy></Row>
           <Copy small muted>{new Date(i.stamp).toLocaleDateString(p.locale)}</Copy>
@@ -246,15 +294,22 @@ function Thread({room,me,scope,readable,onCall,openInvite,back,onPeople,pickGame
             <Button compact secondary onPress={()=>run(()=>send(i.kind))}>Call again</Button>}</View>}
         {i.sender===me&&<Checks status={i.status}/>}
       </View>)}</View>
+    {queued.map(item=><View key={item.id} style={s.section}><Copy numberOfLines={3}>{item.text||item.name}</Copy><Row>
+      <Button compact disabled={mediaAction.pending} onPress={()=>mediaAction.perform(()=>run(()=>sendItem(item)))}>Send to {heading}</Button>
+      <Button compact secondary disabled={mediaAction.pending} onPress={()=>run(()=>removeItem(item))}>Remove</Button></Row></View>)}
+    <Button secondary compact onPress={()=>run(async()=>{
+      const result=await getDocumentAsync({type:'*/*',multiple:true,copyToCacheDirectory:true,base64:false});
+      if(!result.canceled)setPicked(rows=>[...rows,...result.assets.map(asset=>({id:randomUUID(),name:asset.name,uri:asset.uri,mime:asset.mimeType,file:asset.file,size:asset.size}))]);
+    })}>Attach photo, video or file</Button>
     <Row><TextInput accessibilityLabel="Message" placeholder="Message" placeholderTextColor={colors.muted} style={s.composer} value={draft} maxLength={2000} onChangeText={setDraft}/>
       <Button compact disabled={sendingText||!draft.trim()} onPress={()=>sendText(()=>run(async()=>{const value=draft;await send('text',value);setDraft(current=>current===value?'':current);} ))}>Send</Button></Row>
   </View>;
 }
 
-export function Chats({initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0}:{readable?:boolean;pickGame?:number;initialRoom:string;friend:string;friendCode:string;onCall:(v:Call)=>void;openInvite:(v:string)=>Promise<void>}){
+export function Chats({shared,removeShared,initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0}:ShareProps & {readable?:boolean;pickGame?:number;initialRoom:string;friend:string;friendCode:string;onCall:(v:Call)=>void;openInvite:(v:string)=>Promise<void>}){
   const {p,openAccount}=useApp();
   if(!p.account)return <View style={s.panel}><Title>Chats</Title><Copy>Message friends, make a call, or play a game together.</Copy><Button onPress={openAccount}>Continue to chats</Button></View>;
-  return <Inbox key={JSON.stringify([p.baseUrl,p.account.id])} {...{initialRoom,friend,friendCode,onCall,openInvite,readable,pickGame}}/>;
+  return <Inbox key={JSON.stringify([p.baseUrl,p.account.id])} {...{shared,removeShared,initialRoom,friend,friendCode,onCall,openInvite,readable,pickGame}}/>;
 }
 export function Calls({onCall}:{onCall:(call:Call)=>void}){
   const {p,openAccount}=useApp();
@@ -293,7 +348,7 @@ function CallList({onCall}:{onCall:(call:Call)=>void}){
     {!!feed.page.older&&<Button compact secondary icon={<NavigationGlyph kind="earlier"/>} onPress={()=>run(feed.older)}>{copyText('Earlier activity')}</Button>}
   </View>;
 }
-function Inbox({initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0}:Parameters<typeof Chats>[0]){
+function Inbox({shared,removeShared,initialRoom,friend,friendCode,onCall,openInvite,readable=true,pickGame=0}:Parameters<typeof Chats>[0]){
   const {p,run}=useApp(),scope=JSON.stringify([p.baseUrl,p.account!.id]);
   const me=p.account!.canonical_user_id||p.account!.id,wide=useWindowDimensions().width>=820;
   const [room,setRoom]=useState<Room|null>(null),[compose,setCompose]=useState(false),[title,setTitle]=useState('');
@@ -344,6 +399,7 @@ function Inbox({initialRoom,friend,friendCode,onCall,openInvite,readable=true,pi
   return <View style={[s.layout,wide&&{flexDirection:'row'}]}>
     {(wide||!room||compose)&&<View style={[s.panel,wide&&{width:330,flexGrow:0}]}>
       <Title>Chats</Title>
+      {!!shared?.length&&<Row><Copy>Choose a conversation for your shared items.</Copy><Button compact secondary onPress={()=>run(async()=>{await removeShared?.();})}>Discard share</Button></Row>}
       <Copy small muted>Importing saves contact names, emails and phone numbers to your BuildPlay account. You’ll be notified when a contact is found on BuildPlay.</Copy>
       <Row><Button compact onPress={()=>{setCompose(!compose);setRoom(null);}}>{compose?'Inbox':'New chat'}</Button>
         {Platform.OS==='web'
@@ -351,6 +407,7 @@ function Inbox({initialRoom,friend,friendCode,onCall,openInvite,readable=true,pi
           : <Button compact secondary onPress={()=>importContacts(readContacts)}>Import contacts</Button>}
         <Button compact secondary disabled={!inviteUrl} onPress={()=>inviteUrl ? run(()=>shareInvite(inviteUrl)) : undefined}>Invite friends</Button>
         {!!ownCode&&<Copy small muted>Your user code · {ownCode}</Copy>}</Row>
+      {compose&&<FriendCode open={open}/>}
       {compose?<RecipientPicker actions={(recipients,disabled)=><>
         {recipients.members.length>1&&<Field label="Group name" value={title} onChangeText={setTitle}/>}
         <Button disabled={disabled} onPress={()=>run(()=>open(recipients.members,title))}>Open conversation</Button>
@@ -388,7 +445,7 @@ function Inbox({initialRoom,friend,friendCode,onCall,openInvite,readable=true,pi
     </Dialog>}
     {room&&!compose?<Thread key={room.id} muted={inbox.page.summaries?.[room.id]?.muted??false}
       setMuted={muted=>changeMute(room,muted)}
-      {...{room,me,scope,onCall,openInvite,pickGame,readable}} back={()=>setRoom(null)} onPeople={()=>setCompose(true)}/>:
+      {...{shared,removeShared,room,me,scope,onCall,openInvite,pickGame,readable}} back={()=>setRoom(null)} onPeople={()=>setCompose(true)}/>:
      wide&&<View style={[s.panel,s.empty]}><Title small>Choose a conversation</Title><Copy muted>Messages, calls, and shared games appear here.</Copy></View>}
   </View>;
 }
