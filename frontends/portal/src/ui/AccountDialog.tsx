@@ -4,11 +4,8 @@ import {copyText} from '../platform/i18n';
 import React, {useEffect, useRef, useState} from 'react';
 import {Image, Linking, Platform, Pressable, Text, View} from 'react-native';
 import {Button, Card, Choices, Copy, Dialog, Field, Notice, Row, Title, colors} from './components';
-<<<<<<< HEAD
 import {THEME_OPTIONS} from './theme';
-=======
 import Svg,{Path} from 'react-native-svg';
->>>>>>> cc31c4ca (Center the match page in a max width column)
 import {text,useApp} from './context';
 import GoogleLogin from './GoogleLogin';
 import {NotificationPreferences} from './Notifications';
