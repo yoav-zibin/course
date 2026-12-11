@@ -1610,15 +1610,16 @@ export class PortalStore {
     const account=this.state.account,guard=this.capture();
     if(!account)throw new Error('Log in first');
     if(file)await saveChatFile(id,file);
+    let data:AccountData;
     try {
-      const data=await this.repository.mutate(account.id,current=>{
+      data=await this.repository.mutate(account.id,current=>{
         guard();
         const drafts=(current.chatDrafts ??= []);
         if(!drafts.some(row=>row.id===id))drafts.push({room,id,text,stamp:Date.now(),attachment:file?(file.type||'application/octet-stream'):undefined});
         return current;
       });
-      guard();this.publishData(data);
     }catch(error){if(file)await forgetChatFile(id).catch(()=>{});throw error;}
+    guard();this.publishData(data);
     if(isOnline())void this.flushChat().catch(()=>{});
   }
   private async flushChat(){

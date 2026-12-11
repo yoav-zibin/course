@@ -220,3 +220,34 @@ test('pasting a photo keeps the message text and queues the image for explicit s
   await expect(message).toHaveValue('My caption');
   expect(uploads).toBe(1);
 });
+
+test('a chat message sent offline survives navigation and is delivered once on reconnect',async({page,context,request})=>{
+  const account=await createUser(request,uniqueName('Offline sender'));
+  await loginAs(page,account);
+  const room={id:'e'.repeat(64),members:{[account.id]:account.display_name,peer:'Ada'},title:''};
+  const path='/messenger/rooms/'+room.id;
+  const nonces:string[]=[];
+  await page.route('**'+path+'/info',route=>route.fulfill({json:room}));
+  await page.route(new RegExp(path+'(?:[?].*)?$'),async route=>{
+    if(route.request().method()==='POST'){
+      const {nonce,text}=route.request().postDataJSON();
+      expect(text).toBe('Saved for Ada');
+      nonces.push(nonce);
+      await route.fulfill({json:{sent:true}});
+    }else await route.fulfill({json:{room,items:[],older:null}});
+  });
+  await page.goto('/portal#chat='+room.id);
+  const input=page.getByLabel('Message',{exact:true});
+  await input.fill('Saved for Ada');
+  await context.setOffline(true);
+  await page.getByRole('button',{name:'Send',exact:true}).click();
+  await expect(input).toHaveValue('');
+  await expect(page.getByText('Saved locally · waiting to sync',{exact:true})).toBeVisible();
+  expect(nonces).toEqual([]);
+  await page.getByRole('button',{name:'Chats',exact:true}).last().click();
+  await context.setOffline(false);
+  await expect.poll(()=>nonces.length).toBe(1);
+  await page.reload();
+  await expect(input).toBeVisible();
+  expect(nonces).toHaveLength(1);
+});
