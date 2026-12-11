@@ -1,7 +1,7 @@
 import {PhotoPaste} from './PhotoPaste';
 import {ChatAttachment} from './ChatAttachment';
 import {uploadFile} from '../platform/chat-share';
-import type {DraftItem} from '../platform/chat-share-types';
+import {MAX_CHAT_ATTACHMENT_BYTES,type DraftItem} from '../platform/chat-share-types';
 import {launchImageLibraryAsync} from 'expo-image-picker';
 import {getDocumentAsync} from 'expo-document-picker';
 import {PresenceDot} from './Presence';
@@ -215,7 +215,7 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
     if(item.text){
       await p.actions.messengerRequest('POST',path,{nonce:item.id,kind:'text',text:item.text});
     }else{
-      if((item.size??0)>32*1024*1024)throw new Error('Choose a file of 32 MB or less');
+      if((item.size??0)>MAX_CHAT_ATTACHMENT_BYTES)throw new Error('Choose a file of 32 MB or less');
       const account=p.account!;
       const url=p.baseUrl+path+'/attachments/'+item.id+'?filename='+encodeURIComponent((item.name||'Attachment').slice(0,200));
       const result=await uploadFile(url,{'X-User-Id':account.id,'X-User-Password':account.password,'Content-Type':item.mime||'application/octet-stream'},item);
@@ -320,7 +320,7 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
     })}>Attach file</Button></Row>
     <Row><PhotoPaste onError={()=>notify('Could not paste this photo. Choose a photo of 32 MB or less.')}
       onPhoto={photo=>{
-        if((photo.size??0)>32*1024*1024){notify('Choose a photo of 32 MB or less.');return;}
+        if((photo.size??0)>MAX_CHAT_ATTACHMENT_BYTES){notify('Choose a photo of 32 MB or less.');return;}
         setPicked(rows=>[...rows,{...photo,id:randomUUID()}]);
       }}><TextInput accessibilityLabel="Message" placeholder="Message" placeholderTextColor={colors.muted} style={s.composer} value={draft} maxLength={2000} onChangeText={setDraft}/></PhotoPaste>
       <Button compact disabled={sendingText||!draft.trim()} onPress={()=>sendText(()=>run(async()=>{const value=draft;await send('text',value);setDraft(current=>current===value?'':current);} ))}>Send</Button></Row>

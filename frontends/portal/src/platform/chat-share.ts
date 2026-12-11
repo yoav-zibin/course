@@ -1,5 +1,5 @@
 import {randomUUID} from 'expo-crypto';
-import {textItems,type DraftItem,type IncomingShare} from './chat-share-types';
+import {MAX_CHAT_ATTACHMENT_BYTES,textItems,type DraftItem,type IncomingShare} from './chat-share-types';
 
 export async function readIncomingShare():Promise<IncomingShare|null>{
   const key=new URL(location.href).searchParams.get('incoming');
@@ -19,6 +19,14 @@ export async function readIncomingShare():Promise<IncomingShare|null>{
   return {items,clear:async()=>{await cache.delete(key);}};
 }
 export async function uploadFile(url:string,headers:Record<string,string>,item:DraftItem){
-  const file=item.file??await (await fetch(item.uri!)).blob();
+  let file:Blob|undefined=item.file;
+  if(!file?.size&&item.uri){
+    try{
+      const source=await fetch(item.uri);
+      if(source.ok)file=await source.blob();
+    }catch{/* A missing or unreadable browser file needs to be attached again. */}
+  }
+  if(!file?.size)throw new Error('This file is empty or could not be read. Attach it again.');
+  if(file.size>MAX_CHAT_ATTACHMENT_BYTES)throw new Error('Choose a file of 32 MB or less');
   return fetch(url,{method:'PUT',headers,body:file});
 }

@@ -208,4 +208,15 @@ test('pasting a photo keeps the message text and queues the image for explicit s
   await page.getByRole('button',{name:'Send to Ada',exact:true}).click();
   await expect(page.getByText('clipboard.png',{exact:true})).toHaveCount(0);
   expect(uploads).toBe(1);
+
+  await message.evaluate(input=>{
+    const clipboardData=new DataTransfer();
+    clipboardData.items.add(new File([],'empty.png',{type:'image/png'}));
+    input.dispatchEvent(new ClipboardEvent('paste',{clipboardData,bubbles:true,cancelable:true}));
+  });
+  await page.getByRole('button',{name:'Send to Ada',exact:true}).click();
+  await expect(page.getByText('This file is empty or could not be read. Attach it again.',{exact:true})).toBeVisible();
+  await expect(page.getByText('empty.png',{exact:true})).toBeVisible();
+  await expect(message).toHaveValue('My caption');
+  expect(uploads).toBe(1);
 });
