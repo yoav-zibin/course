@@ -5102,15 +5102,6 @@
     "hi": "हर दैनिक मिशन पर एक अंक। बराबरी पर दिन में पहले पूरा करने वाला आगे। सोमवार (UTC) को रीसेट।",
     "ar": "نقطة لكل مهمة يومية. عند التعادل يتقدم من ينهي أبكر في اليوم. تُصفَّر يوم الاثنين (UTC)."
   },
-  "Avatars and frames": {
-    "es": "Avatares y marcos",
-    "fr": "Avatars et cadres",
-    "de": "Avatare und Rahmen",
-    "pt": "Avatares e molduras",
-    "zh": "头像和边框",
-    "hi": "अवतार और फ्रेम",
-    "ar": "الصور الرمزية والإطارات"
-  },
   "Best streak: {best}": {
     "es": "Mejor racha: {best}",
     "fr": "Meilleure série : {best}",

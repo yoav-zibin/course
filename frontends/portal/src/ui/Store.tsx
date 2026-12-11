@@ -6,8 +6,6 @@ import {copyText,t} from '../platform/i18n';
 import {CosmeticFrame} from './CosmeticFrame';
 import {ApiError} from '../core/api';
 import {reportClientIssue} from '../core/reporting';
-import {requestId} from '../core/random-id';
-import {storePurchaseBody, type StoreCatalogData, type StoreCatalogItem} from '../core/feature-bundle';
 
 // The token store: spend tokens on frames, name colors and profile pictures, then
 // wear them. The server decides what is bought and worn; this screen shows the answers.
@@ -41,8 +39,6 @@ export function Store() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [error, setError] = useState('');
   const {pending, perform} = usePendingAction();
-  const [loadedV1Catalog, setV1Catalog] = useState<{scope: string; value: StoreCatalogData | null} | null>(null);
-  const v1Catalog = loadedV1Catalog?.scope === scope ? loadedV1Catalog.value : null;
 
   useEffect(() => {
     let current = true;
@@ -57,14 +53,6 @@ export function Store() {
         setWallet({scope, value: owned});
         setProfile(record);
         setError('');
-        if (me) {
-          try {
-            const v1: StoreCatalogData = await p.actions.request('GET', '/store/catalog');
-            if (current) setV1Catalog({scope, value: v1});
-          } catch {
-            if (current) setV1Catalog({scope, value: null});
-          }
-        }
       } catch (failure) {
         if (current) setError(failure instanceof Error ? failure.message : String(failure));
       }
@@ -96,35 +84,6 @@ export function Store() {
     }
     setWallet({scope, value: next});
     if (me) setProfile(await p.actions.request('GET', `/users/${encodeURIComponent(me)}`));
-    await p.actions.refreshProfile();
-  }));
-
-  // StoreOut has no avatar ownership field. Refresh the catalog after a
-  // purchase or conflict so the button reflects current ownership.
-  const buyV1 = (item: StoreCatalogItem) => perform(() => run(async () => {
-    if (!wallet || item.owned || wallet.token_balance < item.price) return;
-    const path = '/store/purchase';
-    let conflict: ApiError | undefined;
-    try {
-      const next: Wallet = await p.actions.request('POST', path, storePurchaseBody(item.id, requestId()));
-      setWallet({scope, value: next});
-    } catch (failure) {
-      if (!(failure instanceof ApiError && failure.status === 409)) throw failure;
-      conflict = failure;
-    }
-    try {
-      const catalog: StoreCatalogData = await p.actions.request('GET', '/store/catalog');
-      setV1Catalog({scope, value: catalog});
-      if (conflict) {
-        const current: Wallet = await p.actions.request('GET', '/users/me/store');
-        setWallet({scope, value: current});
-        const currentItem = catalog.items.find(candidate => candidate.id === item.id);
-        if (!currentItem || (!currentItem.owned && current.token_balance >= currentItem.price)) throw conflict;
-      }
-    } catch (failure) {
-      if (conflict) reportClientIssue('http_error', 'HTTP 409 POST /store/purchase (could not reconcile the Store wallet)');
-      throw failure;
-    }
     await p.actions.refreshProfile();
   }));
 
@@ -173,21 +132,6 @@ export function Store() {
     </Card>;
   };
 
-  const renderV1Item = (item: StoreCatalogItem) => {
-    const canAfford = balance !== undefined && balance >= item.price;
-    const status = !item.owned && balance !== undefined && !canAfford ? t('ui.store.not_enough', {}, 'Not enough tokens yet') : '';
-    return <Card key={item.id} testID={`store-v1-item-${item.id}`} style={s.item}>
-      {item.kind === 'frame'
-        ? <CosmeticFrame id={item.id} size={56}/>
-        : <Image source={{uri: absolute(item.picture, p.baseUrl)}} accessibilityLabel={item.name} style={s.picture}/>}
-      <Text style={s.itemName}>{item.name}</Text>
-      {status ? <Copy muted small>{status}</Copy> : null}
-      {item.owned
-        ? <Copy muted small>{copyText('Owned')}</Copy>
-        : <Button disabled={!canAfford || pending} onPress={() => buyV1(item)}>{copyText('Buy for {price} tokens', {price: item.price})}</Button>}
-    </Card>;
-  };
-
   return <ScrollView contentContainerStyle={s.page}>
     {error ? <Notice error>{error}</Notice> : null}
     <Card testID="store-token-balance" style={s.wallet}>
@@ -203,10 +147,6 @@ export function Store() {
       </CosmeticFrame>
       <Text style={[s.name, nameColor && {color: nameColor.color}]}>{profile?.display_name ?? account.display_name}</Text>
     </Card>
-    {v1Catalog && v1Catalog.items.length > 0 ? <View style={s.section}>
-      <Title small>{copyText('Avatars and frames')}</Title>
-      <View style={s.grid}>{v1Catalog.items.map(renderV1Item)}</View>
-    </View> : null}
     {SECTIONS.map(([kind, key, fallback]) => <View key={kind} style={s.section}>
       <Title small>{t(key, {}, fallback)}</Title>
       <View style={s.grid}>{catalog.filter(item => item.kind === kind).map(renderItem)}</View>
