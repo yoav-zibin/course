@@ -14,7 +14,7 @@ from typing import Literal
 from game_platform.avatars import STORE_AVATAR_IDS
 from game_platform.models import User
 
-CosmeticKind = Literal["frame", "name_color", "avatar"]
+CosmeticKind = Literal["frame", "name_color", "name_effect", "avatar"]
 
 AVATAR_PRICE = 20
 
@@ -29,40 +29,88 @@ class Cosmetic:
     color: str = ""
     # The picture for avatars.
     picture: str = ""
+    rarity: str = ""
+    available: bool = True
 
 
 _MANIFEST = json.loads((Path(__file__).parent / "static/avatars/manifest.json").read_text())
 
 _FRAMES = (
-    Cosmetic(id="frame-bronze", kind="frame", name="Bronze frame", price=20),
-    Cosmetic(id="frame-silver", kind="frame", name="Silver frame", price=50),
-    Cosmetic(id="frame-gold", kind="frame", name="Gold frame", price=100),
+    Cosmetic(id="frame-bronze", kind="frame", name="Bronze frame", price=20, rarity="Common"),
+    Cosmetic(id="frame-linen", kind="frame", name="Linen stitch", price=25, rarity="Common"),
+    Cosmetic(id="frame-rope", kind="frame", name="Sailor’s knot", price=30, rarity="Common"),
+    Cosmetic(id="frame-mint", kind="frame", name="Mint enamel", price=30, rarity="Common"),
+    Cosmetic(id="frame-ink", kind="frame", name="Blueberry ink", price=35, rarity="Common"),
+    Cosmetic(id="frame-silver", kind="frame", name="Silver frame", price=50, rarity="Uncommon"),
+    Cosmetic(id="frame-blossom", kind="frame", name="Peach blossom", price=75, rarity="Uncommon"),
+    Cosmetic(id="frame-bamboo", kind="frame", name="Bamboo grove", price=65, rarity="Uncommon"),
+    Cosmetic(id="frame-tide", kind="frame", name="Ocean tide", price=75, rarity="Uncommon"),
+    Cosmetic(id="frame-honey", kind="frame", name="Honeycomb", price=70, rarity="Uncommon"),
+    Cosmetic(id="frame-gold", kind="frame", name="Gold frame", price=100, rarity="Rare"),
+    Cosmetic(id="frame-frost", kind="frame", name="Snow day", price=125, rarity="Rare"),
+    Cosmetic(id="frame-flame", kind="frame", name="Cozy flame", price=200, rarity="Legendary"),
+    Cosmetic(id="frame-aurora", kind="frame", name="Aurora ribbon", price=200, rarity="Rare"),
+    Cosmetic(id="frame-storm", kind="frame", name="Thundercloud", price=175, rarity="Rare"),
+    Cosmetic(id="frame-platinum", kind="frame", name="Platinum frame", price=150, rarity="Rare"),
+    Cosmetic(id="frame-orbit", kind="frame", name="Starry night", price=250, rarity="Legendary"),
+    Cosmetic(id="frame-eclipse", kind="frame", name="Moon garden", price=300, rarity="Legendary"),
+    Cosmetic(id="frame-phoenix", kind="frame", name="Sunbird wings", price=350, rarity="Legendary"),
+    Cosmetic(id="frame-dragon", kind="frame", name="Jade dragon", price=400, rarity="Legendary"),
 )
 
 _NAME_COLORS = (
-    Cosmetic(id="name-ember", kind="name_color", name="Ember name", price=30, color="#ff7a45"),
-    Cosmetic(id="name-aqua", kind="name_color", name="Aqua name", price=30, color="#4fd1c5"),
-    Cosmetic(id="name-violet", kind="name_color", name="Violet name", price=30, color="#b794f4"),
+    Cosmetic(id="name-ember", kind="name_color", name="Ember name", price=30, color="#ff7a45", rarity="Common"),
+    Cosmetic(id="name-aqua", kind="name_color", name="Aqua name", price=30, color="#4fd1c5", rarity="Common"),
+    Cosmetic(id="name-violet", kind="name_color", name="Violet name", price=30, color="#b794f4", rarity="Common"),
 )
 
+_NAME_EFFECTS = (
+    Cosmetic(id="effect-serif", kind="name_effect", name="Classic serif", price=25, rarity="Common"),
+    Cosmetic(id="effect-rounded", kind="name_effect", name="Carbon bold", price=35, rarity="Common"),
+    Cosmetic(id="effect-shadow", kind="name_effect", name="Obsidian relief", price=50, rarity="Uncommon"),
+    Cosmetic(id="effect-signature", kind="name_effect", name="Signature", price=50, rarity="Uncommon"),
+    Cosmetic(id="effect-typewriter", kind="name_effect", name="Typewriter", price=60, rarity="Uncommon"),
+    Cosmetic(id="effect-spaced", kind="name_effect", name="Wide screen", price=60, rarity="Uncommon"),
+    Cosmetic(id="effect-outline", kind="name_effect", name="Ice engraving", price=75, rarity="Uncommon"),
+    Cosmetic(id="effect-glow", kind="name_effect", name="Soft glow", price=75, rarity="Rare"),
+    Cosmetic(id="effect-neon", kind="name_effect", name="Neon glow", price=175, rarity="Rare"),
+    Cosmetic(id="effect-sunset", kind="name_effect", name="Sunset chrome", price=125, rarity="Rare"),
+    Cosmetic(id="effect-arcade", kind="name_effect", name="Phosphor", price=125, rarity="Rare"),
+    Cosmetic(id="effect-electric", kind="name_effect", name="Chromatic split", price=150, rarity="Rare"),
+    Cosmetic(id="effect-pulse", kind="name_effect", name="Prismatic foil", price=150, rarity="Legendary"),
+    Cosmetic(id="effect-royal", kind="name_effect", name="Royal lettering", price=250, rarity="Legendary"),
+    Cosmetic(id="effect-aurora", kind="name_effect", name="Aurora drift", price=300, rarity="Legendary"),
+    Cosmetic(id="effect-inferno", kind="name_effect", name="Inferno script", price=300, rarity="Legendary"),
+    Cosmetic(id="effect-cosmic", kind="name_effect", name="Hologram", price=350, rarity="Legendary"),
+)
 
 def _avatar_name(item: dict) -> str:
     return item["animal"].capitalize()
 
 
-_AVATARS = tuple(
+_LEGACY_AVATARS = tuple(
     Cosmetic(
         id=f"avatar-{item['id']}",
         kind="avatar",
         name=_avatar_name(item),
         price=AVATAR_PRICE,
         picture="/static/avatars/" + item["file"],
+        available=False,
     )
     for item in _MANIFEST
     if item["id"] in STORE_AVATAR_IDS
 )
 
-COSMETICS = (*_FRAMES, *_NAME_COLORS, *_AVATARS)
+_SHOP_AVATARS = json.loads((Path(__file__).parent / "static/avatars/shop/catalog.json").read_text())
+_AVATARS = tuple(
+    Cosmetic(id=item["id"], kind="avatar", name=item["name"], price=item["price"],
+             picture="/static/avatars/shop/" + item["file"], rarity=item["rarity"])
+    for item in _SHOP_AVATARS
+)
+
+# Retired ids still resolve for purchases already owned, worn or merged. Only the
+# new collection is offered in the catalog; account pictures are never migrated.
+COSMETICS = (*_FRAMES, *_NAME_COLORS, *_NAME_EFFECTS, *_AVATARS, *_LEGACY_AVATARS)
 
 _BY_ID = {cosmetic.id: cosmetic for cosmetic in COSMETICS}
 
@@ -118,3 +166,8 @@ def worn_frame_id(user: User) -> str:
 def worn_name_color(user: User) -> str:
     name_color = worn_cosmetic(user, "name_color")
     return name_color.color if name_color is not None else ""
+
+
+def worn_name_effect(user: User) -> str:
+    effect = worn_cosmetic(user, "name_effect")
+    return effect.id if effect is not None else ""

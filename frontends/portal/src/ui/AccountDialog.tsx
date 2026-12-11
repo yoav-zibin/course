@@ -1,3 +1,5 @@
+import {CosmeticFrame} from './CosmeticFrame';
+import {CosmeticName} from './CosmeticName';
 import {PresenceDot} from './Presence';
 import {visibleErrorMessage} from '../core/account-scope';
 import {copyText} from '../platform/i18n';
@@ -105,7 +107,7 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
     {error&&<Notice error>{error}</Notice>}
     <Choices label={t('ui.language.label','Language')} value={p.locale} options={getLocales().map(item=>({value:item.code,label:item.native_name||item.name||item.code}))} onChange={value=>act(()=>p.actions.setLocale(value))}/>
     {p.account&&<Choices label={t('ui.theme.label','Theme')} value={p.account.theme||''} options={THEME_OPTIONS.map(item=>({value:item.value,label:item.value==='gamenight'?t('ui.theme.gamenight','Game Night'):t('ui.theme.default','Default')}))} onChange={value=>act(()=>p.actions.setTheme(value))}/>}
-    {p.account&&<Card style={{padding:16}}><Row><PresenceDot id={p.account.canonical_user_id||p.account.id}/>{p.account.picture_url&&<Image source={{uri:new URL(p.account.picture_url,p.baseUrl).href}} style={{width:52,height:52,borderRadius:26}}/>}<View style={{flex:1,gap:4}}><Title small>{p.account.display_name}</Title><Copy small muted>{linked.length?copyText("Verified account"):copyText("Guest account")} · {p.profile?.token_balance??0} {copyText("tokens")}</Copy></View></Row>
+    {p.account&&<Card style={{padding:16}}><Row><PresenceDot id={p.account.canonical_user_id||p.account.id}/>{p.account.picture_url&&<CosmeticFrame id={p.profile?.frame} size={52}><Image source={{uri:new URL(p.account.picture_url,p.baseUrl).href}} style={{width:'100%',height:'100%'}}/></CosmeticFrame>}<View style={{flex:1,gap:4}}><CosmeticName color={p.profile?.name_color} effect={p.profile?.name_effect} style={{fontSize:21}}>{p.account.display_name}</CosmeticName><Copy small muted>{linked.length?copyText("Verified account"):copyText("Guest account")} · {p.profile?.token_balance??0} {copyText("tokens")}</Copy></View></Row>
       <Row><Button compact secondary onPress={()=>setEditing(!editing)}>{t('ui.auth.edit_name','Edit profile')}</Button><Button compact secondary onPress={()=>act(async()=>{await p.actions.logout();onClose();})}>{t('ui.auth.log_out','Log out')}</Button></Row>
       {deletion.pending?<AccountDeletionStatus onUndo={()=>act(()=>p.actions.cancelAccountDeletion())}/>:confirmDeletion?<View testID="account-deletion-confirmation" style={{gap:14}}>
         <Title small>{copyText('Delete this account?')}</Title>

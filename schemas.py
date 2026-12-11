@@ -47,6 +47,7 @@ from game_platform.cosmetics import (
     display_picture,
     worn_frame_id,
     worn_name_color,
+    worn_name_effect,
 )
 from game_platform.i18n import LOCALE_CODES, Locale, get_locale, normalize_locale
 from game_platform.service import GameStrings, TranslationBundle
@@ -201,6 +202,7 @@ class UserOut(BaseModel):
     # name color ("" for none). The picture above already shows a worn avatar.
     frame: str = ""
     name_color: str = ""
+    name_effect: str = ""
     free_tokens_granted: int | None = None
     is_verified: bool | None = None
     notifications_enabled: bool | None = None
@@ -232,6 +234,7 @@ class UserOut(BaseModel):
             is_verified=bool(user.linked_accounts) if own else None,
             frame=worn_frame_id(user),
             name_color=worn_name_color(user),
+            name_effect=worn_name_effect(user),
             replaced_by_user_id=user.replaced_by_user_id,
             replaced_user_ids=list(user.replaced_user_ids),
             created_at=user.created_at,
@@ -336,6 +339,7 @@ class CosmeticOut(BaseModel):
     price: int
     color: str
     picture: str
+    rarity: str = ""
 
     @classmethod
     def of(cls, cosmetic: Cosmetic) -> "CosmeticOut":
@@ -346,11 +350,12 @@ class CosmeticOut(BaseModel):
             price=cosmetic.price,
             color=cosmetic.color,
             picture=cosmetic.picture,
+            rarity=cosmetic.rarity,
         )
 
 
 def cosmetics_catalog() -> list[CosmeticOut]:
-    return [CosmeticOut.of(cosmetic) for cosmetic in COSMETICS]
+    return [CosmeticOut.of(cosmetic) for cosmetic in COSMETICS if cosmetic.available]
 
 
 class StorePurchaseRequest(_Request):

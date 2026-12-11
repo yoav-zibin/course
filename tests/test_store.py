@@ -1,4 +1,9 @@
 from dataclasses import replace
+from collections import Counter
+from pathlib import Path
+import struct
+import json
+import math
 
 from game_platform.cosmetics import COSMETICS, display_picture
 from game_platform.service import GamePlatform, _refresh_profile_from_provider
@@ -22,13 +27,68 @@ def _avatar_id() -> str:
     return next(c.id for c in COSMETICS if c.kind == "avatar")
 
 
-def test_catalog_is_public_and_sells_the_reserved_profile_pictures() -> None:
+def test_catalog_is_public_and_sells_the_complete_tiered_collection() -> None:
     api = Api()
     catalog = api.ok("GET", "/store/cosmetics")
     avatars = [item for item in catalog if item["kind"] == "avatar"]
-    assert len(avatars) == 10
-    assert len({item["picture"] for item in avatars}) == 10
+    assert len(avatars) == 90
+    assert len({item["picture"] for item in avatars}) == 90
+    assert Counter(item["rarity"] for item in avatars) == {
+        "Common": 30, "Uncommon": 25, "Rare": 20, "Super Rare": 10, "Legendary": 5,
+    }
+    for kinds in ({"frame"}, {"name_color", "name_effect"}):
+        section = [item for item in catalog if item["kind"] in kinds]
+        assert len(section) == 20
+        assert Counter(item["rarity"] for item in section) == {
+            "Common": 5, "Uncommon": 5, "Rare": 5, "Legendary": 5,
+        }
+    frame_dir = Path(__file__).resolve().parents[1] / "frontends/portal/assets/frames"
+    frame_fit = json.loads((frame_dir / "fit.json").read_text())
+    frames = [item for item in catalog if item["kind"] == "frame"]
+    assert set(frame_fit) == {item["id"].removeprefix("frame-") for item in frames}
+    assert len({item["diameter"] for item in frame_fit.values()}) == 1
+    for item in frame_fit.values():
+        raw = (frame_dir / item["file"]).read_bytes()
+        width, height = struct.unpack(">II", raw[16:24])
+        assert width == height
+        assert math.isclose(item["width"] * item["holeW"], item["diameter"])
+        assert math.isclose(item["height"] * item["holeH"], item["diameter"])
+        assert math.isclose(item["left"] + item["cx"] * item["width"], .5)
+        assert math.isclose(item["top"] + item["cy"] * item["height"], .5)
+        x0, y0, x1, y1 = item["bounds"]
+        assert item["left"] + x0 * item["width"] >= .019
+        assert item["left"] + x1 * item["width"] <= .981
+        assert item["top"] + y0 * item["height"] >= .019
+        assert item["top"] + y1 * item["height"] <= .981
+    prices = {"Common": 25, "Uncommon": 50, "Rare": 100, "Super Rare": 200, "Legendary": 400}
+    for item in avatars:
+        assert item["price"] == prices[item["rarity"]]
+        raw = (Path(__file__).resolve().parents[1] / item["picture"].lstrip("/")).read_bytes()
+        assert raw[:8] == b"\x89PNG\r\n\x1a\n"
+        assert struct.unpack(">II", raw[16:24]) == (256, 256)
     assert {item["id"] for item in catalog} >= {"frame-gold", "name-aqua"}
+
+
+def test_effect_and_frame_purchases_persist_with_avatar_and_name_color() -> None:
+    api, alice, store = _api_with_tokens(1000)
+    ids = ["frame-platinum", "name-aqua", "effect-glow", "avatar-animal-red-panda"]
+    for cid in ids:
+        api.ok("POST", f"/users/me/cosmetics/{cid}", as_user=alice)
+        api.ok("PUT", f"/users/me/equipped/{cid}", as_user=alice)
+    api.ok("POST", "/users/me/cosmetics/effect-pulse", as_user=alice)
+    api.ok("PUT", "/users/me/equipped/effect-pulse", as_user=alice)
+    wallet = api.ok("GET", "/users/me/store", as_user=alice)
+    assert "effect-glow" not in wallet["equipped_cosmetic_ids"]
+    assert set(wallet["equipped_cosmetic_ids"]) == {*ids[:2], ids[3], "effect-pulse"}
+    assert wallet["token_balance"] == 395
+    other = api.new_user("other")
+    public = api.ok("GET", f"/users/{alice}", as_user=other)
+    assert public["name_effect"] == "effect-pulse"
+    assert public["frame"] == "frame-platinum"
+    assert public["name_color"] == "#4fd1c5"
+    assert public["picture_url"].endswith("/shop/red-panda.png")
+    assert public["token_balance"] is None
+    assert GamePlatform(store=store).get_user(alice).equipped_cosmetic_ids == store.get_user(alice).equipped_cosmetic_ids
 
 
 def test_store_shows_the_callers_balance_and_ownership() -> None:

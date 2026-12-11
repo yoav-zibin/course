@@ -5506,5 +5506,212 @@
     "zh": "语音来电",
     "hi": "इनकमिंग ऑडियो कॉल",
     "ar": "مكالمة صوتية واردة"
+  },
+  "The shop": {
+    "es": "La tienda",
+    "fr": "La boutique",
+    "de": "Der Shop",
+    "pt": "A loja",
+    "zh": "商店",
+    "hi": "दुकान",
+    "ar": "المتجر"
+  },
+  "MAKE IT YOURS": {
+    "es": "A TU ESTILO",
+    "fr": "À VOTRE IMAGE",
+    "de": "DEIN STIL",
+    "pt": "DO SEU JEITO",
+    "zh": "打造你的风格",
+    "hi": "अपना बनाएं",
+    "ar": "اجعله بطابعك"
+  },
+  "Find your animal. Add your finishing touch.": {
+    "es": "Encuentra tu animal. Dale tu toque final.",
+    "fr": "Trouvez votre animal. Ajoutez votre touche finale.",
+    "de": "Finde dein Tier. Setze deine persönliche Note.",
+    "pt": "Encontre seu animal. Dê seu toque final.",
+    "zh": "找到喜欢的动物，添上个性点缀。",
+    "hi": "अपना जानवर चुनें। अपना अंदाज़ जोड़ें।",
+    "ar": "اختر حيوانك وأضف لمستك الخاصة."
+  },
+  "Spend them on your next look.": {
+    "es": "Úsalas para tu próximo estilo.",
+    "fr": "Utilisez-les pour votre prochain look.",
+    "de": "Nutze sie für deinen nächsten Look.",
+    "pt": "Use-os no seu próximo visual.",
+    "zh": "用代币打造新造型。",
+    "hi": "इन्हें अपने अगले रूप पर खर्च करें।",
+    "ar": "أنفقها على مظهرك القادم."
+  },
+  "Names": {
+    "es": "Nombres",
+    "fr": "Noms",
+    "de": "Namen",
+    "pt": "Nomes",
+    "zh": "名字",
+    "hi": "नाम",
+    "ar": "الأسماء"
+  },
+  "Name effect": {
+    "es": "Efecto de nombre",
+    "fr": "Effet du nom",
+    "de": "Namenseffekt",
+    "pt": "Efeito no nome",
+    "zh": "名字特效",
+    "hi": "नाम का प्रभाव",
+    "ar": "تأثير الاسم"
+  },
+  "Name color": {
+    "es": "Color del nombre",
+    "fr": "Couleur du nom",
+    "de": "Namensfarbe",
+    "pt": "Cor do nome",
+    "zh": "名字颜色",
+    "hi": "नाम का रंग",
+    "ar": "لون الاسم"
+  },
+  "Frame": {
+    "es": "Marco",
+    "fr": "Cadre",
+    "de": "Rahmen",
+    "pt": "Moldura",
+    "zh": "边框",
+    "hi": "फ़्रेम",
+    "ar": "إطار"
+  },
+  "Common": {
+    "es": "Común",
+    "fr": "Commun",
+    "de": "Gewöhnlich",
+    "pt": "Comum",
+    "zh": "普通",
+    "hi": "सामान्य",
+    "ar": "شائع"
+  },
+  "Uncommon": {
+    "es": "Poco común",
+    "fr": "Peu commun",
+    "de": "Ungewöhnlich",
+    "pt": "Incomum",
+    "zh": "少见",
+    "hi": "असामान्य",
+    "ar": "غير شائع"
+  },
+  "Rare": {
+    "es": "Raro",
+    "fr": "Rare",
+    "de": "Selten",
+    "pt": "Raro",
+    "zh": "稀有",
+    "hi": "दुर्लभ",
+    "ar": "نادر"
+  },
+  "Super Rare": {
+    "es": "Súper raro",
+    "fr": "Très rare",
+    "de": "Sehr selten",
+    "pt": "Super-raro",
+    "zh": "超稀有",
+    "hi": "अति दुर्लभ",
+    "ar": "نادر جدًا"
+  },
+  "Legendary": {
+    "es": "Legendario",
+    "fr": "Légendaire",
+    "de": "Legendär",
+    "pt": "Lendário",
+    "zh": "传说",
+    "hi": "पौराणिक",
+    "ar": "أسطوري"
+  },
+  "Preview only · not equipped": {
+    "es": "Solo vista previa · sin equipar",
+    "fr": "Aperçu uniquement · non équipé",
+    "de": "Nur Vorschau · nicht angelegt",
+    "pt": "Somente prévia · não equipado",
+    "zh": "仅预览 · 未装备",
+    "hi": "केवल पूर्वावलोकन · लागू नहीं",
+    "ar": "معاينة فقط · غير مستخدم"
+  },
+  "Your equipped look": {
+    "es": "Tu estilo equipado",
+    "fr": "Votre look équipé",
+    "de": "Dein angelegter Look",
+    "pt": "Seu visual equipado",
+    "zh": "当前装备的造型",
+    "hi": "आपका लागू रूप",
+    "ar": "مظهرك المستخدم"
+  },
+  "Reset preview": {
+    "es": "Restablecer vista previa",
+    "fr": "Réinitialiser l’aperçu",
+    "de": "Vorschau zurücksetzen",
+    "pt": "Redefinir prévia",
+    "zh": "重置预览",
+    "hi": "पूर्वावलोकन रीसेट करें",
+    "ar": "إعادة ضبط المعاينة"
+  },
+  "Search the shop": {
+    "es": "Buscar en la tienda",
+    "fr": "Rechercher dans la boutique",
+    "de": "Shop durchsuchen",
+    "pt": "Pesquisar na loja",
+    "zh": "搜索商店",
+    "hi": "दुकान में खोजें",
+    "ar": "البحث في المتجر"
+  },
+  "{count} items": {
+    "es": "{count} artículos",
+    "fr": "{count} articles",
+    "de": "{count} Artikel",
+    "pt": "{count} itens",
+    "zh": "{count} 件商品",
+    "hi": "{count} वस्तुएँ",
+    "ar": "{count} عناصر"
+  },
+  "{price} more tokens": {
+    "es": "{price} fichas más",
+    "fr": "Encore {price} jetons",
+    "de": "Noch {price} Token",
+    "pt": "Mais {price} fichas",
+    "zh": "还需 {price} 代币",
+    "hi": "{price} और टोकन",
+    "ar": "تحتاج {price} رموز إضافية"
+  },
+  "No items found.": {
+    "es": "No se encontraron artículos.",
+    "fr": "Aucun article trouvé.",
+    "de": "Keine Artikel gefunden.",
+    "pt": "Nenhum item encontrado.",
+    "zh": "未找到商品。",
+    "hi": "कोई वस्तु नहीं मिली।",
+    "ar": "لم يتم العثور على عناصر."
+  },
+  "{price} tokens": {
+    "es": "{price} fichas",
+    "fr": "{price} jetons",
+    "de": "{price} Token",
+    "pt": "{price} fichas",
+    "zh": "{price} 代币",
+    "hi": "{price} टोकन",
+    "ar": "{price} رموز"
+  },
+  "Preview": {
+    "es": "Vista previa",
+    "fr": "Aperçu",
+    "de": "Vorschau",
+    "pt": "Prévia",
+    "zh": "预览",
+    "hi": "पूर्वावलोकन",
+    "ar": "معاينة"
+  },
+  "Player": {
+    "es": "Jugador",
+    "fr": "Joueur",
+    "de": "Spieler",
+    "pt": "Jogador",
+    "zh": "玩家",
+    "hi": "खिलाड़ी",
+    "ar": "لاعب"
   }
 }

@@ -44,6 +44,7 @@ test('the Store shows the exact wallet balance and updates it when a purchase su
     ready();
   }
   await expect(balance.getByText('1,245',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Frames',exact:true}).click();
   await page.getByTestId('store-item-frame-bronze').getByRole('button',{name:/Buy/}).click();
   await expect(balance.getByText('1,225',{exact:true})).toBeVisible();
   const silver=page.getByTestId('store-item-frame-silver');
@@ -76,6 +77,7 @@ test('the Store reconciles purchase conflicts with the server wallet and disable
   const bronze=page.getByTestId('store-item-frame-bronze');
   const silver=page.getByTestId('store-item-frame-silver');
   await expect(balance.getByText('100',{exact:true})).toBeVisible();
+  await page.getByRole('button',{name:'Frames',exact:true}).click();
   await bronze.getByRole('button',{name:/Buy/}).click();
   await expect(bronze.getByText('Owned',{exact:true})).toBeVisible();
   await silver.getByRole('button',{name:/Buy/}).click();
