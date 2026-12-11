@@ -19,9 +19,15 @@ export class CatalogCovers extends CoverQueue {
     return () => { listeners.delete(listener); if (!listeners.size) this.listeners.delete(uri); };
   }
 
-  async load(uri: string, signal: AbortSignal) {
+  async load(uri: string, signal: AbortSignal): Promise<'retry' | void> {
     try {
       const response = await fetch(uri,{signal});
+      // The Android transport has already tried its immediate gateway recovery.
+      // Give the catalog one later attempt if the cover is still visible.
+      if (Platform.OS === 'android' && response.status === 504 && !signal.aborted) {
+        recordDiagnosticLog('warn','game_cover_load_failed',diagnosticPath(uri));
+        return 'retry';
+      }
       if (!response.ok) throw new Error('Cover request failed');
       const source = await response.text();
       if (signal.aborted) return;
