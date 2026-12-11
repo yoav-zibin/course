@@ -1,7 +1,7 @@
 {
   "platforms": ["apple", "android"],
   "apple": {
-    "modules": ["LegacyPortalModule", "PortalGoogleSignInModule"],
+    "modules": ["LegacyPortalModule", "PortalGoogleSignInModule", "ChatPhotoPasteModule"],
     "appDelegateSubscribers": ["PortalGoogleSignInSubscriber"],
     "podspecPath": "LegacyPortal.podspec"
   },
