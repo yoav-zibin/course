@@ -63,7 +63,7 @@ function setup(report, detail = report, {pages = [[report]], students = [], sear
     focus() { this.focused = true; }
     scrollIntoView() { this.scrolledIntoView = true; }
   }
-  const roots = Object.fromEntries(["reports", "more", "freshness", "error", "refresh", "summary", "student-warning", "clear-filters"].map(id => [id, new Element("div")]));
+  const roots = Object.fromEntries(["reports", "more", "freshness", "error", "refresh", "summary", "student-warning", "review-sign-in", "clear-filters"].map(id => [id, new Element("div")]));
   const selects = {
     status: ["all", "open", "handling", "escalated", "handled"],
     student: ["all", "course", "other"],
