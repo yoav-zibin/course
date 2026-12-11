@@ -171,6 +171,10 @@
   function reportHttpError(method, url, status) {
     if (!Number.isInteger(status) || status < 400 || status === 404 || status >= 600 || ownEndpoint(url)) return;
     const safePath = path(url);
+    // The review page offers reauthentication for these two reads.
+    if (adminPage && status === 401 && method === "GET" &&
+        /^\/(?:bug-reports|static\/bug-reports\.html)\/?$/.test(location.pathname) &&
+        (safePath === "/admin/bug-reports" || safePath === "/admin/students/data")) return;
     if (claimed) portalHttpError?.(method, safePath, status);
     else reportIssue("http_error", {message: `HTTP ${status} ${method} ${safePath}`, url: safePath});
   }

@@ -190,7 +190,7 @@ export function Catalog({viewport}: {viewport: CatalogViewport}) {
 type PlayMode = 'computer' | 'online' | 'pass' | 'random';
 
 export function GameDetail() {
-  const {p,run,openAccount,showSelectedMatch,callGame} = useApp(),t=useText();
+  const {p,run,openAccount,showSelectedMatch,callGame,navigate} = useApp(),t=useText();
   const {width}=useWindowDimensions();
   // Catalog cards already include the available player counts. A player can
   // set up a match while the full, version-checked package is downloading.
@@ -228,7 +228,13 @@ export function GameDetail() {
     const idle=requestIdleCallback(()=>{void import('./MatchStage').then(module=>module.preparePresentationRuntime()).catch(()=>{});});
     return ()=>cancelIdleCallback(idle);
   },[]);
-  if(!game)return <Empty>{copyText("Loading game…")}</Empty>;
+  if(!game){
+    if(p.selectedGameLoading)return <Empty>{copyText("Loading game…")}</Empty>;
+    return <Card>
+      <Copy>{copyText('This game is unavailable. Open it again to retry, or choose another game.')}</Copy>
+      <Button secondary onPress={()=>navigate('games')}>{copyText('Back to games')}</Button>
+    </Card>;
+  }
   const favoriteScope=JSON.stringify([p.baseUrl,p.account?.id]);
   const isFavorite=favoriteOverride?.scope===favoriteScope&&favoriteOverride.gameId===game.id
     ? favoriteOverride.value : p.savedGames.some(saved=>saved.id===game.id);

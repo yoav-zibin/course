@@ -1,4 +1,4 @@
-import {test,expect} from '@playwright/test';
+import {test,expect,type Route} from '@playwright/test';
 import es from '../../../locales/es.json';
 import fr from '../../../locales/fr.json';
 import {loginAdmin} from './helpers';
@@ -6,6 +6,27 @@ import {loginAdmin} from './helpers';
 test.beforeEach(async({page})=>{
   // Review tests never need the real course roster or its network dependency.
   await page.route('**/admin/students/data',route=>route.fulfill({json:{students:[]}}));
+});
+
+test('report review links back through sign-in after its session expires',async({page,context,baseURL})=>{
+  if(!baseURL||!['127.0.0.1','localhost'].includes(new URL(baseURL).hostname))throw new Error('Requires a disposable loopback server.');
+  await context.setHTTPCredentials({username:'expired-review',password:'e2e-test-master'});
+  await loginAdmin(page);
+  const unexpectedReports:string[]=[];
+  await page.route('**/bug-reports',route=>{
+    if(route.request().method()!=='POST')return route.fallback();
+    unexpectedReports.push(route.request().postDataJSON().text);
+    return route.fulfill({status:201,json:{id:'fixture-report',status:'open'}});
+  });
+  const unauthorized=(route:Route)=>route.fulfill({status:401,json:{detail:'Sign in required'}});
+  await page.route(/\/admin\/bug-reports\?/,unauthorized);
+  await page.route('**/admin/students/data',unauthorized);
+  await page.goto('/bug-reports?status=open');
+  await expect(page.getByRole('link',{name:'Sign in with Google to continue.'})).toHaveAttribute(
+    'href','/admin/login?next=%2Fbug-reports%3Fstatus%3Dopen');
+  await expect.poll(()=>page.evaluate(()=>(window as any).SiteBugReporter.snapshot().apiCalls.filter(
+    (call:{status:number})=>call.status===401).length)).toBe(2);
+  expect(unexpectedReports).toEqual([]);
 });
 
 test('private bug report review displays evidence safely and records an escalation',async({page,context,request,baseURL})=>{

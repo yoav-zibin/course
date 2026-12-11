@@ -219,6 +219,17 @@ test('visitors can watch existing matches after the game leaves the catalog',asy
   await expect(page.getByText('Game in progress',{exact:true})).toBeVisible();
 });
 
+test('a failed direct game load offers a return to the catalog',async({page})=>{
+  const id='00000000-0000-4000-8000-00000000b710';
+  await page.context().route('**/games/'+id,route=>route.fulfill({status:503,json:{detail:'Fixture temporarily unavailable'}}));
+  await page.goto('/portal#game='+id);
+  const back=page.getByRole('button',{name:'Back to games',exact:true});
+  await expect(back).toBeVisible();
+  await expect(page.getByText('Loading game…',{exact:true})).toHaveCount(0);
+  await back.click();
+  await expect(page.getByRole('combobox',{name:'Search games',exact:true})).toBeVisible();
+});
+
 test('a visible catalog row recovers from a gateway timeout without reopening the catalog',async({page,request})=>{
   const rules=await game(request,uniqueName('Catalog row recovery'));
   const card={id:rules.id,version:rules.version,name:rules.name,description:rules.description,

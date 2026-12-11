@@ -92,6 +92,7 @@ async function request(path, body) {
       : I18n.t("ui.bug_reports.request_failed", {status: response.status}, "Request failed ({status}).");
     const error = new Error(translate());
     error.translate = translate;
+    error.status = response.status;
     throw error;
   }
   return response.json();
@@ -319,6 +320,13 @@ function syncUrl() {
   history.replaceState(null, "", `${location.pathname}${params.size ? `?${params}` : ""}`);
 }
 
+function showReviewSignIn() {
+  const panel = $("review-sign-in");
+  const next = location.pathname + location.search + location.hash;
+  panel.querySelector("a").href = "/admin/login?" + new URLSearchParams({next});
+  panel.hidden = false;
+}
+
 async function loadStudents(current) {
   try {
     const data = await request("/admin/students/data");
@@ -345,8 +353,12 @@ async function loadStudents(current) {
     $("student-warning").hidden = true;
   } catch (error) {
     if (current !== generation) return;
-    $("student-warning").hidden = false;
-    localize($("student-warning"), "textContent", () => I18n.t("ui.reports.attribution_failed", {}, "Course account attribution could not be loaded. All reports remain available; refresh to retry student attribution."));
+    if (error.status === 401) {
+      showReviewSignIn();
+    } else {
+      $("student-warning").hidden = false;
+      localize($("student-warning"), "textContent", () => I18n.t("ui.reports.attribution_failed", {}, "Course account attribution could not be loaded. All reports remain available; refresh to retry student attribution."));
+    }
   }
   if (current === generation && reportsReady) {
     if ($("student").value !== "all" || $("search").value) renderReports();
@@ -371,6 +383,8 @@ async function refresh() {
   $("more").disabled = true;
   $("more").hidden = true;
   $("refresh").disabled = true;
+  $("review-sign-in").hidden = true;
+  $("student-warning").hidden = true;
   $("summary").textContent = I18n.t("ui.reports.loading_all", {}, "Loading all reports…");
   const studentsLoaded = loadStudents(current);
   try {
@@ -397,6 +411,7 @@ async function refresh() {
     $("error").textContent = "";
   } catch (error) {
     if (current === generation) {
+      if (error.status === 401) showReviewSignIn();
       $("summary").textContent = I18n.t("ui.reports.load_failed", {}, "The full report list could not be loaded. Refresh to retry.");
       localize($("error"), "textContent", error.translate || (() => error.message));
     }
