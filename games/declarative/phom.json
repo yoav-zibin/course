@@ -4884,7 +4884,7 @@
         "Player 1 · Card K♦. The dealer starts with an extra card and discards the king of diamonds. Removing an isolated high card can reduce the eventual deadwood total.": "खिलाड़ी 1 · पत्ता K♦. एक अलग - अलग उच्च कार्ड निकाल सकते हैं जो मृत फूल को कुल मिलाकर कम कर सकता है ।",
         "Player 2 · Draw. Draw from the stock to seek a useful combination. A discard can be taken instead only when it completes an eligible phom.": "खिलाड़ी 2 · उठाएँ. एक उपयोगी संयोजन की खोज करने के लिए स्टॉक से निकाले. एक भाग को केवल तभी लिया जा सकता है जब यह योग्य ईफोरम पूरा हो जाता है.",
         "Player 2 · Card K♠. Discarding frees the hand of a card that does little for the intended combination. The other cards can still work together.": "खिलाड़ी 2 · पत्ता K♠. त्यागने से वह पत्ता हटता है जो चुने समूह में कम उपयोगी है। बाकी पत्ते अभी भी साथ काम कर सकते हैं।",
-        "Discard the ten of hearts to finish the last hand. Scoring the remaining cards will favor Player 2. Player 2 will win.": "अंतिम हाथ पूरा करने के लिए लाल पान का दहला वापस लें. शेष ताश के खेल का आकार {1} खिलाड़ी 2 खिलाड़ी को देगा."
+        "Discard the ten of hearts to finish the last hand. Scoring the remaining cards will favor Player 2. Player 2 will win.": "आखिरी बाज़ी खत्म करने के लिए पान का दहला फेंकें। हाथ में बचे पत्तों के अंक गिनने पर खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "title": "फोम",
