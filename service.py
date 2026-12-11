@@ -534,7 +534,9 @@ class GamePlatform:
         bundle_games_ttl_seconds: float = 10.0,
         require_game_strings: bool = False,
         check_game_schemas: bool = True,
+        trusted_reporter_contacts: frozenset[str] = frozenset(),
     ) -> None:
+        self._trusted_reporter_contacts = trusted_reporter_contacts
         self._store: Store = store if store is not None else InMemoryStore()
         missing_game_schemas = sorted(
             (game.id, game.version)
@@ -1621,6 +1623,15 @@ class GamePlatform:
         up to 100 tokens issued across the account's lifetime.
         Returns (user, merged_from_user_id).
         """
+        def finish_login(account: User) -> User:
+            # Google supplies email only after validating the email_verified claim.
+            # Other provider profile fields and the saved profile are not proof.
+            contact = identifier if kind in ("email", "phone") else email if kind == "google" else ""
+            if account.trusted_reporter is None and contact.strip().lower() in self._trusted_reporter_contacts:
+                account = replace(account, trusted_reporter=True, updated_at=self._clock())
+                self._store.put_user(account)
+            return self._grant_verified_login_bonus(account)
+
         with self._lock:
             if as_user_id is not None:
                 as_user_id = self._resolve_replaced(self._require_user(as_user_id)).id
@@ -1643,7 +1654,7 @@ class GamePlatform:
                         campaign_code=campaign_code,
                         visitor_id=visitor_id,
                     )
-                    return self._grant_verified_login_bonus(user), None
+                    return finish_login(user), None
                 owner = self._require_user(as_user_id)
                 owner = replace(
                     owner,
@@ -1652,7 +1663,7 @@ class GamePlatform:
                 )
                 self._store.put_user(owner)
                 owner = self._attribute_recruitment(owner, invite_token=invite_token, invite_match_id=invite_match_id, visitor_id=visitor_id)
-                return self._grant_verified_login_bonus(owner), None
+                return finish_login(owner), None
             if as_user_id is None or as_user_id == user.id:
                 refreshed = _refresh_profile_from_provider(
                     user,
@@ -1664,7 +1675,7 @@ class GamePlatform:
                     refreshed = replace(refreshed, updated_at=self._clock())
                     self._store.put_user(refreshed)
                 refreshed = self._attribute_recruitment(refreshed, invite_token=invite_token, invite_match_id=invite_match_id, visitor_id=visitor_id)
-                return self._grant_verified_login_bonus(refreshed), None
+                return finish_login(refreshed), None
             target = self._require_user(as_user_id)
             source, into = self._merge_pair(
                 user, target, prefer_first_as_source=True
@@ -1672,7 +1683,7 @@ class GamePlatform:
             merged_from = source.id
             merged = self._merge_locked(source=source, into=into)
             merged = self._attribute_recruitment(merged, invite_token=invite_token, invite_match_id=invite_match_id, visitor_id=visitor_id)
-            return self._grant_verified_login_bonus(merged), merged_from
+            return finish_login(merged), merged_from
 
     def _record_verified_activity(self, user: User) -> User:
         if not user.linked_accounts:

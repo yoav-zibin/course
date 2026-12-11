@@ -67,6 +67,23 @@ def configured_admin_emails(config: Config, config_path: Path | None) -> tuple[s
             os.close(descriptor)
 
 
+def configured_reporter_contacts(config_path: Path | None) -> frozenset[str]:
+    """Load the private address-book snapshot next to the server config."""
+    if config_path is None:
+        return frozenset()
+    path = config_path.expanduser().resolve().with_name("trusted-reporter-contacts.json")
+    try:
+        with path.open(encoding="utf-8") as stream:
+            if os.fstat(stream.fileno()).st_mode & 0o077:
+                raise ValueError("Reporter contacts configuration must be private")
+            contacts = json.load(stream)
+    except FileNotFoundError:
+        return frozenset()
+    if not isinstance(contacts, list) or not all(isinstance(item, str) and item.strip() for item in contacts):
+        raise ValueError("Invalid reporter contacts configuration")
+    return frozenset(item.strip().lower() for item in contacts)
+
+
 def make_translator(config: Config) -> Translator | None:
     """The translator the config asks for, or None when translation is off. The API key is
     taken from GAME_PLATFORM_TRANSLATE_API_KEY if set, else from the config; with neither,
@@ -236,6 +253,7 @@ def main() -> None:
             platform_class = ScalablePlatform
         platform = platform_class(
             store=store,
+            trusted_reporter_contacts=configured_reporter_contacts(args.config),
             check_game_schemas=prepared is None,
             push_notifier=push_notifier,
             max_push_subscriptions_per_user=push_config.max_subscriptions_per_user,

@@ -449,3 +449,28 @@ def test_emulator_bonus_and_code_consumption_roll_back_then_survive_restart(emul
         assert sum(credits) == 10
     finally:
         fresh.close()
+
+
+@pytest.mark.parametrize("kind,identifier", [
+    ("email", "contact@example.test"), ("phone", "+15551234567"),
+])
+def test_contact_trusted_only_after_verifying_code(platform, kind, identifier):
+    platform._trusted_reporter_contacts = frozenset({identifier})
+    guest = platform.create_user(display_name="Contact")
+    verification_id, code, _ = platform.start_verification(kind=kind, identifier=identifier)
+    with pytest.raises(InvalidRequestError, match="wrong code"):
+        platform.verify_code(verification_id=verification_id, code="wrong", as_user_id=guest.id)
+    assert platform._store.get_user(guest.id).trusted_reporter is None
+    user, _ = platform.verify_code(verification_id=verification_id, code=code, as_user_id=guest.id)
+    assert platform._store.get_user(user.id).trusted_reporter is True
+
+
+def test_google_contact_requires_current_verified_email_and_respects_revocation(platform):
+    platform._trusted_reporter_contacts = frozenset({"contact@example.test"})
+    profile_only = login(platform, "github", "123", email="contact@example.test")
+    assert profile_only.trusted_reporter is None
+    assert login(platform).trusted_reporter is None
+    user = login(platform, email="Contact@example.test")
+    assert platform._store.get_user(user.id).trusted_reporter is True
+    platform._store.put_user(replace(user, trusted_reporter=False))
+    assert login(platform, email="Contact@example.test").trusted_reporter is False
