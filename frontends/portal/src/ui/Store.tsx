@@ -41,7 +41,8 @@ export function Store() {
   const [profile, setProfile] = useState<Profile | null>(null);
   const [error, setError] = useState('');
   const {pending, perform} = usePendingAction();
-  const [v1Catalog, setV1Catalog] = useState<StoreCatalogData | null>(null);
+  const [loadedV1Catalog, setV1Catalog] = useState<{scope: string; value: StoreCatalogData | null} | null>(null);
+  const v1Catalog = loadedV1Catalog?.scope === scope ? loadedV1Catalog.value : null;
 
   useEffect(() => {
     let current = true;
@@ -59,9 +60,9 @@ export function Store() {
         if (me) {
           try {
             const v1: StoreCatalogData = await p.actions.request('GET', '/store/catalog');
-            if (current) setV1Catalog(v1);
+            if (current) setV1Catalog({scope, value: v1});
           } catch {
-            if (current) setV1Catalog(null);
+            if (current) setV1Catalog({scope, value: null});
           }
         }
       } catch (failure) {
@@ -98,19 +99,34 @@ export function Store() {
     await p.actions.refreshProfile();
   }));
 
-  // Store v1 (avatars and frames) is bought on the v1 surface only:
-  // POST /store/purchase with an idempotency key, then ownership is read
-  // back from GET /store/catalog and GET /me/avatar, because StoreOut has
-  // no avatar ownership field.
-  const buyV1 = (item: StoreCatalogItem) => run(async () => {
-    await p.actions.request('POST', '/store/purchase', storePurchaseBody(item.id, requestId()));
-    const [catalog] = await Promise.all([
-      p.actions.request('GET', '/store/catalog'),
-      p.actions.request('GET', '/me/avatar').catch(() => null),
-    ]);
-    setV1Catalog(catalog);
+  // StoreOut has no avatar ownership field. Refresh the catalog after a
+  // purchase or conflict so the button reflects current ownership.
+  const buyV1 = (item: StoreCatalogItem) => perform(() => run(async () => {
+    if (!wallet || item.owned || wallet.token_balance < item.price) return;
+    const path = '/store/purchase';
+    let conflict: ApiError | undefined;
+    try {
+      const next: Wallet = await p.actions.request('POST', path, storePurchaseBody(item.id, requestId()));
+      setWallet({scope, value: next});
+    } catch (failure) {
+      if (!(failure instanceof ApiError && failure.status === 409)) throw failure;
+      conflict = failure;
+    }
+    try {
+      const catalog: StoreCatalogData = await p.actions.request('GET', '/store/catalog');
+      setV1Catalog({scope, value: catalog});
+      if (conflict) {
+        const current: Wallet = await p.actions.request('GET', '/users/me/store');
+        setWallet({scope, value: current});
+        const currentItem = catalog.items.find(candidate => candidate.id === item.id);
+        if (!currentItem || (!currentItem.owned && current.token_balance >= currentItem.price)) throw conflict;
+      }
+    } catch (failure) {
+      if (conflict) reportClientIssue('http_error', 'HTTP 409 POST /store/purchase (could not reconcile the Store wallet)');
+      throw failure;
+    }
     await p.actions.refreshProfile();
-  });
+  }));
 
   if (!account) {
     return <View style={s.panel}>
@@ -157,9 +173,9 @@ export function Store() {
     </Card>;
   };
 
-  const v1Balance = v1Catalog?.token_balance ?? balance ?? 0;
   const renderV1Item = (item: StoreCatalogItem) => {
-    const status = item.owned ? '' : v1Balance >= item.price ? '' : t('ui.store.not_enough', {}, 'Not enough tokens yet');
+    const canAfford = balance !== undefined && balance >= item.price;
+    const status = !item.owned && balance !== undefined && !canAfford ? t('ui.store.not_enough', {}, 'Not enough tokens yet') : '';
     return <Card key={item.id} testID={`store-v1-item-${item.id}`} style={s.item}>
       {item.kind === 'frame'
         ? <CosmeticFrame id={item.id} size={56}/>
@@ -168,7 +184,7 @@ export function Store() {
       {status ? <Copy muted small>{status}</Copy> : null}
       {item.owned
         ? <Copy muted small>{copyText('Owned')}</Copy>
-        : <Button onPress={() => buyV1(item)}>{copyText('Buy for {price} tokens', {price: item.price})}</Button>}
+        : <Button disabled={!canAfford || pending} onPress={() => buyV1(item)}>{copyText('Buy for {price} tokens', {price: item.price})}</Button>}
     </Card>;
   };
 

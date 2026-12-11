@@ -52,6 +52,47 @@ test('the Store shows the exact wallet balance and updates it when a purchase su
   await expect(silver.getByRole('button',{name:/Buy/})).toBeDisabled();
 });
 
+test('the avatar and frame Store reconciles purchase conflicts and disables unaffordable items', async ({page,request})=>{
+  const user=await createUser(request,'Store purchase conflict fixture');
+  await loginAs(page,user);
+  let balance=100;
+  const owned=new Set<string>();
+  const items=[
+    {id:'avatar-fixture',name:'Fixture avatar',kind:'avatar',price:30,picture:''},
+    {id:'frame-bronze',name:'Fixture bronze frame',kind:'frame',price:75,picture:''},
+    {id:'frame-silver',name:'Fixture silver frame',kind:'frame',price:150,picture:''},
+  ];
+  const purchases:string[]=[];
+  await page.route('**/users/me/store',route=>route.fulfill({
+    json:{token_balance:balance,owned_cosmetic_ids:[],equipped_cosmetic_ids:[]},
+  }));
+  await page.route('**/store/catalog',route=>route.fulfill({
+    json:{token_balance:balance,items:items.map(item=>({...item,owned:owned.has(item.id)}))},
+  }));
+  await page.route('**/store/purchase',route=>{
+    const {item_id}=route.request().postDataJSON();
+    purchases.push(item_id);
+    if(item_id==='avatar-fixture'){
+      owned.add(item_id);
+      return route.fulfill({status:409,json:{detail:'you already own this item'}});
+    }
+    balance=25;
+    return route.fulfill({status:409,json:{detail:"you don't have enough tokens"}});
+  });
+  await page.goto('/portal');
+  await page.getByTestId('toolbar-store').click();
+  const avatar=page.getByTestId('store-v1-item-avatar-fixture');
+  const bronze=page.getByTestId('store-v1-item-frame-bronze');
+  const silver=page.getByTestId('store-v1-item-frame-silver');
+  await expect(silver.getByRole('button',{name:/Buy/})).toBeDisabled();
+  await avatar.getByRole('button',{name:/Buy/}).click();
+  await expect(avatar.getByText('Owned',{exact:true})).toBeVisible();
+  await bronze.getByRole('button',{name:/Buy/}).click();
+  await expect(page.getByTestId('store-token-balance').getByText('25',{exact:true})).toBeVisible();
+  await expect(bronze.getByRole('button',{name:/Buy/})).toBeDisabled();
+  expect(purchases).toEqual(['avatar-fixture','frame-bronze']);
+});
+
 async function closeTopDialog(page:Page,label='Close dialog'){await page.getByRole('dialog').last().getByRole('button',{name:label,exact:true}).click();}
 async function openMatchMenu(page:Page){const menu=page.getByTestId('match-menu-button');if(await menu.getAttribute('aria-expanded')!=='true')await menu.click();await expect(page.getByTestId('drawer-items')).toBeVisible();}
 

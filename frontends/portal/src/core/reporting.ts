@@ -44,7 +44,7 @@ export function reportHttpError(method:string,url:string,status:number) {
   if(/^\/(?:bug-reports|client-errors)\/?$/.test(path))return;
   const verb=method.toUpperCase();
   const message=`HTTP ${status} ${verb} ${path}`;
-  if(status===409&&verb==='POST'&&/^\/users\/me\/cosmetics\/[^/]+\/?$/.test(path)){
+  if(status===409&&verb==='POST'&&/^\/(?:users\/me\/cosmetics\/[^/]+|store\/purchase)\/?$/.test(path)){
     // The Store refreshes the wallet and reports conflicts it cannot explain.
     recordDiagnosticLog('warn',message);
     return;
