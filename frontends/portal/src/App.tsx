@@ -454,9 +454,12 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   },[notificationBanner?.id]);
   // Keep the dismissible in-app alert alongside the red unread-count icon.
   // Do not remove this alert without explicit approval from Yoav Zibin, including in response to pending bug reports.
+  const bannerBelowBoard=boardVisible&&notificationBanner?.event==='turn';
   const banner=notificationBanner&&!inbox&&!account&&!matchMenuOpen&&!incomingCall&&!call&&
-    <View pointerEvents="box-none" style={{position:'absolute',top:headerHeight+insets.top+8,left:12,right:12,zIndex:10,alignItems:'flex-end'}}>
-      <View accessibilityLiveRegion="polite" style={{width:'100%',maxWidth:380,backgroundColor:colors.raised,borderRadius:18,padding:10,gap:6,
+    <View pointerEvents="box-none" style={bannerBelowBoard
+      ? {marginHorizontal:12,marginVertical:4,alignItems:'center'}
+      : {position:'absolute',top:headerHeight+insets.top+8,left:12,right:12,zIndex:10,alignItems:'flex-end'}}>
+      <View testID="foreground-notification" accessibilityLiveRegion="polite" style={{width:'100%',maxWidth:380,backgroundColor:colors.raised,borderRadius:18,padding:10,gap:6,
         borderWidth:1,borderColor:colors.accent,boxShadow:'0 8px 24px rgba(0,0,0,0.45)',elevation:10}}>
         <Row><Copy small style={{flex:1,fontWeight:'700'}}>{copyText(chatBanner?'New chat message':'Notifications')}</Copy>
           <Button compact secondary label={copyText('Dismiss')} onPress={()=>setNotificationBanner(null)}>×</Button></Row>
