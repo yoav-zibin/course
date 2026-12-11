@@ -10,6 +10,7 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints, ValidationError, create_model, field_validator, model_validator
+from pydantic_core import to_json
 from starlette.concurrency import run_in_threadpool
 
 from game_platform.game_artifacts import text, validate_artifact, validate_test_rosters
@@ -466,13 +467,13 @@ def prepare(body, *, changed_fields=None):
     for image in [*body.images, *(i for case in body.unit_tests.get('cases', []) for i in case.get('images', []))]:
         if len(image['svg'].encode('utf-8')) > MAX_IMAGE_BYTES:
             raise InvalidRequestError('Each SVG must be at most 120000 UTF-8 bytes')
-    if len(json.dumps(package).encode()) > MAX_PACKAGE_BYTES:
+    if len(to_json(package)) > MAX_PACKAGE_BYTES:
         raise InvalidRequestError('Combined metadata and images exceed 400000 bytes')
     stored_content = {'import_package': package,
                       'game_schemas': body.game_schemas() if body.unit_tests else None,
                       'code': body.client_code, 'server_code': body.server_code,
                       'name': body.name, 'description': body.description}
-    if len(json.dumps(stored_content).encode()) > MAX_BODY_BYTES:
+    if len(to_json(stored_content)) > MAX_BODY_BYTES:
         raise InvalidRequestError('Stored game package exceeds 900000 bytes; reduce code or schemas')
     from game_platform.game_checks import run_checks
     # Every test case's roster must be a seat count the rules allow; a
@@ -728,14 +729,14 @@ def make_router(platform_dependency):
             if package.get('translations'):
                 package['language'] = body.language
             persisted_package = with_package_secret_hash(package, package_secret_hash(target.import_package))
-            if len(json.dumps(persisted_package).encode()) > MAX_PACKAGE_BYTES:
+            if len(to_json(persisted_package)) > MAX_PACKAGE_BYTES:
                 raise HTTPException(422, 'Combined metadata and images exceed 400000 bytes')
             stored_content = {'import_package': persisted_package, 'game_schemas': schemas,
                               'code': body.client_code, 'server_code': body.server_code,
                               'name': body.name, 'description': body.description,
                               'alternative_names': body.alternative_names,
                               'hidden_alternative_names': body.hidden_alternative_names}
-            if len(json.dumps(stored_content).encode()) > MAX_BODY_BYTES:
+            if len(to_json(stored_content)) > MAX_BODY_BYTES:
                 raise HTTPException(422, 'Stored game package exceeds 900000 bytes; reduce code or schemas')
         # Authored translations stay inside the capability-protected package.
         # Global reviewed translation memory belongs to administrators.
