@@ -1,7 +1,7 @@
-import {toSvg} from 'html-to-image';
 /** Rasterize the viewport after preserving nested native-web scroll positions.
  * html-to-image clones styles and inputs, but omits scrollTop/scrollLeft. */
 export async function captureBugScreenshot():Promise<string> {
+  const {toSvg}=require('html-to-image') as typeof import('html-to-image');
   const width=window.innerWidth,height=window.innerHeight,scale=Math.min(1,1280/width,1600/height);
   const pageLeft=window.scrollX,pageTop=window.scrollY;
   const scrolls:Array<{node:Element;id:string;top:number;left:number}>=[];

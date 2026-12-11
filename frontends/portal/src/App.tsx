@@ -15,7 +15,6 @@ import {PresenceProvider} from './ui/Presence';
 import type {Call} from './ui/CallOverlay';
 import {Catalog, GameDetail, Matches, LocalMatches} from './ui/screens';
 import {CatalogViewport} from './ui/catalog-viewport';
-import {AccountDialog} from './ui/AccountDialog';
 import {AccountDeletionBanner} from './ui/AccountDeletion';
 import {BugReporter} from './ui/BugReporter';
 import {TurnClock} from './ui/TurnClock';
@@ -425,6 +424,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   const Calls=screen==='calls'?(require('./ui/Chats') as typeof import('./ui/Chats')).Calls:null;
   const Store=screen==='store'?(require('./ui/Store') as typeof import('./ui/Store')).Store:null;
   const Leaderboard=screen==='leaderboard'?(require('./ui/Leaderboard') as typeof import('./ui/Leaderboard')).Leaderboard:null;
+  const AccountDialog=account!==null?(require('./ui/AccountDialog') as typeof import('./ui/AccountDialog')).AccountDialog:null;
   const CallOverlay=call?(require('./ui/CallOverlay') as typeof import('./ui/CallOverlay')).CallOverlay:null;
   const contentBody=<>
     {(notice || p.error) && <Notice error onDismiss={()=>{setNotice('');p.actions.clearError();}}>{notice || p.error}</Notice>}
@@ -477,7 +477,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
       </Dialog>}
       {CallOverlay&&call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{setPickGame(v=>v+1);navigate('chats');setFriendCode('');setFriend('');setChat(call.room);}}/>}
       {!matchMenuOpen&&!account&&!inbox&&<NotificationPrompt/>}
-      {account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}
+      {AccountDialog&&account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}
       {inbox!==null&&<NotificationInbox visible={inbox} onClose={()=>setInbox(false)} onOpen={openNotification}/>}
     </SafeAreaView>
   </Context.Provider>;
