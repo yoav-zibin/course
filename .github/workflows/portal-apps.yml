@@ -460,6 +460,8 @@ jobs:
           codesign -d --entitlements - --xml "$destination/Payload/BuildPlay.app" > "$destination/entitlements.plist"
           extension="$destination/Payload/BuildPlay.app/PlugIns/expo-sharing-extension.appex"
           test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$extension/Info.plist")" = BuildPlay
+          test "$(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionPointIdentifier' "$extension/Info.plist")" = com.apple.share-services
+          test "$(/usr/libexec/PlistBuddy -c 'Print :NSExtension:NSExtensionAttributes:NSExtensionActivationRule:NSExtensionActivationSupportsImageWithMaxCount' "$extension/Info.plist")" -ge 1
           codesign -d --entitlements - --xml "$extension" > "$destination/share-entitlements.plist"
           python3 - "$destination/entitlements.plist" "$GITHUB_WORKSPACE/static/app-links/apple-app-site-association" "$destination/share-entitlements.plist" "$IOS_PORTAL_BUNDLE_ID" <<'PYTHON'
           import json, plistlib, sys

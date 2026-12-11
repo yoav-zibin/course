@@ -71,7 +71,10 @@ PY
   xcrun simctl spawn "$device" log stream --level debug --style compact \
     --predicate 'process == "BuildPlay" AND eventMessage CONTAINS "I-ACS"' > "$scratch/sdk.log" &
   log_pid=$!
-  xcrun simctl launch --terminate-running-process "$device" "$bundle" -FIRDebugEnabled
+  # Capture Firebase diagnostics emitted during launch even when the unified
+  # log subscription has not started delivering events on the hosted simulator.
+  touch "$scratch/app-stderr.log"
+  xcrun simctl launch --terminate-running-process --stderr="$scratch/app-stderr.log" "$device" "$bundle" -FIRDebugEnabled
   container=$(xcrun simctl get_app_container "$device" "$bundle" data)
   read_result() { cat "$container/Library/Application Support/BuildPlayShared/$file" 2>/dev/null; }
 else
@@ -99,6 +102,9 @@ log, output = map(pathlib.Path, sys.argv[1:])
 deadline = time.monotonic() + 15
 while True:
     messages = log.read_text(errors='replace')
+    stderr = log.with_name('app-stderr.log')
+    if stderr.is_file():
+        messages += '\n' + '\n'.join(line for line in stderr.read_text(errors='replace').splitlines() if 'I-ACS' in line)
     received = [name for name in ('games', 'match') if re.search(r'\b' + name + r'\b', messages)]
     rejected = re.findall(r'cannot log (?:a )?screen view[^\n]*', messages, re.I)
     if len(received) == 2 or rejected or time.monotonic() >= deadline:
