@@ -262,3 +262,37 @@ def test_approval_digest_defers_overflow_and_repeated_runs(tmp_path, monkeypatch
     for delivery in send.call_args_list:
         assert delivery.args[1]["to"] == ["yoav.zibin@gmail.com"]
         assert delivery.args[1]["reply_to"] == "admin@buildplay.fun"
+
+
+def test_forwarded_approval_requires_an_intact_gmail_signature(monkeypatch):
+    import base64
+    from email import policy
+    from email.message import EmailMessage
+
+    import dkim
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric import rsa
+
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    mail = import_module("approval_mail")
+    subject = mail.PREFIX + "test-digest"
+    message = EmailMessage(policy=policy.SMTP)
+    message["From"] = mail.OWNER
+    message["To"] = mail.reporter_mail.SENDER
+    message["Subject"] = "Re: " + subject
+    message["Message-ID"] = "<reply@example.test>"
+    message["In-Reply-To"] = "<digest@example.test>"
+    message.set_content("Approve 1.")
+    raw = message.as_bytes()
+    key = rsa.generate_private_key(public_exponent=65537, key_size=1024)
+    private = key.private_bytes(serialization.Encoding.PEM, serialization.PrivateFormat.TraditionalOpenSSL,
+                                serialization.NoEncryption())
+    public = key.public_key().public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
+    verify = dkim.DKIM.verify
+    monkeypatch.setattr(dkim.DKIM, "verify", lambda self, idx: verify(
+        self, idx, dnsfunc=lambda *args, **kwargs: b"v=DKIM1; p=" + base64.b64encode(public)))
+    signed = dkim.sign(raw, b"fixture", b"gmail.com", private, include_headers=message.keys()) + raw
+    assert mail.signed_owner_reply(signed, subject)["text"] == "Approve 1."
+    assert mail.signed_owner_reply(raw, subject) is None
+    assert mail.signed_owner_reply(signed.replace(b"Approve 1.", b"Approve 2."), subject) is None
+    assert mail.signed_owner_reply(b"Subject: Re: something else\r\n" + signed, subject) is None

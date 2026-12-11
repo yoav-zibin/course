@@ -112,7 +112,10 @@ def signed_owner_reply(raw, subject):
     required.update(key for key in ("content-type", "content-transfer-encoding", "mime-version") if key in message)
     if any(len(message.get_all(key, [])) != 1 for key in required):
         return None
-    verifier = dkim.DKIM(raw)
+    try:
+        verifier = dkim.DKIM(raw)
+    except dkim.MessageFormatError:
+        return None
     signatures = [value for key, value in verifier.headers if key.lower() == b"dkim-signature"]
     for index, value in enumerate(signatures):
         try:
@@ -121,9 +124,12 @@ def signed_owner_reply(raw, subject):
             continue
         signed = {name.strip().lower() for name in tags.get(b"h", b"").split(b":")}
         if (tags.get(b"d") == b"gmail.com" and tags.get(b"a") == b"rsa-sha256"
-                and b"l" not in tags and all(key.encode() in signed for key in required)
-                and verifier.verify(idx=index)):
-            return reply
+                and b"l" not in tags and all(key.encode() in signed for key in required)):
+            try:
+                if verifier.verify(idx=index):
+                    return reply
+            except (dkim.MessageFormatError, dkim.ValidationError, dkim.KeyFormatError):
+                continue
     return None
 
 
