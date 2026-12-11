@@ -103,3 +103,29 @@ test('the worker forwards HTTP errors for script requests to the initiating clie
     {type:'buildplay-http-error',method:'POST',path:'/invites/[redacted]',status:503},
   ]);
 });
+
+test('an incoming PWA share carries text, a link and files into a local draft',async()=>{
+  const {renderPortalServiceWorker}=await import('../../tools/portal-web-assets.mjs');
+  const origin='https://buildplay.test',listeners={},saved=new Map();
+  const cache={keys:async()=>[],put:async(key,response)=>saved.set(key,response)};
+  vm.runInNewContext(renderPortalServiceWorker({cache:'shell',assets:[],versionedAssets:[]}),{
+    URL,Response,crypto:require('node:crypto').webcrypto,location:{origin},
+    caches:{open:async name=>{assert.equal(name,'buildplay-incoming');return cache;}},
+    self:{addEventListener(name,fn){listeners[name]=fn;}},
+  });
+  const form=new FormData();
+  form.set('text','Watch this');form.set('url','https://example.org/watch');
+  form.append('files',new Blob(['movie'],{type:'video/mp4'}),'movie.mp4');
+  let result;
+  listeners.fetch({request:new Request(origin+'/portal/share',{method:'POST',body:form}),
+    respondWith(response){result=response;}});
+  const redirect=await result;
+  assert.equal(redirect.status,303);
+  const url=new URL(redirect.headers.get('Location'));
+  assert.equal(url.origin+url.pathname,origin+'/portal');
+  const draft=await saved.get(url.searchParams.get('incoming')).formData();
+  assert.equal(draft.get('text'),'Watch this');
+  assert.equal(draft.get('url'),'https://example.org/watch');
+  assert.equal(draft.get('files').name,'movie.mp4');
+  assert.equal(await draft.get('files').text(),'movie');
+});
