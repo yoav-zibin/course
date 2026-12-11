@@ -809,6 +809,15 @@
     "hi": "⚑ रिपोर्ट",
     "ar": "⚑ إبلاغ"
   },
+  "Remove comment": {
+    "es": "Eliminar comentario",
+    "fr": "Supprimer le commentaire",
+    "de": "Kommentar entfernen",
+    "pt": "Remover comentário",
+    "zh": "删除评论",
+    "hi": "टिप्पणी हटाएँ",
+    "ar": "إزالة التعليق"
+  },
   "Remove": {
     "es": "Quitar",
     "fr": "Retirer",
