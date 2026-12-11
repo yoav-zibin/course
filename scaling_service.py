@@ -751,9 +751,7 @@ class ScalablePlatform(GamePlatform):
 
     def subscribe_push(self, **kwargs):
         subscribe = super().subscribe_push
-        if kwargs.get("delivery") == "expo":
-            return self._retry_transaction(lambda: subscribe(**kwargs))
-        return subscribe(**kwargs)
+        return self._retry_transaction(lambda: subscribe(**kwargs))
 
     def _retry_transaction(self, operation):
         from game_platform.query_store import retry_transaction

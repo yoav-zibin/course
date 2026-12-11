@@ -1,5 +1,6 @@
 """Native gateway delivery, receipts, and opt-out after a message was queued."""
 
+import base64
 import datetime as dt
 from dataclasses import replace
 
@@ -15,13 +16,30 @@ from game_platform.tests.fake_firestore import Transaction, query_store
 from game_platform.tests.helpers import Api
 
 
-def test_native_registration_retries_aborted_firestore_commit(monkeypatch):
-    store = query_store("native_registration")
+@pytest.mark.parametrize(
+    "path, body",
+    [
+        (
+            "/push/subscriptions",
+            {
+                "endpoint": "https://push.example.com/subscription/test-device",
+                "keys": {
+                    "p256dh": base64.urlsafe_b64encode(b"\x04" + bytes(64)).rstrip(b"=").decode(),
+                    "auth": base64.urlsafe_b64encode(bytes(16)).rstrip(b"=").decode(),
+                },
+            },
+        ),
+        ("/push/native-subscriptions", {"platform": "ios", "token": "ExponentPushToken[test-device]"}),
+    ],
+    ids=["browser", "native"],
+)
+def test_push_registration_retries_aborted_firestore_commit(monkeypatch, path, body):
+    store = query_store("push_registration")
     api = Api(store=store)
     platform = ScalablePlatform(store=store)
     api.client.app.state.platform = platform
     try:
-        user = api.new_user("Native player")
+        user = api.new_user("Push notification player")
         commit = Transaction._commit
         attempts = 0
 
@@ -33,8 +51,7 @@ def test_native_registration_retries_aborted_firestore_commit(monkeypatch):
             return commit(transaction)
 
         monkeypatch.setattr(Transaction, "_commit", commit_with_contention)
-        response = api.request("POST", "/push/native-subscriptions", as_user=user,
-                               json={"platform": "ios", "token": "ExponentPushToken[test-device]"})
+        response = api.request("POST", path, as_user=user, json=body)
         assert response.status_code == 201
         assert attempts == 2
         assert [item.id for item in store.list_push_subscriptions(user_id=user)] == [response.json()["id"]]
