@@ -1,7 +1,6 @@
-"""Private owner approval digests. Only the owner's authenticated Gmail Sent folder supplies decisions."""
+"""Private owner approval digests. Verify forwarded owner replies in the report mailbox."""
 import argparse
 import fcntl
-import hashlib
 import html
 import json
 import os
@@ -18,7 +17,8 @@ import report_inbox
 import reporter_mail
 import review
 
-OWNER = "yoav.zibin@gmail.com"
+OWNER = reporter_mail.ALERT_RECIPIENT
+REPORT_LOGIN = "yoavgamingcoursezibin@gmail.com"
 PREFIX = "BuildPlay approval decisions "
 
 
@@ -36,68 +36,95 @@ def send_once(path, record, config):
     if time.time() - record["created"] >= 23 * 3600:
         raise RuntimeError("Reconcile the unconfirmed delivery in the mailbox before retrying")
     record["provider_id"] = reporter_mail.rate_limited_delivery(config, record["payload"], path.stem)
+    record["sent_at"] = time.time()
     review.save_json(path, record)
 
 
 def digest(directory, state, config, api):
     pending = questions(state, config)
+    outstanding = []
+    latest = 0
     for path in directory.glob("digest-*.json"):
         previous = json.loads(path.read_text())
         if previous["scope"] != review.authorization_scope(config):
             continue
-        send_once(path, previous, config)
+        if previous.get("provider_id"):
+            latest = max(latest, previous.get("sent_at", previous["created"]))
+        else:
+            outstanding.append((path, previous))
         for q in previous["rows"]:
             if pending.get(q["report_id"]) == q:
                 pending.pop(q["report_id"])
+    if time.time() - latest < 3600:
+        return {"new_rows": 0}
+    if outstanding:
+        path, record = min(outstanding, key=lambda entry: entry[1]["created"])
+        send_once(path, record, config)
+        return {"new_rows": len(record["rows"])}
     rows = []
     for q in pending.values():
         report = api.get(q["report_id"])
         if (report["status"] != "handled" and not review.decision_covers_question(config, report, q)
                 and review.reporter_identity(report) == (True, q["reporter_user_id"])):
             rows.append((q, report))
-    for start in range(0, len(rows), 15):
-        batch = rows[start:start + 15]
-        token = secrets.token_hex(12)
-        subject = PREFIX + token
-        instructions = "Reply with your decisions by row, for example “approve 1, decline 2”. Omitted rows stay pending."
-        lines = []
-        table = []
-        attachments = []
-        for number, (q, report) in enumerate(batch, 1):
-            user = report.get("user") or {}
-            methods = user.get("linked_account_kinds") if user.get("is_guest") is False else []
-            fields = [str(number), q["summary"], q["reporter_name"], ", ".join(methods or []) or "None recorded", q["report_id"]]
-            if report.get("screenshot"):
-                _, images = reporter_mail.submission_content({**report, "user": user}, "", "")
-                for image in images:
-                    image["filename"] = f"row-{number}-" + image["filename"]
-                    attachments.append(image)
-            lines.append(" | ".join(fields))
-            table.append("<tr>" + "".join("<td>" + html.escape(value) + "</td>" for value in fields) + "</tr>")
-        headings = ["Row", "Decision requested", "Reporter", "Linked sign-in methods", "Report ID"]
-        payload = {"from": f"BuildPlay <{reporter_mail.SENDER}>", "to": [OWNER], "reply_to": reporter_mail.SENDER,
-                   "subject": subject, "text": instructions + "\n\n" + " | ".join(headings) + "\n" + "\n".join(lines),
-                   "html": "<p>" + instructions + "</p><table><tr>" + "".join("<th>" + h + "</th>" for h in headings)
-                           + "</tr>" + "".join(table) + "</table>", "attachments": attachments}
-        record = {"scope": review.authorization_scope(config), "created": time.time(), "rows": [q for q, _ in batch],
-                  "payload": payload, "replies": {}}
-        path = directory / ("digest-" + token + ".json")
-        review.save_json(path, record)
-        send_once(path, record, config)
+            if len(rows) == 15:
+                break
+    if not rows:
+        return {"new_rows": 0}
+    token = secrets.token_hex(12)
+    subject = PREFIX + token
+    instructions = "Reply with your decisions by row, for example “approve 1, decline 2”. Omitted rows stay pending."
+    lines = []
+    table = []
+    attachments = []
+    for number, (q, report) in enumerate(rows, 1):
+        user = report.get("user") or {}
+        methods = user.get("linked_account_kinds") if user.get("is_guest") is False else []
+        fields = [str(number), q["summary"], q["reporter_name"], ", ".join(methods or []) or "None recorded", q["report_id"]]
+        if report.get("screenshot"):
+            _, images = reporter_mail.submission_content({**report, "user": user}, "", "")
+            for image in images:
+                image["filename"] = f"row-{number}-" + image["filename"]
+                attachments.append(image)
+        lines.append(" | ".join(fields))
+        table.append("<tr>" + "".join("<td>" + html.escape(value) + "</td>" for value in fields) + "</tr>")
+    headings = ["Row", "Decision requested", "Reporter", "Linked sign-in methods", "Report ID"]
+    payload = {"from": f"BuildPlay <{reporter_mail.SENDER}>", "to": [OWNER], "reply_to": reporter_mail.SENDER,
+               "subject": subject, "text": instructions + "\n\n" + " | ".join(headings) + "\n" + "\n".join(lines),
+               "html": "<p>" + instructions + "</p><table><tr>" + "".join("<th>" + h + "</th>" for h in headings)
+                       + "</tr>" + "".join(table) + "</table>", "attachments": attachments}
+    record = {"scope": review.authorization_scope(config), "created": time.time(), "rows": [q for q, _ in rows],
+              "payload": payload, "replies": {}}
+    path = directory / ("digest-" + token + ".json")
+    review.save_json(path, record)
+    send_once(path, record, config)
     return {"new_rows": len(rows)}
 
 
-def select_sent(mail):
-    status, folders = mail.list()
-    if status == "OK":
-        for row in folders:
-            if not isinstance(row, bytes):
-                continue
-            flags, _, rest = row.partition(b") ")
-            if b"\\sent" in flags.lower().lstrip(b"(").split():
-                if mail.select(rest.partition(b" ")[2], readonly=True)[0] == "OK":
-                    return
-    raise RuntimeError("Cannot verify the owner's Gmail Sent folder")
+def signed_owner_reply(raw, subject):
+    import dkim
+
+    message = BytesParser(policy=policy.default).parsebytes(raw)
+    reply = owner_reply(message, subject)
+    if not reply:
+        return None
+    required = {"from", "to", "subject", "message-id", "in-reply-to"}
+    required.update(key for key in ("content-type", "content-transfer-encoding", "mime-version") if key in message)
+    if any(len(message.get_all(key, [])) != 1 for key in required):
+        return None
+    verifier = dkim.DKIM(raw)
+    signatures = [value for key, value in verifier.headers if key.lower() == b"dkim-signature"]
+    for index, value in enumerate(signatures):
+        try:
+            tags = dkim.parse_tag_value(value)
+        except dkim.InvalidTagValueList:
+            continue
+        signed = {name.strip().lower() for name in tags.get(b"h", b"").split(b":")}
+        if (tags.get(b"d") == b"gmail.com" and tags.get(b"a") == b"rsa-sha256"
+                and b"l" not in tags and all(key.encode() in signed for key in required)
+                and verifier.verify(idx=index)):
+            return reply
+    return None
 
 
 def owner_reply(message, subject):
@@ -129,22 +156,22 @@ def read_replies(directory, state, config):
     if not files:
         return []
     settings = json.loads((state / "mailbox.json").read_text())
-    if settings["host"] != "imap.gmail.com" or settings["username"].lower() != OWNER:
-        raise ValueError("The configured mailbox must be Yoav's Gmail account")
+    if settings["host"] != "imap.gmail.com" or settings["username"].lower() != REPORT_LOGIN:
+        raise ValueError("The configured mailbox must be the BuildPlay report Gmail account")
     found = []
     with report_inbox.connect(settings) as mail:
-        select_sent(mail)
+        next(report_inbox.report_folders(mail))  # All Mail, including archived replies.
         for path, record in files:
             subject = record["payload"]["subject"]
             for uid in report_inbox.matching(mail, subject):
-                key = uid.decode("ascii")
+                key = "received-" + uid.decode("ascii")
                 if key not in record["replies"]:
-                    status, parts = mail.uid("fetch", uid, "(BODY.PEEK[]<0.131072>)")
+                    status, parts = mail.uid("fetch", uid, "(BODY.PEEK[]<0.524288>)")
                     if status != "OK":
                         raise RuntimeError("Owner reply fetch failed")
                     raw = next(data for data in parts if isinstance(data, tuple))[1]
-                    reply = owner_reply(BytesParser(policy=policy.default).parsebytes(raw), subject)
-                    if reply:
+                    reply = signed_owner_reply(raw, subject) if len(raw) < 524288 else None
+                    if reply and all(r["message_id"] != reply["message_id"] for r in record["replies"].values()):
                         record["replies"][key] = reply
                         review.save_json(path, record)
             for key, reply in record["replies"].items():
@@ -183,22 +210,6 @@ def process(directory, state, config, args):
                                             email_message_id=reply["message_id"])
         reply["applied"][key] = args.decision
     else:
-        current = questions(state, config)
-        lines = []
-        for i, q in enumerate(record["rows"], 1):
-            row = review.BugAPI(config).get(q["report_id"])
-            decision = review.stored_decision(config, row)
-            label = "Pending your decision" if current.get(q["report_id"]) == q else {
-                "approved": "Approved for repair", "declined": "Closed as unapproved"}.get(decision, "No longer pending")
-            lines.append(f"{i}. {label} — {q['summary']}")
-        msg = reply["message_id"]
-        payload = {"from": f"BuildPlay <{reporter_mail.SENDER}>", "to": [OWNER], "reply_to": reporter_mail.SENDER,
-                   "subject": "Re: " + record["payload"]["subject"], "headers": {"In-Reply-To": msg, "References": msg},
-                   "text": "\n".join(lines) + "\n\nFor any pending rows, reply with the row number and approve or decline."}
-        ack = directory / ("confirmation-" + hashlib.sha256(msg.encode()).hexdigest() + ".json")
-        if not ack.exists():
-            review.save_json(ack, {"created": time.time(), "payload": payload})
-        send_once(ack, json.loads(ack.read_text()), config)
         reply["confirmed"] = True
     review.save_json(path, record)
     return {"recorded": True}

@@ -18,6 +18,7 @@ from zoneinfo import ZoneInfo
 import review
 
 SENDER = "admin@buildplay.fun"
+ALERT_RECIPIENT = "yoav.zibin@gmail.com"
 
 
 def submission_content(row, report_text, address):
@@ -210,9 +211,9 @@ def check_queue(state, config, api):
                               f"backlog takes about {total} minutes if no more messages arrive.")}
             review.save_json(marker, alert)
         if not alert.get("provider_id"):
-            payload = {"from": "BuildPlay <" + SENDER + ">", "to": [SENDER],
+            payload = {"from": "BuildPlay <" + SENDER + ">", "to": [ALERT_RECIPIENT],
                        "subject": "BuildPlay alert: outbound email queue exceeded 60", "text": alert["text"]}
-            alert["provider_id"] = deliver(config, payload, alert["key"])
+            alert["provider_id"] = rate_limited_delivery(config, payload, alert["key"])
             review.save_json(marker, alert)
         return total
 

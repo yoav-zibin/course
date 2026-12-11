@@ -341,9 +341,13 @@ standing approval for that report until Yoav directly decides. Group pending pro
 runs `approval_mail.py replies` before reviewing reports and `digest` after the
 final arrival check. Numbered rows identify the proposal, reporter, server-linked
 sign-in methods and report ID. Available screenshots are attached by row.
-The reader checks the owner's authenticated Gmail Sent folder for digest replies.
+The hourly reviewer sends at most one new approval request per hour to Yoav's personal Gmail.
+Each digest contains up to 15 pending proposals. Additional proposals wait for a later batch.
+Replies go to admin@buildplay.fun. The reviewer reads the forwarded copies from the gaming
+mailbox and verifies the original Gmail signature before recording an owner decision.
+The review VM requires the Ubuntu packages python3-dkim and python3-dnspython.
 For each explicit row decision use `apply DIGEST_TOKEN REPLY_KEY ROW approved|declined`,
-then `confirm DIGEST_TOKEN REPLY_KEY` to send the outcomes. Omitted or ambiguous
+then `confirm DIGEST_TOKEN REPLY_KEY` to mark the reply processed. Omitted or ambiguous
 rows stay pending. An explicit decline ends the proposal in the declined workflow
 stage and triggers the existing eligible-reporter notice. Approved repairs resume
 independently. Track individual symptoms, actual next actions and any specific
@@ -481,7 +485,9 @@ New manual reports from a Google or verified email account with an email address
 queue an acceptance email when the report is saved. The VM checks for receipts
 every minute, including after a restart. Receipts, questions, and release replies share one
 outbound slot per 60 seconds across all reporters. Excess messages wait their turn. Replies and an admin copy go to
-admin@buildplay.fun. The hourly reviewer checks that mailbox for replies.
+admin@buildplay.fun. The hourly reviewer checks that mailbox for replies. Above 60 queued
+report emails, the reviewer sends one alert to Yoav’s personal Gmail using the shared delivery slot.
+The alert rearms when the queue returns to 60 or fewer.
 A question leaves the report open. A release reply requires a verified live
 revision, a player-facing explanation, and a screenshot of the fix on the website.
 

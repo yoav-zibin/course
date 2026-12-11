@@ -793,6 +793,12 @@ def watch(state_dir, *, dry_run=False, now=None):
         identifiers -= close_array_at_duplicates(state_dir, config, api, identifiers)
     identifiers = actionable_review_ids(state_dir, config, api, authorizations(state_dir, config), identifiers)
     if config.get("reporter_mail"):
+        # Owner replies can arrive independently of a checkpointed report changing.
+        auth = authorizations(state_dir, config)
+        identifiers.update(auth.get("email_questions", {}))
+        identifiers.update(auth.get("student_experience_concerns", {}))
+        if auth["pending"]:
+            identifiers.add(auth["pending"]["report_id"])
         identifiers.update(api.mail_queue("release"))
         identifiers.update(authorizations(state_dir, config)["declined"])
         identifiers.update(p.stem for p in (state_dir / "decline-conversations").glob("*.json"))

@@ -150,8 +150,7 @@ def test_backlog_alert_starts_at_61_and_rearms_at_60(tmp_path, monkeypatch):
     monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
     mail = import_module("reporter_mail")
     send = Mock(return_value="confirmed")
-    monkeypatch.setattr(mail, "deliver", send)
-    monkeypatch.setattr(mail, "rate_limited_delivery", Mock(side_effect=AssertionError("Alert used reporter limit")))
+    monkeypatch.setattr(mail, "rate_limited_delivery", send)
     monkeypatch.setattr(mail, "pending_declines", lambda *_: ())
     queues = {"receipt": list(range(59)), "release": [59]}
     api = Mock()
@@ -160,6 +159,7 @@ def test_backlog_alert_starts_at_61_and_rearms_at_60(tmp_path, monkeypatch):
         queues["release"] = list(range(59, count))
         assert mail.check_queue(tmp_path, {}, api) == count
         assert send.call_count == expected_alerts
+    assert send.call_args.args[1]["to"] == ["yoav.zibin@gmail.com"]
     assert send.call_args_list[0].args[2] != send.call_args_list[1].args[2]
 
 def test_decline_notice_and_reporter_reply_are_independently_idempotent(tmp_path, monkeypatch):
@@ -239,3 +239,26 @@ def test_owner_digest_replies_exclude_quotes_and_other_senders(monkeypatch):
     assert mail.owner_reply(message, subject + "x") is None
     message.replace_header("From", "reporter@example.test")
     assert mail.owner_reply(message, subject) is None
+
+
+def test_approval_digest_defers_overflow_and_repeated_runs(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    mail = import_module("approval_mail")
+    config = {"repository": "course", "branch": "main", "api_base": "https://example.test",
+              "thread_id": "12345678-1234-1234-1234-123456789abc"}
+    pending = {str(i): {"report_id": str(i), "reporter_user_id": "user", "summary": f"Question {i}",
+                        "reporter_name": "Player"} for i in range(18)}
+    monkeypatch.setattr(mail, "questions", lambda *_: dict(pending))
+    api = Mock()
+    api.get.side_effect = lambda i: {"id": i, "status": "open", "reporter_user_id": "user", "user": {"id": "user"}}
+    clock = Mock(return_value=10000)
+    monkeypatch.setattr(mail.time, "time", clock)
+    send = Mock(return_value="provider-id")
+    monkeypatch.setattr(mail.reporter_mail, "rate_limited_delivery", send)
+    for now, count in [(10000, 15), (13599, 0), (13600, 3), (17200, 0)]:
+        clock.return_value = now
+        assert mail.digest(tmp_path, tmp_path, config, api) == {"new_rows": count}
+    assert send.call_count == 2
+    for delivery in send.call_args_list:
+        assert delivery.args[1]["to"] == ["yoav.zibin@gmail.com"]
+        assert delivery.args[1]["reply_to"] == "admin@buildplay.fun"
