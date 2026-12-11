@@ -173,6 +173,45 @@ def test_presence_retries_a_firestore_abort_and_persists_one_heartbeat(monkeypat
     assert store.client.writes == writes + 1
 
 
+def test_chat_read_receipt_retries_firestore_abort_and_unreads_change_once(monkeypatch):
+    import json
+    from google.api_core.exceptions import Aborted
+    from game_platform.tests.fake_firestore import Transaction
+
+    store = query_store("receipt_contention")
+    api = Api(store=store)
+    sender, reader = [api.new_user(name) for name in ("Writer", "Reader")]
+    room = api.ok("POST", "/messenger/rooms", as_user=sender, json={"members": [reader]})["id"]
+    thread = f"/messenger/rooms/{room}"
+    nonce = str(uuid.uuid4())
+    api.ok("POST", thread, as_user=sender, json={"kind": "text", "text": "Hello", "nonce": nonce})
+    receipt = store.ref("messenger_receipts", json.dumps([room, sender, nonce]))
+    commit = Transaction._commit
+    attempts = 0
+
+    def commit_with_contention(transaction):
+        nonlocal attempts
+        if receipt.path in transaction._staged:
+            attempts += 1
+            if attempts == 1:
+                raise Aborted("another transaction updated a chat receipt")
+        return commit(transaction)
+
+    monkeypatch.setattr(Transaction, "_commit", commit_with_contention)
+    try:
+        body = {"state": "read", "messages": [{"room": room, "sender": sender, "id": nonce}]}
+        assert api.ok("POST", "/messenger/acknowledge", as_user=reader, json=body) == {"ok": True}
+        assert attempts == 2
+        assert store.raw_get(receipt)["read_by"] == [reader]
+        saved = api.ok("GET", thread, as_user=sender)
+        assert [x["status"] for x in saved["receipts"]["items"]] == ["read"]
+        inbox = api.ok("GET", "/messenger/inbox?summary_after=-1", as_user=reader)
+        assert inbox["summaries"]["rooms"][room]["unread"] == 0
+    finally:
+        api.client.close()
+        store.close()
+
+
 def test_chat_push_preview_and_browser_display_receipt():
     from game_platform.tests.test_push import FakeNotifier, _subscribe_ok
     notifier = FakeNotifier()

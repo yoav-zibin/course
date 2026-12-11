@@ -57,6 +57,44 @@ def test_create_and_get_a_guest_user(api: Api) -> None:
     }
 
 
+def test_guest_signup_retries_firestore_abort_and_records_one_signup(monkeypatch):
+    from google.api_core.exceptions import Aborted
+    from game_platform.scaling_service import ScalablePlatform
+    from game_platform.service import GamePlatform
+    from game_platform.tests.fake_firestore import Transaction, query_store
+
+    store = query_store("guest_signup_contention")
+    api = Api(store=store)
+    platform = ScalablePlatform(store=store)
+    api.client.app.state.platform = platform
+    commit = Transaction._commit
+    user_prefix = store.ref("users", "unused").path.rsplit("/", 1)[0] + "/"
+    recorded_signups = []
+    attempts = 0
+
+    def commit_with_contention(transaction):
+        nonlocal attempts
+        if any(path.startswith(user_prefix) for path in transaction._staged):
+            attempts += 1
+            if attempts == 1:
+                raise Aborted("another transaction changed signup state")
+        return commit(transaction)
+
+    monkeypatch.setattr(GamePlatform, "_note_signup", lambda self, user_id: recorded_signups.append(user_id))
+    monkeypatch.setattr(Transaction, "_commit", commit_with_contention)
+    try:
+        response = api.request("POST", "/users", json={"display_name": "Guest"})
+        assert response.status_code == 201
+        user_id = response.json()["id"]
+        assert attempts == 2
+        assert [user.id for user in store.list_users()] == [user_id]
+        assert recorded_signups == [user_id]
+    finally:
+        platform.close_workers()
+        api.client.close()
+        store.close()
+
+
 def test_every_user_gets_a_different_password(api: Api) -> None:
     alice, bob = api.new_user("alice"), api.new_user("bob")
     assert api.passwords_by_user_id[alice] != api.passwords_by_user_id[bob]
