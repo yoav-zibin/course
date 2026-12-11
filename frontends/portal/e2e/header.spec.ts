@@ -131,6 +131,15 @@ test('header icons open inbox, account and the bug form from the match menu with
   for(const id of ['history-start','history-previous','history-play','history-next','history-end'])await expect(page.getByTestId(id)).toHaveCount(0);
   await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
   await expect(page.getByText(new RegExp(`${hugeBalance} tokens`))).toBeVisible();
+  const avatars = page.getByTestId('avatar-picker');
+  await expect(avatars.getByRole('button', {name: 'Next page', exact: true})).toBeEnabled();
+  const choices = avatars.locator('[data-testid^="avatar-choice-"]');
+  await expect(choices).toHaveCount(48);
+  const firstChoice = await choices.first().getAttribute('data-testid');
+  await avatars.getByRole('button', {name: 'Next page', exact: true}).click();
+  await expect(choices).toHaveCount(48);
+  await expect(choices.first()).not.toHaveAttribute('data-testid', firstChoice!);
+  await avatars.getByRole('button', {name: 'Previous page', exact: true}).click();
   await page.getByRole('button',{name:'Report a bug or request a feature',exact:true}).click();
   // The expanded account view can take longer to capture than the default assertion timeout.
   await expect(page.getByRole('textbox',{name:'Bug or feature request',exact:true})).toBeVisible({timeout:12000});

@@ -2735,6 +2735,24 @@
     "hi": "अगली चाल",
     "ar": "الحركة التالية"
   },
+  "Previous page": {
+    "es": "Página anterior",
+    "fr": "Page précédente",
+    "de": "Vorherige Seite",
+    "pt": "Página anterior",
+    "zh": "上一页",
+    "hi": "पिछला पृष्ठ",
+    "ar": "الصفحة السابقة"
+  },
+  "Next page": {
+    "es": "Página siguiente",
+    "fr": "Page suivante",
+    "de": "Nächste Seite",
+    "pt": "Próxima página",
+    "zh": "下一页",
+    "hi": "अगला पृष्ठ",
+    "ar": "الصفحة التالية"
+  },
   "Match menu": {
     "es": "Menú de la partida",
     "fr": "Menu de la partie",

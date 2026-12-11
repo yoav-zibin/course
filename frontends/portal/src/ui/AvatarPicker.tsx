@@ -5,21 +5,17 @@ import {useApp} from './context';
 import {copyText} from '../platform/i18n';
 import type {AvatarPanelData} from '../core/feature-bundle';
 
+// Keep the number of mounted images bounded when browsing the full catalog.
+const PAGE_SIZE = 48;
+
 // The avatar picker: GET /me/avatar lists the catalog with ownership and the
 // current choice; POST /me/avatar persists an owned choice on the account.
-// The catalog holds every generated avatar (about a thousand entries), so the
-// grid renders one page at a time: mounting a thousand images inside the
-// account dialog makes the whole dialog sluggish and breaks page capture.
-// The current picture always leads the first page, and Show more reveals the
-// rest, so every catalog entry stays reachable.
-const AVATAR_PAGE_SIZE = 48;
-
 export function AvatarPicker() {
   const {p, run} = useApp();
   const [panel, setPanel] = useState<AvatarPanelData | null>(null);
   const [error, setError] = useState('');
   const [note, setNote] = useState('');
-  const [expanded, setExpanded] = useState(false);
+  const [page, setPage] = useState(0);
   const accountId = p.account?.id;
 
   const load = async () => {
@@ -31,7 +27,8 @@ export function AvatarPicker() {
     let current = true;
     setPanel(null);
     setError('');
-    setExpanded(false);
+    setNote('');
+    setPage(0);
     if (!accountId) return () => {
       current = false;
     };
@@ -71,10 +68,15 @@ export function AvatarPicker() {
     }
   };
 
-  const entries = panel
-    ? [...panel.catalog.filter(entry => entry.selected), ...panel.catalog.filter(entry => !entry.selected)]
-    : [];
-  const visibleEntries = expanded ? entries : entries.slice(0, AVATAR_PAGE_SIZE);
+  const catalog = panel?.catalog ?? [];
+  const avatars = [
+    ...catalog.filter(entry => entry.selected),
+    ...catalog.filter(entry => !entry.selected && entry.owned),
+    ...catalog.filter(entry => !entry.selected && !entry.owned),
+  ];
+  const lastPage = Math.max(0, Math.ceil(avatars.length / PAGE_SIZE) - 1);
+  const currentPage = Math.min(page, lastPage);
+  const visibleAvatars = avatars.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE);
 
   return <Card testID="avatar-picker" style={s.card}>
     <Title small>{copyText('Profile picture')}</Title>
@@ -83,7 +85,7 @@ export function AvatarPicker() {
     {note ? <Copy small muted>{note}</Copy> : null}
     {!panel && !error ? <Copy muted>{copyText('Loading…')}</Copy> : null}
     {panel ? <View style={s.grid}>
-      {visibleEntries.map(entry => <Pressable
+      {visibleAvatars.map(entry => <Pressable
         key={entry.picture_url}
         testID={`avatar-choice-${entry.picture_url}`}
         accessibilityRole="button"
@@ -94,8 +96,13 @@ export function AvatarPicker() {
         <Image source={{uri: absolute(entry.picture_url)}} style={s.picture}/>
       </Pressable>)}
     </View> : null}
-    {panel && entries.length > AVATAR_PAGE_SIZE ? <Row>
-      <Button compact secondary onPress={() => setExpanded(!expanded)}>{expanded ? copyText('Show less') : copyText('Show more')}</Button>
+    {lastPage > 0 ? <Row>
+      <Button secondary compact disabled={currentPage === 0} onPress={() => setPage(currentPage - 1)}>
+        {copyText('Previous page')}
+      </Button>
+      <Button secondary compact disabled={currentPage === lastPage} onPress={() => setPage(currentPage + 1)}>
+        {copyText('Next page')}
+      </Button>
     </Row> : null}
   </Card>;
 }
