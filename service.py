@@ -7170,25 +7170,27 @@ class GamePlatform:
                 completed=completed, rewarded=rewarded))
 
     def leaderboard(self, *, scope: str = "global", caller_id: str | None = None) -> dict[str, Any]:
-        """Player leaderboards from PlayerStats only (never a match scan)."""
+        """Rank from player statistics and filter friends by the caller's relationships."""
         with self._lock:
             stats = self._store.list_player_stats(limit=100)
+            caller = None
+            friend_ids: set[str] = set()
             if scope == "friends":
                 if caller_id is None:
                     raise UnauthorizedError("sign in to see the friends leaderboard")
                 caller = self._resolve_replaced(self._require_user(caller_id))
                 friend_ids = set(caller.friend_ids) | {caller.id}
-                for other in self._store.list_users():
-                    if other.invited_by_user_id == caller.id or caller.id == (other.invited_by_user_id or ""):
-                        friend_ids.add(other.id)
                 if caller.invited_by_user_id:
                     friend_ids.add(caller.invited_by_user_id)
                 for match in self._store.list_matches_involving(caller.id):
                     friend_ids.update(match.human_user_ids)
-                stats = [row for row in stats if row.user_id in friend_ids]
             rows = []
             for row in stats:
                 user = self._store.get_user(row.user_id)
+                if caller is not None and row.user_id not in friend_ids and (
+                    user is None or user.invited_by_user_id != caller.id
+                ):
+                    continue
                 rows.append({
                     "user_id": row.user_id,
                     "display_name": user.display_name if user else "",

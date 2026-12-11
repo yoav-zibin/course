@@ -7,9 +7,10 @@ from dataclasses import replace
 
 from game_platform import core_rewards
 from game_platform.avatars import STORE_AVATARS, USER_AVATARS
-from game_platform.models import LinkedAccount, Match, Seat
+from game_platform.models import LinkedAccount, Match, PlayerStats, Seat, User
 from game_platform.service import GamePlatform
 from game_platform.store import InMemoryStore
+from game_platform.tests.fake_firestore import query_store
 from game_platform.tests.helpers import Api, error
 
 UTC = dt.timezone.utc
@@ -178,7 +179,6 @@ def test_leaderboard_global_and_friends_via_api():
     bob = api.new_user("bob")
     carol = api.new_user("carol")
     store = api.platform._store
-    from game_platform.models import PlayerStats
     store.put_player_stats(PlayerStats(user_id=alice, wins=3, losses=1, matches_played=4))
     store.put_player_stats(PlayerStats(user_id=bob, wins=5, losses=0, matches_played=5))
     store.put_player_stats(PlayerStats(user_id=carol, wins=1, losses=2, matches_played=3))
@@ -197,6 +197,30 @@ def test_leaderboard_global_and_friends_via_api():
         match_kind="multiplayer"))
     friends = api.ok("GET", "/leaderboard", as_user=alice, params={"scope": "friends"})
     assert [row["user_id"] for row in friends["entries"]] == [bob, alice]
+
+
+def test_friends_leaderboard_checks_ranked_referrals_in_a_large_user_directory():
+    store = query_store("friends_leaderboard")
+    api = Api(store=store)
+    try:
+        caller = api.new_user("Inviter")
+        referral = api.new_user("Referred player")
+        unrelated = api.new_user("Unrelated player")
+        store.put_user(replace(store.get_user(referral), invited_by_user_id=caller))
+        store.put_player_stats(PlayerStats(user_id=caller, wins=1))
+        store.put_player_stats(PlayerStats(user_id=referral, wins=2))
+        store.put_player_stats(PlayerStats(user_id=unrelated, wins=3))
+        now = dt.datetime(2026, 12, 9, tzinfo=UTC)
+        with store.atomic():
+            for index in range(100):
+                store.put_user(User(id=f"unranked-{index}", display_name="Unranked",
+                                    password="fixture", created_at=now, updated_at=now))
+
+        board = api.ok("GET", "/leaderboard", as_user=caller, params={"scope": "friends"})
+        assert [row["user_id"] for row in board["entries"]] == [referral, caller]
+    finally:
+        api.client.close()
+        store.close()
 
 
 def test_daily_panel_endpoint_shape():
