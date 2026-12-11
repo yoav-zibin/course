@@ -39,5 +39,10 @@
     "version": 9,
     "patch": "metro-v9-scoreboard.patch",
     "ui_source": "metro_ui.js"
+  },
+  {
+    "id": "881012c7-c713-4dba-a617-0f7d9b82a48f",
+    "version": 8,
+    "patch": "azul-v8-final-scoring.patch"
   }
 ]
