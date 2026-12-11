@@ -11,7 +11,7 @@ import {usePortal} from './core';
 import {readIncomingShare} from './platform/chat-share';
 import type {IncomingShare} from './platform/chat-share-types';
 import {nativeLaunch} from './nativeLaunch';
-import {Button, Card, Copy, Dialog, Notice, Row, Title, colors} from './ui/components';
+import {Button, Card, Copy, Dialog, Notice, Row, Title, applyTheme, colors} from './ui/components';
 import {Context, Screen, text} from './ui/context';
 import {PresenceProvider} from './ui/Presence';
 import type {Call} from './ui/CallOverlay';
@@ -77,6 +77,12 @@ function AppLoginHandoff({session, accountName, onLogin, complete}: {
 
 type HeaderNavigation={games:()=>void;account:()=>void;notifications:()=>void;store:()=>void};
 function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,onCloseMatchMenu,history}: {headerNavigation:React.RefObject<HeaderNavigation|null>;p:ReturnType<typeof usePortal>;boardVisible:boolean;matchFocused:boolean;matchMenuOpen:boolean;onCloseMatchMenu:()=>void;history:MatchHistoryController}) {
+  // The signed-in user's theme choice (account setting) restyles the
+  // portal: applyTheme swaps the shared palette and rebuilds the shared
+  // styles, and the version bump re-renders the tree with them.
+  const themeKey = p.account?.theme || '';
+  const [, setThemeVersion] = useState(0);
+  useEffect(() => { applyTheme(themeKey); setThemeVersion(version => version + 1); }, [themeKey]);
   const {width,height} = useWindowDimensions();
   const insets=useSafeAreaInsets();
   const headerHeight=matchDockSize(width,insets,boardVisible).height+4;

@@ -11,11 +11,26 @@ import { KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleShee
 import {LoadingSpinner} from './LoadingSpinner';
 export {LoadingSpinner} from './LoadingSpinner';
 
-export const colors = {
-  background: '#10141f', surface: '#171c2a', raised: '#222a3d', border: '#3b4760',
-  text: '#eef0f5', muted: '#b8c2d5', accent: '#c6f432', ink: '#10141f', blue: '#70d5ff',
-  purple: '#bda8ff', pink: '#ff85b7', error: '#ffaaaa', success: '#c6f432',
-};
+import {themePalette} from './theme';
+
+// The live palette: every screen reads these values at render time.
+// applyTheme (below) rewrites them in place from the chosen theme's
+// palette and rebuilds the shared styles, so a signed-in user's theme
+// choice restyles the portal without a reload.
+export const colors = {...themePalette('')};
+
+// Style sheets outside this module that bake palette values can register
+// a rebuild to run on every theme change (see GameCover).
+const styleRebuilders = new Set<() => void>();
+export function registerStyleRebuild(rebuild: () => void) {
+  styleRebuilders.add(rebuild);
+}
+
+export function applyTheme(key: string | undefined) {
+  Object.assign(colors, themePalette(key));
+  styles = buildStyles();
+  styleRebuilders.forEach(rebuild => rebuild());
+}
 
 function playerCopy(children: ReactNode): ReactNode {
   return React.Children.map(children, child => typeof child === 'string' ? playerText(child) : child);
@@ -129,16 +144,22 @@ export function Dialog({visible,title,children,onClose,onDismiss,wide,reporting,
 
 export function Empty({children}: {children: ReactNode}) { return <Copy muted style={{paddingVertical: 20, lineHeight: 23}}>{children}</Copy>; }
 
-export const styles = StyleSheet.create({
+function buildStyles() {
+  return StyleSheet.create({
   copy: {fontSize: 15, lineHeight: 23, color: colors.text, flexShrink: 1, minWidth: 0}, muted: {color: colors.muted}, small: {fontSize: 13, lineHeight: 20},
   title: {color: colors.text, fontSize: 30, fontWeight: '800', letterSpacing: -0.5, flexShrink: 1},
   button: {backgroundColor: colors.accent, borderWidth: 1, borderColor: colors.accent, borderRadius: 8, minHeight: 44, maxWidth: '100%', paddingVertical: 11, paddingHorizontal: 18, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 9},
   buttonText: {color: colors.ink, fontWeight: '700', fontSize: 14, textAlign: 'center', flexShrink: 1, minWidth: 0},
-  secondary: {backgroundColor: colors.surface, borderColor: colors.border}, danger: {backgroundColor: colors.surface, borderColor: '#8c4f60'}, selected: {borderColor: colors.accent, backgroundColor: '#26321c'},
+  secondary: {backgroundColor: colors.surface, borderColor: colors.border}, danger: {backgroundColor: colors.surface, borderColor: '#8c4f60'}, selected: {borderColor: colors.accent, backgroundColor: colors.selectedBackground},
   fieldGroup: {gap: 8, flexShrink: 1}, field: {backgroundColor: colors.background, color: colors.text, fontSize: 16, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 14, paddingVertical: 12, minHeight: 46},
   row: {flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 10, minWidth: 0, maxWidth: '100%'},
   card: {backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 14, padding: 22, gap: 16, minWidth: 0, maxWidth: '100%'},
   notice: {backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, padding: 14, borderRadius: 8, flexDirection: 'row', alignItems: 'center', gap: 10},
   modalShade: {flex: 1, backgroundColor: '#050915bb', justifyContent: 'center', alignItems: 'center', padding: 18},
   modal: {width: '100%', maxWidth: 530, maxHeight: '90%', backgroundColor: colors.surface, borderRadius: 16, borderWidth: 1, borderColor: colors.border, padding: 22, gap: 22},
-});
+  });
+}
+
+// Rebuilt by applyTheme whenever the signed-in user's theme changes;
+// importers read the current binding at render time.
+export let styles = buildStyles();

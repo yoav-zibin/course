@@ -42,6 +42,10 @@ from game_platform.models import (
     TokenMovement,
     PlayerStats,
     DailyChallengeProgress,
+    DailySeedAttempt,
+    DailySeedDay,
+    DailySeedResult,
+    DailySeedStreak,
     WebPushSubscription,
     Translation,
     GameVote,
@@ -73,6 +77,10 @@ TYPES = {
     "feedback": Feedback,
     "player_stats": PlayerStats,
     "daily_challenge_progress": DailyChallengeProgress,
+    "daily_seed_days": DailySeedDay,
+    "daily_seed_attempts": DailySeedAttempt,
+    "daily_seed_results": DailySeedResult,
+    "daily_seed_streaks": DailySeedStreak,
 }
 INTERNAL_COLLECTIONS = ANALYTICS_KINDS | frozenset(
     {
@@ -2224,6 +2232,49 @@ class QueryStore:
 
     def list_game_test_seeds(self):
         return self._list("game_test_seeds")
+
+    def put_daily_seed_day(self, record):
+        self._put("daily_seed_days", record.date, record)
+
+    def get_daily_seed_day(self, date):
+        return self._get("daily_seed_days", date)
+
+    def list_daily_seed_days(self):
+        return self._list("daily_seed_days")
+
+    def put_daily_seed_attempt(self, record):
+        self._put(
+            "daily_seed_attempts", record.match_id, record,
+            user_id=record.user_id, date=record.date,
+        )
+
+    def get_daily_seed_attempt(self, match_id):
+        return self._get("daily_seed_attempts", match_id)
+
+    def get_daily_seed_attempt_by_user_day(self, user_id, date):
+        rows = self._list(
+            "daily_seed_attempts",
+            [("user_id", "==", user_id), ("date", "==", date)],
+        )
+        return rows[0] if rows else None
+
+    def put_daily_seed_result(self, record):
+        self._put(
+            "daily_seed_results", f"{record.date}:{record.user_id}", record,
+            date=record.date, user_id=record.user_id,
+        )
+
+    def get_daily_seed_result(self, date, user_id):
+        return self._get("daily_seed_results", f"{date}:{user_id}")
+
+    def list_daily_seed_results(self, date):
+        return self._list("daily_seed_results", [("date", "==", date)])
+
+    def put_daily_seed_streak(self, record):
+        self._put("daily_seed_streaks", record.user_id, record)
+
+    def get_daily_seed_streak(self, user_id):
+        return self._get("daily_seed_streaks", user_id)
 
     def put_push_subscription(self, subscription):
         with self.atomic():

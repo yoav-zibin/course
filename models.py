@@ -27,6 +27,7 @@ TokenMovementReason = Literal[
     "match_payout", "account_merged", "account_deleted", "cosmetic_purchase",
     "mission_reward", "streak_freeze", "streak_revive",
     "match_win", "challenge_reward", "streak_bonus", "store_purchase",
+    "daily_seed_prize",
 ]
 
 
@@ -94,6 +95,73 @@ class GamePopularity:
     game_id: str
     matches_started: int
     score: int
+
+
+@dataclass(frozen=True, kw_only=True)
+class DailySeedDay:
+    """One day's Daily Seed challenge (see daily_seed.py).
+
+    [date] is the America/New_York calendar day (YYYY-MM-DD). The game and
+    its version are pinned when the day is created; [seed] is the uint32
+    practice seed every challenge match of the day is played with.
+    [finalized] flips exactly once, when the day is over and its prizes have
+    been paid; finalization is lazy (the first daily-seed access on a later
+    day), never a background job."""
+
+    date: str
+    game_id: str
+    game_version: int
+    seed: int
+    created_at: dt.datetime
+    finalized: bool = False
+    finalized_at: dt.datetime | None = None
+
+
+@dataclass(frozen=True, kw_only=True)
+class DailySeedAttempt:
+    """A reserved ranked attempt: the server issued [match_id] to [user_id]
+    for [date]'s challenge, and the client plays its local computer match
+    under that id with the day's seed. [status] starts "reserved", becomes
+    "verified" when the finished match synced back and its replay checked
+    out, or "rejected" when the replay did not reproduce the record."""
+
+    match_id: str
+    user_id: str
+    date: str
+    game_id: str
+    game_version: int
+    created_at: dt.datetime
+    status: str = "reserved"
+
+
+@dataclass(frozen=True, kw_only=True)
+class DailySeedResult:
+    """A verified ranked result for one user on one day.
+
+    [kind] is the player's result ("win", "draw" or "loss"); [margin] is the
+    game's own score for the player's seat when the final state exposes one
+    (else None); [moves] is the match's move count. [prize_tokens] is filled
+    in when the day finalizes (0 until then and for unpinned ranks)."""
+
+    date: str
+    user_id: str
+    match_id: str
+    kind: str
+    margin: float | None
+    moves: int
+    recorded_at: dt.datetime
+    prize_tokens: int = 0
+
+
+@dataclass(frozen=True, kw_only=True)
+class DailySeedStreak:
+    """A user's Daily Seed streak: consecutive America/New_York days with a
+    verified ranked attempt. [last_day] is the most recent such day."""
+
+    user_id: str
+    current: int = 0
+    best: int = 0
+    last_day: str | None = None
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -167,6 +235,10 @@ class User:
     # chosen, so each request's Accept-Language decides. Defaults to empty so older data
     # files load.
     locale: str = ""
+    # The portal theme the user chose (a key from daily_seed.THEME_KEYS is not
+    # required — see service.THEME_KEYS); empty means the default theme.
+    # Defaults to empty so older data files load.
+    theme: str = ""
     blocked_user_ids: frozenset[str] = frozenset()
     trusted_reporter: bool | None = None
     is_test_account: bool = False

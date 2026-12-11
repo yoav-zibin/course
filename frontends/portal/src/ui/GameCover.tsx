@@ -2,7 +2,7 @@ import React,{createContext,useContext,useMemo,useSyncExternalStore} from 'react
 import {Image,Platform,StyleSheet,View} from 'react-native';
 import {parse,SvgAst} from 'react-native-svg';
 import {diagnosticPath,recordDiagnosticLog} from '../core/diagnostics';
-import {Copy,colors} from './components';
+import {Copy,colors,registerStyleRebuild} from './components';
 import {CoverQueue} from './cover-queue';
 
 export class CatalogCovers extends CoverQueue {
@@ -68,8 +68,13 @@ export function GameCover({uri,label}:{uri?:string;label:string}) {
   </View>;
 }
 
-const styles=StyleSheet.create({
-  cover:{width:'100%',height:132,borderRadius:8,backgroundColor:'#222a3d',
+function buildStyles() {
+  return StyleSheet.create({
+  cover:{width:'100%',height:132,borderRadius:8,backgroundColor:colors.raised,
     overflow:'hidden',alignItems:'center',justifyContent:'center'},
   placeholder:{fontSize:44,color:colors.blue},
-});
+  });
+}
+
+let styles = buildStyles();
+registerStyleRebuild(() => { styles = buildStyles(); });

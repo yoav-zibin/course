@@ -23,6 +23,10 @@ from game_platform.models import (
     GameVoteTotals,
     PlayerStats,
     DailyChallengeProgress,
+    DailySeedAttempt,
+    DailySeedDay,
+    DailySeedResult,
+    DailySeedStreak,
     GameTestSeeds,
     Translation,
     GameVersionError,
@@ -232,6 +236,42 @@ class Store(Protocol):
 
     def list_game_test_seeds(self) -> list[GameTestSeeds]: ...
 
+    def put_daily_seed_day(self, record: DailySeedDay) -> None:
+        """Stores (or replaces) one day's Daily Seed challenge."""
+        ...
+
+    def get_daily_seed_day(self, date: str) -> DailySeedDay | None: ...
+
+    def list_daily_seed_days(self) -> list[DailySeedDay]:
+        """Every Daily Seed day, oldest first."""
+        ...
+
+    def put_daily_seed_attempt(self, record: DailySeedAttempt) -> None:
+        """Stores (or replaces) a reserved Daily Seed attempt, by match id."""
+        ...
+
+    def get_daily_seed_attempt(self, match_id: str) -> DailySeedAttempt | None: ...
+
+    def get_daily_seed_attempt_by_user_day(
+        self, user_id: str, date: str
+    ) -> DailySeedAttempt | None: ...
+
+    def put_daily_seed_result(self, record: DailySeedResult) -> None:
+        """Stores (or replaces) a verified Daily Seed result, by day + user."""
+        ...
+
+    def get_daily_seed_result(
+        self, date: str, user_id: str
+    ) -> DailySeedResult | None: ...
+
+    def list_daily_seed_results(self, date: str) -> list[DailySeedResult]:
+        """Every verified result of one day, oldest first."""
+        ...
+
+    def put_daily_seed_streak(self, record: DailySeedStreak) -> None: ...
+
+    def get_daily_seed_streak(self, user_id: str) -> DailySeedStreak | None: ...
+
     def put_invite(self, invite: Invite) -> None: ...
 
     def get_invite(self, token: str) -> Invite | None: ...
@@ -375,6 +415,13 @@ class Snapshot:
     # Optional so existing data files load without a migration.
     player_stats: tuple[PlayerStats, ...] = ()
     daily_challenge_progress: tuple[DailyChallengeProgress, ...] = ()
+    # Optional so existing data files load without a migration. The Daily
+    # Seed challenge (see daily_seed.py): one record per day, per reserved
+    # attempt, per verified result, and per user's streak.
+    daily_seed_days: tuple[DailySeedDay, ...] = ()
+    daily_seed_attempts: tuple[DailySeedAttempt, ...] = ()
+    daily_seed_results: tuple[DailySeedResult, ...] = ()
+    daily_seed_streaks: tuple[DailySeedStreak, ...] = ()
     # Durable ID-only recruitment and invitation history, independent of the
     # lifecycle of account credentials, matches, and reusable URL codes.
     recruitment_nodes: tuple[dict[str, Any], ...] = ()
@@ -434,6 +481,10 @@ class InMemoryStore:
         self._game_vote_totals: dict[str, GameVoteTotals] = {}
         self._player_stats: dict[str, PlayerStats] = {}
         self._daily_challenge_progress: dict[str, DailyChallengeProgress] = {}
+        self._daily_seed_days: dict[str, DailySeedDay] = {}
+        self._daily_seed_attempts: dict[str, DailySeedAttempt] = {}
+        self._daily_seed_results: dict[tuple[str, str], DailySeedResult] = {}
+        self._daily_seed_streaks: dict[str, DailySeedStreak] = {}
         self._feedback: dict[str, Feedback] = {}
 
     @classmethod
@@ -492,6 +543,14 @@ class InMemoryStore:
             store.put_player_stats(stats)
         for progress in snapshot.daily_challenge_progress:
             store.put_daily_challenge_progress(progress)
+        for record in snapshot.daily_seed_days:
+            store.put_daily_seed_day(record)
+        for record in snapshot.daily_seed_attempts:
+            store.put_daily_seed_attempt(record)
+        for record in snapshot.daily_seed_results:
+            store.put_daily_seed_result(record)
+        for record in snapshot.daily_seed_streaks:
+            store.put_daily_seed_streak(record)
         return store
 
     def snapshot(self) -> Snapshot:
@@ -535,6 +594,10 @@ class InMemoryStore:
             weekly_players=dict(self._weekly_players),
             player_stats=tuple(self._player_stats.values()),
             daily_challenge_progress=tuple(self._daily_challenge_progress.values()),
+            daily_seed_days=tuple(self._daily_seed_days.values()),
+            daily_seed_attempts=tuple(self._daily_seed_attempts.values()),
+            daily_seed_results=tuple(self._daily_seed_results.values()),
+            daily_seed_streaks=tuple(self._daily_seed_streaks.values()),
         )
 
     def get_analytics(self, kind, identity):
@@ -1068,6 +1131,50 @@ class InMemoryStore:
 
     def list_game_test_seeds(self) -> list[GameTestSeeds]:
         return list(self._game_test_seeds.values())
+
+    def put_daily_seed_day(self, record: DailySeedDay) -> None:
+        self._daily_seed_days[record.date] = record
+
+    def get_daily_seed_day(self, date: str) -> DailySeedDay | None:
+        return self._daily_seed_days.get(date)
+
+    def list_daily_seed_days(self) -> list[DailySeedDay]:
+        return list(self._daily_seed_days.values())
+
+    def put_daily_seed_attempt(self, record: DailySeedAttempt) -> None:
+        self._daily_seed_attempts[record.match_id] = record
+
+    def get_daily_seed_attempt(self, match_id: str) -> DailySeedAttempt | None:
+        return self._daily_seed_attempts.get(match_id)
+
+    def get_daily_seed_attempt_by_user_day(
+        self, user_id: str, date: str
+    ) -> DailySeedAttempt | None:
+        for record in self._daily_seed_attempts.values():
+            if record.user_id == user_id and record.date == date:
+                return record
+        return None
+
+    def put_daily_seed_result(self, record: DailySeedResult) -> None:
+        self._daily_seed_results[(record.date, record.user_id)] = record
+
+    def get_daily_seed_result(
+        self, date: str, user_id: str
+    ) -> DailySeedResult | None:
+        return self._daily_seed_results.get((date, user_id))
+
+    def list_daily_seed_results(self, date: str) -> list[DailySeedResult]:
+        return [
+            record
+            for record in self._daily_seed_results.values()
+            if record.date == date
+        ]
+
+    def put_daily_seed_streak(self, record: DailySeedStreak) -> None:
+        self._daily_seed_streaks[record.user_id] = record
+
+    def get_daily_seed_streak(self, user_id: str) -> DailySeedStreak | None:
+        return self._daily_seed_streaks.get(user_id)
 
     def get_translations(
         self, locale: str, source_hashes: Sequence[str]

@@ -49,6 +49,9 @@ from game_platform.schemas import (
     LocalesOut,
     AuthConfigOut,
     AuthResponse,
+    DailySeedLeaderboardOut,
+    DailySeedStartOut,
+    DailySeedTodayOut,
     DeletionRequest,
     EmailStart,
     ExperimentActiveUpdate,
@@ -628,6 +631,36 @@ def read_notification(platform: Platform, caller_id: CallerId,
     )
 
 
+@router.get("/daily-seed/today")
+def daily_seed_today(
+    platform: Platform, caller_id: CallerId
+) -> DailySeedTodayOut:
+    """Today's Daily Seed challenge and the caller's standing in it."""
+    return DailySeedTodayOut(
+        **platform.daily_seed_today(caller_id=caller_id)
+    )
+
+
+@router.post("/daily-seed/start")
+def daily_seed_start(
+    platform: Platform, caller_id: CallerId
+) -> DailySeedStartOut:
+    """Reserves (or returns) the caller's ranked Daily Seed attempt."""
+    return DailySeedStartOut(
+        **platform.daily_seed_start(caller_id=caller_id)
+    )
+
+
+@router.get("/daily-seed/leaderboard")
+def daily_seed_leaderboard(
+    platform: Platform, caller_id: CallerId, day: str = "today"
+) -> DailySeedLeaderboardOut:
+    """The Daily Seed board for today or yesterday."""
+    return DailySeedLeaderboardOut(
+        **platform.daily_seed_leaderboard(caller_id=caller_id, day=day)
+    )
+
+
 @router.get("/users/me/saved-games")
 def list_saved_games(platform: Platform, caller_id: CallerId) -> list[GameOut]:
     """The caller's library of saved games, most recently saved first."""
@@ -830,6 +863,7 @@ def update_user(
         user_id=user_id,
         display_name=body.display_name,
         locale=body.locale,
+        theme=body.theme,
         picture_url=body.picture_url,
         notifications_enabled=body.notifications_enabled,
         notification_prompt_seen=body.notification_prompt_seen,

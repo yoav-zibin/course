@@ -31,6 +31,10 @@ from game_platform.models import (
     TokenMovement,
     PlayerStats,
     DailyChallengeProgress,
+    DailySeedAttempt,
+    DailySeedDay,
+    DailySeedResult,
+    DailySeedStreak,
     WebPushSubscription,
     GameVote,
     GameVoteTotals,
@@ -401,6 +405,58 @@ class SavingStore:
     def list_game_test_seeds(self) -> list[GameTestSeeds]:
         with self._lock:
             return self._inner.list_game_test_seeds()
+
+    def put_daily_seed_day(self, record: DailySeedDay) -> None:
+        with self._lock:
+            self._inner.put_daily_seed_day(record)
+            self._set_dirty()
+
+    def get_daily_seed_day(self, date: str) -> DailySeedDay | None:
+        with self._lock:
+            return self._inner.get_daily_seed_day(date)
+
+    def list_daily_seed_days(self) -> list[DailySeedDay]:
+        with self._lock:
+            return self._inner.list_daily_seed_days()
+
+    def put_daily_seed_attempt(self, record: DailySeedAttempt) -> None:
+        with self._lock:
+            self._inner.put_daily_seed_attempt(record)
+            self._set_dirty()
+
+    def get_daily_seed_attempt(self, match_id: str) -> DailySeedAttempt | None:
+        with self._lock:
+            return self._inner.get_daily_seed_attempt(match_id)
+
+    def get_daily_seed_attempt_by_user_day(
+        self, user_id: str, date: str
+    ) -> DailySeedAttempt | None:
+        with self._lock:
+            return self._inner.get_daily_seed_attempt_by_user_day(user_id, date)
+
+    def put_daily_seed_result(self, record: DailySeedResult) -> None:
+        with self._lock:
+            self._inner.put_daily_seed_result(record)
+            self._set_dirty()
+
+    def get_daily_seed_result(
+        self, date: str, user_id: str
+    ) -> DailySeedResult | None:
+        with self._lock:
+            return self._inner.get_daily_seed_result(date, user_id)
+
+    def list_daily_seed_results(self, date: str) -> list[DailySeedResult]:
+        with self._lock:
+            return self._inner.list_daily_seed_results(date)
+
+    def put_daily_seed_streak(self, record: DailySeedStreak) -> None:
+        with self._lock:
+            self._inner.put_daily_seed_streak(record)
+            self._set_dirty()
+
+    def get_daily_seed_streak(self, user_id: str) -> DailySeedStreak | None:
+        with self._lock:
+            return self._inner.get_daily_seed_streak(user_id)
 
     def get_translations(
         self, locale: str, source_hashes: Sequence[str]

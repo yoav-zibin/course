@@ -30,7 +30,7 @@ from game_platform.paging import Page, decode_cursor, encode_cursor, page_size
 
 import logging
 
-from game_platform import game_messages, game_text, i18n, observability
+from game_platform import daily_seed, game_messages, game_text, i18n, observability
 from game_platform.avatars import user_avatar, USER_AVATARS, STORE_AVATARS, computer_avatar
 from game_platform import core_rewards
 from game_platform.cosmetics import Cosmetic, display_picture, find_cosmetic, merged_cosmetics
@@ -60,6 +60,10 @@ from game_platform.models import (
     TokenMovementReason,
     PlayerStats,
     DailyChallengeProgress,
+    DailySeedAttempt,
+    DailySeedDay,
+    DailySeedResult,
+    DailySeedStreak,
     User,
     UserNotification,
     WebPushSubscription,
@@ -285,6 +289,11 @@ def _new_invite_token() -> str:
 
 INVITE_CODE_LENGTH: Final = 4
 INVITE_ATTEMPTS_PER_LENGTH: Final = 5
+
+# The portal themes a user can pick in their account settings; "" is the
+# default theme. The portal maps each key to a palette (see
+# frontends/portal/src/ui/theme.ts); the server only stores the choice.
+THEME_KEYS: Final = ("", "gamenight")
 
 # Join codes: a second, short lived code carried on the same Invite record
 # (purpose "join_code"), distinct from the permanent 4 letter match link
@@ -1130,6 +1139,7 @@ class GamePlatform:
         user_id: str,
         display_name: str | None = None,
         locale: str | None = None,
+        theme: str | None = None,
         picture_url: str | None = None,
         notifications_enabled: bool | None = None,
         notification_prompt_seen: bool | None = None,
@@ -1145,6 +1155,10 @@ class GamePlatform:
                 changes["display_name"] = display_name
             if locale is not None and locale != user.locale:
                 changes["locale"] = locale
+            if theme is not None and theme != user.theme:
+                if theme not in THEME_KEYS:
+                    raise InvalidRequestError("unknown theme")
+                changes["theme"] = theme
             if picture_url is not None and picture_url != user.picture_url:
                 if picture_url not in core_rewards.CATALOG_AVATARS:
                     raise InvalidRequestError("picture_url is not a catalog avatar")
@@ -3162,6 +3176,473 @@ class GamePlatform:
             if self._store.client_match_id_was_deleted(match_id):
                 raise ConflictError("this match was deleted; create a new match")
 
+    # Daily Seed (see daily_seed.py and models.DailySeedDay). The day's
+    # game, pinned version and seed are created lazily on the first
+    # daily-seed access of the day, and every earlier unfinalized day is
+    # finalized (its prizes paid) at the same moment — there is no
+    # background job, and finalization happens exactly once per day.
+
+    def _daily_seed_today(self) -> tuple[str, dt.date]:
+        today = daily_seed.day_of(self._clock())
+        return daily_seed.day_string(today), today
+
+    def _daily_seed_eligible_games(self) -> list[Game]:
+        """Published declarative games a computer match can be played in:
+        every declarative game has a computer move (the runtime falls back
+        to randomMove), so eligibility is a published game with server
+        code and a player count of at least two."""
+        return sorted(
+            (
+                game
+                for game in self._store.list_games()
+                if game.published
+                and not game.deleted
+                and game.is_declarative
+                and game.server_code
+                and any(count >= 2 for count in game.rules.allowed_player_counts)
+            ),
+            key=lambda game: game.id,
+        )
+
+    def _finalize_daily_seed_day(self, record: DailySeedDay) -> DailySeedDay:
+        if record.finalized:
+            return record
+        entries = daily_seed.rank_results(
+            self._store.list_daily_seed_results(record.date), prizes=True
+        )
+        for entry in entries:
+            if entry.prize_tokens:
+                self._store.put_daily_seed_result(
+                    replace(entry.result, prize_tokens=entry.prize_tokens)
+                )
+                self._credit_tokens(
+                    entry.result.user_id,
+                    entry.prize_tokens,
+                    reason="daily_seed_prize",
+                    match_id=entry.result.match_id,
+                )
+        record = replace(record, finalized=True, finalized_at=self._clock())
+        self._store.put_daily_seed_day(record)
+        return record
+
+    def _ensure_daily_seed_day(
+        self, day: str, day_date: dt.date
+    ) -> DailySeedDay:
+        for record in self._store.list_daily_seed_days():
+            if record.date < day and not record.finalized:
+                self._finalize_daily_seed_day(record)
+        existing = self._store.get_daily_seed_day(day)
+        if existing is not None:
+            return existing
+        eligible = self._daily_seed_eligible_games()
+        if not eligible:
+            raise InvalidRequestError(
+                "no game is eligible for today's Daily Seed"
+            )
+        window_start = daily_seed.day_string(
+            day_date - dt.timedelta(days=daily_seed.ROTATION_EXCLUSION_DAYS)
+        )
+        recent = {
+            record.game_id
+            for record in self._store.list_daily_seed_days()
+            if record.date >= window_start
+        }
+        pool = [game for game in eligible if game.id not in recent] or eligible
+        seed = self._new_seed() & 0xFFFFFFFF
+        game = pool[seed % len(pool)]
+        record = DailySeedDay(
+            date=day,
+            game_id=game.id,
+            game_version=game.version,
+            seed=seed,
+            created_at=self._clock(),
+        )
+        self._store.put_daily_seed_day(record)
+        return record
+
+    def _daily_seed_view(
+        self, record: DailySeedDay, user_id: str
+    ) -> dict[str, Any]:
+        game = self._store.get_game_version(record.game_id, record.game_version)
+        attempt = self._store.get_daily_seed_attempt_by_user_day(
+            user_id, record.date
+        )
+        result = self._store.get_daily_seed_result(record.date, user_id)
+        streak = self._store.get_daily_seed_streak(user_id)
+        rank = None
+        if result is not None:
+            for entry in daily_seed.rank_results(
+                self._store.list_daily_seed_results(record.date), prizes=False
+            ):
+                if entry.result.user_id == user_id:
+                    rank = entry.rank
+                    break
+        return {
+            "date": record.date,
+            "game_id": record.game_id,
+            "game_version": record.game_version,
+            "game_name": game.name if game is not None else record.game_id,
+            "seed": record.seed,
+            "prize_pool_tokens": daily_seed.PRIZE_POOL_TOKENS,
+            "prizes": list(daily_seed.PRIZE_BY_PLACE),
+            "status": (
+                "ranked"
+                if result is not None
+                else "started"
+                if attempt is not None
+                else "not_played"
+            ),
+            "attempt_match_id": attempt.match_id if attempt else None,
+            "result": (
+                None
+                if result is None
+                else {
+                    "kind": result.kind,
+                    "margin": result.margin,
+                    "moves": result.moves,
+                    "rank": rank,
+                    "prize_tokens": result.prize_tokens,
+                }
+            ),
+            "streak": {
+                "current": streak.current if streak else 0,
+                "best": streak.best if streak else 0,
+            },
+        }
+
+    def daily_seed_today(self, *, caller_id: str) -> dict[str, Any]:
+        """Today's challenge and the caller's standing in it."""
+        with self._lock:
+            self._require_user(caller_id)
+            day, day_date = self._daily_seed_today()
+            record = self._ensure_daily_seed_day(day, day_date)
+            return self._daily_seed_view(record, caller_id)
+
+    def daily_seed_start(self, *, caller_id: str) -> dict[str, Any]:
+        """Reserves the caller's ranked attempt for today (idempotent).
+
+        The client plays its local computer match under the returned match
+        id with the day's seed as its practiceSeed and the pinned game
+        version; when the finished match syncs back, the play is replayed
+        and verified server-side before any result is recorded (see
+        [_record_daily_seed_result]). Starting again after the ranked
+        attempt is used up returns the same reservation with
+        ranked = False: further matches are practice and are never
+        scored."""
+        with self._lock:
+            self._require_user(caller_id)
+            day, day_date = self._daily_seed_today()
+            record = self._ensure_daily_seed_day(day, day_date)
+            attempt = self._store.get_daily_seed_attempt_by_user_day(
+                caller_id, day
+            )
+            if attempt is None:
+                attempt = DailySeedAttempt(
+                    match_id=self._new_id(),
+                    user_id=caller_id,
+                    date=day,
+                    game_id=record.game_id,
+                    game_version=record.game_version,
+                    created_at=self._clock(),
+                )
+                self._store.put_daily_seed_attempt(attempt)
+            view = self._daily_seed_view(record, caller_id)
+            view["match_id"] = attempt.match_id
+            view["ranked"] = attempt.status == "reserved"
+            return view
+
+    def daily_seed_leaderboard(
+        self, *, caller_id: str, day: str
+    ) -> dict[str, Any]:
+        """The ranked board for "today" or "yesterday"."""
+        with self._lock:
+            self._require_user(caller_id)
+            today, today_date = self._daily_seed_today()
+            if day == "today":
+                target = today
+            elif day == "yesterday":
+                target = daily_seed.day_string(
+                    today_date - dt.timedelta(days=1)
+                )
+            else:
+                raise InvalidRequestError("day must be 'today' or 'yesterday'")
+            # Ensuring today finalizes yesterday (and any earlier day).
+            self._ensure_daily_seed_day(today, today_date)
+            record = self._store.get_daily_seed_day(target)
+            game = (
+                self._store.get_game_version(record.game_id, record.game_version)
+                if record is not None
+                else None
+            )
+            entries = []
+            for entry in daily_seed.rank_results(
+                self._store.list_daily_seed_results(target), prizes=False
+            ):
+                user = self._store.get_user(entry.result.user_id)
+                entries.append(
+                    {
+                        "rank": entry.rank,
+                        "user_id": entry.result.user_id,
+                        "display_name": user.display_name if user else "",
+                        "kind": entry.result.kind,
+                        "margin": entry.result.margin,
+                        "moves": entry.result.moves,
+                        "prize_tokens": entry.result.prize_tokens,
+                        "is_caller": entry.result.user_id == caller_id,
+                    }
+                )
+            return {
+                "date": target,
+                "game_id": record.game_id if record else None,
+                "game_version": record.game_version if record else None,
+                "game_name": (
+                    game.name
+                    if game is not None
+                    else record.game_id
+                    if record is not None
+                    else None
+                ),
+                "finalized": bool(record and record.finalized),
+                "entries": entries,
+            }
+
+    def _record_daily_seed_result(self, match: Match) -> None:
+        """Records a ranked result when a reserved challenge match syncs
+        back finished. Fully guarded: verification can never break
+        single-player syncing."""
+        try:
+            self._verify_daily_seed_result(match)
+        except Exception:
+            logging.getLogger(__name__).exception(
+                "daily seed verification failed for match %s", match.id
+            )
+
+    def _verify_daily_seed_result(self, match: Match) -> None:
+        attempt = self._store.get_daily_seed_attempt(match.id)
+        if attempt is None or attempt.status != "reserved":
+            return
+        if match.status != "over" or match.single_player_state is None:
+            return
+        snapshot = match.single_player_state
+        day = self._store.get_daily_seed_day(attempt.date)
+        verified = (
+            day is not None
+            and match.owner_user_id == attempt.user_id
+            and match.game_id == attempt.game_id
+            and match.game_version == attempt.game_version
+            and snapshot.get("practiceSeed") == day.seed
+            and self._replay_daily_seed_match(match, snapshot)
+        )
+        if not verified:
+            self._store.put_daily_seed_attempt(
+                replace(attempt, status="rejected")
+            )
+            return
+        human_seat = next(
+            seat for seat in match.seats if seat.user_id == attempt.user_id
+        )
+        state = snapshot["logicState"]
+        margins = [
+            daily_seed.extract_margin(
+                state,
+                seat_index=seat.player_index,
+                player_id=match.player_id_of(seat),
+            )
+            for seat in match.seats
+        ]
+        result = DailySeedResult(
+            date=attempt.date,
+            user_id=attempt.user_id,
+            match_id=match.id,
+            kind=daily_seed.result_kind(
+                match.outcome or {"kind": "finished"},
+                seat_index=human_seat.player_index,
+                margins=margins,
+            ),
+            margin=margins[human_seat.player_index],
+            moves=len(match.moves),
+            recorded_at=self._clock(),
+        )
+        self._store.put_daily_seed_result(result)
+        self._store.put_daily_seed_attempt(replace(attempt, status="verified"))
+        streak = self._store.get_daily_seed_streak(attempt.user_id) or (
+            DailySeedStreak(user_id=attempt.user_id)
+        )
+        yesterday = daily_seed.day_string(
+            dt.date.fromisoformat(attempt.date) - dt.timedelta(days=1)
+        )
+        current, best = daily_seed.next_streak(
+            current=streak.current,
+            best=streak.best,
+            last_day=streak.last_day,
+            day=attempt.date,
+            yesterday=yesterday,
+        )
+        self._store.put_daily_seed_streak(
+            replace(streak, current=current, best=best, last_day=attempt.date)
+        )
+
+    @staticmethod
+    def _daily_seed_resolved_outcome(
+        result: dict[str, Any], players: list[dict[str, Any]]
+    ) -> dict[str, Any] | None:
+        """The snapshot outcome a raw logic result resolves to, mirroring
+        the portal's resolveRulesOutcome (winner ids become seat indices;
+        only exact shapes resolve)."""
+        raw = result.get("outcome")
+        if raw is None:
+            return None
+        if (
+            isinstance(raw, dict)
+            and raw.get("kind") == "win"
+            and set(raw) == {"kind", "winner_ids"}
+            and isinstance(raw["winner_ids"], list)
+            and raw["winner_ids"]
+        ):
+            indices = []
+            for player_id in raw["winner_ids"]:
+                seat = next(
+                    (
+                        player["player_index"]
+                        for player in players
+                        if player["id"] == player_id
+                    ),
+                    None,
+                )
+                if seat is None:
+                    return {"kind": "invalid"}
+                indices.append(seat)
+            return {"kind": "win", "winner_indices": indices}
+        if (
+            isinstance(raw, dict)
+            and raw.get("kind") in ("draw", "loss", "finished")
+            and set(raw) == {"kind"}
+        ):
+            return {"kind": raw["kind"]}
+        return {"kind": "invalid"}
+
+    def _replay_daily_seed_match(self, match: Match, snapshot: dict) -> bool:
+        """Replays a finished local computer match exactly as the portal
+        client played it (callGame / practiceResult / practiceComputers in
+        frontends/portal/src/core/index.ts): the same ctx, the call seed
+        (practiceSeed + move_count) mod 2**32, and time frozen at the
+        match's creation. True only when the opening view and turn, every
+        move's resulting view and turn, the final logic state and the
+        resolved outcome all reproduce the record exactly. A resigned
+        match verifies through its last recorded move."""
+        game = self._store.get_game_version(match.game_id, match.game_version)
+        if (
+            game is None
+            or not game.server_code
+            or game.game_schemas is None
+        ):
+            return False
+        players = snapshot["players"]
+        ids = [player["id"] for player in players]
+        created = dt.datetime.fromisoformat(
+            snapshot["created_at"].replace("Z", "+00:00")
+        )
+        epoch = dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc)
+        delta = created - epoch
+        millis = (
+            delta.days * 86_400_000
+            + delta.seconds * 1000
+            + delta.microseconds // 1000
+        )
+        now = epoch + dt.timedelta(milliseconds=millis)
+        seed = snapshot["practiceSeed"]
+        logic = GameLogic(
+            game.server_code,
+            game_schemas=game.game_schemas,
+            game_id=game.id,
+            game_version=game.version,
+        )
+
+        def ctx(move_count: int) -> dict[str, Any]:
+            return {
+                "players": [
+                    {
+                        "id": player["id"],
+                        "kind": player["kind"],
+                        "active": player.get("active") is not False,
+                        "display_name": player.get("name")
+                        or f"Player {index + 1}",
+                        "picture_url": "",
+                        "max_loss": 0,
+                    }
+                    for index, player in enumerate(players)
+                ],
+                "pot": 0,
+                "move_count": move_count,
+            }
+
+        def call(function: str, args: list, move_count: int) -> Any:
+            return logic.call(
+                function,
+                *args,
+                ctx=ctx(move_count),
+                seed=(seed + move_count) & 0xFFFFFFFF,
+                now=now,
+            )
+
+        def view(state: Any, move_count: int) -> Any:
+            if game.public_rules_state:
+                return state
+            human_id = next(
+                player["id"] for player in players if player["kind"] == "human"
+            )
+            return call("viewFor", [state, human_id], move_count)
+
+        def turn_indices(result: dict) -> list[int] | None:
+            turn = result.get("turn")
+            if turn is None:
+                return None
+            return [ids.index(player_id) for player_id in turn]
+
+        try:
+            result = call("newMatch", [], 0)
+            if not isinstance(result, dict) or "state" not in result:
+                return False
+            state = result["state"]
+            if view(state, 0) != snapshot["initialState"]:
+                return False
+            if turn_indices(result) != snapshot["initialTurn"]:
+                return False
+            for number, move in enumerate(snapshot["moves"], 1):
+                player = players[move["player_index"]]
+                if player["kind"] == "computer":
+                    move_value = call(
+                        "computerMove", [state, player["id"]], number - 1
+                    )
+                elif "move" in move:
+                    move_value = move["move"]
+                else:
+                    return False
+                result = call(
+                    "applyMove",
+                    [state, player["id"], move_value],
+                    number - 1,
+                )
+                if not isinstance(result, dict) or "state" not in result:
+                    return False
+                state = result["state"]
+                if view(state, number) != move["new_state"]:
+                    return False
+                if turn_indices(result) != move["next_turn_player_indices"]:
+                    return False
+            if state != snapshot["logicState"]:
+                return False
+            if match.end_reason == "player_left":
+                return True
+            if turn_indices(result) is not None:
+                return False
+            return (
+                self._daily_seed_resolved_outcome(result, players)
+                == snapshot.get("outcome")
+            )
+        except Exception:
+            return False
+
     def sync_single_player(self, *, caller_id: str, snapshot: dict,
                            expected_revision: int = 0) -> Match:
         """Atomically save an owner-only local branch with optimistic concurrency.
@@ -3238,6 +3719,7 @@ class GamePlatform:
             self._store.put_match(match)
             self._record_recent_game_for_user(caller_id, game.id, occurred_at=match.updated_at)
             self._record_single_player_missions(previous, snapshot, caller_id)
+            self._record_daily_seed_result(match)
             return match
 
     def _ensure_bundled_game(self, version: int) -> None:

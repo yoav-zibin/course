@@ -158,6 +158,8 @@ class UserUpdate(_Request):
 
     display_name: Name | None = None
     locale: LocaleCode | None = None
+    # The portal theme key ("" for the default theme; see service.THEME_KEYS).
+    theme: str | None = None
     picture_url: str | None = None
     notifications_enabled: StrictBool | None = None
     notification_prompt_seen: StrictBool | None = None
@@ -180,6 +182,8 @@ class UserOut(BaseModel):
     picture_url: str = ""
     # The user's preferred language code; empty if they haven't chosen one.
     locale: str = ""
+    # The user's chosen portal theme key; empty means the default theme.
+    theme: str = ""
     # Set when this account was merged into another one; every use of it
     # resolves to the surviving user. (get_user/authenticate always return the
     # survivor, so this is None there; debug tools may surface it.)
@@ -221,6 +225,7 @@ class UserOut(BaseModel):
             display_name=user.display_name,
             picture_url=display_picture(user),
             locale=user.locale,
+            theme=user.theme,
             token_balance=user.token_balance if own else None,
             last_token_grant_day=user.last_token_grant_day if own else None,
             free_tokens_granted=(user.free_tokens_granted if user.free_tokens_granted is not None else 1000 if user.verified_login_bonus_granted else 0) if own else None,
@@ -232,6 +237,69 @@ class UserOut(BaseModel):
             created_at=user.created_at,
             updated_at=user.updated_at,
         )
+
+
+class DailySeedResultOut(BaseModel):
+    """The caller's verified ranked result for a Daily Seed day."""
+
+    kind: str
+    margin: float | None = None
+    moves: int
+    rank: int | None = None
+    prize_tokens: int = 0
+
+
+class DailySeedStreakOut(BaseModel):
+    current: int = 0
+    best: int = 0
+
+
+class DailySeedTodayOut(BaseModel):
+    """Today's Daily Seed challenge (see daily_seed.py) and where the
+    caller stands in it: status is "not_played", "started" (ranked attempt
+    reserved) or "ranked" (a verified result is on the board)."""
+
+    date: str
+    game_id: str
+    game_version: int
+    game_name: str
+    seed: int
+    prize_pool_tokens: int
+    prizes: list[int]
+    status: str
+    attempt_match_id: str | None = None
+    result: DailySeedResultOut | None = None
+    streak: DailySeedStreakOut
+
+
+class DailySeedStartOut(DailySeedTodayOut):
+    """The caller's reserved challenge match: play a local computer match
+    with this id, the day's seed as the practice seed and the pinned game
+    version. [ranked] is False once the day's ranked attempt is used up —
+    the match is then practice and is never scored."""
+
+    match_id: str
+    ranked: bool
+
+
+class DailySeedEntryOut(BaseModel):
+    rank: int
+    user_id: str
+    display_name: str
+    kind: str
+    margin: float | None = None
+    moves: int
+    prize_tokens: int = 0
+    is_caller: bool = False
+
+
+class DailySeedLeaderboardOut(BaseModel):
+    date: str
+    game_id: str | None = None
+    game_version: int | None = None
+    game_name: str | None = None
+    finalized: bool = False
+    entries: list[DailySeedEntryOut] = []
 
 
 class DeletionRequest(_Request):

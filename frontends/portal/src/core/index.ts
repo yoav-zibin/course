@@ -1797,11 +1797,11 @@ export class PortalStore {
     if (!Number.isInteger(humans) || humans < 1 || !Number.isInteger(computers) || computers < 0 || !Number.isInteger(humanSeat) || humanSeat < 0 || humanSeat + humans > total) throw new Error(copyText('Choose valid local player counts and a human seat.'));
     if (computers > 0 && humans !== 1) throw new Error(copyText('Computer matches have one human player. Use pass and play for several people on one device.'));
     if (!game.allowed_player_counts.includes(total)) throw new Error(`This game supports ${game.allowed_player_counts.join(', ')} players`);
-    const id = `local-${requestId()}`; const owner = this.identity();
+    const id = options.matchId ?? `local-${requestId()}`; const owner = this.identity();
     const match = { id, game_id: game.id, game_version: game.version, owner_user_id: owner, players: Array.from({ length: total }, (_, i) => {
       const human = i >= humanSeat && i < humanSeat + humans;
       return { player_index: i, id: `local-player-${i}`, kind: human ? 'human' : 'computer', user_id: i === humanSeat ? owner : null, active: true, name: options.names?.[i] || (i === humanSeat ? this.state.account?.display_name || `Player ${i + 1}` : human ? `Player ${i + 1}` : `Computer ${i + 1}`) };
-    }), status: 'ongoing', state: null, logicState: null, turn_of_player_indices: [0], move_count: 0, created_at: new Date().toISOString(), match_kind: computers ? 'computer' : 'pass_and_play', localMode: computers ? 'computer' : 'pass', practiceSeed: Math.floor(Math.random() * 4294967296), moves: [], initialState: null, initialTurn: [0], token_pot: 0, bet_per_player: 0, local_revision:1, synced_local_revision:0, cloud_revision:0, cloud_pending:true } as LocalMatch;
+    }), status: 'ongoing', state: null, logicState: null, turn_of_player_indices: [0], move_count: 0, created_at: new Date().toISOString(), match_kind: computers ? 'computer' : 'pass_and_play', localMode: computers ? 'computer' : 'pass', practiceSeed: options.practiceSeed ?? Math.floor(Math.random() * 4294967296), moves: [], initialState: null, initialTurn: [0], token_pot: 0, bet_per_player: 0, local_revision:1, synced_local_revision:0, cloud_revision:0, cloud_pending:true, ...(options.dailySeed ? {dailySeed: options.dailySeed} : {}) } as LocalMatch;
     await this.practiceResult(game, match, await this.callGame(game, 'newMatch', [], match), false); match.initialState = match.state; match.initialTurn = match.turn_of_player_indices; await this.practiceComputers(game, match); guard();
     // The first hand is private just like any later handoff between people.
     match.awaitingHandoff=match.localMode==='pass'&&humans>1&&requiresPassAndPlayHandoff(game)&&match.status==='ongoing';
@@ -1822,6 +1822,24 @@ export class PortalStore {
     this.patch({selectedMatch:this.decorate(match),game,selectedGameId:game.id,history:null,replayIndex:null});
     if(match.move_count>0&&!presentOpening)await this.recoverPresentation(match);
     if (!this.localOnly && this.state.account && isOnline()) void this.sync().catch(() => {}); return match;
+  }
+  async startDailySeedChallenge(game: Game) {
+    // The server reserves the day's ranked attempt: a match id, the day's
+    // seed and the pinned game version. The ranked match is an ordinary
+    // local computer match played under that id and seed; when it syncs
+    // back finished, the server replays and verifies it before scoring.
+    const start = await this.request('POST', '/daily-seed/start');
+    if (!start || start.game_id !== game.id) throw new Error(copyText('Today’s Daily Seed is a different game. Reload and try again.'));
+    const counts = game.allowed_player_counts.filter(count => count >= 2);
+    if (!counts.length) throw new Error(copyText('This game cannot be played against the computer.'));
+    const total = Math.min(...counts);
+    if (start.ranked) {
+      const existing = this.state.localMatches.find(match => match.id === start.match_id);
+      if (existing) { await this.selectMatch(existing.id, undefined, existing, false); return existing; }
+      return this.startPractice(game.id, {gameVersion: start.game_version, humans: 1, computers: total - 1, matchId: start.match_id, practiceSeed: start.seed, dailySeed: {date: start.date, ranked: true}});
+    }
+    // The ranked attempt is used up: this play is practice, never scored.
+    return this.startPractice(game.id, {gameVersion: start.game_version, humans: 1, computers: total - 1, dailySeed: {date: start.date, ranked: false}});
   }
   private currentLocalTurnFeedback() {
     const receipt = this.localTurnFeedback;
@@ -2217,6 +2235,10 @@ export class PortalStore {
     openInvite: (token: string) => this.perform(() => this.openInvite(token)),
     acceptInvite: (token: string) => this.perform(() => this.acceptInvite(token)),
     setLocale: (locale: string) => this.perform(async () => { if (!await setLocale(locale)) return; this.patch({ locale }); if (this.state.account) await this.updateProfile({ locale }); }),
+    setTheme: (theme: string) => this.perform(async () => { if (this.state.account) await this.updateProfile({ theme }); }),
+    dailySeedToday: () => this.read('/daily-seed/today'),
+    dailySeedLeaderboard: (day: string) => this.read(`/daily-seed/leaderboard?day=${encodeURIComponent(day)}`),
+    startDailySeedChallenge: (game: Game) => this.perform(() => this.startDailySeedChallenge(game)),
     clearError: () => this.patch({ error: null }),
   };
 }
