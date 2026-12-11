@@ -1,7 +1,7 @@
 import {visibleErrorMessage} from '../core/account-scope';
 import {copyText} from '../platform/i18n';
 import React,{useEffect,useRef,useState} from 'react';
-import {Image,Platform,View,useWindowDimensions} from 'react-native';
+import {Image,Platform,ScrollView,View,useWindowDimensions} from 'react-native';
 import Constants from 'expo-constants';
 import {Button,Copy,Field,Notice} from './components';
 import {BugReportDialog} from './BugReportDialog';
@@ -32,7 +32,8 @@ function BugReportForm({p,screenshot,captureError,captured,draft,onClose,onSent}
   const [submitting,setSubmitting]=useState(false);
   const sending=useRef(false);
   const layoutRecorded=useRef(false);
-  return sent?<><Notice>{sent.id?copyText("Thanks! Your report was sent."):copyText("Report saved on this device. It will send when you reconnect.")}</Notice>{sent.id&&<Copy small muted>{copyText("Report {v0}",{v0:sent.id})}</Copy>}<Button onPress={onClose}>{copyText("Close")}</Button></>:<>
+  if(sent)return <View style={{gap:18}}><Notice>{sent.id?copyText("Thanks! Your report was sent."):copyText("Report saved on this device. It will send when you reconnect.")}</Notice>{sent.id&&<Copy small muted>{copyText("Report {v0}",{v0:sent.id})}</Copy>}<Button onPress={onClose}>{copyText("Close")}</Button></View>;
+  const fields=<>
     <View collapsable={false} onLayout={()=>{
       if(layoutRecorded.current)return;
       layoutRecorded.current=true;
@@ -44,7 +45,8 @@ function BugReportForm({p,screenshot,captureError,captured,draft,onClose,onSent}
     {captureError&&<Notice error>{copyText("Screenshot unavailable: {v0}",{v0:captureError})}</Notice>}
     <Field label={copyText("Bug or feature request")} multiline value={text} onChangeText={value=>{draft.current=value;setText(value);}} maxLength={10000}/>
     {error&&<Notice error>{error}</Notice>}
-    <Button disabled={text.trim().length<5||submitting||!p.ready||!p.baseUrl} onPress={async()=>{
+  </>;
+  const send=<Button disabled={text.trim().length<5||submitting||!p.ready||!p.baseUrl} onPress={async()=>{
       if(sending.current)return;
       sending.current=true;setSubmitting(true);setError('');
       try {
@@ -58,8 +60,14 @@ function BugReportForm({p,screenshot,captureError,captured,draft,onClose,onSent}
         setSent(result??{});
       } catch(e){setError(visibleErrorMessage(e)??'');}
       finally{sending.current=false;setSubmitting(false);}
-    }}>{submitting?copyText("Sending…"):copyText("Send report")}</Button>
-  </>;
+    }}>{submitting?copyText("Sending…"):copyText("Send report")}</Button>;
+  if(Platform.OS==='web')return <>{fields}{send}</>;
+  return <View style={{flexShrink:1,gap:12}}>
+    <ScrollView style={{flexShrink:1}} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:18,paddingBottom:10}}>
+      {fields}
+    </ScrollView>
+    {send}
+  </View>;
 }
 
 export function BugReporter({p,screen}: {p:PortalState;screen:string}) {

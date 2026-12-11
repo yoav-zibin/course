@@ -91,14 +91,19 @@ export function Notice({children, error, onDismiss, busy}: {children: ReactNode;
   return <View accessibilityRole="alert" style={[styles.notice, error && {borderColor: colors.error}]}>{busy&&<LoadingSpinner decorative color={colors.accent}/>}<Copy style={[{flex: 1}, error && {color: colors.error}]}>{children}</Copy>{onDismiss && <Button secondary compact label={copyText("Dismiss message")} onPress={onDismiss}>×</Button>}</View>;
 }
 
-export function DialogContent({title,children,onClose,wide,avoidKeyboard,bottomClearance,drawer}: {title:string;children:ReactNode;onClose:()=>void;wide?:boolean;avoidKeyboard?:boolean;bottomClearance?:number;drawer?:boolean}) {
+export function DialogContent({title,children,onClose,wide,avoidKeyboard,bottomClearance,drawer,scrollBody=true}: {title:string;children:ReactNode;onClose:()=>void;wide?:boolean;avoidKeyboard?:boolean;bottomClearance?:number;drawer?:boolean;scrollBody?:boolean}) {
   const web=Platform.OS==='web';
   const insets=useSafeAreaInsets();
   const content=<>
     {web
       ? <div aria-hidden="true" onClick={onClose} style={{position:'absolute',inset:0}}/>
       : <Pressable accessible={false} focusable={false} importantForAccessibility="no" onPress={onClose} style={StyleSheet.absoluteFill}/>}
-    <View style={[styles.modal,wide&&{maxWidth:760},drawer&&{direction:getDirection(),width:'90%',maxWidth:360,maxHeight:'100%',height:'100%',borderRadius:0,paddingTop:Math.max(insets.top+12,web?bottomClearance??52:48),paddingBottom:insets.bottom+12}]}><Row style={{justifyContent:'space-between'}}><Title small>{title}</Title><Button compact secondary label={copyText('Close dialog')} onPress={onClose}>×</Button></Row><ScrollView testID={web?'portal-dialog-scroll':undefined} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:18,paddingBottom:10,paddingEnd:web?8:undefined}}>{children}</ScrollView></View>
+    <View style={[styles.modal,wide&&{maxWidth:760},drawer&&{direction:getDirection(),width:'90%',maxWidth:360,maxHeight:'100%',height:'100%',borderRadius:0,paddingTop:Math.max(insets.top+12,web?bottomClearance??52:48),paddingBottom:insets.bottom+12}]}>
+      <Row style={{justifyContent:'space-between'}}><Title small>{title}</Title><Button compact secondary label={copyText('Close dialog')} onPress={onClose}>×</Button></Row>
+      {scrollBody
+        ? <ScrollView testID={web?'portal-dialog-scroll':undefined} keyboardShouldPersistTaps="handled" contentContainerStyle={{gap:18,paddingBottom:10,paddingEnd:web?8:undefined}}>{children}</ScrollView>
+        : <View style={{flexShrink:1}}>{children}</View>}
+    </View>
   </>;
   const shade=[styles.modalShade,drawer&&{direction:'ltr' as const,alignItems:'flex-start' as const,padding:0},!drawer&&bottomClearance?{paddingBottom:bottomClearance}:undefined];
   return avoidKeyboard&&Platform.OS!=='web'?<KeyboardAvoidingView behavior={Platform.OS==='ios'?'padding':'height'} style={shade}>{content}</KeyboardAvoidingView>:<View style={shade}>{content}</View>;
@@ -113,7 +118,7 @@ export function Dialog({visible,title,children,onClose,onDismiss,wide,reporting,
     <NativeGestureRoot>
       <View ref={captureView} collapsable={false} style={{flex:1}}>
         <View style={{flex:1}} accessibilityElementsHidden={Boolean(report&&!reporting)} importantForAccessibility={report&&!reporting?'no-hide-descendants':'auto'}>
-          <DialogContent title={title} onClose={onClose} wide={wide} drawer={drawer} avoidKeyboard={reporting} bottomClearance={bottomClearance}>{children}</DialogContent>
+          <DialogContent title={title} onClose={onClose} wide={wide} drawer={drawer} avoidKeyboard={reporting} scrollBody={!reporting} bottomClearance={bottomClearance}>{children}</DialogContent>
         </View>
         {Platform.OS!=='web'&&report&&!reporting&&<View style={[StyleSheet.absoluteFill,{zIndex:2147483646,elevation:99}]}>{report.content}</View>}
         {Platform.OS!=='web'&&!reporting&&!report&&<BugButton/>}
