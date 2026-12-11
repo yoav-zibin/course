@@ -141,7 +141,10 @@ test('the catalog prefetches paginated rows before horizontal and vertical scrol
     lowerRows.push(new URL(route.request().url()).pathname.split('/').at(-1)!);
     return route.fulfill({json:{items:[games[0]],next_cursor:null}});
   });
-  const paths=[['category-board','/v2/games/carousels/board'],['recentGames','/v2/users/me/recent-games']] as const;
+  const paths=[
+    ['category-board','/v2/games/carousels/board','Classical Board Games'],
+    ['recentGames','/v2/users/me/recent-games','Recently played'],
+  ] as const;
   const cards=Array.from({length:25},(_,index)=>({...games[0],id:'prefetch-'+index,name:'Card '+(index+1)}));
   const requests=new Map<string,number[]>();
   for(const [kind,pathname] of paths){
@@ -160,7 +163,12 @@ test('the catalog prefetches paginated rows before horizontal and vertical scrol
   await expect(lastHeading).toBeVisible();
   await expect.poll(()=>lowerRows.includes('miscellaneous')).toBe(true);
   await expect(page.getByRole('heading',{name:/popular games/i})).toHaveCount(0);
-  for(const [kind] of paths){
+  for(const [kind,,title] of paths){
+    // An independent account refresh may reread the first page.
+    const nextPages=()=>requests.get(kind)?.filter(start=>start!==0);
+    await expect.poll(nextPages).toEqual([10,20]);
+    // Rows can finish prefetching before their virtualized cards mount.
+    await page.getByRole('heading',{name:title,exact:true}).scrollIntoViewIfNeeded();
     const row=page.getByTestId(kind);
     await expect(row.getByRole('link',{name:'Play Card 1',exact:true})).toBeVisible();
     await row.scrollIntoViewIfNeeded();
@@ -169,9 +177,6 @@ test('the catalog prefetches paginated rows before horizontal and vertical scrol
       return second.getBoundingClientRect().left-first.getBoundingClientRect().left;
     });
     const scroll=async(index:number)=>row.evaluate((element,left)=>{element.scrollLeft=left;},index*step);
-    // An independent account refresh may reread the first page.
-    const nextPages=()=>requests.get(kind)?.filter(start=>start!==0);
-    await expect.poll(nextPages).toEqual([10,20]);
     await expect(async()=>{
       await scroll(24);
       await expect(row.getByRole('link',{name:'Play Card 25',exact:true})).toBeInViewport({timeout:1000});
