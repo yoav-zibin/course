@@ -289,7 +289,7 @@ jobs:
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
             "sudo bash /opt/game-platform/game_platform/deploy/migrate-match-codes.sh"
 
-      - name: Keep production configuration readable on the VM
+      - name: Restrict production configuration and backups to root
         if: steps.revision.outputs.current == 'true'
         env:
           VM_HOST: ${{ secrets.GCP_VM_HOST }}
@@ -299,7 +299,7 @@ jobs:
             set -eu
             config=/opt/game-platform/config.json
             test "$(sudo stat -c "%F:%u" -- "$config")" = "regular file:0"
-            sudo chmod 0644 -- "$config"
+            sudo find /opt/game-platform -maxdepth 1 -type f -user root -name "config.json*" -exec chmod 0600 {} +
           '
 
       - name: Report audited-game publication results
@@ -368,7 +368,6 @@ jobs:
           PY
       - name: Sync OAuth provider config
         if: steps.revision.outputs.current == 'true'
-        continue-on-error: true
         env:
           VM_HOST: ${{ secrets.GCP_VM_HOST }}
           VM_USER: ${{ secrets.GCP_VM_USER }}
@@ -376,24 +375,17 @@ jobs:
           DC_OAUTH_SECRET: ${{ secrets.BUILDPLAY_DISCORD_OAUTH_SECRET }}
         run: |
           if [ -z "$GH_OAUTH_SECRET" ] || [ -z "$DC_OAUTH_SECRET" ]; then
-            echo "OAuth secrets not configured; skipping config sync."
-            exit 0
+            echo "Both OAuth secrets are required for production." >&2
+            exit 1
           fi
-          python3 - "$GH_OAUTH_SECRET" "$DC_OAUTH_SECRET" <<'PYEOF'
-          import json, sys
+          python3 - <<'PYEOF' | ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" "sudo -n python3 /opt/game-platform/game_platform/deploy/sync_oauth_config.py"
+          import json, os, sys
           payload = {
-              "github": {"client_id": "Ov23liKlSJYaqX0WodN3", "client_secret": sys.argv[1], "redirect_uri": "https://buildplay.fun/auth/oauth/github/callback"},
-              "discord": {"client_id": "1581052895367921766", "client_secret": sys.argv[2], "redirect_uri": "https://buildplay.fun/auth/oauth/discord/callback"},
+              "github": {"client_id": "Ov23liKlSJYaqX0WodN3", "client_secret": os.environ["GH_OAUTH_SECRET"], "redirect_uri": "https://buildplay.fun/auth/oauth/github/callback"},
+              "discord": {"client_id": "1581052895367921766", "client_secret": os.environ["DC_OAUTH_SECRET"], "redirect_uri": "https://buildplay.fun/auth/oauth/discord/callback"},
           }
-          with open("/tmp/buildplay-oauth-payload.json", "w") as f:
-              json.dump(payload, f)
+          json.dump(payload, sys.stdout)
           PYEOF
-          chmod 600 /tmp/buildplay-oauth-payload.json
-          scp -i ~/.ssh/id_deploy /tmp/buildplay-oauth-payload.json "$VM_USER@$VM_HOST:/tmp/buildplay-oauth-payload.json"
-          rm -f /tmp/buildplay-oauth-payload.json
-          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" "chmod 600 /tmp/buildplay-oauth-payload.json"
-          ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
-            "sudo python3 - /tmp/buildplay-oauth-payload.json" < deploy/sync_oauth_config.py
           ssh -i ~/.ssh/id_deploy "$VM_USER@$VM_HOST" \
             "sudo systemctl reload-or-restart game-platform.service && systemctl is-active game-platform.service"
           deadline=$((SECONDS + 120))
