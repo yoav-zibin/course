@@ -316,7 +316,12 @@ def test_attachment_delivery_retry_and_recipient_access(tmp_path, monkeypatch):
 
 
 def test_call_game_seats_connected_players_and_host_can_move_immediately():
-    api = Api(store=query_store("call_game"))
+    from game_platform.scaling_service import ScalablePlatform
+
+    store = query_store("call_game")
+    api = Api(store=store)
+    api.platform = ScalablePlatform(store=store, clock=api.platform._clock, computer_move_delay_seconds=0)
+    api.client.app.state.platform = api.platform
     host, peer, absent = [api.new_user(name) for name in ("Host", "Peer", "Absent")]
     game_id = api.new_game(owner=host, allowed_player_counts=(2, 3))
     room = api.ok("POST", "/messenger/rooms", as_user=host, json={"members": [peer, absent]})
