@@ -82,6 +82,22 @@
       },
       "additionalProperties": false
     },
+    "font": {
+      "type": "object",
+      "description": "Optional opt-in typeface for the game's scene text (labels, piece and target text, and the controls the renderer draws), chosen from host-owned families only; a game never names a real typeface. Absent keeps the platform default existing games were laid out against. rounded is a playful rounded face where the platform ships one (a rounded system stack on the web, Arial Rounded MT Bold on iOS, the system sans on Android, which ships no rounded face); sans is the platform sans. Rounded faces run wider than the default, so leave geometry room.",
+      "properties": {
+        "family": {
+          "enum": [
+            "rounded",
+            "sans"
+          ]
+        }
+      },
+      "required": [
+        "family"
+      ],
+      "additionalProperties": false
+    },
     "assets": {
       "type": "object",
       "maxProperties": 128,
@@ -1010,6 +1026,10 @@
           "type": "integer",
           "minimum": 1,
           "maximum": 9007199254740991
+        },
+        "local_only": {
+          "type": "boolean",
+          "description": "Presentation-only control: usable off-turn, while spectating, in replay or a walkthrough, and after the game ends, whenever the scene is rendered and idle. The host rejects make_move in any response to it, so it can never affect the match."
         }
       },
       "required": [
@@ -1182,6 +1202,9 @@
         },
         "timeline": {
           "$ref": "#/$defs/timeline"
+        },
+        "auto_advance": {
+          "$ref": "#/$defs/autoAdvance"
         }
       },
       "required": [
@@ -1689,6 +1712,34 @@
       ],
       "additionalProperties": false,
       "description": "A keyed series of steps. Clips in a step play together. Each subsequent step waits for the preceding step to finish."
+    },
+    "autoAdvance": {
+      "type": "object",
+      "description": "Ask the host to tap one enabled local_only button of the returned scene after delay_ms, so a recap can play itself while staying skippable. key names this step; the same key and event_id redelivered keep the running timer. Any user interaction, state change, motion or submission cancels it, a sequence is capped at 64 advances and 90 seconds within one state however keys change, and hosts never schedule in replay, a walkthrough or under reduced motion. The button is local-only, so a timer can never submit a move. event_id must reference such a button; validators check that reference, which this schema cannot express.",
+      "properties": {
+        "key": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "delay_ms": {
+          "type": "integer",
+          "minimum": 300,
+          "maximum": 10000
+        },
+        "event_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        }
+      },
+      "required": [
+        "key",
+        "delay_ms",
+        "event_id"
+      ],
+      "additionalProperties": false
     }
   }
 }

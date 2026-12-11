@@ -43,7 +43,7 @@ const num=(v,f=0)=>{ "worklet"; return Number.isFinite(v)?v:f; };
   function validateSpec(spec) {
     finiteJSON(spec);
     if(!spec || spec.format!=="buildplay-ui" || spec.version!==1)throw new Error(t("ui.declarative.error.unsupported_declarative_ui_format", {}, "Unsupported declarative UI format"));
-    knownObject(spec,["format","version","viewport","boards","piece_types","assets","strings","motion","ui_code"]);
+    knownObject(spec,["format","version","viewport","boards","piece_types","assets","strings","motion","font","ui_code"]);
     knownObject(spec.viewport,["width","height","camera_enabled","camera_controls"],["width","height"]);
     const dimension=value=>typeof value==="number" && value>0 && value<=100000;
     const assetRef=id=>id===undefined || (isId(id) && Object.hasOwn(spec.assets??{},id));
@@ -53,6 +53,10 @@ const num=(v,f=0)=>{ "worklet"; return Number.isFinite(v)?v:f; };
       if("animate_own" in spec.motion&&typeof spec.motion.animate_own!=="boolean")throw new Error(t("ui.declarative.error.invalid_ui_flag", {}, "Invalid UI flag"));
       if("scene_transitions" in spec.motion&&typeof spec.motion.scene_transitions!=="boolean")throw new Error(t("ui.declarative.error.invalid_ui_flag", {}, "Invalid UI flag"));
       if("easing" in spec.motion&&!["ease-out","ease-in-out-quad"].includes(spec.motion.easing))throw new Error(t("ui.declarative.error.invalid_ui_object_fields", {}, "Invalid UI object fields"));
+    }
+    if(spec.font!==undefined){
+      knownObject(spec.font,["family"],["family"]);
+      if(!["rounded","sans"].includes(spec.font.family))throw new Error(t("ui.declarative.error.invalid_ui_object_fields", {}, "Invalid UI object fields"));
     }
     if(!dimension(spec.viewport.width) || !dimension(spec.viewport.height))throw new Error(t("ui.declarative.error.invalid_viewport", {}, "Invalid viewport"));
     if(Object.hasOwn(spec.viewport,"camera_enabled")&&typeof spec.viewport.camera_enabled!=="boolean")throw new Error(t("ui.declarative.error.invalid_viewport", {}, "Invalid viewport"));
@@ -99,13 +103,13 @@ const num=(v,f=0)=>{ "worklet"; return Number.isFinite(v)?v:f; };
   }
   function checkElement(kind,item) {
     "worklet";
-    const fields={pieces:["id","type","board","position","text","aria_label","asset","rotation","scale","opacity","z","face","move_targets","selected","hidden","draggable","actions","animation","hand","parent","pivot","mirror_x","mirror_y","count","die_value"],targets:["id","board","position","label","aria_label","color","asset","hit_area","hit_shape","preview"],labels:["id","text","x","y","color","font_size","clock_deadline_ms"],controls:["id","label","kind","value","min","max","step","options","disabled","clock_deadline_ms"],paths:["id","points","color","width"]};
+    const fields={pieces:["id","type","board","position","text","aria_label","asset","rotation","scale","opacity","z","face","move_targets","selected","hidden","draggable","actions","animation","hand","parent","pivot","mirror_x","mirror_y","count","die_value"],targets:["id","board","position","label","aria_label","color","asset","hit_area","hit_shape","preview"],labels:["id","text","x","y","color","font_size","clock_deadline_ms"],controls:["id","label","kind","value","min","max","step","options","disabled","clock_deadline_ms","local_only"],paths:["id","points","color","width"]};
     const required={pieces:["id","type","board","position"],targets:["id","board","position"],labels:["id","text","x","y"],controls:["id","label","kind"],paths:["id","points"]};
     knownObject(item,fields[kind],required[kind]);
     for(const key of ["id","type","board","asset","parent"])if(key in item&&!isId(item[key]))throw new Error(t("ui.declarative.error.invalid_ui_identifier", {}, "Invalid UI identifier"));
     for(const key of ["text","label","aria_label"])if(key in item&&(typeof item[key]!=="string"||Array.from(item[key]).length>4000||key==="aria_label"&&!item[key].length))throw new Error(t("ui.declarative.error.invalid_display_text", {}, "Invalid display text"));
     if("color" in item&&!/^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$/.test(item.color))throw new Error(t("ui.declarative.error.invalid_display_color", {}, "Invalid display color"));
-    for(const key of ["selected","hidden","draggable","disabled","mirror_x","mirror_y"])if(key in item&&typeof item[key]!=="boolean")throw new Error(t("ui.declarative.error.invalid_ui_flag", {}, "Invalid UI flag"));
+    for(const key of ["selected","hidden","draggable","disabled","mirror_x","mirror_y","local_only"])if(key in item&&typeof item[key]!=="boolean")throw new Error(t("ui.declarative.error.invalid_ui_flag", {}, "Invalid UI flag"));
     for(const key of ["rotation","z","x","y","min","max"])if(key in item&&(typeof item[key]!=="number"||Math.abs(item[key])>100000))throw new Error(t("ui.declarative.error.invalid_numeric_geometry", {}, "Invalid numeric geometry"));
     for(const key of ["scale","font_size","width","step"])if(key in item&&(!(typeof item[key]==="number"&&item[key]>0)||item[key]>(key==="scale"?100:100000)))throw new Error(t("ui.declarative.error.invalid_positive_geometry", {}, "Invalid positive geometry"));
     if("clock_deadline_ms" in item&&(!Number.isSafeInteger(item.clock_deadline_ms)||item.clock_deadline_ms<1))throw new Error(t("ui.declarative.error.invalid_ui_object_fields", {}, "Invalid UI object fields"));
@@ -229,6 +233,22 @@ const num=(v,f=0)=>{ "worklet"; return Number.isFinite(v)?v:f; };
       }
     }
     return scene;
+  }
+  function validateAutoAdvance(scene, auto) {
+    "worklet";
+    if(auto===undefined)return undefined;
+    // A timer may only ever tap a button the scene already offers as
+    // presentation-only, so auto-play cannot reach a move, a form field or a
+    // clock gate the player has not passed. Timing bounds and sequence caps
+    // belong to the host; this checks only the portable shape.
+    knownObject(auto,["key","delay_ms","event_id"],["key","delay_ms","event_id"]);
+    const bad=()=>{throw new Error(t("ui.declarative.error.invalid_ui_object_fields", {}, "Invalid UI object fields"));};
+    if(typeof auto.key!=="string"||!auto.key.length||Array.from(auto.key).length>128)bad();
+    if(!Number.isInteger(auto.delay_ms)||auto.delay_ms<300||auto.delay_ms>10000)bad();
+    const control=(scene.controls||[]).find(item=>item.id===auto.event_id);
+    if(!control||control.kind!=="button"||control.local_only!==true||control.disabled||
+       "clock_deadline_ms" in control)bad();
+    return auto;
   }
   function visiblePieces(scene) {
     "worklet";
@@ -408,4 +428,4 @@ const num=(v,f=0)=>{ "worklet"; return Number.isFinite(v)?v:f; };
       minY:top-marginY,maxY:Math.max(top,bounds.y+bounds.height-height)+marginY};
   }
 
-module.exports={validateTimeline,finiteJSON,validateSpec,validateScene,validateMoveAnimations,validateSceneAnimations,knownObject,assetURI,boardCell,position,pieceActions,contentBounds,targetBounds,cameraLimits};
+module.exports={validateAutoAdvance,validateTimeline,finiteJSON,validateSpec,validateScene,validateMoveAnimations,validateSceneAnimations,knownObject,assetURI,boardCell,position,pieceActions,contentBounds,targetBounds,cameraLimits};

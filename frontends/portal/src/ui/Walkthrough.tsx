@@ -85,7 +85,7 @@ export function Walkthrough({game, onExit}: {game: Game; onExit: () => void}) {
     {error ? <Notice error>{error}</Notice> : null}
     {message
       ? <View testID="walkthrough-stage" style={{backgroundColor: colors.surface, width: '100%', minWidth: 0}}>
-          <GameRenderer spec={game.declarative_ui} message={message} showToolbar={false}
+          <GameRenderer spec={game.declarative_ui} message={message} showToolbar={false} suppressAutoAdvance
             contextKey={`walkthrough:${game.id}:${game.version}`}
             onMove={() => { /* a walkthrough is watched, not played */ }}
             onError={(failure) => { setError(failure.message); reportClientIssue('game_error', failure); }}/>

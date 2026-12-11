@@ -17,10 +17,14 @@ export type Motion = {
   move_ms?: number; roll_ms?: number; roll_settle_ms?: number; turn_pause_ms?: number;
   animate_own?: boolean; scene_transitions?: boolean; easing?: 'ease-out' | 'ease-in-out-quad';
 };
+/** Opt-in scene typeface, chosen from host-owned families only. Absent
+ * keeps the platform default existing games were laid out against;
+ * 'rounded' is a playful rounded face where the platform ships one. */
+export type GameFont = { family: 'rounded' | 'sans' };
 export type GameSpec = {
   format: 'buildplay-ui'; version: 1; viewport: { width: number; height: number; camera_enabled?: boolean; camera_controls?: boolean };
   boards: Board[]; piece_types: Record<string, PieceType>; assets?: Record<string, { uri: string }>;
-  strings?: Record<string, string>; ui_code: string; motion?: Motion;
+  strings?: Record<string, string>; ui_code: string; motion?: Motion; font?: GameFont;
 };
 export type PieceAction = 'tap' | 'move' | 'rotate' | 'flip' | 'scale';
 export type Piece = {
@@ -47,6 +51,10 @@ export type Control = {
   id: string; label: string; kind: 'button' | 'number' | 'choice' | 'text';
   value?: string | number | boolean | null; min?: number; max?: number; step?: number;
   disabled?: boolean; clock_deadline_ms?: number; options?: { value: string | number | boolean; label: string }[];
+  /** Presentation-only: stays usable off-turn, while spectating, in replay
+   * and after the game ends. The host rejects `make_move` in any response
+   * to this control, so it can never affect the match. */
+  local_only?: boolean;
 };
 export type Scene = {
   pieces?: Piece[]; targets?: Target[]; controls?: Control[];
@@ -75,8 +83,16 @@ export type UIEvent = {
   type: 'tap' | 'drop' | 'rotate' | 'flip' | 'scale' | 'change'; id: string;
   piece_id?: string; target_id?: string; delta?: number; factor?: number; value?: string | number | boolean;
 };
+/** Ask the host to tap an enabled `local_only` button after a delay, so a
+ * recap can play itself while staying skippable. `key` names this step: the
+ * same key and event redelivered keep the running timer. The host owns the
+ * timer, caps a sequence, and never schedules in replay, a walkthrough or
+ * under reduced motion; the tapped control is local-only, so a timer can
+ * never submit a move. */
+export type AutoAdvance = { key: string; delay_ms: number; event_id: string };
 export type PresentationResult = {
   scene: Scene; local_state?: Json; make_move?: Json;
+  auto_advance?: AutoAdvance;
   last_move_animations?: MoveAnimation[] | null;
   animations?: SceneAnimation[];
   timeline?: Timeline;

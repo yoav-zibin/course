@@ -1,5 +1,5 @@
 import {copyText} from '../platform/i18n';
-import type { GameSpec, Piece, Point, Scene, StateMessage, Target, UIEvent } from './types';
+import type { Control, GameSpec, Piece, Point, Scene, StateMessage, Target, UIEvent } from './types';
 import { pieceActions, position, targetBounds } from './validation';
 
 export function canMove(message: StateMessage | null, sent = false): boolean {
@@ -184,6 +184,40 @@ export function validEvent(scene: Scene, event: UIEvent): boolean {
   if (control.kind === 'choice') return !!control.options?.some(option=>Object.is(option.value,event.value));
   if (control.kind === 'number') return validNumber(control, event.value);
   return typeof event.value === 'string' && Array.from(event.value).length <= 4000;
+}
+
+/** The presentation-only control an event addresses, when the event is one
+ * the rendered scene actually offers. Scene IDs are unique across element
+ * kinds, so a piece or target can never borrow a control's local rights. */
+export function localOnlyControl(scene: Scene, event: UIEvent): Control | undefined {
+  const control = scene.controls?.find(item => item.id === event.id && item.local_only === true);
+  return control && validEvent(scene, event) ? control : undefined;
+}
+
+/** Whether the host may dispatch an event at all. Ordinary pieces, targets
+ * and controls keep the exact `canMove` gate they always had; a declared
+ * `local_only` control also works off-turn, while spectating, in replay or a
+ * walkthrough, and after the game ends. The caller still owns the renderer
+ * conditions (alive, current revision, not busy or motion-busy) and must
+ * reject `make_move` in a local-only response. */
+export function eventAllowed(scene: Scene, event: UIEvent, message: StateMessage | null, sent = false): boolean {
+  // A move in flight is busy for every control, local ones included.
+  if (sent || !validEvent(scene, event)) return false;
+  return canMove(message, sent) || !!scene.controls?.some(item => item.id === event.id && item.local_only === true);
+}
+
+/** Whether one rendered control is enabled: `active` is the move gate,
+ * `localActive` the weaker rendered-and-idle gate local-only controls use. */
+export function controlEnabled(control: Control, active: boolean, localActive: boolean): boolean {
+  return !control.disabled && (control.local_only === true ? localActive : active);
+}
+
+/** The only response that may carry `make_move`: a current player's
+ * ordinary interaction. A state delivery, a local-only control and an
+ * auto-advance step (which is always a local-only control) are all refused,
+ * whatever the turn, so presentation can never move the match. */
+export function maySubmitMove(stateChange: boolean, localOnly: boolean, message: StateMessage | null, sent = false): boolean {
+  return !stateChange && !localOnly && canMove(message, sent);
 }
 
 export function animateUpdate(previous: StateMessage | null, next: StateMessage): boolean {

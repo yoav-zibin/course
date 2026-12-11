@@ -205,11 +205,30 @@ def validate_response(spec, response):
         if "min" in control and "max" in control and control["min"] > control["max"]:
             raise DeclarativeUIError("Control min must not exceed max")
     validate_piece_composition(spec, scene)
+    validate_auto_advance(scene, response.get("auto_advance"))
     if "timeline" in response:
         validate_timeline(spec, scene, response["timeline"])
     validate_move_animations(spec, scene, response.get("last_move_animations"))
     validate_scene_animations(spec, scene, response.get("animations", []))
     return response
+
+
+def validate_auto_advance(scene, auto):
+    """A timer may only ever tap a button the scene already offers as
+    presentation-only, so auto-play cannot reach a move, a form field or a
+    clock gate the player has not passed. The schema bounds the shape; this
+    checks the reference it cannot express. Timing caps belong to the host.
+    """
+    if auto is None:
+        return None
+    control = next((item for item in scene.get("controls", [])
+                    if item["id"] == auto["event_id"]), None)
+    if (control is None or control["kind"] != "button"
+            or control.get("local_only") is not True or control.get("disabled")
+            or "clock_deadline_ms" in control):
+        raise DeclarativeUIError(
+            "auto_advance must name an enabled local_only button of the scene")
+    return auto
 
 
 def validate_piece_composition(spec, scene):

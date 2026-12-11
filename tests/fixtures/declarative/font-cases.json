@@ -1,0 +1,64 @@
+[
+    {
+        "name": "absent keeps the default",
+        "valid": true
+    },
+    {
+        "font": {
+            "family": "rounded"
+        },
+        "name": "rounded",
+        "valid": true
+    },
+    {
+        "font": {
+            "family": "sans"
+        },
+        "name": "sans",
+        "valid": true
+    },
+    {
+        "font": {
+            "family": "serif"
+        },
+        "name": "serif is not an opt-in, it is the default",
+        "valid": false
+    },
+    {
+        "font": {
+            "family": "Comic Sans MS"
+        },
+        "name": "a real typeface name",
+        "valid": false
+    },
+    {
+        "font": {},
+        "name": "missing family",
+        "valid": false
+    },
+    {
+        "font": {
+            "family": "rounded",
+            "weight": 700
+        },
+        "name": "extra field",
+        "valid": false
+    },
+    {
+        "font": "rounded",
+        "name": "bare string",
+        "valid": false
+    },
+    {
+        "font": {
+            "family": 700
+        },
+        "name": "family is not a string",
+        "valid": false
+    },
+    {
+        "font": null,
+        "name": "null",
+        "valid": false
+    }
+]

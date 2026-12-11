@@ -347,6 +347,7 @@ The package has these top-level fields:
 | `format`, `version` | Exactly `"buildplay-ui"` and `1`. Reject unsupported versions rather than guessing. |
 | `viewport` | Positive logical `width` and `height`; renderers scale this coordinate system to available space. Optional boolean `camera_enabled` defaults to `true`. Set it to `false` to keep the fitted board fixed. Set `camera_controls` to `true` to show zoom and reset buttons for dense boards; it defaults to `false` and has no effect when the camera is disabled. |
 | `motion` | Optional bounded opponent movement/roll/announcement timing policy. |
+| `font` | Optional opt-in typeface for scene text: `{"family":"rounded"}` or `{"family":"sans"}`. Absent keeps the platform default. |
 | `boards` | One or more positioned surfaces: `grid`, `hex`, `graph`, `track`, `free` or `zone`. |
 | `piece_types` | Reusable shapes include `circle`, `rect`, `hex`, `image`, `text`, `group`, `card`, `card_pile`, `dice` and `counter`. Each type can set dimensions, colors and artwork. |
 | `assets` | Optional map of asset IDs to image descriptors. |
@@ -688,6 +689,35 @@ bearing off. `scene_transitions:true` also fades visible pieces entering,
 changing or leaving during inferred opponent moves; it is off by default.
 These options never change server move legality or randomness.
 
+### Scene typeface
+
+By default scene text uses the platform's default face, which on the web is
+usually a serif. A package may opt in to a host-owned family instead:
+
+```json
+"font": {"family": "rounded"}
+```
+
+`rounded` is a playful rounded face where the platform ships one — a rounded
+system stack on the web (`ui-rounded`, SF Pro Rounded, Quicksand, Nunito,
+Arial Rounded MT Bold and friends, ending in the system sans), Arial Rounded
+MT Bold on iOS, and the system sans on Android, which ships no rounded face.
+`sans` is the platform sans everywhere. The choice applies to everything the
+renderer draws for the game: scene labels (countdowns included), piece, card,
+dice, counter, board-cell, target and preview text, and the controls —
+buttons, choices and fields. Host chrome around the board keeps its own type,
+and text baked into your SVG assets is still yours.
+
+A game never names a real typeface, so nothing is downloaded or licensed and
+an unknown font can never reach a renderer; anything but `rounded` or `sans`
+is refused at submission. Opting in is per game and the default never moves,
+because existing geometry was estimated against a narrow default face:
+rounded faces run noticeably wider, so leave room, prefer centred text
+pieces for headlines, and check your longest names and captions in every
+locale before publishing. Weights stay as they were — piece text is drawn
+bold, labels regular — and on iOS the rounded face ships bold only, so labels
+there come out chunky too.
+
 Pieces and destinations can supply `aria_label` independently of their visible
 `text` or `label`. Use a descriptive localized name containing the owner and
 location where appropriate, such as “Alice’s counter at A1”, while keeping the
@@ -778,6 +808,73 @@ option's original string, number or Boolean type. Number controls emit
 numbers aligned to `min + n × step` (the base defaults to zero). Text controls emit up to 4,000 Unicode characters. Parse/validate those values in the
 reducer, and validate the final move again on the server. Text inputs send
 their value on change rather than on every keystroke.
+
+### Local-only controls and skippable auto-play
+
+A control may declare `"local_only": true`. It is presentation only, so the
+host keeps it usable whenever the scene is rendered and idle — off-turn,
+while spectating, in replay or a walkthrough, and after the game ends — and
+disables it only while motion plays, a submission is in flight, or the scene
+is stale. The host refuses the whole response if a local-only event returns
+`make_move`, on the player's own turn included, so such a control can never
+affect the match. Ordinary pieces, targets and controls keep the usual move
+gate exactly. Use local-only controls for anything a viewer should always be
+able to do: step through a round tally, flip a reference card, sort a hand.
+
+A response may also ask the host to tap one of those buttons after a delay,
+so a recap plays itself while staying skippable:
+
+```json
+{
+  "scene": {"controls": [
+    {"id": "back", "kind": "button", "label": "Back", "local_only": true, "disabled": true},
+    {"id": "next", "kind": "button", "label": "Next", "local_only": true},
+    {"id": "skip", "kind": "button", "label": "Skip", "local_only": true}]},
+  "local_state": {"step": 0},
+  "auto_advance": {"key": "recap:round-3:0", "delay_ms": 1400, "event_id": "next"}
+}
+```
+
+`event_id` must name an enabled local-only **button** of the returned scene
+(not a move button, a form field, a disabled control or a clock-gated one;
+a disabled Back beside it is fine), `delay_ms` is an integer from 300 to
+10,000, and `key` is a non-empty string of at most 128 characters naming this
+step. When the timer fires the host dispatches `{"type":"tap","id":event_id}`
+through the same local-only path as a finger, so **a timer can never move**:
+the response is refused if it carries `make_move`.
+
+The host, never the game, owns the clock:
+
+- One timer per renderer. The same key and event redelivered in the same
+  state keep the running timer; a different step replaces it; a response
+  without `auto_advance` cancels it. Motion the response itself started
+  delays the step until that motion ends, so a timeline and a recap compose.
+- Any player interaction — Skip, Back, another control, a board gesture —
+  cancels the pending step first. Skip and Back are ordinary local controls
+  and need no special case; return no `auto_advance` from a paused or
+  finished step and the recap stays where the player left it.
+- A genuine state change (a new revision, move count or status) kills the old
+  timer before the new scene is applied, so nothing fires into a stale board.
+  The newly rendered response is then considered fresh: if it declares
+  `auto_advance` again, even under the same key, it schedules again. A tally
+  a waiting viewer is watching therefore survives opponents moving on.
+- A sequence is capped at **64 advances and 90 seconds** of auto-play within
+  one state, motion included, keyed by the host's own state identity rather
+  than anything the game returns. Changing keys or buttons every step, or
+  alternating offers with empty responses, cannot reset it; only the server
+  really moving the match on, or the player interacting, starts a fresh
+  sequence. After a cap the timer simply stops and the manual controls stay.
+- Replay and walkthroughs step at the reader's pace: local-only controls
+  work if the scene declares them (suppress them if they would confuse a
+  review), but `auto_advance` never schedules there. Reduced motion likewise
+  drops the timer and keeps the controls. Backgrounding freezes the remaining
+  delay and resumes with the time the step had left, never in a burst.
+
+Design the recap so the manual path is complete on its own — every step
+reachable with Next, Back and Skip, the summary holding with no
+`auto_advance` — and auto-play is only the same path taken for the viewer.
+Keep a sequence comfortably inside the caps and pace it for reading, not for
+the 300 ms floor.
 
 `paths` draw polylines from their `points` array, with optional `color` and
 `width`. They can show routes, winning lines or laser rays. V1 has no freehand

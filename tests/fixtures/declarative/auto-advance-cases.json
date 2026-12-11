@@ -1,0 +1,1245 @@
+[
+  {
+    "name": "ordinary recap step",
+    "valid": true,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 900,
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "no offer at all",
+    "valid": true,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ]
+  },
+  {
+    "name": "shortest delay",
+    "valid": true,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 300,
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "longest delay",
+    "valid": true,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 10000,
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "delay below the floor",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 299,
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "delay above the ceiling",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 10001,
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "fractional delay",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 900.5,
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "string delay",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": "900",
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "empty key",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "",
+      "delay_ms": 900,
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "longest key",
+    "valid": true,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+      "delay_ms": 900,
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "key too long",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "kkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkkk",
+      "delay_ms": 900,
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "numeric key",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": 7,
+      "delay_ms": 900,
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "unknown event",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 900,
+      "event_id": "missing"
+    }
+  },
+  {
+    "name": "ordinary move button",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 900,
+      "event_id": "submit"
+    }
+  },
+  {
+    "name": "disabled local button",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 900,
+      "event_id": "off"
+    }
+  },
+  {
+    "name": "local number field",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 900,
+      "event_id": "amount"
+    }
+  },
+  {
+    "name": "clock-gated local button",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 900,
+      "event_id": "clock"
+    }
+  },
+  {
+    "name": "second local button",
+    "valid": true,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 900,
+      "event_id": "skip"
+    }
+  },
+  {
+    "name": "missing key",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "delay_ms": 900,
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "missing delay",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "missing event",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 900
+    }
+  },
+  {
+    "name": "extra field",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 900,
+      "event_id": "next",
+      "repeat": true
+    }
+  },
+  {
+    "name": "not an object",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ],
+    "auto_advance": "next"
+  },
+  {
+    "name": "local_only false is ordinary",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": false
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:1",
+      "delay_ms": 900,
+      "event_id": "next"
+    }
+  },
+  {
+    "name": "local_only must be boolean",
+    "valid": false,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": "yes"
+      }
+    ]
+  },
+  {
+    "name": "local controls without a timer",
+    "valid": true,
+    "controls": [
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      },
+      {
+        "id": "submit",
+        "kind": "button",
+        "label": "Submit"
+      },
+      {
+        "id": "off",
+        "kind": "button",
+        "label": "Off",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "amount",
+        "kind": "number",
+        "label": "Amount",
+        "local_only": true,
+        "min": 0,
+        "max": 9
+      },
+      {
+        "id": "clock",
+        "kind": "button",
+        "label": "Clock",
+        "local_only": true,
+        "clock_deadline_ms": 1893456000000
+      }
+    ]
+  },
+  {
+    "name": "disabled Back beside an enabled step, plain long key",
+    "valid": true,
+    "controls": [
+      {
+        "id": "back",
+        "kind": "button",
+        "label": "Back",
+        "local_only": true,
+        "disabled": true
+      },
+      {
+        "id": "next",
+        "kind": "button",
+        "label": "Next",
+        "local_only": true
+      },
+      {
+        "id": "skip",
+        "kind": "button",
+        "label": "Skip",
+        "local_only": true
+      }
+    ],
+    "auto_advance": {
+      "key": "recap:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa:12",
+      "delay_ms": 900,
+      "event_id": "next"
+    }
+  }
+]

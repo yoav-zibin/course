@@ -17,7 +17,7 @@ function pileLayers(count:number) {
   return Math.min(7,2+Math.floor(Math.log2(count/2)));
 }
 
-export function TabletopGraphic({piece,type,width:w,height:h,artwork}:{piece:Piece;type:PieceType;width:number;height:number;artwork?:React.ReactNode}) {
+export function TabletopGraphic({piece,type,width:w,height:h,artwork,fontFamily}:{piece:Piece;type:PieceType;width:number;height:number;artwork?:React.ReactNode;fontFamily?:string}) {
   const x=-w/2,y=-h/2,unit=Math.min(w,h),radius=unit*.1;
   if (piece.face!=='back' && type.shape==='dice') {
     const face=piece.die_value ?? Number(piece.text);
@@ -27,13 +27,13 @@ export function TabletopGraphic({piece,type,width:w,height:h,artwork}:{piece:Pie
       <Rect x={x+w*.065} y={y+h*.065} width={w*.87} height={h*.87} rx={unit*.14} fill="none" stroke="#ddd6c2"/>
       {artwork}
       {!custom && pips[face]?.map(([dx,dy],i)=><Circle key={i} cx={dx*w*.255} cy={dy*h*.255} r={unit*(face===1?.13:.077)} fill={type.text_color??(face===1?red:ink)}/>)}
-      {(custom || !pips[face]) && !!piece.text && <SvgText textAnchor="middle" alignmentBaseline="central" fontSize={type.font_size??unit*.4} fill={type.text_color??ink}>{playerText(piece.text)}</SvgText>}
+      {(custom || !pips[face]) && !!piece.text && <SvgText fontFamily={fontFamily} textAnchor="middle" alignmentBaseline="central" fontSize={type.font_size??unit*.4} fill={type.text_color??ink}>{playerText(piece.text)}</SvgText>}
     </G>;
   }
   if (piece.face!=='back' && type.shape==='counter') return <G>
     <Rect x={x} y={y} width={w} height={h} rx={unit*.28} fill={type.color??teal} stroke={type.border_color??gold} strokeWidth={unit*.045}/>
     {artwork}
-    <SvgText textAnchor="middle" alignmentBaseline="central" fontSize={type.font_size??unit*.52} fontWeight="700" fill={type.text_color??paper}>{playerText(piece.text??String(piece.count??0))}</SvgText>
+    <SvgText fontFamily={fontFamily} textAnchor="middle" alignmentBaseline="central" fontSize={type.font_size??unit*.52} fontWeight="700" fill={type.text_color??paper}>{playerText(piece.text??String(piece.count??0))}</SvgText>
   </G>;
   const pile=type.shape==='card_pile', count=pile?piece.count!:1;
   if (count===0) return <Rect x={x} y={y} width={w} height={h} rx={radius} fill="none" stroke="#81a79e" strokeWidth={unit*.027} strokeDasharray={`${unit*.08} ${unit*.05}`}/>;
@@ -51,13 +51,13 @@ export function TabletopGraphic({piece,type,width:w,height:h,artwork}:{piece:Pie
       <Rect x={x+fw*.10} y={y+fh*.09} width={fw*.80} height={fh*.82} rx={radius*.4} fill="none" stroke={gold} strokeWidth={unit*.014}/>
       <Polygon points={`${x+fw*.5},${y+fh*.23} ${x+fw*.79},${y+fh*.5} ${x+fw*.5},${y+fh*.77} ${x+fw*.21},${y+fh*.5}`} fill="none" stroke={gold} strokeWidth={unit*.032}/>
     </G> : back ? null : match ? <G fill={color}>
-      <SvgText x={x+fw*.08} y={y+fh*.22} fontWeight="700" fontSize={Math.min(fh*.23,fw*.31)}>{match[1]}</SvgText>
-      <SvgText x={x+fw*.5} y={y+fh*.53} textAnchor="middle" alignmentBaseline="central" fontSize={Math.min(fh*.46,fw*.7)}>{match[2]}</SvgText>
-      <SvgText x={x+fw*.92} y={y+fh*.90} textAnchor="end" fontWeight="700" fontSize={Math.min(fh*.20,fw*.27)}>{match[1]}</SvgText>
-    </G> : !!value && <SvgText textAnchor="middle" alignmentBaseline="central" fill={color} fontSize={type.font_size??Math.min(h*.36,w/(Math.max(1,value.length)*.6))} fontWeight="700">{playerText(value)}</SvgText>}
+      <SvgText fontFamily={fontFamily} x={x+fw*.08} y={y+fh*.22} fontWeight="700" fontSize={Math.min(fh*.23,fw*.31)}>{match[1]}</SvgText>
+      <SvgText fontFamily={fontFamily} x={x+fw*.5} y={y+fh*.53} textAnchor="middle" alignmentBaseline="central" fontSize={Math.min(fh*.46,fw*.7)}>{match[2]}</SvgText>
+      <SvgText fontFamily={fontFamily} x={x+fw*.92} y={y+fh*.90} textAnchor="end" fontWeight="700" fontSize={Math.min(fh*.20,fw*.27)}>{match[1]}</SvgText>
+    </G> : !!value && <SvgText fontFamily={fontFamily} textAnchor="middle" alignmentBaseline="central" fill={color} fontSize={type.font_size??Math.min(h*.36,w/(Math.max(1,value.length)*.6))} fontWeight="700">{playerText(value)}</SvgText>}
     {pile && <G>
       <Rect x={w*.04} y={h*.22} width={w*.42} height={h*.24} rx={unit*.05} fill={ink}/>
-      <SvgText x={w*.25} y={h*.34} textAnchor="middle" alignmentBaseline="central" fontSize={Math.min(h*.17,w*.57/String(count).length)} fill={paper} fontWeight="700">{String(count)}</SvgText>
+      <SvgText fontFamily={fontFamily} x={w*.25} y={h*.34} textAnchor="middle" alignmentBaseline="central" fontSize={Math.min(h*.17,w*.57/String(count).length)} fill={paper} fontWeight="700">{String(count)}</SvgText>
     </G>}
   </G>;
 }

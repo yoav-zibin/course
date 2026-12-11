@@ -3,12 +3,14 @@ import {recordDiagnosticLog,recordDiagnosticEvent} from '../core/diagnostics';
 import {createDragFrames} from '../core/dragFrames';
 import {copyText,playerText} from '../platform/i18n';
 import React, { memo, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { AccessibilityInfo, ActivityIndicator, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
+import { AccessibilityInfo, ActivityIndicator, AppState, PanResponder, Platform, Pressable, ScrollView, StyleSheet, Text, TextInput, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
 import Svg, { Circle, Defs, Ellipse, Image as SvgImage, Line, Polygon, Polyline, Rect, SvgAst, parse, Text as SvgText, Use } from 'react-native-svg';
 import G from './SceneGroup';
 import type { Board, Control, GameSpec, Json, Motion, Piece, PieceType, Point, PresentationResult, Scene, StateMessage, Target, UIEvent } from './types';
 import { assetURI, boardCell, cameraLimits, contentBounds, pieceActions, position, validateSpec } from './validation';
-import { animateUpdate, canMove, historyChanges, hitPiece, hitTarget, pieceName, pieceSize, presentationSteps, targetBox, targetShape, targetThickness, validNumber, validEvent } from './interactions';
+import { animateUpdate, canMove, historyChanges, hitPiece, hitTarget, pieceName, pieceSize, presentationSteps, targetBox, targetShape, targetThickness, validNumber, controlEnabled, eventAllowed, localOnlyControl, maySubmitMove } from './interactions';
+import { AutoAdvanceController } from './autoAdvance';
+import { sceneFontFamily } from './fonts';
 import { runPreparedPresentation } from './runtime';
 import { animateLastMove, moveTracks, trackPosition, type MoveTrack } from './moveAnimations';
 import { animateSceneUpdate, sceneTracks, sceneTransform, type SceneTrack } from './sceneAnimations';
@@ -47,10 +49,15 @@ export type GameRendererProps = {
   frameHeight?: number;
   fillFrame?: boolean;
   soundEnabled?: boolean;
+  /** A guided surface (a walkthrough) steps at the reader's pace:
+   * local-only controls still work, but `auto_advance` never schedules. */
+  suppressAutoAdvance?: boolean;
 };
 
 const copy = <T,>(value: T): T => JSON.parse(JSON.stringify(value));
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+/** The game's opt-in scene typeface, or undefined for the default. */
+const fontOf = (spec: GameSpec) => sceneFontFamily(spec.font, Platform.OS);
 const labels: Record<string, string> = {tap: 'Select', move: 'Move', rotate: 'Rotate', flip: 'Flip', scale: 'Resize'};
 
 function errorOf(value: unknown) { return value instanceof Error ? value : new Error(String(value)); }
@@ -83,7 +90,7 @@ type Gesture = {
 };
 type Display = {scene: Scene; previous: Scene; animate: boolean; feedback?:boolean; serial: number; replay:boolean;ghosts:Piece[];inferGroups?:boolean;moves?:Map<string,MoveTrack>;tracks?:Map<string,SceneTrack>;started?:number};
 
-function Renderer({spec, message, presentationHistory, onMove, onError, deliveryKey,onAnimationStateChange,onScene,showToolbar=true,showDestinationsAfterSelection=false,publicView=false,omitPieceId,boardPresentation,frameHeight,fillFrame=false,soundEnabled=false}: GameRendererProps & {spec: GameSpec}) {
+function Renderer({spec, message, presentationHistory, onMove, onError, deliveryKey,onAnimationStateChange,onScene,showToolbar=true,showDestinationsAfterSelection=false,publicView=false,omitPieceId,boardPresentation,frameHeight,fillFrame=false,soundEnabled=false,suppressAutoAdvance=false}: GameRendererProps & {spec: GameSpec}) {
   const [display, setDisplay] = useState<Display>({scene: {}, previous: {}, animate: false, serial: 0,replay:false,ghosts:[]});
   const [error, setError] = useState('');
   const [ready, setReady] = useState(false);
@@ -134,6 +141,25 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
   const current = useRef({camera,view,width,height,bounds,display,selected,preview,reducedMotion,framed,frameHeight,fill,windowHeight:dimensions.height});
   current.current={camera,view,width,height,bounds,display,selected,preview,reducedMotion,framed,frameHeight,fill,windowHeight:dimensions.height};
   const active = canMove(latest.current,sent.current) && renderedRevision.current === revision.current && !busy && !motionBusy;
+  // Presentation-only controls need a rendered, current, idle scene and
+  // nothing else: turn, status, spectating and replay do not gate them.
+  const localActive = ready && renderedRevision.current === revision.current && !busy && !motionBusy;
+  const autoFire = useRef<(eventId: string, context: string) => void>(() => {});
+  const autoAdvance = useMemo(() => new AutoAdvanceController({
+    now: () => Date.now(),
+    schedule: (run, delayMs) => setTimeout(run, delayMs),
+    cancel: timer => clearTimeout(timer as ReturnType<typeof setTimeout>),
+    fire: (eventId, context) => autoFire.current(eventId, context),
+  }), []);
+  // The host's own state identity, never anything the game returned: a
+  // sequence's caps and a timer's right to fire are both keyed by it. An
+  // identical redelivery keeps it; a move, a replay step or a new revision
+  // changes it.
+  const stateContext = useCallback(() => {
+    const message = latest.current;
+    return [revision.current, message?.move_count ?? '', message?.status ?? '',
+      message?.replay ? 'replay' : '', message?.acting_for_player_index ?? ''].join('|');
+  }, []);
   const select = (id: string | null) => {selectedRef.current=id;setSelected(id);};
   const showPreview = (id: string | null) => {previewRef.current=id;setPreview(id);};
 
@@ -148,16 +174,32 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     alive.current=true;
     AccessibilityInfo.isReduceMotionEnabled().then(value=>{if(alive.current)setReducedMotion(value);}).catch(()=>{});
     const subscription=AccessibilityInfo.addEventListener('reduceMotionChanged',setReducedMotion);
-    return ()=>{alive.current=false;revision.current++;dragFrames.finish('cancelled');subscription.remove();if(motionTimer.current)clearTimeout(motionTimer.current);callbacks.current.onAnimationStateChange?.(false);};
-  },[dragFrames]);
+    return ()=>{alive.current=false;revision.current++;dragFrames.finish('cancelled');autoAdvance.dispose();subscription.remove();if(motionTimer.current)clearTimeout(motionTimer.current);callbacks.current.onAnimationStateChange?.(false);};
+  },[dragFrames,autoAdvance]);
 
   useEffect(()=>{
     if(!reducedMotion)return;
+    // Manual local controls remain; only the timer goes.
+    autoAdvance.interrupt();
     motionUntil.current=0;
     if(motionTimer.current)clearTimeout(motionTimer.current);
     setMotionBusy(false);setDisplay(old=>({...old,animate:false,ghosts:[]}));
     callbacks.current.onAnimationStateChange?.(false);
-  },[reducedMotion]);
+  },[reducedMotion,autoAdvance]);
+
+  useEffect(()=>{
+    // Freeze auto-play while nobody is watching and resume with the time the
+    // step had left, rather than firing late or in a burst on return.
+    const update=()=>{
+      const away=AppState.currentState==='background'||AppState.currentState==='inactive'
+        ||(Platform.OS==='web'&&document.hidden);
+      if(away)autoAdvance.pause();else autoAdvance.resume();
+    };
+    const subscription=AppState.addEventListener('change',update);
+    if(Platform.OS==='web')document.addEventListener('visibilitychange',update);
+    update();
+    return ()=>{subscription.remove();if(Platform.OS==='web')document.removeEventListener('visibilitychange',update);};
+  },[autoAdvance]);
 
   const replaying=Boolean(message.replay);
   useEffect(()=>{
@@ -189,7 +231,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     return()=>window.removeEventListener('keydown',cancel,true);
   },[]);
 
-  const apply = useCallback(async (input: StateMessage | {type:'ui_event';event:UIEvent;state_changed:StateMessage|null}, atRevision: number, stateChange: boolean, queuedAt?:number) => {
+  const apply = useCallback(async (input: StateMessage | {type:'ui_event';event:UIEvent;state_changed:StateMessage|null}, atRevision: number, stateChange: boolean, queuedAt?:number, localOnly = false) => {
     const started=performance.now();
     const prepared = await runPreparedPresentation(spec,input,local.current,()=>
       alive.current && atRevision === revision.current);
@@ -238,7 +280,10 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     if (omitPieceId && next.pieces) next.pieces = next.pieces.filter(piece => piece.id !== omitPieceId);
     const incomingMoves = result.last_move_animations ?? null;
     const requested = result.animations ?? [];
-    if (result.make_move !== undefined && (stateChange || !canMove(latest.current,sent.current))) throw new Error(copyText("Only a current player interaction may submit a move"));
+    // A local-only control, tapped by the player or by the auto-advance
+    // timer, can never submit a move or cause any other server effect: the
+    // whole response is refused before the scene or local state changes.
+    if (result.make_move !== undefined && !maySubmitMove(stateChange, localOnly, latest.current, sent.current)) throw new Error(copyText("Only a current player interaction may submit a move"));
     const previous=lastResponse.current;
     const historyStep=stateChange && !!message.replay && !!lastPaint.current?.replay &&
       Math.abs((message.move_count??NaN)-(lastPaint.current.move_count??NaN))===1;
@@ -323,6 +368,18 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     if(stateChange)lastPaint.current=latest.current!;
     setReady(true);setBusy(false);setError('');
     callbacks.current.onScene?.(raw,latest.current!);
+    // Offer the timer exactly what this response declared. Validation has
+    // already proved the button is an enabled local-only control of the raw
+    // scene; a board presentation may still have dropped it, replay and a
+    // walkthrough step at the reader's pace, reduced motion keeps the manual
+    // controls only, and a submission in flight is busy. Motion this
+    // response started delays the step until it ends.
+    const offered=result.auto_advance;
+    autoAdvance.offer(offered,{context:stateContext(),motionMs:Math.max(0,motionUntil.current-Date.now()),
+      eligible:!suppressAutoAdvance&&!message.replay&&!current.current.reducedMotion&&!sent.current
+        &&result.make_move===undefined&&renderedRevision.current===revision.current
+        &&!!offered&&!!sceneRef.current.controls?.some(control=>control.id===offered.event_id
+          &&control.kind==='button'&&control.local_only===true&&!control.disabled)});
     if (result.make_move !== undefined) {
       sent.current=true;setBusy(true);
       try {
@@ -336,7 +393,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       }
       catch (reason) { if(atRevision===revision.current){sent.current=false;setBusy(false);} report(reason); }
     }
-  },[spec,report,omitPieceId,boardPresentation,publicView]);
+  },[spec,report,omitPieceId,boardPresentation,publicView,autoAdvance,stateContext,suppressAutoAdvance]);
 
   const messageJSON = useMemo(()=>JSON.stringify(message),[message]);
   const historyJSON = useMemo(()=>JSON.stringify(presentationHistory??null),[presentationHistory]);
@@ -370,6 +427,9 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       return;
     }
     latest.current=incoming;
+    // A genuine state change kills the old state's timer at once, before any
+    // motion wait gives it a chance to fire into the new scene.
+    autoAdvance.interrupt();
     revision.current++;const atRevision=revision.current;
     sent.current=false;select(null);showPreview(null);dragFrames.finish('cancelled');gesture.current=null;setDrag(null);
     queue.current=queue.current.catch(()=>{}).then(async()=>{
@@ -385,20 +445,35 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       if(!alive.current||atRevision!==revision.current)return;
       latest.current=incoming;await apply(incoming,atRevision,true);
     }).catch(report);
-  },[messageJSON,historyJSON,deliveryKey,apply,report]);
+  },[messageJSON,historyJSON,deliveryKey,apply,report,autoAdvance]);
 
-  const dispatch = useCallback((event: UIEvent) => {
-    if(!alive.current || Date.now()<motionUntil.current || !canMove(latest.current,sent.current) || renderedRevision.current!==revision.current || !validEvent(sceneRef.current,event))return;
-    if(soundEnabledRef.current)unlockGameSounds();
+  // One path for the player and the timer. `autoContext` is set only for an
+  // auto-advance step: it must still name the current state, both now and
+  // when the queued work runs, and the event must still be a local-only
+  // control of the rendered scene, so a timer that outlived its scene,
+  // motion or state is inert. A player's own event cancels the pending step
+  // first, which is what makes Skip and Back free.
+  const dispatch = useCallback((event: UIEvent, autoContext?: string) => {
+    if(autoContext===undefined)autoAdvance.userInteraction();
+    else if(autoContext!==stateContext())return;
+    if(!alive.current || Date.now()<motionUntil.current || renderedRevision.current!==revision.current
+      || !eventAllowed(sceneRef.current,event,latest.current,sent.current))return;
+    if(autoContext!==undefined&&!localOnlyControl(sceneRef.current,event))return;
+    if(autoContext===undefined&&soundEnabledRef.current)unlockGameSounds();
     const atRevision=revision.current,queuedAt=performance.now();
     const input={type:'ui_event' as const,event:copy(event),state_changed:latest.current};
     const submitted=queue.current.catch(()=>{}).then(async()=>{
-      if(atRevision!==revision.current||Date.now()<motionUntil.current||!canMove(latest.current,sent.current)||!validEvent(sceneRef.current,event))return;
-      return apply(input,atRevision,false,queuedAt);
+      if(atRevision!==revision.current||Date.now()<motionUntil.current
+        ||(autoContext!==undefined&&autoContext!==stateContext())
+        ||!eventAllowed(sceneRef.current,event,latest.current,sent.current))return;
+      const local=!!localOnlyControl(sceneRef.current,event);
+      if(autoContext!==undefined&&!local)return;
+      return apply(input,atRevision,false,queuedAt,local);
     }).catch(report);
     queue.current=submitted.then(()=>{});
     return submitted;
-  },[apply,report]);
+  },[apply,report,autoAdvance,stateContext]);
+  autoFire.current=(eventId,context)=>{dispatch({type:'tap',id:eventId},context);};
 
   function fitGeometry() {
     const c=current.current;
@@ -498,6 +573,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     onMoveShouldSetPanResponder:event=>(event.nativeEvent.touches?.length||0)>1||current.current.camera.zoom>1,
     onPanResponderTerminationRequest:()=>false,
     onPanResponderGrant:event=>{
+      autoAdvance.userInteraction();
       measureOrigin();
       const e=event.nativeEvent, at={x:e.pageX-origin.current.x,y:e.pageY-origin.current.y};
       const point=actions.current.boardPoint(at), scene=sceneRef.current;
@@ -598,7 +674,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       else if(target&&target.id===g.target)actions.current.activateTarget(target,g.touch);
     },
     onPanResponderTerminate:()=>{endGesture();setDrag(null);actions.current.select(null);actions.current.showPreview(null);},
-  }),[spec,showDestinationsAfterSelection,dragFrames]);
+  }),[spec,showDestinationsAfterSelection,dragFrames,autoAdvance]);
 
   const selectedPiece=display.scene.pieces?.find(piece=>piece.id===selected);
   const selectedActions=selectedPiece?pieceActions(selectedPiece):[];
@@ -633,6 +709,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
   },[paintEnd]);
   function finishBoardInput(result:BoardInputResult) {
     if(!alive.current||renderedRevision.current!==revision.current)return;
+    autoAdvance.userInteraction();
     if(result.kind==='clear'){
       select(null);showPreview(null);return;
     }
@@ -660,7 +737,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     return <G key={`preview-${index}`} transform={`translate(${point.x} ${point.y}) rotate(${cell.rotation||0})`} opacity={.7} pointerEvents="none">
       <Rect x={-size.width/2+1} y={-size.height/2+1} width={size.width-2} height={size.height-2} fill={cell.color||target.color||'#b8ef5b'} rx={4}/>
       <Asset spec={spec} id={cell.asset} x={-size.width/2} y={-size.height/2} width={size.width} height={size.height}/>
-      {!!cell.text&&<SvgText textAnchor="middle" alignmentBaseline="central" fontSize={Math.min(size.width,size.height)*.42} fill="#102330">{playerText(cell.text)}</SvgText>}
+      {!!cell.text&&<SvgText fontFamily={fontOf(spec)} textAnchor="middle" alignmentBaseline="central" fontSize={Math.min(size.width,size.height)*.42} fill="#102330">{playerText(cell.text)}</SvgText>}
     </G>;
   });
   const renderHeld=(id:string)=>painting.paint.filter(item=>!item.ghost&&(item.piece.parent??item.piece.id)===id)
@@ -767,8 +844,8 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       enabled={active&&(!targetSource?.move_targets?.length||targetSource.move_targets.includes(target.id))}
       selected={preview===target.id||drag?.target===target.id} onPress={pressTarget}/>),
     ...(display.scene.labels||[]).map(label=>!display.replay&&label.clock_deadline_ms!=null
-      ? <CountdownLabel key={`label:${label.id}`} label={label} deadline={label.clock_deadline_ms}/>
-      : sceneLabel(label,playerText(label.text))),
+      ? <CountdownLabel key={`label:${label.id}`} label={label} deadline={label.clock_deadline_ms} fontFamily={fontOf(spec)}/>
+      : sceneLabel(label,playerText(label.text),fontOf(spec))),
     ...pieceLayers.upper,
     ...(drag?display.scene.pieces?.filter(piece=>!piece.hidden && (piece.parent??piece.id)===drag.id)||[]:[]).map(piece=><PieceGraphic key={`drag:${piece.id}`} piece={{...piece,hand:undefined,position:draggedPosition(piece)}} spec={spec} animate={false} serial={display.serial} enabled={false} selected={true} dragged/>),
   ];
@@ -785,7 +862,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
       {boardInput.feedback}
     </View>;
   const controls=display.scene.controls?.length ? <View style={styles.controls}>
-    {display.scene.controls.map(control=><SceneControl key={control.id} control={control} enabled={active&&!control.disabled} dispatch={dispatch}/>)}
+    {display.scene.controls.map(control=><SceneControl key={control.id} control={control} enabled={controlEnabled(control,active,localActive)} dispatch={dispatch} fontFamily={fontOf(spec)}/>)}
   </View> : null;
   const cameraControlsEnabled=spec.viewport.camera_controls===true&&spec.viewport.camera_enabled!==false;
   const fittedBoardWidth=Math.min(width,height*bounds.width/bounds.height);
@@ -810,8 +887,8 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
   </View>;
 }
 
-function Tool({label,text,onPress,disabled=false}:{label:string;text:string;onPress:()=>void;disabled?:boolean}) {
-  return <Pressable accessibilityRole="button" accessibilityLabel={playerText(label)} accessibilityState={{disabled}} disabled={disabled} onPress={onPress} style={({pressed})=>[styles.tool,disabled&&styles.disabled,pressed&&styles.pressed]}><Text style={styles.toolText}>{playerText(text)}</Text></Pressable>;
+function Tool({label,text,onPress,disabled=false,fontFamily}:{label:string;text:string;onPress:()=>void;disabled?:boolean;fontFamily?:string}) {
+  return <Pressable accessibilityRole="button" accessibilityLabel={playerText(label)} accessibilityState={{disabled}} disabled={disabled} onPress={onPress} style={({pressed})=>[styles.tool,disabled&&styles.disabled,pressed&&styles.pressed]}><Text style={[styles.toolText,fontFamily?{fontFamily}:null]}>{playerText(text)}</Text></Pressable>;
 }
 
 // Artwork is immutable within a validated game spec. A stack of identical
@@ -854,7 +931,7 @@ const BoardGraphic=memo(function BoardGraphic({board,spec}:{board:Board;spec:Gam
       const radius=Math.min(board.width/Math.max(2,board.columns||7),board.height/Math.max(2,board.rows||7))*.48;
       return <G key={cell.id}>
         {board.kind==='hex'?<Polygon points={Array.from({length:6},(_,i)=>`${cell.x+Math.cos((i*60+30)*Math.PI/180)*radius},${cell.y+Math.sin((i*60+30)*Math.PI/180)*radius}`).join(' ')} fill={cell.color||board.color||'#264d53'} stroke={board.line_color||'#829e9c'}/>:<Circle cx={cell.x} cy={cell.y} r={12} fill={cell.color||'#476474'} stroke={board.line_color||'#91a7b7'}/>}
-        {!!cell.label&&<SvgText x={cell.x} y={cell.y} textAnchor="middle" alignmentBaseline="central" fill="#ffffff" stroke="#102330" strokeWidth={.3} fontSize={12}>{playerText(cell.label)}</SvgText>}
+        {!!cell.label&&<SvgText fontFamily={fontOf(spec)} x={cell.x} y={cell.y} textAnchor="middle" alignmentBaseline="central" fill="#ffffff" stroke="#102330" strokeWidth={.3} fontSize={12}>{playerText(cell.label)}</SvgText>}
       </G>;
     })}
   </G>;
@@ -911,11 +988,11 @@ const PieceGraphic=memo(function PieceGraphic({piece,previous,spec,animate,feedb
   const customFace = visualPiece.face==='back' ? visualType.back_asset : visualPiece.asset??visualType.asset;
   const scaleX=scale*visualScale*flipScaleX*(piece.mirror_x?-1:1),scaleY=scale*visualScale*(piece.mirror_y?-1:1);
   return <G transform={`translate(${x} ${y}) rotate(${rotation+roll}) scale(${scaleX} ${scaleY})`} opacity={concealed?0:(authored?.opacity??piece.opacity??1)*notice*fade*eventOpacity} {...accessibility} {...touchStyle}>
-    {shared ? <TabletopGraphic piece={visualPiece} type={visualType} width={size.width} height={size.height}
+    {shared ? <TabletopGraphic piece={visualPiece} type={visualType} width={size.width} height={size.height} fontFamily={fontOf(spec)}
       artwork={customFace && <Asset spec={spec} id={customFace} x={-size.width/2} y={-size.height/2} width={size.width} height={size.height}/>}/> :
      visualType.shape==='group' ? null : visualType.shape==='circle'?<Ellipse rx={size.width/2} ry={size.height/2} fill={visualType.color||'#d2ff5a'} stroke={visualType.border_color||'#0d202c'} strokeWidth={2}/>:visualType.shape==='hex'?<Polygon points={Array.from({length:6},(_,i)=>`${Math.cos((i*60+30)*Math.PI/180)*size.width/2},${Math.sin((i*60+30)*Math.PI/180)*size.height/2}`).join(' ')} fill={visualType.color||'#d2ff5a'} stroke={visualType.border_color||'#0d202c'} strokeWidth={2}/>:visualType.shape==='rect'?<Rect x={-size.width/2} y={-size.height/2} width={size.width} height={size.height} rx={4} fill={visualType.color||'#e4eced'} stroke={visualType.border_color||'#1d3544'} strokeWidth={2}/>:null}
     {!shared && (artworkRef?<Use href={`#${artworkRef}`}/>:<Asset spec={spec} id={visualPiece.asset??visualType.asset} x={-size.width/2} y={-size.height/2} width={size.width} height={size.height}/>)}
-    {!shared&&visualPiece.text!==undefined&&<SvgText textAnchor="middle" alignmentBaseline="central" fill={visualType.text_color||(visualType.shape==='text'?'#ecf4fa':'#122735')} fontSize={visualType.font_size??Math.min(size.width*.5,size.height*.6,40)} fontWeight="700">{playerText(visualPiece.text||'')}</SvgText>}
+    {!shared&&visualPiece.text!==undefined&&<SvgText fontFamily={fontOf(spec)} textAnchor="middle" alignmentBaseline="central" fill={visualType.text_color||(visualType.shape==='text'?'#ecf4fa':'#122735')} fontSize={visualType.font_size??Math.min(size.width*.5,size.height*.6,40)} fontWeight="700">{playerText(visualPiece.text||'')}</SvgText>}
     {type.action_outline!=='none'&&(type.action_outline==='ellipse'?<Ellipse rx={size.width/2+4} ry={size.height/2+4} fill="none" stroke={outline} strokeWidth={selected?4:outlineWidth}/>:<Rect x={-size.width/2-4} y={-size.height/2-4} width={size.width+8} height={size.height+8} rx={8} fill="none" stroke={outline} strokeWidth={selected?4:outlineWidth}/>)}
   </G>;
 });
@@ -935,22 +1012,22 @@ const TargetGraphic=memo(function TargetGraphic({target,spec,enabled,selected,on
         :<Polygon points={shape.points.map(p=>`${p.x},${p.y}`).join(' ')} strokeLinejoin="round" fill={art?'transparent':target.color||'#b8ef5b'} stroke={selected?'#ffffff':'#c9ff63'} strokeWidth={selected?4:2}/>}
       {selected&&shape.kind==='line'&&<Line x1={shape.from.x} y1={shape.from.y} x2={shape.to.x} y2={shape.to.y} strokeLinecap="round" strokeWidth={shape.width+8} stroke="#ffffff" opacity={.5}/>}
       <Asset spec={spec} id={target.asset} x={box.x} y={box.y} width={box.width} height={box.height}/>
-      {!!target.label&&!art&&<SvgText x={point.x} y={point.y} textAnchor="middle" alignmentBaseline="central" fill="#102330" fontSize={14}>{playerText(target.label)}</SvgText>}
+      {!!target.label&&!art&&<SvgText fontFamily={fontOf(spec)} x={point.x} y={point.y} textAnchor="middle" alignmentBaseline="central" fill="#102330" fontSize={14}>{playerText(target.label)}</SvgText>}
     </>:board.kind==='graph'?<>
       <Rect x={box.x} y={box.y} width={box.width} height={box.height} fill="transparent" stroke="none"/>
       <Circle cx={point.x} cy={point.y} r={14} fill={art?'transparent':target.color||'#b8ef5b'} fillOpacity={art?1:.32} stroke={selected?'#ffffff':'#c9ff63'} strokeWidth={selected?3:2}/>
       {!art&&<Circle cx={point.x} cy={point.y} r={5} fill="#f4ffe4"/>}
       <Asset spec={spec} id={target.asset} x={box.x} y={box.y} width={box.width} height={box.height}/>
-      {!!target.label&&!art&&<SvgText x={point.x} y={point.y} textAnchor="middle" alignmentBaseline="central" fill="#102330" fontSize={14}>{playerText(target.label)}</SvgText>}
+      {!!target.label&&!art&&<SvgText fontFamily={fontOf(spec)} x={point.x} y={point.y} textAnchor="middle" alignmentBaseline="central" fill="#102330" fontSize={14}>{playerText(target.label)}</SvgText>}
     </>:<>
       <Rect x={box.x} y={box.y} width={box.width} height={box.height} rx={5} fill={art?'transparent':target.color||'#b8ef5b'} stroke={selected?'#ffffff':'#c9ff63'} strokeWidth={selected?4:2}/>
       <Asset spec={spec} id={target.asset} x={box.x} y={box.y} width={box.width} height={box.height}/>
-      {!!target.label&&!art&&<SvgText x={point.x} y={point.y} textAnchor="middle" alignmentBaseline="central" fill="#102330" fontSize={14}>{playerText(target.label)}</SvgText>}
+      {!!target.label&&!art&&<SvgText fontFamily={fontOf(spec)} x={point.x} y={point.y} textAnchor="middle" alignmentBaseline="central" fill="#102330" fontSize={14}>{playerText(target.label)}</SvgText>}
     </>}
   </G>;
 });
 
-function SceneControl({control,enabled,dispatch}:{control:Control;enabled:boolean;dispatch:(event:UIEvent)=>void}) {
+function SceneControl({control,enabled,dispatch,fontFamily}:{control:Control;enabled:boolean;dispatch:(event:UIEvent)=>void;fontFamily?:string}) {
   const [draft,setDraft]=useState(String(control.value??'')),last=useRef<unknown>(control.value);
   const [invalid,setInvalid]=useState(false);
   const invalidLabel=control.min!==undefined&&control.max!==undefined
@@ -968,20 +1045,20 @@ function SceneControl({control,enabled,dispatch}:{control:Control;enabled:boolea
   if(control.kind==='button'){
     const press=()=>dispatch({type:'tap',id:control.id});
     return control.clock_deadline_ms===undefined
-      ? <Tool label={control.label} text={control.label} disabled={!enabled} onPress={press}/>
-      : <DeadlineButton label={control.label} deadline={control.clock_deadline_ms} enabled={enabled} onPress={press}/>;
+      ? <Tool label={control.label} text={control.label} disabled={!enabled} onPress={press} fontFamily={fontFamily}/>
+      : <DeadlineButton label={control.label} deadline={control.clock_deadline_ms} enabled={enabled} onPress={press} fontFamily={fontFamily}/>;
   }
   return <View style={styles.field}>
-    <Text style={styles.fieldLabel}>{playerText(control.label)}</Text>
+    <Text style={[styles.fieldLabel,fontFamily?{fontFamily}:null]}>{playerText(control.label)}</Text>
     {control.kind==='choice'?<ScrollView horizontal contentContainerStyle={styles.row}>{control.options?.map((option,index)=><Pressable key={index} accessibilityRole="radio" accessibilityState={{checked:Object.is(option.value,control.value),disabled:!enabled}} disabled={!enabled}
-      onPress={()=>dispatch({type:'change',id:control.id,value:option.value})} style={[styles.tool,Object.is(option.value,control.value)&&styles.chosen,!enabled&&styles.disabled]}><Text style={styles.toolText}>{Object.is(option.value,control.value)?'✓ ':''}{playerText(option.label)}</Text></Pressable>)}</ScrollView>:
+      onPress={()=>dispatch({type:'change',id:control.id,value:option.value})} style={[styles.tool,Object.is(option.value,control.value)&&styles.chosen,!enabled&&styles.disabled]}><Text style={[styles.toolText,fontFamily?{fontFamily}:null]}>{Object.is(option.value,control.value)?'✓ ':''}{playerText(option.label)}</Text></Pressable>)}</ScrollView>:
       <TextInput accessibilityLabel={playerText(control.label)} editable={enabled} value={draft} maxLength={control.kind==='number'?undefined:8000} keyboardType={control.kind==='number'?'numeric':'default'} onChangeText={value=>{setInvalid(false);setDraft(control.kind==='text'?Array.from(value).slice(0,4000).join(''):value);}} onBlur={Platform.OS==='web'?submit:undefined}
-        onEndEditing={Platform.OS==='web'?undefined:submit} onSubmitEditing={submit} style={[styles.input,!enabled&&styles.disabled]}/>}
+        onEndEditing={Platform.OS==='web'?undefined:submit} onSubmitEditing={submit} style={[styles.input,fontFamily?{fontFamily}:null,!enabled&&styles.disabled]}/>}
     {invalid&&enabled&&<Text accessibilityRole="alert" style={styles.inputError}>{invalidLabel}</Text>}
   </View>;
 }
 
-function DeadlineButton({label,deadline,enabled,onPress}: {label:string;deadline:number;enabled:boolean;onPress:()=>void}) {
+function DeadlineButton({label,deadline,enabled,onPress,fontFamily}: {label:string;deadline:number;enabled:boolean;onPress:()=>void;fontFamily?:string}) {
   const [now,setNow]=useState(Date.now);
   useEffect(()=>{
     let timer:ReturnType<typeof setTimeout>|undefined;
@@ -993,18 +1070,18 @@ function DeadlineButton({label,deadline,enabled,onPress}: {label:string;deadline
     check();
     return ()=>clearTimeout(timer);
   },[deadline]);
-  return <Tool label={label} text={label} disabled={!enabled||now<deadline}
+  return <Tool label={label} text={label} disabled={!enabled||now<deadline} fontFamily={fontFamily}
     onPress={()=>{if(Date.now()>=deadline)onPress();}}/>;
 }
 
 type SceneLabel = NonNullable<Scene['labels']>[number];
 
-function sceneLabel(label: SceneLabel, value: string) {
-  return <SvgText key={`label:${label.id}`} x={label.x} y={label.y} textAnchor="start" fill={label.color||'#e4edf4'}
+function sceneLabel(label: SceneLabel, value: string, fontFamily?: string) {
+  return <SvgText key={`label:${label.id}`} fontFamily={fontFamily} x={label.x} y={label.y} textAnchor="start" fill={label.color||'#e4edf4'}
     fontSize={label.font_size||18} alignmentBaseline="hanging">{value}</SvgText>;
 }
 
-function CountdownLabel({label,deadline}: {label:SceneLabel;deadline:number}) {
+function CountdownLabel({label,deadline,fontFamily}: {label:SceneLabel;deadline:number;fontFamily?:string}) {
   const [now,setNow] = useState(Date.now);
   useEffect(() => {
     setNow(Date.now());
@@ -1017,7 +1094,7 @@ function CountdownLabel({label,deadline}: {label:SceneLabel;deadline:number}) {
     return () => clearInterval(timer);
   }, [deadline]);
   const seconds = Math.max(0,Math.ceil((deadline-now)/1000));
-  return sceneLabel(label,`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`);
+  return sceneLabel(label,`${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`,fontFamily);
 }
 
 const styles=StyleSheet.create({
