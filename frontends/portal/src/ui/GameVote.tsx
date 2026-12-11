@@ -59,7 +59,13 @@ function Thumb({value, selected, disabled, onPress, testID}: {value: GameVoteVal
 }
 
 /** The optional "What could be better?" box after a 👎. */
-function CommentBox({initial, onSend, onSkip, busy}: {initial?: string; onSend: (text: string) => void; onSkip: () => void; busy: boolean}) {
+function CommentBox({initial, onSend, onSkip, onRemove, busy}: {
+  initial?: string;
+  onSend: (text: string) => void;
+  onSkip: () => void;
+  onRemove?: () => void;
+  busy: boolean;
+}) {
   const [text, setText] = useState(initial || '');
   return <View style={{gap: 8}}>
     <Field testID="game-vote-comment" label={copyText('What could be better?')} multiline maxLength={GAME_VOTE_COMMENT_MAX}
@@ -67,6 +73,7 @@ function CommentBox({initial, onSend, onSkip, busy}: {initial?: string; onSend: 
     <Row>
       <Button compact disabled={busy || !voteComment(text)} onPress={() => onSend(voteComment(text))}>{copyText('Send')}</Button>
       <Button compact secondary disabled={busy} onPress={onSkip}>{copyText('Skip')}</Button>
+      {initial && onRemove && <Button compact secondary disabled={busy} onPress={onRemove}>{copyText('Remove comment')}</Button>}
     </Row>
   </View>;
 }
@@ -137,7 +144,8 @@ export function GameRating({gameId}: {gameId: string}) {
       <Button compact secondary disabled={busy} onPress={() => setChanging(false)}>{copyText('Cancel')}</Button>
     </Row>}
     {commenting && <CommentBox busy={busy} initial={vote.my_comment} onSkip={() => setCommenting(false)}
-      onSend={text => act(async () => { await send('down', {comment: text}); setCommenting(false); })}/>}
+      onSend={text => act(async () => { await send('down', {comment: text}); setCommenting(false); })}
+      onRemove={() => act(async () => { await send('down', {comment: ''}); setCommenting(false); })}/>}
   </View>;
 }
 
