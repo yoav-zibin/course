@@ -25,6 +25,7 @@ import {RemoveSavedMatch} from './RemoveSavedMatch';
 import type {MatchHistoryController} from './matchHistory';
 import {matchGameName,matchHandoffNotice} from './match-game';
 import {PreviousOpponents} from './PreviousOpponents';
+import {JoinCodeShareCard, JoinWithCodePanel} from './JoinCode';
 
 const THREE_MINUTE_CHESS_ID='a2e9e477-2404-4ec1-afe0-f24940d87f61';
 
@@ -183,6 +184,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
     {!singlePlayer&&!randomOpponent&&waiting&&!awaitingRematch&&inviteUrl&&<Card><Title small>{copyText('Invite friends')}</Title><Copy selectable style={{direction:'ltr'}}>{inviteUrl}</Copy><Row><Button icon={<NavigationGlyph kind="share" color={colors.ink}/>} onPress={shareMatch}>{copyText('Share link')}</Button></Row><Copy small muted>{copyText('Friends who open this link join an available seat or watch the match.')}</Copy>
       {owner&&<PreviousOpponents key={sharingScope} match={match}/>}
     </Card>}
+    {!singlePlayer&&<><JoinCodeShareCard matchId={match.id}/><JoinWithCodePanel/></>}
     {hasInstructions&&<Row><View style={{flex:1}}/><Button icon={<NavigationGlyph kind="help"/>} compact secondary onPress={()=>setHelp(true)}>{t('ui.game.rules','How to play')}</Button></Row>}
     </View>;
   if(declined)return <Card><Title>{gameTitle}</Title><Notice>{copyText('Rematch declined. Any stakes were returned.')}</Notice>
