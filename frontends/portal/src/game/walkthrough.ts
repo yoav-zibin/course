@@ -39,6 +39,7 @@ export interface WalkthroughSnapshot {
 export interface WalkthroughCurrent {
   index: number;
   total: number;
+  totalMoves: number;
   text: string;
   view: any;
   turn: string[] | null;
@@ -75,6 +76,7 @@ export function walkthroughPlayers(count: number): WalkthroughPlayerInfo[] {
 
 export class WalkthroughMachine {
   private index = -1;
+  private readonly totalMoves: number;
   private snapshots: (WalkthroughSnapshot | undefined)[] = [];
 
   constructor(
@@ -83,6 +85,7 @@ export class WalkthroughMachine {
     private call: WalkthroughCall,
     private resolveText: (text: string) => string = (text) => text,
   ) {
+    this.totalMoves = steps.filter(step => step.move != null).length;
     if (!steps.length) throw new Error(t('ui.walkthrough.no_steps', {}, 'Walkthrough has no steps'));
   }
 
@@ -159,6 +162,7 @@ export class WalkthroughMachine {
     return {
       index: this.index,
       total: this.total,
+      totalMoves: this.totalMoves,
       text: this.resolveText(this.steps[this.index].text),
       view: snapshot.view,
       turn: snapshot.turn,
@@ -206,7 +210,7 @@ export function walkthroughMessage(
     move_count: current.moveCount,
     last_move_player_index: current.lastMovePlayerIndex,
     token_pot: 0,
-    replay: null,
+    replay: {index: current.moveCount, total: current.totalMoves},
     presentation_history: [],
     locale,
     direction,

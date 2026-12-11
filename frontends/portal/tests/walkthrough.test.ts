@@ -145,6 +145,18 @@ test('blurbs resolve through the injected translator', async () => {
   assert.equal((await machine.next()).text, 'First move');
 });
 
+test('walkthrough navigation sends match-history positions for both seats in both directions', async () => {
+  const {call} = fakeGame();
+  const players = walkthroughPlayers(2);
+  const machine = new WalkthroughMachine(script, players, call);
+  const frames = [await machine.start(), await machine.next(), await machine.next(),
+    await machine.next(), await machine.back(), await machine.back(), await machine.back(), await machine.next()];
+  const messages = frames.map(frame => walkthroughMessage(players, frame, {}, 'en', 'ltr'));
+  assert.deepEqual(messages.map(message => message.replay),
+    [0, 1, 2, 2, 2, 1, 0, 1].map(index => ({index, total: 2})));
+  assert.deepEqual(messages.map(message => message.last_move_player_index), [null, 0, 1, 1, 1, 0, null, 0]);
+});
+
 test('the presentation message watches seat 0 and never offers a move', async () => {
   const {call} = fakeGame();
   const players = walkthroughPlayers(2);
