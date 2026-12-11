@@ -99,6 +99,7 @@ jobs:
           script: |
             bash android/gradlew --project-dir android --no-daemon --max-workers=2 -PreactNativeArchitectures=x86_64 :legacy-portal:connectedDebugAndroidTest
             bash scripts/smoke-android.sh "$GITHUB_WORKSPACE/BuildPlay.apk" "$GITHUB_WORKSPACE/android-test-results"
+            for action in SEND SEND_MULTIPLE; do for mime in text/plain image/jpeg video/mp4 application/pdf; do adb shell cmd package resolve-activity --brief -a "android.intent.action.$action" -t "$mime" -p fun.buildplay.debug | grep -F 'fun.buildplay.debug/'; done; done
             adb shell svc wifi disable
             adb shell svc data disable
             python3 scripts/native-smoke.py fun.buildplay.debug "$GITHUB_WORKSPACE/android-test-results"
@@ -457,11 +458,17 @@ jobs:
           destination=$(mktemp -d)
           unzip -q "$ipa" -d "$destination"
           codesign -d --entitlements - --xml "$destination/Payload/BuildPlay.app" > "$destination/entitlements.plist"
-          python3 - "$destination/entitlements.plist" "$GITHUB_WORKSPACE/static/app-links/apple-app-site-association" <<'PYTHON'
+          extension="$destination/Payload/BuildPlay.app/PlugIns/expo-sharing-extension.appex"
+          test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleDisplayName' "$extension/Info.plist")" = BuildPlay
+          codesign -d --entitlements - --xml "$extension" > "$destination/share-entitlements.plist"
+          python3 - "$destination/entitlements.plist" "$GITHUB_WORKSPACE/static/app-links/apple-app-site-association" "$destination/share-entitlements.plist" "$IOS_PORTAL_BUNDLE_ID" <<'PYTHON'
           import json, plistlib, sys
           from pathlib import Path
 
           entitlements = plistlib.loads(Path(sys.argv[1]).read_bytes())
+          extension = plistlib.loads(Path(sys.argv[3]).read_bytes())
+          group = 'group.' + sys.argv[4]
+          assert all(group in item.get('com.apple.security.application-groups', []) for item in (extension, entitlements))
           details = json.loads(Path(sys.argv[2]).read_text())["applinks"]["details"]
           app_ids = {app_id for entry in details for app_id in entry["appIDs"]}
           assert entitlements.get("application-identifier") in app_ids, "Signed app identity is missing from the website association."
