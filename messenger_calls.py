@@ -36,6 +36,11 @@ def install(app):
     lock = threading.RLock()
     calls = {}
 
+    def invitation_for(platform, room_id, call_id):
+        store = platform._store
+        ref = store.ref("messenger_receipts", json.dumps([room_id, call_id]))
+        return ref, store.raw_get(ref)
+
     def active(platform, room_id, call_id, caller, join=False):
         room = room_for(platform, caller, room_id)
         now = time.monotonic()
@@ -47,10 +52,9 @@ def install(app):
                 del calls[key]
         key = (room_id, call_id)
         if join:
-            store = platform._store
-            ref = store.ref("messenger_receipts", json.dumps([room_id, call_id]))
-            invitation = store.raw_get(ref)
-            if not invitation or invitation["expires"] < time.time() and key not in calls:
+            _, invitation = invitation_for(platform, room_id, call_id)
+            if (not invitation or invitation.get("ended") or caller in invitation.get("declined", ())
+                    or invitation["expires"] < time.time() and key not in calls):
                 raise HTTPException(410, "Call ended")
             members = set(calls.get(key, {})) | {invitation["sender"]}
             user = platform._require_user(caller)
@@ -68,6 +72,30 @@ def install(app):
         return peers
 
     prefix = "/messenger/rooms/{room_id}/calls/{call_id}"
+
+    @app.get(prefix + "/invitation")
+    def invitation(room_id: str, call_id: str, platform: Platform, caller_id: CallerId):
+        with lock:
+            room = room_for(platform, caller_id, room_id)
+            _, invite = invitation_for(platform, room_id, call_id)
+            ringing = bool(invite and not invite.get("ended") and invite["expires"] > time.time()
+                           and caller_id not in invite.get("declined", ())
+                           and caller_id not in calls.get((room_id, call_id), {}))
+            return {"ringing": ringing, "members": room["members"]}
+
+    @app.post(prefix + "/decline")
+    def decline(room_id: str, call_id: str, platform: Platform, caller_id: CallerId):
+        with lock:
+            room = room_for(platform, caller_id, room_id)
+            ref, invite = invitation_for(platform, room_id, call_id)
+            if not invite or caller_id == invite["sender"]:
+                raise HTTPException(404, "Call unavailable")
+            declined = set(invite.get("declined", ())) | {caller_id}
+            ended = set(room["members"]) <= declined | {invite["sender"]}
+            platform._store.raw_put(ref, dict(invite, declined=sorted(declined), ended=ended or invite.get("ended", False)))
+            if ended:
+                calls.pop((room_id, call_id), None)
+            return {"declined": True}
 
     @app.post(prefix + "/join")
     def join(room_id: str, call_id: str, platform: Platform, caller_id: CallerId):
@@ -99,5 +127,10 @@ def install(app):
     @app.delete(prefix)
     def leave(room_id: str, call_id: str, platform: Platform, caller_id: CallerId):
         with lock:
-            calls.get((room_id, call_id), {}).pop(caller_id, None)
+            room_for(platform, caller_id, room_id)
+            peers = calls.get((room_id, call_id), {})
+            peers.pop(caller_id, None)
+            ref, invite = invitation_for(platform, room_id, call_id)
+            if invite and caller_id == invite["sender"] and not peers:
+                platform._store.raw_put(ref, dict(invite, ended=True))
         return {"left": True}

@@ -5461,5 +5461,50 @@
     "zh": "{wins} 胜 · {losses} 负 · {draws} 平",
     "hi": "{wins} जीत · {losses} हार · {draws} ड्रॉ",
     "ar": "{wins} فوز · {losses} خسارة · {draws} تعادل"
+  },
+  "New chat message": {
+    "es": "Nuevo mensaje de chat",
+    "fr": "Nouveau message",
+    "de": "Neue Chatnachricht",
+    "pt": "Nova mensagem de chat",
+    "zh": "新聊天消息",
+    "hi": "नया चैट संदेश",
+    "ar": "رسالة دردشة جديدة"
+  },
+  "Accept call": {
+    "es": "Aceptar llamada",
+    "fr": "Accepter l’appel",
+    "de": "Anruf annehmen",
+    "pt": "Aceitar chamada",
+    "zh": "接听",
+    "hi": "कॉल स्वीकार करें",
+    "ar": "قبول المكالمة"
+  },
+  "Decline call": {
+    "es": "Rechazar llamada",
+    "fr": "Refuser l’appel",
+    "de": "Anruf ablehnen",
+    "pt": "Recusar chamada",
+    "zh": "拒接",
+    "hi": "कॉल अस्वीकार करें",
+    "ar": "رفض المكالمة"
+  },
+  "Incoming video call": {
+    "es": "Videollamada entrante",
+    "fr": "Appel vidéo entrant",
+    "de": "Eingehender Videoanruf",
+    "pt": "Chamada de vídeo recebida",
+    "zh": "视频来电",
+    "hi": "इनकमिंग वीडियो कॉल",
+    "ar": "مكالمة فيديو واردة"
+  },
+  "Incoming audio call": {
+    "es": "Llamada de audio entrante",
+    "fr": "Appel audio entrant",
+    "de": "Eingehender Audioanruf",
+    "pt": "Chamada de áudio recebida",
+    "zh": "语音来电",
+    "hi": "इनकमिंग ऑडियो कॉल",
+    "ar": "مكالمة صوتية واردة"
   }
 }

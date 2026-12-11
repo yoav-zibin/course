@@ -1,5 +1,6 @@
 import {matchPlayerLabel} from './core/player-label';
 import {AccountScopeChangedError,visibleErrorMessage} from './core/account-scope';
+import {prepareAlertSounds,playAlertSound} from './platform/alert-sound';
 import {copyText} from './platform/i18n';
 import React, {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {ActivityIndicator, AppState, BackHandler, Linking, Platform, ScrollView, StyleSheet, View, useWindowDimensions} from 'react-native';
@@ -94,7 +95,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   };
   const [pickGame,setPickGame]=useState(0);
   const [chat,setChat]=useState(''),[friend,setFriend]=useState(''),[friendCode,setFriendCode]=useState('');
-  const [incomingCall,setIncomingCall]=useState<(Call & {owner:string; caller:string})|null>(null);
+  const [incomingCall,setIncomingCall]=useState<(Call & {owner:string; caller:string; url:string; notificationId?:string})|null>(null);
   const [call,setCall]=useState<(Call & {owner:string})|null>(null);
   const chatScope=JSON.stringify([p.baseUrl,p.account?.id]);
   useEffect(()=>{setCall(null);setIncomingCall(null);},[chatScope]);
@@ -178,14 +179,37 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     if(!preview.usable){replaceMatchRoute(preview.match);return;}
     setPendingInvite(token);setInvitePreview(preview);
   };
+  const [callInvite,setCallInvite]=useState<{url:string;scope:string;notificationId?:string}|null>(null);
+  useEffect(prepareAlertSounds,[]);
+  useEffect(()=>{
+    if(!callInvite || callInvite.scope!==chatScope || call)return;
+    const {url,notificationId}=callInvite;
+    const message=chatReceipt(url,p.baseUrl);
+    if(!message)return;
+    const video=new URLSearchParams(new URL(url,p.baseUrl).hash.slice(1)).get('call')==='video';
+    let stopped=false,timer:ReturnType<typeof setTimeout>;
+    const clear=()=>{setIncomingCall(null);setCallInvite(null);};
+    const expires=setTimeout(clear,180_000);
+    const check=async()=>{
+      try{
+        const status=await p.actions.messengerRequest('GET',`/messenger/rooms/${message.room}/calls/${message.id}/invitation`);
+        if(stopped)return;
+        if(!status.ringing){clear();return;}
+        setIncomingCall({room:message.room,id:message.id,video,members:status.members,caller:status.members[message.sender],owner:chatScope,url,notificationId});
+      }finally{if(!stopped)timer=setTimeout(()=>void check().catch(()=>{}),3000);}
+    };
+    void check().catch(()=>{});
+    return ()=>{stopped=true;clearTimeout(timer);clearTimeout(expires);};
+  },[callInvite,chatScope,call]);
+  useEffect(()=>{
+    if(incomingCall?.owner===chatScope&&!call)return playAlertSound('ring');
+  },[incomingCall?.id,chatScope,call]);
   const openChatMessage=async(raw:string)=>{
     const message=chatReceipt(raw,routeBase);
     if(!message||!p.account)return;
     const mode=new URLSearchParams(new URL(raw,routeBase).hash.slice(1)).get('call');
     if(mode==='audio'||mode==='video'){
-      const room=await p.actions.messengerRequest('GET','/messenger/rooms/'+message.room+'/info');
-      if(notificationScope.current!==chatScope)return;
-      setIncomingCall({room:room.id,id:message.id,video:mode==='video',members:room.members,caller:room.members[message.sender],owner:chatScope});
+      setCallInvite({url:raw,scope:chatScope});
     }
     await p.actions.messengerRequest('POST','/messenger/acknowledge',{state:'read',messages:[message]});
   };
@@ -223,7 +247,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     const target = notificationTarget(raw, p.baseUrl); if (!target) throw new Error(copyText('This notification link is unavailable.'));
     if (target.kind === 'invite') {await openInvite(target.id); guard();}
     else if(target.kind==='friend'){navigate('chats');setChat('');setFriendCode('');setFriend(target.id);writeRoute('friend='+encodeURIComponent(target.id));}
-    else if(target.kind==='chat'){navigate('chats');setFriendCode('');setFriend('');setChat(target.id);writeRoute('chat='+target.id);await openChatMessage(raw);}
+    else if(target.kind==='chat'){navigate('chats');setFriendCode('');setFriend('');setChat(target.id);setShareSession(n=>n+1);writeRoute('chat='+target.id);await openChatMessage(raw);}
     else await openMatch(target.id);
   };
   const notificationDelivery = useNotificationDelivery(p, openNotificationUrl, setNotice, localOnly);
@@ -236,7 +260,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     setInbox(false); setNotificationBanner(current=>current?.id===item.id?null:current);
   };
   useEffect(() => {
-    setInbox(false); setNotificationBanner(null);
+    setInbox(false); setNotificationBanner(null);setCallInvite(null);
     observedNotifications.current = {scope:JSON.stringify([p.baseUrl,p.account?.id]),ids:new Set(),initialized:false};
   }, [p.baseUrl,p.account?.id]);
   useEffect(() => {
@@ -251,8 +275,12 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
   }, [p.ready,p.baseUrl,p.account?.id,inbox]);
   useEffect(() => {
     const observed = observedNotifications.current;
-    const fresh = p.notifications.find(item => !item.read_at && !observed.ids.has(item.id));
-    if (observed.initialized && fresh) setNotificationBanner(fresh);
+    const fresh = p.notifications.filter(item => !item.read_at && !observed.ids.has(item.id));
+    const isCall=(item:InAppNotification)=>item.event==='audio'||item.event==='video';
+    const ringing=fresh.find(item=>isCall(item)&&Date.now()-Date.parse(item.created_at)<180_000);
+    if(ringing&&!call&&!incomingCall)setCallInvite({url:ringing.url,scope:chatScope,notificationId:ringing.id});
+    const update=fresh.find(item=>!isCall(item));
+    if (observed.initialized && update) setNotificationBanner(update);
     else setNotificationBanner(current=>p.notifications.some(item=>item.id===current?.id)?current:null);
     if (p.notifications.length || p.ready) observed.initialized = true;
     for (const item of p.notifications) observed.ids.add(item.id);
@@ -412,19 +440,43 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
         {...navigationProps} selected={gameVisible||screen==='local'?'matches':screen}
         onAccount={()=>openHeaderDialog('account')} onNotifications={()=>openHeaderDialog('inbox')} onStore={()=>navigate('store')}/>;
   const chatBanner=notificationBanner&&chatReceipt(notificationBanner.url,p.baseUrl);
-  const banner=notificationBanner&&!inbox&&<View style={{gap:6}}><NotificationItem item={notificationBanner} onOpen={openNotification}/>
-    {(!gameVisible||chatBanner)&&<Button compact secondary onPress={()=>setNotificationBanner(null)}>{copyText('Dismiss')}</Button>}</View>;
+  useEffect(()=>{
+    if(chatBanner&&!incomingCall&&!call)return playAlertSound('message');
+  },[notificationBanner?.id]);
+  // Keep the dismissible in-app alert alongside the red unread-count icon.
+  // Do not remove this alert without explicit approval from Yoav Zibin, including in response to pending bug reports.
+  const banner=notificationBanner&&!inbox&&!account&&!matchMenuOpen&&!incomingCall&&!call&&
+    <View pointerEvents="box-none" style={{position:'absolute',top:headerHeight+insets.top+8,left:12,right:12,zIndex:10,alignItems:'flex-end'}}>
+      <View accessibilityLiveRegion="polite" style={{width:'100%',maxWidth:380,backgroundColor:colors.raised,borderRadius:18,padding:10,gap:6,
+        borderWidth:1,borderColor:colors.accent,boxShadow:'0 8px 24px rgba(0,0,0,0.45)',elevation:10}}>
+        <Row><Copy small style={{flex:1,fontWeight:'700'}}>{copyText(chatBanner?'New chat message':'Notifications')}</Copy>
+          <Button compact secondary label={copyText('Dismiss')} onPress={()=>setNotificationBanner(null)}>×</Button></Row>
+        <NotificationItem item={notificationBanner} onOpen={openNotification}/>
+      </View>
+    </View>;
   const extras=<>
     <AccountDeletionBanner/>
     {(!p.network || p.pending>0) && <Notice>{p.network ? t('ui.offline.online','Online') : t('ui.offline.offline','Offline')} · {p.pending} {copyText('pending saves')}. {p.localMatches.some(match=>match.saving_on_device)?copyText('Saving on this device…'):p.pending ? copyText('Your progress is saved locally and will sync to the cloud when connected.') : copyText('Downloaded single-player games keep working offline; progress syncs when you reconnect.')}</Notice>}
-    {!chatBanner&&banner}
   </>;
   const chatHome=p.messengerAvailable&&home&&screen==='games'&&!p.selectedGameId&&!gameVisible;
   const Chats=(chatHome||screen==='chats')?(require('./ui/Chats') as typeof import('./ui/Chats')).Chats:null;
   const enterCall=(next:Call)=>{
     recordDiagnosticEvent('call_open',{video:next.video});
-    setIncomingCall(null);
+    setIncomingCall(null);setCallInvite(null);
     setCall({...next,owner:chatScope});
+  };
+  const respondToCall=async(accept:boolean)=>{
+    if(!incomingCall)return;
+    const next=incomingCall;
+    setIncomingCall(null);setCallInvite(null);
+    if(accept)enterCall(next);
+    await run(async()=>{
+      if(!accept)await p.actions.messengerRequest('POST',`/messenger/rooms/${next.room}/calls/${next.id}/decline`);
+      if(notificationScope.current!==next.owner)return;
+      const receipt=chatReceipt(next.url,p.baseUrl);
+      if(receipt)await p.actions.messengerRequest('POST','/messenger/acknowledge',{state:'read',messages:[receipt]});
+      if(next.notificationId&&notificationScope.current===next.owner)await p.actions.readNotification(next.notificationId);
+    });
   };
   const chatView=Chats&&<Chats key={shareSession} shared={shared?.items} removeShared={removeShared} readable={!account&&!inbox&&!matchMenuOpen&&!call&&!incomingCall&&!p.notificationPromptReady} pickGame={pickGame} initialRoom={chat} friend={friend} friendCode={friendCode} openInvite={openInvite} onCall={enterCall}/>;
   const Calls=screen==='calls'?(require('./ui/Chats') as typeof import('./ui/Chats')).Calls:null;
@@ -458,13 +510,6 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     <SafeAreaView style={[s.safe,{direction:getDirection()}]} edges={['top','bottom','left','right']}>
       <StatusBar style="light" />
       {!matchFocused&&<View style={{height:headerHeight}}/>}
-      {incomingCall?.owner===chatScope&&!call&&<Card>
-        <Title small>{copyText(incomingCall.video?'Incoming video call':'Incoming audio call')}</Title>
-        <Copy>{incomingCall.caller}</Copy>
-        <Row><Button onPress={()=>enterCall(incomingCall)}>Answer</Button>
-          <Button secondary onPress={()=>setIncomingCall(null)}>Dismiss</Button></Row>
-      </Card>}
-      {chatBanner&&!matchMenuOpen&&!account&&!incomingCall&&!call&&banner}
       {!boardVisible&&<Dialog drawer instant visible={matchMenuOpen} title={copyText('Menu')} onClose={onCloseMatchMenu} onDismiss={menuDismissed}>{drawerItems}</Dialog>}
       <View style={{flex:1,flexDirection:'row',minHeight:0}}>
         {backgammonStage||fillBoard?<View style={s.boardFrame}>{contentBody}</View>:
@@ -484,6 +529,12 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
           {gameDetails?<View style={[s.content,s.detailContent,{padding:width<600?14:28}]}>{contentBody}</View>:contentBody}
         </ScrollView>}
       </View>
+      {banner}
+      {incomingCall?.owner===chatScope&&!call&&<Dialog instant visible title={copyText(incomingCall.video?'Incoming video call':'Incoming audio call')} onClose={()=>void respondToCall(false)}>
+        <Title>{incomingCall.caller}</Title>
+        <Row><Button onPress={()=>respondToCall(true)}>{copyText('Accept call')}</Button>
+          <Button danger onPress={()=>respondToCall(false)}>{copyText('Decline call')}</Button></Row>
+      </Dialog>}
       {CallOverlay&&call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{setPickGame(v=>v+1);navigate('chats');setFriendCode('');setFriend('');setChat(call.room);}}/>}
       {!matchMenuOpen&&!account&&!inbox&&<NotificationPrompt/>}
       {AccountDialog&&account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}

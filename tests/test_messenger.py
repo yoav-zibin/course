@@ -34,6 +34,22 @@ def test_chat_call_block_and_unblock():
     assert [i["kind"] for i in api.ok("GET", delta, as_user=bob)["items"]] == ["video"]
 
 
+def test_declined_direct_call_stops_ringing_and_ends_callers_session():
+    api = Api(store=query_store("declined_call"))
+    alice, bob = [api.new_user(name) for name in ("Alice", "Bob")]
+    room = api.ok("POST", "/messenger/rooms", as_user=alice, json={"members": [bob]})
+    path = "/messenger/rooms/" + room["id"]
+    nonce = str(uuid.uuid4())
+    api.ok("POST", path, as_user=alice, json={"kind": "video", "nonce": nonce})
+    call = f"{path}/calls/{nonce}"
+    api.ok("POST", call + "/join", as_user=alice)
+    assert api.ok("GET", call + "/invitation", as_user=bob)["ringing"]
+    api.ok("POST", call + "/decline", as_user=bob)
+    assert not api.ok("GET", call + "/invitation", as_user=bob)["ringing"]
+    assert api.request("GET", call, as_user=alice).status_code == 410
+    assert api.request("POST", call + "/join", as_user=bob).status_code == 410
+
+
 def test_timestamp_page_boundaries():
     from game_platform.messenger_feed import append, read
     store = query_store("timeline")

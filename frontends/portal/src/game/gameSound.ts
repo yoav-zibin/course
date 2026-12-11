@@ -11,7 +11,7 @@ type AudioContextWindow = Window & {
 
 let context: BrowserAudioContext | null = null;
 
-function getContext() {
+export function getAudioContext() {
   if (Platform.OS !== 'web' || typeof window === 'undefined') return null;
   if (context) return context;
   const audioWindow = window as AudioContextWindow;
@@ -27,7 +27,7 @@ function getContext() {
 
 /** Called only from a user's button or move gesture to satisfy browser audio policies. */
 export function unlockGameSounds() {
-  const audio = getContext();
+  const audio = getAudioContext();
   if (audio?.state === 'suspended') void audio.resume().catch(() => {});
 }
 
@@ -114,7 +114,7 @@ const soundNotes: Record<MoveSound, {notes: number[]; duration: number}> = {
 
 /** Short low-volume tones; no audio files, network fetches, or third-party services. */
 export function playGameMoveSound(kind: MoveSound) {
-  const audio = getContext();
+  const audio = getAudioContext();
   if (!audio || audio.state !== 'running') return;
   if (kind === 'miss') {
     playSplash(audio);
