@@ -28,6 +28,7 @@ test('Android retries a 504 once for affected public reads',async()=>{
   for(const path of [
     '/auth/config','/i18n/locales','/i18n/bundle/en','/games/00000000-0000-0000-0000-000000000001/versions/3/cover',
     '/storage/capabilities','/games','/games?q=chess','/games/popular?limit=8',
+    '/games/ratings?ids=00000000-0000-0000-0000-000000000001',
     '/v2/games/carousels','/v2/games/carousels/paper-and-pencil','/v2/games/carousels/trick-taking?cursor=next',
   ]){
     let attempts=0;
@@ -50,7 +51,7 @@ test('Android keeps the error after a second origin-marked 504 and leaves other 
   await fetcher('https://buildplay.fun/matches/example');
   await fetcher('https://buildplay.fun/games/example');
   await fetcher('https://buildplay.fun/storage/capabilities-extra');
-  await fetcher('https://buildplay.fun/games/popular',{method:'POST'});
+  await fetcher('https://buildplay.fun/games/ratings',{method:'POST'});
   await fetcher('https://buildplay.fun.example/auth/config');
   const abort=new AbortController();
   abort.abort();

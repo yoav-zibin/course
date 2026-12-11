@@ -91,7 +91,10 @@ function GameCarouselRow({kind, title, viewport, rowIndex}: {rowIndex: number; k
     const visible = viewport.intersectsCover(top + 56, screen.height);
     if (!savedGamesRow && !games.length && p.network && p.cursors[kind] === undefined) {
       return [{key:`summary:${kind}:${p.loading}`, visible,
-        load: () => p.actions.prefetchGamesCarousel(kind as GameCarousel)}];
+        load: () => p.actions.prefetchGamesCarousel(kind as GameCarousel).catch(error => {
+          if (error instanceof ApiError && error.status === 504) return 'retry' as const;
+          throw error;
+        })}];
     }
     const left = horizontalOffset.current;
     const tasks = uris.flatMap((uri,index) => {
