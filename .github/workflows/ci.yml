@@ -372,8 +372,8 @@ jobs:
         env:
           VM_HOST: ${{ secrets.GCP_VM_HOST }}
           VM_USER: ${{ secrets.GCP_VM_USER }}
-          GH_OAUTH_SECRET: <redacted>
-          DC_OAUTH_SECRET: <redacted>
+          GH_OAUTH_SECRET: ${{ secrets.BUILDPLAY_GITHUB_OAUTH_SECRET }}
+          DC_OAUTH_SECRET: ${{ secrets.BUILDPLAY_DISCORD_OAUTH_SECRET }}
         run: |
           if [ -z "$GH_OAUTH_SECRET" ] || [ -z "$DC_OAUTH_SECRET" ]; then
             echo "OAuth secrets not configured; skipping config sync."
