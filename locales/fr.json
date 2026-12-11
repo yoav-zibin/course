@@ -1203,5 +1203,12 @@
   "error.admin_roster_unavailable": "La liste des administrateurs du cours est temporairement indisponible. Réessayez dans un instant.",
   "ui.admin_signin.not_allowed": "Ce compte Google ne figure pas dans la liste d’accès à l’administration du cours. Utilisez votre compte Google Columbia ou personnel figurant dans la liste.",
   "error.admin_api_credential_required": "Des identifiants d’API d’administration sont requis.",
-  "error.admin_api_credential_unconfigured": "L’automatisation de l’API d’administration n’est pas configurée."
+  "error.admin_api_credential_unconfigured": "L’automatisation de l’API d’administration n’est pas configurée.",
+  "error.match_not_waiting_for_players": "la partie n'attend pas de joueurs",
+  "error.store_item_not_found": "article de la boutique introuvable",
+  "error.store_item_already_owned": "vous possédez déjà cet article",
+  "error.picture_not_catalog_avatar": "picture_url n'est pas un avatar du catalogue",
+  "error.friends_leaderboard_sign_in_required": "connectez-vous pour voir le classement entre amis",
+  "error.avatar_not_owned": "vous ne possédez pas cet avatar",
+  "error.leaderboard_scope_invalid": "scope doit être global ou friends"
 }

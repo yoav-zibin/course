@@ -1203,5 +1203,12 @@
   "error.admin_roster_unavailable": "课程管理员列表暂时不可用。请稍后重试。",
   "ui.admin_signin.not_allowed": "此 Google 账号未列入课程管理员名单。请使用名单中所列的哥伦比亚大学或个人 Google 账号。",
   "error.admin_api_credential_required": "需要管理员 API 凭证。",
-  "error.admin_api_credential_unconfigured": "尚未配置管理员 API 自动化。"
+  "error.admin_api_credential_unconfigured": "尚未配置管理员 API 自动化。",
+  "error.match_not_waiting_for_players": "该对局不在等待玩家加入的状态",
+  "error.store_item_not_found": "未找到商店物品",
+  "error.store_item_already_owned": "你已经拥有该物品",
+  "error.picture_not_catalog_avatar": "picture_url 不是目录中的头像",
+  "error.friends_leaderboard_sign_in_required": "登录后查看好友排行榜",
+  "error.avatar_not_owned": "你不拥有这个头像",
+  "error.leaderboard_scope_invalid": "scope 必须为 global 或 friends"
 }

@@ -1203,5 +1203,12 @@
   "error.admin_roster_unavailable": "The course admin list is temporarily unavailable. Try again shortly.",
   "ui.admin_signin.not_allowed": "This Google account is not listed for course admin access. Use your Columbia or personal Google account listed in the roster.",
   "error.admin_api_credential_required": "An admin API credential is required.",
-  "error.admin_api_credential_unconfigured": "Admin API automation is not configured."
+  "error.admin_api_credential_unconfigured": "Admin API automation is not configured.",
+  "error.match_not_waiting_for_players": "the match is not waiting for players",
+  "error.store_item_not_found": "store item not found",
+  "error.store_item_already_owned": "you already own this item",
+  "error.picture_not_catalog_avatar": "picture_url is not a catalog avatar",
+  "error.friends_leaderboard_sign_in_required": "sign in to see the friends leaderboard",
+  "error.avatar_not_owned": "you don't own this avatar",
+  "error.leaderboard_scope_invalid": "scope must be global or friends"
 }

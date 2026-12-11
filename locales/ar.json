@@ -1203,5 +1203,12 @@
   "error.admin_roster_unavailable": "قائمة مسؤولي المقرر غير متاحة مؤقتًا. حاول مجددًا بعد قليل.",
   "ui.admin_signin.not_allowed": "حساب Google هذا غير مدرج للوصول إلى إدارة المقرر. استخدم حساب Google الجامعي في Columbia أو حسابك الشخصي المدرج في القائمة.",
   "error.admin_api_credential_required": "يلزم تقديم بيانات اعتماد لواجهة API الخاصة بالإدارة.",
-  "error.admin_api_credential_unconfigured": "لم يتم إعداد أتمتة واجهة API الخاصة بالإدارة."
+  "error.admin_api_credential_unconfigured": "لم يتم إعداد أتمتة واجهة API الخاصة بالإدارة.",
+  "error.match_not_waiting_for_players": "المباراة لا تنتظر اللاعبين",
+  "error.store_item_not_found": "عنصر المتجر غير موجود",
+  "error.store_item_already_owned": "أنت تملك هذا العنصر بالفعل",
+  "error.picture_not_catalog_avatar": "picture_url ليس صورة من الكتالوج",
+  "error.friends_leaderboard_sign_in_required": "سجّل الدخول لرؤية لوحة صدارة الأصدقاء",
+  "error.avatar_not_owned": "أنت لا تملك هذه الصورة",
+  "error.leaderboard_scope_invalid": "يجب أن يكون scope هو global أو friends"
 }

@@ -1203,5 +1203,12 @@
   "error.admin_roster_unavailable": "पाठ्यक्रम के एडमिन की सूची फिलहाल उपलब्ध नहीं है। थोड़ी देर बाद फिर कोशिश करें।",
   "ui.admin_signin.not_allowed": "यह Google खाता पाठ्यक्रम के एडमिन ऐक्सेस की सूची में नहीं है। सूची में दर्ज अपने Columbia या व्यक्तिगत Google खाते का उपयोग करें।",
   "error.admin_api_credential_required": "एडमिन API का क्रेडेंशियल आवश्यक है।",
-  "error.admin_api_credential_unconfigured": "एडमिन API का ऑटोमेशन कॉन्फ़िगर नहीं है।"
+  "error.admin_api_credential_unconfigured": "एडमिन API का ऑटोमेशन कॉन्फ़िगर नहीं है।",
+  "error.match_not_waiting_for_players": "मैच खिलाड़ियों की प्रतीक्षा नहीं कर रहा है",
+  "error.store_item_not_found": "स्टोर आइटम नहीं मिला",
+  "error.store_item_already_owned": "यह आइटम पहले से आपके पास है",
+  "error.picture_not_catalog_avatar": "picture_url कैटलॉग अवतार नहीं है",
+  "error.friends_leaderboard_sign_in_required": "मित्रों की लीडरबोर्ड देखने के लिए साइन इन करें",
+  "error.avatar_not_owned": "यह अवतार आपके पास नहीं है",
+  "error.leaderboard_scope_invalid": "scope global या friends होना चाहिए"
 }
