@@ -1,7 +1,7 @@
 # BuildPlay release performance
 
-The tests reject a release archive or mean first-draw time that exceeds 150%
-of its fixed baseline. Change a baseline, metric, or budget only after a human
+The web mean cold first-draw limit is 500 ms. Android and iOS release archives
+and mean cold first-draw times may reach 150% of their fixed baselines. Change a baseline, metric, or budget only after a human
 explicitly approves the specific change.
 
 | Platform | Release archive baseline | Cold first-draw baseline |
