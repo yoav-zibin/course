@@ -637,6 +637,20 @@ class SeatTimeout:
 
 
 @dataclass(frozen=True, kw_only=True)
+class MatchReaction:
+    """One transient in-match reaction. Reactions are never stored in match
+    history: the platform keeps them in memory only, and only for a few
+    seconds, so the other players' match poll can pick them up."""
+
+    id: str
+    match_id: str
+    sender_user_id: str
+    sender_name: str
+    emoji: str
+    created_at: dt.datetime
+
+
+@dataclass(frozen=True, kw_only=True)
 class Match:
     id: str
     game_id: str

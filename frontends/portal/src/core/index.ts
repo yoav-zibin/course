@@ -1444,6 +1444,13 @@ export class PortalStore {
   }
   private async requestMatchAction(match: Match, action: string, body?: any) { this.requireNoSendingMove(match.id); const token = this.selection; const path=action==='join'&&!match.awaiting_rematch_confirmation&&!match.can_accept_opponent_invite&&this.selectedInvite?.matchId===match.id?`/invites/${encodeURIComponent(this.selectedInvite.token)}/accept`:`/matches/${encodeURIComponent(match.id)}/${action}`; const result = await this.request('POST', path, body); if (result?.id) { await this.cache(`/matches/${result.id}`, result); if (token === this.selection && this.state.selectedMatch?.id === match.id) this.patch({ selectedMatch: this.decorate(result) }); } await this.refreshProfile().catch(() => {}); return result; }
   async matchAction(action: string, body?: any) { const match = this.state.selectedMatch; if (!match) throw new Error('Choose a match first'); return this.requestMatchAction(match,action,body); }
+  async sendMatchReaction(matchId: string, emoji: string) {
+    const match = this.state.selectedMatch; if (!match || match.id !== matchId) return;
+    const account = this.state.account; if (!account) throw new Error('Log in first');
+    // The 400ms match poll picks the reaction up for the other players; the
+    // sender sees their own reaction in the same poll response.
+    await this.request('POST', `/matches/${encodeURIComponent(matchId)}/reactions`, {emoji});
+  }
   async removePlayer(userId: string) { const match = this.state.selectedMatch; if (!match) return; const token = this.selection; const result = await this.request('DELETE', `/matches/${encodeURIComponent(match.id)}/players/${encodeURIComponent(userId)}`); await this.cache(`/matches/${result.id}`, result); if (token === this.selection) this.patch({ selectedMatch: this.decorate(result) }); }
   async archiveMatch(id: string, { deleted = false, hidePermanently = true, onlySynced = false, cloudOnly = false }: { deleted?: boolean; hidePermanently?: boolean; onlySynced?: boolean; cloudOnly?: boolean } = {}) {
     const guard = this.capture(), owner = this.identity(), token = this.selection;
@@ -2217,7 +2224,7 @@ export class PortalStore {
     matchAction: (action: 'join' | 'start' | 'leave' | 'rematch' | 'decline-rematch' | 'maybeLeave' | 'playerLeft' | 'invite-opponent', body?: any) => this.perform(() => this.matchAction(action, body)), removePlayer: (id: string) => this.perform(() => this.removePlayer(id)),
     deleteSelectedMatches: (targets: BulkTarget[]) => this.perform(() => this.deleteSelectedMatches(targets), false),
     dismissMatchDeletion: () => {if (!this.state.matchDeletion?.running) this.patch({matchDeletion:null});},
-    leaveMatch: (id?: string) => this.perform(() => this.leaveMatch(id)), archiveMatch: (id: string) => this.perform(() => this.archiveMatch(id)), purgeMissingMatch: (id: string) => this.perform(() => this.purgeMissingMatch(id)), submitMove: (move: any) => this.perform(() => this.submitMove(move), false), resolveConflict: (id: string) => this.perform(() => this.resolveConflict(id)),
+    leaveMatch: (id?: string) => this.perform(() => this.leaveMatch(id)), archiveMatch: (id: string) => this.perform(() => this.archiveMatch(id)), purgeMissingMatch: (id: string) => this.perform(() => this.purgeMissingMatch(id)), submitMove: (move: any) => this.perform(() => this.submitMove(move), false), resolveConflict: (id: string) => this.perform(() => this.resolveConflict(id)), sendMatchReaction: (matchId: string, emoji: string) => this.perform(() => this.sendMatchReaction(matchId, emoji), false),
     startPractice: (id: string, options?: PracticeOptions) => this.perform(() => this.startPractice(id, options)), practiceMove: (move:any,options?:{waitForSave?:boolean}) => this.perform(() => this.practiceMove(move,options),false), localTurnFeedback: () => this.currentLocalTurnFeedback(), dismissLocalTurnFeedback: () => this.dismissLocalTurnFeedback(),
     revealLocal: () => this.perform(() => this.revealLocal()), resignPractice: (id: string) => this.perform(() => this.resignPractice(id)), deleteLocal: (id: string) => this.perform(() => this.deleteSinglePlayer(id)), removeSavedMatch: (id: string, expected: Match) => this.perform(() => this.removeSavedMatch(id,expected)),
     loadHistory: () => this.perform(() => this.loadHistory()), replay: (index: number | null) => this.perform(() => this.replay(index), false), presentationMessage: () => this.presentationMessage(), presentationHistory: () => this.presentationHistory(),

@@ -19,6 +19,7 @@ import {Button,Card,Copy,Dialog,Empty,Notice,Row,Title,colors} from './component
 import {text,useApp} from './context';
 import {reportClientIssue} from '../core/reporting';
 import {MatchOutcome} from './MatchOutcome';
+import {MatchReactions} from './MatchReactions';
 import {TurnClock} from './TurnClock';
 import {GameInstructions} from './GameInstructions';
 import {isSinglePlayerMatch, matchKind} from './match-kind';
@@ -229,6 +230,7 @@ export function MatchStage({invitePrompt=false,menuOpen=false,onCloseMenu,menuHe
           accessibilityLabel={copyText('Sending move…')} accessibilityLiveRegion="polite">
           <View style={styles.moveSpinner}><ActivityIndicator color={colors.accent} size="large"/></View>
         </View>}
+        <MatchReactions match={match}/>
       </View>:<Empty>{copyText("Loading the match’s saved game version…")}</Empty>}
     {rendererError&&<Notice error>{rendererError}</Notice>}
     {history.error&&history.error!==p.error&&<Notice error>{history.error}</Notice>}

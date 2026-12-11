@@ -50,6 +50,7 @@ from game_platform.models import (
     LinkedAccount,
     LinkedAccountKind,
     Match,
+    MatchReaction,
     Feedback,
     MatchStatus,
     Move,
@@ -222,6 +223,15 @@ class TooManyRequestsError(PlatformError):
 
 class StorageUnavailableError(PlatformError):
     """A storage dependency needs recovery before this operation can proceed."""
+
+
+# In-match reactions: the emoji a player may send during a match, the
+# cooldown between one player's sends in the same match, and how long a
+# reaction stays visible to the other players' match poll. Reactions are
+# transient by design and are never stored in match history.
+REACTION_EMOJIS: tuple[str, ...] = ("👍", "👏", "😂", "🎉", "😮", "❤️")
+REACTION_COOLDOWN_SECONDS = 3
+REACTION_TTL_SECONDS = 10
 
 
 # Feedback: the text's length after trimming, and how many messages one person can
@@ -591,6 +601,11 @@ class GamePlatform:
         self._bundle_jobs: dict[str, threading.Event] = {}
         self._bundle_jobs_lock = threading.Lock()
         self._new_id = new_id
+        # Transient in-match reactions, kept in memory only and pruned after
+        # REACTION_TTL_SECONDS. Never persisted and never part of match
+        # history; the other players' match poll picks them up.
+        self._match_reactions: dict[str, list[MatchReaction]] = {}
+        self._match_reaction_sent_at: dict[tuple[str, str], dt.datetime] = {}
         # Inbox entries must not consume IDs reserved for users, games or
         # matches by deterministic imports and fixtures.
         self._new_notification_id = new_notification_id
@@ -3164,6 +3179,66 @@ class GamePlatform:
                 conversion_funnel.link_opened(self._store, match, at=self._clock(),
                     user_id=caller_id, visitor_id=visitor_id)
             return match
+
+    def _prune_match_reactions(self, match_id: str, now: dt.datetime) -> None:
+        """Drop reactions older than REACTION_TTL_SECONDS for one match."""
+        kept = [
+            reaction
+            for reaction in self._match_reactions.get(match_id, [])
+            if (now - reaction.created_at).total_seconds() < REACTION_TTL_SECONDS
+        ]
+        if kept:
+            self._match_reactions[match_id] = kept
+        else:
+            self._match_reactions.pop(match_id, None)
+
+    def send_match_reaction(
+        self, match_id: str, *, caller_id: str, emoji: str
+    ) -> MatchReaction:
+        """Send one emoji reaction to the other players of a multiplayer
+        match. Reactions are transient: they live in memory only, are
+        visible to the other players' match poll for REACTION_TTL_SECONDS,
+        and are never stored in match history. A short per-player cooldown
+        keeps one player from flooding the match."""
+        with self._lock:
+            match = self._get_match(match_id)
+            if match.effective_match_kind != "multiplayer":
+                raise ConflictError("reactions are only for multiplayer matches")
+            seat = match.seat_of(caller_id)
+            if seat is None or seat.kind != "human":
+                raise ForbiddenError("only players of this match can react")
+            if match.status == "over":
+                raise ConflictError("the match is over")
+            if emoji not in REACTION_EMOJIS:
+                raise InvalidRequestError("that reaction is not available")
+            now = self._clock()
+            last_sent = self._match_reaction_sent_at.get((match_id, caller_id))
+            if last_sent is not None and (now - last_sent).total_seconds() < REACTION_COOLDOWN_SECONDS:
+                raise TooManyRequestsError("wait a moment before reacting again")
+            user = self._resolve_replaced(self._require_user(caller_id))
+            reaction = MatchReaction(
+                id=self._new_id(),
+                match_id=match_id,
+                sender_user_id=caller_id,
+                sender_name=user.display_name,
+                emoji=emoji,
+                created_at=now,
+            )
+            self._prune_match_reactions(match_id, now)
+            self._match_reactions.setdefault(match_id, []).append(reaction)
+            self._match_reaction_sent_at[(match_id, caller_id)] = now
+            return reaction
+
+    def recent_match_reactions(
+        self, match_id: str, *, caller_id: str | None = None
+    ) -> list[MatchReaction]:
+        """Reactions from the last REACTION_TTL_SECONDS, for the match
+        detail response. Anyone who can view the match can see them."""
+        with self._lock:
+            self._get_match(match_id)
+            now = self._clock()
+            self._prune_match_reactions(match_id, now)
+            return list(self._match_reactions.get(match_id, []))
 
     @staticmethod
     def _check_match_viewer(match: Match, caller_id: str | None) -> None:

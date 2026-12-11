@@ -80,6 +80,8 @@ from game_platform.schemas import (
     FeedbackOut,
     FeedbackStatusChange,
     MatchOut,
+    MatchReactionCreate,
+    MatchReactionOut,
     MatchSummaryOut,
     RandomOpponentMatch,
     MatchHistoryOut,
@@ -548,6 +550,10 @@ def _match_out(
         and caller_id in match.reserved_for_user_ids
     )
     result.can_accept_opponent_invite = platform.has_match_opponent_invite(match, caller_id)
+    result.recent_reactions = [
+        MatchReactionOut.of(reaction)
+        for reaction in platform.recent_match_reactions(match.id, caller_id=caller_id)
+    ]
     return result
 
 
@@ -1935,6 +1941,18 @@ def make_move(
         move=body.move,
     )
     return _match_out(platform, match, caller_id=caller_id)
+
+
+@router.post("/matches/{match_id}/reactions", status_code=HTTPStatus.CREATED)
+def send_match_reaction(
+    platform: Platform, caller_id: CallerId, match_id: str, body: MatchReactionCreate,
+) -> MatchReactionOut:
+    """Send one emoji reaction to the other players of a multiplayer match.
+    The reaction is transient: the other players' match poll picks it up for
+    a few seconds, and it is never stored in match history."""
+    return MatchReactionOut.of(
+        platform.send_match_reaction(match_id, caller_id=caller_id, emoji=body.emoji)
+    )
 
 
 @router.delete("/matches/{match_id}/players/{user_id}")

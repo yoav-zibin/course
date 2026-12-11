@@ -31,6 +31,7 @@ from game_platform.models import (
     LinkedAccount,
     Match,
     MatchKind,
+    MatchReaction,
     Feedback,
     MatchStatus,
     Move,
@@ -940,6 +941,32 @@ class SeatTimeoutOut(BaseModel):
     at: dt.datetime
 
 
+class MatchReactionOut(BaseModel):
+    """One transient in-match reaction, as the match poll delivers it."""
+
+    id: str
+    sender_user_id: str
+    sender_name: str
+    emoji: str
+    created_at: dt.datetime
+
+    @classmethod
+    def of(cls, reaction: MatchReaction) -> "MatchReactionOut":
+        return cls(
+            id=reaction.id,
+            sender_user_id=reaction.sender_user_id,
+            sender_name=reaction.sender_name,
+            emoji=reaction.emoji,
+            created_at=reaction.created_at,
+        )
+
+
+class MatchReactionCreate(_Request):
+    model_config = _example({"emoji": "👍"})
+
+    emoji: str
+
+
 class PlayerOut(BaseModel):
     player_index: int
     kind: SeatKind
@@ -980,6 +1007,9 @@ class MatchOut(BaseModel):
     # turn can retain that same seat or name several seats, so it cannot
     # identify who just moved. No private move payload is included.
     last_move_player_index: int | None = None
+    # Reactions sent in the last few seconds, as the match poll delivers
+    # them. Transient by design; never stored in match history.
+    recent_reactions: list[MatchReactionOut] = []
     bet_per_player: int = 0
     # The v2 name for [bet_per_player]: the stake each human put in the pot.
     max_loss: int = 0
