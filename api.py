@@ -136,7 +136,9 @@ from game_platform.magic_links import (
 )
 from game_platform.oauth_providers import OAuthStateStore
 from game_platform.push import vapid_public_key
-from game_platform.senders import CodeSender, LogSender, SenderError, TwilioVerifyClient
+from game_platform.senders import (
+    CodeSender, EmailRecipientRejected, LogSender, SenderError, TwilioVerifyClient,
+)
 
 _STATUS_OF_ERROR: Final[tuple[tuple[type[PlatformError], HTTPStatus], ...]] = (
     (UnauthorizedError, HTTPStatus.UNAUTHORIZED),
@@ -1085,6 +1087,8 @@ def email_start(
     )
     try:
         request.app.state.email_sender.send_login_code(normalized, code)
+    except EmailRecipientRejected as error:
+        raise HTTPException(HTTPStatus.BAD_REQUEST, str(error)) from error
     except SenderError as error:
         raise HTTPException(HTTPStatus.BAD_GATEWAY, str(error)) from error
     return VerificationStarted(
@@ -1257,6 +1261,8 @@ def magic_link_start(
             )
         else:
             sender.send_login_code(normalized, link)
+    except EmailRecipientRejected as error:
+        raise HTTPException(HTTPStatus.BAD_REQUEST, str(error)) from error
     except SenderError as error:
         raise HTTPException(HTTPStatus.BAD_GATEWAY, str(error)) from error
     return MagicLinkStarted(expires_in_seconds=MAGIC_LINK_TTL_SECONDS)

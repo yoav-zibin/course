@@ -2,7 +2,9 @@
 from game_platform.tests.helpers import TEST_DECLARATIVE_UI
 
 import datetime as dt
+import smtplib
 from dataclasses import replace
+from unittest.mock import patch
 
 import pytest
 
@@ -249,6 +251,23 @@ def test_email_login_needs_configuration() -> None:
     assert error(
         Api().request("POST", "/auth/email/start", json={"email": "a@b.c"})
     ) == (501, "email login is not configured")
+
+
+@pytest.mark.parametrize("route", ["/auth/email/start", "/auth/email/magic/start"])
+@pytest.mark.parametrize(("reply", "status"), [
+    (b"Invalid `to` field. Use a testing domain.", 400),
+    (b"Sender domain is not verified.", 502),
+])
+def test_smtp_recipient_rejection_is_a_client_error(route, reply, status) -> None:
+    api = Api(auth_config=AuthConfig(email=EmailAuthConfig(provider="smtp")))
+    with patch("game_platform.senders.smtplib.SMTP") as smtp:
+        smtp.return_value.__enter__.return_value.send_message.side_effect = (
+            smtplib.SMTPDataError(550, reply)
+        )
+        response = api.request("POST", route, json={"email": "player@example.test"})
+    assert response.status_code == status
+    if status == 400:
+        assert response.json()["detail"] == "This email address cannot receive a sign-in email"
 
 
 def test_bad_phone_numbers_and_emails_are_rejected() -> None:

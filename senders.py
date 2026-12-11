@@ -23,6 +23,10 @@ class SenderError(Exception):
     """The code couldn't be sent."""
 
 
+class EmailRecipientRejected(SenderError):
+    """The mail provider rejected the destination address."""
+
+
 class CodeSender(Protocol):
     def send_login_code(self, destination: str, code: str) -> None:
         """Sends [code] to a phone number or email address. Raises [SenderError]."""
@@ -209,6 +213,12 @@ class SmtpSender:
                     if self._username:
                         smtp.login(self._username, self._password)
                     smtp.send_message(message)
+        except smtplib.SMTPDataError as error:
+            # The provider reports an invalid destination at DATA, where a 550
+            # alone could also indicate a sender or message policy failure.
+            if error.smtp_code == 550 and error.smtp_error.startswith(b"Invalid `to` field."):
+                raise EmailRecipientRejected("This email address cannot receive a sign-in email") from error
+            raise SenderError(f"couldn't send the email: {error}") from error
         except (smtplib.SMTPException, OSError) as error:
             raise SenderError(f"couldn't send the email: {error}") from error
 
