@@ -5,7 +5,7 @@
 })(globalThis, function () {
   function start({me, video, request, changed, ended}) {
     const peers = new Map(), streams = new Map(), waiting = new Map();
-    let local, joined = false, stopped = false, timer, sequence = 0, hadPeer = false;
+    let local, stopped = false, timer, sequence = 0, hadPeer = false;
     const send = (peer, kind, data) => request('POST', '', {peer, kind, data:JSON.stringify(data)});
     function publish() { if (!stopped) changed(Object.fromEntries(streams)); }
     function close() {
@@ -14,7 +14,7 @@
       clearTimeout(timer);
       for (const {pc} of peers.values()) pc.close();
       local?.getTracks().forEach(t => t.stop());
-      if (joined) void request('DELETE', '').catch(() => {});
+      void request('DELETE', '').catch(() => {});
     }
     async function run() {
       if (!navigator.mediaDevices?.getUserMedia) throw Error('Microphone access is unavailable on this device.');
@@ -22,7 +22,6 @@
       if (stopped) { local.getTracks().forEach(t => t.stop()); return; }
       streams.set(me, local); publish();
       const {iceServers} = await request('POST', '/join');
-      joined = true;
       if (stopped) { await request('DELETE',''); return; }
       function peerFor(id) {
         if (peers.has(id)) return peers.get(id).pc;

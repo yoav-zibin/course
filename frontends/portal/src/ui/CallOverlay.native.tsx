@@ -44,7 +44,7 @@ export function CallOverlay({call,hangup,play}:Props){
   useEffect(()=>{dispatch({type:'layout',compact,positions});},[compact,positions]);
   useEffect(()=>{disposed.current=false;return()=>{
     disposed.current=true;
-    if(started.current)void api.request('DELETE',path,undefined,account).catch(()=>{});
+    void api.request('DELETE',path,undefined,account).catch(()=>{});
   };},[path,account.id,api]);
   async function receive(raw:string){
     if(disposed.current)return;

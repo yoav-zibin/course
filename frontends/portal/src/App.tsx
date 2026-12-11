@@ -469,7 +469,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
     if(!incomingCall)return;
     const next=incomingCall;
     setIncomingCall(null);setCallInvite(null);
-    if(accept)enterCall(next);
+    if(accept){setAccount(false);setInbox(false);onCloseMatchMenu();enterCall(next);}
     await run(async()=>{
       if(!accept)await p.actions.messengerRequest('POST',`/messenger/rooms/${next.room}/calls/${next.id}/decline`);
       if(notificationScope.current!==next.owner)return;
@@ -536,7 +536,7 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
           <Button danger onPress={()=>respondToCall(false)}>{copyText('Decline call')}</Button></Row>
       </Dialog>}
       {CallOverlay&&call?.owner===chatScope&&<CallOverlay key={call.id} call={call} hangup={()=>setCall(null)} play={()=>{setPickGame(v=>v+1);navigate('chats');setFriendCode('');setFriend('');setChat(call.room);}}/>}
-      {!matchMenuOpen&&!account&&!inbox&&<NotificationPrompt/>}
+      {!matchMenuOpen&&!account&&!inbox&&!incomingCall&&!call&&<NotificationPrompt/>}
       {AccountDialog&&account!==null&&<AccountDialog visible={account} onClose={()=>setAccount(false)} />}
       {inbox!==null&&<NotificationInbox visible={inbox} onClose={()=>setInbox(false)} onOpen={openNotification}/>}
     </SafeAreaView>

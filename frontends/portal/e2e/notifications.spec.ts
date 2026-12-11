@@ -280,3 +280,30 @@ test('a late refresh of the previous match cannot undo opening a turn notificati
     await expect(page.getByRole('button',{name:'Cell 2',exact:true})).toBeEnabled();
   } finally {releaseNew();releaseOld();}
 });
+
+test('dismissing a floating chat alert preserves its badge and opening a new alert enters the conversation',async({page,request})=>{
+  test.setTimeout(60_000);
+  const user=await createUser(request,uniqueName('Chat recipient'));
+  const room='a'.repeat(64),sender='friend';
+  const item=(id:string)=>({id,event:'text',title:'Ada',body:id,url:`/portal#chat=${room}&sender=${sender}&message=00000000-0000-4000-8000-000000000001`,created_at:new Date().toISOString(),read_at:null});
+  let items:ReturnType<typeof item>[]=[];
+  await loginAs(page,user);
+  await page.route('**/users/me/notifications?*',route=>route.fulfill({json:{items,next_cursor:null,unread_count:items.length}}));
+  await page.route('**/messenger/acknowledge',route=>route.fulfill({json:{ok:true}}));
+  await page.route('**/messenger/rooms/'+room+'/info',route=>route.fulfill({json:{id:room,members:{[user.id]:user.display_name,friend:'Ada'},title:''}}));
+  await page.route('**/users/me/notifications/second/read',route=>route.fulfill({json:{ok:true}}));
+  const initial=page.waitForResponse(response=>response.url().includes('/users/me/notifications?'));
+  await page.goto('/portal#matches');
+  await initial;
+  items=[item('first')];
+  await expect(page.getByTestId('notification-first')).toBeVisible({timeout:15000});
+  await page.getByRole('button',{name:'Dismiss',exact:true}).click();
+  await expect(page.getByTestId('notification-first')).toHaveCount(0);
+  await expect(page.getByTestId('toolbar-notifications')).toContainText('Unread notifications: 1');
+  items=[item('second'),...items];
+  const alert=page.getByTestId('notification-second');
+  await expect(alert).toBeVisible({timeout:15000});
+  await alert.click();
+  await expect(page).toHaveURL(new RegExp('#chat='+room+'$'));
+  await expect(page.getByRole('heading',{name:'Ada',exact:true})).toBeVisible();
+});
