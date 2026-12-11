@@ -67,6 +67,8 @@ for(const method of ['email','phone'] as const)test(`linking ${method} confirms 
     await expect(page.getByRole('heading',{name:user.display_name,exact:true})).toBeVisible();
   }
   await page.screenshot({path:info.outputPath(`linked-${method}-same-account.png`)});
+  // The profile refresh can still be inside route.fetch when the assertions finish.
+  await page.unrouteAll({behavior:'wait'});
 });
 
 test('verified-account Google linking requires confirmation, ignores closed callbacks, and links the current account',async({page,request})=>{

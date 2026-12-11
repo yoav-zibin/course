@@ -18,7 +18,7 @@ async function press(page:Page,name:string|RegExp,isMobile:boolean){
 }
 async function boardText(page:Page){return (await page.getByTestId('game-stage').innerText().catch(()=>''));}
 
-test('Castle Rows: a full match against the computer ends with a result',async({page,request,isMobile},info)=>{
+test('Castle Rows: a full match against the computer ends with a result',{tag:'@game-specific'},async({page,request,isMobile},info)=>{
   test.setTimeout(1800000);
   // The portal's sandboxed runtime frame reports this for every game
   // (Tic-tac-toe too); it is not raised by this package. Any other error fails.
