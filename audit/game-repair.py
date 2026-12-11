@@ -79,6 +79,10 @@ def tap_sequence(ui, message, frame, move, ids):
 
 
 def azul_event(ui, message, frame, move):
+    skip_recap = {"type": "tap", "id": "recap_skip"}
+    if skip_recap in offered_events(frame["scene"]):
+        frame = ui.reduce({"type": "ui_event", "event": skip_recap, "state_changed": message},
+                          frame.get("local_state"))
     view = message["view"]
     color = move["color"]
     if move["from"] == "center":
