@@ -186,13 +186,14 @@ function DraftPhoto({item}:{item:DraftItem}){
   return uri?<Image source={{uri}} accessibilityLabel="Photo attachment preview" resizeMode="contain" style={{width:160,height:120}}/>:null;
 }
 function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,back,onPeople,pickGame,muted,setMuted}:ShareProps & {muted:boolean;setMuted:(muted:boolean)=>Promise<void>;readable:boolean;pickGame:number;room:Room;me:string;scope:string;onCall:(v:Call)=>void;openInvite:(code:string)=>Promise<void>;back:()=>void;onPeople:()=>void}){
-  const {p,run,openMatch,notify}=useApp();
+  const {p,run,openMatch,notify,callGame}=useApp();
   const path='/messenger/rooms/'+room.id, feed=useFeed(path,scope);
   const [draft,setDraft]=useState(''),[games,setGames]=useState(false),[query,setQuery]=useState('');
   const [results,setResults]=useState<{id:string;name:string;allowed_player_counts?:number[]}[]>([]);
   useEffect(()=>{if(pickGame)setGames(true);},[pickGame]);
   const muteAction=usePendingAction();
   const [settings,setSettings]=useState(false);
+  const launchGame=usePendingAction();
   const [gameError,setGameError]=useState('');
   useEffect(()=>{
     if(!games)return;
@@ -290,13 +291,14 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
       <Button compact secondary onPress={()=>run(async()=>{await p.actions.messengerRequest('PUT','/messenger/blocks/'+encodeURIComponent(id));onPeople();})}>Block</Button></Row>)}
     {games&&<View style={s.section}><Field label="Find a game" value={query} onChangeText={setQuery}/>
       {gameError&&<Notice error>{gameError}</Notice>}
-      {results.filter(g=>g.allowed_player_counts?.some(n=>n>=2)??true).map(game=><Button key={game.id} compact secondary onPress={()=>run(async()=>{
+      {results.filter(g=>g.allowed_player_counts?.some(n=>n>=2)??true).map(game=><Button key={game.id} compact secondary disabled={launchGame.pending} onPress={()=>launchGame.perform(()=>run(async()=>{
+        if(callGame?.room===room.id){await callGame.start(game.id);return;}
         const count=Object.keys(room.members).length;
         const allowed=game.allowed_player_counts||[2];
         const target=allowed.find(n=>n>=count)??Math.max(...allowed);
         const match=await p.actions.messengerRequest('POST','/matches',{game_id:game.id,target_player_count:target,client_match_id:randomUUID()});
         await send('match',match.id);await openMatch(match.id,match);
-      })}>{game.name}</Button>)}
+      }))}>{game.name}</Button>)}
       {p.myMatches.filter(m=>m.match_kind==='multiplayer'&&!m.cloud_pending&&m.status!=='over').map(m=><Button key={m.id} secondary compact onPress={()=>run(()=>send('match',m.id))}>Share {matchGameName(m,p)||m.game_id} match</Button>)}</View>}
     {feed.error&&<Notice error>{feed.error}</Notice>}
     {feed.page.older!==null&&<Button compact secondary onPress={()=>run(feed.older)}>Earlier messages</Button>}

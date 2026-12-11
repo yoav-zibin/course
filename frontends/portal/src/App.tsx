@@ -1,3 +1,4 @@
+import {randomUUID} from 'expo-crypto';
 import {matchPlayerLabel} from './core/player-label';
 import {AccountScopeChangedError,visibleErrorMessage} from './core/account-scope';
 import {prepareAlertSounds,playAlertSound} from './platform/alert-sound';
@@ -506,7 +507,12 @@ function PortalApp({headerNavigation,p,boardVisible,matchFocused,matchMenuOpen,o
       : screen==='matches' ? <Matches />
       : <LocalMatches />}
   </>;
-  return <Context.Provider value={{p,notificationDelivery,notify:setNotice,run,openAccount:()=>openHeaderDialog('account'),navigate,openGame,openMatch,showSelectedMatch}}>
+  const callGame = call?.owner===chatScope && call ? {room:call.room, start:async(gameId:string,target?:number)=>{
+    const match=await p.actions.messengerRequest('POST',`/messenger/rooms/${call.room}/calls/${call.id}/matches`,
+      {game_id:gameId,target_player_count:target,nonce:randomUUID()});
+    await openMatch(match.id,match);
+  }} : undefined;
+  return <Context.Provider value={{p,callGame,notificationDelivery,notify:setNotice,run,openAccount:()=>openHeaderDialog('account'),navigate,openGame,openMatch,showSelectedMatch}}>
     <SafeAreaView style={[s.safe,{direction:getDirection()}]} edges={['top','bottom','left','right']}>
       <StatusBar style="light" />
       {!matchFocused&&<View style={{height:headerHeight}}/>}

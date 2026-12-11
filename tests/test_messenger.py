@@ -313,3 +313,29 @@ def test_attachment_delivery_retry_and_recipient_access(tmp_path, monkeypatch):
     download = path + "/attachments/" + alice + "/" + nonce
     assert api.request("GET", download, as_user=other).status_code == 404
     assert api.request("GET", download, as_user=bob).content == b"sample video"
+
+
+def test_call_game_seats_connected_players_and_host_can_move_immediately():
+    api = Api(store=query_store("call_game"))
+    host, peer, absent = [api.new_user(name) for name in ("Host", "Peer", "Absent")]
+    game_id = api.new_game(owner=host, allowed_player_counts=(2, 3))
+    room = api.ok("POST", "/messenger/rooms", as_user=host, json={"members": [peer, absent]})
+    path = "/messenger/rooms/" + room["id"]
+    call_id = str(uuid.uuid4())
+    api.ok("POST", path, as_user=host, json={"kind": "video", "nonce": call_id})
+    call = f"{path}/calls/{call_id}"
+    for uid in (peer, host):
+        api.ok("POST", call + "/join", as_user=uid)
+    request = {"game_id": game_id, "nonce": str(uuid.uuid4())}
+    assert api.request("POST", call + "/matches", as_user=absent, json=request).status_code == 410
+    started = api.ok("POST", call + "/matches", as_user=host, json=request)
+    assert started["status"] == "ongoing"
+    assert [p["user_id"] for p in started["players"]] == [host, peer]
+    assert started["turn_of_player_indices"] == [0]
+    assert api.move(started["id"], as_user=host, next_turn=1).status_code == 201
+    retry = api.ok("POST", call + "/matches", as_user=host, json=request)
+    assert retry["id"] == started["id"] and retry["move_count"] == 1
+    waiting = api.ok("POST", call + "/matches", as_user=host,
+                     json={**request, "nonce": str(uuid.uuid4()), "target_player_count": 3})
+    assert waiting["status"] == "waiting_for_players"
+    assert [p["user_id"] for p in waiting["players"]] == [host, peer]

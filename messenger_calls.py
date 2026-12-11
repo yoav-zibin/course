@@ -5,6 +5,7 @@ import hmac
 import json
 import threading
 import time
+import uuid
 from pathlib import Path
 from typing import Literal
 
@@ -16,6 +17,12 @@ class Signal(BaseModel):
     peer: str = Field(max_length=128)
     kind: Literal["offer", "answer", "candidate"]
     data: str = Field(max_length=65536)
+
+
+class CallGame(BaseModel):
+    game_id: str
+    nonce: uuid.UUID
+    target_player_count: int | None = Field(default=None, ge=2)
 
 
 def ice_servers(user):
@@ -31,8 +38,9 @@ def ice_servers(user):
 
 
 def install(app):
-    from game_platform.api import Platform, CallerId
-    from game_platform.messenger import room_for
+    from game_platform.api import Platform, CallerId, _match_out
+    from game_platform.messenger import deliver, room_for, thread
+    from game_platform.query_store import retry_transaction
     lock = threading.RLock()
     calls = {}
 
@@ -102,6 +110,40 @@ def install(app):
         with lock:
             peers = active(platform, room_id, call_id, caller_id, True)
             return {"peers": list(peers), "iceServers": ice_servers(caller_id)}
+
+    @app.post(prefix + "/matches")
+    def play(room_id: str, call_id: str, body: CallGame, platform: Platform, caller_id: CallerId):
+        with lock:
+            players = list(active(platform, room_id, call_id, caller_id))
+        store = platform._store
+        match_id = str(uuid.uuid5(uuid.NAMESPACE_URL, json.dumps([room_id, call_id, caller_id, str(body.nonce)])))
+
+        def create():
+            previous = store.get_match(match_id)
+            if previous:
+                if previous.owner_user_id != caller_id or previous.game_id != body.game_id:
+                    raise HTTPException(409, "Game request already used")
+                return previous
+            if len(players) < 2:
+                raise HTTPException(409, "Wait for another player to join the call")
+            users = [platform._opponent_account(uid) for uid in players]
+            if any(not user or user.id != uid or user.blocked_user_ids.intersection(players)
+                   for uid, user in zip(players, users)):
+                raise HTTPException(403, "Call unavailable")
+            counts = platform._get_live_game(body.game_id).rules.allowed_player_counts
+            target = body.target_player_count or min((n for n in counts if n >= len(players)), default=0)
+            if target < len(players):
+                raise HTTPException(409, "Choose a game with enough seats for everyone on the call")
+            match = platform.create_match(caller_id=caller_id, game_id=body.game_id,
+                                          client_match_id=match_id, target_player_count=target)
+            for uid in players:
+                if uid != caller_id:
+                    match = platform._join(match, caller_id=uid, added_by_owner=True)
+            deliver(platform, thread(platform, players), caller_id, "match", match.invite_code, body.nonce)
+            return match
+
+        match = retry_transaction(store, create)
+        return _match_out(platform, match, caller_id=caller_id)
 
     @app.get(prefix)
     def poll(room_id: str, call_id: str, platform: Platform, caller_id: CallerId, after: int = 0):

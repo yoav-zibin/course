@@ -187,7 +187,7 @@ export function Catalog({viewport}: {viewport: CatalogViewport}) {
 type PlayMode = 'computer' | 'online' | 'pass' | 'random';
 
 export function GameDetail() {
-  const {p,run,openAccount,showSelectedMatch} = useApp(),t=useText();
+  const {p,run,openAccount,showSelectedMatch,callGame} = useApp(),t=useText();
   const {width}=useWindowDimensions();
   // Catalog cards already include the available player counts. A player can
   // set up a match while the full, version-checked package is downloading.
@@ -276,6 +276,11 @@ export function GameDetail() {
     setStarting(mode);
     if(online)setSetupError('');
     try {
+      if(online&&callGame&&!stake&&!speed){
+        await callGame.start(game.id,players);
+        setOnlineSetup(false);
+        return;
+      }
       const match=mode==='random'
         ? await p.actions.matchRandomOpponent(game.id,players)
         : online
