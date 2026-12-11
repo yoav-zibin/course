@@ -727,7 +727,8 @@ export class PortalStore {
         : Promise.resolve();
       subscribeI18n(() => this.localize());
       this.paginated = Object.keys(snapshot.responses).some(key=>key.startsWith('/v2/'));
-      const capabilities = localOnly ? Promise.resolve() : this.api.request('GET','/storage/capabilities').then(result=>{
+      const capabilityKey='buildplay.capabilities.'+encodeURIComponent(base);
+      const applyCapabilities=(result:Record<string,unknown>)=>{
         this.paginated=result.pagination===true;
         this.messengerDelta=result.messenger_delta===true;
         this.supportsSavedContacts=result.saved_contacts===true;
@@ -735,7 +736,21 @@ export class PortalStore {
         this.paginatedCarousels=result.game_carousels===true;
         this.categoryCarousels=result.catalog_carousels===true;
         if (!this.categoryCarousels) this.patch({gameCategories: [], categoryGames: {}});
-      }).catch(()=>{}).finally(()=>{this.carouselCapabilitiesKnown=true;});
+      };
+      let receivedCapabilities=false;
+      const refreshCapabilities=async()=>{
+        const result=await this.api.request('GET','/storage/capabilities');
+        applyCapabilities(result);
+        receivedCapabilities=true;
+        await storage.setItem(capabilityKey,JSON.stringify(result)).catch(()=>{});
+      };
+      const capabilities=localOnly?Promise.resolve():(async()=>{
+        try {
+          const saved=await storage.getItem(capabilityKey);
+          if(saved)applyCapabilities(JSON.parse(saved));
+        }catch{/* An unavailable cache still permits a fresh capability request. */}
+        if(isOnline())await refreshCapabilities();
+      })().catch(()=>{}).finally(()=>{this.carouselCapabilitiesKnown=true;});
       let showLocalData!:()=>void;
       const localReady=new Promise<void>(resolve=>{showLocalData=resolve;});
       const translations=configureI18n(base,account?.locale,localOnly,showLocalData).catch(()=>{}).finally(showLocalData);
@@ -747,7 +762,11 @@ export class PortalStore {
         this.stopConnectivity=watchConnectivity(online=>{
           const reconnected=online&&!lastOnline;lastOnline=online;
           this.patch({network:online});
-          if(reconnected){this.retryAfter=0;void this.refresh().catch(()=>{});}
+          if(reconnected){
+            this.retryAfter=0;
+            const capabilities=receivedCapabilities?undefined:refreshCapabilities().catch(()=>{});
+            void this.refresh(capabilities).catch(()=>{});
+          }
         });
       }
       await Promise.all([translations,initialRefresh]);
@@ -2136,6 +2155,7 @@ export class PortalStore {
       guard();
       await this.saveAddressBook(book, guard);
     },
+    dailyPanel:()=>this.read('/me/daily-panel'),
     queueChat:(room:string,id:string,text:string,file?:Blob)=>this.queueChat(room,id,text,file),
     removeChatDraft:(id:string)=>this.removeChatDraft(id),
     messengerRequest: (method: string,path:string,body?:unknown) => this.request(method,path,body),

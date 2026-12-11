@@ -27,7 +27,7 @@ export function DailyPanel() {
     };
     (async () => {
       try {
-        const result: DailyPanelData = await p.actions.request('GET', '/me/daily-panel');
+        const result: DailyPanelData = await p.actions.dailyPanel();
         if (current) setPanel(result);
       } catch (failure) {
         if (current) setError(failure instanceof Error ? failure.message : String(failure));
@@ -36,7 +36,7 @@ export function DailyPanel() {
     return () => {
       current = false;
     };
-  }, [accountId, p.baseUrl]);
+  }, [accountId, p.baseUrl, p.network]);
 
   let content: React.ReactNode;
   if (!p.account) {
@@ -44,6 +44,8 @@ export function DailyPanel() {
       <Copy muted>{copyText('Log in to see your streak, daily challenges and token grant.')}</Copy>
       <Row><Button compact secondary onPress={openAccount}>{copyText('Log in')}</Button></Row>
     </>;
+  } else if (error && !p.network) {
+    content = <Copy muted>{copyText('Offline')}</Copy>;
   } else if (error) {
     content = <Copy style={{color: colors.error}}>{error}</Copy>;
   } else if (!panel) {
