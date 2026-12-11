@@ -865,9 +865,11 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     {display.scene.controls.map(control=><SceneControl key={control.id} control={control} enabled={controlEnabled(control,active,localActive)} dispatch={dispatch} fontFamily={fontOf(spec)}/>)}
   </View> : null;
   const cameraControlsEnabled=spec.viewport.camera_controls===true&&spec.viewport.camera_enabled!==false;
-  const fittedBoardWidth=Math.min(width,height*bounds.width/bounds.height);
-  const showSideCameraControls=!showToolbar&&cameraControlsEnabled&&framed&&width>height&&
-    height>=170&&(width-fittedBoardWidth)/2>=64;
+  const focusedCameraControls=!showToolbar&&cameraControlsEnabled&&framed;
+  // Use the full frame so adding the button row cannot change the layout decision.
+  const fittedBoardWidth=Math.min(width,(frameHeight??0)*bounds.width/bounds.height);
+  const showSideCameraControls=focusedCameraControls&&width>frameHeight&&
+    frameHeight>=170&&(width-fittedBoardWidth)/2>=64;
   const cameraTools=(vertical=false)=><View style={vertical?styles.cameraColumn:styles.row}>
     <Tool label={copyText("Zoom out")} text="−" disabled={camera.zoom<=.25} onPress={()=>zoomTo(camera.zoom/1.5)}/>
     <Tool label={copyText("Reset board view")} text="1:1" onPress={()=>setSafeCamera({zoom:1,x:0,y:0})}/>
@@ -883,7 +885,7 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
     {!boardPresentation?.controlsBelowBoard&&controls}
     {boardInput.wrapCanvas?boardInput.wrapCanvas(boardCanvas):boardCanvas}
     {boardPresentation?.controlsBelowBoard&&controls}
-    {showSideCameraControls&&cameraTools(true)}
+    {focusedCameraControls&&cameraTools(showSideCameraControls)}
   </View>;
 }
 
