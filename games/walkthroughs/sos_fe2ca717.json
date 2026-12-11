@@ -22,7 +22,7 @@
         }
       },
       {
-        "text": "Player 1 · Place S in row 3, column 1. Making an SOS earns another turn right away.",
+        "text": "Player 1 places an S at the left edge of the third row. It can become an endpoint for a future SOS, but no word is complete yet, so the turn passes.",
         "move": {
           "cell": 14,
           "letter": "S"
@@ -35,43 +35,43 @@
       "Two players take turns writing S or O on a 7 by 7 grid to form the word SOS; each SOS scores a point and earns another turn, and the most SOS when the grid is full wins.": "يكتب لاعبان بالتناوب حرف S أو O في شبكة 7 في 7 لتكوين كلمة SOS؛ كل SOS يمنح نقطة ودورًا إضافيًا، ويفوز من لديه أكبر عدد من SOS عند امتلاء الشبكة.",
       "Player 1 · Place S in row 2, column 7. Place an S to supply one endpoint of a future word. Alone it cannot score.": "اللاعب 1 · ضع S في الصف 2، العمود 7. ضع حرف S لتوفر نقطة نهاية لكلمة مستقبلية. وحدها لا يمكن أن يسجل.",
       "Player 2 · Place S in row 2, column 6. Place another S while looking for a line that could take an O between matching endpoints. Both players can use the shared letters.": "اللاعب 2 · ضع S في الصف 2، العمود 6. ضع S آخر أثناء البحث عن خط يمكن أن يأخذ O بين نقاط النهاية المطابقة. يمكن لكل من اللاعبين استخدام الحروف المشتركة.",
-      "Player 1 · Place S in row 3, column 1. Making an SOS earns another turn right away.": "اللاعب 1 · ضع S في الصف 3، العمود 1. تكوين SOS يمنح دورًا آخر فورًا."
+      "Player 1 places an S at the left edge of the third row. It can become an endpoint for a future SOS, but no word is complete yet, so the turn passes.": "يضع اللاعب 1 S على الحافة اليسرى للصف الثالث. يمكن أن تصبح نقطة نهاية لـ SOS في المستقبل ، ولكن لم تكتمل أي كلمة بعد ، وبالتالي يمر الدور."
     },
     "de": {
       "Two players take turns writing S or O on a 7 by 7 grid to form the word SOS; each SOS scores a point and earns another turn, and the most SOS when the grid is full wins.": "Zwei Spieler schreiben abwechselnd S oder O in ein 7-mal-7-Raster, um das Wort SOS zu bilden; jedes SOS gibt einen Punkt und einen weiteren Zug, und wer bei vollem Raster die meisten SOS hat, gewinnt.",
       "Player 1 · Place S in row 2, column 7. Place an S to supply one endpoint of a future word. Alone it cannot score.": "Spieler 1 · Setze S in Zeile 2, Spalte 7. Platzieren Sie ein S, um einen Endpunkt eines zukünftigen Wortes zu liefern. Alleine kann es nicht punkten.",
       "Player 2 · Place S in row 2, column 6. Place another S while looking for a line that could take an O between matching endpoints. Both players can use the shared letters.": "Spieler 2 · Setze S in Zeile 2, Spalte 6. Platzieren Sie ein weiteres S, während Sie nach einer Zeile suchen, die eine O zwischen passenden Endpunkten nehmen könnte. Beide Spieler können die geteilten Buchstaben verwenden.",
-      "Player 1 · Place S in row 3, column 1. Making an SOS earns another turn right away.": "Spieler 1 · Setze S in Zeile 3, Spalte 1. Ein SOS gibt sofort einen weiteren Zug."
+      "Player 1 places an S at the left edge of the third row. It can become an endpoint for a future SOS, but no word is complete yet, so the turn passes.": "Spieler 1 platziert ein S am linken Rand der dritten Reihe. Es kann ein Endpunkt für ein zukünftiges SOS werden, aber noch kein Wort ist vollständig, so dass der Turn vorbei ist."
     },
     "es": {
       "Two players take turns writing S or O on a 7 by 7 grid to form the word SOS; each SOS scores a point and earns another turn, and the most SOS when the grid is full wins.": "Dos jugadores escriben por turnos S u O en una cuadrícula de 7 por 7 para formar la palabra SOS; cada SOS suma un punto y da otro turno, y gana quien tenga más SOS cuando la cuadrícula se complete.",
       "Player 1 · Place S in row 2, column 7. Place an S to supply one endpoint of a future word. Alone it cannot score.": "Jugador 1 · Pon S en fila 2, columna 7. Coloque una S para proporcionar un punto final de una palabra futura. Solo no puede anotar.",
       "Player 2 · Place S in row 2, column 6. Place another S while looking for a line that could take an O between matching endpoints. Both players can use the shared letters.": "Jugador 2 · Pon S en fila 2, columna 6. Coloca otro S mientras buscas una línea que pueda tomar una O entre los puntos finales coincidentes. Ambos jugadores pueden usar las letras compartidas.",
-      "Player 1 · Place S in row 3, column 1. Making an SOS earns another turn right away.": "Jugador 1 · Pon S en fila 3, columna 1. Formar un SOS da otro turno de inmediato."
+      "Player 1 places an S at the left edge of the third row. It can become an endpoint for a future SOS, but no word is complete yet, so the turn passes.": "El jugador 1 coloca un S en el borde izquierdo de la tercera fila. Puede convertirse en un punto final para un futuro SOS, pero ninguna palabra está completa todavía, por lo que la vuelta pasa."
     },
     "fr": {
       "Two players take turns writing S or O on a 7 by 7 grid to form the word SOS; each SOS scores a point and earns another turn, and the most SOS when the grid is full wins.": "Deux joueurs écrivent à tour de rôle S ou O sur une grille de 7 sur 7 pour former le mot SOS ; chaque SOS rapporte un point et donne un tour supplémentaire, et le plus grand nombre de SOS à grille pleine l'emporte.",
       "Player 1 · Place S in row 2, column 7. Place an S to supply one endpoint of a future word. Alone it cannot score.": "Joueur 1 · Posez S en ligne 2, colonne 7. Placez un S pour fournir un point d'arrêt d'un mot futur. Seul il ne peut pas marquer.",
       "Player 2 · Place S in row 2, column 6. Place another S while looking for a line that could take an O between matching endpoints. Both players can use the shared letters.": "Joueur 2 · Posez S en ligne 2, colonne 6. Placez un autre S en cherchant une ligne qui pourrait prendre un O entre les paramètres correspondants. Les deux joueurs peuvent utiliser les lettres partagées.",
-      "Player 1 · Place S in row 3, column 1. Making an SOS earns another turn right away.": "Joueur 1 · Posez S en ligne 3, colonne 1. Former un SOS donne immédiatement un autre tour."
+      "Player 1 places an S at the left edge of the third row. It can become an endpoint for a future SOS, but no word is complete yet, so the turn passes.": "Le joueur 1 place un S au bord gauche de la troisième rangée. Il peut devenir un point d'arrêt pour un futur SOS, mais aucun mot n'est encore complet, donc le tour passe."
     },
     "hi": {
       "Two players take turns writing S or O on a 7 by 7 grid to form the word SOS; each SOS scores a point and earns another turn, and the most SOS when the grid is full wins.": "दो खिलाड़ी 7 गुणा 7 के ग्रिड पर बारी-बारी से S या O लिखकर SOS शब्द बनाते हैं; प्रत्येक SOS पर 1 अंक मिलता है और एक और बारी मिलती है, और ग्रिड भरने पर सबसे अधिक SOS वाला खिलाड़ी जीतता है।",
       "Player 1 · Place S in row 2, column 7. Place an S to supply one endpoint of a future word. Alone it cannot score.": "खिलाड़ी 1 · पंक्ति 2, स्तंभ 7 में S रखें. भविष्य के एक छोर बिन्दु को प्रदान करने के लिए एक एस को रखें.",
       "Player 2 · Place S in row 2, column 6. Place another S while looking for a line that could take an O between matching endpoints. Both players can use the shared letters.": "खिलाड़ी 2 · पंक्ति 2, स्तंभ 6 में S रखें. एक और लक्षणपर जहाँ से मेल खाती बिन्दुओं के बीच एक पंक्ति देख रहे हों वहाँ एक और स्थान रखें. दोनों खिलाड़ी अक्षर का प्रयोग करके अक्षर लगा सकते हैं.",
-      "Player 1 · Place S in row 3, column 1. Making an SOS earns another turn right away.": "खिलाड़ी 1 · पंक्ति 3, स्तंभ 1 में S रखें. SOS बनाने पर तुरंत एक और बारी मिलती है।"
+      "Player 1 places an S at the left edge of the third row. It can become an endpoint for a future SOS, but no word is complete yet, so the turn passes.": "खिलाड़ी 1 तीसरे पंक्ति के बाएँ किनारे पर एक S स्थान. यह भविष्य के लिए एक अंत बिन्दु बन सकता है, लेकिन कोई शब्द अब तक पूरा नहीं हुआ है, तो बारी."
     },
     "pt": {
       "Two players take turns writing S or O on a 7 by 7 grid to form the word SOS; each SOS scores a point and earns another turn, and the most SOS when the grid is full wins.": "Dois jogadores escrevem, por turnos, S ou O numa grelha de 7 por 7 para formar a palavra SOS; cada SOS vale um ponto e dá outra jogada, e vence quem tiver mais SOS quando a grelha estiver cheia.",
       "Player 1 · Place S in row 2, column 7. Place an S to supply one endpoint of a future word. Alone it cannot score.": "Jogador 1 · Coloque S na linha 2, coluna 7. Coloque um S para fornecer um ponto final de uma palavra futura. Sozinho ele não pode marcar.",
       "Player 2 · Place S in row 2, column 6. Place another S while looking for a line that could take an O between matching endpoints. Both players can use the shared letters.": "Jogador 2 · Coloque S na linha 2, coluna 6. Coloque outro S enquanto procura uma linha que poderia tirar um O entre os endpoints correspondentes. Ambos os jogadores podem usar as letras compartilhadas.",
-      "Player 1 · Place S in row 3, column 1. Making an SOS earns another turn right away.": "Jogador 1 · Coloque S na linha 3, coluna 1. Formar um SOS dá logo outra jogada."
+      "Player 1 places an S at the left edge of the third row. It can become an endpoint for a future SOS, but no word is complete yet, so the turn passes.": "O jogador 1 coloca um S na extremidade esquerda da terceira linha. Pode tornar-se um ponto final para um SOS futuro, mas nenhuma palavra está completa ainda, por isso a volta passa."
     },
     "zh": {
       "Two players take turns writing S or O on a 7 by 7 grid to form the word SOS; each SOS scores a point and earns another turn, and the most SOS when the grid is full wins.": "两名玩家轮流在 7×7 网格中写下 S 或 O 来组成 SOS；每组成一个 SOS 得 1 分并可再走一步，网格填满时 SOS 最多者获胜。",
       "Player 1 · Place S in row 2, column 7. Place an S to supply one endpoint of a future word. Alone it cannot score.": "玩家 1 · 将 S 放在第 2 行第 7 列. 将 S 放置为未来单词的终点。单词无法得分。",
       "Player 2 · Place S in row 2, column 6. Place another S while looking for a line that could take an O between matching endpoints. Both players can use the shared letters.": "玩家 2 · 将 S 放在第 2 行第 6 列. 另放 S , 寻找匹配端点之间可以取 O 的线条。 双方可以使用共享字母 。",
-      "Player 1 · Place S in row 3, column 1. Making an SOS earns another turn right away.": "玩家 1 · 将 S 放在第 3 行第 1 列. 组成 SOS 可立即再走一步。"
+      "Player 1 places an S at the left edge of the third row. It can become an endpoint for a future SOS, but no word is complete yet, so the turn passes.": "玩家 1 在第三行左边缘放置 S。 它可以成为未来SOS 的终点, 但还没有完整的消息, 所以转弯路口 。"
     }
   }
 }

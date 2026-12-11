@@ -20,7 +20,7 @@
         }
       },
       {
-        "text": "Player 1 · Place a cow at point 3. Each player has twelve cows.",
+        "text": "Dark takes point 3. Light already occupies point 2 between Dark’s two cows, so this does not make a mill. Look for another marked line through the new cow.",
         "move": {
           "place": 2
         }
@@ -32,43 +32,43 @@
       "Reduce the opponent to two cows, or block them completely, to win.": "خفض المعارض إلى اثنين من الأبقار، أو حجبها تماما، للفوز.",
       "Player 1 · Place a cow at point 1. Place the first cow on an intersection that can lead to a line of three. The other cows must fill the remaining points of a mill.": "اللاعب 1 · ضع بقرة عند النقطة 1. ضع البقرة الأولى على تقاطع يمكن أن يؤدي إلى خط من ثلاثة. يجب على الأبقار الأخرى ملء النقاط المتبقية من مطحنة.",
       "Player 2 · Place a cow at point 2. The opponent places a cow while that point is still free. Interrupting a possible mill can be as valuable as starting one.": "اللاعب 2 · ضع بقرة عند النقطة 2. يضع الخصم بقرة بينما لا تزال هذه النقطة حرة. يمكن أن يكون تعطيل مطحنة محتملة ذات قيمة مثل بدء تشغيل واحدة.",
-      "Player 1 · Place a cow at point 3. Each player has twelve cows.": "اللاعب 1 · ضع بقرة عند النقطة 3. كل لاعب لديه اثني عشر البقرة."
+      "Dark takes point 3. Light already occupies point 2 between Dark’s two cows, so this does not make a mill. Look for another marked line through the new cow.": "يأخذ الظلام نقطة 3. الضوء يحتل بالفعل نقطة 2 بين بقرتي الظلام ، لذلك هذا لا يجعل مطحنة. ابحث عن خط آخر ملحوظ من خلال البقرة الجديدة."
     },
     "de": {
       "Reduce the opponent to two cows, or block them completely, to win.": "Reduzieren Sie den Gegner auf zwei Kühe, oder blockieren Sie sie völlig, um zu gewinnen.",
       "Player 1 · Place a cow at point 1. Place the first cow on an intersection that can lead to a line of three. The other cows must fill the remaining points of a mill.": "Spieler 1 · Kuh auf Punkt 1 setzen. Die erste Kuh auf eine Kreuzung stellen, die zu einer Linie von drei führen kann. Die anderen Kühe müssen die restlichen Punkte einer Mühle füllen.",
       "Player 2 · Place a cow at point 2. The opponent places a cow while that point is still free. Interrupting a possible mill can be as valuable as starting one.": "Spieler 2 · Kuh auf Punkt 2 setzen. Der Gegner platziert eine Kuh, solange dieser Punkt noch frei ist. Unterbrechung einer möglichen Mühle kann so wertvoll sein wie eine Startung.",
-      "Player 1 · Place a cow at point 3. Each player has twelve cows.": "Spieler 1 · Kuh auf Punkt 3 setzen. Jeder Spieler hat zwölf Kühe."
+      "Dark takes point 3. Light already occupies point 2 between Dark’s two cows, so this does not make a mill. Look for another marked line through the new cow.": "Dunkel nimmt Punkt 3. Licht nimmt bereits Punkt 2 zwischen Dark . Zwei Kühe, so dass dies keine Mühle. Suchen Sie nach einer anderen markierten Linie durch die neue Kuh."
     },
     "es": {
       "Reduce the opponent to two cows, or block them completely, to win.": "Reduce al oponente a dos vacas, o bloquea completamente, para ganar.",
       "Player 1 · Place a cow at point 1. Place the first cow on an intersection that can lead to a line of three. The other cows must fill the remaining points of a mill.": "Jugador 1 · Colocar una vaca en el punto 1. Colocar la primera vaca en una intersección que puede conducir a una línea de tres. Las otras vacas deben llenar los puntos restantes de un molino.",
       "Player 2 · Place a cow at point 2. The opponent places a cow while that point is still free. Interrupting a possible mill can be as valuable as starting one.": "Jugador 2 · Colocar una vaca en el punto 2. El oponente coloca una vaca mientras que ese punto es todavía libre. Interrumpir un posible molino puede ser tan valioso como empezar uno.",
-      "Player 1 · Place a cow at point 3. Each player has twelve cows.": "Jugador 1 · Colocar una vaca en el punto 3. Cada jugador tiene doce vacas."
+      "Dark takes point 3. Light already occupies point 2 between Dark’s two cows, so this does not make a mill. Look for another marked line through the new cow.": "La oscuridad toma punto 3. La luz ya ocupa el punto 2 entre las dos vacas de la oscuridad, por lo que esto no hace un molino. Busque otra línea marcada a través de la nueva vaca."
     },
     "fr": {
       "Reduce the opponent to two cows, or block them completely, to win.": "Réduisez l'adversaire à deux vaches, ou les bloquez complètement, pour gagner.",
       "Player 1 · Place a cow at point 1. Place the first cow on an intersection that can lead to a line of three. The other cows must fill the remaining points of a mill.": "Joueur 1 · Poser une vache au point 1. Placer la première vache sur une intersection qui peut mener à une ligne de trois. Les autres vaches doivent remplir les points restants d'un moulin.",
       "Player 2 · Place a cow at point 2. The opponent places a cow while that point is still free. Interrupting a possible mill can be as valuable as starting one.": "Joueur 2 · Poser une vache au point 2. L'adversaire place une vache alors que ce point est encore libre. Interruption d'un moulin possible peut être aussi précieux que le démarrage.",
-      "Player 1 · Place a cow at point 3. Each player has twelve cows.": "Joueur 1 · Poser une vache au point 3. Chaque joueur a douze vaches."
+      "Dark takes point 3. Light already occupies point 2 between Dark’s two cows, so this does not make a mill. Look for another marked line through the new cow.": "Dark prend le point 3. La lumière occupe déjà le point 2 entre Dark , deux vaches, donc cela ne fait pas un moulin. Cherchez une autre ligne marquée à travers la nouvelle vache."
     },
     "hi": {
       "Reduce the opponent to two cows, or block them completely, to win.": "विरोधी को दो गाय तक कम करें, या उन्हें जीतने के लिए पूरी तरह से अवरुद्ध करें।",
       "Player 1 · Place a cow at point 1. Place the first cow on an intersection that can lead to a line of three. The other cows must fill the remaining points of a mill.": "खिलाड़ी 1 · बिंदु 1 पर गाय रखें. दूसरी गायों को चक्की के बचे हुए बिन्दुओं को भरना चाहिए ।",
       "Player 2 · Place a cow at point 2. The opponent places a cow while that point is still free. Interrupting a possible mill can be as valuable as starting one.": "खिलाड़ी 2 · बिंदु 2 पर गाय रखें. एक और तरीका है, चक्की को काटकर बनाना ।",
-      "Player 1 · Place a cow at point 3. Each player has twelve cows.": "खिलाड़ी 1 · बिंदु 3 पर गाय रखें. प्रत्येक खिलाड़ी के पास 12 गाय हैं।"
+      "Dark takes point 3. Light already occupies point 2 between Dark’s two cows, so this does not make a mill. Look for another marked line through the new cow.": "गहरे रंग के क्षेत्र में, प्रकाश अब तक आता है और दूसरा है, बीज ।"
     },
     "pt": {
       "Reduce the opponent to two cows, or block them completely, to win.": "Reduzir o oponente para duas vacas, ou bloqueá-las completamente, para ganhar.",
       "Player 1 · Place a cow at point 1. Place the first cow on an intersection that can lead to a line of three. The other cows must fill the remaining points of a mill.": "Jogador 1 · Colocar uma vaca no ponto 1. Coloque a primeira vaca em uma interseção que pode levar a uma linha de três. As outras vacas devem preencher os pontos restantes de um moinho.",
       "Player 2 · Place a cow at point 2. The opponent places a cow while that point is still free. Interrupting a possible mill can be as valuable as starting one.": "Jogador 2 · Colocar uma vaca no ponto 2. O adversário coloca uma vaca enquanto que esse ponto ainda é livre. Interromper um moinho possível pode ser tão valioso como começar um.",
-      "Player 1 · Place a cow at point 3. Each player has twelve cows.": "Jogador 1 · Colocar uma vaca no ponto 3. Cada jogador tem 12 vacas."
+      "Dark takes point 3. Light already occupies point 2 between Dark’s two cows, so this does not make a mill. Look for another marked line through the new cow.": "Dark toma ponto 3. A luz já ocupa ponto 2 entre as duas vacas Dark, por isso isso não faz um moinho. Procure outra linha marcada através da nova vaca."
     },
     "zh": {
       "Reduce the opponent to two cows, or block them completely, to win.": "将对手减少到两只牛,或者完全阻止他们,以获胜。",
       "Player 1 · Place a cow at point 1. Place the first cow on an intersection that can lead to a line of three. The other cows must fill the remaining points of a mill.": "玩家 1 · 在第 1 点放置牛棋. 将第一只牛放在一个交叉路口上,可以导致一条三线。其他牛必须填满磨坊的剩余点。",
       "Player 2 · Place a cow at point 2. The opponent places a cow while that point is still free. Interrupting a possible mill can be as valuable as starting one.": "玩家 2 · 在第 2 点放置牛棋. 对手在那个点还自由的时候放一只牛。 中断一个可能的磨坊可能和开始一个一样重要。",
-      "Player 1 · Place a cow at point 3. Each player has twelve cows.": "玩家 1 · 在第 3 点放置牛棋. 每个玩家都有12只牛。"
+      "Dark takes point 3. Light already occupies point 2 between Dark’s two cows, so this does not make a mill. Look for another marked line through the new cow.": "黑暗第3点 。 光已经占据了黑暗两头牛之间的第2点,所以这不会造一个磨坊。 寻找新牛的另一条标志线。"
     }
   }
 }

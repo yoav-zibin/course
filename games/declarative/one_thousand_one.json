@@ -4657,10 +4657,15 @@
         "How to play": "طريقة اللعب",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "لا يوجد رابح في البداية. عندما تقود بملك أو ملكة وأنت تملك قرينه، يمكنك إعلان ذلك الزواج: يصبح اللون هو الرابح ويسجل 100 للأندية، 80 للبستوني، 60 للقلوب، 40 للديناري — لكن فقط إذا فزت بأكلة في الجولة.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "اربح الأكلات لالتقاط الأوراق: الآسات بـ11، والعشرات بـ10، والملوك بـ4، والملكات بـ3، والأولاد بـ2. بينما تبقى الرزمة يمكنك لعب أي ورقة؛ وبعد نفادها يجب أن تتبع اللون، وأن تتجاوز الورقة المقودة إن استطعت، أو تلعب رابحًا إن لم تستطع الاتباع.",
-        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "أول لاعب يصل إلى 1001 نقطة يفوز فورًا؛ وإلا يفوز المجموع الأعلى بعد الجولة الثالثة.",
-        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "اللاعب 1 · العب 9♣. ثماني أوراق لكل لاعب من مجموعة من 24 ورقة (آس، عشرة، ملك، ملكة، ولد، تسعة).",
-        "Player 2 · Play 9♠. There is no trump at first.": "اللاعب 2 · العب 9♠. لا يوجد رابح في البداية.",
-        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "اللاعب 1 · العب 9♦. تحدّد الورقة الأولى النوع الافتتاحي. قارن بها الردود مع اكتمال اللمّة."
+        "Take tricks to collect card points and declare king–queen pairs for bonuses. Reach 1001 first, or have the higher total after three deals.": "اكسب اللمّات لتجمع نقاط الأوراق، وأعلن عن زوج الملك والملكة من النوع نفسه لتحصل على مكافأة. فُز ببلوغ 1001 أولًا أو بالتقدم في النقاط بعد ثلاث توزيعات.",
+        "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "ابدأ بورقة 9♣. التسعة قيمتها صفر، فتستطيع أن ترى رد الخصم وتحتفظ بورقتَي الآس.",
+        "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "ارمِ 9♠. ما دام هناك ورق للسحب، يمكنك الاحتفاظ بأوراق ♣ القوية. لا يوجد حكم، لذا تفوز ورقة ♣ التي بدأت اللمّة، لكن التسعتين لا تعطيان نقاطًا.",
+        "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "ابدأ الآن بورقة A♦. إنها أعلى ورقة من نوع ♦، ونقاطها الإحدى عشرة مضمونة ما دام لا يوجد حكم.",
+        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "ارمِ 9♥ كي لا تمنح الخصم نقاطًا إضافية. يفوز الآس بإحدى عشرة نقطة، ويسحب الفائز أولًا ثم يبدأ اللمّة التالية.",
+        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "ابدأ بورقة J♥ التي سحبتها للتو. تخاطر بنقطتين فقط وتحتفظ بورقة A♣ لوقت لاحق.",
+        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "خذ J♥ بورقة 10♥. تتغلب العشرة على الشاب وتكسب 12 نقطة، وتحصل على حق البدء الذي تحتاجه لإعلان زوج ♥.",
+        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "ابدأ بورقة Q♥ وأعلن زوج K♥ وQ♥. يصبح ♥ حكمًا، واللمّة التي فزت بها سابقًا تضمن لك مكافأة الستين نقطة.",
+        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "ارمِ 9♦ لتحتفظ بورقة J♦ ولا تمنح الملكة نقاطًا إضافية. يسحب اللاعبان آخر ورقتين. ابتداءً من اللمّة التالية عليك اتباع النوع والتغلب على الورقة الأولى إن أمكن."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -4718,10 +4723,15 @@
         "How to play": "So wird gespielt",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "Zunächst gibt es keinen Trumpf. Wer mit einem König oder einer Dame ausspielt und das Gegenstück hält, kann diese Mariage ansagen: Die Farbe wird Trumpf und zählt 100 für Kreuz, 80 für Pik, 60 für Herz, 40 für Karo — aber nur, wenn man in dem Spiel einen Stich macht.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "Gewinne Stiche, um Karten zu fangen: Asse zählen 11, Zehnen 10, Könige 4, Damen 3, Buben 2. Solange der Talon reicht, darf man jede Karte spielen; ist er leer, muss man die Farbe bedienen, die angespielte Karte überbieten, wenn man kann, oder trumpfen, wenn man nicht bedienen kann.",
-        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "Wer zuerst 1001 Punkte erreicht, gewinnt sofort; sonst gewinnt nach dem dritten Spiel die höhere Summe.",
-        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "Spieler 1 · 9♣ spielen. Jeder erhält acht Karten aus einem Blatt mit 24 Karten (Ass, Zehn, König, Dame, Bube, Neun).",
-        "Player 2 · Play 9♠. There is no trump at first.": "Spieler 2 · 9♠ spielen. Zunächst gibt es keinen Trumpf.",
-        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Spieler 1 · 9♦ spielen. Die erste Karte gibt die angespielte Farbe vor. Vergleiche damit die weiteren Karten im Stich."
+        "Take tricks to collect card points and declare king–queen pairs for bonuses. Reach 1001 first, or have the higher total after three deals.": "Gewinne Stiche, um Kartenpunkte zu sammeln, und melde König-Dame-Paare für Prämien. Erreiche zuerst 1001 Punkte oder führe nach drei Runden.",
+        "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "Spiele 9♣ aus. Eine Neun zählt null Punkte. So kannst du die Reaktion abwarten und beide Asse behalten.",
+        "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "Wirf 9♠ ab. Solange der Stapel reicht, kannst du deine starken Kreuzkarten behalten. Ohne Trumpf gewinnt das ausgespielte Kreuz, doch die beiden Neunen zählen nichts.",
+        "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "Spiele A♦ aus. Das Ass ist die höchste Karokarte. Seine elf Punkte sind sicher, solange es keinen Trumpf gibt.",
+        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "Wirf 9♥ ab, damit du keine weiteren Punkte abgibst. Das Ass gewinnt elf Punkte. Wer den Stich macht, zieht zuerst und spielt wieder aus.",
+        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "Spiele den gerade gezogenen J♥ aus. Du riskierst nur zwei Punkte und behältst A♣ für später.",
+        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "Stich den J♥ mit 10♥. Die Zehn schlägt den Buben und holt zwölf Punkte. Jetzt hast du das Ausspiel, das du für dein Herzpaar brauchst.",
+        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "Spiele Q♥ aus und melde das Paar K♥–Q♥. Herz wird Trumpf, und der bereits gewonnene Stich sichert dir die Prämie von 60 Punkten.",
+        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "Wirf 9♦ ab. So behältst du J♦ und gibst der Dame keine weiteren Punkte. Beide ziehen die letzten Karten. Ab dem nächsten Stich musst du Farbe bedienen und die ausgespielte Karte schlagen, wenn du kannst."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -4779,10 +4789,15 @@
         "How to play": "Cómo jugar",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "Al principio no hay triunfo. Cuando sales con un rey o una reina teniendo su pareja, puedes declarar ese matrimonio: el palo se convierte en triunfo y suma 100 por tréboles, 80 por picas, 60 por corazones y 40 por diamantes — pero solo si ganas una baza en la mano.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "Gana bazas para capturar cartas: los ases cuentan 11, los dieces 10, los reyes 4, las reinas 3 y las jotas 2. Mientras quede talón puedes jugar cualquier carta; agotado el talón debes seguir el palo, superar la carta de salida si puedes, o triunfar si no puedes seguir.",
-        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "El primer jugador que alcance 1001 puntos gana de inmediato; si no, gana el total mayor tras la tercera mano.",
-        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "Jugador 1 · Jugar 9♣. Ocho cartas cada uno de una baraja de 24 (as, diez, rey, reina, jota, nueve).",
-        "Player 2 · Play 9♠. There is no trump at first.": "Jugador 2 · Jugar 9♠. Al principio no hay triunfo.",
-        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jugador 1 · Jugar 9♦. La primera carta marca el palo de salida. Compárala con las respuestas mientras se completa la baza."
+        "Take tricks to collect card points and declare king–queen pairs for bonuses. Reach 1001 first, or have the higher total after three deals.": "Gana bazas para sumar el valor de las cartas y anuncia parejas de rey y reina para conseguir bonos. Llega primero a 1001 o termina con más puntos tras tres repartos.",
+        "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "Sal con el 9♣. Un nueve vale cero, así que puedes observar la respuesta del rival y conservar ambos ases.",
+        "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "Descarta el 9♠. Mientras queden cartas por robar, puedes guardar tus tréboles fuertes. Sin triunfo gana el trébol de salida, pero ninguno de los nueves puntúa.",
+        "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "Sal con el A♦. Es el diamante más alto y sus 11 puntos están a salvo mientras no haya triunfo.",
+        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "Descarta el 9♥ para no regalar puntos adicionales. El as gana 11 y quien gana roba primero y vuelve a salir.",
+        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "Sal con la J♥ que acabas de robar. Solo arriesgas dos puntos y conservas el A♣ para después.",
+        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "Toma la J♥ con el 10♥. El diez vence a la jota, suma 12 puntos y te da la salida que necesitas para anunciar tu pareja de corazones.",
+        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "Sal con la Q♥ y anuncia la pareja K♥–Q♥. Los corazones pasan a ser triunfo y la baza que ya ganaste te asegura el bono de 60 puntos.",
+        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "Descarta el 9♦ para conservar la J♦ sin regalarle más puntos a la reina. Ambos roban las últimas cartas. Desde la siguiente baza debes seguir el palo y superar la salida si puedes."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -4840,10 +4855,15 @@
         "How to play": "Comment jouer",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "Il n'y a pas d'atout au début. Quand vous entamez avec un roi ou une dame en détenant son partenaire, vous pouvez déclarer ce mariage : la couleur devient l'atout et rapporte 100 pour les trèfles, 80 pour les piques, 60 pour les cœurs, 40 pour les carreaux — mais seulement si vous gagnez un pli dans la manche.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "Gagnez des plis pour capturer des cartes : les as valent 11, les dix 10, les rois 4, les dames 3, les valets 2. Tant qu'il reste du talon, vous pouvez jouer n'importe quelle carte ; talon épuisé, vous devez fournir à la couleur, monter sur la carte entamée si vous pouvez, ou couper si vous ne pouvez pas fournir.",
-        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "Le premier joueur à atteindre 1001 points gagne aussitôt ; sinon le total le plus élevé gagne après la troisième manche.",
-        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "Joueur 1 · Jouer 9♣. Huit cartes chacun d'un jeu de 24 (as, dix, roi, dame, valet, neuf).",
-        "Player 2 · Play 9♠. There is no trump at first.": "Joueur 2 · Jouer 9♠. Il n'y a pas d'atout au début.",
-        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Joueur 1 · Jouer 9♦. La première carte indique la couleur demandée. Comparez les réponses à mesure que le pli se remplit."
+        "Take tricks to collect card points and declare king–queen pairs for bonuses. Reach 1001 first, or have the higher total after three deals.": "Remportez des plis pour marquer la valeur des cartes et annoncez vos paires roi–dame pour obtenir des primes. Atteignez 1001 en premier ou menez au score après trois donnes.",
+        "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "Entamez du 9♣. Un neuf vaut zéro, ce qui permet d’observer la réponse adverse tout en conservant vos deux as.",
+        "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "Écartez le 9♠. Tant que la pioche contient des cartes, vous pouvez garder vos trèfles forts. Sans atout, le trèfle d’entame gagne, mais les deux neufs ne rapportent rien.",
+        "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "Entamez de l’A♦. C’est le plus fort carreau, et ses 11 points sont à l’abri tant qu’il n’y a pas d’atout.",
+        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "Écartez le 9♥ pour ne céder aucun point supplémentaire. L’as rapporte 11 points. Le gagnant pioche en premier et entame à nouveau.",
+        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "Entamez du J♥ que vous venez de piocher. Vous ne risquez que deux points et gardez l’A♣ pour plus tard.",
+        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "Prenez le J♥ avec le 10♥. Le dix bat le valet, rapporte 12 points et vous donne la main pour annoncer votre paire de cœurs.",
+        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "Entamez de la Q♥ et annoncez votre paire K♥–Q♥. Cœur devient atout et le pli déjà gagné vous assure la prime de 60 points.",
+        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "Écartez le 9♦ pour garder le J♦ sans offrir de points supplémentaires à la dame. Chacun pioche une dernière carte. Dès le prochain pli, fournissez la couleur et battez l’entame si possible."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -4901,10 +4921,15 @@
         "How to play": "कैसे खेलें",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "शुरुआत में कोई तुरुप नहीं होता। जब तुम राजा या रानी चलो और तुम्हारे पास उसका जोड़ा हो, तो तुम उस विवाह की घोषणा कर सकते हो: वह रंग तुरुप बन जाता है और अंक देता है — चिड़ी 100, हुकुम 80, पान 60, ईंट 40 — लेकिन केवल तब जब तुम बाज़ी में एक ट्रिक जीतो।",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "पत्ते पकड़ने के लिए ट्रिक जीतो: इक्के 11, दहले 10, राजा 4, रानी 3, गुलाम 2 अंक के होते हैं। स्टॉक रहते कोई भी पत्ता खेल सकते हो; स्टॉक खत्म होने पर रंग चलना होगा, संभव हो तो चले गए पत्ते को बढ़कर मारना होगा, या रंग न हो तो तुरुप खेलना होगा।",
-        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "जो खिलाड़ी पहले 1001 अंक तक पहुंचे वह तुरंत जीतता है; वरना तीसरी बाज़ी के बाद अधिक कुल अंक वाला जीतता है।",
-        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "खिलाड़ी 1 · 9♣ खेलो. 24 पत्तों (इक्का, दहला, राजा, रानी, गुलाम, नौ) के सेट से हर खिलाड़ी को आठ पत्ते।",
-        "Player 2 · Play 9♠. There is no trump at first.": "खिलाड़ी 2 · 9♠ खेलो. शुरुआत में कोई तुरुप नहीं होता।",
-        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "खिलाड़ी 1 · 9♦ खेलो. पहला पत्ता शुरुआती सूट बताता है। बाज़ी में आए अगले पत्तों से उसकी तुलना करें।"
+        "Take tricks to collect card points and declare king–queen pairs for bonuses. Reach 1001 first, or have the higher total after three deals.": "हाथ जीतकर पत्तों के अंक लें और एक ही रंग के राजा–रानी की जोड़ी दिखाकर बोनस पाएँ। पहले 1001 अंक तक पहुँचें या तीन बाज़ियों के बाद सबसे आगे रहें।",
+        "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "9♣ चलें। नौ के शून्य अंक हैं, इसलिए दोनों इक्के बचाकर देख सकते हैं कि सामने वाला क्या चलता है।",
+        "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "9♠ छोड़ें। जब तक गड्डी में पत्ते हैं, अपने मज़बूत चिड़ी के पत्ते बचा सकते हैं। कोई तुरुप नहीं है, इसलिए पहले चली चिड़ी जीतती है। दोनों नौ के शून्य अंक हैं।",
+        "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "अब A♦ चलें। यह ईंट का सबसे बड़ा पत्ता है और तुरुप न होने से इसके 11 अंक सुरक्षित हैं।",
+        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "9♥ छोड़ें ताकि प्रतिद्वंद्वी को कोई अतिरिक्त अंक न मिले। इक्का 11 अंक जीतता है। जीतने वाला पहले पत्ता उठाता है और फिर पहली चाल चलता है।",
+        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "अभी उठाया हुआ J♥ चलें। सिर्फ दो अंक दाँव पर हैं और A♣ बाद के लिए बच जाता है।",
+        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "10♥ से J♥ को जीतें। दहला गुलाम से बड़ा है। आपको 12 अंक और अगली चाल मिलती है, जिससे आप अपनी पान की जोड़ी दिखा सकेंगे।",
+        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "Q♥ चलकर अपनी K♥–Q♥ की जोड़ी घोषित करें। पान तुरुप बन जाता है। आप पहले ही एक हाथ जीत चुके हैं, इसलिए 60 अंक का बोनस पक्का है।",
+        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "9♦ छोड़कर J♦ बचाएँ। इससे रानी को कोई अतिरिक्त अंक नहीं मिलता। दोनों खिलाड़ी आखिरी पत्ते उठाते हैं। अगले हाथ से मुमकिन हो तो उसी रंग का पत्ता चलना और पहले पत्ते को हराना होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -4962,10 +4987,15 @@
         "How to play": "Como jogar",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "No início não há trunfo. Quando sais com um rei ou uma rainha tendo o seu par, podes declarar esse casamento: o naipe torna-se trunfo e vale 100 para paus, 80 para espadas, 60 para copas e 40 para ouros — mas apenas se vencer uma vaza na mão.",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "Vence vazas para capturar cartas: os ases valem 11, os dez 10, os reis 4, as rainhas 3 e os valetes 2. Enquanto houver monte podes jogar qualquer carta; esgotado o monte deves seguir o naipe, superar a carta de saída se puderes, ou trunfar se não puderes seguir.",
-        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "O primeiro jogador a alcançar 1001 pontos ganha de imediato; caso contrário, vence o total maior após a terceira mão.",
-        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "Jogador 1 · Jogar 9♣. Oito cartas para cada um de um baralho de 24 (ás, dez, rei, rainha, valete, nove).",
-        "Player 2 · Play 9♠. There is no trump at first.": "Jogador 2 · Jogar 9♠. No início não há trunfo.",
-        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "Jogador 1 · Jogar 9♦. A primeira carta indica o naipe de saída. Compare as respostas à medida que a vaza se completa."
+        "Take tricks to collect card points and declare king–queen pairs for bonuses. Reach 1001 first, or have the higher total after three deals.": "Ganhe vazas para somar o valor das cartas e anuncie pares de rei e dama para ganhar bônus. Chegue primeiro a 1001 ou termine com mais pontos após três distribuições.",
+        "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "Saia com o 9♣. Um nove vale zero, então você pode observar a resposta do adversário e guardar os dois ases.",
+        "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "Descarte o 9♠. Enquanto houver cartas para comprar, você pode guardar seus paus fortes. Sem trunfo, o paus de saída ganha, mas nenhum dos noves pontua.",
+        "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "Saia com o A♦. É a maior carta de ouros, e seus 11 pontos estão seguros enquanto não houver trunfo.",
+        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "Descarte o 9♥ para não ceder pontos extras. O ás ganha 11 pontos. Quem vence compra primeiro e volta a sair.",
+        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "Saia com o J♥ que acabou de comprar. Você arrisca apenas dois pontos e guarda o A♣ para depois.",
+        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "Ganhe do J♥ com o 10♥. O dez vence o valete, rende 12 pontos e dá a você a saída necessária para anunciar seu par de copas.",
+        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "Saia com a Q♥ e anuncie seu par K♥–Q♥. Copas vira trunfo, e a vaza que você já ganhou garante o bônus de 60 pontos.",
+        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "Descarte o 9♦ para guardar o J♦ sem dar pontos extras à dama. Os dois compram as últimas cartas. A partir da próxima vaza, siga o naipe e supere a carta de saída se puder."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5023,10 +5053,15 @@
         "How to play": "玩法",
         "There is no trump at first. When you lead a king or queen while holding its mate, you may declare that marriage: the suit becomes trump and scores 100 for clubs, 80 for spades, 60 for hearts, 40 for diamonds — but only if you win a trick in the deal.": "起初没有主牌。当你领出一张K或Q且手中握有其配对牌时，可以宣布该婚姻：该花色成为主牌并计分——梅花100、黑桃80、红桃60、方块40——但前提是你必须在本局赢下至少一墩。",
         "Win tricks to capture cards: aces count 11, tens 10, kings 4, queens 3, jacks 2. While the stock lasts you may play any card; once it is gone you must follow suit, beat the led card if you can, or trump if you cannot follow.": "赢下墩来抓取牌张：A计11分，10计10分，K计4分，Q计3分，J计2分。牌堆尚存时可任意出牌；牌堆抽完后必须跟花色，有能力时必须大过领出的牌，无法跟牌时必须出主牌。",
-        "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal.": "率先达到1001分的玩家立即获胜；否则三局后总分高者胜。",
-        "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).": "玩家 1 · 打出 9♣. 每人从24张牌（A、10、K、Q、J、9）中得8张。",
-        "Player 2 · Play 9♠. There is no trump at first.": "玩家 2 · 打出 9♠. 起初没有主牌。",
-        "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.": "玩家 1 · 打出 9♦. 第一张牌决定了首引花色。随着各家出牌，逐一比较跟出的牌。"
+        "Take tricks to collect card points and declare king–queen pairs for bonuses. Reach 1001 first, or have the higher total after three deals.": "赢墩收取牌分，亮出同花色的国王和王后还能获得奖励。先达到1001分者获胜，否则三副牌后总分较高者获胜。",
+        "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.": "首攻9♣。九不计分，可以先看看对方如何应对，把两张A都留在手里。",
+        "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.": "垫出9♠。牌堆还有牌可摸，你可以保留手中较强的梅花。现在没有将牌，首攻的梅花赢墩，但两张九都不计分。",
+        "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.": "接着打A♦。这是最大的方块，没有将牌时，它的11分稳稳在手。",
+        "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.": "垫出9♥，不送给对方额外分数。A赢得11分，赢家先摸牌，并在下一墩首攻。",
+        "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.": "打出刚摸到的J♥。这张牌只值2分，可以把A♣留到后面。",
+        "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.": "用10♥盖过J♥。十比杰克大，两张合计12分。赢下这一墩，你就有了亮出红桃对所需的首攻权。",
+        "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.": "首攻Q♥，同时亮出K♥和Q♥这对牌。红桃成为将牌，你已经赢过一墩，因此能拿到60分奖励。",
+        "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.": "垫9♦，留下J♦，也不给王后多送分。双方摸走最后两张牌。从下一墩起，能跟花色就必须跟，能盖过首攻牌就必须盖。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -5235,22 +5270,53 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "The first player to reach 1001 points wins at once; otherwise the higher total wins after the third deal."
+        "text": "Take tricks to collect card points and declare king–queen pairs for bonuses. Reach 1001 first, or have the higher total after three deals."
       },
       {
-        "text": "Player 1 · Play 9♣. Eight cards each from a 24-card pack (ace, ten, king, queen, jack, nine).",
+        "text": "Lead 9♣. A nine is worth zero, so you can test the opponent’s response while keeping both aces.",
         "move": {
           "card": "9C"
         }
       },
       {
-        "text": "Player 2 · Play 9♠. There is no trump at first.",
+        "text": "Discard 9♠. While cards remain to draw, you can keep your stronger clubs. With no trump, the led club wins, but neither nine scores.",
         "move": {
           "card": "9S"
         }
       },
       {
-        "text": "Player 1 · Play 9♦. The first card sets the suit to watch. Compare the replies to it as the trick fills up.",
+        "text": "Lead A♦ now. It is the highest diamond, and its 11 points are safe while there is no trump.",
+        "move": {
+          "card": "AD"
+        }
+      },
+      {
+        "text": "Discard 9♥ to give away no extra points. The ace wins 11, and the winner draws first and leads again.",
+        "move": {
+          "card": "9H"
+        }
+      },
+      {
+        "text": "Lead the J♥ you just drew. It risks only two points and keeps A♣ for later.",
+        "move": {
+          "card": "JH"
+        }
+      },
+      {
+        "text": "Take J♥ with 10♥. The ten beats the jack, collects 12 points, and gives you the lead you need for your heart pair.",
+        "move": {
+          "card": "10H"
+        }
+      },
+      {
+        "text": "Lead Q♥ and declare your K♥–Q♥ pair. Hearts become trump, and the trick you already won secures the 60-point bonus.",
+        "move": {
+          "card": "QH",
+          "declare": true
+        }
+      },
+      {
+        "text": "Discard 9♦ to keep J♦ and give the queen no extra points. Both players draw the last cards. From the next trick, follow suit and beat the lead if you can.",
         "move": {
           "card": "9D"
         }

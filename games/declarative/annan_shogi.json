@@ -3260,8 +3260,8 @@
         "Checkmate or leave your opponent without a legal move to win.": "يفوز من يحقق مات أو يمنع جميع نقلات الخصم.",
         "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "اللاعب 1 · ‏P على a3 → انتقل إلى a4. تقدم البيدق لمسح مربع البداية وكسب غرفة على اليسار.",
         "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "اللاعب 2 · ‏L على a9 → انتقل إلى a8. جلب لانس إلى الأمام على ملفها. انظر إلى القطعة التي خلف كل قطعة ودية على الفور لمعرفة التحركات التي تقترضها.",
-        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "اللاعب 1 · ‏P على c3 → انتقل إلى c4. القطعة التي خلفها مباشرة قطعة صديقة تتحرك مثلها.",
-        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "اللاعب 2 · ‏P على a7 → التقط على a4. يمكن إسقاط القطع المأسورة لاحقاً."
+        "Player 1 advances the c-pawn as well. Developing a second file gains space, but leaves the advanced a-pawn open to a long capture on the next move.": "لاعب 1 السلف ج-الفرس كذلك. تطوير ملف ثان المكاسب الفضاء, ولكن يترك متقدمة A-الفرس مفتوحة لالتقاط طويلة على الخطوة التالية.",
+        "Player 2’s pawn takes the exposed pawn on a4. The lance directly behind the attacking pawn gives it the reach to travel down the file, and the captured pawn can later be dropped from hand.": "يأخذ بيدق اللاعب 2 البيدق المكشوف على a4. الرمح مباشرة وراء البيدق المهاجم يعطيها الوصول إلى السفر أسفل الملف ، ويمكن إسقاط البيدق الذي تم التقاطه لاحقًا من اليد."
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3305,8 +3305,8 @@
         "Checkmate or leave your opponent without a legal move to win.": "Matt oder keine gegnerischen Züge gewinnt.",
         "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "Spieler 1 · P auf a3 → Nach a4 ziehen. Vorrücken der Bauer, um seinen Startplatz zu löschen und Raum auf der linken Seite.",
         "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "Spieler 2 · L auf a9 → Nach a8 ziehen. Bringen Sie die Lanze nach vorne auf seine Akte. Schauen Sie sich das Stück direkt hinter jedem freundlichen Stück zu sehen, welche bewegt es borgt.",
-        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "Spieler 1 · P auf c3 → Nach c4 ziehen. Eine Figur mit eigener Figur direkt dahinter übernimmt deren Bewegung.",
-        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "Spieler 2 · P auf a7 → Auf a4 schlagen. Geschlagene Figuren dürfen eingesetzt werden."
+        "Player 1 advances the c-pawn as well. Developing a second file gains space, but leaves the advanced a-pawn open to a long capture on the next move.": "Spieler 1 führt auch die c-pawn voran. Eine zweite Datei zu entwickeln, gewinnt Platz, lässt aber die erweiterte a-pawn für eine lange Aufnahme im nächsten Zug offen.",
+        "Player 2’s pawn takes the exposed pawn on a4. The lance directly behind the attacking pawn gives it the reach to travel down the file, and the captured pawn can later be dropped from hand.": "Spieler 2 . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . ."
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3350,8 +3350,8 @@
         "Checkmate or leave your opponent without a legal move to win.": "Gana el mate o dejar al rival sin jugada.",
         "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "Jugador 1 · P en a3 → Mover a a4. Avanzar el peón para limpiar su plaza de partida y ganar espacio a la izquierda.",
         "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "Jugador 2 · L en a9 → Mover a a8. Lleva la lanza hacia adelante en su archivo. Mira la pieza inmediatamente detrás de cada pieza amistosa para ver qué movimientos toma prestada.",
-        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "Jugador 1 · P en c3 → Mover a c4. Una pieza con una aliada justo detrás adopta su movimiento.",
-        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "Jugador 2 · P en a7 → Capturar en a4. Las capturas pueden colocarse después."
+        "Player 1 advances the c-pawn as well. Developing a second file gains space, but leaves the advanced a-pawn open to a long capture on the next move.": "El jugador 1 avanza el bostezo c también. Desarrollar un segundo archivo gana espacio, pero deja el bostezo avanzado abierto a una captura larga en el siguiente movimiento.",
+        "Player 2’s pawn takes the exposed pawn on a4. The lance directly behind the attacking pawn gives it the reach to travel down the file, and the captured pawn can later be dropped from hand.": "El peón del jugador 2 toma el peón expuesto en un4. La lanza directamente detrás del peón atacante le da el alcance para viajar por el archivo, y el peón capturado puede ser más tarde arrojado de la mano."
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3395,8 +3395,8 @@
         "Checkmate or leave your opponent without a legal move to win.": "Gagnez par mat ou faute de coup adverse.",
         "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "Joueur 1 · P en a3 → Déplacer en a4. Avancez le pion pour dégager sa place de départ et gagner de la place à gauche.",
         "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "Joueur 2 · L en a9 → Déplacer en a8. Apportez la lance en avant sur son fichier. Regardez la pièce immédiatement derrière chaque pièce amicale pour voir qui bouge qu'elle emprunte.",
-        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "Joueur 1 · P en c3 → Déplacer en c4. Une pièce avec une alliée juste derrière adopte son mouvement.",
-        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "Joueur 2 · P en a7 → Prendre en a4. Les pièces prises peuvent être parachutées."
+        "Player 1 advances the c-pawn as well. Developing a second file gains space, but leaves the advanced a-pawn open to a long capture on the next move.": "Le joueur 1 avance aussi le c-pawn. Développer un deuxième fichier gagne de l'espace, mais laisse le a-pawn avancé ouvert à une longue capture sur le prochain mouvement.",
+        "Player 2’s pawn takes the exposed pawn on a4. The lance directly behind the attacking pawn gives it the reach to travel down the file, and the captured pawn can later be dropped from hand.": "Le pion joueur 2 , prend le pion exposé sur a4. La lance directement derrière le pion attaquant lui donne la portée de voyager vers le bas du fichier, et le pion capturé peut plus tard être laissé tomber de la main."
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3440,8 +3440,8 @@
         "Checkmate or leave your opponent without a legal move to win.": "मात या विरोधी की कोई कानूनी चाल न होने पर जीतें।",
         "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "खिलाड़ी 1 · a3 पर P → a4 पर चलें. प्यादों को उसकी आरंभिक वर्ग को साफ करने के लिए उलटे खिसकाता है.",
         "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "खिलाड़ी 2 · a9 पर L → a8 पर चलें. अपनी फ़ाइल पर Rance आगे भेजें. प्रति दोस्ताना टुकड़ा के पीछे एक टुकड़ा देखें जो यह ले जाता है.",
-        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "खिलाड़ी 1 · c3 पर P → c4 पर चलें. किसी मोहरे के ठीक पीछे मित्र मोहरा हो तो आगे वाला उसकी चाल चलता है।",
-        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "खिलाड़ी 2 · a7 पर P → a4 पर गोटी लें. पकड़े मोहरे फिर रखें।"
+        "Player 1 advances the c-pawn as well. Developing a second file gains space, but leaves the advanced a-pawn open to a long capture on the next move.": "खिलाड़ी 1 ने सी-प को भी प्रगति की है. दूसरी फ़ाइल प्राप्त जगह विकसित करना, लेकिन उन्नत एक लंबी दूरी पर खुला खुला छोड़ दें अगली चाल पर एक लंबी कैप्चर के लिए.",
+        "Player 2’s pawn takes the exposed pawn on a4. The lance directly behind the attacking pawn gives it the reach to travel down the file, and the captured pawn can later be dropped from hand.": "खिलाड़ी 2 का पैदल सामनेवाले पैदल को 4 पर ले जाता है. हमला करने के बाद सीधे ही यह फ़ाइल को नीचे जाने देता है, और बाद में उसे पकड़कर ले जाया जा सकता है."
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3485,8 +3485,8 @@
         "Checkmate or leave your opponent without a legal move to win.": "Ganha com mate ou sem lances adversários.",
         "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "Jogador 1 · P em a3 → Mover para a4. Avance o peão para limpar o seu quadrado de partida e ganhar espaço à esquerda.",
         "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "Jogador 2 · L em a9 → Mover para a8. Traga a lança para a frente em seu arquivo. Olhe para a peça imediatamente atrás de cada peça amigável para ver quais movimentos empresta.",
-        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "Jogador 1 · P em c3 → Mover para c4. Uma peça com uma aliada mesmo atrás adota o seu movimento.",
-        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "Jogador 2 · P em a7 → Capturar em a4. Podes largar peças capturadas."
+        "Player 1 advances the c-pawn as well. Developing a second file gains space, but leaves the advanced a-pawn open to a long capture on the next move.": "O jogador 1 avança também o c-pawn. Desenvolver um segundo arquivo ganha espaço, mas deixa o a-pawn avançado aberto para uma captura longa no próximo movimento.",
+        "Player 2’s pawn takes the exposed pawn on a4. The lance directly behind the attacking pawn gives it the reach to travel down the file, and the captured pawn can later be dropped from hand.": "Jogador 2 . Peão leva o peão exposto em a4. A lança diretamente atrás do peão atacante dá-lhe o alcance para viajar pelo arquivo, e o peão capturado pode mais tarde ser soltado da mão."
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3530,8 +3530,8 @@
         "Checkmate or leave your opponent without a legal move to win.": "将死对手或让对手无合法着法即可获胜。",
         "Player 1 · P on a3 → Move to a4. Advance the pawn to clear its starting square and gain room on the left.": "玩家 1 · a3 上的 P → 移到 a4. 将小卒先前推 清理起步方 左侧再腾出空间",
         "Player 2 · L on a9 → Move to a8. Bring the lance forward on its file. Look at the piece immediately behind each friendly piece to see which moves it borrows.": "玩家 2 · a9 上的 L → 移到 a8. 将长矛放在文件上。 看看每块友好的后边的一块, 看看它借到的是什么。",
-        "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.": "玩家 1 · c3 上的 P → 移到 c4. 棋子正后方有己方棋子时，采用后方棋子的走法。",
-        "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.": "玩家 2 · a7 上的 P → 在 a4 吃子. 吃到的棋子可以打入。"
+        "Player 1 advances the c-pawn as well. Developing a second file gains space, but leaves the advanced a-pawn open to a long capture on the next move.": "玩家 1 也推进 c-bawn 。 开发第二个文件增益空间, 但让高级的 awn 可以在下一步长期捕捉 。",
+        "Player 2’s pawn takes the exposed pawn on a4. The lance directly behind the attacking pawn gives it the reach to travel down the file, and the captured pawn can later be dropped from hand.": "玩家二的当子在 A4 上拿下暴露的当子。 攻击当子背后的枪声让它能够从文件上走下去,被俘的当子随后可以手拿下来。"
       },
       "client_strings": {
         "title": "Annan shogi",
@@ -3591,7 +3591,7 @@
         }
       },
       {
-        "text": "Player 1 · P on c3 → Move to c4. A piece directly in front of a friendly piece moves like that piece behind it.",
+        "text": "Player 1 advances the c-pawn as well. Developing a second file gains space, but leaves the advanced a-pawn open to a long capture on the next move.",
         "move": {
           "from": 56,
           "to": 47,
@@ -3600,7 +3600,7 @@
         }
       },
       {
-        "text": "Player 2 · P on a7 → Capture on a4. Capture pieces to drop them later.",
+        "text": "Player 2’s pawn takes the exposed pawn on a4. The lance directly behind the attacking pawn gives it the reach to travel down the file, and the captured pawn can later be dropped from hand.",
         "move": {
           "from": 18,
           "to": 45,

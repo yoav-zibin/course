@@ -3421,11 +3421,15 @@
       "game_ui_rules": "Elija una declaración resaltada en su turno. Arriba están el contrato y los marcadores de juegos. En el centro se juega la baza. Tras la salida, el muerto tiene su propia fila. Solo el declarante puede jugar las cartas resaltadas del muerto cuando le toca.",
       "tutorial_strings": {
         "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "El repartidor abre la subasta. Compare las declaraciones por su valor en puntos. Siga el palo al jugar y gane dos juegos para obtener el premio de la manga.",
-        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "La oferta de un contrato, luego ganar suficientes trucos para cumplirlo. Dos juegos ganan el caucho.",
-        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "Jugador 2 · 1♥\nUna oferta de apertura de uno propone tomar siete trucos con el traje nombrado como triunfo.",
-        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "Jugador 3 · Paso\nEl siguiente jugador pasa. El aumento de la oferta comprometería su lado a un contrato más valioso.",
-        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "Jugador 4 · Paso\nOtro pase deja la oferta original.",
-        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "Jugador 1 · Paso\nEl tercer pase consecutivo cierra la subasta. El contrato ahora establece el objetivo para jugar."
+        "Bid for tricks with your partner, then play to meet the contract. The higher total score wins. Winning two games earns a 250-point bonus.": "Puja por las bazas con tu pareja e intenta cumplir el contrato. Gana quien sume más puntos. Ganar dos juegos da un bono de 250 puntos.",
+        "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "El jugador 2 declara un corazón. Con cuatro corazones y dos ases, se compromete a ganar siete de las trece bazas con corazones como triunfo.",
+        "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "El jugador 3 pasa. Su palo más largo es diamantes, pero un diamante vale menos que un corazón. Declarar dos diamantes exigiría ocho bazas.",
+        "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "El jugador 4 pasa. Sus cuatro corazones respaldan la elección de su pareja y el objetivo sigue siendo de siete bazas.",
+        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "El jugador 1 pasa. Tres pases cierran la subasta. El jugador 2 es el declarante y jugará sus propias cartas y las cartas expuestas de su pareja, el muerto.",
+        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "El jugador 3 sale con el K♦ de un palo de cinco cartas. Esta carta alta puede ganar la baza y con la salida se descubre la mano del muerto.",
+        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "El declarante juega el 3♦ del muerto. El muerto debe seguir el palo y ninguno de sus diamantes supera al rey, así que juega el menor.",
+        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "El jugador 1 aporta el 4♦. El rey de su pareja ya va ganando, así que puede guardar su diamante más alto.",
+        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "El declarante juega el A♦ de su mano. Vence al rey, gana la primera de las siete bazas necesarias y da al declarante la próxima salida."
       },
       "client_strings": {
         "seat": "Asiento {n}",
@@ -3464,11 +3468,15 @@
       "game_ui_rules": "Choisissez une enchère en surbrillance à votre tour. Le contrat et les décomptes sont en haut, la levée au centre. Le mort a sa propre rangée après l’entame. Seul le déclarant peut jouer ses cartes actives quand c’est au mort de jouer.",
       "tutorial_strings": {
         "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "Le donneur ouvre les enchères. Comparez les annonces par leur valeur. Fournissez à la couleur et gagnez deux manches pour la prime de robre.",
-        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "Enchérir pour un contrat, puis gagner assez de trucs pour y arriver. Deux jeux gagnent le caoutchouc.",
-        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "Joueur 2 · 1♥\nUne offre d'ouverture d'un propose de prendre sept tours avec le costume nommé comme atout.",
-        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "Joueur 3 · Passe\nLe prochain joueur passe. L'augmentation de l'offre engagerait leur côté à un contrat plus précieux.",
-        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "Joueur 4 · Passe\nUn autre laissez-passer laisse la position initiale.",
-        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "Joueur 1 · Passe\nLa troisième passe consécutive ferme la vente aux enchères. Le contrat fixe maintenant la cible pour jouer."
+        "Bid for tricks with your partner, then play to meet the contract. The higher total score wins. Winning two games earns a 250-point bonus.": "Enchérissez avec votre partenaire, puis tentez de réaliser le contrat. Le total de points le plus élevé l’emporte. Gagner deux manches rapporte une prime de 250 points.",
+        "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "Le joueur 2 annonce un cœur. Avec quatre cœurs et deux as, il propose de remporter sept des treize levées avec cœur à l’atout.",
+        "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "Le joueur 3 passe. Sa couleur la plus longue est carreau, mais un carreau vaut moins qu’un cœur. Annoncer deux carreaux l’engagerait à faire huit levées.",
+        "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "Le joueur 4 passe. Ses quatre cœurs soutiennent le choix de son partenaire et l’objectif reste de sept levées.",
+        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "Le joueur 1 passe. Trois passes terminent les enchères. Le joueur 2 devient déclarant et jouera ses cartes ainsi que celles de son partenaire, le mort, qui seront exposées.",
+        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "Le joueur 3 entame du K♦ dans une couleur cinquième. Cette carte forte peut remporter la levée. L’entame dévoile le jeu du mort.",
+        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "Le déclarant joue le 3♦ du mort. Le mort doit fournir à carreau et aucun de ses carreaux ne bat le roi. Le déclarant choisit donc le plus petit.",
+        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "Le joueur 1 fournit le 4♦. Le roi de son partenaire tient déjà la levée, il peut donc conserver son plus gros carreau.",
+        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "Le déclarant joue l’A♦ de sa main. Il bat le roi, remporte la première des sept levées nécessaires et aura la main pour la suivante."
       },
       "client_strings": {
         "seat": "Place {n}",
@@ -3507,11 +3515,15 @@
       "game_ui_rules": "Wählen Sie im eigenen Zug ein hervorgehobenes Gebot. Kontrakt und Punktestände stehen oben. Die Mitte zeigt den aktuellen Stich. Nach dem Ausspiel erscheinen die Karten des Tisches in einer eigenen Reihe. Sie dürfen nur vom Alleinspieler im entsprechenden Zug gespielt werden.",
       "tutorial_strings": {
         "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "Der Geber eröffnet die Reizung. Vergleichen Sie Gebote nach ihrem Stichwert. Bedienen Sie die Farbe und gewinnen Sie zwei Spiele für die Rubberprämie.",
-        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "Bieten Sie für einen Vertrag, dann gewinnen Sie genug Tricks, um es zu erfüllen. Zwei Spiele gewinnen den Gummi.",
-        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "Spieler 2 · 1♥\nEin Eröffnungsangebot von einem schlägt vor, sieben Tricks mit dem benannten Anzug als Trumpf zu nehmen.",
-        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "Spieler 3 · Passe\nDer nächste Spieler geht. Das Anheben des Angebots würde ihre Seite zu einem wertvolleren Vertrag verpflichten.",
-        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "Spieler 4 · Passe\nEin anderer Pass lässt das ursprüngliche Gebot stehen.",
-        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "Spieler 1 · Passe\nDer dritte aufeinanderfolgende Pass schließt die Auktion. Der Vertrag setzt nun das Ziel für das Spiel."
+        "Bid for tricks with your partner, then play to meet the contract. The higher total score wins. Winning two games earns a 250-point bonus.": "Reize mit deinem Partner um Stiche und versuche, den Kontrakt zu erfüllen. Die höhere Gesamtpunktzahl gewinnt. Zwei gewonnene Spiele bringen 250 Bonuspunkte.",
+        "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "Spieler 2 bietet ein Herz. Mit vier Herzen und zwei Assen verspricht er sieben der dreizehn Stiche mit Herz als Trumpf.",
+        "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "Spieler 3 passt. Karo ist seine längste Farbe, aber ein Karo ist weniger wert als ein Herz. Zwei Karo würden acht Stiche verlangen.",
+        "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "Spieler 4 passt. Seine vier Herzen passen zur Trumpfwahl des Partners. Durch das Passen bleibt das Ziel bei sieben Stichen.",
+        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "Spieler 1 passt. Nach drei Pässen endet das Reizen. Spieler 2 wird Alleinspieler und spielt die eigenen Karten sowie die offenliegenden Karten des Partners, des Dummys.",
+        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "Spieler 3 spielt K♦ aus einer Fünferfarbe aus. Diese hohe Karte kann den Stich gewinnen. Nach dem Ausspiel werden die Karten des Dummys aufgedeckt.",
+        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "Der Alleinspieler legt 3♦ vom Dummy. Der Dummy muss Karo bedienen. Da keines seiner Karos den König schlägt, reicht das kleinste.",
+        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "Spieler 1 bedient mit 4♦. Der König seines Partners liegt bereits vorn, daher kann er sein höheres Karo behalten.",
+        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "Der Alleinspieler legt A♦ aus der Hand. Das Ass schlägt den König und holt den ersten der sieben benötigten Stiche. Der Alleinspieler spielt als Nächster aus."
       },
       "client_strings": {
         "seat": "Platz {n}",
@@ -3550,11 +3562,15 @@
       "game_ui_rules": "Escolha um lance em destaque durante sua vez. O contrato e os placares ficam no alto. A vaza fica no centro. Depois da primeira saída, o morto tem sua própria fileira. Só o declarante pode jogar suas cartas em destaque quando chega a vez do morto.",
       "tutorial_strings": {
         "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "O carteador abre o leilão. Compare lances pelo valor das vazas. Siga o naipe durante o jogo e ganhe dois jogos para receber o prêmio do rubber.",
-        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "Pedir um contrato, e depois ganhar truques suficientes para o cumprir. Dois jogos ganham a borracha.",
-        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "Jogador 2 · 1♥\nUma oferta inicial de um propõe-se a aceitar sete truques com o fato nomeado como trunfo.",
-        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "Jogador 3 · Passe\nO próximo jogador passa. Aumentar a licitação comprometeria o seu lado a um contrato mais valioso.",
-        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "Jogador 4 · Passe\nOutro passe deixa a oferta original em pé.",
-        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "Jogador 1 · Passe\nO terceiro passe consecutivo fecha o leilão. O contrato estabelece agora o alvo para jogar."
+        "Bid for tricks with your partner, then play to meet the contract. The higher total score wins. Winning two games earns a 250-point bonus.": "Faça um lance com seu parceiro e tente cumprir o contrato. Ganha a dupla com mais pontos no total. Vencer dois games rende um bônus de 250 pontos.",
+        "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "O jogador 2 declara um em copas. Com quatro copas e dois ases, oferece ganhar sete das treze vazas com copas como trunfo.",
+        "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "O jogador 3 passa. Ouros é seu naipe mais longo, mas um em ouros vale menos que um em copas. Declarar dois em ouros exigiria oito vazas.",
+        "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "O jogador 4 passa. Suas quatro copas apoiam a escolha do parceiro e o alvo continua em sete vazas.",
+        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "O jogador 1 passa. Três passes encerram o leilão. O jogador 2 é o declarante e jogará suas cartas e as cartas expostas de seu parceiro, o morto.",
+        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "O jogador 3 sai com o K♦ de um naipe de cinco cartas. Essa carta alta pode ganhar a vaza. A saída revela as cartas do morto.",
+        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "O declarante joga o 3♦ do morto. O morto precisa seguir ouros e nenhum de seus ouros supera o rei, então basta jogar o menor.",
+        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "O jogador 1 segue com o 4♦. O rei de seu parceiro já está ganhando, então ele pode guardar seu ouro mais alto.",
+        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "O declarante joga o A♦ da mão. O ás vence o rei, ganha a primeira das sete vazas necessárias e dá ao declarante a próxima saída."
       },
       "client_strings": {
         "seat": "Posição {n}",
@@ -3593,11 +3609,15 @@
       "game_ui_rules": "轮到你时选择高亮的叫品。顶部显示定约和双方局分，中央显示当前牌墩。首攻后明手在独立一行亮牌。轮到明手时只有庄家能够打出高亮的明手牌。",
       "tutorial_strings": {
         "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "发牌者开叫。按墩的分值比较叫品。出牌时尽可能跟花色，赢两局获得橡皮赛奖励。",
-        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "买合同,然后赢得足够的技巧来完成它两场比赛赢得了橡胶奖",
-        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "玩家 2 · 1♥\n开标的一方 提议用七招把戏 以名牌西装为王牌",
-        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "玩家 3 · 不叫\n下一个播放器通过 。提出投标将使他们一方承诺签订更有价值的合同。",
-        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "玩家 4 · 不叫\n另一张通行证留下原始投标的牌子。",
-        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "玩家 1 · 不叫\n连续第三次通过结束拍卖。合同现在规定了游戏的目标。"
+        "Bid for tricks with your partner, then play to meet the contract. The higher total score wins. Winning two games earns a 250-point bonus.": "和搭档叫牌，约定要赢几墩，再设法完成定约。最终总分较高的一方获胜。先赢两局的一方加250分。",
+        "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "玩家2叫一红桃。手里有四张红桃和两张A，这一叫表示愿意以红桃为将牌，在十三墩中赢七墩。",
+        "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "玩家3不叫。方块是其最长的花色，但一方块的价值低于一红桃。若叫二方块，就得承诺赢八墩。",
+        "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "玩家4不叫。手里的四张红桃能支持搭档的将牌选择，不加叫就能把目标保持在七墩。",
+        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "玩家1不叫。连续三家不叫，叫牌结束。玩家2成为庄家，既打自己的牌，也打搭档摊开的牌。搭档是明手。",
+        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "玩家3从五张方块中首攻K♦。这张大牌有机会赢墩。首攻后，明手摊牌。",
+        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "庄家从明手打3♦。明手必须跟方块，手里的方块又都大不过K，所以出最小的一张。",
+        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "玩家1跟4♦。搭档的K暂时领先，自己较大的方块可以留下。",
+        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "庄家从手中打A♦，盖过K。这是庄家一方所需七墩中的第一墩，下一墩也由庄家先出。"
       },
       "client_strings": {
         "seat": "座位 {n}",
@@ -3636,11 +3656,15 @@
       "game_ui_rules": "अपनी बारी में उभरी हुई बोली चुनें। ऊपर करार और गेम के स्कोर हैं, बीच में चाल है। पहली चाल के बाद डमी अपनी पंक्ति में खुलती है। डमी की बारी में केवल डिक्लेयरर उसके उभरे हुए पत्ते चला सकता है।",
       "tutorial_strings": {
         "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "बाँटने वाला नीलामी खोलता है। बोली की बाज़ियों का अंक-मूल्य देखें। खेल में सूट का पालन करें और रबर बोनस के लिए दो गेम जीतें।",
-        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "एक अनुबंध के लिए दावा करें, फिर इसे पूरा करने के लिए पर्याप्त चाल जीतें। दो मैच जीतते हैं।",
-        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "खिलाड़ी 2 · 1♥\nएक के उद्घाटन प्रस्ताव में, ट्रम्प नामक सूट के साथ सात ट्रिक्स लेने का प्रस्ताव है।",
-        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "खिलाड़ी 3 · पास\nअगला खिलाड़ी पारित हो जाता है। प्रस्ताव को बढ़ाने से उनके पक्ष को एक अधिक मूल्यवान अनुबंध के लिए प्रतिबद्ध किया जाएगा।",
-        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "खिलाड़ी 4 · पास\nएक और पास मूल प्रस्ताव स्थिरता छोड़ देता है।",
-        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "खिलाड़ी 1 · पास\nतीसरे क्रम में, बिक्री बंद हो जाती है। वर्तमान में खेल के लिए लक्ष्य निर्धारित किया गया है।"
+        "Bid for tricks with your partner, then play to meet the contract. The higher total score wins. Winning two games earns a 250-point bonus.": "अपने साथी के साथ हाथ जीतने की बोली लगाएँ और फिर उसे पूरा करें। सबसे अधिक कुल अंक वाली जोड़ी जीतती है। दो गेम जीतने पर 250 अंक का बोनस मिलता है।",
+        "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "खिलाड़ी 2 एक पान की बोली लगाता है। चार पान और दो इक्कों के साथ वह पान को तुरुप बनाकर तेरह में से सात हाथ जीतने का वादा करता है।",
+        "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "खिलाड़ी 3 पास करता है। उसके पास सबसे अधिक ईंट हैं, लेकिन एक ईंट की बोली एक पान से कम की है। दो ईंट की बोली लगाने पर आठ हाथ जीतने होंगे।",
+        "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "खिलाड़ी 4 पास करता है। उसके चार पान साथी के चुने तुरुप का साथ देंगे और लक्ष्य सात हाथ ही रहेगा।",
+        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "खिलाड़ी 1 पास करता है। लगातार तीन पास से बोली खत्म होती है। खिलाड़ी 2 अब अपने और साथी के खुले पत्ते चलाएगा। साथी के खुले हाथ को डमी कहते हैं।",
+        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "खिलाड़ी 3 अपनी पाँच ईंटों में से K♦ चलता है। यह बड़ा पत्ता हाथ जीत सकता है। पहली चाल के साथ डमी के पत्ते खुल जाते हैं।",
+        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "बोली जीतने वाला डमी से 3♦ चलता है। डमी को ईंट चलनी है और उसकी कोई ईंट राजा को नहीं हरा सकती, इसलिए सबसे छोटी ईंट चलना काफ़ी है।",
+        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "खिलाड़ी 1 उसी रंग का 4♦ चलता है। उसके साथी का राजा अभी आगे है, इसलिए वह अपनी बड़ी ईंट बचा सकता है।",
+        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "बोली जीतने वाला अपने हाथ से A♦ चलाता है। इक्का राजा को हराकर जोड़ी को ज़रूरी सात में से पहला हाथ और अगली चाल देता है।"
       },
       "client_strings": {
         "seat": "स्थान {n}",
@@ -3679,11 +3703,15 @@
       "game_ui_rules": "اختر مزايدة مميزة عندما يحين دورك. يظهر العقد وعداد الشوط في الأعلى واللمة في الوسط. بعد بداية اللعب تظهر اليد المكشوفة في صف مستقل. وحده المصرّح يستطيع لعب أوراقها المميزة عندما يحين دورها.",
       "tutorial_strings": {
         "Dealer opens the auction. Compare bids by their trick values. Follow suit in play, and win two games for the rubber bonus.": "يفتتح الموزع المزاد. قارن المزايدات بقيمة لماتها. اتبع نوع الورقة في اللعب وفُز بشوطين لنيل مكافأة الربر.",
-        "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.": "محاولة للحصول على عقد ، ثم الفوز ما يكفي من الحيل للوفاء به. مباراتين الفوز المطاط.",
-        "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.": "اللاعب 2 · 1♥\nعرض افتتاحي واحد يقترح اتخاذ سبع حيل مع الدعوى المسماة كما ترامب.",
-        "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.": "اللاعب 3 · تمرير\nاللاعب التالي يمر. رفع العطاء سيلزم جانبهم بعقد أكثر قيمة.",
-        "Player 4 · Pass\nAnother pass leaves the original bid standing.": "اللاعب 4 · تمرير\nتمريرة أخرى تترك العرض الأصلي قائماً.",
-        "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.": "اللاعب 1 · تمرير\nثالث تمريرة متتالية تغلق المزاد. يحدد العقد الآن الهدف للعب."
+        "Bid for tricks with your partner, then play to meet the contract. The higher total score wins. Winning two games earns a 250-point bonus.": "زايد مع شريكك على عدد اللمّات ثم حاولا الوفاء بالعقد. يفوز الفريق صاحب مجموع النقاط الأعلى، ويمنح الفوز بشوطين مكافأة من 250 نقطة.",
+        "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "يزايد اللاعب 2 بواحد ♥. معه أربع أوراق ♥ وورقتا آس، فيتعهد بالفوز بسبع لمّات من أصل ثلاث عشرة على أن يكون ♥ هو الحكم.",
+        "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "يمرّر اللاعب 3. أكثر أوراقه من نوع ♦، لكن عرض واحد ♦ أقل قيمة من واحد ♥. أما عرض اثنين ♦ فيلزمه بثماني لمّات.",
+        "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "يمرّر اللاعب 4. أوراق ♥ الأربع لديه تدعم اختيار شريكه للحكم، والتمرير يبقي الهدف عند سبع لمّات.",
+        "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.": "يمرّر اللاعب 1. تنتهي المزايدة بعد ثلاث تمريرات. يصبح اللاعب 2 منفّذ العقد وسيلعب أوراقه وأوراق شريكه التي ستُكشف للجميع وتُسمّى اليد المكشوفة.",
+        "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.": "يبدأ اللاعب 3 بورقة K♦ من أوراق ♦ الخمس التي يحملها. قد يفوز هذا الملك باللمّة، وتُكشف أوراق الشريك بعد هذه البداية.",
+        "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.": "يلعب منفّذ العقد 3♦ من اليد المكشوفة. يجب اتباع النوع، ولا تستطيع أي ورقة ♦ فيها هزيمة الملك، لذا يلعب أصغرها.",
+        "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.": "يتبع اللاعب 1 النوع بورقة 4♦. ملك شريكه متقدّم بالفعل، فيحتفظ بورقته الأعلى من نوع ♦.",
+        "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.": "يلعب منفّذ العقد A♦ من يده. يتغلّب الآس على الملك، فيفوز الفريق بأول لمّة من السبع المطلوبة ويبدأ منفّذ العقد اللمّة التالية."
       },
       "client_strings": {
         "seat": "المقعد {n}",
@@ -3719,32 +3747,55 @@
   "walkthrough": {
     "steps": [
       {
-        "text": "Bid for a contract, then win enough tricks to fulfill it. Two games win the rubber.",
-        "move": null
+        "text": "Bid for tricks with your partner, then play to meet the contract. The higher total score wins. Winning two games earns a 250-point bonus."
       },
       {
-        "text": "Player 2 · 1♥\nAn opening bid of one proposes to take seven tricks with the named suit as trump.",
+        "text": "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.",
         "move": {
           "level": 1,
           "suit": 3
         }
       },
       {
-        "text": "Player 3 · Pass\nThe next player passes. Raising the bid would commit their side to a more valuable contract.",
+        "text": "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.",
         "move": {
           "call": "pass"
         }
       },
       {
-        "text": "Player 4 · Pass\nAnother pass leaves the original bid standing.",
+        "text": "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.",
         "move": {
           "call": "pass"
         }
       },
       {
-        "text": "Player 1 · Pass\nThe third consecutive pass closes the auction. The contract now sets the target for play.",
+        "text": "Player 1 passes. Three passes close the auction. Player 2 becomes declarer and will play both their own cards and their partner’s exposed hand, called dummy.",
         "move": {
           "call": "pass"
+        }
+      },
+      {
+        "text": "Player 3 leads K♦ from a five-card suit. This high opening card can win unless someone beats it, and the lead reveals dummy’s hand.",
+        "move": {
+          "card": 37
+        }
+      },
+      {
+        "text": "Declarer plays 3♦ from dummy. Dummy must follow diamonds, and none of its diamonds can beat the king, so declarer spends the smallest.",
+        "move": {
+          "card": 27
+        }
+      },
+      {
+        "text": "Player 1 follows with 4♦. Their partner’s king is already winning, so there is no reason to spend their higher diamond.",
+        "move": {
+          "card": 28
+        }
+      },
+      {
+        "text": "Declarer plays A♦ from hand. It beats the king, earns the partnership its first of seven needed tricks, and lets declarer lead next.",
+        "move": {
+          "card": 38
         }
       }
     ]

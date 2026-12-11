@@ -1095,7 +1095,7 @@
         "Empty your hand to win.": "طابق النوع أو الرتبة أو العب آساً لاختيار النوع. تتراكم عقوبات الاثنين والخمسة بالرتبة نفسها. تتخطى العشرة اللاعب التالي. يفوز أول من يفرغ يده أو من لديه أقل بطاقات بعد 200 دور.",
         "Player 1 · Play 6♠. The six of spades matches the current pile. Playing it shortens the hand while keeping the spade suit active. Match 6 or ♠.": "اللاعب 1 · العب 6♠. ست البستوني يطابق كومة الحالية. اللعب عليه يقصر اليد مع الحفاظ على دعوى المجرفة نشطة. طابق 6 أو ♠.",
         "Player 2 · Play 4♠. The four matches spades, so its different rank is legal. Keep a special card for a turn when a simple match is unavailable. Match 4 or ♠.": "اللاعب 2 · العب 4♠. المباريات الأربع البستوني، لذلك ترتيبها مختلفة قانونية. احتفظ ببطاقة خاصة للدوران عندما تكون مباراة بسيطة غير متوفرة. طابق 4 أو ♠.",
-        "Player 1 · Play K♠. Tens skip the next player.": "اللاعب 1 · العب K♠. طابق النوع أو الرتبة أو العب آساً لاختيار النوع. تتراكم عقوبات الاثنين والخمسة بالرتبة نفسها. تتخطى العشرة اللاعب التالي. يفوز أول من يفرغ يده أو من لديه أقل بطاقات بعد 200 دور."
+        "The king of spades follows the four of spades by suit. This sheds another card without spending an ace to change the suit.": "ملك البستوني يتبع البستوني الأربعة حسب الدعوى. هذا يلقي بطاقة أخرى دون إنفاق الآس لتغيير الدعوى."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1144,7 +1144,7 @@
         "Empty your hand to win.": "Bediene Farbe oder Rang oder wähle mit einem Ass die Farbe. Zweien und Fünfen stapeln nach Rang. Eine Zehn überspringt den Nächsten. Die leere Hand gewinnt, nach 200 Zügen die kleinste.",
         "Player 1 · Play 6♠. The six of spades matches the current pile. Playing it shortens the hand while keeping the spade suit active. Match 6 or ♠.": "Spieler 1 · 6♠ spielen. Die Pik-Sechs entsprechen dem aktuellen Stapel. Beim Spielen verkürzt sich die Hand, während der Pik-Anzug aktiv bleibt. Passend: 6 oder ♠.",
         "Player 2 · Play 4♠. The four matches spades, so its different rank is legal. Keep a special card for a turn when a simple match is unavailable. Match 4 or ♠.": "Spieler 2 · 4♠ spielen. Die vier Spiele Pik, so dass sein anderer Rang legal ist. Halten Sie eine spezielle Karte für einen Turn, wenn ein einfaches Match nicht verfügbar ist. Passend: 4 oder ♠.",
-        "Player 1 · Play K♠. Tens skip the next player.": "Spieler 1 · K♠ spielen. Bediene Farbe oder Rang oder wähle mit einem Ass die Farbe. Zweien und Fünfen stapeln nach Rang. Eine Zehn überspringt den Nächsten. Die leere Hand gewinnt, nach 200 Zügen die kleinste."
+        "The king of spades follows the four of spades by suit. This sheds another card without spending an ace to change the suit.": "Der Pikkönig folgt den Pik-Vieren nach Farbe. Dies wirft eine weitere Karte, ohne ein Ass auszugeben, um die Farbe zu ändern."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1193,7 +1193,7 @@
         "Empty your hand to win.": "Iguala palo o valor, o juega un as para elegir palo. Dos y cinco acumulan penalizaciones del mismo valor. Diez salta el turno. Gana quien se quede sin cartas o tenga menos tras 200 turnos.",
         "Player 1 · Play 6♠. The six of spades matches the current pile. Playing it shortens the hand while keeping the spade suit active. Match 6 or ♠.": "Jugador 1 · Jugar 6♠. El seis de picas coincide con el montón actual. Jugarlo acorta la mano mientras mantiene el palo de espada activo. Iguala 6 o ♠.",
         "Player 2 · Play 4♠. The four matches spades, so its different rank is legal. Keep a special card for a turn when a simple match is unavailable. Match 4 or ♠.": "Jugador 2 · Jugar 4♠. Las cuatro picas de partidos, por lo que su rango diferente es legal. Mantenga una tarjeta especial para un turno cuando un partido simple no está disponible. Iguala 4 o ♠.",
-        "Player 1 · Play K♠. Tens skip the next player.": "Jugador 1 · Jugar K♠. Iguala palo o valor, o juega un as para elegir palo. Dos y cinco acumulan penalizaciones del mismo valor. Diez salta el turno. Gana quien se quede sin cartas o tenga menos tras 200 turnos."
+        "The king of spades follows the four of spades by suit. This sheds another card without spending an ace to change the suit.": "El rey de picas sigue el cuatro de picas por palo. Esto arroja otra carta sin gastar un as para cambiar el traje."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1242,7 +1242,7 @@
         "Empty your hand to win.": "Suivez la couleur ou le rang, ou jouez un as pour choisir la couleur. Les deux et cinq cumulent par rang. Un dix saute le joueur suivant. La première main vide gagne ou la plus petite après 200 tours.",
         "Player 1 · Play 6♠. The six of spades matches the current pile. Playing it shortens the hand while keeping the spade suit active. Match 6 or ♠.": "Joueur 1 · Jouer 6♠. Le six de pique correspond à la pile actuelle. Jouer raccourcit la main tout en gardant le costume de pique actif. Suis 6 ou ♠.",
         "Player 2 · Play 4♠. The four matches spades, so its different rank is legal. Keep a special card for a turn when a simple match is unavailable. Match 4 or ♠.": "Joueur 2 · Jouer 4♠. Les quatre matches piques, donc son rang différent est légal. Gardez une carte spéciale pour un tour quand un match simple est indisponible. Suis 4 ou ♠.",
-        "Player 1 · Play K♠. Tens skip the next player.": "Joueur 1 · Jouer K♠. Suivez la couleur ou le rang, ou jouez un as pour choisir la couleur. Les deux et cinq cumulent par rang. Un dix saute le joueur suivant. La première main vide gagne ou la plus petite après 200 tours."
+        "The king of spades follows the four of spades by suit. This sheds another card without spending an ace to change the suit.": "Le roi des piques suit les quatre piques par costume. Cela verse une autre carte sans dépenser un as pour changer le costume."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1291,7 +1291,7 @@
         "Empty your hand to win.": "सूट या अंक मिलाएँ, या इक्का खेलकर सूट चुनें। दो और पाँच का दंड समान अंक से जुड़ता है। दस अगली बारी छोड़ता है। खाली हाथ जीतता है, या 200 बारियों के बाद सबसे छोटा हाथ।",
         "Player 1 · Play 6♠. The six of spades matches the current pile. Playing it shortens the hand while keeping the spade suit active. Match 6 or ♠.": "खिलाड़ी 1 · 6♠ खेलें. हुकुम का छक्का मौज़ूदा ढेर से मेल खाता है. यह खेलकर सीमित करता है जब तक कि स्पैट सूट सक्रिय रखें. 6 या ♠ मिलाएँ.",
         "Player 2 · Play 4♠. The four matches spades, so its different rank is legal. Keep a special card for a turn when a simple match is unavailable. Match 4 or ♠.": "खिलाड़ी 2 · 4♠ खेलें. जब एक साधारण मैच उपलब्ध हो तो एक विशेष कार्ड रखें । 4 या ♠ मिलाएँ.",
-        "Player 1 · Play K♠. Tens skip the next player.": "खिलाड़ी 1 · K♠ खेलें. सूट या अंक मिलाएँ, या इक्का खेलकर सूट चुनें। दो और पाँच का दंड समान अंक से जुड़ता है। दस अगली बारी छोड़ता है। खाली हाथ जीतता है, या 200 बारियों के बाद सबसे छोटा हाथ।"
+        "The king of spades follows the four of spades by suit. This sheds another card without spending an ace to change the suit.": "हुकुम का बादशाह सूट के द्वारा हुकुम के चव्वा का अनुसरण करता है. यह एक और कार्ड डालता है बिना एक इक्का को सूट को बदलने के लिए."
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1340,7 +1340,7 @@
         "Empty your hand to win.": "Segue o naipe ou valor, ou joga um ás para escolher o naipe. Dois e cinco acumulam por valor. Dez salta o próximo jogador. Vence quem ficar sem cartas ou tiver menos após 200 turnos.",
         "Player 1 · Play 6♠. The six of spades matches the current pile. Playing it shortens the hand while keeping the spade suit active. Match 6 or ♠.": "Jogador 1 · Jogar 6♠. O seis de espadas corresponde à pilha atual. Tocando-a encurta a mão enquanto mantém o palito de espada ativo. Combine 6 ou ♠.",
         "Player 2 · Play 4♠. The four matches spades, so its different rank is legal. Keep a special card for a turn when a simple match is unavailable. Match 4 or ♠.": "Jogador 2 · Jogar 4♠. As quatro espadas de correspondência, por isso a sua classificação diferente é legal. Mantenha um cartão especial para uma volta quando uma combinação simples não estiver disponível. Combine 4 ou ♠.",
-        "Player 1 · Play K♠. Tens skip the next player.": "Jogador 1 · Jogar K♠. Segue o naipe ou valor, ou joga um ás para escolher o naipe. Dois e cinco acumulam por valor. Dez salta o próximo jogador. Vence quem ficar sem cartas ou tiver menos após 200 turnos."
+        "The king of spades follows the four of spades by suit. This sheds another card without spending an ace to change the suit.": "O rei de espadas segue o quatro de espadas por terno. Isto derrama outro cartão sem gastar um ás para mudar o terno."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1389,7 +1389,7 @@
         "Empty your hand to win.": "跟花色或点数，或用 A 指定花色。2 和 5 可以用相同点数累加罚抽。10 跳过下一位。先出完牌获胜，200 回合后牌最少者获胜。",
         "Player 1 · Play 6♠. The six of spades matches the current pile. Playing it shortens the hand while keeping the spade suit active. Match 6 or ♠.": "玩家 1 · 打出 6♠. 黑桃 6 与当前堆放的堆叠匹配。 播放它会缩短手, 保持对齐西装的活跃 。 跟出 6 或 ♠.",
         "Player 2 · Play 4♠. The four matches spades, so its different rank is legal. Keep a special card for a turn when a simple match is unavailable. Match 4 or ♠.": "玩家 2 · 打出 4♠. 四局匹配黑桃, 所以它的等级不同是合法的。 当没有简单的匹配时, 请保留一张特殊牌来转转 。 跟出 4 或 ♠.",
-        "Player 1 · Play K♠. Tens skip the next player.": "玩家 1 · 打出 K♠. 跟花色或点数，或用 A 指定花色。2 和 5 可以用相同点数累加罚抽。10 跳过下一位。先出完牌获胜，200 回合后牌最少者获胜。"
+        "The king of spades follows the four of spades by suit. This sheds another card without spending an ace to change the suit.": "黑桃王西装跟随黑桃四。 这又丢下一张牌, 却不用花A来换换西装 。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",
@@ -1546,7 +1546,7 @@
         }
       },
       {
-        "text": "Player 1 · Play K♠. Tens skip the next player.",
+        "text": "The king of spades follows the four of spades by suit. This sheds another card without spending an ace to change the suit.",
         "move": {
           "card": 50
         }

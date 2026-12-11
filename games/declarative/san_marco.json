@@ -2183,9 +2183,9 @@
         "How to play": "كيفية اللعب",
         "BuildPlay’s sealed-bid auction for 2–4 players. Bid on five lots and score your remaining coins plus the value of the lots you win.": "مزاد BuildPlay بمزايدات سرية للاعبَين إلى أربعة لاعبين. زايد على خمس قطع واجمع عملاتك المتبقية مع قيمة القطع التي تفوز بها.",
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "بعد كل القطع تشكل العملات المتبقية مضافًا إليها القيم الحقيقية المكتسبة نتيجتك؛ تفوز أعلى نتيجة؛ وفي التعادل يتشارك اللاعبون الفوز.",
-        "Player 1 · Bid 1. For each lot every player in turn places a hidden bid from 0 to 4 (never more than their coins); the highest bid wins the lot (ties go to the earliest bidder) and pays its bid.": "اللاعب 1 · زايد بمبلغ 1. لكل قطعة يضع كل لاعب بدوره مزايدة مخفية من 0 إلى 4 (ولا تزيد عن عملاته)؛ تفوز أعلى مزايدة بالقطعة (وفي التعادل لأول مزايد) وتدفع مبلغها.",
-        "Player 2 · Bid 1. A lot shows an estimate, but its true value (1 to 8) is only revealed when it is won.": "اللاعب 2 · زايد بمبلغ 1. تعرض القطعة تقديرًا لكن قيمتها الحقيقية (من 1 إلى 8) لا تنكشف إلا عند الفوز بها.",
-        "Player 1 · Bid 0. Each player starts with 12 coins.": "اللاعب 1 · زايد بمبلغ 0. يبدأ كل لاعب بـ 12 عملة."
+        "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "اللاعب 1 · زايد بمبلغ 1. قد تكفي قطعة نقدية لشراء المعروض بسعر زهيد. وعند التعادل يفوز صاحب العرض الأسبق.",
+        "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "اللاعب 2 · زايد بمبلغ 1. يخسر العرض الثاني لأنه مساوٍ للأول. يدفع اللاعب الأول قطعة واحدة مقابل معروض قيمته ثلاث قطع.",
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "اللاعب 1 · زايد بمبلغ 0. يحافظ عرض الصفر على النقود المتبقية لمعروض أكثر جاذبية."
       },
       "client_strings": {
         "replay": "عرض الحركة {index} من {total} · للقراءة فقط",
@@ -2222,9 +2222,9 @@
         "How to play": "So wird gespielt",
         "BuildPlay’s sealed-bid auction for 2–4 players. Bid on five lots and score your remaining coins plus the value of the lots you win.": "BuildPlays Auktion mit verdeckten Geboten für 2 bis 4 Personen. Biete auf fünf Lose und zähle deine übrigen Münzen und den Wert deiner gewonnenen Lose zusammen.",
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Nach allen Losen bilden die übrigen Münzen plus die gewonnenen wahren Werte deine Punktzahl; die höchste gewinnt; bei Gleichstand teilen sich die Spieler den Sieg.",
-        "Player 1 · Bid 1. For each lot every player in turn places a hidden bid from 0 to 4 (never more than their coins); the highest bid wins the lot (ties go to the earliest bidder) and pays its bid.": "Spieler 1 · 1 bieten. Für jedes Los gibt jeder Spieler der Reihe nach ein verdecktes Gebot von 0 bis 4 ab (nie mehr als seine Münzen); das höchste Gebot gewinnt das Los (bei Gleichstand der frühere Bieter) und zahlt sein Gebot.",
-        "Player 2 · Bid 1. A lot shows an estimate, but its true value (1 to 8) is only revealed when it is won.": "Spieler 2 · 1 bieten. Ein Los zeigt eine Schätzung, sein wahrer Wert (1 bis 8) wird aber erst beim Gewinnen aufgedeckt.",
-        "Player 1 · Bid 0. Each player starts with 12 coins.": "Spieler 1 · 0 bieten. Jeder startet mit 12 Münzen."
+        "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "Spieler 1 · 1 bieten. Ein Gebot von einer Münze kann günstig zum Zuschlag führen. Bei Gleichstand gewinnt das frühere Gebot.",
+        "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "Spieler 2 · 1 bieten. Das gleich hohe zweite Gebot verliert. Der erste Spieler zahlt eine Münze für ein Los im Wert von drei.",
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "Spieler 1 · 0 bieten. Ein Nullgebot spart alle übrigen Münzen für ein lohnenderes Los."
       },
       "client_strings": {
         "replay": "Zug {index} von {total} · nur Ansicht",
@@ -2261,9 +2261,9 @@
         "How to play": "Cómo jugar",
         "BuildPlay’s sealed-bid auction for 2–4 players. Bid on five lots and score your remaining coins plus the value of the lots you win.": "Subasta de pujas secretas de BuildPlay para 2 a 4 jugadores. Puja por cinco lotes y suma tus monedas restantes y el valor de los lotes ganados.",
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Tras todos los lotes, las monedas restantes más los valores reales ganados forman tu puntuación; gana la más alta; los empates comparten la victoria.",
-        "Player 1 · Bid 1. For each lot every player in turn places a hidden bid from 0 to 4 (never more than their coins); the highest bid wins the lot (ties go to the earliest bidder) and pays its bid.": "Jugador 1 · Pujar 1. Para cada lote cada jugador, por turno, hace una puja oculta de 0 a 4 (nunca más de sus monedas); la puja más alta gana el lote (los empates van al primero en pujar) y paga su puja.",
-        "Player 2 · Bid 1. A lot shows an estimate, but its true value (1 to 8) is only revealed when it is won.": "Jugador 2 · Pujar 1. Un lote muestra una estimación, pero su valor real (1 a 8) solo se revela al ganarlo.",
-        "Player 1 · Bid 0. Each player starts with 12 coins.": "Jugador 1 · Pujar 0. Cada jugador empieza con 12 monedas."
+        "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "Jugador 1 · Pujar 1. Ofrecer una moneda permite comprar barato. En caso de empate gana quien pujó primero.",
+        "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "Jugador 2 · Pujar 1. La segunda oferta empata y pierde. El primer jugador paga una moneda por un lote que vale tres.",
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "Jugador 1 · Pujar 0. Ofrecer cero reserva todas las monedas para un lote más prometedor."
       },
       "client_strings": {
         "replay": "Viendo la jugada {index} de {total} · solo lectura",
@@ -2300,9 +2300,9 @@
         "How to play": "Comment jouer",
         "BuildPlay’s sealed-bid auction for 2–4 players. Bid on five lots and score your remaining coins plus the value of the lots you win.": "Enchères secrètes de BuildPlay pour 2 à 4 joueurs. Enchérissez sur cinq lots et additionnez vos pièces restantes et la valeur des lots remportés.",
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Après tous les lots, les pièces restantes plus les vraies valeurs gagnées forment votre score ; le meilleur score gagne ; les égalités partagent la victoire.",
-        "Player 1 · Bid 1. For each lot every player in turn places a hidden bid from 0 to 4 (never more than their coins); the highest bid wins the lot (ties go to the earliest bidder) and pays its bid.": "Joueur 1 · Enchérir 1. Pour chaque lot, chaque joueur à son tour fait une enchère cachée de 0 à 4 (jamais plus que ses pièces) ; la plus haute enchère remporte le lot (égalité : le premier enchérisseur) et paie son enchère.",
-        "Player 2 · Bid 1. A lot shows an estimate, but its true value (1 to 8) is only revealed when it is won.": "Joueur 2 · Enchérir 1. Un lot montre une estimation, mais sa vraie valeur (1 à 8) n'est révélée que lorsqu'il est remporté.",
-        "Player 1 · Bid 0. Each player starts with 12 coins.": "Joueur 1 · Enchérir 0. Chaque joueur commence avec 12 pièces."
+        "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "Joueur 1 · Enchérir 1. Miser une pièce permet d’acheter à petit prix. À égalité, la première offre gagne.",
+        "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "Joueur 2 · Enchérir 1. La deuxième offre égale la première et perd. Le premier joueur paie une pièce pour un lot qui en vaut trois.",
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "Joueur 1 · Enchérir 0. Miser zéro garde toutes les pièces pour un lot plus intéressant."
       },
       "client_strings": {
         "replay": "Coup {index} sur {total} · lecture seule",
@@ -2339,9 +2339,9 @@
         "How to play": "कैसे खेलें",
         "BuildPlay’s sealed-bid auction for 2–4 players. Bid on five lots and score your remaining coins plus the value of the lots you win.": "2 से 4 खिलाड़ियों के लिए BuildPlay की गुप्त नीलामी। पाँच लॉट पर बोली लगाएँ। बचे हुए सिक्के और जीते गए लॉट का मूल्य मिलकर आपका स्कोर बनाते हैं।",
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "सब लॉट के बाद बचे सिक्के और जीते असली मूल्य आपका स्कोर बनाते हैं; सबसे ऊँचा स्कोर जीतता है; बराबरी पर जीत साझा होती है।",
-        "Player 1 · Bid 1. For each lot every player in turn places a hidden bid from 0 to 4 (never more than their coins); the highest bid wins the lot (ties go to the earliest bidder) and pays its bid.": "खिलाड़ी 1 · 1 की बोली. हर लॉट के लिए हर खिलाड़ी बारी-बारी से 0 से 4 की गुप्त बोली लगाता है (अपने सिक्कों से ज़्यादा कभी नहीं); सबसे ऊँची बोली लॉट जीतती है (बराबरी पर पहले बोली लगाने वाले को) और अपनी बोली चुकाती है।",
-        "Player 2 · Bid 1. A lot shows an estimate, but its true value (1 to 8) is only revealed when it is won.": "खिलाड़ी 2 · 1 की बोली. लॉट पर अनुमान दिखता है, पर उसका असली मूल्य (1 से 8) जीतने पर ही खुलता है।",
-        "Player 1 · Bid 0. Each player starts with 12 coins.": "खिलाड़ी 1 · 0 की बोली. हर खिलाड़ी 12 सिक्कों से शुरू करता है।"
+        "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "खिलाड़ी 1 · 1 की बोली. एक सिक्के की बोली से चीज़ सस्ती मिल सकती है। बराबर बोली पर पहले बोली लगाने वाला जीतता है।",
+        "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "खिलाड़ी 2 · 1 की बोली. दूसरी बोली बराबर होने से हारती है। पहला खिलाड़ी तीन सिक्कों की चीज़ एक सिक्के में खरीदता है।",
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "खिलाड़ी 1 · 0 की बोली. शून्य की बोली से बचे हुए सारे सिक्के किसी बेहतर चीज़ के लिए बच जाते हैं।"
       },
       "client_strings": {
         "replay": "चाल {index} / {total} देख रहे हैं · केवल पढ़ने के लिए",
@@ -2378,9 +2378,9 @@
         "How to play": "Como jogar",
         "BuildPlay’s sealed-bid auction for 2–4 players. Bid on five lots and score your remaining coins plus the value of the lots you win.": "Leilão de lances secretos do BuildPlay para 2 a 4 jogadores. Licite em cinco lotes e some as moedas restantes ao valor dos lotes que ganhou.",
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "Depois de todos os lotes, as moedas restantes mais os valores reais ganhos formam a pontuação; ganha a mais alta; os empates partilham a vitória.",
-        "Player 1 · Bid 1. For each lot every player in turn places a hidden bid from 0 to 4 (never more than their coins); the highest bid wins the lot (ties go to the earliest bidder) and pays its bid.": "Jogador 1 · Licitar 1. Para cada lote cada jogador, por turnos, faz uma licitação oculta de 0 a 4 (nunca mais do que as suas moedas); a licitação mais alta ganha o lote (empates vão para o primeiro licitante) e paga a sua licitação.",
-        "Player 2 · Bid 1. A lot shows an estimate, but its true value (1 to 8) is only revealed when it is won.": "Jogador 2 · Licitar 1. Um lote mostra uma estimativa, mas o valor real (1 a 8) só é revelado quando é ganho.",
-        "Player 1 · Bid 0. Each player starts with 12 coins.": "Jogador 1 · Licitar 0. Cada jogador começa com 12 moedas."
+        "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "Jogador 1 · Licitar 1. Uma moeda pode comprar o lote por pouco. Em caso de empate, ganha quem fez o primeiro lance.",
+        "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "Jogador 2 · Licitar 1. O segundo lance empata e perde. O primeiro jogador paga uma moeda por um lote que vale três.",
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "Jogador 1 · Licitar 0. Um lance de zero guarda todas as moedas para um lote mais promissor."
       },
       "client_strings": {
         "replay": "A ver a jogada {index} de {total} · só leitura",
@@ -2417,9 +2417,9 @@
         "How to play": "玩法",
         "BuildPlay’s sealed-bid auction for 2–4 players. Bid on five lots and score your remaining coins plus the value of the lots you win.": "BuildPlay 的密封竞价游戏，适合 2 至 4 人。竞拍五件拍品，剩余硬币加上赢得拍品的价值就是你的得分。",
         "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win.": "所有拍卖品结束后，剩余硬币加上赢得的真实价值就是你的得分；得分最高者获胜；平局时共同获胜。",
-        "Player 1 · Bid 1. For each lot every player in turn places a hidden bid from 0 to 4 (never more than their coins); the highest bid wins the lot (ties go to the earliest bidder) and pays its bid.": "玩家 1 · 出价 1. 每件拍卖品，每位玩家依次提交0到4的隐藏出价（不超过自己的硬币）；最高出价者赢得拍卖品（并列则先出价者得）并支付其出价。",
-        "Player 2 · Bid 1. A lot shows an estimate, but its true value (1 to 8) is only revealed when it is won.": "玩家 2 · 出价 1. 拍卖品会显示估价，但其真实价值（1到8）只有在赢得时才揭示。",
-        "Player 1 · Bid 0. Each player starts with 12 coins.": "玩家 1 · 出价 0. 每位玩家开局有12枚硬币。"
+        "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.": "玩家 1 · 出价 1. 先出价一枚硬币，有机会低价买下拍品；出价相同，先出价的人赢。",
+        "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.": "玩家 2 · 出价 1. 第二个出价相同，落败。先出价的人花一枚硬币买到价值三枚的拍品。",
+        "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.": "玩家 1 · 出价 0. 出价为零，把剩余硬币留给更看好的拍品。"
       },
       "client_strings": {
         "replay": "正在查看第 {index} 步，共 {total} 步 · 只读",
@@ -2455,19 +2455,19 @@
         "text": "After all lots, coins left plus the true values won make your score; the highest score wins; ties share the win."
       },
       {
-        "text": "Player 1 · Bid 1. For each lot every player in turn places a hidden bid from 0 to 4 (never more than their coins); the highest bid wins the lot (ties go to the earliest bidder) and pays its bid.",
+        "text": "Player 1 · Bid 1. A bid of one gives the first bidder a chance to buy the lot cheaply and wins any tie at one.",
         "move": {
           "bid": 1
         }
       },
       {
-        "text": "Player 2 · Bid 1. A lot shows an estimate, but its true value (1 to 8) is only revealed when it is won.",
+        "text": "Player 2 · Bid 1. The matching bid loses the tie, so the first bidder pays one coin for a lot worth three.",
         "move": {
           "bid": 1
         }
       },
       {
-        "text": "Player 1 · Bid 0. Each player starts with 12 coins.",
+        "text": "Player 1 · Bid 0. Bidding zero keeps all remaining coins available for a more promising lot.",
         "move": {
           "bid": 0
         }

@@ -4374,7 +4374,7 @@
         "The Balkan fishing game for two: capture table cards by equal value or by sums — aces count 1 or 11, kings 14 — clear the table for a tabla, and outscore your opponent over one full pack.": "El juego de pesca balcánico para dos: captura cartas de la mesa por igual valor o por sumas — el as vale 1 u 11, el rey 14 — deja la mesa vacía para una tabla y supera a tu rival en una sola pasada por la baraja.",
         "Player 2 · Select 10♦ → Show a capture → Capture. Use the ten of diamonds to take four plus six. The combined value equals the card played. P2 took 2 with 10♦.": "Jugador 2 · Seleccionar 10♦ → Ver una captura → Capturar. Usa el diez de diamantes para tomar cuatro más seis. El valor combinado es igual a la carta jugada. P2 capturó 2 con 10♦.",
         "Player 1 · Select K♦ → Show a capture → Capture. The king can take a combination worth its capture value. Clearing the table also earns a tabla bonus. P1 took 2 with K♦ · Tabla!": "Jugador 1 · Seleccionar K♦ → Ver una captura → Capturar. El rey puede tomar una combinación que valga su valor de captura. Limpiar la tabla también gana un bono tabla. P1 capturó 2 con K♦ · ¡Tabla!",
-        "Player 2 · Select 3♣ → Leave 3♣ on table. Card values: ace 1 or 11 as you choose, 2 to 10 at face value, jack 12, queen 13, king 14.": "Jugador 2 · Seleccionar 3♣ → Dejar 3♣ en mesa. Valores de las cartas: el as 1 u 11 como elijas, del 2 al 10 su valor facial, la jota 12, la reina 13, el rey 14."
+        "Player 2 leaves the three of clubs on the empty table. With nothing available to capture, the three becomes a target that the next player can take by matching or combining values.": "El jugador 2 deja el tres de tréboles en la mesa vacía. Sin nada disponible para capturar, los tres se convierten en un objetivo que el siguiente jugador puede tomar haciendo coincidir o combinando valores."
       },
       "client_strings": {
         "title": "Tablanet",
@@ -4462,7 +4462,7 @@
         "The Balkan fishing game for two: capture table cards by equal value or by sums — aces count 1 or 11, kings 14 — clear the table for a tabla, and outscore your opponent over one full pack.": "Le jeu de pêche des Balkans pour deux joueurs : capturez les cartes de la table par valeur égale ou par sommes — l'as vaut 1 ou 11, le roi 14 — videz la table pour une tabla et dépassez votre adversaire en un seul passage du paquet.",
         "Player 2 · Select 10♦ → Show a capture → Capture. Use the ten of diamonds to take four plus six. The combined value equals the card played. P2 took 2 with 10♦.": "Joueur 2 · Choisir 10♦ → Afficher une prise → Capturer. Utilisez les dix diamants pour prendre quatre plus six. La valeur combinée équivaut à la carte jouée. P2 prend 2 avec 10♦.",
         "Player 1 · Select K♦ → Show a capture → Capture. The king can take a combination worth its capture value. Clearing the table also earns a tabla bonus. P1 took 2 with K♦ · Tabla!": "Joueur 1 · Choisir K♦ → Afficher une prise → Capturer. Le roi peut prendre une combinaison qui vaut sa valeur de capture. Effacer la table gagne également un bonus de tabla. P1 prend 2 avec K♦ · Tabla !",
-        "Player 2 · Select 3♣ → Leave 3♣ on table. Card values: ace 1 or 11 as you choose, 2 to 10 at face value, jack 12, queen 13, king 14.": "Joueur 2 · Choisir 3♣ → Laisser 3♣ sur la table. Valeurs des cartes : as 1 ou 11 au choix, 2 à 10 à leur valeur faciale, valet 12, dame 13, roi 14."
+        "Player 2 leaves the three of clubs on the empty table. With nothing available to capture, the three becomes a target that the next player can take by matching or combining values.": "Le joueur 2 quitte les trois clubs sur la table vide. Avec rien disponible pour capturer, les trois deviennent une cible que le joueur suivant peut prendre en appariant ou en combinant des valeurs."
       },
       "client_strings": {
         "title": "Tablanet",
@@ -4550,7 +4550,7 @@
         "The Balkan fishing game for two: capture table cards by equal value or by sums — aces count 1 or 11, kings 14 — clear the table for a tabla, and outscore your opponent over one full pack.": "Das Fischspiel vom Balkan für zwei: Nimm Tischkarten nach gleichem Wert oder nach Summen — Ass zählt 1 oder 11, König 14 — räume den Tisch für eine Tabla leer und schlage deinen Gegner in einem einzigen Durchgang durch das Blatt.",
         "Player 2 · Select 10♦ → Show a capture → Capture. Use the ten of diamonds to take four plus six. The combined value equals the card played. P2 took 2 with 10♦.": "Spieler 2 · 10♦ wählen → Vorschlag anzeigen → Fangen. Verwenden Sie die Karo-Zehn, um vier plus sechs zu nehmen. Der kombinierte Wert entspricht der gespielten Karte. P2 nimmt 2 mit 10♦.",
         "Player 1 · Select K♦ → Show a capture → Capture. The king can take a combination worth its capture value. Clearing the table also earns a tabla bonus. P1 took 2 with K♦ · Tabla!": "Spieler 1 · K♦ wählen → Vorschlag anzeigen → Fangen. Der König kann eine Kombination wert seinen Erfassungswert nehmen. Clearing der Tabelle verdient auch einen Tabla Bonus. P1 nimmt 2 mit K♦ · Tabla!",
-        "Player 2 · Select 3♣ → Leave 3♣ on table. Card values: ace 1 or 11 as you choose, 2 to 10 at face value, jack 12, queen 13, king 14.": "Spieler 2 · 3♣ wählen → 3♣ auf den Tisch legen. Kartenwerte: Ass 1 oder 11 nach deiner Wahl, 2 bis 10 zum Nennwert, Bube 12, Dame 13, König 14."
+        "Player 2 leaves the three of clubs on the empty table. With nothing available to capture, the three becomes a target that the next player can take by matching or combining values.": "Spieler 2 lässt die drei Kreuze auf dem leeren Tisch. Mit nichts, was zu erfassen, die drei wird ein Ziel, das der nächste Spieler durch Matching oder Kombination von Werten nehmen kann."
       },
       "client_strings": {
         "title": "Tablanet",
@@ -4638,7 +4638,7 @@
         "The Balkan fishing game for two: capture table cards by equal value or by sums — aces count 1 or 11, kings 14 — clear the table for a tabla, and outscore your opponent over one full pack.": "O jogo de pesca dos Bálcãs para dois: capture cartas da mesa por valor igual ou por somas — o ás vale 1 ou 11, o rei 14 — esvazie a mesa para uma tabla e supere o seu adversário numa única passagem pelo baralho.",
         "Player 2 · Select 10♦ → Show a capture → Capture. Use the ten of diamonds to take four plus six. The combined value equals the card played. P2 took 2 with 10♦.": "Jogador 2 · Selecionar 10♦ → Ver uma captura → Capturar. Use o dez de diamantes para levar quatro mais seis. O valor combinado é igual ao jogo. P2 capturou 2 com 10♦.",
         "Player 1 · Select K♦ → Show a capture → Capture. The king can take a combination worth its capture value. Clearing the table also earns a tabla bonus. P1 took 2 with K♦ · Tabla!": "Jogador 1 · Selecionar K♦ → Ver uma captura → Capturar. O rei pode tomar uma combinação que vale o seu valor de captura. Limpar a tabela também ganha um bônus de tabla. P1 capturou 2 com K♦ · Tabla!",
-        "Player 2 · Select 3♣ → Leave 3♣ on table. Card values: ace 1 or 11 as you choose, 2 to 10 at face value, jack 12, queen 13, king 14.": "Jogador 2 · Selecionar 3♣ → Deixar 3♣ na mesa. Valores das cartas: ás 1 ou 11 como escolher, 2 a 10 pelo valor de face, valete 12, dama 13, rei 14."
+        "Player 2 leaves the three of clubs on the empty table. With nothing available to capture, the three becomes a target that the next player can take by matching or combining values.": "O jogador 2 deixa o três de paus na mesa vazia. Sem nada disponível para capturar, os três tornam-se um alvo que o próximo jogador pode tomar combinando ou combinando valores."
       },
       "client_strings": {
         "title": "Tablanet",
@@ -4726,7 +4726,7 @@
         "The Balkan fishing game for two: capture table cards by equal value or by sums — aces count 1 or 11, kings 14 — clear the table for a tabla, and outscore your opponent over one full pack.": "双人巴尔干钓鱼游戏：按相同点值或凑和抓取桌面牌——A 可算 1 或 11，K 算 14——清空桌面得一块塔布拉，在一整副牌的一轮中 outscore 对手。",
         "Player 2 · Select 10♦ → Show a capture → Capture. Use the ten of diamonds to take four plus six. The combined value equals the card played. P2 took 2 with 10♦.": "玩家 2 · 选择 10♦ → 查看可捕获的牌 → 抓取. 使用钻石的 10 来取四加六。 组合值等于玩牌的 。 P2 用 10♦ 捕获 2 张。",
         "Player 1 · Select K♦ → Show a capture → Capture. The king can take a combination worth its capture value. Clearing the table also earns a tabla bonus. P1 took 2 with K♦ · Tabla!": "玩家 1 · 选择 K♦ → 查看可捕获的牌 → 抓取. 国王可以使用一个组合, 其捕获值值得。 清理桌子也赚到塔普拉奖金 。 P1 用 K♦ 捕获 2 张 · 清桌！",
-        "Player 2 · Select 3♣ → Leave 3♣ on table. Card values: ace 1 or 11 as you choose, 2 to 10 at face value, jack 12, queen 13, king 14.": "玩家 2 · 选择 3♣ → 将 3♣ 留在桌面. 牌的点值：A 按你的选择算 1 或 11，2 到 10 按面值，J 算 12，Q 算 13，K 算 14。"
+        "Player 2 leaves the three of clubs on the empty table. With nothing available to capture, the three becomes a target that the next player can take by matching or combining values.": "玩家 2 将梅花 3 留在空桌上。 由于没有可用的可捕捉功能, 3 成为下一个玩家可以通过匹配或组合值来选择的目标 。"
       },
       "client_strings": {
         "title": "塔布拉内特",
@@ -4814,7 +4814,7 @@
         "The Balkan fishing game for two: capture table cards by equal value or by sums — aces count 1 or 11, kings 14 — clear the table for a tabla, and outscore your opponent over one full pack.": "दो खिलाड़ियों का बाल्कन फ़िशिंग खेल: बराबर मान या योग से मेज़ की पत्तियाँ पकड़ें — इक्का 1 या 11, बादशाह 14 — ताबला के लिए मेज़ ख़ाली करें, और एक पूरे पैक के एक चक्कर में प्रतिद्वंद्वी से अधिक अंक बनाएँ।",
         "Player 2 · Select 10♦ → Show a capture → Capture. Use the ten of diamonds to take four plus six. The combined value equals the card played. P2 took 2 with 10♦.": "खिलाड़ी 2 · 10♦ चुनें → कोई पकड़ दिखाएँ → पकड़ें. ईंट का दहला उपयोग करें 4 जमा 6 को लेने के लिए. जोड़ का मान समान है. P2 ने 10♦ से 2 पकड़े।",
         "Player 1 · Select K♦ → Show a capture → Capture. The king can take a combination worth its capture value. Clearing the table also earns a tabla bonus. P1 took 2 with K♦ · Tabla!": "खिलाड़ी 1 · K♦ चुनें → कोई पकड़ दिखाएँ → पकड़ें. राजा एक संयोजन के मूल्य के मूल्य के लायक ले सकता है. तालिका को साफ करने से एक टैबला बोरस भी होता है. P1 ने K♦ से 2 पकड़े · टाब्ला!",
-        "Player 2 · Select 3♣ → Leave 3♣ on table. Card values: ace 1 or 11 as you choose, 2 to 10 at face value, jack 12, queen 13, king 14.": "खिलाड़ी 2 · 3♣ चुनें → 3♣ मेज़ पर छोड़ें. पत्तों के मान: इक्का आपकी पसंद से 1 या 11, 2 से 10 अपने अंकित मान पर, ग़ुलाम 12, बेगम 13, बादशाह 14।"
+        "Player 2 leaves the three of clubs on the empty table. With nothing available to capture, the three becomes a target that the next player can take by matching or combining values.": "खिलाड़ी 2 खाली तालिका पर उन तीन क्लबों को छोड़ता है. कुछ नहीं जो कि कुछ भी उपलब्ध नहीं हैं, ये तीन एक लक्ष्य बन जाता है कि अगला खिलाड़ी मेल खाने या संयोग के द्वारा ले सकता है."
       },
       "client_strings": {
         "title": "टैब्लानेट",
@@ -4902,7 +4902,7 @@
         "The Balkan fishing game for two: capture table cards by equal value or by sums — aces count 1 or 11, kings 14 — clear the table for a tabla, and outscore your opponent over one full pack.": "لعبة الصيد البلقانية للاعبين: التقط أوراق الطاولة بالقيمة المساوية أو بالمجاميع — الآس يساوي 1 أو 11 والملك 14 — وأفرغ الطاولة لتحصل على طابلة، وتفوّق على خصمك في مرور واحد عبر المجموعة.",
         "Player 2 · Select 10♦ → Show a capture → Capture. Use the ten of diamonds to take four plus six. The combined value equals the card played. P2 took 2 with 10♦.": "اللاعب 2 · اختر 10♦ → اعرض أخذاً ممكناً → التقط. استخدم عشرة من الماس لأخذ أربعة زائد ستة. القيمة المجمعة تساوي البطاقة التي تم لعبها. أخذ P2 عدد 2 باستخدام 10♦.",
         "Player 1 · Select K♦ → Show a capture → Capture. The king can take a combination worth its capture value. Clearing the table also earns a tabla bonus. P1 took 2 with K♦ · Tabla!": "اللاعب 1 · اختر K♦ → اعرض أخذاً ممكناً → التقط. يمكن للملك أن يأخذ مزيجًا يستحق قيمته الالتقاط. تطهير الجدول يكسب أيضا مكافأة تابلا. أخذ P1 عدد 2 باستخدام K♦ وأخلى الطاولة!",
-        "Player 2 · Select 3♣ → Leave 3♣ on table. Card values: ace 1 or 11 as you choose, 2 to 10 at face value, jack 12, queen 13, king 14.": "اللاعب 2 · اختر 3♣ → اترك 3♣ على الطاولة. قيم الأوراق: الآس 1 أو 11 كما تختار، ومن 2 إلى 10 بالقيمة الاسمية، والولد 12، والبنت 13، والملك 14."
+        "Player 2 leaves the three of clubs on the empty table. With nothing available to capture, the three becomes a target that the next player can take by matching or combining values.": "يترك اللاعب 2 الأندية الثلاثة على الطاولة الفارغة. مع عدم وجود شيء متاح لالتقاطه ، يصبح الثلاثة هدفًا يمكن للاعب التالي أن يأخذه عن طريق مطابقة القيم أو دمجها."
       },
       "client_strings": {
         "title": "تابلانيت",
@@ -5143,7 +5143,7 @@
         }
       },
       {
-        "text": "Player 2 · Select 3♣ → Leave 3♣ on table. Card values: ace 1 or 11 as you choose, 2 to 10 at face value, jack 12, queen 13, king 14.",
+        "text": "Player 2 leaves the three of clubs on the empty table. With nothing available to capture, the three becomes a target that the next player can take by matching or combining values.",
         "move": {
           "card": "3C"
         }

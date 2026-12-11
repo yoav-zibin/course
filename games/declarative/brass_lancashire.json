@@ -8804,7 +8804,7 @@
         "Most points from networks and industries wins.": "أكبر عدد من النقاط من الشبكات والصناعات يفوز.",
         "Player 1 · Blackburn → Cotton Mill · Slot 1 · £8 (4 left). Build a cotton mill in Blackburn. Paying its cost now buys points and raises income for later turns. £22 · £6/income · 6 pts.": "اللاعب 1 · Blackburn → مصنع قطن · الموقع 1 · £8 (المتبقي 4). بناء مطحنة القطن في بلاكبيرن. دفع تكلفتها الآن يشتري نقاط ويزيد الدخل للانعطافات في وقت لاحق. £22 · دخل £6 · 6 نقطة.",
         "Player 2 · Preston → Cotton Mill · Slot 2 · £8 (3 left). Preston offers another open industry slot. The builder has to weigh the mill’s cost against its income and final points. £22 · £6/income · 6 pts.": "اللاعب 2 · Preston → مصنع قطن · الموقع 2 · £8 (المتبقي 3). تقدم بريستون فتحة أخرى مفتوحة للصناعة. يجب على الباني أن يزن تكلفة المطحنة مقابل دخلها ونقاطها النهائية. £22 · دخل £6 · 6 نقطة.",
-        "Player 1 · Blackburn → Cotton Mill · Slot 2 · £8 (2 left). Each player takes 12 turns.": "اللاعب 1 · Blackburn → مصنع قطن · الموقع 2 · £8 (المتبقي 2). يلعب كل لاعب 12 دورًا."
+        "Player 1 pays £8 for a second cotton mill in Blackburn. That leaves £14 on hand and raises income to £9, trading cash now for stronger income later.": "لاعب 1 يدفع 8 جنيه استرليني لمطحنة القطن الثانية في بلاكبيرن. وهذا يترك 14 جنيه استرليني في متناول اليد ويزيد الدخل إلى 9 جنيه استرليني، والتداول النقدي الآن للحصول على دخل أقوى في وقت لاحق."
       },
       "client_strings": {
         "actions_heading": "الإجراءات",
@@ -8884,7 +8884,7 @@
         "Most points from networks and industries wins.": "Die meisten Punkte aus Netzwerken und Industrien gewinnen.",
         "Player 1 · Blackburn → Cotton Mill · Slot 1 · £8 (4 left). Build a cotton mill in Blackburn. Paying its cost now buys points and raises income for later turns. £22 · £6/income · 6 pts.": "Spieler 1 · Blackburn → Baumwollspinnerei · Platz 1 · £8 (noch 4). Bauen Sie eine Baumwollmühle in Blackburn. Bezahlen ihre Kosten jetzt kauft Punkte und erhöht das Einkommen für spätere Kurven. £22 · £6 Einkommen · 6 Pkt.",
         "Player 2 · Preston → Cotton Mill · Slot 2 · £8 (3 left). Preston offers another open industry slot. The builder has to weigh the mill’s cost against its income and final points. £22 · £6/income · 6 pts.": "Spieler 2 · Preston → Baumwollspinnerei · Platz 2 · £8 (noch 3). Preston bietet einen weiteren offenen Industrie-Slot. Der Bauherr muss die Mühlenkosten gegen seine Einnahmen und Endpunkte abwägen. £22 · £6 Einkommen · 6 Pkt.",
-        "Player 1 · Blackburn → Cotton Mill · Slot 2 · £8 (2 left). Each player takes 12 turns.": "Spieler 1 · Blackburn → Baumwollspinnerei · Platz 2 · £8 (noch 2). Jeder Spieler macht 12 Züge."
+        "Player 1 pays £8 for a second cotton mill in Blackburn. That leaves £14 on hand and raises income to £9, trading cash now for stronger income later.": "Spieler 1 zahlt £8 für eine zweite Baumwollfabrik in Blackburn. Das lässt £14 zur Hand und erhöht das Einkommen auf £9, jetzt Geld für ein stärkeres Einkommen später zu handeln."
       },
       "client_strings": {
         "actions_heading": "Aktionen",
@@ -8964,7 +8964,7 @@
         "Most points from networks and industries wins.": "Gana quien obtenga más puntos por sus redes e industrias.",
         "Player 1 · Blackburn → Cotton Mill · Slot 1 · £8 (4 left). Build a cotton mill in Blackburn. Paying its cost now buys points and raises income for later turns. £22 · £6/income · 6 pts.": "Jugador 1 · Blackburn → Fábrica de algodón · Espacio 1 · £8 (quedan 4). Construye un molino de algodón en Blackburn. Pagar su costo ahora compra puntos y aumenta los ingresos para las vueltas posteriores. £22 · £6 de ingreso · 6 pts.",
         "Player 2 · Preston → Cotton Mill · Slot 2 · £8 (3 left). Preston offers another open industry slot. The builder has to weigh the mill’s cost against its income and final points. £22 · £6/income · 6 pts.": "Jugador 2 · Preston → Fábrica de algodón · Espacio 2 · £8 (quedan 3). Preston ofrece otra ranura de la industria abierta. El constructor tiene que pesar el costo de la fábrica en comparación con sus ingresos y puntos finales. £22 · £6 de ingreso · 6 pts.",
-        "Player 1 · Blackburn → Cotton Mill · Slot 2 · £8 (2 left). Each player takes 12 turns.": "Jugador 1 · Blackburn → Fábrica de algodón · Espacio 2 · £8 (quedan 2). Cada jugador realiza 12 turnos."
+        "Player 1 pays £8 for a second cotton mill in Blackburn. That leaves £14 on hand and raises income to £9, trading cash now for stronger income later.": "El jugador 1 paga 8 libras por un segundo molino de algodón en Blackburn. Eso deja 14 libras a la mano y aumenta los ingresos a 9 libras, ahora el comercio en efectivo para obtener ingresos más fuertes más adelante."
       },
       "client_strings": {
         "actions_heading": "Acciones",
@@ -9044,7 +9044,7 @@
         "Most points from networks and industries wins.": "Le plus de points grâce aux réseaux et aux industries gagne.",
         "Player 1 · Blackburn → Cotton Mill · Slot 1 · £8 (4 left). Build a cotton mill in Blackburn. Paying its cost now buys points and raises income for later turns. £22 · £6/income · 6 pts.": "Joueur 1 · Blackburn → Filature de coton · Case 1 · £8 (reste 4). Construisez une usine de coton à Blackburn. Le paiement de son coût achète maintenant des points et augmente les revenus pour les tours ultérieurs. £22 · £6 de revenu · 6 pts.",
         "Player 2 · Preston → Cotton Mill · Slot 2 · £8 (3 left). Preston offers another open industry slot. The builder has to weigh the mill’s cost against its income and final points. £22 · £6/income · 6 pts.": "Joueur 2 · Preston → Filature de coton · Case 2 · £8 (reste 3). Preston offre une autre fente ouverte de l'industrie. Le constructeur doit peser le coût du moulin en fonction de son revenu et de ses points finals. £22 · £6 de revenu · 6 pts.",
-        "Player 1 · Blackburn → Cotton Mill · Slot 2 · £8 (2 left). Each player takes 12 turns.": "Joueur 1 · Blackburn → Filature de coton · Case 2 · £8 (reste 2). Chaque joueur joue 12 tours."
+        "Player 1 pays £8 for a second cotton mill in Blackburn. That leaves £14 on hand and raises income to £9, trading cash now for stronger income later.": "Le joueur 1 paie 8 £ pour une deuxième usine de coton à Blackburn. Cela laisse 14 £ sur place et augmente le revenu à 9 £, échangeant de l'argent maintenant pour un revenu plus élevé plus tard."
       },
       "client_strings": {
         "actions_heading": "Actions",
@@ -9124,7 +9124,7 @@
         "Most points from networks and industries wins.": "नेटवर्क और उद्योगों से सबसे ज़्यादा अंक जीतते हैं।",
         "Player 1 · Blackburn → Cotton Mill · Slot 1 · £8 (4 left). Build a cotton mill in Blackburn. Paying its cost now buys points and raises income for later turns. £22 · £6/income · 6 pts.": "खिलाड़ी 1 · Blackburn → सूती मिल · स्थान 1 · £8 (4 शेष). अब इसका खर्च उठाने के लिए पैसे जमा कीजिए और बाद में हिसाब - किताब के लिए पैसा उगाइए । £22 · £6 आय · 6 अंक.",
         "Player 2 · Preston → Cotton Mill · Slot 2 · £8 (3 left). Preston offers another open industry slot. The builder has to weigh the mill’s cost against its income and final points. £22 · £6/income · 6 pts.": "खिलाड़ी 2 · Preston → सूती मिल · स्थान 2 · £8 (3 शेष). इस तरह की कमाई की कीमत, व्यापार और आखिरी मुद्दों के खिलाफ पड़ी है । £22 · £6 आय · 6 अंक.",
-        "Player 1 · Blackburn → Cotton Mill · Slot 2 · £8 (2 left). Each player takes 12 turns.": "खिलाड़ी 1 · Blackburn → सूती मिल · स्थान 2 · £8 (2 शेष). हर खिलाड़ी 12 बारी लेता है।"
+        "Player 1 pays £8 for a second cotton mill in Blackburn. That leaves £14 on hand and raises income to £9, trading cash now for stronger income later.": "खिलाड़ी १ ब्लैकबर्न में दूसरी ईंट की दूसरी चक्की का दाम ८. यह 14 पाउंड हाथ में छोड़ देता है और आमदनी ९ पाउंड तक बढ़ा देता है, और अब अधिक आमदनी के लिए व्यापार का व्यापार के लिए."
       },
       "client_strings": {
         "actions_heading": "क्रियाएँ",
@@ -9204,7 +9204,7 @@
         "Most points from networks and industries wins.": "Mais pontos de redes e indústrias vencem.",
         "Player 1 · Blackburn → Cotton Mill · Slot 1 · £8 (4 left). Build a cotton mill in Blackburn. Paying its cost now buys points and raises income for later turns. £22 · £6/income · 6 pts.": "Jogador 1 · Blackburn → Fábrica de algodão · Espaço 1 · £8 (restam 4). Construir um moinho de algodão em Blackburn. Pagando o seu custo agora compra pontos e aumenta a renda para viragens mais tarde. £22 · £6 de renda · 6 pts.",
         "Player 2 · Preston → Cotton Mill · Slot 2 · £8 (3 left). Preston offers another open industry slot. The builder has to weigh the mill’s cost against its income and final points. £22 · £6/income · 6 pts.": "Jogador 2 · Preston → Fábrica de algodão · Espaço 2 · £8 (restam 3). Preston oferece outra fenda da indústria aberta. O construtor tem que pesar o custo da fábrica contra a sua renda e pontos finais. £22 · £6 de renda · 6 pts.",
-        "Player 1 · Blackburn → Cotton Mill · Slot 2 · £8 (2 left). Each player takes 12 turns.": "Jogador 1 · Blackburn → Fábrica de algodão · Espaço 2 · £8 (restam 2). Cada jogador realiza 12 turnos."
+        "Player 1 pays £8 for a second cotton mill in Blackburn. That leaves £14 on hand and raises income to £9, trading cash now for stronger income later.": "Jogador 1 paga £8 por um segundo moinho de algodão em Blackburn. Isso deixa £14 na mão e aumenta a renda para £9, negociando dinheiro agora para mais renda mais forte mais tarde."
       },
       "client_strings": {
         "actions_heading": "Ações",
@@ -9284,7 +9284,7 @@
         "Most points from networks and industries wins.": "凭借网络和产业获得最多分数者获胜。",
         "Player 1 · Blackburn → Cotton Mill · Slot 1 · £8 (4 left). Build a cotton mill in Blackburn. Paying its cost now buys points and raises income for later turns. £22 · £6/income · 6 pts.": "玩家 1 · Blackburn → 棉纺厂 · 空位 1 · £8（剩余 4）. 支付成本现在买点,增加收入,以后转手。 £22 · 收入 £6 · 6 分.",
         "Player 2 · Preston → Cotton Mill · Slot 2 · £8 (3 left). Preston offers another open industry slot. The builder has to weigh the mill’s cost against its income and final points. £22 · £6/income · 6 pts.": "玩家 2 · Preston → 棉纺厂 · 空位 2 · £8（剩余 3）. 普雷斯顿提供了另一个开放产业空位。 建筑商必须权衡磨坊的成本和收入及最后点。 £22 · 收入 £6 · 6 分.",
-        "Player 1 · Blackburn → Cotton Mill · Slot 2 · £8 (2 left). Each player takes 12 turns.": "玩家 1 · Blackburn → 棉纺厂 · 空位 2 · £8（剩余 2）. 每位玩家进行 12 个回合。"
+        "Player 1 pays £8 for a second cotton mill in Blackburn. That leaves £14 on hand and raises income to £9, trading cash now for stronger income later.": "球员1为布莱克本第二家棉花厂支付8英镑。这让14英镑的手头空着,将收入提高到9英镑,现在现金交易后收入增加。"
       },
       "client_strings": {
         "actions_heading": "行动",
@@ -9545,7 +9545,7 @@
         }
       },
       {
-        "text": "Player 1 · Blackburn → Cotton Mill · Slot 2 · £8 (2 left). Each player takes 12 turns.",
+        "text": "Player 1 pays £8 for a second cotton mill in Blackburn. That leaves £14 on hand and raises income to £9, trading cash now for stronger income later.",
         "move": {
           "action": "build",
           "town": 2,

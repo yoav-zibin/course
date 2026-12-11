@@ -5373,7 +5373,7 @@
     "Five of your marbles in a row, horizontally, vertically or diagonally, wins.": "Gana quien logre cinco de sus canicas en raya, en horizontal, vertical o diagonal.",
     "Player 1 · Cell 15 → Rotate quadrant 2 clockwise. Place a marble, then rotate a quadrant. Judge the line in its final rotated position, not where the marble first landed.": "Jugador 1 · Casilla 15 → Girar el cuadrante 2 en sentido horario. Colocar una canica, luego girar un cuadrante. Juzgar la línea en su posición rotativa final, no donde el mármol primero aterrizó.",
     "Player 2 · Cell 16 → Rotate quadrant 1 counterclockwise. The next rotation can move the first player’s marbles too. Try to improve your line without lining up the opponent’s pieces.": "Jugador 2 · Casilla 16 → Girar el cuadrante 1 en sentido antihorario. La siguiente rotación puede mover las canicas del primer jugador también. Trate de mejorar su línea sin alinear las piezas del oponente.",
-    "Player 1 · Cell 21 → Rotate quadrant 1 clockwise. First to five in a row wins.": "Jugador 1 · Casilla 21 → Girar el cuadrante 1 en sentido horario. Gana quien primero logre cinco en raya."
+    "Player 1 places a marble in cell 21, then turns the first quadrant clockwise. The new marble stays put while an earlier one rotates from cell 3 to cell 15. Consider both final positions when planning a line.": "El jugador 1 coloca una canica en la celda 21, luego gira el primer cuadrante en sentido de las agujas del reloj. La canica nueva se mantiene mientras que una anterior gira de la celda 3 a la celda 15."
    },
    "client_strings": {
     "finished": "Terminado",
@@ -5409,7 +5409,7 @@
     "Five of your marbles in a row, horizontally, vertically or diagonally, wins.": "Cinq de vos billes alignées, horizontalement, verticalement ou en diagonale, font gagner.",
     "Player 1 · Cell 15 → Rotate quadrant 2 clockwise. Place a marble, then rotate a quadrant. Judge the line in its final rotated position, not where the marble first landed.": "Joueur 1 · Case 15 → Pivoter le quadrant 2 dans le sens horaire. Placez un marbre, puis tournez un quadrant. Jugez la ligne dans sa position finale pivotée, pas là où le marbre a atterri.",
     "Player 2 · Cell 16 → Rotate quadrant 1 counterclockwise. The next rotation can move the first player’s marbles too. Try to improve your line without lining up the opponent’s pieces.": "Joueur 2 · Case 16 → Pivoter le quadrant 1 dans le sens antihoraire. La rotation suivante peut déplacer les premiers joueurs de marbres aussi. Essayez d'améliorer votre ligne sans encadrer les pièces adverses.",
-    "Player 1 · Cell 21 → Rotate quadrant 1 clockwise. First to five in a row wins.": "Joueur 1 · Case 21 → Pivoter le quadrant 1 dans le sens horaire. Le premier qui aligne cinq billes gagne."
+    "Player 1 places a marble in cell 21, then turns the first quadrant clockwise. The new marble stays put while an earlier one rotates from cell 3 to cell 15. Consider both final positions when planning a line.": "Le joueur 1 place un marbre dans la cellule 21, puis tourne le premier quadrant dans le sens des aiguilles d'une montre. Le nouveau marbre reste mis alors qu'un premier tourne de la cellule 3 à la cellule 15."
    },
    "client_strings": {
     "finished": "Terminé",
@@ -5445,7 +5445,7 @@
     "Five of your marbles in a row, horizontally, vertically or diagonally, wins.": "Fünf deiner Murmeln in einer Reihe, waagerecht, senkrecht oder diagonal, gewinnen.",
     "Player 1 · Cell 15 → Rotate quadrant 2 clockwise. Place a marble, then rotate a quadrant. Judge the line in its final rotated position, not where the marble first landed.": "Spieler 1 · Feld 15 → Viertel 2 im Uhrzeigersinn drehen. Legen Sie einen Marmor, dann drehen Sie einen Quadranten. Urteilen Sie die Linie in ihrer endgültigen rotierten Position, nicht, wo der Marmor zuerst landete.",
     "Player 2 · Cell 16 → Rotate quadrant 1 counterclockwise. The next rotation can move the first player’s marbles too. Try to improve your line without lining up the opponent’s pieces.": "Spieler 2 · Feld 16 → Viertel 1 gegen den Uhrzeigersinn drehen. Die nächste Rotation kann den ersten Spieler bewegen Marmore auch. Versuchen Sie, Ihre Linie zu verbessern, ohne die Gegner Stücke zu kleiden.",
-    "Player 1 · Cell 21 → Rotate quadrant 1 clockwise. First to five in a row wins.": "Spieler 1 · Feld 21 → Viertel 1 im Uhrzeigersinn drehen. Wer zuerst fünf in einer Reihe hat, gewinnt."
+    "Player 1 places a marble in cell 21, then turns the first quadrant clockwise. The new marble stays put while an earlier one rotates from cell 3 to cell 15. Consider both final positions when planning a line.": "Spieler 1 platziert einen Marmor in Zelle 21, dann dreht er den ersten Quadranten im Uhrzeigersinn. Der neue Marmor bleibt gesetzt, während ein früherer von Zelle 3 auf Zelle 15 rotiert."
    },
    "client_strings": {
     "finished": "Beendet",
@@ -5481,7 +5481,7 @@
     "Five of your marbles in a row, horizontally, vertically or diagonally, wins.": "Cinco das suas bolinhas em linha, na horizontal, vertical ou diagonal, vencem.",
     "Player 1 · Cell 15 → Rotate quadrant 2 clockwise. Place a marble, then rotate a quadrant. Judge the line in its final rotated position, not where the marble first landed.": "Jogador 1 · Casa 15 → Rodar o quadrante 2 no sentido horário. Coloque um mármore, em seguida, girar um quadrante. Juzgue a linha em sua posição rotativa final, não onde o mármore primeiro aterrou.",
     "Player 2 · Cell 16 → Rotate quadrant 1 counterclockwise. The next rotation can move the first player’s marbles too. Try to improve your line without lining up the opponent’s pieces.": "Jogador 2 · Casa 16 → Rodar o quadrante 1 no sentido anti-horário. A próxima rotação pode mover o primeiro jogador de mármoles também. Tente melhorar a sua linha sem fazer fila para cima das peças oponentes.",
-    "Player 1 · Cell 21 → Rotate quadrant 1 clockwise. First to five in a row wins.": "Jogador 1 · Casa 21 → Rodar o quadrante 1 no sentido horário. Vence quem primeiro fizer cinco em linha."
+    "Player 1 places a marble in cell 21, then turns the first quadrant clockwise. The new marble stays put while an earlier one rotates from cell 3 to cell 15. Consider both final positions when planning a line.": "O jogador 1 coloca um mármore na célula 21, depois vira o primeiro quadrante no sentido horário. O novo mármore permanece colocado enquanto um anterior gira da célula 3 para a célula 15. Considere ambas as posições finais ao planejar uma linha."
    },
    "client_strings": {
     "finished": "Terminado",
@@ -5517,7 +5517,7 @@
     "Five of your marbles in a row, horizontally, vertically or diagonally, wins.": "你的五颗弹珠横、竖或斜连成一线即获胜。",
     "Player 1 · Cell 15 → Rotate quadrant 2 clockwise. Place a marble, then rotate a quadrant. Judge the line in its final rotated position, not where the marble first landed.": "玩家 1 · 格子 15 → 将象限 2 顺时针旋转. 放置大理石,然后旋转象限,在最后旋转位置上判断该线,而不是大理石最初降落的位置。",
     "Player 2 · Cell 16 → Rotate quadrant 1 counterclockwise. The next rotation can move the first player’s marbles too. Try to improve your line without lining up the opponent’s pieces.": "玩家 2 · 格子 16 → 将象限 1 逆时针旋转. 下次旋转也可以移动第一个玩家的弹珠。 试着改进您的线条,而不要排队。",
-    "Player 1 · Cell 21 → Rotate quadrant 1 clockwise. First to five in a row wins.": "玩家 1 · 格子 21 → 将象限 1 顺时针旋转. 先连成五子者获胜。"
+    "Player 1 places a marble in cell 21, then turns the first quadrant clockwise. The new marble stays put while an earlier one rotates from cell 3 to cell 15. Consider both final positions when planning a line.": "1 玩家在21号牢房中放置大理石, 然后顺时针旋转第一个象限。 新的大理石将保持原位, 而早先的则从3号牢房旋转到15号牢房。 在规划一条线时, 考虑两个最后位置 。"
    },
    "client_strings": {
     "finished": "已结束",
@@ -5553,7 +5553,7 @@
     "Five of your marbles in a row, horizontally, vertically or diagonally, wins.": "आपके पाँच कंचे एक पंक्ति में, आड़े, खड़े या तिरछे, जीत दिलाते हैं।",
     "Player 1 · Cell 15 → Rotate quadrant 2 clockwise. Place a marble, then rotate a quadrant. Judge the line in its final rotated position, not where the marble first landed.": "खिलाड़ी 1 · खाना 15 → चतुर्थांश 2 को दक्षिणावर्त घुमाएँ. एक कवर, फिर एक कवरे को घुमाकर घुमाकर घुमाये ।",
     "Player 2 · Cell 16 → Rotate quadrant 1 counterclockwise. The next rotation can move the first player’s marbles too. Try to improve your line without lining up the opponent’s pieces.": "खिलाड़ी 2 · खाना 16 → चतुर्थांश 1 को वामावर्त घुमाएँ. अगली घूर्णन पहले खिलाड़ी के कच्चे कगार पर भी हिल सकता है ।",
-    "Player 1 · Cell 21 → Rotate quadrant 1 clockwise. First to five in a row wins.": "खिलाड़ी 1 · खाना 21 → चतुर्थांश 1 को दक्षिणावर्त घुमाएँ. पहले पाँच की पंक्ति बनाने वाला जीतता है।"
+    "Player 1 places a marble in cell 21, then turns the first quadrant clockwise. The new marble stays put while an earlier one rotates from cell 3 to cell 15. Consider both final positions when planning a line.": "खिलाड़ी 1 कक्ष 21 में एक कवर स्थान देता है फिर पहले कवर्ट की दिशा में जाता है. नया कवरल जब एक सेल 3 से 15 पीछे जाता है तब तक एक कोशिका में से 15 अंतिम स्थिति पर विचार कीजिए."
    },
    "client_strings": {
     "finished": "समाप्त",
@@ -5589,7 +5589,7 @@
     "Five of your marbles in a row, horizontally, vertically or diagonally, wins.": "خمس من كراتك في صف واحد، أفقيًا أو عموديًا أو قطريًا، تمنحك الفوز.",
     "Player 1 · Cell 15 → Rotate quadrant 2 clockwise. Place a marble, then rotate a quadrant. Judge the line in its final rotated position, not where the marble first landed.": "اللاعب 1 · خلية 15 → تدوير الربع 2 باتجاه عقارب الساعة. ضع رخامًا ، ثم قم بتدوير ربع. الحكم على الخط في موقعه النهائي بالتناوب ، وليس حيث هبطت الرخام لأول مرة.",
     "Player 2 · Cell 16 → Rotate quadrant 1 counterclockwise. The next rotation can move the first player’s marbles too. Try to improve your line without lining up the opponent’s pieces.": "اللاعب 2 · خلية 16 → تدوير الربع 1 عكس اتجاه عقارب الساعة. يمكن للدوران التالي تحريك كرات الرخام للاعب الأول أيضًا. حاول تحسين خطك دون اصطفاف قطع الخصم.",
-    "Player 1 · Cell 21 → Rotate quadrant 1 clockwise. First to five in a row wins.": "اللاعب 1 · خلية 21 → تدوير الربع 1 باتجاه عقارب الساعة. أول من يصفّ خمس كرات في خط يفوز."
+    "Player 1 places a marble in cell 21, then turns the first quadrant clockwise. The new marble stays put while an earlier one rotates from cell 3 to cell 15. Consider both final positions when planning a line.": "لاعب 1 يضع الرخام في الخلية 21، ثم يتحول في اتجاه عقارب الساعة الربع الأول. الرخام الجديد يبقى وضع بينما يدور واحد في وقت سابق من الخلية 3 إلى الخلية 15. النظر في كل من المواقف النهائية عند التخطيط لخط."
    },
    "client_strings": {
     "finished": "انتهت",
@@ -5640,7 +5640,7 @@
     }
    },
    {
-    "text": "Player 1 · Cell 21 → Rotate quadrant 1 clockwise. First to five in a row wins.",
+    "text": "Player 1 places a marble in cell 21, then turns the first quadrant clockwise. The new marble stays put while an earlier one rotates from cell 3 to cell 15. Consider both final positions when planning a line.",
     "move": {
      "type": "place",
      "cell": 20,

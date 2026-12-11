@@ -2338,7 +2338,7 @@
         "Build long colored paths for points. Each path must keep moving in one direction by rank, and the first path you start scores double.": "بناء مسارات ملونة طويلة للنقاط. يجب أن يستمر كل مسار في التحرك في اتجاه واحد حسب الرتبة ، والمسار الأول الذي تبدأ فيه عشرات مضاعفة.",
         "Player 1 · Choose ●10 → P1, ●–, step 0 of 9, 0 points. Start the doubled path with a ten. A high start leaves room to continue with lower values of the same color. P1 · -8 pts.": "اللاعب 1 · اختر ●10 → P1، ●–، الخطوة 0 من 9، 0 نقطة. ابدأ المسار المزدوج بعشرة. بداية عالية تترك مجالا للاستمرار مع قيم أقل من نفس اللون. P1 · -8 نقطة.",
         "Player 2 · Choose ●9 → P2, ●–, step 0 of 9, 0 points. Start a different player’s path with nine. The later choice of a higher or lower number determines its direction. P2 · -8 pts.": "اللاعب 2 · اختر ●9 → P2، ●–، الخطوة 0 من 9، 0 نقطة. ابدأ مسار لاعب مختلف بتسعة. يحدد الاختيار اللاحق لعدد أعلى أو أقل اتجاهه. P2 · -8 نقطة.",
-        "Player 1 · Choose ●1 → P1, ●10↕ ×2, step 1 of 9, -8 points. Five long paths or an empty stock ends the game.": "اللاعب 1 · اختر ●1 → P1، ●10↕ ×2، الخطوة 1 من 9، -8 نقطة. Five long paths or an empty stock ends the game."
+        "Player 1 plays a one after the ten on the doubled path. This advances the marker, but sets the direction downward and immediately reaches the lowest rank, leaving very little room to keep advancing.": "لاعب 1 يلعب واحد بعد عشرة على المسار المزدوج. هذا التقدم علامة، ولكن يحدد الاتجاه إلى أسفل ويصل على الفور إلى أدنى رتبة، وترك مساحة صغيرة جدا للحفاظ على التقدم."
       },
       "client_strings": {
         "server_illegal": "اختر حركة صالحة في دورك.",
@@ -2373,7 +2373,7 @@
         "Build long colored paths for points. Each path must keep moving in one direction by rank, and the first path you start scores double.": "Baue lange farbige Pfade für Punkte. Jeder Pfad muss in einer Richtung nach Rang weiterbewegen und der erste Pfad, den du beginnst, punktet doppelt.",
         "Player 1 · Choose ●10 → P1, ●–, step 0 of 9, 0 points. Start the doubled path with a ten. A high start leaves room to continue with lower values of the same color. P1 · -8 pts.": "Spieler 1 · ●10 wählen → P1, ●–, Feld 0 von 9, 0 Punkte. Starten Sie den doppelten Pfad mit einer zehn. Ein hoher Start lässt Raum, um mit niedrigeren Werten der gleichen Farbe fortzusetzen. P1 · -8 Pkt.",
         "Player 2 · Choose ●9 → P2, ●–, step 0 of 9, 0 points. Start a different player’s path with nine. The later choice of a higher or lower number determines its direction. P2 · -8 pts.": "Spieler 2 · ●9 wählen → P2, ●–, Feld 0 von 9, 0 Punkte. Starten Sie einen anderen Spieler-Pfad mit neun. Die spätere Wahl einer höheren oder niedrigeren Zahl bestimmt seine Richtung. P2 · -8 Pkt.",
-        "Player 1 · Choose ●1 → P1, ●10↕ ×2, step 1 of 9, -8 points. Five long paths or an empty stock ends the game.": "Spieler 1 · ●1 wählen → P1, ●10↕ ×2, Feld 1 von 9, -8 Punkte. Five long paths or an empty stock ends the game."
+        "Player 1 plays a one after the ten on the doubled path. This advances the marker, but sets the direction downward and immediately reaches the lowest rank, leaving very little room to keep advancing.": "Spieler 1 spielt einen nach den zehn auf dem doppelten Pfad. Dies führt den Marker voran, setzt aber die Richtung nach unten und erreicht sofort den niedrigsten Rang, so dass sehr wenig Raum für den weiteren Aufstieg."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -2408,7 +2408,7 @@
         "Build long colored paths for points. Each path must keep moving in one direction by rank, and the first path you start scores double.": "Construye caminos largos y coloreados para los puntos. Cada camino debe seguir moviéndose en una dirección por rango, y el primer camino que comiences es doble.",
         "Player 1 · Choose ●10 → P1, ●–, step 0 of 9, 0 points. Start the doubled path with a ten. A high start leaves room to continue with lower values of the same color. P1 · -8 pts.": "Jugador 1 · Elegir ●10 → P1, ●–, paso 0 de 9, 0 puntos. Comience el camino doble con un diez. Un inicio alto deja espacio para continuar con valores más bajos del mismo color. P1 · -8 pts.",
         "Player 2 · Choose ●9 → P2, ●–, step 0 of 9, 0 points. Start a different player’s path with nine. The later choice of a higher or lower number determines its direction. P2 · -8 pts.": "Jugador 2 · Elegir ●9 → P2, ●–, paso 0 de 9, 0 puntos. Comience la ruta de un jugador diferente con nueve. La elección posterior de un número más alto o menor determina su dirección. P2 · -8 pts.",
-        "Player 1 · Choose ●1 → P1, ●10↕ ×2, step 1 of 9, -8 points. Five long paths or an empty stock ends the game.": "Jugador 1 · Elegir ●1 → P1, ●10↕ ×2, paso 1 de 9, -8 puntos. Five long paths or an empty stock ends the game."
+        "Player 1 plays a one after the ten on the doubled path. This advances the marker, but sets the direction downward and immediately reaches the lowest rank, leaving very little room to keep advancing.": "El jugador 1 juega uno después de los diez en el camino doble. Esto avanza el marcador, pero establece la dirección hacia abajo e inmediatamente alcanza el rango más bajo, dejando muy poco espacio para seguir avanzando."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -2443,7 +2443,7 @@
         "Build long colored paths for points. Each path must keep moving in one direction by rank, and the first path you start scores double.": "Construire de longs chemins colorés pour les points. Chaque chemin doit continuer à se déplacer dans une direction par rang, et le premier chemin que vous commencez scores double.",
         "Player 1 · Choose ●10 → P1, ●–, step 0 of 9, 0 points. Start the doubled path with a ten. A high start leaves room to continue with lower values of the same color. P1 · -8 pts.": "Joueur 1 · Choisir ●10 → P1, ●–, case 0 sur 9, 0 points. Démarrer le chemin doublé avec un dix. Un démarrage élevé laisse la place à continuer avec des valeurs inférieures de la même couleur. P1 · -8 pts.",
         "Player 2 · Choose ●9 → P2, ●–, step 0 of 9, 0 points. Start a different player’s path with nine. The later choice of a higher or lower number determines its direction. P2 · -8 pts.": "Joueur 2 · Choisir ●9 → P2, ●–, case 0 sur 9, 0 points. Démarrer un autre chemin de joueur avec neuf. Le choix ultérieur d'un nombre supérieur ou inférieur détermine sa direction. P2 · -8 pts.",
-        "Player 1 · Choose ●1 → P1, ●10↕ ×2, step 1 of 9, -8 points. Five long paths or an empty stock ends the game.": "Joueur 1 · Choisir ●1 → P1, ●10↕ ×2, case 1 sur 9, -8 points. Five long paths or an empty stock ends the game."
+        "Player 1 plays a one after the ten on the doubled path. This advances the marker, but sets the direction downward and immediately reaches the lowest rank, leaving very little room to keep advancing.": "Le joueur 1 joue un après les dix sur le chemin doublé. Cela avance le marqueur, mais place la direction vers le bas et atteint immédiatement le rang le plus bas, laissant très peu de place pour continuer à avancer."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal pendant votre tour.",
@@ -2478,7 +2478,7 @@
         "Build long colored paths for points. Each path must keep moving in one direction by rank, and the first path you start scores double.": "बिन्दुओं के लिए लंबे रंगीन पथ बिल्ड करें. प्रत्येक पथ को एक दिशा में आगे बढ़ते रहना चाहिए, और आप अनेक बार शुरू करते हैं.",
         "Player 1 · Choose ●10 → P1, ●–, step 0 of 9, 0 points. Start the doubled path with a ten. A high start leaves room to continue with lower values of the same color. P1 · -8 pts.": "खिलाड़ी 1 · ●10 चुनें → P1, ●–, खाना 0 / 9, 0 अंक. 2 के साथ गुणन पथ आरंभ करें. एक उच्च शुरूआती पत्तों को समान रंग के निचले मान के साथ जारी रखने के लिए. P1 · -8 अंक.",
         "Player 2 · Choose ●9 → P2, ●–, step 0 of 9, 0 points. Start a different player’s path with nine. The later choice of a higher or lower number determines its direction. P2 · -8 pts.": "खिलाड़ी 2 · ●9 चुनें → P2, ●–, खाना 0 / 9, 0 अंक. ऊपर या नीचे दिए गए नंबर का चुनाव इसके निर्देशनों को निर्धारित करता है । P2 · -8 अंक.",
-        "Player 1 · Choose ●1 → P1, ●10↕ ×2, step 1 of 9, -8 points. Five long paths or an empty stock ends the game.": "खिलाड़ी 1 · ●1 चुनें → P1, ●10↕ ×2, खाना 1 / 9, -8 अंक. Five long paths or an empty stock ends the game."
+        "Player 1 plays a one after the ten on the doubled path. This advances the marker, but sets the direction downward and immediately reaches the lowest rank, leaving very little room to keep advancing.": "खिलाड़ी 1 एक बार दो बार की लाइन पर दस बार एक खेलता है. यह निशान जारी है, लेकिन नीचे निर्देश सेट और तुरंत न्यूनतम दूरी तक पहुँचता है, बहुत छोटा कमरा बढ़ता है."
       },
       "client_strings": {
         "server_illegal": "अपनी बारी पर वैध चाल चुनें।",
@@ -2513,7 +2513,7 @@
         "Build long colored paths for points. Each path must keep moving in one direction by rank, and the first path you start scores double.": "Construa longos caminhos coloridos para pontos. Cada caminho deve continuar a mover-se numa direção por ranking, e o primeiro caminho que você iniciar marca o dobro.",
         "Player 1 · Choose ●10 → P1, ●–, step 0 of 9, 0 points. Start the doubled path with a ten. A high start leaves room to continue with lower values of the same color. P1 · -8 pts.": "Jogador 1 · Escolher ●10 → P1, ●–, casa 0 de 9, 0 pontos. Comece o caminho dobrado com um dez. Um início alto deixa espaço para continuar com valores mais baixos da mesma cor. P1 · -8 pts.",
         "Player 2 · Choose ●9 → P2, ●–, step 0 of 9, 0 points. Start a different player’s path with nine. The later choice of a higher or lower number determines its direction. P2 · -8 pts.": "Jogador 2 · Escolher ●9 → P2, ●–, casa 0 de 9, 0 pontos. Comece um caminho de jogador diferente com nove. A escolha posterior de um número maior ou menor determina a sua direção. P2 · -8 pts.",
-        "Player 1 · Choose ●1 → P1, ●10↕ ×2, step 1 of 9, -8 points. Five long paths or an empty stock ends the game.": "Jogador 1 · Escolher ●1 → P1, ●10↕ ×2, casa 1 de 9, -8 pontos. Five long paths or an empty stock ends the game."
+        "Player 1 plays a one after the ten on the doubled path. This advances the marker, but sets the direction downward and immediately reaches the lowest rank, leaving very little room to keep advancing.": "O jogador 1 joga um após o dez no caminho dobrado. Isto avança o marcador, mas define a direção para baixo e imediatamente atinge a posição mais baixa, deixando muito pouco espaço para continuar a avançar."
       },
       "client_strings": {
         "server_illegal": "Escolha uma jogada válida no seu turno.",
@@ -2548,7 +2548,7 @@
         "Build long colored paths for points. Each path must keep moving in one direction by rank, and the first path you start scores double.": "为点构建长彩色路径。 每个路径必须保持一个方向, 并且第一个路径会开始双倍的分数 。",
         "Player 1 · Choose ●10 → P1, ●–, step 0 of 9, 0 points. Start the doubled path with a ten. A high start leaves room to continue with lower values of the same color. P1 · -8 pts.": "玩家 1 · 选择 ●10 → P1，●–，第 0/9 格，0 分. 以 10 开始双倍路径。 高端起始叶室可以继续使用相同颜色的低值 。 P1 · -8 分.",
         "Player 2 · Choose ●9 → P2, ●–, step 0 of 9, 0 points. Start a different player’s path with nine. The later choice of a higher or lower number determines its direction. P2 · -8 pts.": "玩家 2 · 选择 ●9 → P2，●–，第 0/9 格，0 分. 以 9 开始不同的玩家路径。 稍后选择一个更高或更低的数字决定着它的方向 。 P2 · -8 分.",
-        "Player 1 · Choose ●1 → P1, ●10↕ ×2, step 1 of 9, -8 points. Five long paths or an empty stock ends the game.": "玩家 1 · 选择 ●1 → P1，●10↕ ×2，第 1/9 格，-8 分. Five long paths or an empty stock ends the game."
+        "Player 1 plays a one after the ten on the doubled path. This advances the marker, but sets the direction downward and immediately reaches the lowest rank, leaving very little room to keep advancing.": "玩家 1 播放一个在双倍路径上 十 次后 。 这会推进标记, 但它会向下设定方向, 并立即到达最低级别, 留下很小的空间可以继续前进 。"
       },
       "client_strings": {
         "server_illegal": "请在你的回合选择合法行动。",
@@ -2727,7 +2727,7 @@
         }
       },
       {
-        "text": "Player 1 · Choose ●1 → P1, ●10↕ ×2, step 1 of 9, -8 points. Five long paths or an empty stock ends the game.",
+        "text": "Player 1 plays a one after the ten on the doubled path. This advances the marker, but sets the direction downward and immediately reaches the lowest rank, leaving very little room to keep advancing.",
         "move": {
           "play": 89
         }

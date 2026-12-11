@@ -1508,10 +1508,10 @@
         "Partners sit opposite. Bid 7 to 14 points, then the high bidder chooses trump. Both fives of the trump color count five points each. Follow the led suit or play trump. A failed bid loses its value. Reach 62 points to win, or lead after 24 deals.": "يجلس الشريكان متقابلين. زايد من 7 إلى 14 ويختار أعلى مزايد الحكم. تعطي كل خمسة من لون الحكم خمس نقاط. اتبع النوع أو العب حكماً. تخصم قيمة العرض الفاشل. يفوز من يبلغ 62 أو يتقدم بعد 24 جولة.",
         "Reach 62 points to win, or lead after 24 deals.": "يفوز من يبلغ 62 أو يتقدم بعد 24 جولة.",
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "اللاعب 1 · مرر. يترك التمرير العقد لمزايد آخر سيكون عليه الوفاء بمزايدته.",
-        "Player 2 · Bid 7. Bid 7 to 14 points, then the high bidder chooses trump.": "اللاعب 2 · زايد بمبلغ 7. زايد من 7 إلى 14 ويختار أعلى مزايد الحكم.",
-        "Player 3 · Bid 8. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "اللاعب 3 · زايد بمبلغ 8. تتيح مزايدة افتتاحية متواضعة التنافس على العقد مع ترك المجال للأيدي الأقوى لرفع السعر.",
         "Player 4 · Pass. A failed bid loses its value.": "اللاعب 4 · مرر. تخصم قيمة العرض الفاشل.",
-        "Player 3 · ♥. Both fives of the trump color count five points each.": "اللاعب 3 · ♥. تعطي كل خمسة من لون الحكم خمس نقاط."
+        "Player 3 · ♥. Both fives of the trump color count five points each.": "اللاعب 3 · ♥. تعطي كل خمسة من لون الحكم خمس نقاط.",
+        "Player 2 · Bid 7. Seven is the smallest bid that gives this player a chance to choose trump.": "اللاعب 2 · زايد بمبلغ 7. سبعة هي أدنى مزايدة تمنح هذا اللاعب فرصة اختيار نوع الحكم.",
+        "Player 3 · Bid 8. Raising seven to eight puts this bidder in line to choose trump and commits the team to winning eight points.": "اللاعب 3 · زايد بمبلغ 8. برفع المزايدة من سبعة إلى ثمانية يتقدم اللاعب لاختيار الحكم، ويلتزم فريقه بإحراز ثماني نقاط."
       },
       "client_strings": {
         "bid": "زايد بمبلغ {number}",
@@ -1536,10 +1536,10 @@
         "Partners sit opposite. Bid 7 to 14 points, then the high bidder chooses trump. Both fives of the trump color count five points each. Follow the led suit or play trump. A failed bid loses its value. Reach 62 points to win, or lead after 24 deals.": "Partner sitzen gegenüber. Biete 7 bis 14, der Höchstbietende wählt Trumpf. Beide Fünfen der Trumpffarbe zählen je fünf Punkte. Bediene die Farbe oder trumpfe. Ein verfehltes Gebot wird abgezogen. 62 Punkte oder Führung nach 24 Runden gewinnt.",
         "Reach 62 points to win, or lead after 24 deals.": "62 Punkte oder Führung nach 24 Runden gewinnt.",
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Spieler 1 · Passen. Wer passt, überlässt den Kontrakt einem anderen Spieler, der sein Gebot erfüllen muss.",
-        "Player 2 · Bid 7. Bid 7 to 14 points, then the high bidder chooses trump.": "Spieler 2 · 7 bieten. Biete 7 bis 14, der Höchstbietende wählt Trumpf.",
-        "Player 3 · Bid 8. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Spieler 3 · 8 bieten. Ein niedriges Einstiegsgebot hält den Kontrakt erreichbar und lässt stärkeren Händen Raum zum Erhöhen.",
         "Player 4 · Pass. A failed bid loses its value.": "Spieler 4 · Passen. Ein verfehltes Gebot wird abgezogen.",
-        "Player 3 · ♥. Both fives of the trump color count five points each.": "Spieler 3 · ♥. Beide Fünfen der Trumpffarbe zählen je fünf Punkte."
+        "Player 3 · ♥. Both fives of the trump color count five points each.": "Spieler 3 · ♥. Beide Fünfen der Trumpffarbe zählen je fünf Punkte.",
+        "Player 2 · Bid 7. Seven is the smallest bid that gives this player a chance to choose trump.": "Spieler 2 · 7 bieten. Sieben ist das kleinste Gebot, mit dem dieser Spieler die Trumpffarbe bestimmen könnte.",
+        "Player 3 · Bid 8. Raising seven to eight puts this bidder in line to choose trump and commits the team to winning eight points.": "Spieler 3 · 8 bieten. Wer von sieben auf acht erhöht, führt beim Reizen und verspricht acht Punkte für sein Team, um die Trumpffarbe bestimmen zu dürfen."
       },
       "client_strings": {
         "bid": "{number} bieten",
@@ -1564,10 +1564,10 @@
         "Partners sit opposite. Bid 7 to 14 points, then the high bidder chooses trump. Both fives of the trump color count five points each. Follow the led suit or play trump. A failed bid loses its value. Reach 62 points to win, or lead after 24 deals.": "Juegan parejas enfrentadas. Puja de 7 a 14 y el mejor postor elige triunfo. Ambos cincos del color de triunfo valen cinco. Sigue el palo o juega triunfo. Un contrato fallido resta la puja. Gana quien alcance 62 o lidere tras 24 manos.",
         "Reach 62 points to win, or lead after 24 deals.": "Gana quien alcance 62 o lidere tras 24 manos.",
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Jugador 1 · Pasar. Pasar deja el contrato a otro postor, que tendrá que cumplir su oferta.",
-        "Player 2 · Bid 7. Bid 7 to 14 points, then the high bidder chooses trump.": "Jugador 2 · Pujar 7. Puja de 7 a 14 y el mejor postor elige triunfo.",
-        "Player 3 · Bid 8. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Jugador 3 · Pujar 8. Una oferta inicial moderada permite aspirar al contrato sin impedir que suban las manos más fuertes.",
         "Player 4 · Pass. A failed bid loses its value.": "Jugador 4 · Pasar. Un contrato fallido resta la puja.",
-        "Player 3 · ♥. Both fives of the trump color count five points each.": "Jugador 3 · ♥. Ambos cincos del color de triunfo valen cinco."
+        "Player 3 · ♥. Both fives of the trump color count five points each.": "Jugador 3 · ♥. Ambos cincos del color de triunfo valen cinco.",
+        "Player 2 · Bid 7. Seven is the smallest bid that gives this player a chance to choose trump.": "Jugador 2 · Pujar 7. Siete es la puja mínima con la que este jugador puede aspirar a elegir el triunfo.",
+        "Player 3 · Bid 8. Raising seven to eight puts this bidder in line to choose trump and commits the team to winning eight points.": "Jugador 3 · Pujar 8. Subir de siete a ocho da prioridad para elegir triunfo, pero el equipo se compromete a ganar ocho puntos."
       },
       "client_strings": {
         "bid": "Pujar {number}",
@@ -1592,10 +1592,10 @@
         "Partners sit opposite. Bid 7 to 14 points, then the high bidder chooses trump. Both fives of the trump color count five points each. Follow the led suit or play trump. A failed bid loses its value. Reach 62 points to win, or lead after 24 deals.": "Les partenaires se font face. Enchérissez de 7 à 14 et le gagnant choisit l’atout. Les deux cinq de la couleur d’atout valent cinq points chacun. Fournissez ou coupez. Une enchère manquée est déduite. Gagnez à 62 ou en tête après 24 donnes.",
         "Reach 62 points to win, or lead after 24 deals.": "Gagnez à 62 ou en tête après 24 donnes.",
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Joueur 1 · Passer. Passer laisse le contrat à un autre enchérisseur, qui devra tenir sa promesse.",
-        "Player 2 · Bid 7. Bid 7 to 14 points, then the high bidder chooses trump.": "Joueur 2 · Offrir 7. Enchérissez de 7 à 14 et le gagnant choisit l’atout.",
-        "Player 3 · Bid 8. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Joueur 3 · Offrir 8. Une première enchère modeste permet de viser le contrat sans empêcher les mains plus fortes de surenchérir.",
         "Player 4 · Pass. A failed bid loses its value.": "Joueur 4 · Passer. Une enchère manquée est déduite.",
-        "Player 3 · ♥. Both fives of the trump color count five points each.": "Joueur 3 · ♥. Les deux cinq de la couleur d’atout valent cinq points chacun."
+        "Player 3 · ♥. Both fives of the trump color count five points each.": "Joueur 3 · ♥. Les deux cinq de la couleur d’atout valent cinq points chacun.",
+        "Player 2 · Bid 7. Seven is the smallest bid that gives this player a chance to choose trump.": "Joueur 2 · Offrir 7. Sept est la plus petite annonce qui donne à ce joueur une chance de choisir l’atout.",
+        "Player 3 · Bid 8. Raising seven to eight puts this bidder in line to choose trump and commits the team to winning eight points.": "Joueur 3 · Offrir 8. En montant de sept à huit, ce joueur prend la main pour choisir l’atout et engage son équipe à gagner huit points."
       },
       "client_strings": {
         "bid": "Offrir {number}",
@@ -1620,10 +1620,10 @@
         "Partners sit opposite. Bid 7 to 14 points, then the high bidder chooses trump. Both fives of the trump color count five points each. Follow the led suit or play trump. A failed bid loses its value. Reach 62 points to win, or lead after 24 deals.": "साझेदार आमने-सामने बैठते हैं। 7 से 14 की बोली लगाएँ, ऊँची बोली तुरुप चुनती है। तुरुप के रंग के दोनों पाँच पाँच अंक देते हैं। सूट का पालन करें या तुरुप खेलें। असफल बोली कटती है। 62 अंक या 24 दौर बाद बढ़त से जीतें।",
         "Reach 62 points to win, or lead after 24 deals.": "62 अंक या 24 दौर बाद बढ़त से जीतें।",
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "खिलाड़ी 1 · पास. पास करने पर ठेका किसी और बोली लगाने वाले के पास रहता है, जिसे अपनी बोली पूरी करनी होगी।",
-        "Player 2 · Bid 7. Bid 7 to 14 points, then the high bidder chooses trump.": "खिलाड़ी 2 · 7 की बोली. 7 से 14 की बोली लगाएँ, ऊँची बोली तुरुप चुनती है।",
-        "Player 3 · Bid 8. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "खिलाड़ी 3 · 8 की बोली. कम शुरुआती बोली से ठेका मिल सकता है और मज़बूत हाथ वाले खिलाड़ी बोली बढ़ा सकते हैं।",
         "Player 4 · Pass. A failed bid loses its value.": "खिलाड़ी 4 · पास. असफल बोली कटती है।",
-        "Player 3 · ♥. Both fives of the trump color count five points each.": "खिलाड़ी 3 · ♥. तुरुप के रंग के दोनों पाँच पाँच अंक देते हैं।"
+        "Player 3 · ♥. Both fives of the trump color count five points each.": "खिलाड़ी 3 · ♥. तुरुप के रंग के दोनों पाँच पाँच अंक देते हैं।",
+        "Player 2 · Bid 7. Seven is the smallest bid that gives this player a chance to choose trump.": "खिलाड़ी 2 · 7 की बोली. सात सबसे छोटी बोली है जिससे इस खिलाड़ी को तुरुप चुनने का मौका मिल सकता है।",
+        "Player 3 · Bid 8. Raising seven to eight puts this bidder in line to choose trump and commits the team to winning eight points.": "खिलाड़ी 3 · 8 की बोली. सात से आठ करने पर खिलाड़ी तुरुप चुनने की दौड़ में आगे होता है और अपनी टीम की ओर से आठ अंक जीतने का वादा करता है।"
       },
       "client_strings": {
         "bid": "{number} की बोली",
@@ -1648,10 +1648,10 @@
         "Partners sit opposite. Bid 7 to 14 points, then the high bidder chooses trump. Both fives of the trump color count five points each. Follow the led suit or play trump. A failed bid loses its value. Reach 62 points to win, or lead after 24 deals.": "Parceiros sentam-se em frente. Licita de 7 a 14 e o vencedor escolhe trunfo. Ambos os cincos da cor do trunfo valem cinco pontos. Segue o naipe ou joga trunfo. Uma licitação falhada é deduzida. Ganha a 62 ou liderando após 24 mãos.",
         "Reach 62 points to win, or lead after 24 deals.": "Ganha a 62 ou liderando após 24 mãos.",
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "Jogador 1 · Passar. Passar deixa o contrato para outro jogador, que terá de cumprir o lance.",
-        "Player 2 · Bid 7. Bid 7 to 14 points, then the high bidder chooses trump.": "Jogador 2 · Oferecer 7. Licita de 7 a 14 e o vencedor escolhe trunfo.",
-        "Player 3 · Bid 8. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "Jogador 3 · Oferecer 8. Um lance inicial moderado deixa o contrato ao alcance e dá espaço para mãos fortes aumentarem.",
         "Player 4 · Pass. A failed bid loses its value.": "Jogador 4 · Passar. Uma licitação falhada é deduzida.",
-        "Player 3 · ♥. Both fives of the trump color count five points each.": "Jogador 3 · ♥. Ambos os cincos da cor do trunfo valem cinco pontos."
+        "Player 3 · ♥. Both fives of the trump color count five points each.": "Jogador 3 · ♥. Ambos os cincos da cor do trunfo valem cinco pontos.",
+        "Player 2 · Bid 7. Seven is the smallest bid that gives this player a chance to choose trump.": "Jogador 2 · Oferecer 7. Sete é o menor lance que dá a este jogador a chance de escolher o trunfo.",
+        "Player 3 · Bid 8. Raising seven to eight puts this bidder in line to choose trump and commits the team to winning eight points.": "Jogador 3 · Oferecer 8. Subir de sete para oito coloca o jogador à frente para escolher o trunfo e compromete sua equipe a ganhar oito pontos."
       },
       "client_strings": {
         "bid": "Oferecer {number}",
@@ -1676,10 +1676,10 @@
         "Partners sit opposite. Bid 7 to 14 points, then the high bidder chooses trump. Both fives of the trump color count five points each. Follow the led suit or play trump. A failed bid loses its value. Reach 62 points to win, or lead after 24 deals.": "对座搭档。竞叫 7 到 14 分，最高叫分者定主。与主花色同色的两张 5 各值五分。跟领出花色或打主牌。未达叫分要扣分。达到 62 分获胜，或打满 24 局时领先者获胜。",
         "Reach 62 points to win, or lead after 24 deals.": "达到 62 分获胜，或打满 24 局时领先者获胜。",
         "Player 1 · Pass. Passing leaves the contract to another bidder, who will have to deliver on the bid.": "玩家 1 · 退出竞拍. 放弃叫牌，把合约交给别人，得标的人必须兑现自己的叫价。",
-        "Player 2 · Bid 7. Bid 7 to 14 points, then the high bidder chooses trump.": "玩家 2 · 出价 7. 竞叫 7 到 14 分，最高叫分者定主。",
-        "Player 3 · Bid 8. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.": "玩家 3 · 出价 8. 从较低的叫价开始争取合约，有强牌的玩家仍可加叫。",
         "Player 4 · Pass. A failed bid loses its value.": "玩家 4 · 退出竞拍. 未达叫分要扣分。",
-        "Player 3 · ♥. Both fives of the trump color count five points each.": "玩家 3 · ♥. 与主花色同色的两张 5 各值五分。"
+        "Player 3 · ♥. Both fives of the trump color count five points each.": "玩家 3 · ♥. 与主花色同色的两张 5 各值五分。",
+        "Player 2 · Bid 7. Seven is the smallest bid that gives this player a chance to choose trump.": "玩家 2 · 出价 7. 叫七分是争取决定将牌花色的最低叫价。",
+        "Player 3 · Bid 8. Raising seven to eight puts this bidder in line to choose trump and commits the team to winning eight points.": "玩家 3 · 出价 8. 从七分加叫到八分就暂时领先，有望选将牌花色，但本队要拿到八分。"
       },
       "client_strings": {
         "bid": "出价 {number}",
@@ -1708,13 +1708,13 @@
         }
       },
       {
-        "text": "Player 2 · Bid 7. Bid 7 to 14 points, then the high bidder chooses trump.",
+        "text": "Player 2 · Bid 7. Seven is the smallest bid that gives this player a chance to choose trump.",
         "move": {
           "bid": 7
         }
       },
       {
-        "text": "Player 3 · Bid 8. A modest opening bid keeps the contract within reach while leaving stronger hands room to raise.",
+        "text": "Player 3 · Bid 8. Raising seven to eight puts this bidder in line to choose trump and commits the team to winning eight points.",
         "move": {
           "bid": 8
         }

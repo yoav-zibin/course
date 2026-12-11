@@ -5090,7 +5090,7 @@
         "Restore sections of the fresco to earn victory points. Your wake-up time changes when you act, what paint costs, and how your painters feel.": "استعادة أقسام من اللوحة الجدارية لكسب نقاط النصر. يتغير وقت الاستيقاظ عند التصرف ، وتكاليف الطلاء ، وكيف يشعر الرسامون.",
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "اللاعب 2 · استيقظ 8:00 · مزاج 1 · 1 لكل بلاطة. الاستيقاظ المتأخر يعطي هذا الرسام مزاج أفضل وبلاط السوق أرخص. المقايضة تعمل في وقت لاحق من اليوم.",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "اللاعب 1 · استيقظ 7:00 · مزاج 0 · 2 لكل بلاطة. الاستيقاظ قبل ساعة يعطي الأولوية في السوق ، بسعر أعلى. قارن التكلفة مقابل الحصول على الألوان التي تريدها.",
-        "Player 2 · Wake at 5:00 · mood -3 · 4 Thalers per market tile. Sealed plans reveal together.": "اللاعب 2 · استيقظ 5:00 · مزاج -3 · 4 لكل بلاطة. الخطط المختومة تكشف معا.",
+        "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "بداية الساعة الخامسة تضع هذا الرسام أولاً في ترتيب اليوم. سعر الخيار الأول هو مزاج أقل وأربعة thalers لكل بلاط السوق.",
         "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "اللاعب 1 · اقتراح · اختم هذا التوزيع. السوق والكاتدرائية والمرسم والورشة والمسرح؛ بكل مكان ترتيب الاستيقاظ وإكمال أفعالك قبل التالي."
       },
       "client_strings": {
@@ -5196,7 +5196,7 @@
         "Restore sections of the fresco to earn victory points. Your wake-up time changes when you act, what paint costs, and how your painters feel.": "Stellen Sie Teile des Freskos wieder her, um Siegepunkte zu erhalten. Ihre Weckzeit ändert sich, wenn Sie handeln, was Farbe kostet und wie Ihre Maler fühlen.",
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "Spieler 2 · Aufstehen 8:00 · Stimmung 1 · 1 je Plättchen. Ein spätes Weck-Up gibt diesem Maler eine bessere Stimmung und billigere Marktfliesen. Der Tradeoff wirkt später am Tag.",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "Spieler 1 · Aufstehen 7:00 · Stimmung 0 · 2 je Plättchen. Eine Stunde früher zu erwachen gibt Priorität auf dem Markt, zu einem höheren Preis. Vergleichen Sie die Kosten gegen die Farben, die Sie wollen.",
-        "Player 2 · Wake at 5:00 · mood -3 · 4 Thalers per market tile. Sealed plans reveal together.": "Spieler 2 · Aufstehen 5:00 · Stimmung -3 · 4 je Plättchen. Versiegelte Pläne gemeinsam aufdecken.",
+        "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "Der fünf Uhr Start stellt diesen Maler an erster Stelle in der Tagesordnung. Der Preis der ersten Wahl ist niedrigere Stimmung und vier Taler pro Marktfliese.",
         "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "Spieler 1 · Vorschlag · Verteilung versiegeln. Markt, Dom, Atelier, Werkstatt, Theater; je Ort nach Aufstehzeit alle eigenen Aktionen vor Nächstem."
       },
       "client_strings": {
@@ -5302,7 +5302,7 @@
         "Restore sections of the fresco to earn victory points. Your wake-up time changes when you act, what paint costs, and how your painters feel.": "Restaurar secciones del fresco para ganar puntos de victoria. Su tiempo de despertar cambia cuando actúa, lo que la pintura cuesta, y cómo se sienten sus pintores.",
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "Jugador 2 · Despertar 8:00 · ánimo 1 · 1 por ficha. Un despertar tardío le da a este pintor un mejor estado de ánimo y azulejos más baratos del mercado. La compensación está actuando más tarde en el día.",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "Jugador 1 · Despertar 7:00 · ánimo 0 · 2 por ficha. Despertarse una hora antes da prioridad en el mercado, a un precio más alto. Compare el costo contra conseguir los colores que desea.",
-        "Player 2 · Wake at 5:00 · mood -3 · 4 Thalers per market tile. Sealed plans reveal together.": "Jugador 2 · Despertar 5:00 · ánimo -3 · 4 por ficha. Todos asignan en secreto todos los aprendices, máximo tres por lugar. Los planes sellados se muestran juntos. Orden: Mercado, Catedral, Estudio, Taller, Teatro. En cada lugar actúan por hora de despertar, terminando todas las acciones antes del siguiente. Se puede renunciar. Teatro solo cambia aprendices tras el PRÓXIMO ajuste al despertar.",
+        "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "El inicio de las cinco pone a este pintor en primer lugar en el orden del día. El precio de primera elección es de menor humor y cuatro thalers por ficha de mercado.",
         "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "Jugador 1 · Sugerencia · Sellar asignación. Todos asignan en secreto todos los aprendices, máximo tres por lugar. Los planes sellados se muestran juntos. Orden: Mercado, Catedral, Estudio, Taller, Teatro. En cada lugar actúan por hora de despertar, terminando todas las acciones antes del siguiente. Se puede renunciar. Teatro solo cambia aprendices tras el PRÓXIMO ajuste al despertar."
       },
       "client_strings": {
@@ -5408,7 +5408,7 @@
         "Restore sections of the fresco to earn victory points. Your wake-up time changes when you act, what paint costs, and how your painters feel.": "Restaurer les sections de la fresque pour gagner des points de victoire. Votre temps de réveil change quand vous agissez, ce que coûte la peinture, et comment vos peintres se sentent.",
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "Joueur 2 · Lever 8:00 · humeur 1 · 1 par tuile. Un réveil tardif donne à ce peintre une meilleure humeur et des carreaux de marché moins chers. Le compromis se produit plus tard dans la journée.",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "Joueur 1 · Lever 7:00 · humeur 0 · 2 par tuile. Se réveiller une heure plus tôt donne la priorité sur le marché, à un prix plus élevé. Comparez le coût contre obtenir les couleurs que vous voulez.",
-        "Player 2 · Wake at 5:00 · mood -3 · 4 Thalers per market tile. Sealed plans reveal together.": "Joueur 2 · Lever 5:00 · humeur -3 · 4 par tuile. Plans révélés ensemble après scellement.",
+        "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "Le départ à cinq heures met ce peintre en premier dans l'ordre de jour. Le prix du premier choix est de moins d'humeur et quatre thalers par carrelage de marché.",
         "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "Joueur 1 · Suggestion · Sceller cette répartition. Marché, Cathédrale, Portraits, Couleurs, Théâtre ; dans chaque lieu, ordre du lever et toutes ses actions avant le suivant."
       },
       "client_strings": {
@@ -5514,7 +5514,7 @@
         "Restore sections of the fresco to earn victory points. Your wake-up time changes when you act, what paint costs, and how your painters feel.": "जीत मुद्दों को प्राप्त करने के लिए fresco के भागों को बहाल करें. जब आप कार्य करते हैं, क्या रंग लागत, और आपके चित्रकार कैसे महसूस करते हैं, आपका जाग-म- अप समय परिवर्तन.",
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "खिलाड़ी 2 · 8:00 उठें · मनोदशा 1 · प्रति बाज़ार पट्टी 1. एक देर से जाग उठा यह चित्रकार एक बेहतर मूड और मकान टाइल देता है. व्यापार मालिक बाद में काम कर रहा है दिन में.",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "खिलाड़ी 1 · 7:00 उठें · मनोदशा 0 · प्रति बाज़ार पट्टी 2. आप जो रंग चाहते हैं, उसके लिए क़ीमत से तुलना कीजिए ।",
-        "Player 2 · Wake at 5:00 · mood -3 · 4 Thalers per market tile. Sealed plans reveal together.": "खिलाड़ी 2 · 5:00 उठें · मनोदशा -3 · प्रति बाज़ार पट्टी 4. सब बंद योजनाएँ साथ खुलें।",
+        "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "पहला चुनाव कम होता है और बाज़ार के टाइल पर चार फफूँद होता है ।",
         "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "खिलाड़ी 1 · सुझाव · यह बँटवारा बंद करें. बाज़ार, गिरजाघर, चित्रशाला, कार्यशाला, रंगमंच क्रम; हर जगह उठने के क्रम में अपनी सारी क्रियाएँ अगले से पहले।"
       },
       "client_strings": {
@@ -5620,7 +5620,7 @@
         "Restore sections of the fresco to earn victory points. Your wake-up time changes when you act, what paint costs, and how your painters feel.": "Restaure seções do fresco para ganhar pontos de vitória. O tempo de despertar muda quando você age, o que a pintura custa e como os seus pintores se sentem.",
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "Jogador 2 · Acordar 8:00 · humor 1 · 1 por ficha. Um despertar tardio dá a este pintor um humor melhor e telhas de mercado mais baratas. A troca está agindo mais tarde no dia.",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "Jogador 1 · Acordar 7:00 · humor 0 · 2 por ficha. Acordar uma hora antes dá prioridade no mercado, a um preço mais alto. Compare o custo contra obter as cores que você deseja.",
-        "Player 2 · Wake at 5:00 · mood -3 · 4 Thalers per market tile. Sealed plans reveal together.": "Jogador 2 · Acordar 5:00 · humor -3 · 4 por ficha. Planos selados revelam juntos.",
+        "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "O começo de cinco horas coloca este pintor primeiro no dia da ordem. O preço da primeira escolha é menor humor e quatro tálers por telha de mercado.",
         "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "Jogador 1 · Sugestão · Selar distribuição. Mercado, Catedral, Estúdio, Oficina, Teatro; por local ordem de despertar, todas as próprias ações antes do próximo."
       },
       "client_strings": {
@@ -5726,7 +5726,7 @@
         "Restore sections of the fresco to earn victory points. Your wake-up time changes when you act, what paint costs, and how your painters feel.": "恢复壁画的段数以赢得胜利点。 当你行动时,你的觉醒时间会改变,什么油漆成本,什么画家的感觉。",
         "Player 2 · Wake at 8:00 · mood 1 · 1 Thalers per market tile. A late wake-up gives this painter a better mood and cheaper market tiles. The tradeoff is acting later in the day.": "玩家 2 · 8:00起床 · 心情1 · 每市场牌1塔勒. 晚觉醒让画家心情好些,市场牌价便宜些。 交易在一天晚些时候进行。",
         "Player 1 · Wake at 7:00 · mood 0 · 2 Thalers per market tile. Waking an hour earlier gives priority in the market, at a higher price. Compare the cost against getting the colors you want.": "玩家 1 · 7:00起床 · 心情0 · 每市场牌2塔勒. 一小时前醒来后, 就会在市场上以更高的价格优先使用。 比较成本与您想要的颜色相比 。",
-        "Player 2 · Wake at 5:00 · mood -3 · 4 Thalers per market tile. Sealed plans reveal together.": "玩家 2 · 5:00起床 · 心情-3 · 每市场牌4塔勒. 全部密封提交后一起揭示。",
+        "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.": "五点开工时将这位画家放在当年的首位。 首先选择的价格是情绪低落和每张市场牌子四个推车。",
         "Player 1 · Suggested · Seal this allocation. Resolve Market, Cathedral, Studio, Workshop, Theater; at each place earliest wake goes first and performs all assigned actions before the next painter.": "玩家 1 · 建议 · 密封提交此分配. 依市场、大教堂、画室、工坊、剧院结算；每处按起床先后，每位先做完自己的全部行动。"
       },
       "client_strings": {
@@ -6161,7 +6161,7 @@
         }
       },
       {
-        "text": "Player 2 · Wake at 5:00 · mood -3 · 4 Thalers per market tile. Sealed plans reveal together.",
+        "text": "The five o’clock start puts this painter first in the day’s order. The price of first choice is lower mood and four thalers per market tile.",
         "move": {
           "type": "wake",
           "a": 0,

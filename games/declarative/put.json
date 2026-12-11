@@ -3209,9 +3209,9 @@
         "The player who did not deal leads. Play any card; the higher card wins the trick and its winner leads next. Equal cards tie the trick, and whoever led to it leads again.": "اللاعب الذي لم يوزّع يبدأ. العب أي بطاقة؛ البطاقة الأعلى تفوز بالجولة وفائزها يبدأ الجولة التالية. البطاقات المتساوية تجعل الجولة تعادلًا، ومن بدأها يبدأ من جديد.",
         "Three cards each from a full 52-card pack. Cards rank 3, 2, ace, king, queen, jack, then 10 down to 4 — the three is the best card and suits do not matter.": "ثلاث بطاقات لكل لاعب من رزمة كاملة من 52 بطاقة. ترتيب البطاقات هو 3، 2، آس، ملك، ملكة، جاك، ثم من 10 نزولًا إلى 4 — الثلاثة هي أفضل بطاقة والألوان لا تهم.",
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "اربح جولتين، أو جولة واحدة عندما تتعادل الجولتان الأخريان، لتسجيل نقطة. أول من يصل إلى 5 نقاط يفوز بالمباراة.",
-        "Player 2 · Play 4♦. Play any card; the higher card wins the trick and its winner leads next.": "اللاعب 2 · العب 4♦. العب أي بطاقة؛ البطاقة الأعلى تفوز بالجولة وفائزها يبدأ الجولة التالية.",
-        "Player 1 · Play 5♣. Equal cards tie the trick, and whoever led to it leads again.": "اللاعب 1 · العب 5♣. البطاقات المتساوية تجعل الجولة تعادلًا، ومن بدأها يبدأ من جديد.",
-        "Player 1 · Play Q♦. Before playing a card you may Put: your opponent must fold, giving you a point, or see it — then the hand is played out and its winner wins the whole game.": "اللاعب 1 · العب Q♦. قبل لعب بطاقة يمكنك أن تقول بوت: يجب على خصمك أن ينسحب، فيمنحك نقطة، أو أن يشاهدها — عندها تُلعب اليد حتى النهاية وفائزها يفوز بالمباراة بأكملها."
+        "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "اللاعب 2 · العب 4♦. يبدأ بالأربعة ليحتفظ بالملكة لمواجهة ورقة أقوى لاحقاً.",
+        "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "اللاعب 1 · العب 5♣. تغلب الخمسة الأربعة رغم اختلاف النوع، ويبدأ الفائز الجولة التالية.",
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "اللاعب 1 · العب Q♦. بعد الفوز بالخمسة، يبدأ بالملكة سعياً إلى جولة ثانية تمنحه نقطة."
       },
       "client_strings": {
         "board_finished": "انتهت اللعبة",
@@ -3267,9 +3267,9 @@
         "The player who did not deal leads. Play any card; the higher card wins the trick and its winner leads next. Equal cards tie the trick, and whoever led to it leads again.": "Wer nicht gegeben hat, spielt aus. Spiele eine beliebige Karte; die höhere Karte gewinnt den Stich, und ihr Gewinner spielt zum nächsten aus. Gleiche Karten machen den Stich gleich, und wer ihn ausgespielt hat, spielt erneut aus.",
         "Three cards each from a full 52-card pack. Cards rank 3, 2, ace, king, queen, jack, then 10 down to 4 — the three is the best card and suits do not matter.": "Drei Karten pro Spieler aus einem vollen 52-Karten-Blatt. Die Karten rangieren 3, 2, Ass, König, Dame, Bube, dann 10 bis hinunter zur 4 — die Drei ist die beste Karte, und die Farben spielen keine Rolle.",
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "Gewinne zwei Stiche, oder einen Stich, wenn die anderen beiden gleich waren, um einen Punkt zu erzielen. Wer zuerst 5 Punkte hat, gewinnt die Partie.",
-        "Player 2 · Play 4♦. Play any card; the higher card wins the trick and its winner leads next.": "Spieler 2 · 4♦ spielen. Spiele eine beliebige Karte; die höhere Karte gewinnt den Stich, und ihr Gewinner spielt zum nächsten aus.",
-        "Player 1 · Play 5♣. Equal cards tie the trick, and whoever led to it leads again.": "Spieler 1 · 5♣ spielen. Gleiche Karten machen den Stich gleich, und wer ihn ausgespielt hat, spielt erneut aus.",
-        "Player 1 · Play Q♦. Before playing a card you may Put: your opponent must fold, giving you a point, or see it — then the hand is played out and its winner wins the whole game.": "Spieler 1 · Q♦ spielen. Bevor du eine Karte spielst, kannst du Put sagen: Dein Gegner muss passen, was dir einen Punkt gibt, oder es sehen — dann wird die Hand ausgespielt und ihr Gewinner gewinnt die ganze Partie."
+        "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "Spieler 2 · 4♦ spielen. Wer die Vier ausspielt, behält die Dame für eine stärkere Karte.",
+        "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "Spieler 1 · 5♣ spielen. Die Fünf schlägt die Vier auch bei anderer Farbe. Der Gewinner spielt zum nächsten Stich aus.",
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "Spieler 1 · Q♦ spielen. Nach dem Stich mit der Fünf soll die Dame den zweiten Stich und damit einen Punkt holen."
       },
       "client_strings": {
         "board_finished": "Spiel beendet",
@@ -3325,9 +3325,9 @@
         "The player who did not deal leads. Play any card; the higher card wins the trick and its winner leads next. Equal cards tie the trick, and whoever led to it leads again.": "Quien no reparte abre. Juega cualquier carta; la más alta gana la baza y su ganador abre la siguiente. Las cartas iguales empatan la baza, y quien la abrió vuelve a abrir.",
         "Three cards each from a full 52-card pack. Cards rank 3, 2, ace, king, queen, jack, then 10 down to 4 — the three is the best card and suits do not matter.": "Tres cartas por jugador de una baraja completa de 52 cartas. Las cartas valen 3, 2, as, rey, reina, jota y luego del 10 al 4: el tres es la mejor carta y los palos no importan.",
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "Gana dos bazas, o una baza cuando las otras dos fueron empate, para sumar un punto. El primero en llegar a 5 puntos gana la partida.",
-        "Player 2 · Play 4♦. Play any card; the higher card wins the trick and its winner leads next.": "Jugador 2 · Jugar 4♦. Juega cualquier carta; la más alta gana la baza y su ganador abre la siguiente.",
-        "Player 1 · Play 5♣. Equal cards tie the trick, and whoever led to it leads again.": "Jugador 1 · Jugar 5♣. Las cartas iguales empatan la baza, y quien la abrió vuelve a abrir.",
-        "Player 1 · Play Q♦. Before playing a card you may Put: your opponent must fold, giving you a point, or see it — then the hand is played out and its winner wins the whole game.": "Jugador 1 · Jugar Q♦. Antes de jugar una carta puedes hacer Put: tu rival debe retirarse, dándote un punto, o verlo, y entonces la mano se juega hasta el final y su ganador gana toda la partida."
+        "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "Jugador 2 · Jugar 4♦. Salir con un cuatro reserva la reina para hacer frente a una carta más alta después.",
+        "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "Jugador 1 · Jugar 5♣. El cinco supera al cuatro incluso siendo de otro palo. Quien gana sale en la siguiente baza.",
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "Jugador 1 · Jugar Q♦. Tras ganar con el cinco, sale con la reina para intentar ganar la segunda baza que le daría un punto."
       },
       "client_strings": {
         "board_finished": "Partida terminada",
@@ -3383,9 +3383,9 @@
         "The player who did not deal leads. Play any card; the higher card wins the trick and its winner leads next. Equal cards tie the trick, and whoever led to it leads again.": "Le joueur qui n'a pas donné ouvre. Jouez n'importe quelle carte ; la plus forte remporte la levée et son gagnant ouvre la suivante. Les cartes égales font une levée nulle, et celui qui l'a ouverte ouvre à nouveau.",
         "Three cards each from a full 52-card pack. Cards rank 3, 2, ace, king, queen, jack, then 10 down to 4 — the three is the best card and suits do not matter.": "Trois cartes chacun, avec un paquet complet de 52 cartes. Les cartes valent 3, 2, as, roi, dame, valet, puis du 10 au 4 : le trois est la meilleure carte et les couleurs n'ont aucune importance.",
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "Remportez deux levées, ou une levée quand les deux autres sont nulles, pour marquer un point. Le premier à 5 points gagne la partie.",
-        "Player 2 · Play 4♦. Play any card; the higher card wins the trick and its winner leads next.": "Joueur 2 · Jouer 4♦. Jouez n'importe quelle carte ; la plus forte remporte la levée et son gagnant ouvre la suivante.",
-        "Player 1 · Play 5♣. Equal cards tie the trick, and whoever led to it leads again.": "Joueur 1 · Jouer 5♣. Les cartes égales font une levée nulle, et celui qui l'a ouverte ouvre à nouveau.",
-        "Player 1 · Play Q♦. Before playing a card you may Put: your opponent must fold, giving you a point, or see it — then the hand is played out and its winner wins the whole game.": "Joueur 1 · Jouer Q♦. Avant de jouer une carte, vous pouvez dire Put : votre adversaire doit se coucher, ce qui vous donne un point, ou le voir — alors la main est jouée jusqu'au bout et son gagnant remporte toute la partie."
+        "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "Joueur 2 · Jouer 4♦. Entamer d’un quatre garde la dame pour affronter une carte plus forte ensuite.",
+        "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "Joueur 1 · Jouer 5♣. Même d’une autre couleur, le cinq bat le quatre. Le gagnant entame le pli suivant.",
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "Joueur 1 · Jouer Q♦. Après avoir gagné avec le cinq, le joueur entame de la dame pour tenter de remporter le deuxième pli qui lui rapporterait un point."
       },
       "client_strings": {
         "board_finished": "Partie terminée",
@@ -3441,9 +3441,9 @@
         "The player who did not deal leads. Play any card; the higher card wins the trick and its winner leads next. Equal cards tie the trick, and whoever led to it leads again.": "जिसने पत्ते नहीं बाँटे, वह शुरुआत करता है। कोई भी पत्ता खेलें; बड़ा पत्ता बाज़ी जीतता है और उसका विजेता अगली बाज़ी शुरू करता है। बराबर पत्ते बाज़ी को बराबर कर देते हैं, और जिसने शुरुआत की थी वही फिर शुरू करता है।",
         "Three cards each from a full 52-card pack. Cards rank 3, 2, ace, king, queen, jack, then 10 down to 4 — the three is the best card and suits do not matter.": "52 पत्तों की पूरी गड्डी से प्रत्येक खिलाड़ी को तीन पत्ते। पत्तों का क्रम है 3, 2, इक्का, बादशाह, बेगम, गुलाम, फिर 10 से 4 तक — तीन सबसे अच्छा पत्ता है और रंगों का कोई महत्व नहीं है।",
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "दो बाज़ियाँ जीतें, या जब अन्य दो बराबर हों तब एक बाज़ी जीतें, तो एक अंक मिलता है। पहले 5 अंक पाने वाला पूरा खेल जीतता है।",
-        "Player 2 · Play 4♦. Play any card; the higher card wins the trick and its winner leads next.": "खिलाड़ी 2 · 4♦ खेलें. कोई भी पत्ता खेलें; बड़ा पत्ता बाज़ी जीतता है और उसका विजेता अगली बाज़ी शुरू करता है।",
-        "Player 1 · Play 5♣. Equal cards tie the trick, and whoever led to it leads again.": "खिलाड़ी 1 · 5♣ खेलें. बराबर पत्ते बाज़ी को बराबर कर देते हैं, और जिसने शुरुआत की थी वही फिर शुरू करता है।",
-        "Player 1 · Play Q♦. Before playing a card you may Put: your opponent must fold, giving you a point, or see it — then the hand is played out and its winner wins the whole game.": "खिलाड़ी 1 · Q♦ खेलें. पत्ता खेलने से पहले आप पुट कह सकते हैं: आपके विरोधी को छोड़ना होगा, जिससे आपको एक अंक मिलेगा, या उसे देखना होगा — तब हाथ पूरा खेला जाता है और उसका विजेता पूरा खेल जीतता है।"
+        "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "खिलाड़ी 2 · 4♦ खेलें. चार चलने से रानी बाद में किसी बड़े पत्ते का मुकाबला करने के लिए बचती है।",
+        "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "खिलाड़ी 1 · 5♣ खेलें. अलग सूट होने पर भी पाँच चार को हराता है। विजेता अगली बाज़ी शुरू करता है।",
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "खिलाड़ी 1 · Q♦ खेलें. पाँच से एक बाज़ी जीतने के बाद खिलाड़ी रानी चलकर दूसरी बाज़ी और एक अंक पाने की कोशिश करता है।"
       },
       "client_strings": {
         "board_finished": "खेल समाप्त",
@@ -3499,9 +3499,9 @@
         "The player who did not deal leads. Play any card; the higher card wins the trick and its winner leads next. Equal cards tie the trick, and whoever led to it leads again.": "Quem não distribuiu abre a vaza. Jogue qualquer carta; a mais alta vence a vaza e o seu vencedor abre a próxima. Cartas iguais empatam a vaza, e quem a abriu abre novamente.",
         "Three cards each from a full 52-card pack. Cards rank 3, 2, ace, king, queen, jack, then 10 down to 4 — the three is the best card and suits do not matter.": "Três cartas para cada jogador, de um baralho completo de 52 cartas. As cartas valem 3, 2, ás, rei, dama, valete e depois do 10 ao 4: o três é a melhor carta e os naipes não importam.",
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "Vença duas vazas, ou uma vaza quando as outras duas empatarem, para marcar um ponto. O primeiro a chegar a 5 pontos vence a partida.",
-        "Player 2 · Play 4♦. Play any card; the higher card wins the trick and its winner leads next.": "Jogador 2 · Jogar 4♦. Jogue qualquer carta; a mais alta vence a vaza e o seu vencedor abre a próxima.",
-        "Player 1 · Play 5♣. Equal cards tie the trick, and whoever led to it leads again.": "Jogador 1 · Jogar 5♣. Cartas iguais empatam a vaza, e quem a abriu abre novamente.",
-        "Player 1 · Play Q♦. Before playing a card you may Put: your opponent must fold, giving you a point, or see it — then the hand is played out and its winner wins the whole game.": "Jogador 1 · Jogar Q♦. Antes de jogar uma carta você pode fazer Put: o adversário deve desistir, dando-lhe um ponto, ou ver — então a mão é jogada até o fim e o seu vencedor ganha toda a partida."
+        "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "Jogador 2 · Jogar 4♦. Sair com um quatro guarda a dama para enfrentar uma carta mais alta depois.",
+        "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "Jogador 1 · Jogar 5♣. O cinco vence o quatro mesmo sendo de outro naipe. Quem vence sai na próxima vaza.",
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "Jogador 1 · Jogar Q♦. Depois de ganhar com o cinco, sai com a dama para tentar a segunda vaza que vale um ponto."
       },
       "client_strings": {
         "board_finished": "Fim da partida",
@@ -3557,9 +3557,9 @@
         "The player who did not deal leads. Play any card; the higher card wins the trick and its winner leads next. Equal cards tie the trick, and whoever led to it leads again.": "没有发牌的玩家先出牌。任意出牌；较大的牌赢得这一墩，赢家领出下一墩。相同的牌使这一墩打平，领出者再次领出。",
         "Three cards each from a full 52-card pack. Cards rank 3, 2, ace, king, queen, jack, then 10 down to 4 — the three is the best card and suits do not matter.": "每人三张牌，使用完整的 52 张牌组。牌面大小为 3、2、A、K、Q、J，然后是 10 到 4——3 是最大的牌，花色无关紧要。",
         "Win two tricks, or one trick when the other two are tied, to score a point. First to 5 points wins the game.": "赢得两墩，或者在另外两墩打平时赢得一墩，即可得到一分。先到 5 分者赢得整场比赛。",
-        "Player 2 · Play 4♦. Play any card; the higher card wins the trick and its winner leads next.": "玩家 2 · 出 4♦. 任意出牌；较大的牌赢得这一墩，赢家领出下一墩。",
-        "Player 1 · Play 5♣. Equal cards tie the trick, and whoever led to it leads again.": "玩家 1 · 出 5♣. 相同的牌使这一墩打平，领出者再次领出。",
-        "Player 1 · Play Q♦. Before playing a card you may Put: your opponent must fold, giving you a point, or see it — then the hand is played out and its winner wins the whole game.": "玩家 1 · 出 Q♦. 在出牌之前，你可以叫 Put：对手必须弃牌，让你得到一分；或者跟下——然后这一手打完，胜者赢得整场比赛。"
+        "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.": "玩家 2 · 出 4♦. 先出 4，把 Q 留到后面去应对较大的牌。",
+        "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.": "玩家 1 · 出 5♣. 即使花色不同，5 也大过 4。赢家领出下一墩。",
+        "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.": "玩家 1 · 出 Q♦. 用 5 赢了一墩后，领出 Q 争取再赢一墩得分。"
       },
       "client_strings": {
         "board_finished": "游戏结束",
@@ -3713,19 +3713,19 @@
         "text": "The player who did not deal leads. Play any card; the higher card wins the trick and its winner leads next. Equal cards tie the trick, and whoever led to it leads again."
       },
       {
-        "text": "Player 2 · Play 4♦. Play any card; the higher card wins the trick and its winner leads next.",
+        "text": "Player 2 · Play 4♦. Leading a four keeps the queen available to challenge a stronger card later.",
         "move": {
           "card": "4D"
         }
       },
       {
-        "text": "Player 1 · Play 5♣. Equal cards tie the trick, and whoever led to it leads again.",
+        "text": "Player 1 · Play 5♣. A five beats a four even across different suits, so the winner gets to lead next.",
         "move": {
           "card": "5C"
         }
       },
       {
-        "text": "Player 1 · Play Q♦. Before playing a card you may Put: your opponent must fold, giving you a point, or see it — then the hand is played out and its winner wins the whole game.",
+        "text": "Player 1 · Play Q♦. After winning with the five, the player leads the queen to try for the second trick needed to score.",
         "move": {
           "card": "QD"
         }

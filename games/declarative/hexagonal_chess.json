@@ -3878,7 +3878,7 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "كش ملك الملك المعارض على لوحة سداسية. يسافر الغراب والأساقفة على طول مجموعات مختلفة من الخطوط ، لذلك يمكن أن يفوت الحدس على اللوحة المربعة هجومًا طويل المدى.",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "اللاعب 1 · حدد القطعة على b2 → أسر في f10. انظر على طول اللوحة السداسية لخط واضح إلى عدو بعيد. يأخذ الالتقاط قطعة ولكن يعرض المهاجم للرد.",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "اللاعب 2 · حدد القطعة على g10 → أسر في f10. استعادة على نفس مسدس. أصبح التقاط الأول تبادل ، لذلك قارن ما فقده كل جانب.",
-        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "اللاعب 1 · حدد القطعة على c2 → أسر في g9. يقفز الحصان ويتحرك الملك خطوة في أي من الاتجاهات الاثني عشر."
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "يمكن للأسقف الأبيض على c2 التقاط البيدق على g9 على طول قطري واضح. أخذه يكسب المواد ، لكن الأسقف الآن في عمق أراضي العدو ويمكن استعادته."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -3918,7 +3918,7 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "Schachmat der gegnerische König auf einem sechseckigen Brett. Rooks und Bischöfe reisen entlang verschiedener Liniensätze, so dass eine quadratische Intuition einen Langstreckenangriff verpassen kann.",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "Spieler 1 · Figur auf b2 auswählen → Auf f10 schlagen. Schauen Sie entlang der sechseckigen Tafel nach einer klaren Linie zu einem entfernten Feind. Die Einnahme nimmt ein Stück, aber setzt den Angreifer auf eine Antwort.",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "Spieler 2 · Figur auf g10 auswählen → Auf f10 schlagen. Die erste Aufnahme ist ein Austausch geworden, also vergleichen Sie, was jede Seite verloren hat.",
-        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "Spieler 1 · Figur auf c2 auswählen → Auf g9 schlagen. Springer springen und Könige ziehen je einen Schritt in eine der zwölf Richtungen."
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "Der weiße Bischof auf c2 kann die Bauer auf g9 entlang einer klaren Diagonale erfassen. Nehmen sie gewinnt Material, aber der Bischof ist jetzt tief in feindlichem Gebiet und kann wiedererlangt werden."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -3958,7 +3958,7 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "Jaque mate al rey contrario en una tabla hexagonal. Rooks y obispos viajan a lo largo de diferentes conjuntos de líneas, por lo que una intuición de tabla cuadrada puede perder un ataque de largo alcance.",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "Jugador 1 · Seleccionar pieza en b2 → Capturar en f10. Mira a lo largo de la tabla hexagonal para una línea clara a un enemigo distante. La captura toma una pieza, pero expone al atacante a una respuesta.",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "Jugador 2 · Seleccionar pieza en g10 → Capturar en f10. La primera captura se ha convertido en un intercambio, así que compare lo que perdió cada lado.",
-        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "Jugador 1 · Seleccionar pieza en c2 → Capturar en g9. Los caballos saltan y los reyes avanzan un paso en cualquiera de las doce direcciones."
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "El obispo blanco en c2 puede capturar el peón en g9 a lo largo de una diagonal clara. Tomarlo gana material, pero el obispo ahora está en lo profundo del territorio enemigo y puede ser recapturado."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -3998,7 +3998,7 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "Vérifiez le roi adverse sur un tableau hexagonal. Les Rooks et les évêques voyagent sur différents ensembles de lignes, de sorte qu'une intuition de tableau carré peut manquer une attaque à longue portée.",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "Joueur 1 · Choisir la pièce en b2 → Prendre en f10. Regardez le long de la planche hexagonale pour une ligne claire à un ennemi lointain. La capture prend une pièce mais expose l'agresseur à une réponse.",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "Joueur 2 · Choisir la pièce en g10 → Prendre en f10. Recapture sur le même hexagone. La première capture est devenue un échange, alors comparez ce que chaque côté a perdu.",
-        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "Joueur 1 · Choisir la pièce en c2 → Prendre en g9. Les cavaliers sautent et les rois avancent d’un pas dans l’une des douze directions."
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "L'évêque blanc sur c2 peut capturer le pion sur g9 le long d'une diagonale claire. Prendre elle gagne du matériel, mais l'évêque est maintenant profond dans le territoire ennemi et peut être repris."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4038,7 +4038,7 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "एक troclal बोर्ड पर विरोधी राजा की जाँच करें. हाथी और बिशप अलग रेखाओं के सेट के साथ यात्रा, तो एक वर्गबोर्ड के हमले की कमी हो सकती है.",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "खिलाड़ी 1 · b2 की गोटी चुनें → f10 पर मोहरा मारें. एक दूर शत्रु के लिए एक स्पष्ट रेखा के लिए trolalal बोर्ड पर देखिए.",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "खिलाड़ी 2 · g10 की गोटी चुनें → f10 पर मोहरा मारें. पहले टाइटैनिक एक नया आकार बन गया है, सो तुलना कीजिए कि हर तरफ क्या खराब हुआ ।",
-        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "खिलाड़ी 1 · c2 की गोटी चुनें → g9 पर मोहरा मारें. घोड़ा छलाँग लगाता है और राजा बारह दिशाओं में से किसी एक में एक कदम चलता है।"
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "यह एक ऐसी चीज़ है जो किसी को भी नहीं मिलती, लेकिन वह है कि वह अपने साथी को अपने साथ ले जाए ।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4078,7 +4078,7 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "Chequemate o rei oposto em uma placa hexagonal. Torres e bispos viajam ao longo de diferentes conjuntos de linhas, para que uma intuição de placa quadrada possa perder um ataque de longo alcance.",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "Jogador 1 · Selecionar peça em b2 → Capturar em f10. Olhe ao longo da placa hexagonal para uma linha clara para um inimigo distante. A captura leva uma peça, mas expõe o atacante a uma resposta.",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "Jogador 2 · Selecionar peça em g10 → Capturar em f10. Recaptura no mesmo hexagone. A primeira captura tornou-se uma troca, então compare o que cada lado perdeu.",
-        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "Jogador 1 · Selecionar peça em c2 → Capturar em g9. Os cavalos saltam e os reis dão um passo em qualquer uma das doze direções."
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "O bispo branco em c2 pode capturar o peão em g9 ao longo de uma diagonal clara. Tomando-o ganha material, mas o bispo está agora profundamente em território inimigo e pode ser recapturado."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4118,7 +4118,7 @@
         "Checkmate the opposing king on a hexagonal board. Rooks and bishops travel along different sets of lines, so a square-board intuition can miss a long-range attack.": "将对方国王在六角板上进行检查。 路克斯和主教沿着不同路线行走, 使方格直觉可以忽略远程攻击。",
         "Player 1 · Select piece on b2 → Capture on f10. Look along the hexagonal board for a clear line to a distant enemy. The capture takes a piece but exposes the attacker to a reply.": "玩家 1 · 选择 b2 上的棋子 → 在f10吃子. 向远方敌人的直线看六角形板。 抓捕过程取了一块, 但让攻击者暴露了答案。",
         "Player 2 · Select piece on g10 → Capture on f10. Recapture on the same hexagon. The first capture has become an exchange, so compare what each side lost.": "玩家 2 · 选择 g10 上的棋子 → 在f10吃子. 在同一六边形上重新捕捉。第一个捕捉已经变成了交换, 比较每一方的损失。",
-        "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.": "玩家 1 · 选择 c2 上的棋子 → 在g9吃子. 马可以跳跃，王可向十二个方向之一走一步。"
+        "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.": "白主教在C2上可以沿着明确的对角法捕捉G9上的棋子。 把它带走可以增加物质,但主教现在深入敌国领土,并可能被重新抓获。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -4171,7 +4171,7 @@
         }
       },
       {
-        "text": "Player 1 · Select piece on c2 → Capture on g9. Knights leap and kings can move one step in any of the twelve directions.",
+        "text": "The white bishop on c2 can capture the pawn on g9 along a clear diagonal. Taking it gains material, but the bishop is now deep in enemy territory and may be recaptured.",
         "move": {
           "from": 101,
           "to": 17,
