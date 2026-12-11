@@ -51,7 +51,7 @@ const config: ExpoConfig = {
     adaptiveIcon: { foregroundImage: './assets/icon.png', backgroundColor: '#10141f' }, allowBackup: false, versionCode: androidVersionCode },
   web: { bundler: 'metro', output: 'single', favicon: './assets/icon.png', name: 'BuildPlay' },
   experiments: { baseUrl: '/static/app' },
-  plugins: [['expo-sharing', {
+  plugins: [['expo-image-picker', {photosPermission: 'Choose photos and videos to send in BuildPlay chats.', cameraPermission: 'Show your video during BuildPlay calls.', microphonePermission: 'Talk with friends during BuildPlay calls.'}], ['expo-sharing', {
     ios: {enabled: true, activationRule: {supportsText: true, supportsWebUrlWithMaxCount: 10,
       supportsImageWithMaxCount: 10, supportsMovieWithMaxCount: 10, supportsFileWithMaxCount: 10, supportsAttachmentsWithMaxCount: 10}},
     android: {enabled: true, singleShareMimeTypes: ['*/*'], multipleShareMimeTypes: ['*/*']},

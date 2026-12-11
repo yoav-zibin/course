@@ -1,6 +1,7 @@
 import {ChatAttachment} from './ChatAttachment';
 import {uploadFile} from '../platform/chat-share';
 import type {DraftItem} from '../platform/chat-share-types';
+import {launchImageLibraryAsync} from 'expo-image-picker';
 import {getDocumentAsync} from 'expo-document-picker';
 import {PresenceDot} from './Presence';
 import {friendInviteUrl} from '../core/links';
@@ -297,10 +298,15 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
     {queued.map(item=><View key={item.id} style={s.section}><Copy numberOfLines={3}>{item.text||item.name}</Copy><Row>
       <Button compact disabled={mediaAction.pending} onPress={()=>mediaAction.perform(()=>run(()=>sendItem(item)))}>Send to {heading}</Button>
       <Button compact secondary disabled={mediaAction.pending} onPress={()=>run(()=>removeItem(item))}>Remove</Button></Row></View>)}
-    <Button secondary compact onPress={()=>run(async()=>{
+    <Row><Button secondary compact onPress={()=>run(async()=>{
+      const result=await launchImageLibraryAsync({mediaTypes:['images','videos'],allowsMultipleSelection:true,quality:1});
+      if(!result.canceled)setPicked(rows=>[...rows,...result.assets.map(asset=>({id:randomUUID(),uri:asset.uri,
+        name:asset.fileName||(asset.type==='video'?'Video':'Photo'),mime:asset.mimeType||asset.file?.type,
+        file:asset.file,size:asset.fileSize}))]);
+    })}>Photo or video</Button><Button secondary compact onPress={()=>run(async()=>{
       const result=await getDocumentAsync({type:'*/*',multiple:true,copyToCacheDirectory:true,base64:false});
       if(!result.canceled)setPicked(rows=>[...rows,...result.assets.map(asset=>({id:randomUUID(),name:asset.name,uri:asset.uri,mime:asset.mimeType,file:asset.file,size:asset.size}))]);
-    })}>Attach photo, video or file</Button>
+    })}>Attach file</Button></Row>
     <Row><TextInput accessibilityLabel="Message" placeholder="Message" placeholderTextColor={colors.muted} style={s.composer} value={draft} maxLength={2000} onChangeText={setDraft}/>
       <Button compact disabled={sendingText||!draft.trim()} onPress={()=>sendText(()=>run(async()=>{const value=draft;await send('text',value);setDraft(current=>current===value?'':current);} ))}>Send</Button></Row>
   </View>;

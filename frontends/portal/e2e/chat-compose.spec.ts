@@ -154,3 +154,22 @@ test('chat rows show last activity, own checks, unread count and mute state',asy
   await expect(page.getByRole('button',{name:'Mute chat',exact:true})).toBeVisible();
   expect(muted).toBe(false);
 });
+
+test('a single friend code previews the player before opening a direct chat',async({page,request})=>{
+  const me=await createUser(request,uniqueName('Code recipient'));
+  const friend=await createUser(request,uniqueName('Code sender'));
+  await loginAs(page,me);
+  const people=()=>request.get('/messenger/people',{headers:{'X-User-Id':me.id,'X-User-Password':me.password}}).then(r=>r.json());
+  await page.route('**/messenger/rooms',route=>{
+    expect(route.request().postDataJSON().members).toEqual([friend.id]);
+    return route.fulfill({json:{id:'direct-room',title:'',members:{[me.id]:me.display_name,[friend.id]:friend.display_name}}});
+  });
+  await page.goto('/portal#chats');
+  await page.getByRole('button',{name:'New chat',exact:true}).click();
+  await page.getByLabel('Friend’s user code').fill(friend.user_code.toUpperCase());
+  await expect(page.getByText(friend.display_name,{exact:true})).toBeVisible();
+  expect(await people()).not.toEqual(expect.arrayContaining([expect.objectContaining({id:friend.id,is_friend:true})]));
+  await page.getByRole('button',{name:'Start chat',exact:true}).click();
+  await expect(page.getByRole('heading',{name:friend.display_name})).toBeVisible();
+  expect(await people()).toEqual(expect.arrayContaining([expect.objectContaining({id:friend.id,is_friend:true})]));
+});

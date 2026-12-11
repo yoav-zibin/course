@@ -1,5 +1,5 @@
 import {randomUUID} from 'expo-crypto';
-import type {DraftItem,IncomingShare} from './chat-share-types';
+import {textItems,type DraftItem,type IncomingShare} from './chat-share-types';
 
 export async function readIncomingShare():Promise<IncomingShare|null>{
   const key=new URL(location.href).searchParams.get('incoming');
@@ -9,7 +9,7 @@ export async function readIncomingShare():Promise<IncomingShare|null>{
   if(!response)return null;
   const form=await response.formData();
   const text=[...new Set(['title','text','url'].map(k=>form.get(k)).filter((s):s is string=>typeof s==='string'&&!!s))].join('\n');
-  const items:DraftItem[]=text?[{id:randomUUID(),text}]:[];
+  const items=textItems(text);
   for(const file of form.getAll('files'))if(typeof file!=='string')
     items.push({id:randomUUID(),file,name:file.name,mime:file.type,size:file.size});
   return {items,clear:async()=>{await cache.delete(key);}};

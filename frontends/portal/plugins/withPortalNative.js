@@ -1,11 +1,19 @@
 const fs = require('node:fs');
 const path = require('node:path');
-const { AndroidConfig, IOSConfig, withAndroidManifest, withAppBuildGradle, withDangerousMod, withMainApplication, withPodfile, withXcodeProject } = require('expo/config-plugins');
+const { AndroidConfig, IOSConfig, withAndroidManifest, withAppBuildGradle, withDangerousMod, withFinalizedMod, withMainApplication, withPodfile, withXcodeProject } = require('expo/config-plugins');
 
 /** Preserve the former app's no-backup policy and permit an existing debug key. */
 module.exports = function withPortalNative(config) {
   // Firebase can discover the default plist before configure() runs. Only the
   // signed-in Analytics Worklet opens this named production client resource.
+  config = withFinalizedMod(config, ['ios', async config => {
+    const plist = require('@expo/plist').default;
+    const file = path.join(config.modRequest.platformProjectRoot, 'expo-sharing-extension/Info.plist');
+    const info = plist.parse(fs.readFileSync(file, 'utf8'));
+    info.CFBundleDisplayName = config.name;
+    fs.writeFileSync(file, plist.build(info));
+    return config;
+  }]);
   const iosClient = process.env.BUILDPLAY_IOS_GOOGLE_SERVICES_FILE;
   if (iosClient) config = withXcodeProject(config, config => {
     const root = config.modRequest.projectRoot;
