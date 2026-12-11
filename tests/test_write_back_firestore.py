@@ -88,6 +88,46 @@ def test_admin_referrals_show_new_invite_signup_after_live_cache_expires(ram_sto
     assert api.request("GET", users, params={"q": "recr", "cursor": first["next_cursor"]}).status_code == 400
 
 
+def test_admin_test_account_tag_refreshes_live_referral_totals(ram_store):
+    from dataclasses import replace
+    from game_platform.scaling_service import ScalablePlatform
+    from game_platform.tests.helpers import Api
+
+    store, _, client = ram_store
+    client.allow_commit.set()
+    api = Api(store=store)
+    platform = ScalablePlatform(store=store)
+    api.platform = api.client.app.state.platform = platform
+    try:
+        inviter, test_user, recruit = [api.new_user(name) for name in ("Inviter", "Test player", "Recruit")]
+        store.put_user(replace(store.get_user(test_user), invited_by_user_id=inviter))
+        store.put_user(replace(store.get_user(recruit), invited_by_user_id=test_user))
+        summary = "/v2/admin/referrals/summary"
+        users = "/v2/admin/referrals/users"
+        endpoint = f"/v2/admin/users/{test_user}/test-account"
+        assert api.ok("GET", summary)["summary"]["invited_users"] == 2
+        assert api.client.put(endpoint, json={"is_test_account": True}).status_code == 401
+        assert api.request("PUT", endpoint, json={"is_test_account": "true"}).status_code == 422
+        assert api.ok("PUT", endpoint, json={"is_test_account": True}) == {"is_test_account": True}
+
+        totals = api.ok("GET", summary)["summary"]
+        assert totals["users"] == 2 and totals["invited_users"] == 0
+        assert totals["biggest_tree"] == 1
+        assert api.ok("GET", users, params={"q": test_user})["items"] == []
+        assert {row["id"] for row in api.ok("GET", users, params={"parent_id": ""})["items"]} == {inviter, recruit}
+        assert store.get_user(recruit).invited_by_user_id == test_user
+        admin_rows = api.ok("GET", "/v2/admin/users")["items"]
+        assert next(row for row in admin_rows if row["id"] == test_user)["is_test_account"] is True
+        assert "is_test_account" not in api.ok("GET", f"/users/{test_user}", as_user=test_user)
+
+        api.ok("PUT", endpoint, json={"is_test_account": False})
+        assert api.ok("GET", summary)["summary"]["invited_users"] == 2
+        assert api.ok("GET", users, params={"parent_id": test_user})["items"][0]["id"] == recruit
+    finally:
+        platform.close_workers()
+        api.client.close()
+
+
 def test_native_query_stream_preserves_firestore_deadline(monkeypatch):
     def fail_while_reading(*args, **kwargs):
         def responses():

@@ -47,7 +47,7 @@ def rebuild(store, *, run_id, max_records=100):
                 else:
                     doc = docs[0]
                     user = store._decode("users", doc.to_dict(), doc.reference)
-                    if user and not user.replaced_by_user_id:
+                    if user and not user.replaced_by_user_id and not user.is_test_account:
                         parent = (
                             store.get_user(user.invited_by_user_id)
                             if user.invited_by_user_id
@@ -60,7 +60,7 @@ def rebuild(store, *, run_id, max_records=100):
                                 "flatten account replacement chains before rebuilding referrals"
                             )
                         parent_id = (
-                            parent.id if parent and parent.id != user.id else None
+                            parent.id if parent and parent.id != user.id and not parent.is_test_account else None
                         )
                         target = _node(ref, user.id)
                         row = store.raw_get(target) or {}

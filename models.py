@@ -169,6 +169,7 @@ class User:
     locale: str = ""
     blocked_user_ids: frozenset[str] = frozenset()
     trusted_reporter: bool | None = None
+    is_test_account: bool = False
     notifications_enabled: bool = True
     notification_prompt_seen: bool = False
     notification_reminder_after_ms: int = 0

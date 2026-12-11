@@ -317,6 +317,12 @@ class ScalablePlatform(GamePlatform):
             [user for user in users if user.replaced_by_user_id is None]
         )
 
+    def set_test_account(self, *, user_id: str, is_test_account: bool) -> None:
+        set_tag = super().set_test_account
+        self._retry_transaction(lambda: set_tag(user_id=user_id, is_test_account=is_test_account))
+        with self._referral_snapshot_lock:
+            self._referral_snapshot_until = 0.0
+
     def current_referral_snapshot(self):
         # Summary and branch requests share the same short-lived in-memory
         # tree. This scan is available only on the warmed RAM-first store.

@@ -2,9 +2,10 @@
 
 import re
 from dataclasses import replace
-from fastapi import HTTPException, Query, Request, Response
+from fastapi import Body, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
 from google.api_core.exceptions import DeadlineExceeded, ServiceUnavailable
+from pydantic import StrictBool
 from game_platform.schemas import (
     CursorPageOut, GameSummaryOut, MatchOut, UserOut, UserWithPasswordOut, MoveOut,
 )
@@ -328,6 +329,16 @@ def install(app, *, debug_tools):
 
     if debug_tools:
 
+        @app.put(
+            "/v2/admin/users/{user_id}/test-account",
+            dependencies=[MasterPassword],
+            include_in_schema=False,
+        )
+        def set_test_account(platform: Platform, user_id: str, is_test_account: StrictBool = Body(embed=True)):
+            store_of(platform)
+            platform.set_test_account(user_id=user_id, is_test_account=is_test_account)
+            return {"is_test_account": is_test_account}
+
         @app.get(
             "/v2/admin/referrals/summary",
             dependencies=[MasterPassword],
@@ -410,7 +421,10 @@ def install(app, *, debug_tools):
                 # Master-password debug surface: like the other debug tools,
                 # it includes the password (the API credential the console
                 # needs to act as the user).
-                items = [UserWithPasswordOut.of_user(x) for x in result.items]
+                items = [
+                    UserWithPasswordOut.of_user(user).model_dump() | {"is_test_account": user.is_test_account}
+                    for user in result.items
+                ]
             elif kind == "matches":
                 prefetch = getattr(store_of(platform), "prefetch_game_versions", None)
                 if prefetch is not None:

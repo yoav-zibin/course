@@ -1729,6 +1729,23 @@ def test_referral_report_is_resumable_and_pages_children_and_search(store):
     )
 
 
+def test_offline_referral_rebuild_omits_tagged_test_accounts(store):
+    from game_platform.scaling_referrals import rebuild, report, users
+
+    api = api_for(store)
+    parent, tagged, child = [api.new_user(name) for name in ("Parent", "Tagged player", "Child")]
+    store.put_user(replace(store.get_user(tagged), invited_by_user_id=parent, is_test_account=True))
+    store.put_user(replace(store.get_user(child), invited_by_user_id=tagged))
+    _run_until_complete(rebuild, store=store, run_id="referrals-tag-filter", max_records=3)
+    _, job, _ = report(store)
+    assert job["summary"]["users"] == 2
+    assert job["summary"]["invited_users"] == 0
+    assert job["summary"]["biggest_tree"] == 1
+    assert users(store, q="tagged")["items"] == []
+    assert {row["id"] for row in users(store, parent_id="")["items"]} == {parent, child}
+    assert store.get_user(child).invited_by_user_id == tagged
+
+
 def test_referral_report_breaks_cycles_without_changing_source_users(store):
     from game_platform.scaling_referrals import rebuild, report, users
 

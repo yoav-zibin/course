@@ -6151,6 +6151,7 @@ class GamePlatform:
         """The invite tree over [users], which must be the live (not merged-away)
         accounts. Computed from the given records plus per-user inviter lookups,
         so the scalable platform can feed it users read in bounded pages."""
+        users = [user for user in users if not user.is_test_account]
         now = self._clock()
         parent = {user.id: self._inviter_of(user) for user in users}
         live = {user.id for user in users}
@@ -6219,6 +6220,14 @@ class GamePlatform:
         }
 
     # Administration (the caller has the master password, not a user's credentials)
+
+    def set_test_account(self, *, user_id: str, is_test_account: bool) -> None:
+        with self._lock:
+            user = self._require_user(user_id)
+            if user.replaced_by_user_id is not None:
+                raise NotFoundError("canonical user not found")
+            if user.is_test_account != is_test_account:
+                self._store.put_user(replace(user, is_test_account=is_test_account))
 
     # Feedback: users' bugs, suggestions and reports of problems, about users, games,
     # matches or the platform
