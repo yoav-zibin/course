@@ -16,6 +16,7 @@ import {gameSearchPrefix,gameSuggestions} from './game-search';
 import {isValidDownloadedGame, presentationHistoryPath} from './offline-match-data';
 import {isQuotaError,utf8Size} from '../platform/recoverable-cache';
 import {reportCacheFailure} from '../platform/cache-diagnostics';
+import {deliverChatDrafts,forgetChatFile,saveChatFile} from './chat-outbox';
 import { syncAccount } from './sync';
 import {RetryableSyncCompatibilityError} from './sync-compatibility';
 import {hiddenMatchIds, hydrateSinglePlayer, localRevision, needsCloudSave, REMOVED_SAVED_MATCH, removedSavedMatch, savedMatchBranch, singlePlayerKind} from './single-player';
@@ -35,7 +36,7 @@ import type { Account, AccountData, CategoryCarousel, Game, GameCarousel, GameCa
 export * from './types';
 export { t } from '../platform/i18n';
 
-const initial = (): PortalState => ({ savedAddressBook: undefined, sendingMoveIds: [], creatingMatchIds: [], matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, creationReminder: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
+const initial = (): PortalState => ({ chatDrafts:[], savedAddressBook: undefined, sendingMoveIds: [], creatingMatchIds: [], matchDeletion: null, ready: false, baseUrl: '', account: null, accounts: [], profile: null, deletionUpdating: false, profiles: {}, authConfig: {}, games: [], popularGames: [], recentGames: [], gameCategories: [], categoryGames: {}, myMatches: [], matchGames: {}, savedGames: [], notifications: [], notificationCursor: null, unreadNotifications: 0, notificationPrompt: false, creationReminder: false, notificationPromptReady: false, localMatches: [], selectedMatch: null, selected: null, selectedGame: null, game: null, selectedGameId: null, selectedGameLoading: false, history: null, replayIndex: null, pending: 0, conflicts: {}, network: isOnline(), loading: false, error: null, storageError: null, locale: 'en', query: '', cursors: {} });
 const listPaths: Record<ListKind, string> = { games: '/games', myMatches: '/matches', savedGames: '/users/me/saved-games' };
 const legacyCarouselPaths = {
   popularGames: '/games/popular',
@@ -249,9 +250,9 @@ export class PortalStore {
       if (/^\/users\/[^/?]+$/.test(path) && value?.id) profiles[value.id] = value;
       else if (path.startsWith('/users?ids=') && Array.isArray(value)) for (const profile of value) if (profile?.id) profiles[profile.id] = profile;
     }
-    this.patch({matchGames:this.downloadedGameNames(),profiles:{...profiles,...this.state.profiles},
+    this.patch({chatDrafts:data.chatDrafts??[],matchGames:this.downloadedGameNames(),profiles:{...profiles,...this.state.profiles},
       ...(this.state.storageError===this.turnSaveError&&!this.repository.deviceTurns(this.identity())?.hasPending?{storageError:null}:{}),
-      ...(ownProfile && !this.state.profile && !this.state.deletionUpdating ? {profile: ownProfile, account: {...this.state.account!, canonical_user_id: ownProfile.id}} : {}), ...(retired ? {history:null,replayIndex:null} : {}), localMatches: Object.values(data.local).map(match => this.decorate(match) as LocalMatch), conflicts: {...Object.fromEntries(this.unknownOnlineMoves),...data.conflicts}, pending: Object.values(data.queues).reduce((n, q) => n + q.length, 0) + Object.values(data.local).filter(needsCloudSave).length + Object.keys(data.creations || {}).length, selectedMatch: this.decorate(next), myMatches: this.state.myMatches.filter(match=>!hidden.has(match.id)).map(m => this.decorate(data.responses[`/matches/${m.id}`] || m)!) });
+      ...(ownProfile && !this.state.profile && !this.state.deletionUpdating ? {profile: ownProfile, account: {...this.state.account!, canonical_user_id: ownProfile.id}} : {}), ...(retired ? {history:null,replayIndex:null} : {}), localMatches: Object.values(data.local).map(match => this.decorate(match) as LocalMatch), conflicts: {...Object.fromEntries(this.unknownOnlineMoves),...data.conflicts}, pending: (data.chatDrafts??[]).filter(row=>!row.error).length + Object.values(data.queues).reduce((n, q) => n + q.length, 0) + Object.values(data.local).filter(needsCloudSave).length + Object.keys(data.creations || {}).length, selectedMatch: this.decorate(next), myMatches: this.state.myMatches.filter(match=>!hidden.has(match.id)).map(m => this.decorate(data.responses[`/matches/${m.id}`] || m)!) });
   }
   private mergeVolatile(data: AccountData) {
     const pending=this.volatileResponses.get(this.identity());if(!pending)return;
@@ -763,7 +764,7 @@ export class PortalStore {
       if(!startup)await this.reloadData();
       guard();
       if (this.localOnly) { this.patch({ network: false }); return; }
-      if (this.state.account && isOnline()) await this.sync().catch(() => {});
+      if (this.state.account && isOnline()) await Promise.all([this.sync(),this.flushChat()].map(job=>job.catch(()=>{})));
       guard();
       const updateAuth=()=>this.read('/auth/config').then(authConfig=>{guard();this.patch({authConfig});});
       if (startup) await this.startOfflineDownloads();
@@ -1586,6 +1587,39 @@ export class PortalStore {
     else if (id) {await this.reloadData();guard();}
     return result;
   }
+  private async queueChat(room:string,id:string,text:string,file?:Blob) {
+    const account=this.state.account,guard=this.capture();
+    if(!account)throw new Error('Log in first');
+    if(file)await saveChatFile(id,file);
+    try {
+      const data=await this.repository.mutate(account.id,current=>{
+        guard();
+        const drafts=(current.chatDrafts ??= []);
+        if(!drafts.some(row=>row.id===id))drafts.push({room,id,text,stamp:Date.now(),attachment:file?(file.type||'application/octet-stream'):undefined});
+        return current;
+      });
+      guard();this.publishData(data);
+    }catch(error){if(file)await forgetChatFile(id).catch(()=>{});throw error;}
+    if(isOnline())void this.flushChat().catch(()=>{});
+  }
+  private async flushChat(){
+    const account=this.state.account,guard=this.capture();
+    if(!account||!this.data.chatDrafts?.some(row=>!row.error)||!isOnline())return;
+    await deliverChatDrafts(this.api,this.repository,account,guard);
+    guard();await this.reloadData();
+  }
+  private async removeChatDraft(id:string){
+    const account=this.state.account,guard=this.capture();
+    if(!account)return;
+    const item=await this.repository.mutate(account.id,current=>{
+      guard();
+      const draft=current.chatDrafts?.find(row=>row.id===id && row.error);
+      if(draft)current.chatDrafts=current.chatDrafts?.filter(row=>row!==draft);
+      return draft;
+    });
+    if(item?.attachment)await forgetChatFile(id).catch(()=>{});
+    guard();await this.reloadData();
+  }
   private async sync(freshRequestId?: string, matchId?: string, finishFreshMove?: () => void): Promise<void> {
     if (this.localOnly || !this.state.account || !isOnline() || (!freshRequestId && Date.now() < Math.max(this.retryAfter,this.syncCompatibilityRetryAfter))) return;
     if (this.syncPromise) { await this.syncPromise; return this.sync(freshRequestId,matchId,finishFreshMove); }
@@ -2102,6 +2136,8 @@ export class PortalStore {
       guard();
       await this.saveAddressBook(book, guard);
     },
+    queueChat:(room:string,id:string,text:string,file?:Blob)=>this.queueChat(room,id,text,file),
+    removeChatDraft:(id:string)=>this.removeChatDraft(id),
     messengerRequest: (method: string,path:string,body?:unknown) => this.request(method,path,body),
     request: (method: string, path: string, body?: any) => this.perform(() => this.request(method, path, body), false),
     listPreviousOpponents: (matchId: string) => this.request('GET', `/matches/${encodeURIComponent(matchId)}/previous-opponents`),

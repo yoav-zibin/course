@@ -1,3 +1,4 @@
+import {isOnline} from '../platform/connectivity';
 import {PhotoPaste} from './PhotoPaste';
 import {ChatAttachment} from './ChatAttachment';
 import {uploadFile} from '../platform/chat-share';
@@ -127,7 +128,7 @@ function useFeed(path:string,scope:string,inbox=false,selectedRoom?:string){
         initialized=true;setPage(state);
       }catch{}
     })();
-    const sync=()=>busy??(busy=restored.then(()=>alive?update():undefined).catch(e=>{if(alive)setError(e.message);}).finally(()=>{busy=undefined;}));
+    const sync=()=>busy??(busy=restored.then(()=>alive?update():undefined).catch(e=>{if(alive)setError(isOnline()?e.message:'');}).finally(()=>{busy=undefined;}));
     refresh.current=sync;
     history.current=async()=>{
       await sync();
@@ -215,9 +216,14 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
   };
   const sendItem=async(item:DraftItem)=>{
     if(item.text){
-      await p.actions.messengerRequest('POST',path,{nonce:item.id,kind:'text',text:item.text});
+      await p.actions.queueChat(room.id,item.id,item.text);
     }else{
       if((item.size??0)>MAX_CHAT_ATTACHMENT_BYTES)throw new Error('Choose a file of 32 MB or less');
+      if(Platform.OS==='web'&&item.file&&typeof caches!=='undefined'){
+        if(!item.file.size)throw new Error('This file is empty or could not be read. Attach it again.');
+        await p.actions.queueChat(room.id,item.id,(item.name||'Attachment').slice(0,200),item.file);
+        await removeItem(item);return;
+      }
       const account=p.account!;
       const url=p.baseUrl+path+'/attachments/'+item.id+'?filename='+encodeURIComponent((item.name||'Attachment').slice(0,200));
       const result=await uploadFile(url,{'X-User-Id':account.id,'X-User-Password':account.password,'Content-Type':item.mime||'application/octet-stream'},item);
@@ -309,6 +315,11 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
             <Button compact secondary onPress={()=>run(()=>send(i.kind))}>Call again</Button>}</View>}
         {i.sender===me&&<Checks status={i.status}/>}
       </View>)}</View>
+    {p.chatDrafts?.filter(item=>item.room===room.id&&!feed.page.items.some(row=>row.id===item.id&&row.sender===me)).map(item=><View key={item.id} style={[s.bubble,s.mine]}>
+      <Copy selectable>{item.text}</Copy>
+      <Copy small muted>{item.error||copyText(p.network?'Sending…':'Saved locally · waiting to sync')}</Copy>
+      {!!item.error&&<Button compact secondary onPress={()=>run(()=>p.actions.removeChatDraft(item.id))}>Remove</Button>}
+    </View>)}
     {queued.map(item=><View key={item.id} style={s.section}>{item.mime?.startsWith('image/')&&<DraftPhoto item={item}/>}<Copy numberOfLines={3}>{item.text||item.name}</Copy><Row>
       <Button compact disabled={mediaAction.pending} onPress={()=>mediaAction.perform(()=>run(()=>sendItem(item)))}>Send to {heading}</Button>
       <Button compact secondary disabled={mediaAction.pending} onPress={()=>run(()=>removeItem(item))}>Remove</Button></Row></View>)}
@@ -326,7 +337,7 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
         if((photo.size??0)>MAX_CHAT_ATTACHMENT_BYTES){notify('Choose a photo of 32 MB or less.');return;}
         setPicked(rows=>[...rows,{...photo,id:randomUUID()}]);
       }}><TextInput accessibilityLabel="Message" placeholder="Message" placeholderTextColor={colors.muted} style={s.composer} value={draft} maxLength={2000} onChangeText={setDraft}/></PhotoPaste>
-      <Button compact disabled={sendingText||!draft.trim()} onPress={()=>sendText(()=>run(async()=>{const value=draft;await send('text',value);setDraft(current=>current===value?'':current);} ))}>Send</Button></Row>
+      <Button compact disabled={sendingText||!draft.trim()} onPress={()=>sendText(()=>run(async()=>{const value=draft;await p.actions.queueChat(room.id,randomUUID(),value);setDraft(current=>current===value?'':current);} ))}>Send</Button></Row>
   </View>;
 }
 

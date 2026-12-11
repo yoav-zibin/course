@@ -698,6 +698,14 @@ class ScalablePlatform(GamePlatform):
                         )
                         self._store.raw_put(doc.reference, None)
 
+    def _note_signup(self, user_id: str) -> None:
+        note_signup = super()._note_signup
+        self._store._local.uow["after"].append(lambda: note_signup(user_id))
+
+    def create_user(self, **kwargs) -> User:
+        create = super().create_user
+        return self._retry_transaction(lambda: create(**kwargs))
+
     def authenticate(self, *, user_id: str | None, password: str | None) -> User:
         authenticate = super().authenticate
         if user_id is None or password is None:

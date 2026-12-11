@@ -1110,13 +1110,16 @@ class GamePlatform:
                 identity="signup:" + user.id, user_id=user.id, visitor_id=visitor_id,
                 invite_source=user.invite_source, match_id=user.invited_via_match_id, owner_user_id=user.invited_by_user_id,
                 invite_allocation_id=self._allocation_for_token(invite_token))
-            observability.current().note_signup(user.id)
+            self._note_signup(user.id)
             self.record_new_user(
                 user_id=user.id,
                 campaign_code=campaign_code,
                 occurred_at=user.created_at,
             )
             return user
+
+    def _note_signup(self, user_id: str) -> None:
+        observability.current().note_signup(user_id)
 
     def update_user(
         self,

@@ -93,7 +93,7 @@ export class AccountRepository {
       return run();
     });
   }
-  lockMatchSync<T>(id: string, queue: 'move' | 'single-player', run: () => Promise<T>): Promise<T> {
+  lockMatchSync<T>(id: string, queue: 'move' | 'single-player' | 'chat', run: () => Promise<T>): Promise<T> {
     const key = `buildplay-${queue}-sync:${this.key(id)}`;
     const locks = globalThis.navigator?.locks;
     if (locks) return locks.request(key, run);
