@@ -220,3 +220,22 @@ def test_decision_update_requires_selected_account_and_current_decision(tmp_path
     assert "Reply here" in payload["text"]
     assert list(mail.pending_decision_updates(tmp_path)) == []
     assert (tmp_path / "decline-conversations" / "abc.json").exists()
+
+
+def test_owner_digest_replies_exclude_quotes_and_other_senders(monkeypatch):
+    from email.message import EmailMessage
+
+    monkeypatch.syspath_prepend(str(Path(__file__).parents[1] / "ops/bug-reports"))
+    mail = import_module("approval_mail")
+    subject = mail.PREFIX + "1234"
+    message = EmailMessage()
+    message["From"] = mail.OWNER
+    message["To"] = mail.reporter_mail.SENDER
+    message["Subject"] = "Re: " + subject
+    message["Message-ID"] = "<owner-reply@example.test>"
+    message["In-Reply-To"] = "<digest@example.test>"
+    message.set_content("Approve 1.\n\nOn Friday, BuildPlay wrote:\n> approve all")
+    assert mail.owner_reply(message, subject)["text"] == "Approve 1."
+    assert mail.owner_reply(message, subject + "x") is None
+    message.replace_header("From", "reporter@example.test")
+    assert mail.owner_reply(message, subject) is None

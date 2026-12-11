@@ -172,7 +172,7 @@ def test_review_checkpoint_resumes_only_when_its_blocker_clears(state_dir, pendi
     review.checkpoint_review(state_dir, "report-a", wait_for="approval-slot", expected_updated_at="1")
     def actionable():
         return review.actionable_review_ids(state_dir, config, pending, state, {"report-a"})
-    assert actionable() == set()
+    assert actionable() == {"report-a"}
     state["pending"] = None
     review.save_json(state_dir / "authorizations.json", state)
     assert actionable() == {"report-a"}
@@ -445,7 +445,7 @@ def test_compact_hourly_bootstrap_requires_the_complete_batch_workflow_and_safeg
     assert "hourly batch" in prompt and "group duplicates" in prompt
     assert "fresh review.py get policy" in prompt
     assert "Investigate every report without approval" in prompt
-    assert "substantial Portal change" in prompt and "single pending question" in prompt
+    assert "substantial Portal change" in prompt and "approval_mail.py" in prompt
     assert "confirm publication before handling each report" in prompt
     assert len(prompt) < len(instructions) // 4
     assert "owner_google_user_id" in instructions
@@ -1005,3 +1005,24 @@ def test_confirmed_handled_clears_a_pending_question_without_granting_approval(s
     assert state["pending"] is None and state["approved"] == {}
     assert review.review_ids(pending, state) == set()
     pending.request.assert_not_called()
+
+
+def test_email_decision_resolves_only_one_row_alongside_legacy_question(state_dir, pending):
+    config = review.configuration(state_dir)
+    reports = {key: foreign_report(key) for key in ("legacy", "one", "two")}
+    pending.get.side_effect = reports.__getitem__
+    summary = private_note(state_dir, "summary", "Change the default notification grouping.")
+    for key in reports:
+        review.request_authorization(state_dir, key, summary_file=summary, for_email=key != "legacy")
+    state = review.authorizations(state_dir, config)
+    assert set(state["email_questions"]) == {"one", "two"}
+    response = private_note(state_dir, "reply", "Approve the first change.")
+    with pytest.raises(ValueError, match="no longer pending"):
+        review.decide_authorization(state_dir, "one", decision="approved", user_response_file=response,
+                                    email_question=state["email_questions"]["two"], email_message_id="<one@test>")
+    review.decide_authorization(state_dir, "one", decision="approved", user_response_file=response,
+                                email_question=state["email_questions"]["one"], email_message_id="<one@test>")
+    state = review.authorizations(state_dir, config)
+    assert state["approved"]["one"]["email_message_id"] == "<one@test>"
+    assert state["pending"]["report_id"] == "legacy"
+    assert set(state["email_questions"]) == {"two"}

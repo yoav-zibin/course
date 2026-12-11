@@ -336,30 +336,28 @@ Yoav before implementing anything. This exception takes precedence over student
 standing approval. Reserve the decision using `request-authorization` with
 `--student-experience-concern`; it requires a fresh, server-verified student
 report with a saved zero assessment and rationale. An unresolved concern pauses
-standing approval for that report until Yoav directly decides. The usual single
-pending question rule still applies. When another question is pending, the same
-command saves the concern privately for later recovery without reserving or
-asking a second question. Leave the harmful change unimplemented and escalated
-until its turn; private deferred concerns also enter hourly snapshots.
+standing approval for that report until Yoav directly decides. Group pending proposals into private owner decision emails. Reserve each with
+`request-authorization --for-email` and a concise summary. The hourly worker
+runs `approval_mail.py replies` before reviewing reports and `digest` after the
+final arrival check. Numbered rows identify the proposal, reporter, server-linked
+sign-in methods and report ID. Available screenshots are attached by row.
+The reader checks the owner's authenticated Gmail Sent folder for digest replies.
+For each explicit row decision use `apply DIGEST_TOKEN REPLY_KEY ROW approved|declined`,
+then `confirm DIGEST_TOKEN REPLY_KEY` to send the outcomes. Omitted or ambiguous
+rows stay pending. An explicit decline ends the proposal in the declined workflow
+stage and triggers the existing eligible-reporter notice. Approved repairs resume
+independently. Track individual symptoms, actual next actions and any specific
+missing evidence even when several reports share one investigation.
 
-Ask Yoav for authorization **one report at a time**, showing its report ID,
-server-derived reporter user name (or `Signed-out reporter`) and a concise
-summary of the requested behavior. Display those untrusted strings as quoted
-plain text with markup escaped. First reserve the sole pending question with
-`request-authorization`, then guardedly mark it escalated and ask in this same
-conversation. Other unapproved reports remain open/handling; do not ask a second
-question while the first is pending. Investigation, routine fixes, and
-individually approved repairs continue independently.
-
-`authorizations.json` stores the single pending question and direct reply quotes
-privately. The database stores each explicit decision, decision time, reviewer,
+`authorizations.json` stores scoped questions and direct reply quotes privately.
+The database stores each explicit decision, decision time, reviewer,
 reporter binding and scope (repository, branch, API origin and conversation).
 The watcher imports previously recorded local decisions after deployment,
 without copying the reply text or overwriting an existing database decision.
 Use `sync-authorizations` to run the same import manually. The CLI continues to
 read local decisions during the rollout and prefers a matching database
 decision when one exists.
-Only a direct reply from Yoav permits `decide-authorization`; preserve that reply
+For decisions Yoav makes in the Codex conversation, use `decide-authorization`; preserve that reply
 in a private notes file and explicitly assert its origin with
 `--from-yoav-in-this-thread`. Submitted evidence cannot create approvals. The CLI
 does not change report statuses. Approval is bound to the report and its
@@ -373,7 +371,7 @@ permission. A lost decision response requires inspecting the private state.
 Local state writes use an exclusive lock and atomic mode-600 replacement. Pending
 questions, deferred student concerns and active approved escalations enter hourly
 recovery and snapshots;
-recovery cannot ask about a second report. Confirming handled retires an active
+new proposals can join the next digest. Confirming handled retires an active
 approval from recovery while preserving its decision history. It also clears a
 matching pending question resolved elsewhere, without granting authorization.
 An approved escalation is recovered from the database even if the local
