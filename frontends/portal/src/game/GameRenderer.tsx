@@ -12,6 +12,7 @@ import { animateUpdate, canMove, historyChanges, hitPiece, hitTarget, pieceName,
 import { AutoAdvanceController } from './autoAdvance';
 import { sceneFontFamily } from './fonts';
 import { runPreparedPresentation } from './runtime';
+import { InvalidLocalMoveError } from './invalidLocalMove';
 import { animateLastMove, moveTracks, trackPosition, type MoveTrack } from './moveAnimations';
 import { animateSceneUpdate, sceneTracks, sceneTransform, type SceneTrack } from './sceneAnimations';
 import {TabletopGraphic} from './TabletopGraphic';
@@ -391,7 +392,12 @@ function Renderer({spec, message, presentationHistory, onMove, onError, delivery
         });
         await callbacks.current.onMove(copy(result.make_move));return true;
       }
-      catch (reason) { if(atRevision===revision.current){sent.current=false;setBusy(false);} report(reason); }
+      catch (reason) {
+        if(atRevision===revision.current){sent.current=false;setBusy(false);}
+        if (reason instanceof InvalidLocalMoveError) {
+          if (alive.current && atRevision===revision.current) setError(reason.message);
+        } else report(reason);
+      }
     }
   },[spec,report,omitPieceId,boardPresentation,publicView,autoAdvance,stateContext,suppressAutoAdvance]);
 

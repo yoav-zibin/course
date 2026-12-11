@@ -3,6 +3,7 @@ import {matchPlayerLabel} from './player-label';
 import {AccountScopeChangedError,visibleErrorMessage} from './account-scope';
 import {deviceTurn} from './device-turns';
 import {resolveRulesOutcome} from './results';
+import {InvalidLocalMoveError} from '../game/invalidLocalMove';
 import {playerLink} from './links';
 import {deleteMatchesBulk, type BulkTarget} from '../ui/match-bulk-delete';
 import type {InviteShareChannel} from './invite-sharing';
@@ -1779,7 +1780,12 @@ export class PortalStore {
       const computer = match.turn_of_player_indices?.map(i => match.players[i]).find(p => p.kind === 'computer'); if (!computer) return;
       if (count >= LOCAL_COMPUTER_MOVE_LIMIT) throw new Error('Local game exceeded the computer move limit. The last saved board is unchanged.');
       const move = await this.callGame(game, 'computerMove', [match.logicState, computer.id], match);
-      await this.practiceResult(game, match, await this.callGame(game, 'applyMove', [match.logicState, computer.id, move], match), true, computer.player_index);
+      try {
+        await this.practiceResult(game, match, await this.callGame(game, 'applyMove', [match.logicState, computer.id, move], match), true, computer.player_index);
+      } catch (error) {
+        if (error instanceof InvalidLocalMoveError) throw new Error(error.message, {cause:error});
+        throw error;
+      }
     }
   }
   async startPractice(gameId: string, options: PracticeOptions = {}) {

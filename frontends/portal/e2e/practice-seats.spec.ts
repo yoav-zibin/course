@@ -65,6 +65,26 @@ async function randomSeat(page:Page,value:number){
   await page.addInitScript(value=>{if(window===window.top)Math.random=()=>value;},value);
 }
 
+test('a rejected local move shows feedback without filing a game report',async({page})=>{
+  let reports=0;
+  await page.route('**/bug-reports',route=>{
+    if(route.request().method()==='POST')reports++;
+    return route.fulfill({status:201,json:{id:'practice-error-fixture'}});
+  });
+  await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>
+    route.fulfill({json:{...fixture,declarative_ui:{...fixture.declarative_ui,
+      ui_code:fixture.declarative_ui.ui_code.replace('make_move:{go:true}','make_move:{go:false}'),
+    }}}));
+  await randomSeat(page,0);
+  await page.goto('/portal#game=practice-seat-fixture');
+  await page.getByTestId('play-computer').getByRole('button',{name:'Play against the computer',exact:true}).click();
+  const stage=page.getByTestId('game-stage');
+  await stage.getByRole('button',{name:'Advance',exact:true}).click();
+  await expect(stage.getByText('Wrong player',{exact:true})).toBeVisible();
+  await expect(stage.getByRole('button',{name:'Advance',exact:true})).toBeEnabled();
+  await expect.poll(()=>reports).toBe(0);
+});
+
 test('game details show a shared player count and align play actions',async({page})=>{
   await page.setViewportSize({width:1440,height:900});
   await page.route(url=>/^\/games\/practice-seat-fixture(?:\/versions\/1)?$/.test(url.pathname),route=>route.fulfill({json:{...fixture,allowed_player_counts:[4,2]}}));
