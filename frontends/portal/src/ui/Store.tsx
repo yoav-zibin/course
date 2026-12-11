@@ -6,6 +6,11 @@ import {copyText,t} from '../platform/i18n';
 import {CosmeticFrame} from './CosmeticFrame';
 import {ApiError} from '../core/api';
 import {reportClientIssue} from '../core/reporting';
+  const {pending, perform} = usePendingAction();
+import {FRAME_RING} from './cosmetics';
+import {requestId} from '../core/random-id';
+import {storePurchaseBody, type StoreCatalogData, type StoreCatalogItem} from '../core/feature-bundle';
+  const [v1Catalog, setV1Catalog] = useState<StoreCatalogData | null>(null);
 
 // The token store: spend tokens on frames, name colors and profile pictures, then
 // wear them. The server decides what is bought and worn; this screen shows the answers.
@@ -38,7 +43,6 @@ export function Store() {
   const wallet = loadedWallet?.scope === scope ? loadedWallet.value : null;
   const [profile, setProfile] = useState<Profile | null>(null);
   const [error, setError] = useState('');
-  const {pending, perform} = usePendingAction();
 
   useEffect(() => {
     let current = true;
@@ -53,6 +57,14 @@ export function Store() {
         setWallet({scope, value: owned});
         setProfile(record);
         setError('');
+        if (me) {
+          try {
+            const v1: StoreCatalogData = await p.actions.request('GET', '/store/catalog');
+            if (current) setV1Catalog(v1);
+          } catch {
+            if (current) setV1Catalog(null);
+          }
+        }
       } catch (failure) {
         if (current) setError(failure instanceof Error ? failure.message : String(failure));
       }
@@ -86,6 +98,20 @@ export function Store() {
     if (me) setProfile(await p.actions.request('GET', `/users/${encodeURIComponent(me)}`));
     await p.actions.refreshProfile();
   }));
+
+  // Store v1 (avatars and frames) is bought on the v1 surface only:
+  // POST /store/purchase with an idempotency key, then ownership is read
+  // back from GET /store/catalog and GET /me/avatar, because StoreOut has
+  // no avatar ownership field.
+  const buyV1 = (item: StoreCatalogItem) => run(async () => {
+    await p.actions.request('POST', '/store/purchase', storePurchaseBody(item.id, requestId()));
+    const [catalog] = await Promise.all([
+      p.actions.request('GET', '/store/catalog'),
+      p.actions.request('GET', '/me/avatar').catch(() => null),
+    ]);
+    setV1Catalog(catalog);
+    await p.actions.refreshProfile();
+  });
 
   if (!account) {
     return <View style={s.panel}>
@@ -132,6 +158,21 @@ export function Store() {
     </Card>;
   };
 
+  const v1Balance = v1Catalog?.token_balance ?? balance;
+  const renderV1Item = (item: StoreCatalogItem) => {
+    const status = item.owned ? '' : v1Balance >= item.price ? '' : t('ui.store.not_enough', {}, 'Not enough tokens yet');
+    return <Card key={item.id} testID={`store-v1-item-${item.id}`} style={s.item}>
+      {item.kind === 'frame'
+        ? <View style={[s.frameSample, {borderColor: FRAME_RING[item.id] || colors.accent}]}/>
+        : <Image source={{uri: absolute(item.picture, p.baseUrl)}} accessibilityLabel={item.name} style={s.picture}/>}
+      <Text style={s.itemName}>{item.name}</Text>
+      {status ? <Copy muted small>{status}</Copy> : null}
+      {item.owned
+        ? <Copy muted small>{copyText('Owned')}</Copy>
+        : <Button onPress={() => buyV1(item)}>{copyText('Buy for {price} tokens', {price: item.price})}</Button>}
+    </Card>;
+  };
+
   return <ScrollView contentContainerStyle={s.page}>
     {error ? <Notice error>{error}</Notice> : null}
     <Card testID="store-token-balance" style={s.wallet}>
@@ -147,6 +188,10 @@ export function Store() {
       </CosmeticFrame>
       <Text style={[s.name, nameColor && {color: nameColor.color}]}>{profile?.display_name ?? account.display_name}</Text>
     </Card>
+    {v1Catalog && v1Catalog.items.length > 0 ? <View style={s.section}>
+      <Title small>{copyText('Avatars and frames')}</Title>
+      <View style={s.grid}>{v1Catalog.items.map(renderV1Item)}</View>
+    </View> : null}
     {SECTIONS.map(([kind, key, fallback]) => <View key={kind} style={s.section}>
       <Title small>{t(key, {}, fallback)}</Title>
       <View style={s.grid}>{catalog.filter(item => item.kind === kind).map(renderItem)}</View>

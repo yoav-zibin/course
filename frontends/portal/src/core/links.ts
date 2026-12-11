@@ -1,6 +1,6 @@
 export type PlayerLink = {kind: 'match'; id: string}
   | {kind: 'game' | 'invite' | 'rematch' | 'chat' | 'friend' | 'user' | 'app-login'; id: string}
-  | {kind: 'screen'; id: 'games' | 'matches' | 'local' | 'chats' | 'calls' | 'store'};
+  | {kind: 'screen'; id: 'games' | 'matches' | 'local' | 'chats' | 'calls' | 'store' | 'leaderboard'};
 
 const productionOrigins = ['https://buildplay.fun', 'https://www.buildplay.fun'];
 
@@ -38,7 +38,7 @@ export function playerLink(raw: string, baseUrl: string): PlayerLink | null {
     if (id && /^[A-Za-z0-9_-]{1,128}$/.test(id)) return {kind, id};
   }
   const screen = url.hash.slice(1);
-  if (['games', 'matches', 'local', 'chats', 'calls', 'store'].includes(screen)) return {kind: 'screen', id: screen as 'games' | 'matches' | 'local' | 'chats' | 'calls' | 'store'};
+  if (['games', 'matches', 'local', 'chats', 'calls', 'store', 'leaderboard'].includes(screen)) return {kind: 'screen', id: screen as 'games' | 'matches' | 'local' | 'chats' | 'calls' | 'store' | 'leaderboard'};
   // A bare web Portal address and retired destinations open the catalog.
   return screen || url.protocol !== 'buildplay:' ? {kind: 'screen', id: 'games'} : null;
 }

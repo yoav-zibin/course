@@ -23,6 +23,7 @@ import {isSinglePlayerMatch, matchKind, singlePlayerMatches} from './match-kind'
 import {breakdownByKind, bulkIdentity, eligibleBulkTargets, matchBulkEligible, type BulkTarget} from './match-bulk-delete';
 import {readLocalUiTest} from '../platform/legacy';
 import {RemoveSavedMatch} from './RemoveSavedMatch';
+import {DailyPanel} from './DailyPanel';
 import type {CatalogViewport} from './catalog-viewport';
 
 function useText() {const {p} = useApp(); return (key: string, fallback: string) => text(p,key,fallback);}
@@ -140,6 +141,7 @@ export function Catalog({viewport}: {viewport: CatalogViewport}) {
     <View style={{gap:10}}><Copy small style={s.eyebrow}>{copyText("YOUR NEXT GOOD GAME")}</Copy><Row style={{justifyContent:'space-between',alignItems:'center',flexWrap:'nowrap'}}><Title>{t('ui.games.title','Let’s play.')}</Title><Row style={{flexWrap:'nowrap',gap:8}}><WeeklyBadge/>{p.account&&<DailyBadge/>}</Row></Row><Copy muted>{copyText('Play against computers, pass the device, or invite friends. All matches save to your account across web, iPhone, and Android.')}</Copy></View>
     {!p.account && <Card><Title small>{t('ui.auth.welcome','Make yourself at home')}</Title><Copy muted>{t('ui.portal.login_note','Log in or continue as a guest to create and join matches.')}</Copy><Row><Button onPress={openAccount}>{t('ui.auth.log_in','Log in / continue as guest')}</Button><Copy small muted>{copyText('Your account keeps every match saved in the cloud.')}</Copy></Row></Card>}
     {Platform.OS === 'web' && <a href="/privacy" style={{color:colors.blue,alignSelf:'flex-start'}}>{copyText('Privacy')}</a>}
+    <DailyPanel/>
     <GameSearch/>
     {p.account&&p.savedGames.length>0&&<GameCarouselRow viewport={viewport} rowIndex={0} kind="savedGames" title={t('ui.games.favorites','Favorites')}/>}
     {p.account&&<GameCarouselRow viewport={viewport} rowIndex={p.savedGames.length?1:0} kind="recentGames" title={t('ui.games.recent','Recently played')}/>}

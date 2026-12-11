@@ -5668,5 +5668,374 @@
     "zh": "每完成一个每日任务得 1 分。同分时当天更早完成者靠前。每周一（UTC）重置。",
     "hi": "हर दैनिक मिशन पर एक अंक। बराबरी पर दिन में पहले पूरा करने वाला आगे। सोमवार (UTC) को रीसेट।",
     "ar": "نقطة لكل مهمة يومية. عند التعادل يتقدم من ينهي أبكر في اليوم. تُصفَّر يوم الاثنين (UTC)."
+  },
+  "Avatars and frames": {
+    "es": "Avatares y marcos",
+    "fr": "Avatars et cadres",
+    "de": "Avatare und Rahmen",
+    "pt": "Avatares e molduras",
+    "zh": "头像和边框",
+    "hi": "अवतार और फ्रेम",
+    "ar": "الصور الرمزية والإطارات"
+  },
+  "Best streak: {best}": {
+    "es": "Mejor racha: {best}",
+    "fr": "Meilleure série : {best}",
+    "de": "Beste Serie: {best}",
+    "pt": "Melhor sequência: {best}",
+    "zh": "最佳连对：{best}",
+    "hi": "सर्वश्रेष्ठ श्रृंखला: {best}",
+    "ar": "أفضل سلسلة: {best}"
+  },
+  "Buy for {price} tokens": {
+    "es": "Comprar por {price} fichas",
+    "fr": "Acheter pour {price} jetons",
+    "de": "Für {price} Token kaufen",
+    "pt": "Comprar por {price} fichas",
+    "zh": "用 {price} 代币购买",
+    "hi": "{price} टोकन में खरीदें",
+    "ar": "الشراء مقابل {price} من الرموز"
+  },
+  "Chats": {
+    "es": "Chats",
+    "fr": "Discussions",
+    "de": "Chats",
+    "pt": "Conversas",
+    "zh": "聊天",
+    "hi": "चैट",
+    "ar": "المحادثات"
+  },
+  "Check your email for your sign-in link. It works once and expires in 15 minutes.": {
+    "es": "Revisa tu correo para ver tu enlace de inicio de sesión. Funciona una sola vez y caduca en 15 minutos.",
+    "fr": "Vérifiez votre e-mail pour trouver votre lien de connexion. Il fonctionne une seule fois et expire dans 15 minutes.",
+    "de": "Prüfe deine E-Mails für deinen Anmeldelink. Er funktioniert einmal und läuft in 15 Minuten ab.",
+    "pt": "Verifique seu e-mail para ver seu link de acesso. Ele funciona uma vez e expira em 15 minutos.",
+    "zh": "请查看你的电子邮件获取登录链接。该链接只能使用一次，15 分钟后失效。",
+    "hi": "अपना साइन-इन लिंक देखने के लिए अपना ईमेल देखें। यह एक बार काम करता है और 15 मिनट में समाप्त हो जाता है।",
+    "ar": "تحقق من بريدك الإلكتروني للحصول على رابط تسجيل الدخول. يعمل مرة واحدة وينتهي بعد 15 دقيقة."
+  },
+  "Choose a picture you own. Buy more pictures in the store.": {
+    "es": "Elige una imagen que ya tengas. Compra más imágenes en la tienda.",
+    "fr": "Choisissez une image que vous possédez. Achetez-en davantage dans la boutique.",
+    "de": "Wähle ein Bild, das du besitzt. Kaufe weitere Bilder im Shop.",
+    "pt": "Escolha uma imagem que você já tem. Compre mais imagens na loja.",
+    "zh": "选择你拥有的头像。在商店购买更多头像。",
+    "hi": "अपने पास मौजूद तस्वीर चुनें। स्टोर से और तस्वीरें खरीदें।",
+    "ar": "اختر صورة تملكها. اشترِ المزيد من الصور من المتجر."
+  },
+  "Completed": {
+    "es": "Completado",
+    "fr": "Terminé",
+    "de": "Abgeschlossen",
+    "pt": "Concluído",
+    "zh": "已完成",
+    "hi": "पूर्ण",
+    "ar": "اكتمل"
+  },
+  "Continue with {v0}": {
+    "es": "Continuar con {v0}",
+    "fr": "Continuer avec {v0}",
+    "de": "Weiter mit {v0}",
+    "pt": "Continuar com {v0}",
+    "zh": "使用 {v0} 继续",
+    "hi": "{v0} के साथ जारी रखें",
+    "ar": "المتابعة باستخدام {v0}"
+  },
+  "Create code": {
+    "es": "Crear código",
+    "fr": "Créer un code",
+    "de": "Code erstellen",
+    "pt": "Criar código",
+    "zh": "创建代码",
+    "hi": "कोड बनाएं",
+    "ar": "إنشاء رمز"
+  },
+  "Current picture": {
+    "es": "Imagen actual",
+    "fr": "Image actuelle",
+    "de": "Aktuelles Bild",
+    "pt": "Imagem atual",
+    "zh": "当前头像",
+    "hi": "वर्तमान तस्वीर",
+    "ar": "الصورة الحالية"
+  },
+  "Daily grant of {amount} tokens is not available right now": {
+    "es": "La entrega diaria de {amount} fichas no está disponible ahora",
+    "fr": "L'octroi quotidien de {amount} jetons n'est pas disponible pour le moment",
+    "de": "Das tägliche Geschenk von {amount} Token ist gerade nicht verfügbar",
+    "pt": "A concessão diária de {amount} fichas não está disponível no momento",
+    "zh": "每日 {amount} 代币赠送目前不可用",
+    "hi": "{amount} टोकन का दैनिक अनुदान अभी उपलब्ध नहीं है",
+    "ar": "المنحة اليومية البالغة {amount} من الرموز غير متاحة الآن"
+  },
+  "Daily grant ready: {amount} tokens": {
+    "es": "Entrega diaria lista: {amount} fichas",
+    "fr": "Octroi quotidien prêt : {amount} jetons",
+    "de": "Tägliches Geschenk bereit: {amount} Token",
+    "pt": "Concessão diária pronta: {amount} fichas",
+    "zh": "每日赠送已就绪：{amount} 代币",
+    "hi": "दैनिक अनुदान तैयार है: {amount} टोकन",
+    "ar": "المنحة اليومية جاهزة: {amount} من الرموز"
+  },
+  "Day streak: {count}": {
+    "es": "Racha de días: {count}",
+    "fr": "Série de jours : {count}",
+    "de": "Tages-Serie: {count}",
+    "pt": "Sequência de dias: {count}",
+    "zh": "连续天数：{count}",
+    "hi": "दिनों की श्रृंखला: {count}",
+    "ar": "سلسلة الأيام: {count}"
+  },
+  "Email me a sign-in link": {
+    "es": "Enviarme un enlace de inicio de sesión por correo",
+    "fr": "M’envoyer un lien de connexion par e-mail",
+    "de": "Mir einen Anmeldelink per E-Mail senden",
+    "pt": "Enviar-me um link de acesso por e-mail",
+    "zh": "通过电子邮件发送登录链接给我",
+    "hi": "मुझे साइन-इन लिंक ईमेल करें",
+    "ar": "أرسل لي رابط تسجيل الدخول عبر البريد الإلكتروني"
+  },
+  "Enter a join code": {
+    "es": "Introduce un código de unión",
+    "fr": "Saisissez un code de participation",
+    "de": "Gib einen Beitrittscode ein",
+    "pt": "Digite um código de entrada",
+    "zh": "输入加入代码",
+    "hi": "जॉइन कोड दर्ज करें",
+    "ar": "أدخل رمز الانضمام"
+  },
+  "Expires {time}": {
+    "es": "Caduca el {time}",
+    "fr": "Expire le {time}",
+    "de": "Läuft ab: {time}",
+    "pt": "Expira em {time}",
+    "zh": "失效时间：{time}",
+    "hi": "समाप्ति: {time}",
+    "ar": "ينتهي في {time}"
+  },
+  "Global": {
+    "es": "Global",
+    "fr": "Mondial",
+    "de": "Global",
+    "pt": "Global",
+    "zh": "全球",
+    "hi": "वैश्विक",
+    "ar": "العالمي"
+  },
+  "Include + and the country code.": {
+    "es": "Incluye + y el código del país.",
+    "fr": "Incluez le + et l’indicatif du pays.",
+    "de": "Gib + und die Ländervorwahl an.",
+    "pt": "Inclua + e o código do país.",
+    "zh": "请包含 + 和国家代码。",
+    "hi": "+ और देश कोड शामिल करें।",
+    "ar": "أضف + ورمز الدولة."
+  },
+  "Join code": {
+    "es": "Código de unión",
+    "fr": "Code de participation",
+    "de": "Beitrittscode",
+    "pt": "Código de entrada",
+    "zh": "加入代码",
+    "hi": "जॉइन कोड",
+    "ar": "رمز الانضمام"
+  },
+  "Join code copied.": {
+    "es": "Código de unión copiado.",
+    "fr": "Code de participation copié.",
+    "de": "Beitrittscode kopiert.",
+    "pt": "Código de entrada copiado.",
+    "zh": "加入代码已复制。",
+    "hi": "जॉइन कोड कॉपी हो गया।",
+    "ar": "تم نسخ رمز الانضمام."
+  },
+  "Join with a code": {
+    "es": "Unirse con un código",
+    "fr": "Rejoindre avec un code",
+    "de": "Mit einem Code beitreten",
+    "pt": "Entrar com um código",
+    "zh": "使用代码加入",
+    "hi": "कोड से जुड़ें",
+    "ar": "الانضمام برمز"
+  },
+  "Loading…": {
+    "es": "Cargando…",
+    "fr": "Chargement…",
+    "de": "Wird geladen…",
+    "pt": "Carregando…",
+    "zh": "加载中…",
+    "hi": "लोड हो रहा है…",
+    "ar": "جارٍ التحميل…"
+  },
+  "Locked. Buy it in the store first.": {
+    "es": "Bloqueado. Cómpralo primero en la tienda.",
+    "fr": "Verrouillé. Achetez-le d'abord dans la boutique.",
+    "de": "Gesperrt. Kaufe es zuerst im Shop.",
+    "pt": "Bloqueado. Compre-o primeiro na loja.",
+    "zh": "已锁定。请先在商店购买。",
+    "hi": "लॉक है। पहले इसे स्टोर से खरीदें।",
+    "ar": "مقفل. اشترِه من المتجر أولًا."
+  },
+  "Log in to see your streak, daily challenges and token grant.": {
+    "es": "Inicia sesión para ver tu racha, tus desafíos diarios y tu entrega de fichas.",
+    "fr": "Connectez-vous pour voir votre série, vos défis quotidiens et votre octroi de jetons.",
+    "de": "Melde dich an, um deine Serie, deine täglichen Aufgaben und dein Token-Geschenk zu sehen.",
+    "pt": "Entre para ver sua sequência, seus desafios diários e sua concessão de fichas.",
+    "zh": "登录后查看你的连对、每日挑战和代币赠送。",
+    "hi": "अपनी श्रृंखला, दैनिक चुनौतियाँ और टोकन अनुदान देखने के लिए लॉग इन करें।",
+    "ar": "سجل الدخول لعرض سلسلتك وتحدياتك اليومية ومنحة الرموز."
+  },
+  "New code": {
+    "es": "Código nuevo",
+    "fr": "Nouveau code",
+    "de": "Neuer Code",
+    "pt": "Novo código",
+    "zh": "新代码",
+    "hi": "नया कोड",
+    "ar": "رمز جديد"
+  },
+  "No live code. Create one to invite players.": {
+    "es": "No hay un código activo. Crea uno para invitar a jugadores.",
+    "fr": "Aucun code actif. Créez-en un pour inviter des joueurs.",
+    "de": "Kein aktiver Code. Erstelle einen, um Spieler einzuladen.",
+    "pt": "Nenhum código ativo. Crie um para convidar jogadores.",
+    "zh": "没有有效的代码。创建一个以邀请玩家。",
+    "hi": "कोई सक्रिय कोड नहीं है। खिलाड़ियों को आमंत्रित करने के लिए एक बनाएं।",
+    "ar": "لا يوجد رمز نشط. أنشئ واحدًا لدعوة اللاعبين."
+  },
+  "No players yet. Play a match to appear here.": {
+    "es": "Aún no hay jugadores. Juega una partida para aparecer aquí.",
+    "fr": "Aucun joueur pour le moment. Jouez une partie pour apparaître ici.",
+    "de": "Noch keine Spieler. Spiele eine Partie, um hier zu erscheinen.",
+    "pt": "Ainda não há jogadores. Jogue uma partida para aparecer aqui.",
+    "zh": "暂无玩家。进行一局对局即可出现在这里。",
+    "hi": "अभी कोई खिलाड़ी नहीं है। यहाँ दिखने के लिए एक मैच खेलें।",
+    "ar": "لا يوجد لاعبون بعد. العب مباراة لتظهر هنا."
+  },
+  "Or continue with": {
+    "es": "O continúa con",
+    "fr": "Ou continuer avec",
+    "de": "Oder weiter mit",
+    "pt": "Ou continue com",
+    "zh": "或使用以下方式继续",
+    "hi": "या इसके साथ जारी रखें",
+    "ar": "أو تابع باستخدام"
+  },
+  "Owned": {
+    "es": "Tuyo",
+    "fr": "Possédé",
+    "de": "Gekauft",
+    "pt": "Seu",
+    "zh": "已拥有",
+    "hi": "स्वामित्व में",
+    "ar": "مملوك"
+  },
+  "Prefer a link instead of a code?": {
+    "es": "¿Prefieres un enlace en lugar de un código?",
+    "fr": "Vous préférez un lien plutôt qu’un code ?",
+    "de": "Lieber ein Link statt eines Codes?",
+    "pt": "Prefere um link em vez de um código?",
+    "zh": "想用链接代替代码吗？",
+    "hi": "कोड के बजाय लिंक पसंद करेंगे?",
+    "ar": "تفضل رابطًا بدلًا من الرمز؟"
+  },
+  "Profile picture": {
+    "es": "Foto de perfil",
+    "fr": "Photo de profil",
+    "de": "Profilbild",
+    "pt": "Foto de perfil",
+    "zh": "头像",
+    "hi": "प्रोफ़ाइल तस्वीर",
+    "ar": "صورة الملف الشخصي"
+  },
+  "Revoke": {
+    "es": "Revocar",
+    "fr": "Révoquer",
+    "de": "Widerrufen",
+    "pt": "Revogar",
+    "zh": "撤销",
+    "hi": "रद्द करें",
+    "ar": "إلغاء"
+  },
+  "Sign in to see the friends leaderboard.": {
+    "es": "Inicia sesión para ver la clasificación de amigos.",
+    "fr": "Connectez-vous pour voir le classement entre amis.",
+    "de": "Melde dich an, um die Freundes-Bestenliste zu sehen.",
+    "pt": "Entre para ver a classificação de amigos.",
+    "zh": "登录后查看好友排行榜。",
+    "hi": "मित्रों का लीडरबोर्ड देखने के लिए साइन इन करें।",
+    "ar": "سجل الدخول لعرض لوحة متصدري الأصدقاء."
+  },
+  "That code did not work. Check it and try again.": {
+    "es": "Ese código no funcionó. Revísalo e inténtalo de nuevo.",
+    "fr": "Ce code n'a pas fonctionné. Vérifiez-le et réessayez.",
+    "de": "Dieser Code hat nicht funktioniert. Prüfe ihn und versuche es erneut.",
+    "pt": "Esse código não funcionou. Verifique-o e tente novamente.",
+    "zh": "该代码无效。请检查后重试。",
+    "hi": "वह कोड काम नहीं किया। उसे जांचें और फिर से प्रयास करें।",
+    "ar": "لم يعمل هذا الرمز. تحقق منه وحاول مرة أخرى."
+  },
+  "You joined the match.": {
+    "es": "Te uniste a la partida.",
+    "fr": "Vous avez rejoint la partie.",
+    "de": "Du bist der Partie beigetreten.",
+    "pt": "Você entrou na partida.",
+    "zh": "你已加入对局。",
+    "hi": "आप मैच में शामिल हो गए।",
+    "ar": "لقد انضممت إلى المباراة."
+  },
+  "Your day": {
+    "es": "Tu día",
+    "fr": "Votre journée",
+    "de": "Dein Tag",
+    "pt": "Seu dia",
+    "zh": "你的今日",
+    "hi": "आपका दिन",
+    "ar": "يومك"
+  },
+  "{progress} of {target}": {
+    "es": "{progress} de {target}",
+    "fr": "{progress} sur {target}",
+    "de": "{progress} von {target}",
+    "pt": "{progress} de {target}",
+    "zh": "{progress} / {target}",
+    "hi": "{target} में से {progress}",
+    "ar": "{progress} من {target}"
+  },
+  "{reward} tokens": {
+    "es": "{reward} fichas",
+    "fr": "{reward} jetons",
+    "de": "{reward} Token",
+    "pt": "{reward} fichas",
+    "zh": "{reward} 代币",
+    "hi": "{reward} टोकन",
+    "ar": "{reward} من الرموز"
+  },
+  "{tokens} tokens": {
+    "es": "{tokens} fichas",
+    "fr": "{tokens} jetons",
+    "de": "{tokens} Token",
+    "pt": "{tokens} fichas",
+    "zh": "{tokens} 代币",
+    "hi": "{tokens} टोकन",
+    "ar": "{tokens} من الرموز"
+  },
+  "{tokens} tokens earned": {
+    "es": "{tokens} fichas ganadas",
+    "fr": "{tokens} jetons gagnés",
+    "de": "{tokens} verdiente Token",
+    "pt": "{tokens} fichas ganhas",
+    "zh": "已赚取 {tokens} 代币",
+    "hi": "{tokens} टोकन अर्जित",
+    "ar": "تم كسب {tokens} من الرموز"
+  },
+  "{wins} wins · {losses} losses · {draws} draws": {
+    "es": "{wins} victorias · {losses} derrotas · {draws} empates",
+    "fr": "{wins} victoires · {losses} défaites · {draws} nuls",
+    "de": "{wins} Siege · {losses} Niederlagen · {draws} Unentschieden",
+    "pt": "{wins} vitórias · {losses} derrotas · {draws} empates",
+    "zh": "{wins} 胜 · {losses} 负 · {draws} 平",
+    "hi": "{wins} जीत · {losses} हार · {draws} ड्रॉ",
+    "ar": "{wins} فوز · {losses} خسارة · {draws} تعادل"
   }
 }

@@ -2,7 +2,7 @@ import {PresenceDot} from './Presence';
 import {visibleErrorMessage} from '../core/account-scope';
 import {copyText} from '../platform/i18n';
 import React, {useEffect, useRef, useState} from 'react';
-import {Image, View} from 'react-native';
+import {Image, Linking, Platform, View} from 'react-native';
 import {Button, Card, Choices, Copy, Dialog, Field, Notice, Row, Title, colors} from './components';
 import {text,useApp} from './context';
 import GoogleLogin from './GoogleLogin';
@@ -12,6 +12,8 @@ import {getLocales} from '../platform/i18n';
 import {accountDeletion} from '../core/account-deletion';
 import {AccountDeletionStatus} from './AccountDeletion';
 import {InactiveSignInError} from '../core/api';
+import {AvatarPicker} from './AvatarPicker';
+import {configuredOAuthProviders, oauthStartUrl} from '../core/feature-bundle';
 
 type LinkedLogin = {kind:string; identifier?:string; google_email?:string};
 
@@ -20,11 +22,11 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
   const [method,setMethod]=useState('google'),[name,setName]=useState(''),[identifier,setIdentifier]=useState(''),[code,setCode]=useState(''),[verification,setVerification]=useState('');
   const [codeRequestError,setCodeRequestError]=useState('');
   const [editing,setEditing]=useState(false),[error,setError]=useState(''),[confirmLink,setConfirmLink]=useState<number|null>(null),[approvedLink,setApprovedLink]=useState<number|null>(null);
-  const [confirmDeletion,setConfirmDeletion]=useState(false),[privacy,setPrivacy]=useState(false);
+  const [confirmDeletion,setConfirmDeletion]=useState(false),[privacy,setPrivacy]=useState(false),[magicSent,setMagicSent]=useState(false);
   const scope=JSON.stringify([p.baseUrl,p.account?.id]),current=useRef({scope,visible,epoch:0,dialog:0}),revision=useRef(0);
   if(current.current.scope!==scope||current.current.visible!==visible)current.current={scope,visible,epoch:current.current.epoch+1,dialog:current.current.dialog+(current.current.visible!==visible?1:0)};
   const epoch=current.current.epoch;
-  useEffect(()=>{++revision.current;setMethod('google');setName(p.account?.display_name||'');setIdentifier('');setVerification('');setCode('');setError('');setCodeRequestError('');setConfirmDeletion(false);setConfirmLink(null);setApprovedLink(null);setPrivacy(false);},[visible,scope]);
+  useEffect(()=>{++revision.current;setMethod('google');setName(p.account?.display_name||'');setIdentifier('');setVerification('');setCode('');setError('');setCodeRequestError('');setConfirmDeletion(false);setConfirmLink(null);setApprovedLink(null);setPrivacy(false);setMagicSent(false);},[visible,scope]);
   const [success,setSuccess]=useState('');
   const savedLinks=p.account?.linked??p.account?.linked_accounts;
   const [fresh,setFresh]=useState<{epoch:number;source:unknown;links:LinkedLogin[]}|null>(null);
@@ -44,6 +46,8 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
   const close=()=>{++revision.current;setConfirmDeletion(false);setConfirmLink(null);setApprovedLink(null);setPrivacy(false);onClose();};
   const verifiedMethods=[...(p.authConfig?.google_client_id?[{value:'google',label:'Google'}]:[]),...(p.authConfig?.email_login_enabled?[{value:'email',label:t('ui.auth.email','Email')}]:[]),...(p.authConfig?.phone_login_enabled?[{value:'phone',label:t('ui.auth.phone','Phone')}]:[])];
   const methods=[...verifiedMethods,...(!p.account?[{value:'guest',label:t('ui.auth.guest','Guest')}]:[])];
+  const oauthProviders=configuredOAuthProviders(p.authConfig);
+  const startOAuth=(provider:string)=>{const url=oauthStartUrl(p.baseUrl,provider);if(Platform.OS==='web'){window.open(url,'buildplay-auth','width=520,height=640');}else{void Linking.openURL(url);}};
   const selected=methods.some(item=>item.value===method)?method:methods[0]?.value;
   const allowed=!p.account||approvedLink===epoch;
   const act=async(task:()=>Promise<unknown>,showError=setError)=>{
@@ -91,6 +95,7 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
       {editing&&<><Field label={t('ui.auth.display_name','Display name')} value={name} onChangeText={setName} maxLength={200}/><Button disabled={!name.trim()} onPress={()=>act(async()=>{await p.actions.updateProfile({display_name:name.trim()});setEditing(false);})}>{t('ui.action.save','Save')}</Button></>}
     </Card>}
     {p.account&&<NotificationPreferences/>}
+    {p.account&&<AvatarPicker/>}
     {!p.account&&p.accounts.length>0&&<View style={{gap:10}}><Copy small muted>{copyText('Saved accounts on this device')}</Copy>{p.accounts.map(a=><Button key={a.id} secondary onPress={()=>authenticate(guard=>p.actions.switchAccount(a.id,guard))}>{copyText('Sign in as {v0}',{v0:a.display_name})}</Button>)}</View>}
     {p.account&&<><Title small>{copyText('Link a verified login')}</Title><Copy small muted>{copyText('To use a different BuildPlay account, log out first.')}</Copy>
       {success&&<Notice>{success}</Notice>}
@@ -127,6 +132,8 @@ export function AccountDialog({visible,onClose}: {visible:boolean;onClose:()=>vo
           :<><Field label={t('ui.auth.code','Verification code')} secureTextEntry value={code} onChangeText={setCode} keyboardType="number-pad" autoComplete="one-time-code" maxLength={12}/><Button disabled={!code.trim()||!p.network} onPress={()=>authenticate(guard=>p.actions.verifyCode(selected as 'email'|'phone',verification,code.trim(),name.trim()||'Player',Boolean(p.account),guard),copyText(selected==='phone'?'Phone number verified and linked: {v0}':'Email verified and linked: {v0}',{v0:identifier.trim()}))}>{t('ui.auth.verify','Verify and continue')}</Button><Button secondary onPress={()=>{++revision.current;setVerification('');setCode('');}}>{copyText('Use another address or resend')}</Button></>}
       </>}
     </>}
+    {allowed&&selected==='email'&&<View style={{gap:10}}><Copy small muted>{copyText('Prefer a link instead of a code?')}</Copy>{magicSent?<Copy small>{copyText('Check your email for your sign-in link. It works once and expires in 15 minutes.')}</Copy>:<Button secondary disabled={!identifier.trim()||!p.network} onPress={()=>act(async()=>{await p.actions.request('POST','/auth/email/magic/start',{email:identifier.trim()});setMagicSent(true);})}>{copyText('Email me a sign-in link')}</Button>}</View>}
+    {allowed&&oauthProviders.length>0&&<View style={{gap:10}}><Copy small muted>{copyText('Or continue with')}</Copy>{oauthProviders.map(provider=><Button key={provider.name} secondary onPress={()=>startOAuth(provider.name)}>{copyText('Continue with {v0}',{v0:provider.label})}</Button>)}</View>}
     <Button secondary compact onPress={()=>setPrivacy(true)}>{t('ui.privacy.title','Privacy')}</Button>
     <PrivacyDialog visible={visible&&privacy} onClose={()=>setPrivacy(false)} />
   </Dialog>;

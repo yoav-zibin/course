@@ -1,0 +1,9 @@
+// Native apps receive sign-in results through the app session flow, not the
+// web handoff page, so there is nothing to subscribe to or pick up here.
+export function subscribeAuthHandoff(_baseUrl: string, _onAuth: (auth: any) => void): () => void {
+  return () => {};
+}
+
+export function takeStoredAuthResponse(): any | null {
+  return null;
+}
