@@ -173,3 +173,50 @@ test('a single friend code previews the player before opening a direct chat',asy
   await expect(page.getByRole('heading',{name:friend.display_name})).toBeVisible();
   expect(await people()).toEqual(expect.arrayContaining([expect.objectContaining({id:friend.id,is_friend:true})]));
 });
+
+test('pasting a photo keeps the message text and queues the image for explicit sending',async({page,request})=>{
+  const me=await createUser(request,uniqueName('Photo sender'));
+  await loginAs(page,me);
+  const room={id:'c'.repeat(64),members:{[me.id]:me.display_name,peer:'Ada'},title:''};
+  const thread='/messenger/rooms/'+room.id;
+  await page.route('**/messenger/inbox*',r=>r.fulfill({json:{items:[],older:null}}));
+  await page.route('**'+thread+'/info',r=>r.fulfill({json:room}));
+  await page.route(new RegExp(thread+'(?:[?].*)?$'),r=>r.fulfill({json:{items:[],older:null,room}}));
+  let uploads=0;
+  await page.route('**'+thread+'/attachments/**',async route=>{
+    uploads++;
+    expect(route.request().method()).toBe('PUT');
+    expect(route.request().headers()['content-type']).toBe('image/png');
+    expect(route.request().postDataBuffer()?.length).toBeGreaterThan(0);
+    await route.fulfill({json:{sent:true}});
+  });
+  await page.goto('/portal#chat='+room.id);
+  const message=page.getByRole('textbox',{name:'Message',exact:true});
+  await message.fill('My caption');
+  await message.evaluate(input=>{
+    const canvas=document.createElement('canvas');
+    return new Promise<void>(resolve=>canvas.toBlob(blob=>{
+      const clipboardData=new DataTransfer();
+      clipboardData.items.add(new File([blob!],'clipboard.png',{type:'image/png'}));
+      input.dispatchEvent(new ClipboardEvent('paste',{clipboardData,bubbles:true,cancelable:true}));
+      resolve();
+    }));
+  });
+  await expect(page.getByText('clipboard.png',{exact:true})).toBeVisible();
+  expect(uploads).toBe(0);
+  await expect(message).toHaveValue('My caption');
+  await page.getByRole('button',{name:'Send to Ada',exact:true}).click();
+  await expect(page.getByText('clipboard.png',{exact:true})).toHaveCount(0);
+  expect(uploads).toBe(1);
+
+  await message.evaluate(input=>{
+    const clipboardData=new DataTransfer();
+    clipboardData.items.add(new File([],'empty.png',{type:'image/png'}));
+    input.dispatchEvent(new ClipboardEvent('paste',{clipboardData,bubbles:true,cancelable:true}));
+  });
+  await page.getByRole('button',{name:'Send to Ada',exact:true}).click();
+  await expect(page.getByText('This file is empty or could not be read. Attach it again.',{exact:true})).toBeVisible();
+  await expect(page.getByText('empty.png',{exact:true})).toBeVisible();
+  await expect(message).toHaveValue('My caption');
+  expect(uploads).toBe(1);
+});

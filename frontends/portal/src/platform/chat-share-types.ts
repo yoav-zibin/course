@@ -1,5 +1,7 @@
 import {randomUUID} from 'expo-crypto';
 
+export const MAX_CHAT_ATTACHMENT_BYTES=32*1024*1024;
+
 export type DraftItem = {id:string; text?:string; uri?:string; file?:File; name?:string; mime?:string; size?:number};
 export type IncomingShare = {items:DraftItem[]; clear:()=>Promise<void>};
 

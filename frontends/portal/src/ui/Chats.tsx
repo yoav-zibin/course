@@ -1,6 +1,7 @@
+import {PhotoPaste} from './PhotoPaste';
 import {ChatAttachment} from './ChatAttachment';
 import {uploadFile} from '../platform/chat-share';
-import type {DraftItem} from '../platform/chat-share-types';
+import {MAX_CHAT_ATTACHMENT_BYTES,type DraftItem} from '../platform/chat-share-types';
 import {launchImageLibraryAsync} from 'expo-image-picker';
 import {getDocumentAsync} from 'expo-document-picker';
 import {PresenceDot} from './Presence';
@@ -171,8 +172,18 @@ function FriendCode({open}:{open:(ids:string[])=>Promise<void>}){
       }))}>Start chat</Button></Row>}
   </View>;
 }
+function DraftPhoto({item}:{item:DraftItem}){
+  const [uri,setUri]=useState(item.uri);
+  useEffect(()=>{
+    if(Platform.OS!=='web'||!item.file)return;
+    const url=URL.createObjectURL(item.file);
+    setUri(url);
+    return ()=>URL.revokeObjectURL(url);
+  },[item.file]);
+  return uri?<Image source={{uri}} accessibilityLabel="Photo attachment preview" resizeMode="contain" style={{width:160,height:120}}/>:null;
+}
 function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,back,onPeople,pickGame,muted,setMuted}:ShareProps & {muted:boolean;setMuted:(muted:boolean)=>Promise<void>;readable:boolean;pickGame:number;room:Room;me:string;scope:string;onCall:(v:Call)=>void;openInvite:(code:string)=>Promise<void>;back:()=>void;onPeople:()=>void}){
-  const {p,run,openMatch}=useApp();
+  const {p,run,openMatch,notify}=useApp();
   const path='/messenger/rooms/'+room.id, feed=useFeed(path,scope);
   const [draft,setDraft]=useState(''),[games,setGames]=useState(false),[query,setQuery]=useState('');
   const [results,setResults]=useState<{id:string;name:string;allowed_player_counts?:number[]}[]>([]);
@@ -204,7 +215,7 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
     if(item.text){
       await p.actions.messengerRequest('POST',path,{nonce:item.id,kind:'text',text:item.text});
     }else{
-      if((item.size??0)>32*1024*1024)throw new Error('Choose a file of 32 MB or less');
+      if((item.size??0)>MAX_CHAT_ATTACHMENT_BYTES)throw new Error('Choose a file of 32 MB or less');
       const account=p.account!;
       const url=p.baseUrl+path+'/attachments/'+item.id+'?filename='+encodeURIComponent((item.name||'Attachment').slice(0,200));
       const result=await uploadFile(url,{'X-User-Id':account.id,'X-User-Password':account.password,'Content-Type':item.mime||'application/octet-stream'},item);
@@ -295,7 +306,7 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
             <Button compact secondary onPress={()=>run(()=>send(i.kind))}>Call again</Button>}</View>}
         {i.sender===me&&<Checks status={i.status}/>}
       </View>)}</View>
-    {queued.map(item=><View key={item.id} style={s.section}><Copy numberOfLines={3}>{item.text||item.name}</Copy><Row>
+    {queued.map(item=><View key={item.id} style={s.section}>{item.mime?.startsWith('image/')&&<DraftPhoto item={item}/>}<Copy numberOfLines={3}>{item.text||item.name}</Copy><Row>
       <Button compact disabled={mediaAction.pending} onPress={()=>mediaAction.perform(()=>run(()=>sendItem(item)))}>Send to {heading}</Button>
       <Button compact secondary disabled={mediaAction.pending} onPress={()=>run(()=>removeItem(item))}>Remove</Button></Row></View>)}
     <Row><Button secondary compact onPress={()=>run(async()=>{
@@ -307,7 +318,11 @@ function Thread({shared,removeShared,room,me,scope,readable,onCall,openInvite,ba
       const result=await getDocumentAsync({type:'*/*',multiple:true,copyToCacheDirectory:true,base64:false});
       if(!result.canceled)setPicked(rows=>[...rows,...result.assets.map(asset=>({id:randomUUID(),name:asset.name,uri:asset.uri,mime:asset.mimeType,file:asset.file,size:asset.size}))]);
     })}>Attach file</Button></Row>
-    <Row><TextInput accessibilityLabel="Message" placeholder="Message" placeholderTextColor={colors.muted} style={s.composer} value={draft} maxLength={2000} onChangeText={setDraft}/>
+    <Row><PhotoPaste onError={()=>notify('Could not paste this photo. Choose a photo of 32 MB or less.')}
+      onPhoto={photo=>{
+        if((photo.size??0)>MAX_CHAT_ATTACHMENT_BYTES){notify('Choose a photo of 32 MB or less.');return;}
+        setPicked(rows=>[...rows,{...photo,id:randomUUID()}]);
+      }}><TextInput accessibilityLabel="Message" placeholder="Message" placeholderTextColor={colors.muted} style={s.composer} value={draft} maxLength={2000} onChangeText={setDraft}/></PhotoPaste>
       <Button compact disabled={sendingText||!draft.trim()} onPress={()=>sendText(()=>run(async()=>{const value=draft;await send('text',value);setDraft(current=>current===value?'':current);} ))}>Send</Button></Row>
   </View>;
 }
