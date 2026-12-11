@@ -6,6 +6,7 @@ from pathlib import Path
 
 from game_platform.game_logic import GameLogic
 from game_platform.tools.game_alternative_names import reviewed_names
+from game_platform.tools.reviewed_walkthrough import include_reviewed_walkthrough
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'games' / 'declarative'
@@ -139,6 +140,7 @@ def build():
                   for i,locale in enumerate(LOCALES)},
                'alternative_names': reviewed_names('Whist'),
                'game_addition_request_id_and_secret':'example-only-whist-replace-before-publishing'}
+    include_reviewed_walkthrough(payload, DEST / 'whist.json')
     (DEST / 'whist.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print('Built Whist with three recorded examples.')
 

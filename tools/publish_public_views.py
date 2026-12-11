@@ -78,7 +78,7 @@ def build_payload(game, metadata, credential):
         fields['category'] = metadata['category']
     fields.update(all_state_public=True, game_id=game['id'], language=language,
                   rules=package['rules_text'], ui_instructions=package['ui_text'],
-                  tutorial=package['tutorial'], images=package['images'],
+                  tutorial=package['tutorial'], walkthrough=package['walkthrough'], images=package['images'],
                   translations={locale: item for locale, item in translations.items() if locale != language},
                   unit_tests=package['unit_tests'])
     # The converter works only on game source and approved examples.

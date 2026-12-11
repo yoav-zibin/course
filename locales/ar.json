@@ -567,6 +567,7 @@
   "ui.portal.walkthrough": "جولة إرشادية",
   "ui.walkthrough.back": "← رجوع",
   "ui.walkthrough.next": "التالي →",
+  "ui.walkthrough.download": "نزّل أحدث إصدار من اللعبة لفتح الجولة الإرشادية.",
   "ui.walkthrough.exit": "إنهاء الجولة",
   "ui.walkthrough.step": "الخطوة {n} من {total}",
   "ui.walkthrough.no_steps": "الجولة بلا خطوات",

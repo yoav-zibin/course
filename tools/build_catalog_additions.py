@@ -10,6 +10,7 @@ from pathlib import Path
 from game_platform.declarative_ui import DeclarativeLogic
 from game_platform.game_logic import GameLogic
 from game_platform.tools.publish_declarative_games import ui_message
+from game_platform.tools.reviewed_walkthrough import include_reviewed_walkthrough
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'games' / 'declarative'
 SOURCE = PACKAGES / 'catalog-additions'
@@ -302,7 +303,7 @@ def package(kind, copy):
                      tutorial_strings={tutorial_text: metadata['rules'][index]}, client_strings=localized[index])
         for index, locale in enumerate(LOCALES) if index
     }
-    return dict(name=metadata['name'][0], description=metadata['description'][0], alternative_names=[],
+    payload = dict(name=metadata['name'][0], description=metadata['description'][0], alternative_names=[],
                 hidden_alternative_names=ALIASES[kind], category=CATEGORIES[kind], all_state_public=kind == 'ludo',
                 allowed_player_counts=PLAYER_COUNTS[kind], server_code=code, declarative_ui=spec,
                 rules=tutorial_text, ui_instructions=metadata['ui'][0],
@@ -311,6 +312,7 @@ def package(kind, copy):
                 unit_tests={**{key + '_schema': value for key, value in contract.items()}, 'cases': cases},
                 translations=translations,
                 game_addition_request_id_and_secret=f'example-only-{kind}-replace-before-publishing')
+    return include_reviewed_walkthrough(payload, PACKAGES / f'{kind}.json')
 
 
 def main():

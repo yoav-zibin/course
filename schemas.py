@@ -724,8 +724,7 @@ class GameOut(GameSummaryOut):
     game_ui_rules: str = ""
     tutorial_html: str = ""
     tutorial_text: str = ""
-    # The optional guided walkthrough ({"steps": [{"text", "move"}, ...]}),
-    # present only for games that declare one; omitted entirely otherwise.
+    # Historical pinned versions can predate the required walkthrough.
     walkthrough: dict[str, JsonValue] | None = Field(default=None, exclude_if=lambda value: value is None)
     translations: dict[str, JsonValue] = {}
     code: str

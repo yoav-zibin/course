@@ -14,6 +14,7 @@ import math
 from pathlib import Path
 
 from game_platform.tools.game_alternative_names import reviewed_names
+from game_platform.tools.reviewed_walkthrough import include_reviewed_walkthrough
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / "games" / "declarative"
@@ -299,6 +300,7 @@ def main():
             "translations": translations,
         }
         target = DEST / f"{kind}.json"
+        include_reviewed_walkthrough(payload, target)
         target.write_text(json.dumps(payload, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         if all_state_public:
             subprocess.run(["node", str(ROOT / "tools" / "migrate_public_views.mjs"), str(target)],

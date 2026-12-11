@@ -233,7 +233,7 @@ function installMoveFeedback(kind) {
     if (kind === 'crazy_eights') {
       const token=String(view.top);
       const piece={id:`crazy_top_${token}`,type:'played',board:'table',position:{x:382,y:222},
-        text:cardText(cardFromNumber(view.top)),actions:[]};
+        text:cardFromNumber(view.top),actions:[]};
       frame.scene.pieces.push(piece);
       if (adjacent && localState.motion_top !== view.top) {
         const oldHand=Array.isArray(localState.motion_hand)?localState.motion_hand:[];
@@ -595,9 +595,11 @@ function packageFor(entry) {
       if (!COPY.errors[source]?.[i]) throw new Error(`Missing ${locale} server text: ${source}`);
       strings[key] = COPY.errors[source][i];
     }
+    const captions = Object.fromEntries(source.walkthrough.steps.map(({text}) =>
+      [text, source.translations[locale].tutorial_strings[text]]));
     translations[locale] = {display_name:translatedTitle,short_description:metadata.rules[i],
       game_logic_rules:metadata.rules[i],game_ui_rules:metadata.ui[i],
-      tutorial_strings:{[entry.rules]:metadata.rules[i],[entry.ui]:metadata.ui[i],[title]:translatedTitle},client_strings:{...strings,title:translatedTitle}};
+      tutorial_strings:{...captions,[entry.rules]:metadata.rules[i],[entry.ui]:metadata.ui[i],[title]:translatedTitle},client_strings:{...strings,title:translatedTitle}};
   }
   const payload = {all_state_public:source.all_state_public, pass_and_play_handoff:source.pass_and_play_handoff,
     name:title,
@@ -605,7 +607,7 @@ function packageFor(entry) {
     description:entry.rules,allowed_player_counts:entry.players,
     allows_leave_mid_match:source.allows_leave_mid_match,allows_join_mid_match:source.allows_join_mid_match,
     server_code:code,rules:entry.rules,ui_instructions:entry.ui,
-    tutorial:{text:entry.rules,html:tutorials},images:allImages(entry.kind),
+    tutorial:{text:entry.rules,html:tutorials},walkthrough:source.walkthrough,images:allImages(entry.kind),
     unit_tests:{state_schema:schemas.state,move_schema:schemas.move,view_schema:schemas.view,cases:examples},
     translations,game_addition_request_id_and_secret:`example-only-html-to-declarative-${entry.kind}-replace-before-publishing`,
     declarative_ui:spec};

@@ -79,16 +79,16 @@ Required fields:
 Runtime `game_schemas` are derived from the three unit-test schemas and persisted
 with the game; agents do not submit a second potentially inconsistent copy.
 
-Optional: `walkthrough`: a guided, scripted lesson the portal plays on the
+Every new game requires a `walkthrough`, a guided lesson the Portal plays on the
 game's real board — `{steps: [{text, move}, ...]}` with 1–50 steps, starting
 from the game's real initial state. Each step's `text` is a blurb that joins
 the tutorial vocabulary (every translation's `tutorial_strings` must cover
 it, like the tutorial page's own strings); each step's `move` is `null` (the
 step only narrates) or one move in the game's move format, played by whoever
-is to move when the step is reached. Publication replays the steps against
-`server_code` with a fixed seed; an illegal or out-of-sequence move fails
+is to move when the step is reached. Include at least one move. Publication replays the steps against
+`server_code` with reproducible randomness. An illegal or out-of-sequence move fails
 validation with an error naming the step. See
-[the authoring guide](declarative-games.md#guided-walkthroughs-optional).
+[the authoring guide](declarative-games.md#guided-walkthroughs).
 
 The optional `hidden_alternative_names` field follows the same limits as `alternative_names`
 and defaults to `[]`. The catalog returns these aliases for search matching.
@@ -143,10 +143,10 @@ Every content field accepted by the complete import is optional in PATCH:
 `allowed_player_counts`, `allows_leave_mid_match`,
 `allows_join_mid_match`, `all_state_public`, `pass_and_play_handoff`,
 `declarative_ui`, `client_code`, `server_code`,
-`language`, `rules`, `ui_instructions`, `tutorial`, `images`, `unit_tests`,
+`language`, `rules`, `ui_instructions`, `tutorial`, `walkthrough`, `images`, `unit_tests`,
 and `translations`. Omitted fields retain their current values. Supplied
 objects and lists replace that field, so send a complete replacement object
-for `declarative_ui`, `unit_tests`, `tutorial`, or `translations`. Explicit
+for `declarative_ui`, `unit_tests`, `tutorial`, `walkthrough`, or `translations`. Explicit
 `null` and unknown fields are rejected. To replace just the carousel cover, send
 `cover` as one `{caption, svg}` object and omit `images`. Runtime state/move/view schemas are
 derived from `unit_tests`; change those schemas through that field.
@@ -161,6 +161,7 @@ actual values, and validates the fields and dependencies that changed:
 |---|---|
 | `server_code`, `unit_tests`, allowed player counts or join/leave behavior | Validate test artifacts, schemas and rosters; run approved examples, settlement and move checks, and random walks against the resulting server logic. A fresh recorded presentation test flow is not required when the presentation is unchanged. |
 | `declarative_ui` or its generated `client_code` | Validate the resulting presentation and localization, including its examples, and require the complete recorded `/game-test/*` flow for the resulting full payload. Review the changed scenes and interactions in the scene playground. |
+| Walkthrough | Validate translated captions and replay at least one legal move against the resulting rules. |
 | Name, description, textual `rules`, `ui_instructions`, tutorial, images, language or translations | Validate the relevant text, translation, tutorial or image contracts and size limits. Do not run random walks or require a recorded presentation test flow for these edits alone. |
 | `all_state_public` | Validate the flag and size limits. Setting it to true requires identical state and view schemas and an omitted or identity `viewFor`. It also clears the stored handoff flag. |
 | `pass_and_play_handoff` | Validate that the resulting game has hidden state. This field needs no server-logic checks or recorded presentation flow. |
@@ -246,7 +247,7 @@ is inserted. The checks, in order:
 3. **Translations — all 8 languages.** `translations` must cover exactly the
    7 languages other than the game's own language. Each entry is checked for
    exact key coverage of the client string table and the tutorial vocabulary
-   (the tutorial page's strings plus any walkthrough blurbs),
+   (the tutorial page's strings plus every walkthrough caption),
    non-empty values, and exact `{placeholder}` preservation for
    `display_name`, `short_description`, `game_logic_rules`,
    `game_ui_rules`, tutorial strings and client strings. The source
@@ -310,9 +311,9 @@ is inserted. The checks, in order:
      moves without the game ending is not an error. The whole suite runs
      in a 200 s subprocess; if no walk finishes in the budget the game is
      reported too slow.
-   - **Walkthrough replay.** When the request declares a `walkthrough`, its
+   - **Walkthrough replay.** Every new game must supply a walkthrough. Its
      steps are replayed from a fresh `newMatch` (smallest allowed player
-     count, all seats human, fixed seed and context): every scripted move
+     count, all seats human, deterministic seeds and context): every scripted move
      must be accepted by `applyMove` in sequence, played by the seat whose
      turn it is, and every resulting state must satisfy the game's schemas
      (the engine validates each call's result). A move scripted after the
@@ -386,8 +387,8 @@ and production settings outside the task's scope.
    variants and supported player counts. Do not copy or edit an existing game.
 2. Read the contracts linked above. Design rules, legal moves, hidden-information
    filtering, deterministic randomness, terminal conditions and exact pot payouts.
-3. Implement server rules and a declarative presentation; provide tutorial, cover and
-   supporting illustrations. Use translation tables, accessible controls and
+3. Implement server rules and a declarative presentation. Supply a tutorial, cover,
+   supporting illustrations and a walkthrough that shows the goal and explains each move. Use translation tables, accessible controls and
    player/spectator views. Never expose secret state through `viewFor`.
 4. Write independent rule assertions and illegal-move/privacy tests, plus the
    required initial/intermediate/terminal examples. Generated replay snapshots

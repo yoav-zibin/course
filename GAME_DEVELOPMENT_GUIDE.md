@@ -59,7 +59,11 @@ game, follow the partial-update instructions below.
    submits it immediately. In battle, tap an untried square on the large
    target grid. The small grid shows incoming shots on your fleet. Check the
    shot coordinate, hit or miss, sunk hulls and final winner in both seats.
-5. Include rules, UI instructions, tutorial, supporting SVG illustrations, all
+5. Write a [guided walkthrough](docs/declarative-games.md#guided-walkthroughs) that
+   teaches someone who has never read the rules. Introduce the goal, play a
+   concrete sequence, and explain what each move accomplishes on the board.
+   End by connecting the resulting position to winning or scoring.
+   Include rules, UI instructions, tutorial, supporting SVG illustrations, all
    translations and an `alternative_names` array. Research established names,
    regional spellings and names in other languages for the same game. Portal
    search uses these names regardless of the player's selected language. Use
@@ -114,13 +118,13 @@ payload. Name, textual rules, images and other metadata edits need only the
 relevant artifact/translation checks. See [partial updates](docs/agent-game-import.md#updating-a-game)
 for the authentication, merge and validation contracts.
 
-[Twenty-one complete examples](games/declarative), including ten conversions
-of existing HTML games, and
+[The catalog packages](games/declarative) and
 [the standalone import example](examples/agent-game.json) show the payload.
 `tools/publish_declarative_games.py` runs the recorded publication flow.
 Regenerate the converted packages with
 `node tools/build_html_declarative_conversions.mjs`; this writes local examples
-only. The [declarative game guide](docs/declarative-games.md) has the exact
+only. When regenerating a package, keep its authored walkthrough and caption translations,
+and revise the example if the rules or controls change. The [declarative game guide](docs/declarative-games.md) has the exact
 portal publication command and game names.
 
 Legacy HTML games remain in the database for [future migration](docs/html-game-retirement.md).

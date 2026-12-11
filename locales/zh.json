@@ -567,6 +567,7 @@
   "ui.portal.walkthrough": "分步讲解",
   "ui.walkthrough.back": "← 上一步",
   "ui.walkthrough.next": "下一步 →",
+  "ui.walkthrough.download": "下载此游戏的最新版本即可查看分步讲解。",
   "ui.walkthrough.exit": "退出讲解",
   "ui.walkthrough.step": "第 {n} 步，共 {total} 步",
   "ui.walkthrough.no_steps": "讲解没有步骤",

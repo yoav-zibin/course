@@ -30,6 +30,13 @@ not add game-specific tests for other games. Keep shared platform regression
 coverage, including tests that use a game as a fixture to exercise a shared
 feature. Existing per-game suites outside Tic-tac-toe are opt-in diagnostics.
 
+# Walkthroughs
+
+Every new game needs a guided example on its real board. Explain the goal,
+why each move was chosen, and what the final position teaches a beginner.
+Include each caption in every locale’s tutorial strings. See the walkthrough
+contract in [the authoring guide](docs/declarative-games.md#guided-walkthroughs).
+
 # Updating game content
 
 Use `PATCH /games/{game_id}` as the only game-content update API. Include the

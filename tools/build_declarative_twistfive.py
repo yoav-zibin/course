@@ -14,6 +14,7 @@ from pathlib import Path
 
 from game_platform.game_logic import GameLogic
 from game_platform.tools.game_alternative_names import reviewed_names
+from game_platform.tools.reviewed_walkthrough import include_reviewed_walkthrough
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'games' / 'declarative'
@@ -570,7 +571,7 @@ def package():
     middle = cases[1]['images'][2]['svg'].removeprefix('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 440">').removesuffix('</svg>')
     cover = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450"><rect width="800" height="450" fill="#162238"/>'
              f'<g transform="translate(195 0) scale(1.0227)">{middle}</g></svg>')
-    return {'name': TITLES[0], 'description': RULES[0], 'allowed_player_counts': [2], 'all_state_public': True,
+    payload = {'name': TITLES[0], 'description': RULES[0], 'allowed_player_counts': [2], 'all_state_public': True,
             'server_code': code, 'declarative_ui': specification(),
             'alternative_names': reviewed_names(TITLES[0]),
             'game_addition_request_id_and_secret': f'example-only-declarative-{KIND}-replace-before-publishing',
@@ -582,6 +583,7 @@ def package():
                                       'game_logic_rules': RULES[i], 'game_ui_rules': UI_RULES[i],
                                       'tutorial_strings': {RULES[0]: RULES[i]}, 'client_strings': strings(i)}
                              for i, locale in enumerate(LOCALES) if i}}
+    return include_reviewed_walkthrough(payload, DEST / f'{KIND}.json')
 
 
 def main():

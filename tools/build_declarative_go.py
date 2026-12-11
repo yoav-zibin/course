@@ -6,6 +6,7 @@ from pathlib import Path
 
 from game_platform.game_logic import GameLogic
 from game_platform.tools.update_game_outcomes import report_outcome
+from game_platform.tools.reviewed_walkthrough import include_reviewed_walkthrough
 
 PACKAGES = Path(__file__).resolve().parents[1] / 'games' / 'declarative'
 SIZES = (9, 13, 19)
@@ -226,7 +227,7 @@ def package(size):
                            (4, 3, 1), (3, 4, 1), (size - 3, size - 3, 1), (size - 4, size - 3, 0)]:
         cover[row * size + col] = seat
     dimension = f'{size}×{size}'
-    return {
+    payload = {
         'name': source['display_name'], 'description': source['short_description'],
         'alternative_names': [f'Go {size}x{size}', *[f'{name} {dimension}'
                               for name in ('Baduk', 'Weiqi', 'Igo', '바둑', '围棋', '囲碁')]],
@@ -244,6 +245,7 @@ def package(size):
         'unit_tests': {**{key + '_schema': value for key, value in contracts.items()}, 'cases': cases},
         'translations': dict(zip(LOCALES[1:], translations[1:])),
     }
+    return include_reviewed_walkthrough(payload, PACKAGES / f'go_{size}.json')
 
 
 if __name__ == '__main__':

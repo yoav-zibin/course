@@ -110,6 +110,7 @@ def candidate(store, job):
             },
             "game_logic_rules": body["rules"], "game_ui_rules": body["ui_instructions"],
             "tutorial_html": body["tutorial"]["html"], "tutorial_text": body["tutorial"]["text"],
+            "walkthrough": body.get("walkthrough"),
             "translations": body["translations"], "created_at": row["created_at"].isoformat(),
             "updated_at": row["created_at"].isoformat(),
         },

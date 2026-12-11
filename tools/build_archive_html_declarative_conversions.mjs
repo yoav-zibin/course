@@ -629,7 +629,13 @@ function build(entry) {
         [rules]:CUSTOM[entry.kind].locales[locale][2],[ui]:CUSTOM[entry.kind].locales[locale][3]};
     }
   }
+  for (const locale of LOCALES) {
+    const original = source.translations[locale].tutorial_strings;
+    for (const {text} of source.walkthrough.steps)
+      translations[locale].tutorial_strings[text] = original[text];
+  }
   const payload={
+    walkthrough:source.walkthrough,
     all_state_public:source.all_state_public, pass_and_play_handoff:source.pass_and_play_handoff,
     name:title,
     alternative_names:ALTERNATIVE_NAMES[title.replace(/ \(Declarative\)$/, '').replace(/[!?]+$/, '').toLowerCase()],

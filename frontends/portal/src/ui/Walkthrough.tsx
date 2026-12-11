@@ -6,15 +6,15 @@ import {reportClientIssue} from '../core/reporting';
 import {executeGame} from '../game/runtime';
 import {GameRenderer} from '../game/GameRenderer';
 import {
-  WalkthroughMachine, walkthroughMessage, walkthroughOf, walkthroughPlayers,
-  type WalkthroughCall, type WalkthroughCurrent,
+  WalkthroughMachine, walkthroughMessage, walkthroughPlayers,
+  type WalkthroughCall, type WalkthroughCurrent, type WalkthroughData,
 } from '../game/walkthrough';
 import {gameTexts, getDirection, getLocale} from '../platform/i18n';
 import {Button, Card, Copy, Notice, Row, Title, colors} from './components';
 import {text, useApp} from './context';
 
 /* A guided walkthrough plays the game's declared script on its real board:
- * the same fixed seed and frozen clock the publication gate replayed with,
+ * the same seeds and frozen clock the publication gate replayed with,
  * so every device steps through the exact line that was validated. The
  * board is watched, never played — the machine's message keeps the acting
  * seat null. */
@@ -22,26 +22,26 @@ const WALKTHROUGH_SEED = 0;
 const WALKTHROUGH_NOW = 0;
 
 function walkthroughCall(game: Game, players: ReturnType<typeof walkthroughPlayers>): WalkthroughCall {
-  return (name, args, moveCount) =>
-    name === 'viewFor' && usesPublicRulesState(game) ? Promise.resolve(args[0]) : executeGame(
-    {server_code: game.server_code!, game_schemas: game.game_schemas},
-    name, args,
-    {
+  const seed = game.walkthrough?.seed ?? WALKTHROUGH_SEED;
+  return async (name, args, moveCount) => {
+    if (name === 'viewFor' && usesPublicRulesState(game)) return args[0];
+    const moveSeed = name === 'applyMove' && game.walkthrough?.vary_seed
+      ? (seed + moveCount + 1) >>> 0 : seed;
+    return executeGame({server_code: game.server_code!, game_schemas: game.game_schemas}, name, args, {
       players: players.map((player) => ({
         id: player.id, kind: player.kind, active: true,
         display_name: player.name, picture_url: '', max_loss: 0,
       })),
       pot: 0, move_count: moveCount,
-    },
-    name === 'applyMove' && game.walkthrough?.vary_seed ? moveCount + 1 : WALKTHROUGH_SEED, WALKTHROUGH_NOW);
+    }, moveSeed, WALKTHROUGH_NOW);
+  };
 }
 
-export function Walkthrough({game, onExit}: {game: Game; onExit: () => void}) {
+export function Walkthrough({game, data, onExit}: {game: Game; data: WalkthroughData; onExit: () => void}) {
   const {p} = useApp();
   const t = (key: string, fallback: string, params: Record<string, unknown> = {}) => text(p, key, fallback, params);
-  const data = walkthroughOf(game);
   const sessionRef = useRef<{machine: WalkthroughMachine; players: ReturnType<typeof walkthroughPlayers>} | null>(null);
-  if (!sessionRef.current && data) {
+  if (!sessionRef.current) {
     const players = walkthroughPlayers(Math.min(...game.allowed_player_counts));
     sessionRef.current = {
       players,
@@ -55,7 +55,6 @@ export function Walkthrough({game, onExit}: {game: Game; onExit: () => void}) {
   const [busy, setBusy] = useState(true);
   const [error, setError] = useState('');
   useEffect(() => {
-    if (!session) return;
     let alive = true;
     session.machine.start()
       .then((step) => { if (alive) { setCurrent(step); setBusy(false); } })
@@ -64,7 +63,6 @@ export function Walkthrough({game, onExit}: {game: Game; onExit: () => void}) {
       });
     return () => { alive = false; };
   }, [session]);
-  if (!data || !session) return null;
   const machine = session.machine;
   const players = session.players;
   const stepTo = async (go: () => Promise<WalkthroughCurrent>) => {

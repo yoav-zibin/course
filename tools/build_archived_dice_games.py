@@ -4,6 +4,7 @@ import json
 import re
 
 from build_archived_abstract_games import LOCALES, PACKAGES, piece
+from reviewed_walkthrough import walkthrough_strings
 
 GAMES = {
     "barbut", "bau_cua", "beetle", "cho_han", "choboichi", "chuck_a_luck", "cookie_fu", "cosmic_wimpout",
@@ -436,7 +437,9 @@ def rebuild_bau_cua(package):
             entry["game_logic_rules"] = rules[index]
             entry["short_description"] = rules[index]
             heading = entry["tutorial_strings"]["How to play"]
-            entry["tutorial_strings"] = {"How to play": heading, instructions[0]: instructions[index]}
+            entry["tutorial_strings"] = {
+                **walkthrough_strings(package, locale), "How to play": heading, instructions[0]: instructions[index],
+            }
     package["ui_instructions"] = instructions[0]
     package["rules"] = rules[0]
     package["description"] = rules[0]

@@ -138,6 +138,8 @@ def candidate_package(source: dict, game, live: dict, secret: str) -> dict:
     existing_translations = live.get("translations") or {}
     ui_strings = source["declarative_ui"].get("strings") or {}
     tutorial_strings = set(vocabulary((live.get("tutorial") or {}).get("html", "")))
+    walkthrough = live.get("walkthrough") or source["walkthrough"]
+    tutorial_strings.update(step["text"] for step in walkthrough["steps"])
     for locale in sorted(required_locales):
         template = copy.deepcopy(source_translations[locale])
         existing = existing_translations.get(locale) or {}
@@ -177,6 +179,7 @@ def candidate_package(source: dict, game, live: dict, secret: str) -> dict:
         "rules": source["rules"],
         "ui_instructions": source["ui_instructions"],
         "tutorial": copy.deepcopy(live.get("tutorial")),
+        "walkthrough": walkthrough,
         "images": copy.deepcopy(live.get("images")),
         "unit_tests": unit_tests,
         "translations": translations,
@@ -269,6 +272,7 @@ def publish(config_path: Path, marker: Path) -> None:
     runtime_strings = extract_strings(body.client_code) or {}
     expected_keys = set(runtime_strings)
     tutorial_keys = set(vocabulary(body.tutorial.get("html", "")))
+    tutorial_keys.update(step.text for step in body.walkthrough.steps)
     for locale, translation in body.translations.items():
         supplied_keys = set(translation.client_strings)
         if supplied_keys != expected_keys:
@@ -313,6 +317,7 @@ def publish(config_path: Path, marker: Path) -> None:
             "server_code": body.server_code,
             "unit_tests": body.unit_tests,
             "declarative_ui": new_ui,
+            "walkthrough": body.walkthrough.model_dump(),
             "translations": {locale: item.model_dump() for locale, item in body.translations.items()},
         },
         method="PATCH",

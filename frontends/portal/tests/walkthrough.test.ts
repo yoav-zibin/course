@@ -205,24 +205,15 @@ test('the machine plays a real game package through the native rules runtime', {
       if (!value || value.ok !== true) throw new Error(value?.message || 'Local game rules failed');
       return value.result;
     };
-    const script: WalkthroughStep[] = [
-      {text: 'Welcome', move: null},
-      {text: 'X opens in a corner', move: {cell: 0}},
-      {text: 'O takes the center', move: {cell: 4}},
-      {text: 'X builds a row', move: {cell: 1}},
-      {text: 'O blocks too late', move: {cell: 3}},
-      {text: 'X completes the row', move: {cell: 2}},
-    ];
+    const script = walkthroughOf(game)!.steps;
     const machine = new WalkthroughMachine(script, players, call);
     const empty = await machine.start();
     assert.deepEqual(empty.view.board, Array(9).fill(-1));
-    await machine.next();
-    const center = await machine.next();
-    assert.deepEqual(center.view.board, [0, -1, -1, -1, 1, -1, -1, -1, -1]);
-    await machine.next();
-    await machine.next();
-    const won = await machine.next();
-    assert.deepEqual(won.view.board, [0, 0, 0, 1, 1, -1, -1, -1, -1]);
+    const firstMove = await machine.next();
+    assert.equal(firstMove.view.board[4], 0);
+    for (let index = 2; index < script.length; index++) await machine.next();
+    const won = machine.current()!;
+    assert.deepEqual(won.view.board, [1, -1, 0, 0, 0, 0, 1, 1, -1]);
     assert.equal(won.view.winner, 0);
     assert.equal(won.status, 'over');
     assert.ok(won.isLast);

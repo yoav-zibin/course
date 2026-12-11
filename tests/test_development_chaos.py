@@ -23,6 +23,7 @@ def test_development_chaos_candidate_excludes_submission_credential():
     assert 'game_addition_request_id_and_secret' not in candidate['game']
     assert candidate['game']['server_code'] == body.server_code
     assert candidate['game']['declarative_ui'] == body.declarative_ui
+    assert candidate['game']['walkthrough'] == body.walkthrough.model_dump()
     assert candidate['game']['allowed_player_counts'] == body.allowed_player_counts
 
 

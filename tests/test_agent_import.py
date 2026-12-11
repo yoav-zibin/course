@@ -13,7 +13,7 @@ def translations_for(body):
     from game_platform.game_tutorial import vocabulary
     from game_platform.game_text import extract_strings
     table = (body.get('declarative_ui') or {}).get('strings') or extract_strings(body.get('client_code', '')) or {}
-    tutorial_vocab = vocabulary(body['tutorial']['html'])
+    tutorial_vocab = vocabulary(body['tutorial']['html']) + [step['text'] for step in body['walkthrough']['steps']]
     out = {}
     for locale in LANGUAGES:
         if locale == 'en':
@@ -431,7 +431,7 @@ def test_openapi_documents_complete_payload(api):
     schema = api.client.get('/openapi.json').json()
     body = schema['paths']['/games']['post']['requestBody']
     required = body['content']['application/json']['schema']['required']
-    assert 'unit_tests' in required and 'translations' in required
+    assert {'unit_tests', 'translations', 'walkthrough'} <= set(required)
     # The schema is public now: credentials are optional for the whole endpoint.
     assert api.ok('GET', '/games/schema')['additionalProperties'] is False
     # The old /agent/games path is gone: the import lives at POST /games now.

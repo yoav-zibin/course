@@ -4,6 +4,7 @@ from html import escape
 import json
 
 from build_archived_abstract_games import LOCALES, PACKAGES, STRINGS, piece
+from reviewed_walkthrough import walkthrough_strings
 
 GAMES = {"ra":"ra","medina":"medina","acquire":"acquire"}
 TEXT = {
@@ -105,7 +106,8 @@ def rebuild_medina(package):
         else:
             translation.update(client_strings=strings, game_logic_rules=additions["rules"],
                                game_ui_rules=additions["ui"],
-                               tutorial_strings={localized["en"]["rules"]: additions["rules"]})
+                               tutorial_strings={**walkthrough_strings(package, locale),
+                                                 localized["en"]["rules"]: additions["rules"]})
     types = {
         kind: {**piece("rect", 54, color, ink), "font_size": font}
         for kind, color, ink, font in (

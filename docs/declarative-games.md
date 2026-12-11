@@ -1097,9 +1097,9 @@ and runtime schemas are stored together as a new version when content changes.
 The two POST publication routes create games only and reject existing secrets.
 See [the partial-update contract](agent-game-import.md#updating-a-game).
 
-## Guided walkthroughs (optional)
+## Guided walkthroughs
 
-A game may declare a `walkthrough` in its import request: a short scripted
+Every new game must include a `walkthrough` in its import request. Write a short scripted
 lesson the portal plays on the game's real board, one step at a time, next to
 the static How to play page. It is a top-level field of the import request,
 beside `tutorial` — not part of the `declarative_ui` package, because its steps
@@ -1108,9 +1108,10 @@ carry moves, which are rules-domain data:
 ```json
 "walkthrough": {
   "steps": [
-    {"text": "Welcome! Watch how a turn works.", "move": null},
-    {"text": "The lion steps forward.", "move": {"from": "b2", "to": "b3"}},
-    {"text": "That move captures the chick.", "move": null}
+    {"text": "Line up three marks to win. X goes first.", "move": null},
+    {"text": "X takes the center because four winning lines cross it.", "move": {"cell": 4}},
+    {"text": "O takes the top left. A corner belongs to a row, a column and a diagonal.", "move": {"cell": 0}},
+    {"text": "X takes the top middle. O must now block the bottom middle to stop a win.", "move": {"cell": 1}}
   ]
 }
 ```
@@ -1132,15 +1133,26 @@ The contract:
   reached, through the ordinary `applyMove`, so a walkthrough can only ever
   show positions the rules genuinely reach.
 - Publication replays the steps against the game's `server_code` with a
-  fixed seed and context (see `game_walkthrough.py`). An illegal move, a
+  deterministic seeds and context (see `game_walkthrough.py`). An illegal move, a
   move scripted after the game has ended, or a state the engine rejects
   fails validation with an error naming the step, exactly like a broken
   unit-test case fails the approved-examples check.
 - The portal runs the same script locally through the offline-practice
   rules runner, so a walkthrough works offline once the game is saved on
   the device. Stepping back restores the earlier step's position.
-- Omit the field and the game has no walkthrough: no button, no replay, no
-  change to any existing behavior.
+- Demonstrate at least one legal move. Start by explaining the objective,
+  then show how to choose and play each move. Tell the reader what changed
+  and why it helps, including the opponent’s reply where relevant. Finish
+  with the result or what the reader should try from the final position.
+- A game that needs distinct rolls or draws on successive turns can set
+  `walkthrough.vary_seed` to `true`. Setup and view projection use
+  `walkthrough.seed` (an unsigned 32-bit integer, default 0). Each move
+  then adds its one-based move number to that seed, wrapping at 2³².
+  Without `vary_seed`, every call uses the starting seed.
+
+Complete import examples keep the walkthrough alongside the rules in `games/declarative/`.
+For published editions with different rules or without a complete checked-in import,
+`games/walkthroughs/` stores the lesson, translated captions, game ID and rules hash.
 
 ## Native host checklist
 

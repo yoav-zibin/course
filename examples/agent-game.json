@@ -259,7 +259,12 @@
             "svg": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 400 400\"><rect width=\"400\" height=\"400\" fill=\"#eef2ff\"/><text x=\"30\" y=\"60\" fill=\"#182140\" font-size=\"28\">Count to three</text><text x=\"30\" y=\"120\" font-size=\"30\">3</text><rect x=\"30\" y=\"150\" width=\"140\" height=\"50\" rx=\"8\" fill=\"#8899ee\"/><text x=\"40\" y=\"183\" font-size=\"20\">Add one</text></svg>"
           }
         ],
-        "expected_outcome": {"kind": "win", "winner_ids": ["u1"]},
+        "expected_outcome": {
+          "kind": "win",
+          "winner_ids": [
+            "u1"
+          ]
+        },
         "expected_payouts": {
           "u1": 0
         }
@@ -274,7 +279,10 @@
       "game_ui_rules": "Un contador y un botón «Suma uno»; legible en teléfonos. Usa un tema azul tranquilo.",
       "tutorial_strings": {
         "How to play": "Cómo jugar",
-        "Add one each turn. Reach three to win.": "Suma uno en cada turno. Llega a tres para ganar."
+        "Add one each turn. Reach three to win.": "Suma uno en cada turno. Llega a tres para ganar.",
+        "Add one to move the counter from zero to one.": "Suma uno para pasar de cero a uno.",
+        "Add one again. Two leaves you one short of the goal.": "Suma uno otra vez. Con dos te falta uno para la meta.",
+        "One more makes three and ends the game.": "Uno más hace tres y termina la partida."
       },
       "client_strings": {
         "title": "Cuenta hasta tres",
@@ -289,7 +297,10 @@
       "game_ui_rules": "Un compteur et un bouton « Ajouter un » ; lisible sur téléphone. Utilisez un thème bleu calme.",
       "tutorial_strings": {
         "How to play": "Comment jouer",
-        "Add one each turn. Reach three to win.": "Ajoutez un à chaque tour. Atteignez trois pour gagner."
+        "Add one each turn. Reach three to win.": "Ajoutez un à chaque tour. Atteignez trois pour gagner.",
+        "Add one to move the counter from zero to one.": "Ajoutez un pour passer de zéro à un.",
+        "Add one again. Two leaves you one short of the goal.": "Ajoutez encore un. À deux, il manque un pour atteindre le but.",
+        "One more makes three and ends the game.": "Un de plus fait trois et termine la partie."
       },
       "client_strings": {
         "title": "Comptez jusqu'à trois",
@@ -304,7 +315,10 @@
       "game_ui_rules": "Eine Zählung und eine Schaltfläche „Eins addieren“; gut lesbar auf Telefonen. Verwende ein ruhiges blaues Thema.",
       "tutorial_strings": {
         "How to play": "So wird gespielt",
-        "Add one each turn. Reach three to win.": "Addiere in jedem Zug eins. Erreiche drei, um zu gewinnen."
+        "Add one each turn. Reach three to win.": "Addiere in jedem Zug eins. Erreiche drei, um zu gewinnen.",
+        "Add one to move the counter from zero to one.": "Addiere eins, um von null auf eins zu kommen.",
+        "Add one again. Two leaves you one short of the goal.": "Addiere noch einmal eins. Bei zwei fehlt dir noch eins zum Ziel.",
+        "One more makes three and ends the game.": "Eins mehr ergibt drei und beendet das Spiel."
       },
       "client_strings": {
         "title": "Zähle bis drei",
@@ -319,7 +333,10 @@
       "game_ui_rules": "Um contador e um botão «Somar um»; legível em telefones. Use um tema azul calmo.",
       "tutorial_strings": {
         "How to play": "Como jogar",
-        "Add one each turn. Reach three to win.": "Some um a cada turno. Chegue a três para vencer."
+        "Add one each turn. Reach three to win.": "Some um a cada turno. Chegue a três para vencer.",
+        "Add one to move the counter from zero to one.": "Some um para passar de zero para um.",
+        "Add one again. Two leaves you one short of the goal.": "Some um de novo. Com dois, falta um para chegar à meta.",
+        "One more makes three and ends the game.": "Mais um dá três e encerra a partida."
       },
       "client_strings": {
         "title": "Conte até três",
@@ -334,7 +351,10 @@
       "game_ui_rules": "一个计数器和一个“加一”按钮；在手机上清晰可读。使用平静的蓝色主题。",
       "tutorial_strings": {
         "How to play": "玩法",
-        "Add one each turn. Reach three to win.": "每回合加一。达到三即可获胜。"
+        "Add one each turn. Reach three to win.": "每回合加一。达到三即可获胜。",
+        "Add one to move the counter from zero to one.": "加一，让计数从零变成一。",
+        "Add one again. Two leaves you one short of the goal.": "再加一。现在是二，离目标还差一。",
+        "One more makes three and ends the game.": "再加一就到三，游戏结束。"
       },
       "client_strings": {
         "title": "数到三",
@@ -349,7 +369,10 @@
       "game_ui_rules": "एक गिनती और 'एक जोड़ें' बटन; फ़ोन पर पढ़ने योग्य। शांत नीले रंग की थीम इस्तेमाल करें।",
       "tutorial_strings": {
         "How to play": "कैसे खेलें",
-        "Add one each turn. Reach three to win.": "हर बारी में एक जोड़ें। जीतने के लिए तीन तक पहुँचें।"
+        "Add one each turn. Reach three to win.": "हर बारी में एक जोड़ें। जीतने के लिए तीन तक पहुँचें।",
+        "Add one to move the counter from zero to one.": "शून्य से एक पर पहुँचने के लिए एक जोड़ें।",
+        "Add one again. Two leaves you one short of the goal.": "फिर एक जोड़ें। अब दो हैं और लक्ष्य तक पहुँचने के लिए एक और चाहिए।",
+        "One more makes three and ends the game.": "एक और जोड़ने पर तीन हो जाते हैं और खेल पूरा हो जाता है।"
       },
       "client_strings": {
         "title": "तीन तक गिनें",
@@ -364,7 +387,10 @@
       "game_ui_rules": "عدّاد وزر «أضف واحدًا»؛ مقروء على الهواتف. استخدم سمة زرقاء هادئة.",
       "tutorial_strings": {
         "How to play": "كيفية اللعب",
-        "Add one each turn. Reach three to win.": "أضف واحدًا في كل دور. صِل إلى ثلاثة لتفوز."
+        "Add one each turn. Reach three to win.": "أضف واحدًا في كل دور. صِل إلى ثلاثة لتفوز.",
+        "Add one to move the counter from zero to one.": "أضف واحدًا لينتقل العدّاد من صفر إلى واحد.",
+        "Add one again. Two leaves you one short of the goal.": "أضف واحدًا مرة أخرى. وصلت إلى اثنين وبقي واحد لبلوغ الهدف.",
+        "One more makes three and ends the game.": "أضف واحدًا أخيرًا لتصل إلى ثلاثة وتنتهي اللعبة."
       },
       "client_strings": {
         "title": "عُدّ حتى ثلاثة",
@@ -401,5 +427,31 @@
       "server_add_one": "Add one"
     },
     "ui_code": "const gameUI = {reduce(message, localState) {\n const m = message.type === 'ui_event' ? message.state_changed : message;\n const s = m.view || m.state;\n const strings = Object.assign({title:'Count to three',add:'Add one'},m.strings||{});\n const active = m.status === 'ongoing' && m.acting_for_player_index !== null && m.acting_for_player_index !== undefined && !m.replay;\n const result = {scene:{labels:[{id:'title',text:strings.title,x:24,y:24,font_size:28},{id:'count',text:String(s.n),x:24,y:90,font_size:30}],controls:active?[{id:'add',kind:'button',label:strings.add}]:[]}};\n if (message.type === 'ui_event' && message.event.id === 'add' && active) result.make_move={add:1};\n return result;\n}};"
+  },
+  "walkthrough": {
+    "steps": [
+      {
+        "text": "Add one each turn. Reach three to win.",
+        "move": null
+      },
+      {
+        "text": "Add one to move the counter from zero to one.",
+        "move": {
+          "add": 1
+        }
+      },
+      {
+        "text": "Add one again. Two leaves you one short of the goal.",
+        "move": {
+          "add": 1
+        }
+      },
+      {
+        "text": "One more makes three and ends the game.",
+        "move": {
+          "add": 1
+        }
+      }
+    ]
   }
 }

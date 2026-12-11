@@ -137,7 +137,9 @@ See [the match contract](docs/match-kinds.md).
 
 - Games are published through **POST /games** (see
   docs/agent-game-import.md): one call carries the server code, declarative UI
-  package, schemas, unit cases and all translations. Both POST creation
+  package, schemas, unit cases, guided walkthrough and all translations.
+  Every game offers a Walkthrough next to its rules. It plays a legal sequence
+  on the board and explains the objective and the reason for each move. Both POST creation
   routes reject updates. **PATCH /games/{game_id}** is the single content
   update API: provide the game's secret or the master password, and only
   the content fields to change. Only the game's secret hash is stored.

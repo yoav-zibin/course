@@ -55,6 +55,7 @@ def payload(walkthrough=WALKTHROUGH):
     body = json.loads((EXAMPLES / 'agent-game.json').read_text())
     from game_platform.declarative_ui import client_document
     body['client_code'] = client_document(body['declarative_ui'])
+    body.pop('walkthrough', None)
     if walkthrough is not None:
         body['walkthrough'] = walkthrough
     body['translations'] = translations_for(body)
@@ -71,12 +72,14 @@ def test_import_model_accepts_a_walkthrough():
     assert body.walkthrough.steps[1].move == {'add': 1}
 
 
-def test_import_model_walkthrough_is_optional():
-    body = GameImport.model_validate(payload(walkthrough=None))
-    assert body.walkthrough is None
+def test_import_model_requires_a_walkthrough():
+    with pytest.raises(ValidationError, match='walkthrough'):
+        GameImport.model_validate(payload(walkthrough=None))
 
 
 @pytest.mark.parametrize('walkthrough', [
+    {'steps': [{'text': 'Only narration.'}]},
+    {'steps': [{'text': '  ', 'move': {}}]},
     {'steps': []},                                                   # no steps
     {'steps': [{'move': None}]},                                    # step without a blurb
     {'steps': [{'text': '', 'move': None}]},                         # empty blurb
@@ -118,11 +121,12 @@ def test_import_with_walkthrough_is_published_and_served(api):
     assert fetched['walkthrough'] == WALKTHROUGH
 
 
-def test_import_without_walkthrough_serves_none(api):
+@pytest.mark.parametrize('route', ['/games', '/games/declarative'])
+def test_import_without_walkthrough_is_rejected(api, route):
     owner = api.new_user('Owner')
-    result = api.request('POST', '/games', as_user=owner, json=payload(walkthrough=None))
-    assert result.status_code == 201, result.text
-    assert 'walkthrough' not in result.json()
+    result = api.request('POST', route, as_user=owner, json=payload(walkthrough=None))
+    assert result.status_code == 422
+    assert 'walkthrough' in result.text
 
 
 # --- Phase 2: the publish replay against the game's own server code. ---
@@ -136,6 +140,32 @@ def counter():
 def test_replay_accepts_a_legal_script():
     server_code, schemas = counter()
     assert replay_walkthrough(server_code, schemas, WALKTHROUGH, [1]) == []
+
+
+def test_walkthrough_seeds_and_move_counts_match_the_portal(monkeypatch):
+    from game_platform import game_walkthrough
+
+    calls = []
+
+    class RecordingLogic:
+        def __init__(self, *args, **kwargs):
+            pass
+
+        def call(self, name, *args, ctx, seed):
+            calls.append((name, ctx['move_count'], seed))
+            return {'state': {}, 'turn': [ctx['players'][0]['id']]}
+
+    monkeypatch.setattr(game_walkthrough, 'GameLogic', RecordingLogic)
+    script = {'seed': 2**32 - 1, 'vary_seed': True, 'steps': [
+        {'text': 'Opening.'}, {'text': 'First move.', 'move': {}},
+        {'text': 'Pause here.'}, {'text': 'Second move.', 'move': {}},
+    ]}
+    assert replay_walkthrough('', {}, script, [1]) == []
+    assert calls == [
+        ('newMatch', 0, 2**32 - 1), ('viewFor', 0, 2**32 - 1),
+        ('applyMove', 0, 0), ('viewFor', 1, 2**32 - 1),
+        ('applyMove', 1, 1), ('viewFor', 2, 2**32 - 1),
+    ]
 
 
 def test_replay_rejects_an_illegal_move_and_names_the_step():
@@ -206,8 +236,17 @@ def _patch(api, owner, game_id, secret, **fields):
 
 def test_patch_adds_a_walkthrough_to_an_existing_game(api):
     owner = api.new_user('Owner')
-    body = payload(walkthrough=None)
-    game = _create(api, owner, body)
+    body = payload()
+    model = GameImport.model_validate(body)
+    package = prepare(model)
+    del package['walkthrough']
+    for locale, translation in translations_for(payload(walkthrough=None)).items():
+        package['translations'][locale] = translation
+    legacy = api.platform.import_agent_game(
+        name=model.name, description=model.description, rules=model.game_rules(),
+        code=model.client_code, server_code=model.server_code, game_schemas=model.game_schemas(),
+        import_package=package)
+    game = api.ok('GET', f'/games/{legacy.id}')
     assert 'walkthrough' not in game
     result = _patch(api, owner, game['id'], body['game_addition_request_id_and_secret'],
                     walkthrough=WALKTHROUGH, translations=payload()['translations'])
@@ -224,7 +263,7 @@ def test_patch_walkthrough_and_translations_together(api):
         {'text': 'Once more, to two.', 'move': {'add': 1}},
     ]}
     owner = api.new_user('Owner')
-    body = payload(walkthrough=None)
+    body = payload()
     game = _create(api, owner, body)
     covered = payload(walkthrough=None)
     covered['walkthrough'] = second
@@ -253,7 +292,7 @@ def test_patch_unrelated_field_keeps_the_walkthrough(api):
 
 def test_patch_rejects_an_illegal_walkthrough_and_names_the_step(api):
     owner = api.new_user('Owner')
-    body = payload(walkthrough=None)
+    body = payload()
     game = _create(api, owner, body)
     broken = {'steps': [
         {'text': 'Add two at once.', 'move': {'add': 2}},
@@ -265,4 +304,4 @@ def test_patch_rejects_an_illegal_walkthrough_and_names_the_step(api):
     assert result.status_code == 422, result.text
     assert 'step 1' in result.text
     fetched = api.ok('GET', f"/games/{game['id']}")
-    assert 'walkthrough' not in fetched
+    assert fetched['walkthrough'] == WALKTHROUGH

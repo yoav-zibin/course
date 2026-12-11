@@ -1,7 +1,7 @@
 import {t} from '../platform/i18n';
 import type {Json, StateMessage} from './types';
 
-/* Guided walkthroughs: a game's optional declared script of blurbs and
+/* Guided walkthroughs: a game's declared script of blurbs and
  * moves, played on its real board one step at a time. The script was
  * already replayed server-side at publication (see game_walkthrough.py),
  * so every move here is legal in sequence; the local rules runner remains
@@ -49,9 +49,7 @@ export interface WalkthroughCurrent {
   isLast: boolean;
 }
 
-/* The served game detail carries the walkthrough only for games that
- * declare one. Anything malformed is treated as absent: the entry point
- * simply never appears. */
+/* Catalog summaries and pre-walkthrough cached versions can omit the script. */
 export function walkthroughOf(game: {walkthrough?: unknown} | null | undefined): WalkthroughData | null {
   const raw = game?.walkthrough as any;
   if (!raw || typeof raw !== 'object' || !Array.isArray(raw.steps) || !raw.steps.length) return null;

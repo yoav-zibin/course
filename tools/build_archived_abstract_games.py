@@ -6,6 +6,11 @@ import argparse
 import json
 from pathlib import Path
 
+if __package__:
+    from .reviewed_walkthrough import walkthrough_strings
+else:
+    from reviewed_walkthrough import walkthrough_strings
+
 PACKAGES = Path(__file__).resolve().parents[1] / "games" / "declarative"
 LOCALES = ("en", "es", "fr", "de", "pt", "zh", "hi", "ar")
 # Columns, rows, cell size, background, board, first player, second player.
@@ -1208,6 +1213,7 @@ def build_chomp(package):
             translated["game_logic_rules"] = rules[index]
             translated["game_ui_rules"] = instructions[index]
             translated["tutorial_strings"] = {
+                **walkthrough_strings(package, locale),
                 "How to play": translated["tutorial_strings"]["How to play"],
                 tip[0]: tip[index],
             }
@@ -1354,6 +1360,7 @@ def build_wythoff(package):
         translated["client_strings"] = table
         translated["game_ui_rules"] = WYTHOFF_INSTRUCTIONS[index]
         translated["tutorial_strings"] = {
+            **walkthrough_strings(package, locale),
             "How to play": translated["tutorial_strings"]["How to play"],
             WYTHOFF_TIP[0]: WYTHOFF_TIP[index],
         }

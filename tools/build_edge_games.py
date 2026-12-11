@@ -14,6 +14,7 @@ from pathlib import Path
 
 from game_platform.game_logic import GameLogic
 from game_platform.tools.game_alternative_names import reviewed_names
+from game_platform.tools.reviewed_walkthrough import include_reviewed_walkthrough
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'games' / 'declarative'
@@ -401,7 +402,7 @@ def package(kind):
         if 'payouts' in result:
             case['expected_payouts'] = result['payouts']
         cases.append(case)
-    return {'all_state_public': kind != 'cartographers', 'name': TITLES[kind][0] + ' (Declarative)', 'description': RULES[kind][0],
+    payload = {'all_state_public': kind != 'cartographers', 'name': TITLES[kind][0] + ' (Declarative)', 'description': RULES[kind][0],
             'alternative_names': reviewed_names(TITLES[kind][0]),
             'game_addition_request_id_and_secret': 'example-only-declarative-' + kind + '-replace-before-publishing',
             'allowed_player_counts': [2], 'server_code': code, 'declarative_ui': specification(kind),
@@ -414,6 +415,7 @@ def package(kind):
                                       'game_logic_rules': RULES[kind][i], 'game_ui_rules': UI_RULES[kind][i],
                                       'tutorial_strings': {RULES[kind][0]: RULES[kind][i]}, 'client_strings': strings(kind, i)}
                              for i, locale in enumerate(LOCALES) if i}}
+    return include_reviewed_walkthrough(payload, DEST / f'{kind}.json')
 
 
 def main():

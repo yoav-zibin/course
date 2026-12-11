@@ -325,6 +325,14 @@ test('full localized instructions remain available between public turns, at game
   await expect(page.locator('html')).toHaveAttribute('lang','ar');await page.getByRole('button',{name:sharedCopy['Close dialog'].ar,exact:true}).click();
   await expect(page.getByTestId('game-instructions')).toContainText(created.translations.ar.game_logic_rules);
   await expect(page.getByTestId('game-instructions')).toContainText(created.translations.ar.game_ui_rules);
+  await page.getByTestId('game-detail-walkthrough').click();
+  const caption=page.getByTestId('walkthrough-text');
+  const steps=created.walkthrough.steps;
+  await expect(caption).toHaveText(created.translations.ar.tutorial_strings[steps[0].text]);
+  await page.getByTestId('walkthrough-next').click();
+  await expect(caption).toHaveText(created.translations.ar.tutorial_strings[steps[1].text]);
+  await expect(page.getByTestId('walkthrough-stage')).toBeVisible();
+  await page.getByTestId('walkthrough-exit').click();
   await selectDrawerItem(page,'account');await page.getByRole('button').filter({hasText:'English'}).last().click();
   await expect(page.locator('html')).toHaveAttribute('lang','en');await page.getByRole('button',{name:'Close dialog',exact:true}).click();
   await expect(page.getByTestId('game-instructions')).toContainText(created.game_logic_rules);

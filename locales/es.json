@@ -567,6 +567,7 @@
   "ui.portal.walkthrough": "Recorrido guiado",
   "ui.walkthrough.back": "← Atrás",
   "ui.walkthrough.next": "Siguiente →",
+  "ui.walkthrough.download": "Descarga la última versión del juego para abrir su recorrido guiado.",
   "ui.walkthrough.exit": "Salir del recorrido",
   "ui.walkthrough.step": "Paso {n} de {total}",
   "ui.walkthrough.no_steps": "El recorrido no tiene pasos",

@@ -60,26 +60,38 @@ class GameTranslation(BaseModel):
 
 
 class WalkthroughStep(BaseModel):
-    """One step of a game's optional guided walkthrough: the blurb shown while
+    """One step of a game's guided walkthrough: the blurb shown while
     the step is on screen, and the move the walkthrough plays to reach it.
     [text] is the blurb's source-language string; like every tutorial string it
     is its own key in the translations' tutorial_strings table. A null [move]
     only narrates: the board stays as the previous step left it."""
     model_config = ConfigDict(extra='forbid', strict=True)
-    text: str = Field(min_length=1, max_length=2000)
+    text: str = Field(min_length=1, max_length=2000, pattern=r'\S')
     move: dict | None = None
 
 
 class Walkthrough(BaseModel):
-    """An optional guided walkthrough: a short scripted lesson the portal plays
+    """A guided walkthrough: a short scripted lesson the portal plays
     on the game's real board, one step at a time, starting from the game's real
     initial state. Steps are replayed against the game's server code during
     validation (see game_walkthrough), so every scripted move must be legal in
-    sequence. Games without one behave exactly as before."""
+    sequence."""
     model_config = ConfigDict(extra='forbid', strict=True)
+    seed: int = Field(default=0, ge=0, le=0xffffffff, exclude_if=lambda value: value == 0,
+                      description="Deterministic starting seed for this example.")
     vary_seed: bool = Field(default=False, exclude_if=lambda value: not value,
                            description="Use a distinct deterministic dice or shuffle seed for each move.")
-    steps: list[WalkthroughStep] = Field(min_length=1, max_length=50)
+    steps: list[WalkthroughStep] = Field(
+        min_length=1, max_length=50,
+        json_schema_extra={'contains': {'required': ['move'], 'properties': {'move': {'type': 'object'}}}},
+    )
+
+    @field_validator('steps')
+    @classmethod
+    def _demonstrates_a_move(cls, steps):
+        if not any(step.move is not None for step in steps):
+            raise ValueError('a walkthrough must demonstrate at least one move')
+        return steps
 
 
 GameCategoryId = Literal[tuple(row.id for row in game_categories() if row.id not in COMPUTED_CATEGORIES)]
@@ -116,10 +128,7 @@ class GameImport(BaseModel):
     rules: str = Field(min_length=1, max_length=20000)
     ui_instructions: str = Field(min_length=1, max_length=20000)
     tutorial: dict
-    # Optional guided walkthrough (see Walkthrough). Stored in the import
-    # package and served with the game detail; the portal offers it next to
-    # How to play. Omit it and the game has no walkthrough.
-    walkthrough: Walkthrough | None = None
+    walkthrough: Walkthrough
     images: list[dict] = Field(min_length=4, max_length=6)
     unit_tests: dict
     # The game's texts translated into every language but the one it is written in:

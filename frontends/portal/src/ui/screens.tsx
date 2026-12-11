@@ -261,9 +261,6 @@ export function GameDetail() {
   };
   const hasInstructions=[game.tutorial_text,game.game_logic_rules,game.game_ui_rules]
     .some(value=>typeof value==='string'&&value.trim());
-  // A walkthrough needs the full downloaded package: catalog summaries
-  // carry neither the script's board nor the rules it plays through.
-  const hasWalkthrough=Boolean(walkthroughOf(game)&&game.server_code&&game.declarative_ui);
   const counts=game.allowed_player_counts;
   const multiplayerCounts=counts.filter(count=>count>1);
   const defaultPlayers=multiplayerCounts.length?Math.min(...multiplayerCounts):counts[0];
@@ -328,14 +325,25 @@ export function GameDetail() {
         <View style={s.modeAction}><Button disabled={Boolean(starting)||!p.network} onPress={()=>chooseMode('random')}>{starting==='random'?copyText('Finding a match…'):randomLabel}</Button></View>
     </Card>,
   ].filter(Boolean);
-  if(walkthroughOpen&&hasWalkthrough){
+  if(walkthroughOpen){
+    const walkthrough=walkthroughOf(game);
+    if(!game.server_code||!game.declarative_ui||!walkthrough){
+      return <Card>
+        <Title small>{t('ui.portal.walkthrough','Walkthrough')}</Title>
+        <Copy accessibilityLiveRegion="polite">{p.selectedGameLoading
+          ? t('ui.state.loading','Loading…')
+          : t('ui.walkthrough.download','Download the latest version of this game to open its walkthrough.')}</Copy>
+        <Row><Button compact secondary onPress={()=>setWalkthroughOpen(false)}>{t('ui.walkthrough.exit','Exit walkthrough')}</Button>
+          {!p.selectedGameLoading&&<Button compact onPress={()=>run(()=>p.actions.selectGame(game.id))}>{t('ui.action.retry','Retry')}</Button>}</Row>
+      </Card>;
+    }
     const {Walkthrough}=require('./Walkthrough') as typeof import('./Walkthrough');
-    return <Walkthrough key={`${game.id}:${game.version}`} game={game} onExit={()=>setWalkthroughOpen(false)}/>;
+    return <Walkthrough key={`${game.id}:${game.version}`} game={game} data={walkthrough} onExit={()=>setWalkthroughOpen(false)}/>;
   }
   return <>
     <Card style={{borderTopWidth:3,borderTopColor:colors.purple}}>
       <Row style={{justifyContent:'space-between',alignItems:'flex-start',flexWrap:'nowrap'}}><View style={{flex:1,minWidth:0,gap:8}}><Title>{game.name}</Title><Copy muted>{game.description}</Copy>{game.renderer_type!=='html'&&<GameRating gameId={game.id}/>}{counts.length===1&&<Copy small style={{color:colors.blue}}>{playerCountLabel(counts[0])}</Copy>}</View>{game.renderer_type!=='html'&&<Pressable testID="game-favorite-toggle" accessibilityRole="button" accessibilityLabel={favoriteLabel} accessibilityState={{checked:isFavorite,busy:favoriteSaving,disabled:favoriteSaving}} disabled={favoriteSaving} onPress={toggleFavorite} style={({pressed})=>[s.favoriteButton,pressed&&{opacity:0.7}]}><Copy style={{fontSize:32,lineHeight:38,fontWeight:'700',color:isFavorite?'#ffd43b':'#fff',textShadowColor:'#000',textShadowOffset:{width:0,height:1},textShadowRadius:2}}>{isFavorite?'★':'☆'}</Copy></Pressable>}</Row>
-      <Row><Button secondary compact testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button>{hasWalkthrough&&<Button compact testID="game-detail-walkthrough" onPress={()=>setWalkthroughOpen(true)}>{t('ui.portal.walkthrough','Walkthrough')}</Button>}</Row>
+      <Row><Button secondary compact testID="game-detail-rules" expanded={rulesExpanded} onPress={()=>setRulesExpanded(value=>!value)}>{t('ui.game.rules','How to play')}</Button><Button compact testID="game-detail-walkthrough" onPress={()=>setWalkthroughOpen(true)}>{t('ui.portal.walkthrough','Walkthrough')}</Button></Row>
       {rulesExpanded&&(hasInstructions
         ? <GameInstructions game={game}/>
         : <Copy muted accessibilityLiveRegion="polite">{p.selectedGameLoading

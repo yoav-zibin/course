@@ -16,6 +16,7 @@ import re
 
 from game_platform.game_logic import GameLogic
 from game_platform.tools.game_alternative_names import reviewed_names
+from game_platform.tools.reviewed_walkthrough import include_reviewed_walkthrough
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'games' / 'declarative'
@@ -422,6 +423,7 @@ def package_with_fixtures():
                                       'game_logic_rules': RULES[i], 'game_ui_rules': UI_RULES[i],
                                       'tutorial_strings': {RULES[0]: RULES[i]}, 'client_strings': strings(i)}
                              for i, locale in enumerate(LOCALES) if i}}
+    include_reviewed_walkthrough(payload, DEST / 'backgammon.json')
     return payload, combined_cases
 
 

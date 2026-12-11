@@ -17,6 +17,7 @@ from pathlib import Path
 from game_platform.game_logic import GameLogic
 from game_platform.tools.build_declarative_carioca import asset, card_assets, card_piece_types, ring_svg
 from game_platform.tools.game_alternative_names import reviewed_names
+from game_platform.tools.reviewed_walkthrough import include_reviewed_walkthrough
 
 ROOT = Path(__file__).resolve().parents[1]
 DEST = ROOT / 'games' / 'declarative'
@@ -264,7 +265,7 @@ def package():
         if 'outcome' in after:
             case['expected_outcome'] = after['outcome']
         cases.append(case)
-    return {'name': NAMES[0], 'alternative_names': reviewed_names(NAMES[0]), 'description': DESCRIPTIONS[0],
+    payload = {'name': NAMES[0], 'alternative_names': reviewed_names(NAMES[0]), 'description': DESCRIPTIONS[0],
             'allowed_player_counts': [2, 3, 4, 5, 6], 'all_state_public': False,
             'server_code': code, 'declarative_ui': specification(),
             'game_addition_request_id_and_secret': f'example-only-declarative-{KIND}-replace-before-publishing',
@@ -276,6 +277,7 @@ def package():
                                       'game_logic_rules': RULES[i], 'game_ui_rules': UI_RULES[i],
                                       'tutorial_strings': {RULES[0]: RULES[i]}, 'client_strings': strings(i)}
                              for i, locale in enumerate(LOCALES) if i}}
+    return include_reviewed_walkthrough(payload, DEST / f'{KIND}.json')
 
 
 def main():

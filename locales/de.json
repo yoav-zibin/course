@@ -567,6 +567,7 @@
   "ui.portal.walkthrough": "Geführte Tour",
   "ui.walkthrough.back": "← Zurück",
   "ui.walkthrough.next": "Weiter →",
+  "ui.walkthrough.download": "Lade die aktuelle Version des Spiels herunter, um die Einführung zu öffnen.",
   "ui.walkthrough.exit": "Tour beenden",
   "ui.walkthrough.step": "Schritt {n} von {total}",
   "ui.walkthrough.no_steps": "Die Tour hat keine Schritte",

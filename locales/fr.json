@@ -567,6 +567,7 @@
   "ui.portal.walkthrough": "Visite guidée",
   "ui.walkthrough.back": "← Retour",
   "ui.walkthrough.next": "Suivant →",
+  "ui.walkthrough.download": "Téléchargez la dernière version du jeu pour ouvrir sa visite guidée.",
   "ui.walkthrough.exit": "Quitter la visite",
   "ui.walkthrough.step": "Étape {n} sur {total}",
   "ui.walkthrough.no_steps": "La visite n'a aucune étape",

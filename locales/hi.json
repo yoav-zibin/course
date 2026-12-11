@@ -567,6 +567,7 @@
   "ui.portal.walkthrough": "चरण-दर-चरण परिचय",
   "ui.walkthrough.back": "← पीछे",
   "ui.walkthrough.next": "आगे →",
+  "ui.walkthrough.download": "मार्गदर्शिका खोलने के लिए इस खेल का नवीनतम संस्करण डाउनलोड करें।",
   "ui.walkthrough.exit": "परिचय समाप्त करें",
   "ui.walkthrough.step": "चरण {n} / {total}",
   "ui.walkthrough.no_steps": "परिचय में कोई चरण नहीं है",

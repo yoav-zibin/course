@@ -567,6 +567,7 @@
   "ui.portal.walkthrough": "Walkthrough",
   "ui.walkthrough.back": "← Back",
   "ui.walkthrough.next": "Next →",
+  "ui.walkthrough.download": "Download the latest version of this game to open its walkthrough.",
   "ui.walkthrough.exit": "Exit walkthrough",
   "ui.walkthrough.step": "Step {n} of {total}",
   "ui.walkthrough.no_steps": "Walkthrough has no steps",
