@@ -9,7 +9,7 @@ import {deleteMatchesBulk, type BulkTarget} from '../ui/match-bulk-delete';
 import type {InviteShareChannel} from './invite-sharing';
 import {withoutPersonalReferral} from './account-data';
 import { useSyncExternalStore } from 'react';
-import { PortalApi, ApiError, ApiTimeoutError, InactiveSignInError } from './api';
+import { PortalApi, ApiError, ApiTimeoutError, InactiveSignInError, OfflineReadError } from './api';
 import {recordDiagnosticEvent,recordDiagnosticLog,setDiagnosticScope} from './diagnostics';
 import { AccountRepository, emptyAccountData, equal, requestId } from './repository';
 import {protectedResponsePaths, matchRetentionPriority} from './cache-policy';
@@ -321,7 +321,7 @@ export class PortalStore {
     const unknown = matchId ? this.unknownOnlineMoves.get(matchId) : undefined;
     if (this.localOnly) { if (allowCached && Object.hasOwn(this.data.responses, path)) return this.cached(path); throw new TypeError('This device launch is offline.'); }
     try {
-      if (!isOnline() || Date.now() < this.retryAfter) throw new TypeError('Offline');
+      if (!isOnline() || Date.now() < this.retryAfter) throw new OfflineReadError('Offline');
       let result;
       try {
         result=await this.api.request('GET',path,undefined,this.state.account,undefined,linkOpen,retryTimeout?8000:undefined);

@@ -1,4 +1,5 @@
 import {AccountScopeChangedError} from '../core/account-scope';
+import {OfflineReadError} from '../core/api';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import type {usePortal} from '../core';
 import {copyText} from '../platform/i18n';
@@ -49,7 +50,9 @@ export function createMatchHistoryController(options:HistoryOptions){
   const recordError=(reason:unknown,expectedScope:string)=>{
     if(reason instanceof AccountScopeChangedError||disposed||scope!==expectedScope||options.snapshot().scope!==expectedScope)return;
     const failure=reason instanceof Error?reason:new Error(String(reason));
-    error=failure.message;options.onError?.(failure);changed();
+    error=failure.message;
+    if(!(failure instanceof OfflineReadError))options.onError?.(failure);
+    changed();
   };
   async function show(index:number|null,expectedScope:string,token:number,action:HistoryAction){
     if(!valid(expectedScope,token)||pendingAction||!options.snapshot().ready)return null;

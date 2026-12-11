@@ -4,6 +4,7 @@ import type { Account } from './types';
 import { readCampaignCode } from './attribution';
 export class ApiError extends Error { constructor(public status: number, message: string, public detail?: any) { super(message); } }
 export class ApiTimeoutError extends Error { name='ApiTimeoutError'; }
+export class OfflineReadError extends TypeError {}
 export class InactiveSignInError extends Error { name='InactiveSignInError'; }
 export class PortalApi {
   constructor(public baseUrl: string, private locale: () => string = () => 'en', public fetcher: typeof fetch = fetch) {}

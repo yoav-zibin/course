@@ -1,5 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {OfflineReadError} from '../src/core/api';
 import {createMatchHistoryController} from '../src/ui/matchHistory';
 
 function fixture(total=3){
@@ -32,6 +33,20 @@ test('fresh boards disable empty history and live end controls; forward and end 
   await f.history.seek('previous');assert.equal(f.history.state().position,2);
   await f.history.seek('next');assert.deepEqual(f.calls,[0,1,null,2,null]);
   assert.equal(f.history.state().atEnd,true);assert.equal(f.errors.length,0);
+});
+
+test('offline replay keeps its message without reporting a game failure',async()=>{
+  const f=fixture();
+  f.setReply(async()=>{throw new OfflineReadError('Offline');});
+  await f.history.seek('previous');
+  assert.equal(f.history.error(),'Offline');
+  assert.equal(f.history.state().disabled,false);
+  assert.deepEqual(f.errors,[]);
+
+  const unexpected=new Error('History read failed');
+  f.setReply(async()=>{throw unexpected;});
+  await f.history.seek('previous');
+  assert.deepEqual(f.errors,[unexpected]);
 });
 
 test('one in-flight request blocks repeated transport presses until it finishes',async()=>{
