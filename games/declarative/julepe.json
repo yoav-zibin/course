@@ -5936,7 +5936,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "Jugador 2 · Juego\nElige jugar. Dos triunfos en la mano de apertura ofrecen la oportunidad de alcanzar el objetivo.",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "Jugador 3 · Juego\nEl siguiente jugador también entra para disputar el bote.",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "Jugador 1 · Paso\nEl crupier pasa, dejando las dos manos activas para intercambiar y jugar.",
-        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "Jugador 3 · Paso\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 0 / 6 / 16, en orden de asiento. Ganará el jugador 3."
+        "Player 3 · Pass\nThe result will depend on the points earned when this trick settles the hand. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "Jugador 3 · Paso\nEl resultado dependerá de los puntos ganados al decidirse la mano con esta baza. Las puntuaciones finales serán 0 / 6 / 16, en orden de asiento. Ganará el jugador 3."
       },
       "client_strings": {
         "current_trick": "Baza actual: abre {name}",
@@ -6054,7 +6054,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "Joueur 2 · Je joue\nChoisissez de jouer. Deux atouts dans la main d'ouverture offrent une chance d'atteindre la cible.",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "Joueur 3 · Je joue\nLe prochain joueur entre également pour contester le pot.",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "Joueur 1 · Je passe\nLe croupier passe, laissant les deux mains actives pour échanger et jouer.",
-        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "Joueur 3 · Je passe\nCe coup déclenchera le décompte final. Les scores finaux seront de 0 / 6 / 16, dans l’ordre des joueurs. Le joueur 3 remportera la partie."
+        "Player 3 · Pass\nThe result will depend on the points earned when this trick settles the hand. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "Joueur 3 · Je passe\nLe résultat dépendra de la valeur des points attribués quand cette levée décide de la donne. Les scores finaux seront de 0 / 6 / 16, dans l’ordre des joueurs. Le joueur 3 remportera la partie."
       },
       "client_strings": {
         "current_trick": "Levée en cours — ouverte par {name}",
@@ -6172,7 +6172,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "Spieler 2 · Spielen\nWählen Sie zu spielen. Zwei Trumpfe in der öffnenden Hand bieten eine Chance, das Ziel zu erreichen.",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "Spieler 3 · Spielen\nDer nächste Spieler tritt auch ein, um den Pot zu bestreiten.",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "Spieler 1 · Passen\nDer Dealer geht, so dass die beiden aktiven Hände zu tauschen und zu spielen.",
-        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "Spieler 3 · Passen\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 0 / 6 / 16 betragen. Spieler 3 wird gewinnen."
+        "Player 3 · Pass\nThe result will depend on the points earned when this trick settles the hand. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "Spieler 3 · Passen\nFür das Ergebnis zählt die Punktvergabe beim Abschluss des Blatts durch diesen Stich. Die Endstände werden in Sitzreihenfolge 0 / 6 / 16 betragen. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "current_trick": "Aktueller Stich — ausgespielt von {name}",
@@ -6290,7 +6290,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "Jogador 2 · Jogo\nEscolha jogar. Dois trunfos na mão de abertura oferecem uma chance de alcançar o alvo.",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "Jogador 3 · Jogo\nO próximo jogador também entra para competir com o pote.",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "Jogador 1 · Passo\nO traficante passa, deixando as duas mãos ativas para trocar e jogar.",
-        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "Jogador 3 · Passo\nEsta jogada dará início à contagem final. Os placares finais serão 0 / 6 / 16, na ordem dos assentos. O jogador 3 vencerá."
+        "Player 3 · Pass\nThe result will depend on the points earned when this trick settles the hand. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "Jogador 3 · Passo\nO resultado dependerá de os pontos ganhos quando esta vaza decide a mão. Os placares finais serão 0 / 6 / 16, na ordem dos assentos. O jogador 3 vencerá."
       },
       "client_strings": {
         "current_trick": "Vaza atual — aberta por {name}",
@@ -6408,7 +6408,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "玩家 2 · 开打\n选择玩耍。开球手中两把王牌 提供了达到目标的机会。",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "玩家 3 · 开打\n下一个玩家也进入该游戏场,以参加比赛。",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "玩家 1 · 过牌\n交易商通过,让两只手交换和玩耍。",
-        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "玩家 3 · 过牌\n这一步将触发最终计分。 按座位顺序，最终得分将为0 / 6 / 16。 玩家3将获胜。"
+        "Player 3 · Pass\nThe result will depend on the points earned when this trick settles the hand. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "玩家 3 · 过牌\n胜负将取决于这最后一墩结算本副牌时所得的分数。 按座位顺序，最终得分将为0 / 6 / 16。 玩家3将获胜。"
       },
       "client_strings": {
         "current_trick": "当前墩——由 {name} 领出",
@@ -6526,7 +6526,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "खिलाड़ी 2 · खेलूँगा\nखेलने का विकल्प। खुले हाथ में दो ट्रिप्स लक्ष्य तक पहुंचने का मौका प्रदान करते हैं।",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "खिलाड़ी 3 · खेलूँगा\nअगले खिलाड़ी भी बोतल के लिए प्रतिस्पर्धा करने के लिए प्रवेश करता है।",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "खिलाड़ी 1 · पास\nविक्रेता पारित होता है, दोनों सक्रिय हाथों को विनिमय और खेलने के लिए छोड़ देता है।",
-        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "खिलाड़ी 3 · पास\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 0 / 6 / 16 होंगे। खिलाड़ी 3 जीतेगा।"
+        "Player 3 · Pass\nThe result will depend on the points earned when this trick settles the hand. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "खिलाड़ी 3 · पास\nनतीजा इस आखिरी हाथ से तय हुई बाज़ी के अंक से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 0 / 6 / 16 होंगे। खिलाड़ी 3 जीतेगा।"
       },
       "client_strings": {
         "current_trick": "वर्तमान बाज़ी — {name} ने चली",
@@ -6644,7 +6644,7 @@
         "Player 2 · Play\nChoose to play. Two trumps in the opening hand offer a chance to reach the target.": "اللاعب 2 · ألعب\nاختر اللعب. اثنين من الرابحة في اليد الافتتاحية توفر فرصة للوصول إلى الهدف.",
         "Player 3 · Play\nThe next player also enters to contest the pot.": "اللاعب 3 · ألعب\nاللاعب التالي يدخل أيضا لمنافسة وعاء.",
         "Player 1 · Pass\nThe dealer passes, leaving the two active hands to exchange and play.": "اللاعب 1 · أمرّر\nيمر التاجر ، تاركاً اليدين النشطتين للتبادل واللعب.",
-        "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "اللاعب 3 · أمرّر\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 0 / 6 / 16 بحسب ترتيب المقاعد. سيفوز اللاعب 3."
+        "Player 3 · Pass\nThe result will depend on the points earned when this trick settles the hand. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win.": "اللاعب 3 · أمرّر\nستتحدد النتيجة بحسب النقاط المكتسبة عند حسم التوزيعة بهذه اللمّة. ستكون النقاط النهائية 0 / 6 / 16 بحسب ترتيب المقاعد. سيفوز اللاعب 3."
       },
       "client_strings": {
         "current_trick": "الجولة الحالية — بدأها {name}",
@@ -7042,7 +7042,7 @@
         "move": {
           "pass": true
         },
-        "text": "Player 3 · Pass\nThis play will trigger final scoring. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win."
+        "text": "Player 3 · Pass\nThe result will depend on the points earned when this trick settles the hand. The final scores will be 0 / 6 / 16 in seat order. Player 3 will win."
       }
     ]
   }

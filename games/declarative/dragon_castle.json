@@ -4055,7 +4055,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "تأخذ البلاط المكشوف من أعلى أرضية متاحة. إزالة التغييرات التي البلاط مجانا.",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "اتخاذ البلاط مطابقة المكشوفة كجزء الثاني من العمل. زوج مطابقة يمنحك اثنين من البلاط لوضع.",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "ضع البلاط الأول على اللوحة الشخصية ، تاركًا مساحة مجاورة لمجموعة من نفس النوع.",
-        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "إنهاء الدور. سيؤدي إنهاء هذا الدور إلى تشغيل العد النهائي للنقاط من قلاع اللاعبين. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 19 – 22."
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "إنهاء الدور. بإنهاء الدور يبدأ حساب القلاع النهائي. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: 19 – 22."
       },
       "client_strings": {
         "activate": "استخدم قوة الروح",
@@ -4187,7 +4187,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "Nehmen Sie eine freiliegende Fliesen aus dem höchsten verfügbaren Boden. Seine Entfernung ändert sich, welche Fliesen frei sind.",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "Nehmen Sie eine freiliegende passende Fliese als zweiten Teil der Aktion. Ein passendes Paar gibt Ihnen zwei Fliesen zu platzieren.",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "Legen Sie die erste Kachel auf das persönliche Brett, so dass angrenzender Raum für eine Gruppe der gleichen Art.",
-        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "Zug beenden. Ende dieses Zuges wird die endgültige Anzahl der Punkte von den Spielern auslösen . Mit diesem Zug gewinnt P2. Endstand: 19 – 22."
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "Zug beenden. Mit dem Zugende beginnt die Schlusswertung der Burgen. Mit diesem Zug gewinnt P2. Endstand: 19 – 22."
       },
       "client_strings": {
         "activate": "Geisterkraft einsetzen",
@@ -4319,7 +4319,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "Tome una baldosa expuesta del piso más alto disponible. Su eliminación cambia que las baldosas son libres.",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "Tome una ficha de juego expuesta como la segunda parte de la acción. Un par de coincidencia le da dos fichas para colocar.",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "Colocar la primera ficha en el tablero personal, dejando espacio adyacente para un grupo del mismo tipo.",
-        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "Terminar turno. Terminar este turno desencadenará el recuento final de puntos de los castillos de los jugadores. Esta jugada dará la victoria a P2. Marcador final: 19 – 22."
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "Terminar turno. Cerrar el turno activará la puntuación final de los castillos. Esta jugada dará la victoria a P2. Marcador final: 19 – 22."
       },
       "client_strings": {
         "activate": "Usar este poder",
@@ -4451,7 +4451,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "Prenez une tuile exposée du plus haut plancher disponible. Son enlèvement change quels carreaux sont gratuits.",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "Prenez une tuile de correspondance exposée comme la deuxième partie de l'action. Une paire de correspondance vous donne deux tuiles à placer.",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "Placez la première tuile sur le tableau personnel, laissant de l'espace adjacent pour un groupe du même genre.",
-        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "Terminer le tour. Finir ce tour déclenchera le compte final des points des châteaux joueurs. Ce coup donnera la victoire à P2. Score final : 19 – 22."
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "Terminer le tour. Clore le tour déclenchera le décompte final des châteaux. Ce coup donnera la victoire à P2. Score final : 19 – 22."
       },
       "client_strings": {
         "activate": "Utiliser ce pouvoir",
@@ -4583,7 +4583,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "इसके हटाए गए परिवर्तन जो टाइल मुक्त हैं ।",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "जोड़ के दूसरे भाग के रूप में जोड़ दिए गए टाइल को जोड़ो को आप दोनो टाइलों को स्थान पर देते हैं.",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "व्यक्तिगत बोर्ड पर प्रथम टाइल रखें, एक ही तरह के समूह के लिए के नज़दीकी स्थान छोड़कर.",
-        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "बारी समाप्त करें. इस मोड़ को खत्म करने से खिलाड़ियों के महल से बिन्दुओं की अंतिम गिनती शुरू होगी । इस चाल से P2 जीतेंगे। अंतिम स्कोर 19 – 22 होगा।"
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "बारी समाप्त करें. बारी खत्म करते ही किलों की अंतिम गिनती होगी। इस चाल से P2 जीतेंगे। अंतिम स्कोर 19 – 22 होगा।"
       },
       "client_strings": {
         "activate": "यह आत्मा शक्ति उपयोग करें",
@@ -4715,7 +4715,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "Pegue um azulejo exposto do piso mais alto disponível. Sua remoção muda que azulejos são livres.",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "Tome uma telha exposta que combina como a segunda parte da ação. Um par que combina dá-lhe duas telhas para colocar.",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "Coloque o primeiro azulejo na placa pessoal, deixando espaço adjacente para um grupo do mesmo tipo.",
-        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "Terminar turno. Terminando esta curva irá desencadear a contagem final de pontos dos castelos de jogadores. Esta jogada dará a vitória a P2. Placar final: 19 – 22."
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "Terminar turno. Encerrar o turno iniciará a pontuação final dos castelos. Esta jogada dará a vitória a P2. Placar final: 19 – 22."
       },
       "client_strings": {
         "activate": "Usar este poder",
@@ -4847,7 +4847,7 @@
         "Take an exposed tile from the highest available floor. Its removal changes which tiles are free.": "从最高可用楼层取一个暴露的瓷砖。它会移动一些变化,而瓷砖是空的。",
         "Take an exposed matching tile as the second part of the action. A matching pair gives you two tiles to place.": "将一个曝光匹配的瓷砖作为动作的第二部分。 匹配的对可以给你们两个瓦片。",
         "Place the first tile on the personal board, leaving adjacent space for a group of the same kind.": "在个人版面上放置第一个牌,为同类组留有相邻空间。",
-        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "结束回合. 结束这一转折将触发玩家城堡最后点数的计算。 这一步将让 P2 获胜。 最终比分为 19 – 22。"
+        "Finish turn. Ending this turn will trigger the final count of points from the players’ castles. This move will give P2 the win. Final score: 19 – 22.": "结束回合. 结束回合后将结算双方城堡的分数。 这一步将让 P2 获胜。 最终比分为 19 – 22。"
       },
       "client_strings": {
         "activate": "使用此精灵能力",

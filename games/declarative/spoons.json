@@ -1537,7 +1537,7 @@
         "Pass A♥. Pass a card along to keep a different rank in hand. A hand changes one card at a time.": "Pasar A♥. Pasa una carta para mantener un rango diferente en la mano. Una mano cambia una carta a la vez.",
         "Pass 6♣. The next player also passes a card. Watching what arrives helps decide which rank to collect.": "Pasar 6♣. El siguiente jugador también pasa una carta. Ver lo que llega ayuda a decidir qué rango a recoger.",
         "Pass 7♥. Keep passing toward a set of four. You also need to watch for someone else taking the first spoon.": "Pasar 7♥. Siga pasando hacia un conjunto de cuatro. También necesita vigilar a alguien más tomando la primera cuchara.",
-        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "Pasar 10♥. El límite de movimiento se alcanzará. El jugador sin letras de penalización terminará por delante. Esta jugada dará la victoria a P1."
+        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "Pasar 10♥. Se alcanzará el límite de jugadas. Quedará por delante quien no tiene letras de penalización. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "title": "Cucharas (3–8 jugadores)",
@@ -1583,7 +1583,7 @@
         "Pass A♥. Pass a card along to keep a different rank in hand. A hand changes one card at a time.": "Passer A♥. Passez une carte le long pour garder un rang différent dans la main. Une main change une carte à la fois.",
         "Pass 6♣. The next player also passes a card. Watching what arrives helps decide which rank to collect.": "Passer 6♣. Le joueur suivant passe également une carte. Regarder ce qui arrive aide à décider quel rang à collecter.",
         "Pass 7♥. Keep passing toward a set of four. You also need to watch for someone else taking the first spoon.": "Passer 7♥. Continuez à passer vers un ensemble de quatre. Vous devez également regarder quelqu'un d'autre prendre la première cuillère.",
-        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "Passer 10♥. La limite de déplacement sera atteinte. Le joueur sans lettres de pénalité finira devant. Ce coup donnera la victoire à P1."
+        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "Passer 10♥. La limite de coups sera atteinte. Le joueur sans lettre de pénalité terminera en tête. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "title": "Cuillères (3–8 joueurs)",
@@ -1629,7 +1629,7 @@
         "Pass A♥. Pass a card along to keep a different rank in hand. A hand changes one card at a time.": "A♥ weitergeben. Geben Sie eine Karte mit, um einen anderen Rang in der Hand zu halten. Eine Hand wechselt eine Karte nach der anderen.",
         "Pass 6♣. The next player also passes a card. Watching what arrives helps decide which rank to collect.": "6♣ weitergeben. Der nächste Spieler passiert auch eine Karte. Zu beobachten, was kommt, hilft zu entscheiden, welchen Rang zu sammeln.",
         "Pass 7♥. Keep passing toward a set of four. You also need to watch for someone else taking the first spoon.": "7♥ weitergeben. Weiter geht es zu einem Satz von vier. Sie müssen auch darauf achten, dass jemand anders den ersten Löffel nimmt.",
-        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "10♥ weitergeben. Die Spieldauer wird erreicht. Der Spieler ohne Strafbriefe wird vor uns fertig. Mit diesem Zug gewinnt P1."
+        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "10♥ weitergeben. Das Zuglimit wird erreicht. Der Spieler ohne Strafbuchstaben liegt vorn. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "title": "Löffel (3–8 Personen)",
@@ -1675,7 +1675,7 @@
         "Pass A♥. Pass a card along to keep a different rank in hand. A hand changes one card at a time.": "Passar A♥. Passe um cartão para manter um ranking diferente na mão. Uma mão muda um cartão de cada vez.",
         "Pass 6♣. The next player also passes a card. Watching what arrives helps decide which rank to collect.": "Passar 6♣. O próximo jogador também passa uma carta. Assistindo o que chega ajuda a decidir qual ranking a coletar.",
         "Pass 7♥. Keep passing toward a set of four. You also need to watch for someone else taking the first spoon.": "Passar 7♥. Continue passando para um conjunto de quatro. Você também precisa olhar para alguém tomando a primeira colher.",
-        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "Passar 10♥. O limite de movimento será atingido. O jogador sem letras de penalização terminará à frente. Esta jogada dará a vitória a P1."
+        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "Passar 10♥. O limite de jogadas será atingido. Ficará à frente quem não tem letras de penalidade. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "title": "Colheres (3–8 jogadores)",
@@ -1721,7 +1721,7 @@
         "Pass A♥. Pass a card along to keep a different rank in hand. A hand changes one card at a time.": "传出 A♥. 将一张牌传给手持不同的级别。 手会一次更改一张牌 。",
         "Pass 6♣. The next player also passes a card. Watching what arrives helps decide which rank to collect.": "传出 6♣. 下一个玩家还传递一张牌。 观察到达的牌子有助于决定要收集的牌子 。",
         "Pass 7♥. Keep passing toward a set of four. You also need to watch for someone else taking the first spoon.": "传出 7♥. 继续向四人组合前进,你还需要看别人拿第一个勺子",
-        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "传出 10♥. 移动限制将达到。 没有罚款信的玩家将提前完成 。 这一步将让 P1 获胜。"
+        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "传出 10♥. 此时将达到步数上限，没有罚字母的玩家排名第一。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "title": "抢勺子 (3–8 人)",
@@ -1767,7 +1767,7 @@
         "Pass A♥. Pass a card along to keep a different rank in hand. A hand changes one card at a time.": "A♥ दें. एक अलग कतार में एक कार्ड रखने के लिए साथ ही एक कार्ड को हाथ से रखना ।",
         "Pass 6♣. The next player also passes a card. Watching what arrives helps decide which rank to collect.": "6♣ दें. अगला खिलाड़ी भी एक कार्ड चलाता है ।",
         "Pass 7♥. Keep passing toward a set of four. You also need to watch for someone else taking the first spoon.": "7♥ दें. एक और व्यक्‍ति को पहले धूपदान लेने की भी ज़रूरत है ।",
-        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "10♥ दें. चाल सीमा पहुंच जाएगी. कोई भी बिट अक्षरा के साथ आगे की अवधि समाप्त नहीं होगा. इस चाल से P1 जीतेंगे।"
+        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "10♥ दें. चालों की सीमा पर बिना दंड अक्षर वाला खिलाड़ी आगे रहेगा। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "title": "चम्मच (3–8 खिलाड़ी)",
@@ -1813,7 +1813,7 @@
         "Pass A♥. Pass a card along to keep a different rank in hand. A hand changes one card at a time.": "مرر A♥. تمرير بطاقة على طول للحفاظ على رتبة مختلفة في متناول اليد. يد تتغير بطاقة واحدة في وقت واحد.",
         "Pass 6♣. The next player also passes a card. Watching what arrives helps decide which rank to collect.": "مرر 6♣. اللاعب التالي يمرر بطاقة أيضًا. مشاهدة ما يصل يساعد على تحديد أي رتبة لجمع.",
         "Pass 7♥. Keep passing toward a set of four. You also need to watch for someone else taking the first spoon.": "مرر 7♥. استمر في المرور نحو مجموعة من أربعة. تحتاج أيضًا إلى مراقبة شخص آخر يأخذ الملعقة الأولى.",
-        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "مرر 10♥. سيتم الوصول إلى الحد الأقصى للتحرك. اللاعب الذي لا يوجد لديه رسائل ركلة جزاء سينتهي إلى الأمام. ستمنح هذه الحركة الفوز لـ P1."
+        "Pass 10♥. The move limit will be reached. The player with no penalty letters will finish ahead. This move will give P1 the win.": "مرر 10♥. سيُبلغ حد الحركات. ويتقدم اللاعب الذي لم يجمع أي حرف جزائي. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "title": "الملاعق (3–8 لاعبين)",

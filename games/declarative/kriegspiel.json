@@ -4995,7 +4995,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "جرب البيدق الأبيض المربع الواحد للأمام. تقدم المحاولة القانونية البيدق ، لكنها لا تكشف عن إعداد Black.",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "الأسود أيضا يتقدم على البيدق. من مقعد الأبيض تبقى قطعة الخصم مخفية.",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "طور فارس الأبيض إلى c3. يهاجم الآن d5 على الرغم من أن الأبيض لا يستطيع رؤية ما قد يصل إلى هناك.",
-        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "اختر ملك على f4 → جرّب e3. الجانب الذي سيتحرك لن يكون لديه أي تحرك قانوني وملكه سيكون في مأمن من التفتيش. ستنتهي المباراة بالتعادل."
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "اختر ملك على f4 → جرّب e3. لن تكون للطرف صاحب الدور حركة قانونية مع أن ملكه ليس في كش. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -5040,7 +5040,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "Versuchen Sie, die weiße a-pawn ein Quadrat nach vorne. Ein legaler Versuch bringt die Bauer, aber nicht zeigen Black's Setup.",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "Schwarz geht auch eine a-Pawn. Von Whites Sitz bleibt das gegnerische Stück verborgen.",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "Entwickeln Sie den Ritter von White zu c3. Es greift jetzt d5 an, obwohl White nicht sehen kann, was dort ankommen könnte.",
-        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "König auf f4 wählen → e3 versuchen. Die Seite zu bewegen wird keine legale Bewegung haben und sein König wird sicher sein, vor der Kontrolle. Die Partie endet damit unentschieden."
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "König auf f4 wählen → e3 versuchen. Die Seite am Zug kann nicht ziehen, steht aber nicht im Schach. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -5085,7 +5085,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "Prueba el blanco un bostezo cuadrado hacia adelante. Un intento legal avanza el peón, pero no revela la configuración de Negro.",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "El negro también avanza un bostezo. Desde el asiento de White la pieza del oponente permanece oculta.",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "Ahora ataca a d5 aunque White no puede ver lo que podría llegar allí.",
-        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "Elige rey en f4 → Prueba e3. El lado a mover no tendrá movimiento legal y su rey estará a salvo de cheque. La partida terminará en empate."
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "Elige rey en f4 → Prueba e3. El bando al turno carecerá de jugada legal sin estar en jaque. La partida terminará en empate."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5130,7 +5130,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "Essayez le pion blanc un carré en avant. Une tentative légale avance le pion, mais ne révèle pas la configuration de Black.",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "Le noir avance aussi un pion. De la place de White, la pièce de l'adversaire reste cachée.",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "Développez le chevalier de White à c3. Il attaque maintenant d5 même si White ne voit pas ce qui pourrait arriver là.",
-        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "Sélectionner roi en f4 → Essayer e3. Le côté de se déplacer n'aura aucun mouvement légal et son roi sera à l'abri des contrôles. La partie se terminera par un match nul."
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "Sélectionner roi en f4 → Essayer e3. Le camp au trait n’aura aucun coup légal sans être en échec. La partie se terminera par un match nul."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -5175,7 +5175,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "सफेद एक वर्ग आगे कोशिश करें. एक कानूनी प्रयास प्यादा, लेकिन काला सेटअप नहीं दिखाता.",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "ब्लैक ने एक-पिप भी प्रगति की है, और विरोधी की सीट से छिपा रहता है।",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "C3 के लिए व्हाइट के घोड़े को विकसित करें। यह अब D5 हमले करता है हालांकि सफेद वहाँ क्या हो सकता है।",
-        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "f4 पर राजा चुनें → e3 पर चाल आज़माएँ. हमला करने के लिए पक्ष में कोई कानूनी चाल और इसके राजा की जांच से सुरक्षित होगा. खेल बराबरी पर खत्म होगा।"
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "f4 पर राजा चुनें → e3 पर चाल आज़माएँ. जिसकी बारी होगी उसके पास वैध चाल नहीं होगी और राजा को शह भी नहीं होगी। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -5220,7 +5220,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "Tente o branco a-pawn um quadrado para frente. Uma tentativa legal avança o peão, mas não revela a configuração de Black.",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "Black também avança um peão a. Do lugar de White a peça do oponente permanece escondida.",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "Desenvolver o cavaleiro de White para c3. Agora ataca d5 mesmo que White não possa ver o que pode chegar lá.",
-        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "Selecionar rei em f4 → Tente e3. O lado a mover-se não terá nenhum movimento legal e o seu rei estará a salvo de cheques. A partida terminará empatada."
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "Selecionar rei em f4 → Tente e3. O lado a jogar ficará sem lance legal e sem estar em xeque. A partida terminará empatada."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -5265,7 +5265,7 @@
         "Try the white a-pawn one square forward. A legal attempt advances the pawn, but does not reveal Black's setup.": "白大号的白大号的一平方向前试。法律尝试先推进了当子,但并未显示黑板的设置。",
         "Black also advances an a-pawn. From White's seat the opponent's piece remains hidden.": "黑手党也推进了一只手当,从白手座上,对手的碎片仍然隐藏着。",
         "Develop White's knight to c3. It now attacks d5 even though White cannot see what might arrive there.": "白种人骑士发展到C3,现在它攻击d5 尽管白种人看不到会到达那里的东西",
-        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "选择 f4 的王 → 试走到 e3. 移动的一方没有合法行动,国王不会受到任何控制。 对局将以平局结束。"
+        "Select king on f4 → Try e3. The side to move will have no legal move and its king will be safe from check. The game will end in a draw.": "选择 f4 的王 → 试走到 e3. 轮到对方时，王没有被将军，却无任何合法走法。 对局将以平局结束。"
       },
       "client_strings": {
         "board_draw": "平局",

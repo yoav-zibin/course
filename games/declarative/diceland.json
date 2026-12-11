@@ -1389,7 +1389,7 @@
         "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "اللاعب 1 · ارمِ 4 أحجار نرد\nلفة يد البداية. قارن النرد قبل اختيار النتيجة التي تحتاج إلى تحسين.",
         "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "اللاعب 1 · أعِد رمي أقل حجر\nأعد تدوير أدنى يموت والحفاظ على وجوه أقوى. يمكن أن لا تزال إعادة إنتاج نتيجة أسوأ.",
         "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "اللاعب 2 · ارمِ 4 أحجار نرد\nاللاعب التالي يد جديدة لتحدي هذا المجموع.",
-        "Player 2 · Reroll lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "اللاعب 2 · أعِد رمي أقل حجر\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. سيكون عدد الجولات التي فاز بها كل لاعب 0 / 0 بحسب ترتيب المقاعد. ستنتهي المباراة بالتعادل."
+        "Player 2 · Reroll lowest die\nThe result will depend on the third round won by the player with the stronger final dice. The players will finish with 2 / 3 round wins, in seat order. Player 2 will win.": "اللاعب 2 · أعِد رمي أقل حجر\nستتحدد النتيجة بحسب إحراز الفوز الثالث بجولة بفضل النرد الأقوى في النهاية. سيكون عدد الجولات التي فاز بها كل لاعب 2 / 3 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "waiting_platform": "في انتظار المنصة…",
@@ -1440,7 +1440,7 @@
         "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Spieler 1 · 4 Würfel werfen\nRollen Sie die Starthand. Vergleichen Sie die Würfel, bevor Sie wählen, welches Ergebnis verbessert werden muss.",
         "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Spieler 1 · Niedrigsten Würfel neu werfen\nReroll die niedrigste sterben und erhalten die stärkeren Gesichter. Ein Reroll kann noch ein schlechteres Ergebnis zu produzieren.",
         "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "Spieler 2 · 4 Würfel werfen\nDer nächste Spieler rollt eine frische Hand, um diese insgesamt herauszufordern.",
-        "Player 2 · Reroll lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "Spieler 2 · Niedrigsten Würfel neu werfen\nMit diesem Zug beginnt die Schlusswertung. In Sitzreihenfolge werden die Spieler 0 / 0 Rundensiege erreicht haben. Die Partie wird unentschieden enden."
+        "Player 2 · Reroll lowest die\nThe result will depend on the third round won by the player with the stronger final dice. The players will finish with 2 / 3 round wins, in seat order. Player 2 will win.": "Spieler 2 · Niedrigsten Würfel neu werfen\nFür das Ergebnis zählt der dritte Rundensieg durch den stärkeren abschließenden Wurf. In Sitzreihenfolge werden die Spieler 2 / 3 Rundensiege erreicht haben. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "waiting_platform": "Warte auf die Plattform…",
@@ -1491,7 +1491,7 @@
         "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Jugador 1 · Tirar 4 dados\nHaga rodar la mano de partida. Compare los dados antes de elegir qué resultado necesita mejora.",
         "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Jugador 1 · Repetir el dado menor\nRerollar la matriz más baja y preservar las caras más fuertes. Un reroll todavía puede producir un resultado peor.",
         "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "Jugador 2 · Tirar 4 dados\nEl siguiente jugador hace rodar una mano fresca para desafiar ese total.",
-        "Player 2 · Reroll lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "Jugador 2 · Repetir el dado menor\nEsta jugada dará paso al recuento final. Los jugadores terminarán con 0 / 0 rondas ganadas, en orden de asiento. La partida terminará en empate."
+        "Player 2 · Reroll lowest die\nThe result will depend on the third round won by the player with the stronger final dice. The players will finish with 2 / 3 round wins, in seat order. Player 2 will win.": "Jugador 2 · Repetir el dado menor\nEl resultado dependerá de la tercera ronda ganada por quien tenga la tirada final más fuerte. Los jugadores terminarán con 2 / 3 rondas ganadas, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -1542,7 +1542,7 @@
         "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Joueur 1 · Lancer 4 dés\nRoulez la main de départ. Comparez les dés avant de choisir le résultat qui doit être amélioré.",
         "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Joueur 1 · Relancer le dé le plus bas\nReroulez le plus bas et conservez les visages plus forts. Un reroulement peut encore produire un résultat pire.",
         "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "Joueur 2 · Lancer 4 dés\nLe prochain joueur roule une main fraîche pour défier ce total.",
-        "Player 2 · Reroll lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "Joueur 2 · Relancer le dé le plus bas\nCe coup déclenchera le décompte final. Les joueurs termineront avec 0 / 0 manches remportées, dans l’ordre des sièges. La partie se terminera par un match nul."
+        "Player 2 · Reroll lowest die\nThe result will depend on the third round won by the player with the stronger final dice. The players will finish with 2 / 3 round wins, in seat order. Player 2 will win.": "Joueur 2 · Relancer le dé le plus bas\nLe résultat dépendra de la troisième manche gagnée avec la meilleure combinaison de dés. Les joueurs termineront avec 2 / 3 manches remportées, dans l’ordre des sièges. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -1593,7 +1593,7 @@
         "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "खिलाड़ी 1 · 4 पासे फेंकें\nशुरुआती हाथ को मोड़ें। चुनने से पहले कटोरे की तुलना करें जिसके परिणाम में सुधार की आवश्यकता होती है।",
         "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "खिलाड़ी 1 · सबसे छोटा पासा फिर फेंकें\nकम से कम मरने वाले को उतार दें और मजबूत चेहरे बनाए रखें। एक रिरोल अभी भी एक खराब परिणाम पैदा कर सकता है।",
         "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "खिलाड़ी 2 · 4 पासे फेंकें\nअगले खिलाड़ी उस कुल को चुनौती देने के लिए एक ताजा हाथ चलाता है।",
-        "Player 2 · Reroll lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "खिलाड़ी 2 · सबसे छोटा पासा फिर फेंकें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के क्रम में जीते गए दौरों की संख्या 0 / 0 होगी। खेल बराबरी पर समाप्त होगा।"
+        "Player 2 · Reroll lowest die\nThe result will depend on the third round won by the player with the stronger final dice. The players will finish with 2 / 3 round wins, in seat order. Player 2 will win.": "खिलाड़ी 2 · सबसे छोटा पासा फिर फेंकें\nनतीजा बेहतर अंतिम पासों से तीसरा दौर जीतने से तय होगा। खिलाड़ियों के क्रम में जीते गए दौरों की संख्या 2 / 3 होगी। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा है…",
@@ -1644,7 +1644,7 @@
         "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "Jogador 1 · Rolar 4 dados\nRole a mão inicial. Compare os dados antes de escolher qual resultado precisa de melhoria.",
         "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "Jogador 1 · Rerrolar o menor dado\nRerolar o mais baixo morre e preservar os rostos mais fortes. Um rerolar ainda pode produzir um resultado pior.",
         "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "Jogador 2 · Rolar 4 dados\nO próximo jogador roda uma mão nova para desafiar esse total.",
-        "Player 2 · Reroll lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "Jogador 2 · Rerrolar o menor dado\nEsta jogada dará início à contagem final. Os jogadores terminarão com 0 / 0 rodadas vencidas, na ordem dos assentos. A partida terminará empatada."
+        "Player 2 · Reroll lowest die\nThe result will depend on the third round won by the player with the stronger final dice. The players will finish with 2 / 3 round wins, in seat order. Player 2 will win.": "Jogador 2 · Rerrolar o menor dado\nO resultado dependerá de a terceira rodada vencida com os dados finais mais fortes. Os jogadores terminarão com 2 / 3 rodadas vencidas, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "waiting_platform": "A aguardar a plataforma…",
@@ -1695,7 +1695,7 @@
         "Player 1 · Roll 4 dice\nRoll the starting hand. Compare the dice before choosing which result needs improvement.": "玩家 1 · 掷 4 颗骰子\n滚动起始手。 比较骰子后再选择结果需要改进 。",
         "Player 1 · Reroll lowest die\nReroll the lowest die and preserve the stronger faces. A reroll can still produce a worse result.": "玩家 1 · 重掷最小点数\n将最低的死者重新复活,并保护更坚强的面孔。 重新复活仍能产生更糟糕的结果。",
         "Player 2 · Roll 4 dice\nThe next player rolls a fresh hand to challenge that total.": "玩家 2 · 掷 4 颗骰子\n下一个玩家会为挑战这个总数而重新伸出手。",
-        "Player 2 · Reroll lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw.": "玩家 2 · 重掷最小点数\n这一步将触发最终计分。 按座位顺序，玩家最终分别赢得0 / 0轮。 这局将以平局结束。"
+        "Player 2 · Reroll lowest die\nThe result will depend on the third round won by the player with the stronger final dice. The players will finish with 2 / 3 round wins, in seat order. Player 2 will win.": "玩家 2 · 重掷最小点数\n胜负将取决于凭最终较强的骰子组合第三次赢得一轮。 按座位顺序，玩家最终分别赢得2 / 3轮。 玩家2将获胜。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -1801,87 +1801,7 @@
       },
       {
         "move": {
-          "reroll": 1
-        }
-      },
-      {
-        "move": {
-          "roll": 1
-        }
-      },
-      {
-        "move": {
-          "reroll": 1
-        }
-      },
-      {
-        "move": {
-          "roll": 1
-        }
-      },
-      {
-        "move": {
-          "reroll": 1
-        }
-      },
-      {
-        "move": {
-          "roll": 1
-        }
-      },
-      {
-        "move": {
-          "reroll": 1
-        }
-      },
-      {
-        "move": {
-          "roll": 1
-        }
-      },
-      {
-        "move": {
-          "reroll": 1
-        }
-      },
-      {
-        "move": {
-          "roll": 1
-        }
-      },
-      {
-        "move": {
-          "reroll": 1
-        }
-      },
-      {
-        "move": {
-          "roll": 1
-        }
-      },
-      {
-        "move": {
-          "reroll": 1
-        }
-      },
-      {
-        "move": {
-          "roll": 1
-        }
-      },
-      {
-        "move": {
-          "reroll": 1
-        }
-      },
-      {
-        "move": {
-          "roll": 1
-        }
-      },
-      {
-        "move": {
-          "reroll": 1
+          "keep": 1
         }
       },
       {
@@ -1923,8 +1843,9 @@
         "move": {
           "reroll": 1
         },
-        "text": "Player 2 · Reroll lowest die\nThis play will trigger final scoring. The players will finish with 0 / 0 round wins, in seat order. The game will end in a draw."
+        "text": "Player 2 · Reroll lowest die\nThe result will depend on the third round won by the player with the stronger final dice. The players will finish with 2 / 3 round wins, in seat order. Player 2 will win."
       }
-    ]
+    ],
+    "vary_seed": true
   }
 }

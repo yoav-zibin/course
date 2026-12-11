@@ -946,7 +946,7 @@
         "Player 1 · Pass · 1 chip\nPay one chip to pass the card. Taking the card would add its value to your penalties.": "اللاعب 1 · مرّر · رقاقة واحدة\nادفع شريحة واحدة لتمرير البطاقة. أخذ البطاقة سيضيف قيمتها إلى العقوبات الخاصة بك.",
         "Player 2 · Pass · 1 chip\nThe next player also pays. The unwanted card is now worth more chips to whoever accepts it.": "اللاعب 2 · مرّر · رقاقة واحدة\nاللاعب التالي يدفع أيضا. البطاقة غير المرغوب فيها هي الآن تستحق المزيد من رقائق لمن يقبلها.",
         "Player 3 · Pass · 1 chip\nPass once more. Compare the growing pile of chips with the card's cost before paying again.": "اللاعب 3 · مرّر · رقاقة واحدة\nمرر مرة أخرى. قارن كومة الرقائق المتنامية بتكلفة البطاقة قبل الدفع مرة أخرى.",
-        "Player 3 · Take card\nThis play will trigger final scoring. Player 3 will win.": "اللاعب 3 · خذ البطاقة\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. سيفوز اللاعب 3."
+        "Player 3 · Take card\nThe result will depend on penalty cards, consecutive runs and the chips each player kept. Player 3 will win.": "اللاعب 3 · خذ البطاقة\nستتحدد النتيجة بحسب أوراق الجزاء والتتابعات والرقاقات المحتفظ بها. سيفوز اللاعب 3."
       },
       "client_strings": {
         "activity_turn": "دور {name}",
@@ -982,7 +982,7 @@
         "Player 1 · Pass · 1 chip\nPay one chip to pass the card. Taking the card would add its value to your penalties.": "Spieler 1 · Passen · 1 Chip\nZahlen Sie einen Chip, um die Karte zu übergeben. Die Karte würde ihren Wert zu Ihren Strafen hinzufügen.",
         "Player 2 · Pass · 1 chip\nThe next player also pays. The unwanted card is now worth more chips to whoever accepts it.": "Spieler 2 · Passen · 1 Chip\nDer nächste Spieler zahlt auch. Die unerwünschte Karte ist jetzt mehr Chips wert, wer sie akzeptiert.",
         "Player 3 · Pass · 1 chip\nPass once more. Compare the growing pile of chips with the card's cost before paying again.": "Spieler 3 · Passen · 1 Chip\nNoch einmal übergeben. Vergleichen Sie den wachsenden Stapel von Chips mit den Kosten der Karte, bevor Sie wieder zahlen.",
-        "Player 3 · Take card\nThis play will trigger final scoring. Player 3 will win.": "Spieler 3 · Karte nehmen\nMit diesem Zug beginnt die Schlusswertung. Spieler 3 wird gewinnen."
+        "Player 3 · Take card\nThe result will depend on penalty cards, consecutive runs and the chips each player kept. Player 3 will win.": "Spieler 3 · Karte nehmen\nFür das Ergebnis zählt die Wertung aus Strafkarten, Folgen und behaltenen Chips. Spieler 3 wird gewinnen."
       },
       "client_strings": {
         "activity_turn": "{name} ist am Zug",
@@ -1018,7 +1018,7 @@
         "Player 1 · Pass · 1 chip\nPay one chip to pass the card. Taking the card would add its value to your penalties.": "Jugador 1 · Pasar · 1 ficha\nPagar un chip para pasar la tarjeta. Tomar la tarjeta agregaría su valor a sus penalizaciones.",
         "Player 2 · Pass · 1 chip\nThe next player also pays. The unwanted card is now worth more chips to whoever accepts it.": "Jugador 2 · Pasar · 1 ficha\nEl siguiente jugador también paga. La carta no deseada ahora vale más fichas a quien la acepte.",
         "Player 3 · Pass · 1 chip\nPass once more. Compare the growing pile of chips with the card's cost before paying again.": "Jugador 3 · Pasar · 1 ficha\nPásame una vez más. Compara el creciente montón de fichas con el costo de la carta antes de volver a pagar.",
-        "Player 3 · Take card\nThis play will trigger final scoring. Player 3 will win.": "Jugador 3 · Tomar carta\nEsta jugada dará paso al recuento final. Ganará el jugador 3."
+        "Player 3 · Take card\nThe result will depend on penalty cards, consecutive runs and the chips each player kept. Player 3 will win.": "Jugador 3 · Tomar carta\nEl resultado dependerá de las cartas de penalización, las secuencias y las fichas conservadas. Ganará el jugador 3."
       },
       "client_strings": {
         "activity_turn": "Turno de {name}",
@@ -1054,7 +1054,7 @@
         "Player 1 · Pass · 1 chip\nPay one chip to pass the card. Taking the card would add its value to your penalties.": "Joueur 1 · Passer · 1 jeton\nPayer une puce pour passer la carte. Prendre la carte ajouterait sa valeur à vos pénalités.",
         "Player 2 · Pass · 1 chip\nThe next player also pays. The unwanted card is now worth more chips to whoever accepts it.": "Joueur 2 · Passer · 1 jeton\nLe prochain joueur paie également. La carte indésirable vaut maintenant plus de jetons à celui qui l'accepte.",
         "Player 3 · Pass · 1 chip\nPass once more. Compare the growing pile of chips with the card's cost before paying again.": "Joueur 3 · Passer · 1 jeton\nPassez encore une fois. Comparez la pile croissante de jetons avec le coût de la carte avant de payer à nouveau.",
-        "Player 3 · Take card\nThis play will trigger final scoring. Player 3 will win.": "Joueur 3 · Prendre la carte\nCe coup déclenchera le décompte final. Le joueur 3 remportera la partie."
+        "Player 3 · Take card\nThe result will depend on penalty cards, consecutive runs and the chips each player kept. Player 3 will win.": "Joueur 3 · Prendre la carte\nLe résultat dépendra de la valeur des cartes de pénalité, des suites et des jetons conservés. Le joueur 3 remportera la partie."
       },
       "client_strings": {
         "activity_turn": "À {name} de jouer",
@@ -1090,7 +1090,7 @@
         "Player 1 · Pass · 1 chip\nPay one chip to pass the card. Taking the card would add its value to your penalties.": "खिलाड़ी 1 · पास · 1 चिप\nकार्ड को पार करने के लिए एक चिप का भुगतान करें। कार्ड लेने से आपके जुर्माने में इसके मूल्य को जोड़ना होगा।",
         "Player 2 · Pass · 1 chip\nThe next player also pays. The unwanted card is now worth more chips to whoever accepts it.": "खिलाड़ी 2 · पास · 1 चिप\nअगला खिलाड़ी भी भुगतान करता है। अवांछित कार्ड अब जो भी इसे स्वीकार करता है उसके लिए अधिक चिप्स के लायक है।",
         "Player 3 · Pass · 1 chip\nPass once more. Compare the growing pile of chips with the card's cost before paying again.": "खिलाड़ी 3 · पास · 1 चिप\nएक बार फिर पारित करें। फिर से भुगतान करने से पहले कार्ड की लागत के साथ चिप्स के बढ़ते पैल की तुलना करें।",
-        "Player 3 · Take card\nThis play will trigger final scoring. Player 3 will win.": "खिलाड़ी 3 · पत्ता लें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ी 3 जीतेगा।"
+        "Player 3 · Take card\nThe result will depend on penalty cards, consecutive runs and the chips each player kept. Player 3 will win.": "खिलाड़ी 3 · पत्ता लें\nनतीजा दंड पत्तों, लगातार पत्तों की शृंखलाओं और बचे चिपों से तय होगा। खिलाड़ी 3 जीतेगा।"
       },
       "client_strings": {
         "activity_turn": "{name} की बारी",
@@ -1126,7 +1126,7 @@
         "Player 1 · Pass · 1 chip\nPay one chip to pass the card. Taking the card would add its value to your penalties.": "Jogador 1 · Passar · 1 ficha\nPague um chip para passar o cartão. Tomando o cartão adicionaria seu valor às suas penalidades.",
         "Player 2 · Pass · 1 chip\nThe next player also pays. The unwanted card is now worth more chips to whoever accepts it.": "Jogador 2 · Passar · 1 ficha\nO próximo jogador também paga. O cartão indesejado vale agora mais fichas para quem o aceitar.",
         "Player 3 · Pass · 1 chip\nPass once more. Compare the growing pile of chips with the card's cost before paying again.": "Jogador 3 · Passar · 1 ficha\nPasse mais uma vez. Compare a pilha crescente de fichas com o custo do cartão antes de pagar novamente.",
-        "Player 3 · Take card\nThis play will trigger final scoring. Player 3 will win.": "Jogador 3 · Pegar carta\nEsta jogada dará início à contagem final. O jogador 3 vencerá."
+        "Player 3 · Take card\nThe result will depend on penalty cards, consecutive runs and the chips each player kept. Player 3 will win.": "Jogador 3 · Pegar carta\nO resultado dependerá de as cartas de penalidade, sequências e fichas conservadas. O jogador 3 vencerá."
       },
       "client_strings": {
         "activity_turn": "Vez de {name}",
@@ -1162,7 +1162,7 @@
         "Player 1 · Pass · 1 chip\nPay one chip to pass the card. Taking the card would add its value to your penalties.": "玩家 1 · 跳过 · 1 枚筹码\n付一个芯片通过卡片。拿走那张卡会增加你的罚款价值",
         "Player 2 · Pass · 1 chip\nThe next player also pays. The unwanted card is now worth more chips to whoever accepts it.": "玩家 2 · 跳过 · 1 枚筹码\n下一个玩家也付钱。 不需要的卡片现在对接受者来说 价值更多。",
         "Player 3 · Pass · 1 chip\nPass once more. Compare the growing pile of chips with the card's cost before paying again.": "玩家 3 · 跳过 · 1 枚筹码\n再一次通过。将堆积的薯片与卡片成本相比较 再支付之前。",
-        "Player 3 · Take card\nThis play will trigger final scoring. Player 3 will win.": "玩家 3 · 拿牌\n这一步将触发最终计分。 玩家3将获胜。"
+        "Player 3 · Take card\nThe result will depend on penalty cards, consecutive runs and the chips each player kept. Player 3 will win.": "玩家 3 · 拿牌\n胜负将取决于罚分牌、连续牌组和保留的筹码。 玩家3将获胜。"
       },
       "client_strings": {
         "activity_turn": "轮到 {name}",
@@ -1749,7 +1749,7 @@
         "move": {
           "choice": "take"
         },
-        "text": "Player 3 · Take card\nThis play will trigger final scoring. Player 3 will win."
+        "text": "Player 3 · Take card\nThe result will depend on penalty cards, consecutive runs and the chips each player kept. Player 3 will win."
       }
     ]
   }

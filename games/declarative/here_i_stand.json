@@ -271,7 +271,7 @@
         "Player 1 · Place at region 4. Region 4, 3 stars, unoccupied\nClaim an empty three-star region. Its value makes an early uncontested placement worthwhile.": "اللاعب 1 · ضع في المنطقة 4. المنطقة 4، 3 نجوم، شاغرة\nالمطالبة منطقة فارغة من ثلاث نجوم. قيمته يجعل التنسيب في وقت مبكر دون منازع جديرة بالاهتمام.",
         "Player 2 · Place at region 8. Region 8, 3 stars, unoccupied\nThe opponent takes a different three-star region to secure points elsewhere.": "اللاعب 2 · ضع في المنطقة 8. المنطقة 8، 3 نجوم، شاغرة\nيأخذ الخصم منطقة مختلفة من ثلاث نجوم لتأمين نقاط في مكان آخر.",
         "Player 1 · Place at region 2. Region 2, 2 stars, unoccupied\nOccupy another region. A broader position creates more options for later attacks and defenses.": "اللاعب 1 · ضع في المنطقة 2. المنطقة 2، 2 نجوم، شاغرة\nاحتلال منطقة أخرى. موقف أوسع يخلق المزيد من الخيارات للهجمات والدفاعات في وقت لاحق.",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "اللاعب 2 · تخطَّ\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. سيفوز اللاعب 1."
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "اللاعب 2 · تخطَّ\nستتحدد النتيجة بحسب قيمة المناطق الخاضعة للسيطرة عند انتهاء الأدوار. سيفوز اللاعب 1."
       }
     },
     "de": {
@@ -333,7 +333,7 @@
         "Player 1 · Place at region 4. Region 4, 3 stars, unoccupied\nClaim an empty three-star region. Its value makes an early uncontested placement worthwhile.": "Spieler 1 · In Gebiet 4 einsetzen. Gebiet 4, 3 Sterne, unbesetzt\nBeanspruchen Sie eine leere Drei-Sterne-Region. Sein Wert macht eine frühe unbestrittene Platzierung lohnend.",
         "Player 2 · Place at region 8. Region 8, 3 stars, unoccupied\nThe opponent takes a different three-star region to secure points elsewhere.": "Spieler 2 · In Gebiet 8 einsetzen. Gebiet 8, 3 Sterne, unbesetzt\nDer Gegner nimmt eine andere Drei-Sterne-Region, um Punkte anderswo zu sichern.",
         "Player 1 · Place at region 2. Region 2, 2 stars, unoccupied\nOccupy another region. A broader position creates more options for later attacks and defenses.": "Spieler 1 · In Gebiet 2 einsetzen. Gebiet 2, 2 Sterne, unbesetzt\nEine andere Region besetzen. Eine breitere Position schafft mehr Optionen für spätere Angriffe und Verteidigungen.",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "Spieler 2 · Passen\nMit diesem Zug beginnt die Schlusswertung. Spieler 1 wird gewinnen."
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "Spieler 2 · Passen\nFür das Ergebnis zählt der Wert der am Ende kontrollierten Gebiete. Spieler 1 wird gewinnen."
       }
     },
     "es": {
@@ -395,7 +395,7 @@
         "Player 1 · Place at region 4. Region 4, 3 stars, unoccupied\nClaim an empty three-star region. Its value makes an early uncontested placement worthwhile.": "Jugador 1 · Colocar en la región 4. Región 4, 3 estrellas, libre\nReclama una región vacía de tres estrellas. Su valor hace que una colocación temprana no cuestionada valga la pena.",
         "Player 2 · Place at region 8. Region 8, 3 stars, unoccupied\nThe opponent takes a different three-star region to secure points elsewhere.": "Jugador 2 · Colocar en la región 8. Región 8, 3 estrellas, libre\nEl oponente toma una región de tres estrellas diferente para asegurar puntos en otro lugar.",
         "Player 1 · Place at region 2. Region 2, 2 stars, unoccupied\nOccupy another region. A broader position creates more options for later attacks and defenses.": "Jugador 1 · Colocar en la región 2. Región 2, 2 estrellas, libre\nOcupar otra región. Una posición más amplia crea más opciones para ataques y defensas posteriores.",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "Jugador 2 · Pasar\nEsta jugada dará paso al recuento final. Ganará el jugador 1."
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "Jugador 2 · Pasar\nEl resultado dependerá de el valor de las regiones controladas al agotarse los turnos. Ganará el jugador 1."
       }
     },
     "fr": {
@@ -457,7 +457,7 @@
         "Player 1 · Place at region 4. Region 4, 3 stars, unoccupied\nClaim an empty three-star region. Its value makes an early uncontested placement worthwhile.": "Joueur 1 · Placer dans la région 4. Région 4, 3 étoiles, libre\nDéclarez une région vide de trois étoiles. Sa valeur rend un placement précoce non contesté valable.",
         "Player 2 · Place at region 8. Region 8, 3 stars, unoccupied\nThe opponent takes a different three-star region to secure points elsewhere.": "Joueur 2 · Placer dans la région 8. Région 8, 3 étoiles, libre\nL'adversaire prend une région trois étoiles différente pour sécuriser des points ailleurs.",
         "Player 1 · Place at region 2. Region 2, 2 stars, unoccupied\nOccupy another region. A broader position creates more options for later attacks and defenses.": "Joueur 1 · Placer dans la région 2. Région 2, 2 étoiles, libre\nOccupez une autre région. Une position plus large crée plus d'options pour les attaques et les défenses ultérieures.",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "Joueur 2 · Passer\nCe coup déclenchera le décompte final. Le joueur 1 remportera la partie."
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "Joueur 2 · Passer\nLe résultat dépendra de la valeur des régions contrôlées au dernier tour. Le joueur 1 remportera la partie."
       }
     },
     "hi": {
@@ -519,7 +519,7 @@
         "Player 1 · Place at region 4. Region 4, 3 stars, unoccupied\nClaim an empty three-star region. Its value makes an early uncontested placement worthwhile.": "खिलाड़ी 1 · क्षेत्र 4 में रखें. क्षेत्र 4, 3 सितारे, खाली\nएक खाली तीन सितारा क्षेत्र का दावा करें। इसका मूल्य एक प्रारंभिक अप्रत्याशित तैनाती के लायक बनाता है।",
         "Player 2 · Place at region 8. Region 8, 3 stars, unoccupied\nThe opponent takes a different three-star region to secure points elsewhere.": "खिलाड़ी 2 · क्षेत्र 8 में रखें. क्षेत्र 8, 3 सितारे, खाली\nविरोधी को अन्य स्थानों पर अंक सुरक्षित करने के लिए एक अलग तीन सितारा क्षेत्र लेता है।",
         "Player 1 · Place at region 2. Region 2, 2 stars, unoccupied\nOccupy another region. A broader position creates more options for later attacks and defenses.": "खिलाड़ी 1 · क्षेत्र 2 में रखें. क्षेत्र 2, 2 सितारे, खाली\nएक और क्षेत्र पर कब्जा करें। एक व्यापक स्थिति बाद के हमलों और रक्षाओं के लिए अधिक विकल्प बनाती है।",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "खिलाड़ी 2 · पास\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ी 1 जीतेगा।"
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "खिलाड़ी 2 · पास\nनतीजा आखिरी बारी के बाद नियंत्रित क्षेत्रों के मूल्य से तय होगा। खिलाड़ी 1 जीतेगा।"
       }
     },
     "pt": {
@@ -581,7 +581,7 @@
         "Player 1 · Place at region 4. Region 4, 3 stars, unoccupied\nClaim an empty three-star region. Its value makes an early uncontested placement worthwhile.": "Jogador 1 · Colocar na região 4. Região 4, 3 estrelas, livre\nReclamar uma região vazia de três estrelas. Seu valor faz uma colocação precoce não contestada vale a pena.",
         "Player 2 · Place at region 8. Region 8, 3 stars, unoccupied\nThe opponent takes a different three-star region to secure points elsewhere.": "Jogador 2 · Colocar na região 8. Região 8, 3 estrelas, livre\nO oponente leva uma região de três estrelas diferente para garantir pontos em outro lugar.",
         "Player 1 · Place at region 2. Region 2, 2 stars, unoccupied\nOccupy another region. A broader position creates more options for later attacks and defenses.": "Jogador 1 · Colocar na região 2. Região 2, 2 estrelas, livre\nOcupe outra região. Uma posição mais ampla cria mais opções para ataques e defesas posteriores.",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "Jogador 2 · Passar\nEsta jogada dará início à contagem final. O jogador 1 vencerá."
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "Jogador 2 · Passar\nO resultado dependerá de o valor das regiões controladas no fim dos turnos. O jogador 1 vencerá."
       }
     },
     "zh": {
@@ -643,7 +643,7 @@
         "Player 1 · Place at region 4. Region 4, 3 stars, unoccupied\nClaim an empty three-star region. Its value makes an early uncontested placement worthwhile.": "玩家 1 · 在地区 4 放置. 地区 4，3 星，无人占领\n要求一个空的三星区域。其价值使得早期的无争议安置值得。",
         "Player 2 · Place at region 8. Region 8, 3 stars, unoccupied\nThe opponent takes a different three-star region to secure points elsewhere.": "玩家 2 · 在地区 8 放置. 地区 8，3 星，无人占领\n对手从不同的三星区域 进入别处的安全地点",
         "Player 1 · Place at region 2. Region 2, 2 stars, unoccupied\nOccupy another region. A broader position creates more options for later attacks and defenses.": "玩家 1 · 在地区 2 放置. 地区 2，2 星，无人占领\n占领另一个区域。更宽广的位置为后期攻击和防御创造更多选择。",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "玩家 2 · 跳过\n这一步将触发最终计分。 玩家1将获胜。"
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "玩家 2 · 跳过\n胜负将取决于回合用尽时各方控制区域的价值。 玩家1将获胜。"
       }
     }
   },
@@ -1869,7 +1869,7 @@
         "move": {
           "pass": 1
         },
-        "text": "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win."
+        "text": "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win."
       }
     ]
   }

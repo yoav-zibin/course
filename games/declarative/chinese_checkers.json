@@ -4720,7 +4720,7 @@
         "Player 1 · Player 1 marble at hole 62\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "Jugador 1 · Canica del jugador 1, hueco 62\nSalta sobre un espacio ocupado a un aterrizaje vacío. La pieza saltada permanece en su lugar.",
         "Player 2 · Player 2 marble at hole 92\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "Jugador 2 · Canica del jugador 2, hueco 92\nEl oponente también salta fuera del campo de partida. Mantener las piezas cerca da más corredores más piedras de paso.",
         "Player 1 · Player 1 marble at hole 35\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Jugador 1 · Canica del jugador 1, hueco 35\nMueve un corredor más lejos a través del tablero. Siempre busca un segundo salto antes de terminar el movimiento.",
-        "Player 2 · Player 2 marble at hole 20\nThis is move 400, the last move allowed. Player 1 will win.": "Jugador 2 · Canica del jugador 2, hueco 20\nEsta es la jugada 400, la última permitida. Ganará el jugador 1."
+        "Player 1 · Player 1 marble at hole 27\nThis move will bring the last runner home. Player 1 will win.": "Jugador 1 · Canica del jugador 1, hueco 27\nEsta jugada llevará la última ficha a la meta. Ganará el jugador 1."
       },
       "client_strings": {
         "finished": "Partida terminada",
@@ -4766,7 +4766,7 @@
         "Player 1 · Player 1 marble at hole 62\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "Joueur 1 · Bille du joueur 1, trou 62\nSautez sur un espace occupé pour un atterrissage vide. L'élément sauté reste en place.",
         "Player 2 · Player 2 marble at hole 92\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "Joueur 2 · Bille du joueur 2, trou 92\nL'adversaire saute également du camp de départ. Garder les pièces près donne plus de marches aux coureurs.",
         "Player 1 · Player 1 marble at hole 35\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Joueur 1 · Bille du joueur 1, trou 35\nDéplacez un coureur plus loin dans le tableau. Cherchez toujours un deuxième saut avant de terminer le mouvement.",
-        "Player 2 · Player 2 marble at hole 20\nThis is move 400, the last move allowed. Player 1 will win.": "Joueur 2 · Bille du joueur 2, trou 20\nC’est le coup numéro 400, le dernier autorisé. Le joueur 1 remportera la partie."
+        "Player 1 · Player 1 marble at hole 27\nThis move will bring the last runner home. Player 1 will win.": "Joueur 1 · Bille du joueur 1, trou 27\nCe coup amènera le dernier pion à l’arrivée. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "finished": "Partie terminée",
@@ -4812,7 +4812,7 @@
         "Player 1 · Player 1 marble at hole 62\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "Spieler 1 · Kugel von Spieler 1, Loch 62\nSpringt über einen besetzten Raum zu einer leeren Landung. Das springende Stück bleibt an seinem Platz.",
         "Player 2 · Player 2 marble at hole 92\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "Spieler 2 · Kugel von Spieler 2, Loch 92\nDer Gegner springt auch aus dem Startlager. Die Nähe der Stücke gibt später Läufern mehr Trittsteine.",
         "Player 1 · Player 1 marble at hole 35\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Spieler 1 · Kugel von Spieler 1, Loch 35\nBewegen Sie einen Läufer weiter über das Brett. Suchen Sie immer nach einem zweiten Sprung, bevor Sie den Zug beenden.",
-        "Player 2 · Player 2 marble at hole 20\nThis is move 400, the last move allowed. Player 1 will win.": "Spieler 2 · Kugel von Spieler 2, Loch 20\nDies ist Zug 400, der letzte erlaubte Zug. Spieler 1 wird gewinnen."
+        "Player 1 · Player 1 marble at hole 27\nThis move will bring the last runner home. Player 1 will win.": "Spieler 1 · Kugel von Spieler 1, Loch 27\nDieser Zug bringt die letzte Figur ins Ziel. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "finished": "Spiel beendet",
@@ -4858,7 +4858,7 @@
         "Player 1 · Player 1 marble at hole 62\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "Jogador 1 · Bolinha do jogador 1, casa 62\nSalta sobre um espaço ocupado para um aterrissamento vazio. A peça saltou permanece no lugar.",
         "Player 2 · Player 2 marble at hole 92\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "Jogador 2 · Bolinha do jogador 2, casa 92\nO oponente também salta do acampamento inicial. Manter as peças perto dá corredores mais tarde pedras de passo.",
         "Player 1 · Player 1 marble at hole 35\nMove a runner farther across the board. Always look for a second jump before ending the move.": "Jogador 1 · Bolinha do jogador 1, casa 35\nMova um corredor mais longe do tabuleiro. Sempre procure por um segundo salto antes de terminar o movimento.",
-        "Player 2 · Player 2 marble at hole 20\nThis is move 400, the last move allowed. Player 1 will win.": "Jogador 2 · Bolinha do jogador 2, casa 20\nEsta é a jogada 400, a última permitida. O jogador 1 vencerá."
+        "Player 1 · Player 1 marble at hole 27\nThis move will bring the last runner home. Player 1 will win.": "Jogador 1 · Bolinha do jogador 1, casa 27\nEsta jogada levará a última peça à chegada. O jogador 1 vencerá."
       },
       "client_strings": {
         "finished": "Partida encerrada",
@@ -4904,7 +4904,7 @@
         "Player 1 · Player 1 marble at hole 62\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "玩家 1 · 玩家 1 的第 62 号棋子\n跳过一个空位跳到空着陆 。跳弹就位",
         "Player 2 · Player 2 marble at hole 92\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "玩家 2 · 玩家 2 的第 92 号棋子\n对手也跳出营地紧紧地把碎片留着 让后来的跑者有更多踏脚石",
         "Player 1 · Player 1 marble at hole 35\nMove a runner farther across the board. Always look for a second jump before ending the move.": "玩家 1 · 玩家 1 的第 35 号棋子\n将一个跑者移动到横跨版面的更远处。在结束移动之前总是寻找第二次跳跃。",
-        "Player 2 · Player 2 marble at hole 20\nThis is move 400, the last move allowed. Player 1 will win.": "玩家 2 · 玩家 2 的第 20 号棋子\n这是第400步，也是允许的最后一步。 玩家1将获胜。"
+        "Player 1 · Player 1 marble at hole 27\nThis move will bring the last runner home. Player 1 will win.": "玩家 1 · 玩家 1 的第 27 号棋子\n这一步将让最后一枚棋子抵达终点。 玩家1将获胜。"
       },
       "client_strings": {
         "finished": "游戏结束",
@@ -4950,7 +4950,7 @@
         "Player 1 · Player 1 marble at hole 62\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "खिलाड़ी 1 · खिलाड़ी 1 की गोटी, छेद 62\nएक खाली लैंडिंग के लिए एक कब्जे वाले स्थान पर कूदें। कूदने वाला टुकड़ा जगह पर है।",
         "Player 2 · Player 2 marble at hole 92\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "खिलाड़ी 2 · खिलाड़ी 2 की गोटी, छेद 92\nविरोधी भी प्रारंभिक शिविर से बाहर निकलता है। टुकड़ों को करीब रखने से बाद के दौड़ने वालों को अधिक कदम-दर-कदम पत्थर मिलते हैं।",
         "Player 1 · Player 1 marble at hole 35\nMove a runner farther across the board. Always look for a second jump before ending the move.": "खिलाड़ी 1 · खिलाड़ी 1 की गोटी, छेद 35\nएक चालक को बोर्ड के माध्यम से आगे बढ़ाएं। हमेशा कदम खत्म करने से पहले एक दूसरा कूदने की तलाश करें।",
-        "Player 2 · Player 2 marble at hole 20\nThis is move 400, the last move allowed. Player 1 will win.": "खिलाड़ी 2 · खिलाड़ी 2 की गोटी, छेद 20\nयह चाल संख्या 400 है, जो आखिरी अनुमत चाल है। खिलाड़ी 1 जीतेगा।"
+        "Player 1 · Player 1 marble at hole 27\nThis move will bring the last runner home. Player 1 will win.": "खिलाड़ी 1 · खिलाड़ी 1 की गोटी, छेद 27\nयह चाल आखिरी मोहरे को मंज़िल तक पहुँचाएगी। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "finished": "खेल समाप्त",
@@ -4996,7 +4996,7 @@
         "Player 1 · Player 1 marble at hole 62\nJump over an occupied space to an empty landing. The jumped piece stays in place.": "اللاعب 1 · كرة اللاعب 1 في الحفرة 62\nالقفز فوق مساحة محتلة إلى هبوط فارغ. قطعة قفز يبقى في مكانه.",
         "Player 2 · Player 2 marble at hole 92\nThe opponent also jumps out of the starting camp. Keeping pieces close gives later runners more stepping stones.": "اللاعب 2 · كرة اللاعب 2 في الحفرة 92\nالخصم أيضا يقفز من معسكر البداية. حفظ القطع قريبة يعطي العدائين في وقت لاحق المزيد من الحجارة يخطو.",
         "Player 1 · Player 1 marble at hole 35\nMove a runner farther across the board. Always look for a second jump before ending the move.": "اللاعب 1 · كرة اللاعب 1 في الحفرة 35\nحرك عداءً أبعد عبر اللوحة. ابحث دائمًا عن قفزة ثانية قبل إنهاء الحركة.",
-        "Player 2 · Player 2 marble at hole 20\nThis is move 400, the last move allowed. Player 1 will win.": "اللاعب 2 · كرة اللاعب 2 في الحفرة 20\nهذه الحركة رقم 400، وهي الأخيرة المسموح بها. سيفوز اللاعب 1."
+        "Player 1 · Player 1 marble at hole 27\nThis move will bring the last runner home. Player 1 will win.": "اللاعب 1 · كرة اللاعب 1 في الحفرة 27\nستنقل هذه الحركة القطعة الأخيرة إلى خط النهاية. سيفوز اللاعب 1."
       },
       "client_strings": {
         "finished": "انتهت اللعبة",
@@ -5059,1208 +5059,68 @@
       },
       {
         "move": {
-          "from": 26,
-          "to": 35
-        }
-      },
-      {
-        "move": {
-          "from": 65,
-          "to": 61
-        }
-      },
-      {
-        "move": {
-          "from": 95,
-          "to": 91
-        }
-      },
-      {
-        "move": {
-          "from": 66,
-          "to": 65
-        }
-      },
-      {
-        "move": {
-          "from": 97,
-          "to": 95
-        }
-      },
-      {
-        "move": {
-          "from": 65,
-          "to": 34
-        }
-      },
-      {
-        "move": {
-          "from": 35,
-          "to": 43
-        }
-      },
-      {
-        "move": {
-          "from": 61,
-          "to": 65
-        }
-      },
-      {
-        "move": {
-          "from": 99,
-          "to": 97
-        }
-      },
-      {
-        "move": {
-          "from": 69,
-          "to": 66
-        }
-      },
-      {
-        "move": {
-          "from": 43,
-          "to": 50
-        }
-      },
-      {
-        "move": {
-          "from": 33,
-          "to": 25
-        }
-      },
-      {
-        "move": {
-          "from": 50,
-          "to": 43
-        }
-      },
-      {
-        "move": {
-          "from": 66,
-          "to": 69
-        }
-      },
-      {
-        "move": {
-          "from": 95,
-          "to": 26
-        }
-      },
-      {
-        "move": {
-          "from": 68,
-          "to": 61
-        }
-      },
-      {
-        "move": {
-          "from": 92,
-          "to": 95
-        }
-      },
-      {
-        "move": {
-          "from": 63,
-          "to": 66
-        }
-      },
-      {
-        "move": {
-          "from": 26,
-          "to": 18
-        }
-      },
-      {
-        "move": {
-          "from": 34,
-          "to": 42
-        }
-      },
-      {
-        "move": {
-          "from": 95,
-          "to": 26
-        }
-      },
-      {
-        "move": {
-          "from": 62,
-          "to": 63
-        }
-      },
-      {
-        "move": {
-          "from": 100,
-          "to": 99
-        }
-      },
-      {
-        "move": {
-          "from": 25,
-          "to": 34
-        }
-      },
-      {
-        "move": {
-          "from": 97,
-          "to": 95
-        }
-      },
-      {
-        "move": {
-          "from": 69,
-          "to": 62
-        }
-      },
-      {
-        "move": {
-          "from": 99,
-          "to": 100
-        }
-      },
-      {
-        "move": {
-          "from": 67,
-          "to": 69
-        }
-      },
-      {
-        "move": {
-          "from": 94,
-          "to": 92
-        }
-      },
-      {
-        "move": {
-          "from": 34,
-          "to": 33
-        }
-      },
-      {
-        "move": {
-          "from": 26,
-          "to": 35
-        }
-      },
-      {
-        "move": {
-          "from": 42,
-          "to": 41
-        }
-      },
-      {
-        "move": {
-          "from": 43,
-          "to": 44
-        }
-      },
-      {
-        "move": {
-          "from": 65,
-          "to": 68
-        }
-      },
-      {
-        "move": {
-          "from": 95,
-          "to": 11
-        }
-      },
-      {
-        "move": {
-          "from": 68,
-          "to": 65
-        }
-      },
-      {
-        "move": {
-          "from": 91,
-          "to": 95
-        }
-      },
-      {
-        "move": {
-          "from": 65,
-          "to": 67
-        }
-      },
-      {
-        "move": {
-          "from": 18,
+          "from": 93,
           "to": 27
         }
       },
       {
         "move": {
-          "from": 67,
-          "to": 49
+          "from": 63,
+          "to": 61
         }
       },
       {
         "move": {
-          "from": 98,
-          "to": 91
+          "from": 26,
+          "to": 28
         }
       },
       {
         "move": {
-          "from": 62,
-          "to": 65
-        }
-      },
-      {
-        "move": {
-          "from": 11,
-          "to": 12
-        }
-      },
-      {
-        "move": {
-          "from": 61,
-          "to": 62
-        }
-      },
-      {
-        "move": {
-          "from": 96,
-          "to": 98
-        }
-      },
-      {
-        "move": {
-          "from": 33,
-          "to": 24
-        }
-      },
-      {
-        "move": {
-          "from": 98,
-          "to": 96
-        }
-      },
-      {
-        "move": {
-          "from": 69,
-          "to": 67
-        }
-      },
-      {
-        "move": {
-          "from": 95,
-          "to": 43
-        }
-      },
-      {
-        "move": {
-          "from": 67,
-          "to": 69
-        }
-      },
-      {
-        "move": {
-          "from": 96,
-          "to": 95
-        }
-      },
-      {
-        "move": {
-          "from": 24,
-          "to": 33
-        }
-      },
-      {
-        "move": {
-          "from": 100,
-          "to": 98
-        }
-      },
-      {
-        "move": {
-          "from": 70,
-          "to": 67
-        }
-      },
-      {
-        "move": {
-          "from": 91,
-          "to": 26
-        }
-      },
-      {
-        "move": {
-          "from": 33,
+          "from": 65,
           "to": 32
         }
       },
       {
         "move": {
-          "from": 12,
-          "to": 20
-        }
-      },
-      {
-        "move": {
-          "from": 49,
-          "to": 55
-        }
-      },
-      {
-        "move": {
           "from": 27,
-          "to": 36
-        }
-      },
-      {
-        "move": {
-          "from": 41,
-          "to": 42
-        }
-      },
-      {
-        "move": {
-          "from": 93,
-          "to": 27
-        }
-      },
-      {
-        "move": {
-          "from": 42,
-          "to": 34
-        }
-      },
-      {
-        "move": {
-          "from": 95,
-          "to": 96
-        }
-      },
-      {
-        "move": {
-          "from": 32,
-          "to": 33
-        }
-      },
-      {
-        "move": {
-          "from": 98,
-          "to": 95
-        }
-      },
-      {
-        "move": {
-          "from": 69,
-          "to": 70
-        }
-      },
-      {
-        "move": {
-          "from": 26,
-          "to": 91
-        }
-      },
-      {
-        "move": {
-          "from": 33,
-          "to": 42
-        }
-      },
-      {
-        "move": {
-          "from": 91,
-          "to": 93
-        }
-      },
-      {
-        "move": {
-          "from": 70,
-          "to": 69
-        }
-      },
-      {
-        "move": {
-          "from": 92,
-          "to": 91
-        }
-      },
-      {
-        "move": {
-          "from": 66,
-          "to": 68
-        }
-      },
-      {
-        "move": {
-          "from": 44,
-          "to": 37
-        }
-      },
-      {
-        "move": {
-          "from": 68,
-          "to": 66
-        }
-      },
-      {
-        "move": {
-          "from": 93,
-          "to": 94
-        }
-      },
-      {
-        "move": {
-          "from": 55,
-          "to": 49
-        }
-      },
-      {
-        "move": {
-          "from": 20,
-          "to": 13
-        }
-      },
-      {
-        "move": {
-          "from": 65,
-          "to": 68
-        }
-      },
-      {
-        "move": {
-          "from": 35,
-          "to": 26
-        }
-      },
-      {
-        "move": {
-          "from": 68,
-          "to": 70
-        }
-      },
-      {
-        "move": {
-          "from": 43,
-          "to": 28
-        }
-      },
-      {
-        "move": {
-          "from": 67,
-          "to": 65
-        }
-      },
-      {
-        "move": {
-          "from": 27,
-          "to": 18
-        }
-      },
-      {
-        "move": {
-          "from": 69,
-          "to": 67
-        }
-      },
-      {
-        "move": {
-          "from": 36,
-          "to": 20
-        }
-      },
-      {
-        "move": {
-          "from": 70,
-          "to": 68
-        }
-      },
-      {
-        "move": {
-          "from": 20,
-          "to": 38
-        }
-      },
-      {
-        "move": {
-          "from": 63,
-          "to": 61
-        }
-      },
-      {
-        "move": {
-          "from": 38,
-          "to": 39
-        }
-      },
-      {
-        "move": {
-          "from": 68,
-          "to": 63
-        }
-      },
-      {
-        "move": {
-          "from": 13,
-          "to": 12
-        }
-      },
-      {
-        "move": {
-          "from": 61,
-          "to": 68
-        }
-      },
-      {
-        "move": {
-          "from": 94,
-          "to": 97
-        }
-      },
-      {
-        "move": {
-          "from": 34,
-          "to": 33
-        }
-      },
-      {
-        "move": {
-          "from": 37,
-          "to": 6
-        }
-      },
-      {
-        "move": {
-          "from": 42,
-          "to": 34
-        }
-      },
-      {
-        "move": {
-          "from": 26,
-          "to": 0
-        }
-      },
-      {
-        "move": {
-          "from": 62,
-          "to": 69
-        }
-      },
-      {
-        "move": {
-          "from": 6,
-          "to": 37
-        }
-      },
-      {
-        "move": {
-          "from": 68,
-          "to": 70
-        }
-      },
-      {
-        "move": {
-          "from": 37,
-          "to": 36
-        }
-      },
-      {
-        "move": {
-          "from": 70,
-          "to": 68
-        }
-      },
-      {
-        "move": {
-          "from": 0,
-          "to": 5
-        }
-      },
-      {
-        "move": {
-          "from": 34,
-          "to": 25
-        }
-      },
-      {
-        "move": {
-          "from": 18,
-          "to": 26
-        }
-      },
-      {
-        "move": {
-          "from": 49,
-          "to": 48
-        }
-      },
-      {
-        "move": {
-          "from": 96,
-          "to": 99
-        }
-      },
-      {
-        "move": {
-          "from": 65,
-          "to": 62
-        }
-      },
-      {
-        "move": {
-          "from": 26,
-          "to": 18
-        }
-      },
-      {
-        "move": {
-          "from": 25,
-          "to": 24
-        }
-      },
-      {
-        "move": {
-          "from": 18,
-          "to": 26
-        }
-      },
-      {
-        "move": {
-          "from": 48,
-          "to": 55
-        }
-      },
-      {
-        "move": {
-          "from": 95,
-          "to": 98
-        }
-      },
-      {
-        "move": {
-          "from": 68,
-          "to": 70
-        }
-      },
-      {
-        "move": {
-          "from": 28,
-          "to": 37
-        }
-      },
-      {
-        "move": {
-          "from": 33,
-          "to": 25
-        }
-      },
-      {
-        "move": {
-          "from": 91,
-          "to": 95
-        }
-      },
-      {
-        "move": {
-          "from": 24,
-          "to": 16
-        }
-      },
-      {
-        "move": {
-          "from": 36,
-          "to": 44
-        }
-      },
-      {
-        "move": {
-          "from": 16,
-          "to": 17
-        }
-      },
-      {
-        "move": {
-          "from": 26,
-          "to": 27
-        }
-      },
-      {
-        "move": {
-          "from": 63,
-          "to": 68
-        }
-      },
-      {
-        "move": {
-          "from": 44,
-          "to": 43
-        }
-      },
-      {
-        "move": {
-          "from": 25,
-          "to": 34
-        }
-      },
-      {
-        "move": {
-          "from": 39,
-          "to": 40
-        }
-      },
-      {
-        "move": {
-          "from": 55,
-          "to": 54
-        }
-      },
-      {
-        "move": {
-          "from": 5,
-          "to": 6
-        }
-      },
-      {
-        "move": {
-          "from": 34,
-          "to": 25
-        }
-      },
-      {
-        "move": {
-          "from": 12,
-          "to": 1
-        }
-      },
-      {
-        "move": {
-          "from": 67,
-          "to": 65
-        }
-      },
-      {
-        "move": {
-          "from": 97,
-          "to": 96
-        }
-      },
-      {
-        "move": {
-          "from": 68,
-          "to": 63
-        }
-      },
-      {
-        "move": {
-          "from": 95,
-          "to": 100
-        }
-      },
-      {
-        "move": {
-          "from": 17,
-          "to": 10
-        }
-      },
-      {
-        "move": {
-          "from": 98,
-          "to": 95
-        }
-      },
-      {
-        "move": {
-          "from": 54,
-          "to": 47
-        }
-      },
-      {
-        "move": {
-          "from": 100,
-          "to": 97
-        }
-      },
-      {
-        "move": {
-          "from": 70,
-          "to": 68
-        }
-      },
-      {
-        "move": {
-          "from": 6,
-          "to": 13
-        }
-      },
-      {
-        "move": {
-          "from": 47,
-          "to": 48
-        }
-      },
-      {
-        "move": {
-          "from": 27,
-          "to": 28
-        }
-      },
-      {
-        "move": {
-          "from": 48,
-          "to": 47
-        }
-      },
-      {
-        "move": {
-          "from": 1,
-          "to": 0
-        }
-      },
-      {
-        "move": {
-          "from": 65,
-          "to": 61
-        }
-      },
-      {
-        "move": {
-          "from": 96,
-          "to": 93
-        }
-      },
-      {
-        "move": {
-          "from": 10,
-          "to": 9
-        }
-      },
-      {
-        "move": {
-          "from": 40,
-          "to": 31
-        }
-      },
-      {
-        "move": {
-          "from": 69,
-          "to": 67
-        }
-      },
-      {
-        "move": {
-          "from": 13,
-          "to": 12
-        }
-      },
-      {
-        "move": {
-          "from": 9,
-          "to": 10
-        }
-      },
-      {
-        "move": {
-          "from": 43,
-          "to": 36
-        }
-      },
-      {
-        "move": {
-          "from": 67,
-          "to": 17
-        }
-      },
-      {
-        "move": {
-          "from": 31,
-          "to": 39
-        }
-      },
-      {
-        "move": {
-          "from": 25,
-          "to": 24
-        }
-      },
-      {
-        "move": {
-          "from": 36,
-          "to": 5
-        }
-      },
-      {
-        "move": {
-          "from": 47,
-          "to": 30
-        }
-      },
-      {
-        "move": {
-          "from": 97,
-          "to": 96
-        }
-      },
-      {
-        "move": {
-          "from": 17,
-          "to": 4
-        }
-      },
-      {
-        "move": {
-          "from": 39,
-          "to": 40
-        }
-      },
-      {
-        "move": {
-          "from": 24,
-          "to": 25
-        }
-      },
-      {
-        "move": {
-          "from": 12,
-          "to": 11
-        }
-      },
-      {
-        "move": {
-          "from": 4,
-          "to": 71
-        }
-      },
-      {
-        "move": {
-          "from": 11,
-          "to": 18
-        }
-      },
-      {
-        "move": {
-          "from": 61,
-          "to": 34
-        }
-      },
-      {
-        "move": {
-          "from": 18,
-          "to": 19
-        }
-      },
-      {
-        "move": {
-          "from": 34,
-          "to": 42
-        }
-      },
-      {
-        "move": {
-          "from": 96,
-          "to": 92
-        }
-      },
-      {
-        "move": {
-          "from": 30,
-          "to": 38
-        }
-      },
-      {
-        "move": {
-          "from": 5,
-          "to": 12
-        }
-      },
-      {
-        "move": {
-          "from": 38,
-          "to": 46
-        }
-      },
-      {
-        "move": {
-          "from": 19,
-          "to": 6
-        }
-      },
-      {
-        "move": {
-          "from": 25,
-          "to": 17
-        }
-      },
-      {
-        "move": {
-          "from": 28,
           "to": 29
         }
       },
       {
         "move": {
-          "from": 42,
-          "to": 33
-        }
-      },
-      {
-        "move": {
-          "from": 29,
-          "to": 44
-        }
-      },
-      {
-        "move": {
-          "from": 10,
-          "to": 9
-        }
-      },
-      {
-        "move": {
-          "from": 0,
-          "to": 5
-        }
-      },
-      {
-        "move": {
-          "from": 46,
-          "to": 45
-        }
-      },
-      {
-        "move": {
-          "from": 5,
-          "to": 11
-        }
-      },
-      {
-        "move": {
-          "from": 9,
-          "to": 10
-        }
-      },
-      {
-        "move": {
-          "from": 6,
-          "to": 19
-        }
-      },
-      {
-        "move": {
-          "from": 45,
-          "to": 51
-        }
-      },
-      {
-        "move": {
-          "from": 37,
-          "to": 45
-        }
-      },
-      {
-        "move": {
-          "from": 51,
-          "to": 36
-        }
-      },
-      {
-        "move": {
-          "from": 11,
-          "to": 18
-        }
-      },
-      {
-        "move": {
-          "from": 62,
-          "to": 65
-        }
-      },
-      {
-        "move": {
-          "from": 95,
-          "to": 96
-        }
-      },
-      {
-        "move": {
-          "from": 36,
-          "to": 37
-        }
-      },
-      {
-        "move": {
-          "from": 19,
-          "to": 20
-        }
-      },
-      {
-        "move": {
-          "from": 66,
-          "to": 62
-        }
-      },
-      {
-        "move": {
-          "from": 45,
-          "to": 26
-        }
-      },
-      {
-        "move": {
-          "from": 10,
-          "to": 25
-        }
-      },
-      {
-        "move": {
-          "from": 92,
-          "to": 91
-        }
-      },
-      {
-        "move": {
-          "from": 17,
+          "from": 70,
           "to": 34
         }
       },
       {
         "move": {
-          "from": 26,
-          "to": 11
-        }
-      },
-      {
-        "move": {
-          "from": 37,
-          "to": 28
-        }
-      },
-      {
-        "move": {
-          "from": 96,
-          "to": 97
-        }
-      },
-      {
-        "move": {
           "from": 28,
-          "to": 27
+          "to": 30
         }
       },
       {
         "move": {
-          "from": 11,
-          "to": 5
+          "from": 67,
+          "to": 65
+        }
+      },
+      {
+        "move": {
+          "from": 98,
+          "to": 91
         }
       },
       {
         "move": {
           "from": 33,
-          "to": 61
+          "to": 31
         }
       },
       {
         "move": {
-          "from": 44,
-          "to": 45
+          "from": 95,
+          "to": 26
         }
       },
       {
@@ -6272,745 +5132,73 @@
       {
         "move": {
           "from": 91,
-          "to": 26
+          "to": 27
         }
       },
       {
         "move": {
-          "from": 71,
-          "to": 75
-        }
-      },
-      {
-        "move": {
-          "from": 26,
-          "to": 91
-        }
-      },
-      {
-        "move": {
-          "from": 33,
-          "to": 32
-        }
-      },
-      {
-        "move": {
-          "from": 91,
-          "to": 26
-        }
-      },
-      {
-        "move": {
-          "from": 75,
-          "to": 71
-        }
-      },
-      {
-        "move": {
-          "from": 20,
-          "to": 13
-        }
-      },
-      {
-        "move": {
-          "from": 25,
-          "to": 17
-        }
-      },
-      {
-        "move": {
-          "from": 5,
-          "to": 11
-        }
-      },
-      {
-        "move": {
-          "from": 61,
+          "from": 65,
           "to": 34
         }
       },
       {
         "move": {
-          "from": 40,
-          "to": 24
-        }
-      },
-      {
-        "move": {
-          "from": 32,
-          "to": 31
-        }
-      },
-      {
-        "move": {
-          "from": 11,
-          "to": 5
-        }
-      },
-      {
-        "move": {
-          "from": 27,
-          "to": 19
-        }
-      },
-      {
-        "move": {
-          "from": 18,
-          "to": 20
-        }
-      },
-      {
-        "move": {
-          "from": 17,
-          "to": 30
-        }
-      },
-      {
-        "move": {
-          "from": 97,
-          "to": 94
-        }
-      },
-      {
-        "move": {
-          "from": 62,
-          "to": 61
-        }
-      },
-      {
-        "move": {
-          "from": 45,
-          "to": 52
-        }
-      },
-      {
-        "move": {
-          "from": 19,
+          "from": 26,
           "to": 28
         }
       },
       {
         "move": {
-          "from": 20,
-          "to": 21
+          "from": 66,
+          "to": 65
         }
       },
       {
         "move": {
-          "from": 30,
-          "to": 38
-        }
-      },
-      {
-        "move": {
-          "from": 21,
-          "to": 39
-        }
-      },
-      {
-        "move": {
-          "from": 31,
-          "to": 40
-        }
-      },
-      {
-        "move": {
-          "from": 24,
-          "to": 33
+          "from": 97,
+          "to": 95
         }
       },
       {
         "move": {
           "from": 64,
-          "to": 67
+          "to": 63
         }
       },
       {
         "move": {
-          "from": 12,
-          "to": 20
+          "from": 99,
+          "to": 98
         }
       },
       {
         "move": {
-          "from": 40,
-          "to": 32
+          "from": 33,
+          "to": 24
         }
       },
       {
         "move": {
-          "from": 39,
-          "to": 46
+          "from": 98,
+          "to": 91
         }
       },
       {
         "move": {
-          "from": 38,
-          "to": 39
+          "from": 24,
+          "to": 18
         }
       },
       {
         "move": {
-          "from": 5,
+          "from": 95,
           "to": 11
         }
       },
       {
         "move": {
           "from": 61,
-          "to": 62
-        }
-      },
-      {
-        "move": {
-          "from": 93,
-          "to": 97
-        }
-      },
-      {
-        "move": {
-          "from": 34,
-          "to": 25
-        }
-      },
-      {
-        "move": {
-          "from": 46,
-          "to": 47
-        }
-      },
-      {
-        "move": {
-          "from": 62,
-          "to": 69
-        }
-      },
-      {
-        "move": {
-          "from": 47,
-          "to": 40
-        }
-      },
-      {
-        "move": {
-          "from": 69,
-          "to": 70
-        }
-      },
-      {
-        "move": {
-          "from": 52,
-          "to": 51
-        }
-      },
-      {
-        "move": {
-          "from": 32,
-          "to": 47
-        }
-      },
-      {
-        "move": {
-          "from": 40,
-          "to": 31
-        }
-      },
-      {
-        "move": {
-          "from": 25,
-          "to": 41
-        }
-      },
-      {
-        "move": {
-          "from": 20,
-          "to": 7
-        }
-      },
-      {
-        "move": {
-          "from": 41,
-          "to": 48
-        }
-      },
-      {
-        "move": {
-          "from": 51,
-          "to": 50
-        }
-      },
-      {
-        "move": {
-          "from": 71,
-          "to": 72
-        }
-      },
-      {
-        "move": {
-          "from": 26,
-          "to": 35
-        }
-      },
-      {
-        "move": {
-          "from": 65,
-          "to": 66
-        }
-      },
-      {
-        "move": {
-          "from": 35,
-          "to": 43
-        }
-      },
-      {
-        "move": {
-          "from": 66,
-          "to": 65
-        }
-      },
-      {
-        "move": {
-          "from": 31,
-          "to": 32
-        }
-      },
-      {
-        "move": {
-          "from": 65,
-          "to": 62
-        }
-      },
-      {
-        "move": {
-          "from": 97,
-          "to": 93
-        }
-      },
-      {
-        "move": {
-          "from": 48,
-          "to": 41
-        }
-      },
-      {
-        "move": {
-          "from": 7,
-          "to": 1
-        }
-      },
-      {
-        "move": {
-          "from": 39,
-          "to": 31
-        }
-      },
-      {
-        "move": {
-          "from": 13,
-          "to": 6
-        }
-      },
-      {
-        "move": {
-          "from": 72,
-          "to": 73
-        }
-      },
-      {
-        "move": {
-          "from": 94,
-          "to": 97
-        }
-      },
-      {
-        "move": {
-          "from": 73,
-          "to": 72
-        }
-      },
-      {
-        "move": {
-          "from": 50,
-          "to": 51
-        }
-      },
-      {
-        "move": {
-          "from": 62,
-          "to": 66
-        }
-      },
-      {
-        "move": {
-          "from": 99,
-          "to": 96
-        }
-      },
-      {
-        "move": {
-          "from": 31,
-          "to": 30
-        }
-      },
-      {
-        "move": {
-          "from": 6,
-          "to": 12
-        }
-      },
-      {
-        "move": {
-          "from": 41,
-          "to": 25
-        }
-      },
-      {
-        "move": {
-          "from": 51,
-          "to": 44
-        }
-      },
-      {
-        "move": {
-          "from": 47,
-          "to": 54
-        }
-      },
-      {
-        "move": {
-          "from": 96,
-          "to": 98
-        }
-      },
-      {
-        "move": {
-          "from": 66,
-          "to": 62
-        }
-      },
-      {
-        "move": {
-          "from": 32,
-          "to": 23
-        }
-      },
-      {
-        "move": {
-          "from": 30,
-          "to": 22
-        }
-      },
-      {
-        "move": {
-          "from": 1,
-          "to": 7
-        }
-      },
-      {
-        "move": {
-          "from": 62,
-          "to": 65
-        }
-      },
-      {
-        "move": {
-          "from": 93,
-          "to": 94
-        }
-      },
-      {
-        "move": {
-          "from": 22,
-          "to": 42
-        }
-      },
-      {
-        "move": {
-          "from": 98,
-          "to": 99
-        }
-      },
-      {
-        "move": {
-          "from": 68,
-          "to": 69
-        }
-      },
-      {
-        "move": {
-          "from": 23,
-          "to": 24
-        }
-      },
-      {
-        "move": {
-          "from": 67,
-          "to": 66
-        }
-      },
-      {
-        "move": {
-          "from": 11,
-          "to": 18
-        }
-      },
-      {
-        "move": {
-          "from": 42,
-          "to": 41
-        }
-      },
-      {
-        "move": {
-          "from": 24,
-          "to": 17
-        }
-      },
-      {
-        "move": {
-          "from": 63,
-          "to": 61
-        }
-      },
-      {
-        "move": {
-          "from": 44,
-          "to": 51
-        }
-      },
-      {
-        "move": {
-          "from": 69,
-          "to": 62
-        }
-      },
-      {
-        "move": {
-          "from": 17,
-          "to": 49
-        }
-      },
-      {
-        "move": {
-          "from": 65,
-          "to": 32
-        }
-      },
-      {
-        "move": {
-          "from": 99,
-          "to": 98
-        }
-      },
-      {
-        "move": {
-          "from": 72,
-          "to": 73
-        }
-      },
-      {
-        "move": {
-          "from": 33,
-          "to": 42
-        }
-      },
-      {
-        "move": {
-          "from": 28,
-          "to": 20
-        }
-      },
-      {
-        "move": {
-          "from": 42,
-          "to": 24
-        }
-      },
-      {
-        "move": {
-          "from": 32,
-          "to": 65
-        }
-      },
-      {
-        "move": {
-          "from": 12,
-          "to": 5
-        }
-      },
-      {
-        "move": {
-          "from": 65,
-          "to": 68
-        }
-      },
-      {
-        "move": {
-          "from": 43,
-          "to": 50
-        }
-      },
-      {
-        "move": {
-          "from": 70,
-          "to": 69
-        }
-      },
-      {
-        "move": {
-          "from": 94,
-          "to": 99
-        }
-      },
-      {
-        "move": {
-          "from": 41,
-          "to": 48
-        }
-      },
-      {
-        "move": {
-          "from": 51,
-          "to": 44
-        }
-      },
-      {
-        "move": {
-          "from": 68,
-          "to": 70
-        }
-      },
-      {
-        "move": {
-          "from": 49,
-          "to": 47
-        }
-      },
-      {
-        "move": {
-          "from": 54,
-          "to": 53
-        }
-      },
-      {
-        "move": {
-          "from": 98,
-          "to": 100
-        }
-      },
-      {
-        "move": {
-          "from": 61,
-          "to": 34
-        }
-      },
-      {
-        "move": {
-          "from": 99,
-          "to": 94
-        }
-      },
-      {
-        "move": {
-          "from": 20,
-          "to": 28
-        }
-      },
-      {
-        "move": {
-          "from": 47,
-          "to": 54
-        }
-      },
-      {
-        "move": {
-          "from": 25,
-          "to": 23
-        }
-      },
-      {
-        "move": {
-          "from": 44,
-          "to": 43
-        }
-      },
-      {
-        "move": {
-          "from": 53,
-          "to": 59
-        }
-      },
-      {
-        "move": {
-          "from": 18,
-          "to": 26
-        }
-      },
-      {
-        "move": {
-          "from": 73,
-          "to": 74
-        }
-      },
-      {
-        "move": {
-          "from": 54,
-          "to": 53
-        }
-      },
-      {
-        "move": {
-          "from": 34,
-          "to": 42
-        }
-      },
-      {
-        "move": {
-          "from": 50,
-          "to": 44
-        }
-      },
-      {
-        "move": {
-          "from": 48,
-          "to": 47
-        }
-      },
-      {
-        "move": {
-          "from": 53,
-          "to": 40
-        }
-      },
-      {
-        "move": {
-          "from": 66,
-          "to": 63
-        }
-      },
-      {
-        "move": {
-          "from": 24,
-          "to": 16
-        }
-      },
-      {
-        "move": {
-          "from": 42,
           "to": 33
-        }
-      },
-      {
-        "move": {
-          "from": 97,
-          "to": 96
-        }
-      },
-      {
-        "move": {
-          "from": 47,
-          "to": 15
         }
       },
       {
@@ -7021,62 +5209,254 @@
       },
       {
         "move": {
-          "from": 59,
-          "to": 53
+          "from": 63,
+          "to": 61
         }
       },
       {
         "move": {
-          "from": 7,
-          "to": 14
-        }
-      },
-      {
-        "move": {
-          "from": 53,
-          "to": 59
-        }
-      },
-      {
-        "move": {
-          "from": 26,
-          "to": 18
-        }
-      },
-      {
-        "move": {
-          "from": 23,
-          "to": 21
-        }
-      },
-      {
-        "move": {
-          "from": 16,
-          "to": 9
-        }
-      },
-      {
-        "move": {
-          "from": 33,
-          "to": 25
-        }
-      },
-      {
-        "move": {
-          "from": 100,
-          "to": 99
+          "from": 95,
+          "to": 26
         }
       },
       {
         "move": {
           "from": 69,
-          "to": 68
+          "to": 66
         }
       },
       {
         "move": {
-          "from": 9,
-          "to": 3
+          "from": 94,
+          "to": 93
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 100,
+          "to": 98
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 98,
+          "to": 95
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 11,
+          "to": 12
+        }
+      },
+      {
+        "move": {
+          "from": 68,
+          "to": 61
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 13
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 35
+        }
+      },
+      {
+        "move": {
+          "from": 95,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 12,
+          "to": 14
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 36
+        }
+      },
+      {
+        "move": {
+          "from": 13,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 14,
+          "to": 16
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 61
+        }
+      },
+      {
+        "move": {
+          "from": 15,
+          "to": 17
+        }
+      },
+      {
+        "move": {
+          "from": 66,
+          "to": 65
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 17,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 44
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 50
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 45
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 61
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 63
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 91
+        }
+      },
+      {
+        "move": {
+          "from": 44,
+          "to": 46
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 95
+        }
+      },
+      {
+        "move": {
+          "from": 93,
+          "to": 27
         }
       },
       {
@@ -7087,32 +5467,182 @@
       },
       {
         "move": {
-          "from": 44,
-          "to": 51
+          "from": 45,
+          "to": 47
         }
       },
       {
         "move": {
-          "from": 68,
+          "from": 50,
+          "to": 43
+        }
+      },
+      {
+        "move": {
+          "from": 46,
+          "to": 48
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 41
+        }
+      },
+      {
+        "move": {
+          "from": 48,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 19
+        }
+      },
+      {
+        "move": {
+          "from": 47,
+          "to": 48
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 40
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 49
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 49,
           "to": 65
         }
       },
       {
         "move": {
-          "from": 51,
-          "to": 57
+          "from": 40,
+          "to": 20
         }
       },
       {
         "move": {
-          "from": 25,
-          "to": 24
+          "from": 48,
+          "to": 41
         }
       },
       {
         "move": {
-          "from": 5,
-          "to": 6
+          "from": 61,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 68
+        }
+      },
+      {
+        "move": {
+          "from": 95,
+          "to": 96
+        }
+      },
+      {
+        "move": {
+          "from": 41,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 96,
+          "to": 98
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 61
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 22
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 15
+        }
+      },
+      {
+        "move": {
+          "from": 22,
+          "to": 21
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 43,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 62
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 91
         }
       },
       {
@@ -7123,248 +5653,392 @@
       },
       {
         "move": {
-          "from": 18,
-          "to": 27
+          "from": 91,
+          "to": 95
         }
       },
       {
         "move": {
-          "from": 70,
-          "to": 68
-        }
-      },
-      {
-        "move": {
-          "from": 3,
-          "to": 2
-        }
-      },
-      {
-        "move": {
-          "from": 24,
-          "to": 25
-        }
-      },
-      {
-        "move": {
-          "from": 14,
-          "to": 8
-        }
-      },
-      {
-        "move": {
-          "from": 65,
-          "to": 15
-        }
-      },
-      {
-        "move": {
-          "from": 94,
-          "to": 97
-        }
-      },
-      {
-        "move": {
-          "from": 68,
-          "to": 69
-        }
-      },
-      {
-        "move": {
-          "from": 95,
-          "to": 92
-        }
-      },
-      {
-        "move": {
-          "from": 59,
-          "to": 53
-        }
-      },
-      {
-        "move": {
-          "from": 92,
-          "to": 96
-        }
-      },
-      {
-        "move": {
-          "from": 28,
-          "to": 20
-        }
-      },
-      {
-        "move": {
-          "from": 57,
-          "to": 56
-        }
-      },
-      {
-        "move": {
-          "from": 25,
-          "to": 24
-        }
-      },
-      {
-        "move": {
-          "from": 8,
-          "to": 3
-        }
-      },
-      {
-        "move": {
-          "from": 15,
-          "to": 22
-        }
-      },
-      {
-        "move": {
-          "from": 97,
-          "to": 94
-        }
-      },
-      {
-        "move": {
-          "from": 20,
-          "to": 29
-        }
-      },
-      {
-        "move": {
-          "from": 43,
-          "to": 44
-        }
-      },
-      {
-        "move": {
-          "from": 24,
-          "to": 23
-        }
-      },
-      {
-        "move": {
-          "from": 2,
-          "to": 8
-        }
-      },
-      {
-        "move": {
-          "from": 29,
-          "to": 31
-        }
-      },
-      {
-        "move": {
-          "from": 56,
-          "to": 50
+          "from": 33,
+          "to": 34
         }
       },
       {
         "move": {
           "from": 21,
-          "to": 29
+          "to": 37
         }
       },
       {
         "move": {
-          "from": 8,
-          "to": 7
+          "from": 34,
+          "to": 61
         }
       },
       {
         "move": {
-          "from": 22,
-          "to": 14
+          "from": 18,
+          "to": 26
         }
       },
       {
         "move": {
-          "from": 44,
-          "to": 45
-        }
-      },
-      {
-        "move": {
-          "from": 53,
-          "to": 52
-        }
-      },
-      {
-        "move": {
-          "from": 3,
-          "to": 2
-        }
-      },
-      {
-        "move": {
-          "from": 63,
+          "from": 62,
           "to": 64
         }
       },
       {
         "move": {
-          "from": 6,
-          "to": 0
+          "from": 26,
+          "to": 91
         }
       },
       {
         "move": {
-          "from": 16,
-          "to": 15
+          "from": 61,
+          "to": 62
         }
       },
       {
         "move": {
-          "from": 45,
-          "to": 37
+          "from": 91,
+          "to": 93
         }
       },
       {
         "move": {
-          "from": 64,
-          "to": 67
+          "from": 25,
+          "to": 34
         }
       },
       {
         "move": {
-          "from": 27,
-          "to": 19
+          "from": 20,
+          "to": 18
         }
       },
       {
         "move": {
-          "from": 15,
-          "to": 13
+          "from": 34,
+          "to": 61
         }
       },
       {
         "move": {
-          "from": 7,
-          "to": 8
+          "from": 35,
+          "to": 26
         }
       },
       {
         "move": {
-          "from": 13,
-          "to": 21
+          "from": 65,
+          "to": 70
         }
       },
       {
         "move": {
-          "from": 37,
+          "from": 26,
+          "to": 91
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 65
+        }
+      },
+      {
+        "move": {
+          "from": 29,
           "to": 28
         }
       },
       {
         "move": {
-          "from": 23,
-          "to": 39
+          "from": 27,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 37,
+          "to": 35
+        }
+      },
+      {
+        "move": {
+          "from": 16,
+          "to": 24
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 31
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 30
+        }
+      },
+      {
+        "move": {
+          "from": 31,
+          "to": 32
+        }
+      },
+      {
+        "move": {
+          "from": 19,
+          "to": 18
+        }
+      },
+      {
+        "move": {
+          "from": 32,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 30,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 61
+        }
+      },
+      {
+        "move": {
+          "from": 29,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 65,
+          "to": 66
+        }
+      },
+      {
+        "move": {
+          "from": 98,
+          "to": 96
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 67
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 98
+        }
+      },
+      {
+        "move": {
+          "from": 24,
+          "to": 25
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 91
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 65
+        }
+      },
+      {
+        "move": {
+          "from": 93,
+          "to": 94
+        }
+      },
+      {
+        "move": {
+          "from": 25,
+          "to": 33
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 93
+        }
+      },
+      {
+        "move": {
+          "from": 33,
+          "to": 34
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 91
+        }
+      },
+      {
+        "move": {
+          "from": 34,
+          "to": 61
         }
       },
       {
         "move": {
           "from": 28,
-          "to": 47
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 69
+        }
+      },
+      {
+        "move": {
+          "from": 93,
+          "to": 97
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 62
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 93
+        }
+      },
+      {
+        "move": {
+          "from": 92,
+          "to": 91
+        }
+      },
+      {
+        "move": {
+          "from": 36,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 61
+        }
+      },
+      {
+        "move": {
+          "from": 97,
+          "to": 99
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 62
+        }
+      },
+      {
+        "move": {
+          "from": 95,
+          "to": 100
+        }
+      },
+      {
+        "move": {
+          "from": 62,
+          "to": 61
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 97
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 91
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 27
+        }
+      },
+      {
+        "move": {
+          "from": 91,
+          "to": 92
+        }
+      },
+      {
+        "move": {
+          "from": 27,
+          "to": 28
+        }
+      },
+      {
+        "move": {
+          "from": 18,
+          "to": 26
+        }
+      },
+      {
+        "move": {
+          "from": 61,
+          "to": 62
+        }
+      },
+      {
+        "move": {
+          "from": 26,
+          "to": 91
+        }
+      },
+      {
+        "move": {
+          "from": 28,
+          "to": 29
+        }
+      },
+      {
+        "move": {
+          "from": 92,
+          "to": 95
         }
       },
       {
@@ -7375,70 +6049,34 @@
       },
       {
         "move": {
-          "from": 8,
-          "to": 7
+          "from": 35,
+          "to": 26
         }
       },
       {
         "move": {
-          "from": 69,
-          "to": 70
+          "from": 30,
+          "to": 31
         }
       },
       {
         "move": {
-          "from": 7,
-          "to": 20
-        }
-      },
-      {
-        "move": {
-          "from": 14,
-          "to": 12
-        }
-      },
-      {
-        "move": {
-          "from": 0,
-          "to": 5
+          "from": 91,
+          "to": 92
         }
       },
       {
         "move": {
           "from": 31,
-          "to": 22
+          "to": 32
         }
       },
       {
         "move": {
-          "from": 5,
-          "to": 6
-        }
-      },
-      {
-        "move": {
-          "from": 52,
-          "to": 45
-        }
-      },
-      {
-        "move": {
-          "from": 6,
-          "to": 13
-        }
-      },
-      {
-        "move": {
-          "from": 45,
-          "to": 52
-        }
-      },
-      {
-        "move": {
-          "from": 19,
-          "to": 18
+          "from": 26,
+          "to": 91
         },
-        "text": "Player 2 · Player 2 marble at hole 20\nThis is move 400, the last move allowed. Player 1 will win."
+        "text": "Player 1 · Player 1 marble at hole 27\nThis move will bring the last runner home. Player 1 will win."
       }
     ]
   }

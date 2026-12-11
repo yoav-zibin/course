@@ -1681,7 +1681,7 @@
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "اللاعب 1\nأرض على مساحة محتلة. تتحكم القطعة العلوية الآن في المكدس الناتج.",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "اللاعب 2\nيهبط الخصم على تلك الكومة ويسيطر من الأعلى.",
         "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "اللاعب 1\nتشكل كومة ثانية. ارتفاعه يغير مسافة حركته المستقبلية ، ويجب أن يبقى متصلاً باللون الأحمر.",
-        "Player 2\nThis play will trigger final scoring. Player 2 will win.": "اللاعب 2\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. سيفوز اللاعب 2."
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "اللاعب 2\nستتحدد النتيجة بحسب ارتفاع الأكوام الباقية التي يسيطر عليها كل جانب. سيفوز اللاعب 2."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -1716,7 +1716,7 @@
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "Spieler 1\nLand auf einem belegten Raum. Das obere Stück steuert nun den resultierenden Stapel.",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "Spieler 2\nDer Gegner landet auf diesem Stapel und übernimmt die Kontrolle von oben.",
         "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Spieler 1\nFormieren Sie einen zweiten Stapel. Seine Höhe ändert seine zukünftige Bewegungsentfernung, und es muss mit Rot verbunden bleiben.",
-        "Player 2\nThis play will trigger final scoring. Player 2 will win.": "Spieler 2\nMit diesem Zug beginnt die Schlusswertung. Spieler 2 wird gewinnen."
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "Spieler 2\nFür das Ergebnis zählt die Höhe der kontrollierten, verbliebenen Stapel. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -1751,7 +1751,7 @@
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "Jugador 1\nAterrizar en un espacio ocupado. La pieza superior ahora controla la pila resultante.",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "Jugador 2\nEl oponente aterriza en esa pila y toma el control desde arriba.",
         "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Jugador 1\nForma una segunda pila. Su altura cambia su distancia de movimiento futuro, y debe permanecer conectado al rojo.",
-        "Player 2\nThis play will trigger final scoring. Player 2 will win.": "Jugador 2\nEsta jugada dará paso al recuento final. Ganará el jugador 2."
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "Jugador 2\nEl resultado dependerá de las alturas de las pilas supervivientes que controla cada lado. Ganará el jugador 2."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1786,7 +1786,7 @@
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "Joueur 1\nAtterrissez sur un espace occupé. La pièce supérieure contrôle maintenant la pile résultante.",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "Joueur 2\nL'adversaire atterrit sur cette pile et prend le contrôle d'en haut.",
         "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Joueur 1\nFormer une deuxième pile. Sa hauteur change sa distance de mouvement future, et il doit rester connecté au rouge.",
-        "Player 2\nThis play will trigger final scoring. Player 2 will win.": "Joueur 2\nCe coup déclenchera le décompte final. Le joueur 2 remportera la partie."
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "Joueur 2\nLe résultat dépendra de la hauteur des piles restantes contrôlées par chaque camp. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -1821,7 +1821,7 @@
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "खिलाड़ी 1\nजमीन पर एक कब्जे वाले स्थान पर। शीर्ष टुकड़ा अब परिणामस्वरूप स्टैक को नियंत्रित करता है।",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "खिलाड़ी 2\nविरोधी उस स्टैक पर उतरता है और ऊपर से नियंत्रण लेता है।",
         "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "खिलाड़ी 1\nएक दूसरा स्टैक बनाएं। इसकी ऊंचाई अपने भविष्य के आंदोलन की दूरी को बदलती है, और यह लाल से जुड़ा रहना चाहिए।",
-        "Player 2\nThis play will trigger final scoring. Player 2 will win.": "खिलाड़ी 2\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ी 2 जीतेगा।"
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "खिलाड़ी 2\nनतीजा बचे हुए ढेरों की ऊँचाई और उन पर नियंत्रण से तय होगा। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -1856,7 +1856,7 @@
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "Jogador 1\nAterrissar num espaço ocupado. A peça superior agora controla a pilha resultante.",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "Jogador 2\nO adversário aterrissa nessa pilha e toma o controle de cima.",
         "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "Jogador 1\nFormar uma segunda pilha. Sua altura muda sua distância de movimento futura, e deve permanecer conectado ao vermelho.",
-        "Player 2\nThis play will trigger final scoring. Player 2 will win.": "Jogador 2\nEsta jogada dará início à contagem final. O jogador 2 vencerá."
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "Jogador 2\nO resultado dependerá de as alturas das pilhas restantes controladas por cada lado. O jogador 2 vencerá."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -1891,7 +1891,7 @@
         "Player 1\nLand on an occupied space. The top piece now controls the resulting stack.": "玩家 1\n土地在被占领空间上顶端的块现在控制着由此产生的堆叠 。",
         "Player 2\nThe opponent lands on that stack and takes control from above.": "玩家 2\n对手在堆叠上降落 控制着上面",
         "Player 1\nForm a second stack. Its height changes its future movement distance, and it must stay connected to red.": "玩家 1\n第二堆。它的高度改变它未来的移动距离, 它必须保持与红色连接。",
-        "Player 2\nThis play will trigger final scoring. Player 2 will win.": "玩家 2\n这一步将触发最终计分。 玩家2将获胜。"
+        "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win.": "玩家 2\n胜负将取决于双方各自控制的存活棋叠的总高度。 玩家2将获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -2437,7 +2437,7 @@
           "to": 1,
           "pass": false
         },
-        "text": "Player 2\nThis play will trigger final scoring. Player 2 will win."
+        "text": "Player 2\nThe result will depend on the heights of surviving stacks controlled by each side. Player 2 will win."
       }
     ]
   }

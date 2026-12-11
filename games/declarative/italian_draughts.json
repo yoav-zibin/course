@@ -2969,7 +2969,7 @@
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "تقدم رجل من تشكيل الافتتاح. يمكن أن يؤدي إبقاء رجل آخر بالقرب من ساحة الهبوط إلى تثبيط قفزة لا جدال فيها.",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "الخصم يطور رجل من تلقاء نفسها. ننظر على طول خطوط التقاط قبل ترك قطعة مكشوفة.",
         "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "تحرك رجل آخر إلى الأمام بدلا من التسرع واحد وحده. بمجرد أن يصبح القبض إلزاميا فإنه يمكن تغيير أي قطعة يسمح للتحرك.",
-        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "حدد القطعة على 23 → اقفز إلى 16 → اقفز إلى 7. بعد القفزة المزدوجة ، لن يكون للجانب الآخر أي تحرك قانوني. ستمنح هذه الحركة الفوز لـ P1."
+        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "حدد القطعة على 23 → اقفز إلى 16 → اقفز إلى 7. بعد القفزة المزدوجة لن تبقى للخصم حركة قانونية. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -3012,7 +3012,7 @@
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "Einen Mann aus der Eröffnungsformation herausbringen, einen anderen Mann nahe seinem Landeplatz zu halten, kann einen ungewollten Sprung entmutigen.",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "Der Gegner entwickelt einen eigenen Mann. Schauen Sie entlang der Einfangen Linien, bevor ein Stück ausgesetzt.",
         "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Bewegen Sie einen anderen Mann nach vorne, anstatt einen allein zu eilen. Sobald eine Erfassung obligatorisch wird, kann es ändern, welches Stück sich bewegen darf.",
-        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "Figur auf 23 auswählen → Nach 16 springen → Nach 7 springen. Nach dem Doppelsprung hat die andere Seite keinen legalen Zug mehr. Mit diesem Zug gewinnt P1."
+        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "Figur auf 23 auswählen → Nach 16 springen → Nach 7 springen. Nach dem Doppelsprung hat der Gegner keinen gültigen Zug mehr. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -3055,7 +3055,7 @@
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "Avanzar a un hombre desde la formación de apertura. Mantener a otro hombre cerca de su plaza de aterrizaje puede desalentar un salto indiscutible.",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "El oponente desarrolla un hombre propio. Mira a lo largo de las líneas de captura antes de dejar una pieza expuesta.",
         "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Mueve a otro hombre hacia adelante en lugar de apresurar a uno solo. Tan pronto como una captura se vuelve obligatoria puede cambiar qué pieza se permite mover.",
-        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "Seleccionar pieza en 23 → Saltar a 16 → Saltar a 7. Después del salto doble, el otro lado no tendrá movimiento legal. Esta jugada dará la victoria a P1."
+        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "Seleccionar pieza en 23 → Saltar a 16 → Saltar a 7. Tras el doble salto el rival se quedará sin jugadas legales. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3098,7 +3098,7 @@
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "Préconiser un homme de la formation d'ouverture. Garder un autre homme près de sa place d'atterrissage peut décourager un saut incontesté.",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "L'adversaire développe un homme à lui. Regardez le long des lignes de capture avant de laisser une pièce exposée.",
         "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Déplacer un autre homme en avant au lieu de précipiter un seul. Dès qu'une capture devient obligatoire, il peut changer la pièce qui est autorisée à se déplacer.",
-        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "Choisir la pièce en 23 → Sauter sur 16 → Sauter sur 7. Après le double saut, l'autre côté n'aura pas de mouvement légal. Ce coup donnera la victoire à P1."
+        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "Choisir la pièce en 23 → Sauter sur 16 → Sauter sur 7. Après le double saut, l’adversaire n’aura plus de coup légal. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -3141,7 +3141,7 @@
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "एक इंसान को नयी दिशा से पहले की ओर ले जा सकती है ।",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "विरोधी अपने ही पुरुष को विकसित करता है ।",
         "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "जैसे ही एक कैप्चर अनिवार्य हो जाता है, यह उस टुकड़े को बदल सकता है जिसे चलने की अनुमति दी जाती है ।",
-        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "23 की गोटी चुनें → 16 पर कूदें → 7 पर कूदें. डबल कूद के बाद दूसरी तरफ कोई कानूनी कदम नहीं होगा. इस चाल से P1 जीतेंगे।"
+        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "23 की गोटी चुनें → 16 पर कूदें → 7 पर कूदें. दोहरी छलाँग के बाद प्रतिद्वंद्वी की कोई वैध चाल नहीं बचेगी। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -3184,7 +3184,7 @@
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "Avançar um homem da formação inicial, mantendo outro homem perto da praça de aterragem, pode desencorajar um salto incontestável.",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "O oponente desenvolve um homem deles. Olhe ao longo das linhas de captura antes de deixar uma peça exposta.",
         "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "Mova outro homem para a frente em vez de correr sozinho. Assim que uma captura torna-se obrigatória, pode mudar qual peça é permitida para se mover.",
-        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "Selecionar peça em 23 → Saltar para 16 → Saltar para 7. Depois do salto duplo, o outro lado não terá qualquer movimento legal. Esta jogada dará a vitória a P1."
+        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "Selecionar peça em 23 → Saltar para 16 → Saltar para 7. Após o salto duplo, o adversário não terá jogada legal. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -3227,7 +3227,7 @@
         "Advance a man from the opening formation. Keeping another man near its landing square can discourage an uncontested jump.": "将另一个人留在降落广场附近 可能会阻止无争议的跳跃",
         "The opponent develops a man of their own. Look along the capture lines before leaving a piece exposed.": "对手开发出一个自己人, 沿着抓捕线看, 然后留下一块暴露的碎片。",
         "Move another man forward instead of rushing one alone. As soon as a capture becomes compulsory it can change which piece is allowed to move.": "将另一个人移到前面, 而不是只匆忙地推着一个人。 一旦抓捕成为强制措施, 它就可以改变哪个片段可以移动 。",
-        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "选择 23 上的棋子 → 跳到 16 → 跳到 7. 跳过双跳后 另一边就没有合法行动 这一步将让 P1 获胜。"
+        "Select piece on 23 → Jump to 16 → Jump to 7. After the double jump the other side will have no legal move. This move will give P1 the win.": "选择 23 上的棋子 → 跳到 16 → 跳到 7. 连跳两次后，对手将无合法走法。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "board_draw": "平局",

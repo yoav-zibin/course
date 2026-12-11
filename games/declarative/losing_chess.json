@@ -4361,7 +4361,7 @@
         "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "اللاعب 1 · بيدق للأبيض على e2 → انتقل إلى e4\nيتقدم الأبيض إلى e4 ، مما يخلق خطًا قطريًا للهجوم في المركز.",
         "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "اللاعب 2 · بيدق للأسود على d7 → انتقل إلى d5\nالأسود يضع د-الثعبان على هذا قطري. في فقدان الشطرنج قطعة عرضت يمكن أن يكون ميزة.",
         "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "اللاعب 1 · بيدق للأبيض على e4 → خذ على d5\nالأبيض يجب أن يلتقط على d5. الأسود قد تخلص من بيدق والأبيض لا يمكن أن يرفض العرض.",
-        "Player 2 · Black queen on a1 → Capture on h8\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "اللاعب 2 · وزير للأسود على a1 → خذ على h8\nبعد هذا الأسر لن تبقى للخصم قطع كافية لمواصلة اللعب. سيفوز اللاعب 1."
+        "Player 2 · Black queen on a1 → Capture on h8\nBlack will capture White’s last piece. In losing chess that meets White’s goal. Player 1 will win.": "اللاعب 2 · وزير للأسود على a1 → خذ على h8\nسيأسر الأسود آخر قطعة بيضاء. في شطرنج الخسارة يحقق الأبيض بذلك هدفه. سيفوز اللاعب 1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4424,7 +4424,7 @@
         "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "Spieler 1 · Bauer (Weiß) auf e2 → Nach e4 ziehen\nWeiß geht auf e4 vor, wodurch eine diagonale Linie des Angriffs in die Mitte entsteht.",
         "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "Spieler 2 · Bauer (Schwarz) auf d7 → Nach d5 ziehen\nSchwarz setzt die d-pawn auf diese Diagonale. Beim Verlust des Schachs kann ein angebotenes Stück ein Vorteil sein.",
         "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "Spieler 1 · Bauer (Weiß) auf e4 → Auf d5 schlagen\nWeiß muss auf d5 erfassen.Schwarz hat einen Bauer vergossen und Weiß konnte das Angebot nicht ablehnen.",
-        "Player 2 · Black queen on a1 → Capture on h8\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "Spieler 2 · Dame (Schwarz) auf a1 → Auf h8 schlagen\nNach diesem Schlag bleiben der Gegenseite zu wenige Steine zum Weiterspielen. Spieler 1 wird gewinnen."
+        "Player 2 · Black queen on a1 → Capture on h8\nBlack will capture White’s last piece. In losing chess that meets White’s goal. Player 1 will win.": "Spieler 2 · Dame (Schwarz) auf a1 → Auf h8 schlagen\nSchwarz schlägt die letzte weiße Figur. Damit erreicht Weiß beim Räuberschach sein Ziel. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4487,7 +4487,7 @@
         "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "Jugador 1 · peón de blancas en e2 → Mover a e4\nBlanco avanza a e4, creando una línea diagonal de ataque en el centro.",
         "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "Jugador 2 · peón de negras en d7 → Mover a d5\nNegro pone el p-azo en esa diagonal. En perder ajedrez una pieza ofrecida puede ser una ventaja.",
         "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "Jugador 1 · peón de blancas en e4 → Capturar en d5\nBlanco debe capturar en d5. Negro ha dejado un peón y Blanco no podía rechazar la oferta.",
-        "Player 2 · Black queen on a1 → Capture on h8\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "Jugador 2 · dama de negras en a1 → Capturar en h8\nEsta captura dejará al rival con muy pocas piezas para seguir. Ganará el jugador 1."
+        "Player 2 · Black queen on a1 → Capture on h8\nBlack will capture White’s last piece. In losing chess that meets White’s goal. Player 1 will win.": "Jugador 2 · dama de negras en a1 → Capturar en h8\nLas negras capturarán la última pieza blanca. En ajedrez pierde-gana eso cumple el objetivo de las blancas. Ganará el jugador 1."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4550,7 +4550,7 @@
         "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "Joueur 1 · pion des blancs en e2 → Déplacer en e4\nWhite avance vers e4, créant une ligne diagonale d'attaque dans le centre.",
         "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "Joueur 2 · pion des noirs en d7 → Déplacer en d5\nBlack met le d-pawn sur cette diagonale. En perdant les échecs, une pièce offerte peut être un avantage.",
         "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "Joueur 1 · pion des blancs en e4 → Prendre en d5\nLe blanc doit capturer sur le d5. Le noir a versé un pion et le blanc ne pouvait pas refuser l'offre.",
-        "Player 2 · Black queen on a1 → Capture on h8\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "Joueur 2 · dame des noirs en a1 → Prendre en h8\nCette capture laissera trop peu de pièces à l’adversaire pour continuer. Le joueur 1 remportera la partie."
+        "Player 2 · Black queen on a1 → Capture on h8\nBlack will capture White’s last piece. In losing chess that meets White’s goal. Player 1 will win.": "Joueur 2 · dame des noirs en a1 → Prendre en h8\nLes noirs captureront la dernière pièce blanche. Aux échecs qui perd gagne, les blancs atteignent ainsi leur objectif. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4613,7 +4613,7 @@
         "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "खिलाड़ी 1 · e2 पर सफ़ेद प्यादा → e4 पर चलें\nसफेद e4 के लिए आगे बढ़ता है, जिससे केंद्र में हमले की एक डायगॉनल लाइन बनाई जाती है।",
         "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "खिलाड़ी 2 · d7 पर काला प्यादा → d5 पर चलें\nब्लैक उस डायग्नल पर डी-पाउन डालता है। चैंपियनशिप में, एक प्रस्तावित टुकड़ा एक लाभ हो सकता है।",
         "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "खिलाड़ी 1 · e4 पर सफ़ेद प्यादा → d5 पर मारें\nसफेद को D5 पर पकड़ना होगा। ब्लैक ने एक पाउंड फेंक दिया है और व्हाइट प्रस्ताव को खारिज नहीं कर सकता है।",
-        "Player 2 · Black queen on a1 → Capture on h8\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "खिलाड़ी 2 · a1 पर काला रानी → h8 पर मारें\nइस कब्ज़े के बाद प्रतिद्वंद्वी के पास खेल जारी रखने लायक मोहरे नहीं बचेंगे। खिलाड़ी 1 जीतेगा।"
+        "Player 2 · Black queen on a1 → Capture on h8\nBlack will capture White’s last piece. In losing chess that meets White’s goal. Player 1 will win.": "खिलाड़ी 2 · a1 पर काला रानी → h8 पर मारें\nकाला सफेद का आखिरी मोहरा लेगा। हारने वाले शतरंज में यही सफेद का लक्ष्य है। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4676,7 +4676,7 @@
         "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "Jogador 1 · peão das brancas em e2 → Mover para e4\nBranco avança para e4, criando uma linha diagonal de ataque no centro.",
         "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "Jogador 2 · peão das pretas em d7 → Mover para d5\nPreto coloca o peão-D naquela diagonal. Ao perder xadrez uma peça oferecida pode ser uma vantagem.",
         "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "Jogador 1 · peão das brancas em e4 → Capturar em d5\nBranco deve capturar em d5. Black derramou um peão e Branco não pôde recusar a oferta.",
-        "Player 2 · Black queen on a1 → Capture on h8\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "Jogador 2 · dama das pretas em a1 → Capturar em h8\nEsta captura deixará o adversário com poucas peças demais para continuar. O jogador 1 vencerá."
+        "Player 2 · Black queen on a1 → Capture on h8\nBlack will capture White’s last piece. In losing chess that meets White’s goal. Player 1 will win.": "Jogador 2 · dama das pretas em a1 → Capturar em h8\nAs pretas capturarão a última peça branca. No xadrez perde-ganha isso cumpre o objetivo das brancas. O jogador 1 vencerá."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4739,7 +4739,7 @@
         "Player 1 · White pawn on e2 → Move to e4\nWhite advances to e4, creating a diagonal line of attack into the center.": "玩家 1 · e2：白兵 → 移到 e4\n白向e4前进 形成对角攻击线 进入中心",
         "Player 2 · Black pawn on d7 → Move to d5\nBlack puts the d-pawn on that diagonal. In losing chess an offered piece can be an advantage.": "玩家 2 · d7：黑兵 → 移到 d5\n黑将大号手放在对角线上。 失去象棋, 提供一块可以是一种优势。",
         "Player 1 · White pawn on e4 → Capture on d5\nWhite must capture on d5. Black has shed a pawn and White could not decline the offer.": "玩家 1 · e4：白兵 → 在 d5 吃子\n白必须在 d5 上捕捉 。黑衣人把棋子扔了 白衣人不能拒绝报价",
-        "Player 2 · Black queen on a1 → Capture on h8\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win.": "玩家 2 · a1：黑后 → 在 h8 吃子\n这一吃将让对方棋子所剩无几，无法继续比赛。 玩家1将获胜。"
+        "Player 2 · Black queen on a1 → Capture on h8\nBlack will capture White’s last piece. In losing chess that meets White’s goal. Player 1 will win.": "玩家 2 · a1：黑后 → 在 h8 吃子\n黑方将吃掉白方的最后一子。在输棋制国际象棋中，这恰好实现了白方的目标。 玩家1将获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",
@@ -5037,7 +5037,7 @@
           "to": 63,
           "promo": ""
         },
-        "text": "Player 2 · Black queen on a1 → Capture on h8\nThis capture will leave the opposing side with too few pieces to continue. Player 1 will win."
+        "text": "Player 2 · Black queen on a1 → Capture on h8\nBlack will capture White’s last piece. In losing chess that meets White’s goal. Player 1 will win."
       }
     ]
   }

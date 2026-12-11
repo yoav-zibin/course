@@ -4928,7 +4928,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "حافظ على اليد الافتتاحية. هذا يقبل الصفقة حتى تتمكن من التحرك نحو المزاد.",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "اللاعب التالي يحتفظ كذلك. يحصل كل لاعب على فحص يده قبل المزايدة.",
         "The third player keeps, completing this decision for the table.": "اللاعب الثالث يبقى ، واستكمال هذا القرار للجدول.",
-        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "بلا مطالبة بأوسمة. رفض المطالبة سوف يسوي الصفقة الثالثة. يفوز اللاعب الذي لديه أعلى إجمالي تشغيل. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: -15 – 21 – -6."
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "بلا مطالبة بأوسمة. برفض الإعلان تُحسم الجولة الثالثة. ويفوز أعلى رصيد تراكمي. ستمنح هذه الحركة الفوز لـ P2. النتيجة النهائية: -15 – 21 – -6."
       },
       "client_strings": {
         "announce_0": "بلا إعلان باغات أو فالات",
@@ -5065,7 +5065,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "Halten Sie die Öffnungshand. Dies akzeptiert den Deal, damit es sich auf die Auktion zu bewegen kann.",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "Der nächste Spieler hält sich auch. Jeder Spieler darf seine eigene Hand vor dem Bieten inspizieren.",
         "The third player keeps, completing this decision for the table.": "Der dritte Spieler hält, Abschluss dieser Entscheidung für den Tisch.",
-        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "Keine Honneurs melden. Die Abwertung des Anspruchs wird den dritten Deal begleichen. Der Spieler mit der höchsten laufenden Gesamtgewinne. Mit diesem Zug gewinnt P2. Endstand: -15 – 21 – -6."
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "Keine Honneurs melden. Der Verzicht auf die Ansage schließt die dritte Runde ab. Der höchste Gesamtstand gewinnt. Mit diesem Zug gewinnt P2. Endstand: -15 – 21 – -6."
       },
       "client_strings": {
         "announce_0": "Keine Pagat-/Valat-Ansage",
@@ -5202,7 +5202,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "Mantenga la mano de apertura. Esto acepta el acuerdo para que pueda avanzar hacia la subasta.",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "El siguiente jugador se mantiene así. Cada jugador consigue inspeccionar su propia mano antes de pujar.",
         "The third player keeps, completing this decision for the table.": "El tercer jugador se mantiene, completando esta decisión para la mesa.",
-        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "No reclamar honores. La disminución de la reclamación resolverá el tercer trato. El jugador con el mayor total de ejecución gana. Esta jugada dará la victoria a P2. Marcador final: -15 – 21 – -6."
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "No reclamar honores. No reclamar cerrará el tercer reparto. Gana el saldo acumulado más alto. Esta jugada dará la victoria a P2. Marcador final: -15 – 21 – -6."
       },
       "client_strings": {
         "announce_0": "Sin anuncio de Pagat o Valat",
@@ -5339,7 +5339,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "Gardez la main d'ouverture. Cela accepte l'accord pour qu'il puisse avancer vers la vente aux enchères.",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "Le joueur suivant se garde aussi. Chaque joueur peut inspecter sa propre main avant de faire des enchères.",
         "The third player keeps, completing this decision for the table.": "Le troisième joueur continue, complétant cette décision pour la table.",
-        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "Ne réclamer aucun honneur. En déclinant la réclamation, vous réglerez la troisième affaire. Le joueur ayant le plus grand total de victoires. Ce coup donnera la victoire à P2. Score final : -15 – 21 – -6."
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "Ne réclamer aucun honneur. Renoncer à la revendication réglera la troisième donne. Le total cumulé le plus élevé gagne. Ce coup donnera la victoire à P2. Score final : -15 – 21 – -6."
       },
       "client_strings": {
         "announce_0": "Aucune annonce Pagat ou Valat",
@@ -5476,7 +5476,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "यह सौदा स्वीकार करता है ताकि यह अविभ्यता की ओर बढ़ सके ।",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "अगला खिलाड़ी भी ऐसा ही रहता है ।",
         "The third player keeps, completing this decision for the table.": "तीसरे खिलाड़ी ने मेज़ के लिए इस निर्णय को पूरा किया है.",
-        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "सम्मान दावा न करें. वे इस दावे पर क्लिक करेंगे कि तीसरे डील को खड़ा करेगा. उच्चतम चाल के साथ खिलाड़ी कुल जीत का आनंद लेगा. इस चाल से P2 जीतेंगे। अंतिम स्कोर -15 – 21 – -6 होगा।"
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "सम्मान दावा न करें. दावा छोड़ने पर तीसरा हाथ तय होगा। सबसे बड़ा कुल स्कोर जीतेगा। इस चाल से P2 जीतेंगे। अंतिम स्कोर -15 – 21 – -6 होगा।"
       },
       "client_strings": {
         "announce_0": "पागाट या वलात की घोषणा नहीं",
@@ -5613,7 +5613,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "Isto aceita o acordo para que possa avançar para o leilão.",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "O próximo jogador mantém também. Cada jogador pode inspecionar a sua própria mão antes de licitar.",
         "The third player keeps, completing this decision for the table.": "O terceiro jogador mantém, completando esta decisão para a mesa.",
-        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "Não declarar honras. Declinar a reivindicação vai resolver o terceiro negócio. O jogador com o maior total de corrida ganha. Esta jogada dará a vitória a P2. Placar final: -15 – 21 – -6."
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "Não declarar honras. Recusar a reivindicação fechará a terceira mão. O maior total acumulado vence. Esta jogada dará a vitória a P2. Placar final: -15 – 21 – -6."
       },
       "client_strings": {
         "announce_0": "Sem anúncio de Pagat ou Valat",
@@ -5750,7 +5750,7 @@
         "Keep the opening hand. This accepts the deal so it can move toward the auction.": "保持开张的手,这接受交易,这样它就可以走向拍卖",
         "The next player keeps as well. Each player gets to inspect their own hand before bidding.": "下一个玩家也保留。 每个玩家在投标前可以检查自己的手。",
         "The third player keeps, completing this decision for the table.": "第三玩家保留,完成此表格的决定。",
-        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "不申报荣誉分. 减让要求将解决第三个交易。 这一步将让 P2 获胜。 最终比分为 -15 – 21 – -6。"
+        "Make no honour claim. Declining the claim will settle the third deal. The player with the highest running total wins. This move will give P2 the win. Final score: -15 – 21 – -6.": "不申报荣誉分. 放弃申报即可结算第三局，累计得分最高者胜。 这一步将让 P2 获胜。 最终比分为 -15 – 21 – -6。"
       },
       "client_strings": {
         "announce_0": "不宣布帕加特或全胜",

@@ -1030,7 +1030,7 @@
         "The seven takes two smaller cards whose values add to seven. All three cards go into your capture pile.": "سبعة يأخذ اثنين من بطاقات أصغر التي تضيف القيم إلى سبعة. جميع البطاقات الثلاث تذهب إلى كومة التقاط الخاص بك.",
         "The jack can take everything left on the table. Clearing it now denies the opponent those cards.": "جاك يمكنه أخذ كل ما تبقى على الطاولة وتطهيرها الآن ينكر على الخصم تلك البطاقات",
         "With an empty table the ace has nothing to capture. It stays there as a target for the next player.": "مع طاولة فارغة الآس ليس لديه شيء لالتقاط. يبقى هناك كهدف للاعب التالي.",
-        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "العب 2♦. لا مزيد من البطاقات المتبقية للعب. ستحدد مكافأة الثلاثين نقطة لالتقاط معظم البطاقات الفائز. ستمنح هذه الحركة الفوز لـ P1."
+        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "العب 2♦. لن تبقى أوراق للعب. وستحسم الفوز مكافأة الثلاثين نقطة لمن أخذ أكثر الأوراق. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "cards": "البطاقات: {cards}",
@@ -1067,7 +1067,7 @@
         "The seven takes two smaller cards whose values add to seven. All three cards go into your capture pile.": "Die sieben Karten nehmen zwei kleinere Karten, deren Werte auf sieben addieren. Alle drei Karten gehen in Ihren Ablagestapel.",
         "The jack can take everything left on the table. Clearing it now denies the opponent those cards.": "Der Bube kann alles nehmen, was auf dem Tisch bleibt. Das Löschen leugnet nun den Gegner, diese Karten.",
         "With an empty table the ace has nothing to capture. It stays there as a target for the next player.": "Mit einem leeren Tisch hat das Ass nichts zu erfassen. Es bleibt dort als Ziel für den nächsten Spieler.",
-        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "2♦ spielen. Es bleiben keine Karten mehr zu spielen. Der 30-Punkte-Bonus für die meisten Karten wird den Gewinner entscheiden. Mit diesem Zug gewinnt P1."
+        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "2♦ spielen. Es bleibt keine Karte mehr. Der Bonus von 30 Punkten für die meisten erbeuteten Karten entscheidet. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "cards": "Karten: {cards}",
@@ -1104,7 +1104,7 @@
         "The seven takes two smaller cards whose values add to seven. All three cards go into your capture pile.": "Los siete toman dos cartas más pequeñas cuyos valores suman siete. Las tres cartas van a tu montón de captura.",
         "The jack can take everything left on the table. Clearing it now denies the opponent those cards.": "El gato puede tomar todo lo que queda en la mesa. Limpiarlo ahora niega al oponente esas cartas.",
         "With an empty table the ace has nothing to capture. It stays there as a target for the next player.": "Con una mesa vacía el as no tiene nada que capturar. Se queda allí como objetivo para el siguiente jugador.",
-        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "Jugar 2♦. No quedan más cartas para jugar. El bono de treinta puntos para capturar la mayoría de las cartas decidirá el ganador. Esta jugada dará la victoria a P1."
+        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "Jugar 2♦. Ya no quedarán cartas. Los treinta puntos por capturar más cartas decidirán la victoria. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1141,7 +1141,7 @@
         "The seven takes two smaller cards whose values add to seven. All three cards go into your capture pile.": "Les sept prennent deux cartes plus petites dont les valeurs s'ajoutent à sept. Les trois cartes entrent dans votre pile de capture.",
         "The jack can take everything left on the table. Clearing it now denies the opponent those cards.": "Le jack peut prendre tout ce qui reste sur la table. Le débarrassant maintenant nie l'adversaire ces cartes.",
         "With an empty table the ace has nothing to capture. It stays there as a target for the next player.": "Avec une table vide, l'as n'a rien à capturer. Il reste là comme cible pour le prochain joueur.",
-        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "Jouer 2♦. Plus de cartes à jouer. Le bonus de trente points pour capturer le plus de cartes décidera du gagnant. Ce coup donnera la victoire à P1."
+        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "Jouer 2♦. Il ne restera plus de cartes à jouer. Les trente points pour la majorité de cartes prises seront décisifs. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "cards": "Cartes : {cards}",
@@ -1178,7 +1178,7 @@
         "The seven takes two smaller cards whose values add to seven. All three cards go into your capture pile.": "सत्ता में दो छोटे कार्ड लगते हैं जिनके मान सात में जोड़ होते हैं. सभी तीन पत्ते आपके ढेर में घुसते हैं.",
         "The jack can take everything left on the table. Clearing it now denies the opponent those cards.": "अब वह विरोधी उन कार्डों को अस्वीकार करता है.",
         "With an empty table the ace has nothing to capture. It stays there as a target for the next player.": "एक खाली तालिका के साथ इक्का को कैप्चर करने के लिए कुछ नहीं है. यह अगले खिलाड़ी के लिए लक्ष्य के रूप में वहाँ रहता है.",
-        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "2♦ खेलें. खेलने के लिये कोई और ताश नहीं. इस चाल से P1 जीतेंगे।"
+        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "2♦ खेलें. अब कोई पत्ता नहीं बचेगा। सबसे अधिक पत्ते लेने का तीस अंकों का बोनस निर्णायक होगा। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "cards": "पत्ते: {cards}",
@@ -1215,7 +1215,7 @@
         "The seven takes two smaller cards whose values add to seven. All three cards go into your capture pile.": "Os sete toma duas cartas menores cujos valores adicionam a sete. Todas as três cartas vão para a sua pilha de captura.",
         "The jack can take everything left on the table. Clearing it now denies the opponent those cards.": "O valete pode levar tudo o que resta na mesa. Limpar agora nega o oponente essas cartas.",
         "With an empty table the ace has nothing to capture. It stays there as a target for the next player.": "Com uma mesa vazia o ás não tem nada a capturar. Ele permanece lá como alvo para o próximo jogador.",
-        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "Jogar 2♦. Não restam mais cartas para jogar. O bônus de trinta pontos para capturar a maioria das cartas decidirá o vencedor. Esta jogada dará a vitória a P1."
+        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "Jogar 2♦. Não restarão cartas. Os trinta pontos por capturar mais cartas decidirão a vitória. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "cards": "Cartas: {cards}",
@@ -1252,7 +1252,7 @@
         "The seven takes two smaller cards whose values add to seven. All three cards go into your capture pile.": "七张牌要两张小牌,加七张,三张牌都进你抓获的堆",
         "The jack can take everything left on the table. Clearing it now denies the opponent those cards.": "Jack可以拿走桌上剩下的所有东西 现在把它清理掉 否定对手的卡",
         "With an empty table the ace has nothing to capture. It stays there as a target for the next player.": "空桌后, A 就没有东西可以捕捉。 它会作为下一个玩家的目标保存在那里 。",
-        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "打出 2♦. 比赛不再有牌了 赢得最多牌的三十分奖金 将决定胜者 这一步将让 P1 获胜。"
+        "Play 2♦. No more cards remain to play. The thirty-point bonus for capturing the most cards will decide the winner. This move will give P1 the win.": "打出 2♦. 牌都打完后，吃牌最多的一方将得到决定胜负的 30 分奖励。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "cards": "手牌：{cards}",

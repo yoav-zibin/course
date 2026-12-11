@@ -893,7 +893,7 @@
         "Try once more and reach seven. A roll of three or higher would now bust.": "حاول مرة أخرى واذهب إلى سبعة لفة من ثلاثة أو أعلى ستنهار الآن",
         "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "احتفظ بـ 7 وأنهِ الدور. ثبّت سبع نقاط الآن. قد ترفع رمية أخرى المجموع فوق تسع فتفقده.",
         "Roll. Roll to try to beat the total already banked by the first player.": "ارمِ. ارمِ النرد لمحاولة تجاوز مجموع اللاعب الأول المثبّت.",
-        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "ارمِ. سوف تدفع اللفة اللاعب الثاني إلى تجاوز تسعة ، مما يقلل من النتيجة إلى الصفر ويترك سبعة متقدمين. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 7 – 0."
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "ارمِ. سيتجاوز اللاعب الثاني تسع نقاط فيصبح رصيده صفراً مقابل سبع. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 7 – 0."
       },
       "client_strings": {
         "title": "Macao",
@@ -933,7 +933,7 @@
         "Try once more and reach seven. A roll of three or higher would now bust.": "Noch einmal versuchen und sieben erreichen. Eine Rolle von drei oder höher würde jetzt brechen.",
         "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "7 behalten und Zug beenden. Sichere jetzt sieben. Ein weiterer Wurf könnte neun überschreiten und die Punkte kosten.",
         "Roll. Roll to try to beat the total already banked by the first player.": "Würfeln. Würfle, um den bereits gesicherten Wert des ersten Spielers zu schlagen.",
-        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "Würfeln. Die Rolle wird den zweiten Spieler nach neun schieben, reduzieren Sie diese Punktzahl auf Null und sieben voraus. Mit diesem Zug gewinnt P1. Endstand: 7 – 0."
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "Würfeln. Der Wurf bringt den zweiten Spieler über neun. Damit stehen null Punkte gegen sieben. Mit diesem Zug gewinnt P1. Endstand: 7 – 0."
       },
       "client_strings": {
         "title": "Macao",
@@ -973,7 +973,7 @@
         "Try once more and reach seven. A roll of three or higher would now bust.": "Intenta una vez más y alcanza las siete, un rollo de tres o más, ahora se rompería.",
         "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "Guardar 7 y terminar turno. Guarda siete ahora. Otra tirada podría superar nueve y perderías el total.",
         "Roll. Roll to try to beat the total already banked by the first player.": "Lanzar. Tira para intentar superar el total ya guardado por el primer jugador.",
-        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "Lanzar. El rollo empujará al segundo jugador pasado nueve, reduciendo esa puntuación a cero y dejando siete por delante. Esta jugada dará la victoria a P1. Marcador final: 7 – 0."
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "Lanzar. La tirada hará que el segundo jugador pase de nueve y quede en cero frente a siete. Esta jugada dará la victoria a P1. Marcador final: 7 – 0."
       },
       "client_strings": {
         "title": "Macao",
@@ -1013,7 +1013,7 @@
         "Try once more and reach seven. A roll of three or higher would now bust.": "Essayez encore une fois et atteindre sept. Un rouleau de trois ou plus allait maintenant tomber.",
         "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "Garder 7 et finir le tour. Gardez sept maintenant. Un autre lancer pourrait dépasser neuf et annuler le total.",
         "Roll. Roll to try to beat the total already banked by the first player.": "Lancer. Lancez pour essayer de dépasser le total déjà assuré par le premier joueur.",
-        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "Lancer. Le roll va pousser le deuxième joueur à neuf ans, réduisant ce score à zéro et laissant sept devant. Ce coup donnera la victoire à P1. Score final : 7 – 0."
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "Lancer. Le lancer fera dépasser neuf au deuxième joueur : son zéro laissera le sept en tête. Ce coup donnera la victoire à P1. Score final : 7 – 0."
       },
       "client_strings": {
         "title": "Macao",
@@ -1053,7 +1053,7 @@
         "Try once more and reach seven. A roll of three or higher would now bust.": "एक बार फिर सात बजे तक पहुँचने की कोशिश कीजिए ।",
         "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "7 रखें और बारी समाप्त करें. सात अंक बचाएँ। अगला फेंक नौ से ऊपर गया तो अंक चले जाएँगे।",
         "Roll. Roll to try to beat the total already banked by the first player.": "फेंकें. पहले खिलाड़ी के जमा किए अंकों को पीछे छोड़ने के लिए पासा फेंकें।",
-        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "फेंकें. रोल दूसरे खिलाड़ी को पिछले नौ खिलाड़ी पर धक्का देगा, जिससे परिणाम शून्य को कम कर सकते हैं और सात आगे से आगे बढ़ सकते हैं. इस चाल से P1 जीतेंगे। अंतिम स्कोर 7 – 0 होगा।"
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "फेंकें. दूसरा खिलाड़ी नौ से ऊपर जाकर शून्य रह जाएगा। सामने सात हैं। इस चाल से P1 जीतेंगे। अंतिम स्कोर 7 – 0 होगा।"
       },
       "client_strings": {
         "title": "Macao",
@@ -1093,7 +1093,7 @@
         "Try once more and reach seven. A roll of three or higher would now bust.": "Tente mais uma vez e alcance sete. Um rolo de três ou mais agora iria quebrar.",
         "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "Guardar 7 e encerrar a vez. Guarde sete agora. Outra rolagem pode passar de nove e zerar o total.",
         "Roll. Roll to try to beat the total already banked by the first player.": "Lançar. Role para tentar superar o total já guardado pelo primeiro jogador.",
-        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "Lançar. O rolo vai empurrar o segundo jogador além das nove, reduzindo essa pontuação para zero e deixando sete à frente. Esta jogada dará a vitória a P1. Placar final: 7 – 0."
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "Lançar. A rolagem fará o segundo jogador passar de nove. Ficará com zero contra sete. Esta jogada dará a vitória a P1. Placar final: 7 – 0."
       },
       "client_strings": {
         "title": "Macao",
@@ -1133,7 +1133,7 @@
         "Try once more and reach seven. A roll of three or higher would now bust.": "再试一次,再达到七点 三个以上,现在就会爆裂",
         "Keep 7 and end turn. Keep seven now. Another roll could push the total past nine and wipe it out.": "保留 7 点并结束回合. 现在保住七点，再掷若超过九点就会归零。",
         "Roll. Roll to try to beat the total already banked by the first player.": "掷骰. 掷骰尝试超过首位玩家已经锁定的总分。",
-        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "掷骰. 球将推第二球员超过九分 将分数减为零 将领先七分 这一步将让 P1 获胜。 最终比分为 7 – 0。"
+        "Roll. The roll will push the second player past nine, reducing that score to zero and leaving seven ahead. This move will give P1 the win. Final score: 7 – 0.": "掷骰. 第二位玩家这次会超过九点而归零，输给七点。 这一步将让 P1 获胜。 最终比分为 7 – 0。"
       },
       "client_strings": {
         "title": "Macao",

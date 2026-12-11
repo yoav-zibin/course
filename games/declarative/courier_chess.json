@@ -5756,7 +5756,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "ادفع مربعي c-pawn. المسافة الإضافية لفتح مساحة المطالبات على اللوحة الأوسع.",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "يجيب الأسود مع ج-الفرس، ومنع تقدم الأبيض مباشرة على هذا الملف.",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "يطور الأبيض بيدق آخر على ملف j ، مما يخلق مساحة للقطع وراءه.",
-        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "حدد القطعة على j3 → انتقل إلى i4. الهجوم على الملك سيترك الجانب المدافع بدون هروب قانوني ستمنح هذه الحركة الفوز لـ P2."
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "حدد القطعة على j3 → انتقل إلى i4. لن يبقى أي دفاع قانوني أمام الهجوم على الملك. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -5788,7 +5788,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "Drücken Sie die c-pawn zwei Quadrate. Die zusätzliche Öffnung Abstand beansprucht Platz auf der breiteren Platine.",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "Schwarz antwortet mit seinem c-pawn, Whites direkten Fortschritt auf dieser Akte zu blockieren.",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "White entwickelt einen weiteren Bauer auf der j-Datei, der Raum für die dahinter liegenden Stücke schafft.",
-        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Figur auf j3 auswählen → Nach i4 ziehen. Der Angriff auf den König wird die Verteidigung verlassen, ohne dass es legal ist. Mit diesem Zug gewinnt P2."
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Figur auf j3 auswählen → Nach i4 ziehen. Gegen den Angriff auf den König gibt es keine legale Verteidigung. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -5820,7 +5820,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "La distancia de apertura extra reclama espacio en el tablero más amplio.",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "El negro responde con su bostezo c, bloqueando el avance directo de White en ese archivo.",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "White desarrolla otro peón en el archivo j, creando espacio para las piezas detrás de él.",
-        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Seleccionar pieza en j3 → Mover a i4. El ataque al rey dejará al lado defensor sin una salida legal. Esta jugada dará la victoria a P2."
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Seleccionar pieza en j3 → Mover a i4. El ataque al rey no dejará ninguna defensa legal. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -5852,7 +5852,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "Poussez le c-pawn deux carrés. La distance d'ouverture supplémentaire réclame de l'espace sur le tableau plus large.",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "Black répond avec son c-pawn, bloquant l'avance directe de White sur ce fichier.",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "White développe un autre pion sur le fichier j, créant de la place pour les pièces derrière.",
-        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Choisir la pièce en j3 → Déplacer en i4. L'attaque du roi laissera le côté défendant sans évasion légale. Ce coup donnera la victoire à P2."
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Choisir la pièce en j3 → Déplacer en i4. L’attaque contre le roi ne laissera aucune parade légale. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -5884,7 +5884,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "C-plol दो वर्ग को दबाएँ. अतिरिक्त दूरी का दावा है कि व्यापक बोर्ड पर स्थान है.",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "ब्लैक उत्तर उनके Caphs के साथ, सफेद के सीधे आगे उस फ़ाइल पर.",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "सफेद पैदल एक अन्य पैदल को J- फ़ाइल पर डालता है, उसके पीछे के टुकड़ों के लिए कमरा बनाता है.",
-        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "j3 की गोटी चुनें → i4 पर चलें. राजा पर हमला बिना कानूनी बचाव के बचाव - पक्ष छोड़ देगा । इस चाल से P2 जीतेंगे।"
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "j3 की गोटी चुनें → i4 पर चलें. राजा पर हमले से बचने की कोई वैध चाल नहीं रहेगी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -5916,7 +5916,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "Empurre o c-pawn dois quadrados. A distância extra de abertura reivindica espaço na placa mais ampla.",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "Preto responde com o seu c-pawn, bloqueando o avanço directo do White sobre aquele arquivo.",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "White desenvolve outro peão no arquivo j, criando espaço para as peças atrás dele.",
-        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Selecionar peça em j3 → Mover para i4. O ataque ao rei deixará o lado defensor sem uma fuga legal. Esta jogada dará a vitória a P2."
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "Selecionar peça em j3 → Mover para i4. O ataque ao rei não deixará nenhuma defesa legal. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -5948,7 +5948,7 @@
         "Push the c-pawn two squares. The extra opening distance claims space on the wider board.": "推开C -bawn两个方形 额外的开口距离要求空间在更大的板上",
         "Black answers with its c-pawn, blocking White's direct advance on that file.": "黑人用C -bawn回答 阻止White直接推进那份文件",
         "White develops another pawn on the j-file, creating room for the pieces behind it.": "白的在J文件上又开发了另一个棋子 给后面的碎片创造空间",
-        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "选择 j3 上的棋子 → 移到 i4. 国王的进攻 将离开防卫方 无法合法逃脱 这一步将让 P2 获胜。"
+        "Select piece on j3 → Move to i4. The attack on the king will leave the defending side without a legal escape. This move will give P2 the win.": "选择 j3 上的棋子 → 移到 i4. 王将受到攻击，守方没有任何合法应对。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",

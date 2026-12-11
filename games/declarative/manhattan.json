@@ -1316,7 +1316,7 @@
         "Player 1 · Place a unit in region 5\nClaim the center region first. It has three stars, the highest value on this board.": "اللاعب 1 · ضع وحدة في المنطقة 5\nالمطالبة بمنطقة المركز أولاً. لديها ثلاث نجوم، أعلى قيمة في هذا المجلس.",
         "Player 2 · Place a unit in region 2\nThe opponent claims a two-star region beside the center, establishing a potential route of attack.": "اللاعب 2 · ضع وحدة في المنطقة 2\nويزعم الخصم منطقة من نجمتين بجانب المركز، مما يحدد طريقا محتملا للهجوم.",
         "Player 1 · Place a unit in region 4\nAdd a unit to another two-star region. Broad control scores points, while reinforcing an occupied region can help defend it.": "اللاعب 1 · ضع وحدة في المنطقة 4\nإضافة وحدة إلى منطقة أخرى من فئة نجمتين. نقاط نقاط التحكم واسعة النطاق ، مع تعزيز المنطقة المحتلة يمكن أن تساعد في الدفاع عنها.",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "اللاعب 2 · تخطَّ\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. سيفوز اللاعب 1."
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "اللاعب 2 · تخطَّ\nستتحدد النتيجة بحسب قيمة المناطق الخاضعة للسيطرة عند انتهاء الأدوار. سيفوز اللاعب 1."
       },
       "client_strings": {
         "waiting_platform": "في انتظار المنصة…",
@@ -1364,7 +1364,7 @@
         "Player 1 · Place a unit in region 5\nClaim the center region first. It has three stars, the highest value on this board.": "Spieler 1 · Eine Einheit in Region 5 setzen\nBeanspruchen Sie zuerst die Mittelregion. Sie hat drei Sterne, den höchsten Wert auf diesem Brett.",
         "Player 2 · Place a unit in region 2\nThe opponent claims a two-star region beside the center, establishing a potential route of attack.": "Spieler 2 · Eine Einheit in Region 2 setzen\nDer Gegner behauptet, eine Zwei-Sterne-Region neben dem Zentrum, die Schaffung einer potenziellen Angriffsroute.",
         "Player 1 · Place a unit in region 4\nAdd a unit to another two-star region. Broad control scores points, while reinforcing an occupied region can help defend it.": "Spieler 1 · Eine Einheit in Region 4 setzen\nFügen Sie eine Einheit zu einer anderen Zwei-Sterne-Region. Breite Kontrolle Punkte, während die Verstärkung einer besetzten Region kann helfen, sie zu verteidigen.",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "Spieler 2 · Passen\nMit diesem Zug beginnt die Schlusswertung. Spieler 1 wird gewinnen."
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "Spieler 2 · Passen\nFür das Ergebnis zählt der Wert der am Ende kontrollierten Gebiete. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "waiting_platform": "Warte auf die Plattform…",
@@ -1412,7 +1412,7 @@
         "Player 1 · Place a unit in region 5\nClaim the center region first. It has three stars, the highest value on this board.": "Jugador 1 · Colocar una unidad en la región 5\nPrimero reclama la región central. Tiene tres estrellas, el valor más alto en este tablero.",
         "Player 2 · Place a unit in region 2\nThe opponent claims a two-star region beside the center, establishing a potential route of attack.": "Jugador 2 · Colocar una unidad en la región 2\nEl oponente reclama una región de dos estrellas al lado del centro, estableciendo una ruta potencial de ataque.",
         "Player 1 · Place a unit in region 4\nAdd a unit to another two-star region. Broad control scores points, while reinforcing an occupied region can help defend it.": "Jugador 1 · Colocar una unidad en la región 4\nAñada una unidad a otra región de dos estrellas. Un amplio control de puntos, mientras refuerza una región ocupada puede ayudar a defenderla.",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "Jugador 2 · Pasar\nEsta jugada dará paso al recuento final. Ganará el jugador 1."
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "Jugador 2 · Pasar\nEl resultado dependerá de el valor de las regiones controladas al agotarse los turnos. Ganará el jugador 1."
       },
       "client_strings": {
         "waiting_platform": "Esperando a la plataforma…",
@@ -1460,7 +1460,7 @@
         "Player 1 · Place a unit in region 5\nClaim the center region first. It has three stars, the highest value on this board.": "Joueur 1 · Placer une unité dans la région 5\nDéclarez d'abord la région centrale. Il a trois étoiles, la plus haute valeur sur ce tableau.",
         "Player 2 · Place a unit in region 2\nThe opponent claims a two-star region beside the center, establishing a potential route of attack.": "Joueur 2 · Placer une unité dans la région 2\nL'adversaire revendique une région deux étoiles à côté du centre, établissant une voie d'attaque potentielle.",
         "Player 1 · Place a unit in region 4\nAdd a unit to another two-star region. Broad control scores points, while reinforcing an occupied region can help defend it.": "Joueur 1 · Placer une unité dans la région 4\nAjouter une unité à une autre région bi-étoiles. Le contrôle large marque des points, tout en renforçant une région occupée peut aider à la défendre.",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "Joueur 2 · Passer\nCe coup déclenchera le décompte final. Le joueur 1 remportera la partie."
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "Joueur 2 · Passer\nLe résultat dépendra de la valeur des régions contrôlées au dernier tour. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "waiting_platform": "En attente de la plateforme…",
@@ -1508,7 +1508,7 @@
         "Player 1 · Place a unit in region 5\nClaim the center region first. It has three stars, the highest value on this board.": "खिलाड़ी 1 · क्षेत्र 5 में एक इकाई रखें\nसबसे पहले केंद्रीय क्षेत्र का दावा करें। इसमें तीन सितारे हैं, इस बोर्ड पर सबसे अधिक मूल्य।",
         "Player 2 · Place a unit in region 2\nThe opponent claims a two-star region beside the center, establishing a potential route of attack.": "खिलाड़ी 2 · क्षेत्र 2 में एक इकाई रखें\nविरोधी केंद्र के बगल में एक दो सितारा क्षेत्र का दावा करते हैं, जो एक संभावित हमले मार्ग स्थापित करता है।",
         "Player 1 · Place a unit in region 4\nAdd a unit to another two-star region. Broad control scores points, while reinforcing an occupied region can help defend it.": "खिलाड़ी 1 · क्षेत्र 4 में एक इकाई रखें\nएक इकाई को दूसरे दो सितारा क्षेत्र में जोड़ें। व्यापक नियंत्रण स्कोर बिंदु, जबकि एक कब्जे वाले क्षेत्र को मजबूत करना इसे बचाने में मदद कर सकता है।",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "खिलाड़ी 2 · पास\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ी 1 जीतेगा।"
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "खिलाड़ी 2 · पास\nनतीजा आखिरी बारी के बाद नियंत्रित क्षेत्रों के मूल्य से तय होगा। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "waiting_platform": "प्लेटफ़ॉर्म की प्रतीक्षा है…",
@@ -1556,7 +1556,7 @@
         "Player 1 · Place a unit in region 5\nClaim the center region first. It has three stars, the highest value on this board.": "Jogador 1 · Colocar uma unidade na região 5\nReclamar a região central primeiro. Tem três estrelas, o valor mais alto nesta placa.",
         "Player 2 · Place a unit in region 2\nThe opponent claims a two-star region beside the center, establishing a potential route of attack.": "Jogador 2 · Colocar uma unidade na região 2\nO oponente reivindica uma região de duas estrelas ao lado do centro, estabelecendo uma rota potencial de ataque.",
         "Player 1 · Place a unit in region 4\nAdd a unit to another two-star region. Broad control scores points, while reinforcing an occupied region can help defend it.": "Jogador 1 · Colocar uma unidade na região 4\nAdicione uma unidade a outra região de duas estrelas. A pontuação de controle ampla, enquanto o reforço de uma região ocupada pode ajudá-la a defendê-la.",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "Jogador 2 · Passar\nEsta jogada dará início à contagem final. O jogador 1 vencerá."
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "Jogador 2 · Passar\nO resultado dependerá de o valor das regiões controladas no fim dos turnos. O jogador 1 vencerá."
       },
       "client_strings": {
         "waiting_platform": "A aguardar a plataforma…",
@@ -1604,7 +1604,7 @@
         "Player 1 · Place a unit in region 5\nClaim the center region first. It has three stars, the highest value on this board.": "玩家 1 · 在区域 5 部署一个单位\n先要求中心地区它有三颗星星,是这张板上最高值的",
         "Player 2 · Place a unit in region 2\nThe opponent claims a two-star region beside the center, establishing a potential route of attack.": "玩家 2 · 在区域 2 部署一个单位\n对手声称中心旁边有两星级区域 确定潜在的攻击路线",
         "Player 1 · Place a unit in region 4\nAdd a unit to another two-star region. Broad control scores points, while reinforcing an occupied region can help defend it.": "玩家 1 · 在区域 4 部署一个单位\n将一个单位加到另一个两星级区域。 广泛的控制分数点, 同时加固一个被占领区域可以帮助捍卫它。",
-        "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win.": "玩家 2 · 跳过\n这一步将触发最终计分。 玩家1将获胜。"
+        "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win.": "玩家 2 · 跳过\n胜负将取决于回合用尽时各方控制区域的价值。 玩家1将获胜。"
       },
       "client_strings": {
         "waiting_platform": "正在等待平台…",
@@ -1730,7 +1730,7 @@
         "move": {
           "pass": 1
         },
-        "text": "Player 2 · Pass\nThis play will trigger final scoring. Player 1 will win."
+        "text": "Player 2 · Pass\nThe result will depend on the value of the regions controlled when the turns run out. Player 1 will win."
       }
     ]
   }

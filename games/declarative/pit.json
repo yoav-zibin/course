@@ -1429,7 +1429,7 @@
         "Player 1 · Wheat · 2 in hand → Offer 1 cards\nOffer one wheat. Keeping the other commodities hidden makes your collection harder to read.": "اللاعب 1 · قمح · في يدك 2 → اعرض 1 بطاقات\nقم بتقديم قمح واحد. إن إبقاء السلع الأخرى مخفية يجعل من الصعب قراءة مجموعتك.",
         "Player 2 · Wheat · 4 in hand → Trade 1 with P1\nTrade another single card for the offer. The counts match even though the cards are hidden until the exchange.": "اللاعب 2 · قمح · في يدك 4 → بادل 1 مع P1\nالتجارة بطاقة واحدة أخرى للعرض. التهم مباراة على الرغم من أن يتم إخفاء البطاقات حتى الصرف.",
         "Player 3 · Barley · 1 in hand → Offer 1 cards\nOffer one barley to reshape the hand. Trade away smaller holdings to concentrate on a single commodity.": "اللاعب 3 · شعير · في يدك 1 → اعرض 1 بطاقات\nعرض الشعير واحد لإعادة تشكيل اليد. التجارة بعيدا حيازات أصغر للتركيز على سلعة واحدة.",
-        "Player 2 · Ring the bell\nThis play will trigger final scoring. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "اللاعب 2 · دق الجرس\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 0 / 85 / 0 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
+        "Player 2 · Ring the bell\nThe result will depend on the complete set of a single commodity declared with this call. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "اللاعب 2 · دق الجرس\nستتحدد النتيجة بحسب اكتمال مجموعة سلعة واحدة المعلَن عنها الآن. ستكون النقاط النهائية 0 / 85 / 0 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "corner": "دق الجرس",
@@ -1481,7 +1481,7 @@
         "Player 1 · Wheat · 2 in hand → Offer 1 cards\nOffer one wheat. Keeping the other commodities hidden makes your collection harder to read.": "Spieler 1 · Weizen · 2 auf der Hand → 1 Karten anbieten\nBieten Sie einen Weizen an. Die anderen Waren versteckt zu halten macht Ihre Sammlung schwerer zu lesen.",
         "Player 2 · Wheat · 4 in hand → Trade 1 with P1\nTrade another single card for the offer. The counts match even though the cards are hidden until the exchange.": "Spieler 2 · Weizen · 4 auf der Hand → 1 mit P1 tauschen\nTauschen Sie eine weitere einzelne Karte für das Angebot. Die Zählungen stimmen überein, obwohl die Karten bis zum Tausch versteckt sind.",
         "Player 3 · Barley · 1 in hand → Offer 1 cards\nOffer one barley to reshape the hand. Trade away smaller holdings to concentrate on a single commodity.": "Spieler 3 · Gerste · 1 auf der Hand → 1 Karten anbieten\nBieten Sie eine Gerste, um die Hand zu formen. Handelt kleinere Betriebe weg, um sich auf eine einzige Ware zu konzentrieren.",
-        "Player 2 · Ring the bell\nThis play will trigger final scoring. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "Spieler 2 · Klingel läuten\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 0 / 85 / 0 betragen. Spieler 2 wird gewinnen."
+        "Player 2 · Ring the bell\nThe result will depend on the complete set of a single commodity declared with this call. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "Spieler 2 · Klingel läuten\nFür das Ergebnis zählt der jetzt angesagte vollständige Warensatz. Die Endstände werden in Sitzreihenfolge 0 / 85 / 0 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "corner": "Klingel läuten",
@@ -1533,7 +1533,7 @@
         "Player 1 · Wheat · 2 in hand → Offer 1 cards\nOffer one wheat. Keeping the other commodities hidden makes your collection harder to read.": "Jugador 1 · Trigo · 2 en mano → Ofrecer 1 cartas\nOfrecer un trigo. Mantener las otras mercancías ocultas hace que su colección sea más difícil de leer.",
         "Player 2 · Wheat · 4 in hand → Trade 1 with P1\nTrade another single card for the offer. The counts match even though the cards are hidden until the exchange.": "Jugador 2 · Trigo · 4 en mano → Cambiar 1 con P1\nCambiar otra tarjeta única por la oferta. Los condes coinciden a pesar de que las tarjetas están ocultas hasta el intercambio.",
         "Player 3 · Barley · 1 in hand → Offer 1 cards\nOffer one barley to reshape the hand. Trade away smaller holdings to concentrate on a single commodity.": "Jugador 3 · Cebada · 1 en mano → Ofrecer 1 cartas\nOfrecer una cebada para remodelar la mano. Comercio de las explotaciones más pequeñas para concentrarse en una sola mercancía.",
-        "Player 2 · Ring the bell\nThis play will trigger final scoring. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "Jugador 2 · Tocar la campana\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 0 / 85 / 0, en orden de asiento. Ganará el jugador 2."
+        "Player 2 · Ring the bell\nThe result will depend on the complete set of a single commodity declared with this call. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "Jugador 2 · Tocar la campana\nEl resultado dependerá de la colección completa de una mercancía que se anuncia ahora. Las puntuaciones finales serán 0 / 85 / 0, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "corner": "Tocar la campana",
@@ -1585,7 +1585,7 @@
         "Player 1 · Wheat · 2 in hand → Offer 1 cards\nOffer one wheat. Keeping the other commodities hidden makes your collection harder to read.": "Joueur 1 · Blé · 2 en main → Offrir 1 cartes\nOffrez un blé. Garder les autres marchandises cachées rend votre collection plus difficile à lire.",
         "Player 2 · Wheat · 4 in hand → Trade 1 with P1\nTrade another single card for the offer. The counts match even though the cards are hidden until the exchange.": "Joueur 2 · Blé · 4 en main → Échanger 1 avec P1\nÉchangez une autre carte unique pour l'offre. Les comptes correspondent même si les cartes sont cachées jusqu'à l'échange.",
         "Player 3 · Barley · 1 in hand → Offer 1 cards\nOffer one barley to reshape the hand. Trade away smaller holdings to concentrate on a single commodity.": "Joueur 3 · Orge · 1 en main → Offrir 1 cartes\nOffrez une orge pour remodeler la main. Échanger les plus petites exploitations pour se concentrer sur un seul produit.",
-        "Player 2 · Ring the bell\nThis play will trigger final scoring. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "Joueur 2 · Sonner la cloche\nCe coup déclenchera le décompte final. Les scores finaux seront de 0 / 85 / 0, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
+        "Player 2 · Ring the bell\nThe result will depend on the complete set of a single commodity declared with this call. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "Joueur 2 · Sonner la cloche\nLe résultat dépendra de la collection complète d’une marchandise annoncée ici. Les scores finaux seront de 0 / 85 / 0, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "corner": "Sonner la cloche",
@@ -1637,7 +1637,7 @@
         "Player 1 · Wheat · 2 in hand → Offer 1 cards\nOffer one wheat. Keeping the other commodities hidden makes your collection harder to read.": "खिलाड़ी 1 · गेहूँ · हाथ में 2 → 1 पत्ते पेश करें\nएक बीज की पेशकश करें अन्य वस्तुओं को छिपाने से आपकी संग्रह को पढ़ना मुश्किल हो जाता है।",
         "Player 2 · Wheat · 4 in hand → Trade 1 with P1\nTrade another single card for the offer. The counts match even though the cards are hidden until the exchange.": "खिलाड़ी 2 · गेहूँ · हाथ में 4 → P1 से 1 बदलें\nप्रस्ताव के लिए एक और कार्ड का व्यापार करें। गिनती मैच है, भले ही कार्ड एक्सचेंज तक छिपे हुए हैं।",
         "Player 3 · Barley · 1 in hand → Offer 1 cards\nOffer one barley to reshape the hand. Trade away smaller holdings to concentrate on a single commodity.": "खिलाड़ी 3 · जौ · हाथ में 1 → 1 पत्ते पेश करें\nहाथ को फिर से पकड़ने के लिए एक बर्तन प्रदान करें। एक ही वस्तु पर ध्यान केंद्रित करने के लिए छोटे निगमों से बाहर व्यापार करें।",
-        "Player 2 · Ring the bell\nThis play will trigger final scoring. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "खिलाड़ी 2 · घंटी बजाएँ\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 0 / 85 / 0 होंगे। खिलाड़ी 2 जीतेगा।"
+        "Player 2 · Ring the bell\nThe result will depend on the complete set of a single commodity declared with this call. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "खिलाड़ी 2 · घंटी बजाएँ\nनतीजा इस घोषणा में एक ही वस्तु का पूरा सेट दिखाने से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 0 / 85 / 0 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "corner": "घंटी बजाएँ",
@@ -1689,7 +1689,7 @@
         "Player 1 · Wheat · 2 in hand → Offer 1 cards\nOffer one wheat. Keeping the other commodities hidden makes your collection harder to read.": "Jogador 1 · Trigo · 2 na mão → Oferecer 1 cartas\nOfereça um trigo. Mantendo as outras mercadorias escondidas torna sua coleção mais difícil de ler.",
         "Player 2 · Wheat · 4 in hand → Trade 1 with P1\nTrade another single card for the offer. The counts match even though the cards are hidden until the exchange.": "Jogador 2 · Trigo · 4 na mão → Trocar 1 com P1\nTroque outro cartão único para a oferta. As contas combinam mesmo que os cartões estão escondidos até a troca.",
         "Player 3 · Barley · 1 in hand → Offer 1 cards\nOffer one barley to reshape the hand. Trade away smaller holdings to concentrate on a single commodity.": "Jogador 3 · Cevada · 1 na mão → Oferecer 1 cartas\nOfereça uma cevada para remodelar a mão. Trocar as explorações menores para se concentrar em uma única mercadoria.",
-        "Player 2 · Ring the bell\nThis play will trigger final scoring. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "Jogador 2 · Tocar a campainha\nEsta jogada dará início à contagem final. Os placares finais serão 0 / 85 / 0, na ordem dos assentos. O jogador 2 vencerá."
+        "Player 2 · Ring the bell\nThe result will depend on the complete set of a single commodity declared with this call. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "Jogador 2 · Tocar a campainha\nO resultado dependerá de o jogo completo de uma mercadoria anunciado agora. Os placares finais serão 0 / 85 / 0, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "corner": "Tocar a campainha",
@@ -1741,7 +1741,7 @@
         "Player 1 · Wheat · 2 in hand → Offer 1 cards\nOffer one wheat. Keeping the other commodities hidden makes your collection harder to read.": "玩家 1 · 小麦 · 手牌 2 张 → 报价 1 张\n提供一小麦。 隐藏其他商品会使您的收藏更难阅读 。",
         "Player 2 · Wheat · 4 in hand → Trade 1 with P1\nTrade another single card for the offer. The counts match even though the cards are hidden until the exchange.": "玩家 2 · 小麦 · 手牌 4 张 → 与 P1 交换 1 张\n以另一张牌交换报价。 计数符合条件, 即使卡在交换之前一直隐藏着。",
         "Player 3 · Barley · 1 in hand → Offer 1 cards\nOffer one barley to reshape the hand. Trade away smaller holdings to concentrate on a single commodity.": "玩家 3 · 大麦 · 手牌 1 张 → 报价 1 张\n提供一份大麦来重新塑造手掌。 交易较小的股份,集中处理单一商品。",
-        "Player 2 · Ring the bell\nThis play will trigger final scoring. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "玩家 2 · 按铃\n这一步将触发最终计分。 按座位顺序，最终得分将为0 / 85 / 0。 玩家2将获胜。"
+        "Player 2 · Ring the bell\nThe result will depend on the complete set of a single commodity declared with this call. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win.": "玩家 2 · 按铃\n胜负将取决于这次宣告的一整组同类商品。 按座位顺序，最终得分将为0 / 85 / 0。 玩家2将获胜。"
       },
       "client_strings": {
         "corner": "按铃",
@@ -2070,7 +2070,7 @@
         "move": {
           "corner": true
         },
-        "text": "Player 2 · Ring the bell\nThis play will trigger final scoring. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win."
+        "text": "Player 2 · Ring the bell\nThe result will depend on the complete set of a single commodity declared with this call. The final scores will be 0 / 85 / 0 in seat order. Player 2 will win."
       }
     ]
   }

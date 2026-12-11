@@ -2636,7 +2636,7 @@
         "Player 1 · 4\nPull stick four. One marble falls, so the first player takes one penalty.": "اللاعب 1 · 4\nإسحب العصا الرابعة يسقط رخام واحد ، وبالتالي فإن اللاعب الأول يأخذ ركلة جزاء واحدة.",
         "Player 2 · 3\nPull stick three. Two marbles fall this time, putting the second player behind.": "اللاعب 2 · 3\nإسحب العصا الثالثة سقوط اثنين من الرخام هذه المرة ، ووضع اللاعب الثاني وراء.",
         "Player 1 · 5\nPull stick five. It releases no marbles, so the first player's total stays at one.": "اللاعب 1 · 5\nإسحب العصا رقم خمسة فإنه لا يطلق أي الرخام، وبالتالي فإن إجمالي لاعب أول يبقى في واحد.",
-        "Player 2 · 9\nThis play will trigger final scoring. The final scores will be 4 / 8 in seat order. Player 1 will win.": "اللاعب 2 · 9\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 4 / 8 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
+        "Player 2 · 9\nThe result will depend on which player has dropped fewer marbles. The final scores will be 4 / 8 in seat order. Player 1 will win.": "اللاعب 2 · 9\nستتحدد النتيجة بحسب من أسقط عددًا أقل من الكرات. ستكون النقاط النهائية 4 / 8 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "over_draw": "تعادل: {names}.",
@@ -2675,7 +2675,7 @@
         "Player 1 · 4\nPull stick four. One marble falls, so the first player takes one penalty.": "Spieler 1 · 4\nZiehen Sie Stick vier. Ein Marmor fällt, so dass der erste Spieler eine Strafe.",
         "Player 2 · 3\nPull stick three. Two marbles fall this time, putting the second player behind.": "Spieler 2 · 3\nZiehen Sie Stick drei. Zwei Murmeln fallen diesmal, setzen den zweiten Spieler hinter.",
         "Player 1 · 5\nPull stick five. It releases no marbles, so the first player's total stays at one.": "Spieler 1 · 5\nPull Stick 5. Es gibt keine Murmeln, so dass der erste Spieler insgesamt bleibt auf einem.",
-        "Player 2 · 9\nThis play will trigger final scoring. The final scores will be 4 / 8 in seat order. Player 1 will win.": "Spieler 2 · 9\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 4 / 8 betragen. Spieler 1 wird gewinnen."
+        "Player 2 · 9\nThe result will depend on which player has dropped fewer marbles. The final scores will be 4 / 8 in seat order. Player 1 will win.": "Spieler 2 · 9\nFür das Ergebnis zählt die geringere Zahl heruntergefallener Kugeln. Die Endstände werden in Sitzreihenfolge 4 / 8 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "over_draw": "Unentschieden: {names}.",
@@ -2714,7 +2714,7 @@
         "Player 1 · 4\nPull stick four. One marble falls, so the first player takes one penalty.": "Jugador 1 · 4\nTira del palo cuatro. Una canica cae, por lo que el primer jugador recibe una penalización.",
         "Player 2 · 3\nPull stick three. Two marbles fall this time, putting the second player behind.": "Jugador 2 · 3\nTire del palo tres. Dos canicas caen esta vez, dejando atrás al segundo jugador.",
         "Player 1 · 5\nPull stick five. It releases no marbles, so the first player's total stays at one.": "Jugador 1 · 5\nTira del palo cinco. No lanza canicas, así que el primer jugador se queda en uno.",
-        "Player 2 · 9\nThis play will trigger final scoring. The final scores will be 4 / 8 in seat order. Player 1 will win.": "Jugador 2 · 9\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 4 / 8, en orden de asiento. Ganará el jugador 1."
+        "Player 2 · 9\nThe result will depend on which player has dropped fewer marbles. The final scores will be 4 / 8 in seat order. Player 1 will win.": "Jugador 2 · 9\nEl resultado dependerá de quién ha dejado caer menos canicas. Las puntuaciones finales serán 4 / 8, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -2753,7 +2753,7 @@
         "Player 1 · 4\nPull stick four. One marble falls, so the first player takes one penalty.": "Joueur 1 · 4\nTirez sur le bâton quatre. Un marbre tombe, donc le premier joueur prend une pénalité.",
         "Player 2 · 3\nPull stick three. Two marbles fall this time, putting the second player behind.": "Joueur 2 · 3\nTire sur le bâton trois. Deux billes tombent cette fois, mettant le deuxième joueur derrière.",
         "Player 1 · 5\nPull stick five. It releases no marbles, so the first player's total stays at one.": "Joueur 1 · 5\nTire sur le bâton cinq. Il ne libère pas de marbres, donc le premier joueur reste total à un.",
-        "Player 2 · 9\nThis play will trigger final scoring. The final scores will be 4 / 8 in seat order. Player 1 will win.": "Joueur 2 · 9\nCe coup déclenchera le décompte final. Les scores finaux seront de 4 / 8, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
+        "Player 2 · 9\nThe result will depend on which player has dropped fewer marbles. The final scores will be 4 / 8 in seat order. Player 1 will win.": "Joueur 2 · 9\nLe résultat dépendra de la quantité de billes que chacun a fait tomber. Les scores finaux seront de 4 / 8, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "over_draw": "Égalité : {names}.",
@@ -2792,7 +2792,7 @@
         "Player 1 · 4\nPull stick four. One marble falls, so the first player takes one penalty.": "खिलाड़ी 1 · 4\nप्लैट स्टिक 4। एक मैमरबेल गिरता है, इसलिए पहले खिलाड़ी को एक जुर्माना मिलता है।",
         "Player 2 · 3\nPull stick three. Two marbles fall this time, putting the second player behind.": "खिलाड़ी 2 · 3\nपॉल स्टिक 3। दो मार्बल इस बार गिरते हैं, दूसरे खिलाड़ी को पीछे छोड़ देते हैं।",
         "Player 1 · 5\nPull stick five. It releases no marbles, so the first player's total stays at one.": "खिलाड़ी 1 · 5\nप्लग स्टिक 5 यह कोई मार्बल जारी नहीं करता है, इसलिए पहले खिलाड़ी का कुल एक में रहता है।",
-        "Player 2 · 9\nThis play will trigger final scoring. The final scores will be 4 / 8 in seat order. Player 1 will win.": "खिलाड़ी 2 · 9\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 4 / 8 होंगे। खिलाड़ी 1 जीतेगा।"
+        "Player 2 · 9\nThe result will depend on which player has dropped fewer marbles. The final scores will be 4 / 8 in seat order. Player 1 will win.": "खिलाड़ी 2 · 9\nनतीजा किस खिलाड़ी के सबसे कम कंचे गिरे हैं से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 4 / 8 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "over_draw": "बराबरी: {names}।",
@@ -2831,7 +2831,7 @@
         "Player 1 · 4\nPull stick four. One marble falls, so the first player takes one penalty.": "Jogador 1 · 4\nPuxe o pau quatro. Um mármore cai, então o primeiro jogador leva uma penalidade.",
         "Player 2 · 3\nPull stick three. Two marbles fall this time, putting the second player behind.": "Jogador 2 · 3\nPuxar o pau três. Duas bolas caem desta vez, colocando o segundo jogador para trás.",
         "Player 1 · 5\nPull stick five. It releases no marbles, so the first player's total stays at one.": "Jogador 1 · 5\nPuxe o pau cinco. Não libera bolas, então o total do primeiro jogador fica em um.",
-        "Player 2 · 9\nThis play will trigger final scoring. The final scores will be 4 / 8 in seat order. Player 1 will win.": "Jogador 2 · 9\nEsta jogada dará início à contagem final. Os placares finais serão 4 / 8, na ordem dos assentos. O jogador 1 vencerá."
+        "Player 2 · 9\nThe result will depend on which player has dropped fewer marbles. The final scores will be 4 / 8 in seat order. Player 1 will win.": "Jogador 2 · 9\nO resultado dependerá de quem deixou cair menos bolinhas. Os placares finais serão 4 / 8, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -2870,7 +2870,7 @@
         "Player 1 · 4\nPull stick four. One marble falls, so the first player takes one penalty.": "玩家 1 · 4\n拉杆四号一颗大理石掉下来,所以第一个玩家得罚一分",
         "Player 2 · 3\nPull stick three. Two marbles fall this time, putting the second player behind.": "玩家 2 · 3\n3号拉杆这次有两颗弹珠掉下来,把第二个球员抛在后面",
         "Player 1 · 5\nPull stick five. It releases no marbles, so the first player's total stays at one.": "玩家 1 · 5\n拉5号杆它不会释放任何弹珠 所以第一个玩家的总数 都只停留在一",
-        "Player 2 · 9\nThis play will trigger final scoring. The final scores will be 4 / 8 in seat order. Player 1 will win.": "玩家 2 · 9\n这一步将触发最终计分。 按座位顺序，最终得分将为4 / 8。 玩家1将获胜。"
+        "Player 2 · 9\nThe result will depend on which player has dropped fewer marbles. The final scores will be 4 / 8 in seat order. Player 1 will win.": "玩家 2 · 9\n胜负将取决于谁掉落的弹珠较少。 按座位顺序，最终得分将为4 / 8。 玩家1将获胜。"
       },
       "client_strings": {
         "over_draw": "平局：{names}。",
@@ -2964,7 +2964,7 @@
         "move": {
           "slot": 8
         },
-        "text": "Player 2 · 9\nThis play will trigger final scoring. The final scores will be 4 / 8 in seat order. Player 1 will win."
+        "text": "Player 2 · 9\nThe result will depend on which player has dropped fewer marbles. The final scores will be 4 / 8 in seat order. Player 1 will win."
       }
     ]
   }

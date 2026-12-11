@@ -4003,7 +4003,7 @@
     "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "اللاعب 2 · بطاقة الأزرق، Boar → الأزرق، الأستاذ، الصف 1، العمود 3 → انتقل إلى الصف 2، العمود 3\nاستخدم الخنزير لتحريك سيد إلى الأمام. بطاقة تستخدم تدوير خارج ويصبح متاحا للجانب الآخر في وقت لاحق.",
     "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "اللاعب 1 · بطاقة الأحمر، Monkey → الأحمر، الأستاذ، الصف 5، العمود 3 → انتقل إلى الصف 4، العمود 2\nالقرد يتحرك سيد معارضة قطريا. قراءة كل نمط من وجهة نظر لاعب تتحرك.",
     "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "اللاعب 2 · بطاقة الأزرق، Frog → الأزرق، الأستاذ، الصف 2، العمود 3 → انتقل إلى الصف 3، العمود 4\nاستخدم الضفدع لتحريك السيد مرة أخرى. فكر في كل من الوجهة والبطاقة التي تتخلى عنها.",
-    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will trap the enemy leader. Player 1 will win.": "اللاعب 1 · بطاقة الأحمر، Boar → الأحمر، التلميذ، الصف 5، العمود 5 → أسر في الصف 4، العمود 5\nستحاصر هذه النقلة قائد الخصم. سيفوز اللاعب 1."
+    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will capture the opposing master before it can reach the temple. Player 1 will win.": "اللاعب 1 · بطاقة الأحمر، Boar → الأحمر، التلميذ، الصف 5، العمود 5 → أسر في الصف 4، العمود 5\nستأسر هذه الحركة معلم الخصم قبل وصوله إلى المعبد. سيفوز اللاعب 1."
    }
   },
   "de": {
@@ -4067,7 +4067,7 @@
     "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "Spieler 2 · Blau: Boar → Blau, Meister, Reihe 1, Spalte 3 → Auf Reihe 2, Spalte 3 ziehen\nMit Boar bewegen Sie den Master nach vorne. Die verwendete Karte rotiert aus und wird später auf der anderen Seite verfügbar.",
     "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "Spieler 1 · Rot: Monkey → Rot, Meister, Reihe 5, Spalte 3 → Auf Reihe 4, Spalte 2 ziehen\nMonkey bewegt den gegnerischen Meister diagonal. Lesen Sie jedes Muster aus der Perspektive des bewegenden Spielers.",
     "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "Spieler 2 · Blau: Frog → Blau, Meister, Reihe 2, Spalte 3 → Auf Reihe 3, Spalte 4 ziehen\nVerwenden Sie Frog, um den Meister wieder zu bewegen. Denken Sie an das Ziel und die Karte, die Sie weggeben.",
-    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will trap the enemy leader. Player 1 will win.": "Spieler 1 · Rot: Boar → Rot, Schüler, Reihe 5, Spalte 5 → In Reihe 4, Spalte 5 schlagen\nMit diesem Zug wird der gegnerische Anführer eingeschlossen. Spieler 1 wird gewinnen."
+    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will capture the opposing master before it can reach the temple. Player 1 will win.": "Spieler 1 · Rot: Boar → Rot, Schüler, Reihe 5, Spalte 5 → In Reihe 4, Spalte 5 schlagen\nDieser Zug schlägt den gegnerischen Meister, bevor er den Tempel erreichen kann. Spieler 1 wird gewinnen."
    }
   },
   "es": {
@@ -4131,7 +4131,7 @@
     "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "Jugador 2 · Carta de Azul: Boar → Azul, Maestro, fila 1, columna 3 → Mover a la fila 2, columna 3\nUtilice jabalí para mover el maestro hacia adelante. La tarjeta utilizada gira hacia fuera y se pone a disposición del otro lado más adelante.",
     "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "Jugador 1 · Carta de Rojo: Monkey → Rojo, Maestro, fila 5, columna 3 → Mover a la fila 4, columna 2\nMonkey mueve el maestro contrario diagonalmente. Lea cada patrón desde la perspectiva del jugador en movimiento.",
     "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "Jugador 2 · Carta de Azul: Frog → Azul, Maestro, fila 2, columna 3 → Mover a la fila 3, columna 4\nUtilice la rana para mover el maestro de nuevo. Piense en el destino y la tarjeta que está regalando.",
-    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will trap the enemy leader. Player 1 will win.": "Jugador 1 · Carta de Rojo: Boar → Rojo, Alumno, fila 5, columna 5 → Captura en fila 4, columna 5\nEsta jugada atrapará al líder rival. Ganará el jugador 1."
+    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will capture the opposing master before it can reach the temple. Player 1 will win.": "Jugador 1 · Carta de Rojo: Boar → Rojo, Alumno, fila 5, columna 5 → Captura en fila 4, columna 5\nEsta jugada capturará al maestro rival antes de que llegue al templo. Ganará el jugador 1."
    }
   },
   "fr": {
@@ -4195,7 +4195,7 @@
     "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "Joueur 2 · Carte de Bleu : Boar → Bleu, Maître, ligne 1, colonne 3 → Aller à la rangée 2, colonne 3\nUtilisez le sanglier pour déplacer le maître vers l'avant. La carte utilisée tourne et devient disponible de l'autre côté plus tard.",
     "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "Joueur 1 · Carte de Rouge : Monkey → Rouge, Maître, ligne 5, colonne 3 → Aller à la rangée 4, colonne 2\nLe singe déplace le maître adverse en diagonale. Lisez chaque motif dans la perspective du joueur en mouvement.",
     "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "Joueur 2 · Carte de Bleu : Frog → Bleu, Maître, ligne 2, colonne 3 → Aller à la rangée 3, colonne 4\nUtilisez Frog pour déplacer le maître à nouveau. Pensez à la fois à la destination et à la carte que vous donnez.",
-    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will trap the enemy leader. Player 1 will win.": "Joueur 1 · Carte de Rouge : Boar → Rouge, Élève, ligne 5, colonne 5 → Capturer en ligne 4, colonne 5\nCe coup piégera le chef adverse. Le joueur 1 remportera la partie."
+    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will capture the opposing master before it can reach the temple. Player 1 will win.": "Joueur 1 · Carte de Rouge : Boar → Rouge, Élève, ligne 5, colonne 5 → Capturer en ligne 4, colonne 5\nCe coup capturera le maître adverse avant qu’il puisse atteindre le temple. Le joueur 1 remportera la partie."
    }
   },
   "hi": {
@@ -4259,7 +4259,7 @@
     "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "खिलाड़ी 2 · नीला का कार्ड: Boar → नीला गुरु, पंक्ति 1, स्तंभ 3 → पंक्ति 2, स्तंभ 3 पर चलो\nमालिक को आगे बढ़ाने के लिए बोर का उपयोग करें। उपयोग किए गए कार्ड बाहर घूमता है और बाद में दूसरी तरफ उपलब्ध हो जाता है।",
     "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "खिलाड़ी 1 · लाल का कार्ड: Monkey → लाल गुरु, पंक्ति 5, स्तंभ 3 → पंक्ति 4, स्तंभ 2 पर चलो\nमकड़ी विपरीत मास्टर को डायगॉनिक रूप से स्थानांतरित करती है। चलने वाले खिलाड़ी के दृष्टिकोण से प्रत्येक पैटर्न को पढ़ें।",
     "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "खिलाड़ी 2 · नीला का कार्ड: Frog → नीला गुरु, पंक्ति 2, स्तंभ 3 → पंक्ति 3, स्तंभ 4 पर चलो\nमास्टर को फिर से स्थानांतरित करने के लिए फ्रॉग का उपयोग करें। दोनों के बारे में सोचें कि लक्ष्य और कार्ड आप दे रहे हैं।",
-    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will trap the enemy leader. Player 1 will win.": "खिलाड़ी 1 · लाल का कार्ड: Boar → लाल शिष्य, पंक्ति 5, स्तंभ 5 → पंक्ति 4, स्तंभ 5 पर मोहरा लें\nइस चाल से विरोधी का सरदार फँस जाएगा। खिलाड़ी 1 जीतेगा।"
+    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will capture the opposing master before it can reach the temple. Player 1 will win.": "खिलाड़ी 1 · लाल का कार्ड: Boar → लाल शिष्य, पंक्ति 5, स्तंभ 5 → पंक्ति 4, स्तंभ 5 पर मोहरा लें\nइस चाल से विरोधी गुरु मंदिर पहुँचने से पहले पकड़ा जाएगा। खिलाड़ी 1 जीतेगा।"
    }
   },
   "pt": {
@@ -4323,7 +4323,7 @@
     "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "Jogador 2 · Carta de Azul: Boar → Azul, Mestre, linha 1, coluna 3 → Mover para a linha 2, coluna 3\nUse o javali para mover o mestre para a frente. O cartão usado gira para fora e fica disponível para o outro lado mais tarde.",
     "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "Jogador 1 · Carta de Vermelho: Monkey → Vermelho, Mestre, linha 5, coluna 3 → Mover para a linha 4, coluna 2\nMacaco move o mestre oposto em diagonal. Leia cada padrão da perspectiva do jogador em movimento.",
     "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "Jogador 2 · Carta de Azul: Frog → Azul, Mestre, linha 2, coluna 3 → Mover para a linha 3, coluna 4\nUse o sapo para mover o mestre novamente. Pense tanto no destino como no cartão que você está dando.",
-    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will trap the enemy leader. Player 1 will win.": "Jogador 1 · Carta de Vermelho: Boar → Vermelho, Aluno, linha 5, coluna 5 → Capturar na linha 4, coluna 5\nEsta jogada prenderá o líder adversário. O jogador 1 vencerá."
+    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will capture the opposing master before it can reach the temple. Player 1 will win.": "Jogador 1 · Carta de Vermelho: Boar → Vermelho, Aluno, linha 5, coluna 5 → Capturar na linha 4, coluna 5\nEsta jogada capturará o mestre adversário antes que ele alcance o templo. O jogador 1 vencerá."
    }
   },
   "zh": {
@@ -4387,7 +4387,7 @@
     "Player 2 · Blue card: Boar → Blue Master, row 1, column 3 → Move to row 2, column 3\nUse Boar to move the master forward. The used card rotates out and becomes available to the other side later.": "玩家 2 · 蓝方的牌：Boar → 蓝方师父，第1行第3列 → 移动到第 2 行第 3 列\n使用波尔将母版向前移动。 旧的卡片旋转, 稍后会向另一侧开放 。",
     "Player 1 · Red card: Monkey → Red Master, row 5, column 3 → Move to row 4, column 2\nMonkey moves the opposing master diagonally. Read each pattern from the moving player's perspective.": "玩家 1 · 红方的牌：Monkey → 红方师父，第5行第3列 → 移动到第 4 行第 2 列\n猴子从对立主对角方向移动。 从移动玩家的角度读取每个图案 。",
     "Player 2 · Blue card: Frog → Blue Master, row 2, column 3 → Move to row 3, column 4\nUse Frog to move the master again. Think about both the destination and the card you are giving away.": "玩家 2 · 蓝方的牌：Frog → 蓝方师父，第2行第3列 → 移动到第 3 行第 4 列\n利用青蛙再次移动主人。 想想你给的目的地和卡片。",
-    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will trap the enemy leader. Player 1 will win.": "玩家 1 · 红方的牌：Boar → 红方徒弟，第5行第5列 → 吃掉第4行第5列的棋子\n这一步将困住对方的首领。 玩家1将获胜。"
+    "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will capture the opposing master before it can reach the temple. Player 1 will win.": "玩家 1 · 红方的牌：Boar → 红方徒弟，第5行第5列 → 吃掉第4行第5列的棋子\n这一步将在对方师傅抵达庙宇之前将其吃掉。 玩家1将获胜。"
    }
   }
  },
@@ -4446,7 +4446,7 @@
      "to": 19,
      "card": "boar"
     },
-    "text": "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will trap the enemy leader. Player 1 will win."
+    "text": "Player 1 · Red card: Boar → Red Student, row 5, column 5 → Capture at row 4, column 5\nThis move will capture the opposing master before it can reach the temple. Player 1 will win."
    }
   ]
  }

@@ -1346,7 +1346,7 @@
         "Player 1 · Play J♥ → Take J♣\nThe jack of hearts takes the jack of clubs. Matching rank gives an immediate capture.": "Jugador 1 · Jugar J♥ → Tomar J♣\nLa jota de corazones toma la jota de tréboles. El rango de coincidencia da una captura inmediata.",
         "Player 2 · Play K♣\nPlay the king of clubs onto the table. Without a matching capture it remains available.": "Jugador 2 · Jugar K♣\nJuega al rey de tréboles sobre la mesa. Sin una captura a juego que permanece disponible.",
         "Player 1 · Play K♠ → Take K♣\nThe king of spades takes the exposed king. Leaving a card behind can give the next player an easy capture.": "Jugador 1 · Jugar K♠ → Tomar K♣\nEl rey de picas toma el rey expuesto. Dejar una carta detrás puede dar al siguiente jugador una captura fácil.",
-        "Player 2 · Play A♠\nThis play will trigger final scoring. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "Jugador 2 · Jugar A♠\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 2 / 2, en orden de asiento. La partida terminará en empate."
+        "Player 2 · Play A♠\nThe result will depend on the cards captured during the deal and the bonuses they earn. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "Jugador 2 · Jugar A♠\nEl resultado dependerá de las cartas capturadas y los bonos que dan. Las puntuaciones finales serán 2 / 2, en orden de asiento. La partida terminará en empate."
       },
       "client_strings": {
         "title": "Scopa",
@@ -1377,7 +1377,7 @@
         "Player 1 · Play J♥ → Take J♣\nThe jack of hearts takes the jack of clubs. Matching rank gives an immediate capture.": "Joueur 1 · Jouer J♥ → Prendre J♣\nLe valet de cœur prend le valet de clubs. Le rang correspondant donne une capture immédiate.",
         "Player 2 · Play K♣\nPlay the king of clubs onto the table. Without a matching capture it remains available.": "Joueur 2 · Jouer K♣\nJouez le roi des clubs sur la table. Sans une capture correspondante, il reste disponible.",
         "Player 1 · Play K♠ → Take K♣\nThe king of spades takes the exposed king. Leaving a card behind can give the next player an easy capture.": "Joueur 1 · Jouer K♠ → Prendre K♣\nLe roi des piques prend le roi exposé. Laisser une carte derrière peut donner au joueur suivant une capture facile.",
-        "Player 2 · Play A♠\nThis play will trigger final scoring. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "Joueur 2 · Jouer A♠\nCe coup déclenchera le décompte final. Les scores finaux seront de 2 / 2, dans l’ordre des joueurs. La partie se terminera par un match nul."
+        "Player 2 · Play A♠\nThe result will depend on the cards captured during the deal and the bonuses they earn. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "Joueur 2 · Jouer A♠\nLe résultat dépendra de la valeur des cartes capturées et leurs primes. Les scores finaux seront de 2 / 2, dans l’ordre des joueurs. La partie se terminera par un match nul."
       },
       "client_strings": {
         "title": "Scopa",
@@ -1408,7 +1408,7 @@
         "Player 1 · Play J♥ → Take J♣\nThe jack of hearts takes the jack of clubs. Matching rank gives an immediate capture.": "Spieler 1 · J♥ spielen → J♣ nehmen\nDer Herz-Buben nimmt den Kreuz-Buben. Passender Rang gibt eine sofortige Erfassung.",
         "Player 2 · Play K♣\nPlay the king of clubs onto the table. Without a matching capture it remains available.": "Spieler 2 · K♣ spielen\nSpielen Sie den König der Vereine auf dem Tisch. Ohne eine passende Erfassung bleibt es verfügbar.",
         "Player 1 · Play K♠ → Take K♣\nThe king of spades takes the exposed king. Leaving a card behind can give the next player an easy capture.": "Spieler 1 · K♠ spielen → K♣ nehmen\nDer Pik-König nimmt den freigelegten König. Eine Karte hinter sich zu lassen kann dem nächsten Spieler eine leichte Aufnahme geben.",
-        "Player 2 · Play A♠\nThis play will trigger final scoring. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "Spieler 2 · A♠ spielen\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 2 / 2 betragen. Die Partie wird unentschieden enden."
+        "Player 2 · Play A♠\nThe result will depend on the cards captured during the deal and the bonuses they earn. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "Spieler 2 · A♠ spielen\nFür das Ergebnis zählt der Wert der gefangenen Karten mit ihren Prämien. Die Endstände werden in Sitzreihenfolge 2 / 2 betragen. Die Partie wird unentschieden enden."
       },
       "client_strings": {
         "title": "Scopa",
@@ -1439,7 +1439,7 @@
         "Player 1 · Play J♥ → Take J♣\nThe jack of hearts takes the jack of clubs. Matching rank gives an immediate capture.": "Jogador 1 · Jogar J♥ → Pegar J♣\nO valete de corações toma o valete de paus. A classificação de correspondência dá uma captura imediata.",
         "Player 2 · Play K♣\nPlay the king of clubs onto the table. Without a matching capture it remains available.": "Jogador 2 · Jogar K♣\nJogue o rei de paus na mesa. Sem uma captura correspondente permanece disponível.",
         "Player 1 · Play K♠ → Take K♣\nThe king of spades takes the exposed king. Leaving a card behind can give the next player an easy capture.": "Jogador 1 · Jogar K♠ → Pegar K♣\nO rei de espadas leva o rei exposto. Deixar uma carta para trás pode dar ao próximo jogador uma captura fácil.",
-        "Player 2 · Play A♠\nThis play will trigger final scoring. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "Jogador 2 · Jogar A♠\nEsta jogada dará início à contagem final. Os placares finais serão 2 / 2, na ordem dos assentos. A partida terminará empatada."
+        "Player 2 · Play A♠\nThe result will depend on the cards captured during the deal and the bonuses they earn. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "Jogador 2 · Jogar A♠\nO resultado dependerá de as cartas capturadas e os bônus que rendem. Os placares finais serão 2 / 2, na ordem dos assentos. A partida terminará empatada."
       },
       "client_strings": {
         "title": "Scopa",
@@ -1470,7 +1470,7 @@
         "Player 1 · Play J♥ → Take J♣\nThe jack of hearts takes the jack of clubs. Matching rank gives an immediate capture.": "玩家 1 · 出 J♥ → 收取 J♣\n红桃 J 取梅花 J。 匹配级别可立即抓取 。",
         "Player 2 · Play K♣\nPlay the king of clubs onto the table. Without a matching capture it remains available.": "玩家 2 · 出 K♣\n将梅花 K 放在桌上。没有匹配的抓取,它仍然可用。",
         "Player 1 · Play K♠ → Take K♣\nThe king of spades takes the exposed king. Leaving a card behind can give the next player an easy capture.": "玩家 1 · 出 K♠ → 收取 K♣\n黑桃 K 抓取暴露的国王。 留下一张牌可以让下一个玩家容易抓取 。",
-        "Player 2 · Play A♠\nThis play will trigger final scoring. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "玩家 2 · 出 A♠\n这一步将触发最终计分。 按座位顺序，最终得分将为2 / 2。 这局将以平局结束。"
+        "Player 2 · Play A♠\nThe result will depend on the cards captured during the deal and the bonuses they earn. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "玩家 2 · 出 A♠\n胜负将取决于本副牌中收取的牌和它们带来的奖励。 按座位顺序，最终得分将为2 / 2。 这局将以平局结束。"
       },
       "client_strings": {
         "title": "斯科帕",
@@ -1501,7 +1501,7 @@
         "Player 1 · Play J♥ → Take J♣\nThe jack of hearts takes the jack of clubs. Matching rank gives an immediate capture.": "खिलाड़ी 1 · J♥ चलें → J♣ लें\nदिल का जैक क्लबों का जैक लेता है। फिट रैंकिंग एक तुरंत पकड़ देता है।",
         "Player 2 · Play K♣\nPlay the king of clubs onto the table. Without a matching capture it remains available.": "खिलाड़ी 2 · K♣ चलें\nटेबल पर खेलने के लिए क्लबों का राजा। बिना किसी फिट फोटोग्राफी के, यह उपलब्ध रहता है।",
         "Player 1 · Play K♠ → Take K♣\nThe king of spades takes the exposed king. Leaving a card behind can give the next player an easy capture.": "खिलाड़ी 1 · K♠ चलें → K♣ लें\nरीति-रिवाज के राजा ने प्रकट राजा को ले लिया। एक कार्ड पीछे छोड़कर अगले खिलाड़ी को आसान पकड़ दे सकता है।",
-        "Player 2 · Play A♠\nThis play will trigger final scoring. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "खिलाड़ी 2 · A♠ चलें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 2 / 2 होंगे। खेल बराबरी पर समाप्त होगा।"
+        "Player 2 · Play A♠\nThe result will depend on the cards captured during the deal and the bonuses they earn. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "खिलाड़ी 2 · A♠ चलें\nनतीजा जीते गए पत्तों के अंक और उनसे मिले बोनस से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 2 / 2 होंगे। खेल बराबरी पर समाप्त होगा।"
       },
       "client_strings": {
         "title": "स्कोपा",
@@ -1532,7 +1532,7 @@
         "Player 1 · Play J♥ → Take J♣\nThe jack of hearts takes the jack of clubs. Matching rank gives an immediate capture.": "اللاعب 1 · العب J♥ → خذ J♣\nجاك القلوب يأخذ جاك الأندية. رتبة مطابقة يعطي القبض الفوري.",
         "Player 2 · Play K♣\nPlay the king of clubs onto the table. Without a matching capture it remains available.": "اللاعب 2 · العب K♣\nالعب ملك النوادي على الطاولة. بدون التقاط مطابقة ، يبقى متاحًا.",
         "Player 1 · Play K♠ → Take K♣\nThe king of spades takes the exposed king. Leaving a card behind can give the next player an easy capture.": "اللاعب 1 · العب K♠ → خذ K♣\nملك البستوني يأخذ الملك المكشوف. ترك بطاقة وراء يمكن أن تعطي اللاعب التالي التقاط سهلة.",
-        "Player 2 · Play A♠\nThis play will trigger final scoring. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "اللاعب 2 · العب A♠\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 2 / 2 بحسب ترتيب المقاعد. ستنتهي المباراة بالتعادل."
+        "Player 2 · Play A♠\nThe result will depend on the cards captured during the deal and the bonuses they earn. The final scores will be 2 / 2 in seat order. The game will end in a draw.": "اللاعب 2 · العب A♠\nستتحدد النتيجة بحسب الأوراق المأخوذة ومكافآتها. ستكون النقاط النهائية 2 / 2 بحسب ترتيب المقاعد. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "title": "سكوبا",
@@ -1814,7 +1814,7 @@
           "card": "1S",
           "capture": []
         },
-        "text": "Player 2 · Play A♠\nThis play will trigger final scoring. The final scores will be 2 / 2 in seat order. The game will end in a draw."
+        "text": "Player 2 · Play A♠\nThe result will depend on the cards captured during the deal and the bonuses they earn. The final scores will be 2 / 2 in seat order. The game will end in a draw."
       }
     ]
   }

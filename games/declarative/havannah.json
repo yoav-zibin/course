@@ -2174,7 +2174,7 @@
         "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "Jugador 1\nColoca la primera piedra para iniciar una conexión. Una sola piedra puede soportar varias rutas posibles.",
         "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "Jugador 2\nEl oponente reclama un espacio vecino, cortando una dirección.",
         "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "Jugador 1\nColoca otra piedra para extender tu posición. Mantén disponibles rutas alternativas si el oponente bloquea la más corta.",
-        "Player 1\nPlayer 1 will win.": "Jugador 1\nGanará el jugador 1."
+        "Player 1\nThis stone will finish a fork by connecting three edges of the hexagon. Player 1 will win.": "Jugador 1\nEsta piedra completará una horquilla al conectar tres lados del hexágono. Ganará el jugador 1."
       },
       "client_strings": {
         "finished": "Partida terminada",
@@ -2219,7 +2219,7 @@
         "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "Joueur 1\nPlacez la première pierre pour commencer une connexion. Une seule pierre peut supporter plusieurs itinéraires possibles.",
         "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "Joueur 2\nL'adversaire revendique un espace voisin, coupant une direction.",
         "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "Joueur 1\nPlacez une autre pierre pour prolonger votre position. Gardez d'autres itinéraires disponibles si l'adversaire bloque le plus court.",
-        "Player 1\nPlayer 1 will win.": "Joueur 1\nLe joueur 1 remportera la partie."
+        "Player 1\nThis stone will finish a fork by connecting three edges of the hexagon. Player 1 will win.": "Joueur 1\nCette pierre complétera une fourche en reliant trois côtés de l’hexagone. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "finished": "Partie terminée",
@@ -2264,7 +2264,7 @@
         "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "Spieler 1\nPlatzieren Sie den ersten Stein, um eine Verbindung zu starten. Ein einzelner Stein kann mehrere mögliche Routen unterstützen.",
         "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "Spieler 2\nDer Gegner behauptet einen benachbarten Raum, eine Richtung abschneidend.",
         "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "Spieler 1\nPlatzieren Sie einen anderen Stein, um Ihre Position zu erweitern. Halten Sie alternative Routen verfügbar, wenn der Gegner die kürzeste blockiert.",
-        "Player 1\nPlayer 1 will win.": "Spieler 1\nSpieler 1 wird gewinnen."
+        "Player 1\nThis stone will finish a fork by connecting three edges of the hexagon. Player 1 will win.": "Spieler 1\nDieser Stein vollendet eine Gabel und verbindet drei Ränder des Sechsecks. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "finished": "Spiel beendet",
@@ -2309,7 +2309,7 @@
         "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "Jogador 1\nColoque a primeira pedra para iniciar uma conexão. Uma única pedra pode suportar várias rotas possíveis.",
         "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "Jogador 2\nO oponente reivindica um espaço vizinho, cortando uma direção.",
         "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "Jogador 1\nColoque outra pedra para estender sua posição. Mantenha rotas alternadas disponíveis se o adversário bloquear a mais curta.",
-        "Player 1\nPlayer 1 will win.": "Jogador 1\nO jogador 1 vencerá."
+        "Player 1\nThis stone will finish a fork by connecting three edges of the hexagon. Player 1 will win.": "Jogador 1\nEsta pedra completará uma bifurcação ao ligar três bordas do hexágono. O jogador 1 vencerá."
       },
       "client_strings": {
         "finished": "Partida encerrada",
@@ -2354,7 +2354,7 @@
         "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "玩家 1\n选择第一个开始连接的石头。 单个石头可以支持几种可能的路径 。",
         "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "玩家 2\n对手声称有邻接空间 切断了一处方向",
         "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "玩家 1\n选择另一块石头以扩展位置。 如果对手截断最短的, 则保留备用路线 。",
-        "Player 1\nPlayer 1 will win.": "玩家 1\n玩家1将获胜。"
+        "Player 1\nThis stone will finish a fork by connecting three edges of the hexagon. Player 1 will win.": "玩家 1\n这枚棋子将连通六边形的三条边，形成三叉。 玩家1将获胜。"
       },
       "client_strings": {
         "finished": "游戏结束",
@@ -2399,7 +2399,7 @@
         "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "खिलाड़ी 1\nएक कनेक्शन शुरू करने के लिए पहला पत्थर रखें। एक ही पत्थर कई संभावित मार्गों का समर्थन कर सकता है।",
         "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "खिलाड़ी 2\nविरोधी एक पड़ोसी स्थान का दावा करता है, एक दिशा में कटौती करता है।",
         "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "खिलाड़ी 1\nअपनी स्थिति बढ़ाने के लिए एक और पत्थर रखें। विकल्प मार्ग उपलब्ध रखें यदि विरोधी सबसे छोटा ब्लॉक करता है।",
-        "Player 1\nPlayer 1 will win.": "खिलाड़ी 1\nखिलाड़ी 1 जीतेगा।"
+        "Player 1\nThis stone will finish a fork by connecting three edges of the hexagon. Player 1 will win.": "खिलाड़ी 1\nयह गोटी षट्भुज के तीन किनारे जोड़कर एक फोर्क पूरा करेगी। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "finished": "खेल समाप्त",
@@ -2444,7 +2444,7 @@
         "Player 1\nPlace the first stone to start a connection. A single stone can support several possible routes.": "اللاعب 1\nضع الحجر الأول لبدء الاتصال. يمكن أن يدعم حجر واحد عدة طرق ممكنة.",
         "Player 2\nThe opponent claims a neighboring space, cutting off one direction.": "اللاعب 2\nالخصم يدعي مساحة مجاورة، وقطع اتجاه واحد.",
         "Player 1\nPlace another stone to extend your position. Keep alternate routes available if the opponent blocks the shortest one.": "اللاعب 1\nضع حجرًا آخر لتمديد موقعك. حافظ على طرق بديلة متاحة إذا كان الخصم يمنع أقصر واحد.",
-        "Player 1\nPlayer 1 will win.": "اللاعب 1\nسيفوز اللاعب 1."
+        "Player 1\nThis stone will finish a fork by connecting three edges of the hexagon. Player 1 will win.": "اللاعب 1\nسيُكمل هذا الحجر وصلة متشعبة تربط ثلاثة أضلاع من السداسي. سيفوز اللاعب 1."
       },
       "client_strings": {
         "finished": "انتهت اللعبة",
@@ -2751,7 +2751,7 @@
         "move": {
           "cell": 19
         },
-        "text": "Player 1\nPlayer 1 will win."
+        "text": "Player 1\nThis stone will finish a fork by connecting three edges of the hexagon. Player 1 will win."
       }
     ]
   }

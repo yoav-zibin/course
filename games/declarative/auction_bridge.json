@@ -3425,7 +3425,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "El jugador 2 declara un corazón. Con cuatro corazones y dos ases, se compromete a ganar siete de las trece bazas con corazones como triunfo.",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "El jugador 3 pasa. Su palo más largo es diamantes, pero un diamante vale menos que un corazón. Declarar dos diamantes exigiría ocho bazas.",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "El jugador 4 pasa. Sus cuatro corazones respaldan la elección de su pareja y el objetivo sigue siendo de siete bazas.",
-        "Player 1 · J♠\nThis play will trigger final scoring. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "Jugador 1 · J♠\nEsta jugada dará paso al recuento final. Los totales de las parejas serán 0 / 380. Ganarán juntos los jugadores 2 y 4."
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "Jugador 1 · J♠\nEl resultado dependerá de el contrato final y el bono de 250 por ganar la manga. Los totales de las parejas serán 0 / 380. Ganarán juntos los jugadores 2 y 4."
       },
       "client_strings": {
         "seat": "Asiento {n}",
@@ -3468,7 +3468,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "Le joueur 2 annonce un cœur. Avec quatre cœurs et deux as, il propose de remporter sept des treize levées avec cœur à l’atout.",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "Le joueur 3 passe. Sa couleur la plus longue est carreau, mais un carreau vaut moins qu’un cœur. Annoncer deux carreaux l’engagerait à faire huit levées.",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "Le joueur 4 passe. Ses quatre cœurs soutiennent le choix de son partenaire et l’objectif reste de sept levées.",
-        "Player 1 · J♠\nThis play will trigger final scoring. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "Joueur 1 · J♠\nCe coup déclenchera le décompte final. Les totaux des équipes seront de 0 / 380. Les joueurs 2 et 4 gagneront ensemble."
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "Joueur 1 · J♠\nLe résultat dépendra de l’issue du dernier contrat et la prime de 250 points du robre. Les totaux des équipes seront de 0 / 380. Les joueurs 2 et 4 gagneront ensemble."
       },
       "client_strings": {
         "seat": "Place {n}",
@@ -3511,7 +3511,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "Spieler 2 bietet ein Herz. Mit vier Herzen und zwei Assen verspricht er sieben der dreizehn Stiche mit Herz als Trumpf.",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "Spieler 3 passt. Karo ist seine längste Farbe, aber ein Karo ist weniger wert als ein Herz. Zwei Karo würden acht Stiche verlangen.",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "Spieler 4 passt. Seine vier Herzen passen zur Trumpfwahl des Partners. Durch das Passen bleibt das Ziel bei sieben Stichen.",
-        "Player 1 · J♠\nThis play will trigger final scoring. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "Spieler 1 · J♠\nMit diesem Zug beginnt die Schlusswertung. Die Punktestände der Teams werden 0 / 380 betragen. Die Spieler 2 und 4 werden gemeinsam gewinnen."
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "Spieler 1 · J♠\nFür das Ergebnis zählt der letzte Kontrakt samt 250 Punkten Rubberprämie. Die Punktestände der Teams werden 0 / 380 betragen. Die Spieler 2 und 4 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "seat": "Platz {n}",
@@ -3554,7 +3554,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "O jogador 2 declara um em copas. Com quatro copas e dois ases, oferece ganhar sete das treze vazas com copas como trunfo.",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "O jogador 3 passa. Ouros é seu naipe mais longo, mas um em ouros vale menos que um em copas. Declarar dois em ouros exigiria oito vazas.",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "O jogador 4 passa. Suas quatro copas apoiam a escolha do parceiro e o alvo continua em sete vazas.",
-        "Player 1 · J♠\nThis play will trigger final scoring. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "Jogador 1 · J♠\nEsta jogada dará início à contagem final. Os totais das duplas serão 0 / 380. Os jogadores 2 e 4 vencerão juntos."
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "Jogador 1 · J♠\nO resultado dependerá de o contrato final e o bônus de 250 pelo rubber. Os totais das duplas serão 0 / 380. Os jogadores 2 e 4 vencerão juntos."
       },
       "client_strings": {
         "seat": "Posição {n}",
@@ -3597,7 +3597,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "玩家2叫一红桃。手里有四张红桃和两张A，这一叫表示愿意以红桃为将牌，在十三墩中赢七墩。",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "玩家3不叫。方块是其最长的花色，但一方块的价值低于一红桃。若叫二方块，就得承诺赢八墩。",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "玩家4不叫。手里的四张红桃能支持搭档的将牌选择，不加叫就能把目标保持在七墩。",
-        "Player 1 · J♠\nThis play will trigger final scoring. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "玩家 1 · J♠\n这一步将触发最终计分。 两对搭档的总分将为0 / 380。 玩家2和4将共同获胜。"
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "玩家 1 · J♠\n胜负将取决于最后一副定约和拿下盘胜的250分奖励。 两对搭档的总分将为0 / 380。 玩家2和4将共同获胜。"
       },
       "client_strings": {
         "seat": "座位 {n}",
@@ -3640,7 +3640,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "खिलाड़ी 2 एक पान की बोली लगाता है। चार पान और दो इक्कों के साथ वह पान को तुरुप बनाकर तेरह में से सात हाथ जीतने का वादा करता है।",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "खिलाड़ी 3 पास करता है। उसके पास सबसे अधिक ईंट हैं, लेकिन एक ईंट की बोली एक पान से कम की है। दो ईंट की बोली लगाने पर आठ हाथ जीतने होंगे।",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "खिलाड़ी 4 पास करता है। उसके चार पान साथी के चुने तुरुप का साथ देंगे और लक्ष्य सात हाथ ही रहेगा।",
-        "Player 1 · J♠\nThis play will trigger final scoring. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "खिलाड़ी 1 · J♠\nइस चाल के बाद अंतिम अंक गिने जाएँगे। दोनों जोड़ियों के कुल अंक 0 / 380 होंगे। खिलाड़ी 2 और 4 मिलकर जीतेंगे।"
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "खिलाड़ी 1 · J♠\nनतीजा आखिरी कॉन्ट्रैक्ट और रबर जीतने के 250 बोनस अंक से तय होगा। दोनों जोड़ियों के कुल अंक 0 / 380 होंगे। खिलाड़ी 2 और 4 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "seat": "स्थान {n}",
@@ -3683,7 +3683,7 @@
         "Player 2 bids one heart. With four hearts and two aces, they offer to win seven of the thirteen tricks with hearts as trump.": "يزايد اللاعب 2 بواحد ♥. معه أربع أوراق ♥ وورقتا آس، فيتعهد بالفوز بسبع لمّات من أصل ثلاث عشرة على أن يكون ♥ هو الحكم.",
         "Player 3 passes. Their longest suit is diamonds, but a bid of one diamond is worth less than one heart. Bidding two diamonds would promise eight tricks.": "يمرّر اللاعب 3. أكثر أوراقه من نوع ♦، لكن عرض واحد ♦ أقل قيمة من واحد ♥. أما عرض اثنين ♦ فيلزمه بثماني لمّات.",
         "Player 4 passes. Their four hearts support their partner’s choice, and passing keeps the target at seven tricks.": "يمرّر اللاعب 4. أوراق ♥ الأربع لديه تدعم اختيار شريكه للحكم، والتمرير يبقي الهدف عند سبع لمّات.",
-        "Player 1 · J♠\nThis play will trigger final scoring. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "اللاعب 1 · J♠\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. سيكون مجموعا نقاط الفريقين 0 / 380. سيفوز اللاعبون 2 و4 معًا."
+        "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together.": "اللاعب 1 · J♠\nستتحدد النتيجة بحسب العقد الأخير ومكافأة المطاط البالغة 250 نقطة. سيكون مجموعا نقاط الفريقين 0 / 380. سيفوز اللاعبون 2 و4 معًا."
       },
       "client_strings": {
         "seat": "المقعد {n}",
@@ -4572,7 +4572,7 @@
         "move": {
           "card": 9
         },
-        "text": "Player 1 · J♠\nThis play will trigger final scoring. The partnership totals will be 0 / 380. Players 2 and 4 will win together."
+        "text": "Player 1 · J♠\nThe result will depend on the final contract and the 250-point rubber bonus. The partnership totals will be 0 / 380. Players 2 and 4 will win together."
       }
     ],
     "vary_seed": true

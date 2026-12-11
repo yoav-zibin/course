@@ -3278,7 +3278,7 @@
         "Place on C4. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Colocar en C4. Reclamar un punto vacío para empezar a construir hacia una línea de tres. Observe que otros puntos se encuentran en la misma línea marcada.",
         "Place on D5. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Colocar en D5. El oponente elige un punto diferente. Cada punto ocupado es un lugar menos para su propia línea.",
         "Place on B4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Colocar en B4. Coloque otra piedra mientras el tablero todavía está llena. Compare sus líneas potenciales con las amenazas del oponente antes de elegir un punto.",
-        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "Capturar la ficha en C5. La captura dejará demasiado pocas piedras enemigas para seguir jugando. Esta jugada dará la victoria a P2."
+        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "Capturar la ficha en C5. La captura dejará al rival sin las piedras necesarias para seguir jugando. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "title": "Shax",
@@ -3368,7 +3368,7 @@
         "Place on C4. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Poser en C4. Déclarez un point vide pour commencer à construire vers une ligne de trois. Notez quels autres points se trouvent sur la même ligne marquée.",
         "Place on D5. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Poser en D5. L'adversaire choisit un point différent. Chaque point occupé est un endroit de moins pour votre propre ligne.",
         "Place on B4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Poser en B4. Placez une autre pierre pendant que le tableau est toujours rempli. Comparez vos lignes potentielles avec les menaces de l'adversaire avant de choisir un point.",
-        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "Prendre la pierre en C5. La capture laissera trop peu de pierres ennemies pour continuer à jouer. Ce coup donnera la victoire à P2."
+        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "Prendre la pierre en C5. La prise laissera trop peu de pierres à l’adversaire pour continuer. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "title": "Shax",
@@ -3458,7 +3458,7 @@
         "Place on C4. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Auf C4 setzen. Beanspruchen Sie einen leeren Punkt, um zu beginnen, in Richtung einer Linie von drei zu bauen.",
         "Place on D5. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Auf D5 setzen. Der Gegner wählt einen anderen Punkt. Jeder belegte Punkt ist ein weniger Platz für Ihre eigene Linie.",
         "Place on B4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Auf B4 setzen. Legen Sie einen anderen Stein, während das Brett noch füllt. Vergleichen Sie Ihre potenziellen Linien mit den Bedrohungen des Gegners, bevor Sie einen Punkt wählen.",
-        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "Stein auf C5 schlagen. Die Einnahme wird zu wenig feindliche Steine hinterlassen, um weiter zu spielen. Mit diesem Zug gewinnt P2."
+        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "Stein auf C5 schlagen. Dem Gegner bleiben nach dem Schlag zu wenige Steine zum Weiterspielen. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "title": "Shax",
@@ -3548,7 +3548,7 @@
         "Place on C4. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "Colocar em C4. Reclamar um ponto vazio para começar a construir em direção a uma linha de três. Note quais outros pontos estão na mesma linha marcada.",
         "Place on D5. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "Colocar em D5. O oponente escolhe um ponto diferente. Cada ponto ocupado é um lugar menos para a sua própria linha.",
         "Place on B4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "Colocar em B4. Coloque outra pedra enquanto o quadro ainda está preenchindo. Compare suas linhas potenciais com as ameaças do oponente antes de escolher um ponto.",
-        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "Capturar a peça em C5. A captura vai deixar poucas pedras inimigas para continuar a jogar. Esta jogada dará a vitória a P2."
+        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "Capturar a peça em C5. A captura deixará o rival sem pedras suficientes para continuar. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "title": "Shax",
@@ -3638,7 +3638,7 @@
         "Place on C4. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "落在 C4. 要求空点以开始向三线的线建起。 注意同一条标志线上还有其他点 。",
         "Place on D5. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "落在 D5. 对手选择不同的点。 每个占用点是您自己行的少一个位置 。",
         "Place on B4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "落在 B4. 在棋盘仍然填充时放置另一个石头。 在选择一个点之前, 请比较您潜在的线条和对手的威胁 。",
-        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "吃掉 C5 的棋子. 捕捉行动会留下太多的敌人石头 无法继续玩耍 这一步将让 P2 获胜。"
+        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "吃掉 C5 的棋子. 吃掉这枚后，对方剩下的棋子将不足以继续。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "title": "Shax",
@@ -3728,7 +3728,7 @@
         "Place on C4. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "C4 पर रखें. ध्यान दीजिए कि दूसरी बातें एक ही रेखा पर आधारित हैं ।",
         "Place on D5. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "D5 पर रखें. विरोधी एक अलग बिन्दु चुनता है. हर व्यस्त बिंदु आपके अपने लाइन के लिए कम जगह है.",
         "Place on B4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "B4 पर रखें. एक बिंदु चुनने से पहले विरोधी की चेतावनीओं से अपनी संभावना की रेखा की तुलना करें.",
-        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "C5 की गोटी पकड़ें. वह कैसे? इस चाल से P2 जीतेंगे।"
+        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "C5 की गोटी पकड़ें. मार के बाद विरोधी की गोटियाँ खेल जारी रखने के लिए बहुत कम रह जाएँगी। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "title": "Shax",
@@ -3818,7 +3818,7 @@
         "Place on C4. Claim an empty point to start building toward a line of three. Notice which other points lie on the same marked line.": "ضعها على C4. إطلب نقطة فارغة للبدء بالبناء نحو خط من ثلاثة. لاحظ أي نقاط أخرى تقع على نفس الخط المحدد.",
         "Place on D5. The opponent chooses a different point. Every occupied point is one fewer place for your own line.": "ضعها على D5. يختار الخصم نقطة مختلفة. كل نقطة محتلة هي مكان أقل لخطك الخاص.",
         "Place on B4. Place another stone while the board is still filling. Compare your potential lines with the opponent's threats before choosing a point.": "ضعها على B4. ضع حجرًا آخر بينما لا يزال المجلس يملأ. قارن خطوطك المحتملة مع تهديدات الخصم قبل اختيار نقطة.",
-        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "خذ القطعة على C5. لن يترك القبض سوى عدد قليل من أحجار العدو لمواصلة اللعب. ستمنح هذه الحركة الفوز لـ P2."
+        "Capture the stone on C5. The capture will leave too few enemy stones to keep playing. This move will give P2 the win.": "خذ القطعة على C5. لن تبقى للخصم بعد هذا الأسر قطع تكفي لمواصلة اللعب. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "title": "شاخ",

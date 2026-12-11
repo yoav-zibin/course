@@ -1508,7 +1508,7 @@
         "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "تقدم الفضة من a1 إلى a2. يبقى الوجه دون تغيير لأنه لم يتم القبض على أي شيء.",
         "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "الأسود يتحرك الملك من a5 إلى b4. على هذا المجلس الصغير خطوة واحدة يمكن أن تجلب الملك بالقرب من الجبهة المعارضة.",
         "Develop the gold from b1 to b2 to give the advanced silver support.": "تطوير الذهب من b1 إلى b2 لإعطاء الدعم الفضي المتقدم.",
-        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "K لـ P2 على b5 → انقل إلى a5. نفس الموقف سيحدث للمرة الرابعة ، وينهي اللعبة بدون فائز. ستنتهي المباراة بالتعادل."
+        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "K لـ P2 على b5 → انقل إلى a5. ستتكرر الوضعية للمرة الرابعة فتنتهي المباراة بلا فائز. ستنتهي المباراة بالتعادل."
       },
       "client_strings": {
         "server_illegal": "اختر حركة قانونية في دورك.",
@@ -1548,7 +1548,7 @@
         "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "Das Silber von a1 auf a2 vorrücken. Das Gesicht bleibt unverändert, weil nichts gefangen wurde.",
         "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "Schwarz bewegt den König von a5 nach b4. Auf diesem kleinen Brett kann ein einziger Schritt einen König nahe der gegnerischen Front bringen.",
         "Develop the gold from b1 to b2 to give the advanced silver support.": "Entwickeln Sie das Gold von b1 bis b2 um die fortgeschrittene Silberunterstützung zu geben.",
-        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "P2: K auf b5 → Nach a5 ziehen. Die gleiche Position wird zum vierten Mal auftreten, das Spiel ohne einen Gewinner zu beenden. Die Partie endet damit unentschieden."
+        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "P2: K auf b5 → Nach a5 ziehen. Die Stellung erscheint zum vierten Mal. Dadurch endet die Partie remis. Die Partie endet damit unentschieden."
       },
       "client_strings": {
         "server_illegal": "Wähle einen gültigen Zug, wenn du an der Reihe bist.",
@@ -1588,7 +1588,7 @@
         "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "Avance la plata de a1 a a2. La cara permanece sin cambios porque nada fue capturado.",
         "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "Negro mueve el rey de a5 a b4. En esta pequeña tabla un solo paso puede traer un rey cerca del frente opuesto.",
         "Develop the gold from b1 to b2 to give the advanced silver support.": "Desarrollar el oro de b1 a b2 para dar el apoyo de plata avanzada.",
-        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "P2: K en b5 → Mover a a5. La misma posición se producirá por cuarta vez, terminando el juego sin un ganador. La partida terminará en empate."
+        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "P2: K en b5 → Mover a a5. La posición aparecerá por cuarta vez, lo que termina la partida sin ganador. La partida terminará en empate."
       },
       "client_strings": {
         "server_illegal": "Elige una jugada válida en tu turno.",
@@ -1628,7 +1628,7 @@
         "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "Avancez l'argent de a1 à a2. Le visage reste inchangé parce que rien n'a été capturé.",
         "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "Le noir déplace le roi de a5 à b4. Sur cette petite planche, une seule marche peut amener un roi près du front adverse.",
         "Develop the gold from b1 to b2 to give the advanced silver support.": "Développez l'or de b1 à b2 pour donner le support d'argent avancé.",
-        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "P2 : K en b5 → Déplacer en a5. La même position se produira pour la quatrième fois, mettant fin au jeu sans vainqueur. La partie se terminera par un match nul."
+        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "P2 : K en b5 → Déplacer en a5. La même position apparaîtra pour la quatrième fois, ce qui termine la partie sans vainqueur. La partie se terminera par un match nul."
       },
       "client_strings": {
         "server_illegal": "Choisissez un coup légal à votre tour.",
@@ -1668,7 +1668,7 @@
         "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "एक१ से एक१ में चांदी को उन्नत करता है ।",
         "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "ब्लैक को एक 54 से बॅक्स में ले जाता है. इस छोटे से बोर्ड पर एक ही कदम उठा सकते हैं विरोधी सामने के पास एक राजा को.",
         "Develop the gold from b1 to b2 to give the advanced silver support.": "सोने को ब्ल1 से लेकर बं2 तक बढ़ा दीजिए ताकि वह ज़्यादा चाँदी की मदद दे सके ।",
-        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "b5 पर P2 की K → a5 पर चलें. चौथी बार भी यही स्थिति होगी, बिना विजेता के खेल खत्म हो जाएगा । खेल बराबरी पर खत्म होगा।"
+        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "b5 पर P2 की K → a5 पर चलें. वही स्थिति चौथी बार आएगी और खेल बराबरी पर खत्म होगा। खेल बराबरी पर खत्म होगा।"
       },
       "client_strings": {
         "server_illegal": "अपनी बारी में वैध चाल चुनें।",
@@ -1708,7 +1708,7 @@
         "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "Avance a prata de a1 para a2. O rosto permanece inalterado porque nada foi capturado.",
         "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "Preto move o rei de a5 para b4. Nesta pequena placa um único passo pode trazer um rei perto da frente oposta.",
         "Develop the gold from b1 to b2 to give the advanced silver support.": "Desenvolver o ouro de b1 para b2 para dar o suporte de prata avançado.",
-        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "P2: K em b5 → Mover para a5. A mesma posição ocorrerá pela quarta vez, terminando o jogo sem um vencedor. A partida terminará empatada."
+        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "P2: K em b5 → Mover para a5. A mesma posição aparecerá pela quarta vez e a partida terminará sem vencedor. A partida terminará empatada."
       },
       "client_strings": {
         "server_illegal": "Escolhe uma jogada válida na tua vez.",
@@ -1748,7 +1748,7 @@
         "Advance the silver from a1 to a2. The face stays unchanged because nothing was captured.": "将银从A1推进到A2 面部保持不变 因为没有捕获任何东西",
         "Black moves the king from a5 to b4. On this small board a single step can bring a king near the opposing front.": "黑党将国王从A5移动到b4。在这个小板子上,只要一步就能让国王靠近对立阵线。",
         "Develop the gold from b1 to b2 to give the advanced silver support.": "开发 b1 到 b2 的金以给高级银支持 。",
-        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "P2 的 K 在 b5 → 移动到 a5. 第四次会出现同样的情况 比赛没有赢家就结束了 对局将以平局结束。"
+        "P2: K on b5 → Move to a5. The same position will occur for the fourth time, ending the game without a winner. The game will end in a draw.": "P2 的 K 在 b5 → 移动到 a5. 同一局面将第四次出现，按重复局面判和。 对局将以平局结束。"
       },
       "client_strings": {
         "server_illegal": "请在自己的回合选择合法走法。",

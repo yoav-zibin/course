@@ -3467,7 +3467,7 @@
         "Expose the three, four and five of clubs as a run. These three cards are now out of the hand together.": "فضح ثلاثة وأربعة وخمسة من الأندية على التوالي. هذه البطاقات الثلاث هي الآن خارج متناول اليد معا.",
         "Discard the queen of diamonds. Shedding a high card reduces the points left exposed in hand.": "تجاهل ملكة الماس. رمي بطاقة عالية يقلل من النقاط اليسرى مكشوفة في متناول اليد.",
         "The next player draws from the stock and can now look for a set, a run or a card to add to an exposed meld.": "اللاعب التالي يرسم من الأسهم ويمكن الآن البحث عن مجموعة، المدى أو بطاقة لإضافة إلى مزيج يتعرض.",
-        "Call Draw. Neither opponent has opened a meld to challenge the call. Both will fold, giving the caller the win. This move will give P1 the win.": "نادِ Draw. لم يفتح أي من الخصمين مزيجًا لتحدي المكالمة. كلاهما سوف أضعاف ، وإعطاء المتصل الفوز. ستمنح هذه الحركة الفوز لـ P1."
+        "Call Draw. Neither opponent has exposed a meld, so both will fold and P1 will win without a deadwood comparison.": "نادِ «Draw». لم يكشف أي من الخصمين مجموعة، لذا سينسحب كلاهما ويفوز P1 دون مقارنة نقاط الأوراق المفردة."
       },
       "client_strings": {
         "burned_note": "كان {name} محروقًا (لم يفتح أبدًا)",
@@ -3581,7 +3581,7 @@
         "Expose the three, four and five of clubs as a run. These three cards are now out of the hand together.": "Entlarv die drei, vier und fünf Schläger als Lauf. Diese drei Karten sind jetzt aus der Hand zusammen.",
         "Discard the queen of diamonds. Shedding a high card reduces the points left exposed in hand.": "Verwerfen Sie die Königin der Diamanten. Eine hohe Karte zu verstecken reduziert die Punkte in der Hand offen.",
         "The next player draws from the stock and can now look for a set, a run or a card to add to an exposed meld.": "Der nächste Spieler zieht aus dem Talon und kann nun nach einem Set, einem Run oder einer Karte suchen, um eine exponierte Meldung hinzuzufügen.",
-        "Call Draw. Neither opponent has opened a meld to challenge the call. Both will fold, giving the caller the win. This move will give P1 the win.": "Draw rufen. Keiner der Gegner hat eine Meldung geöffnet, um den Anruf herauszufordern. Beide werden falten, was dem Anrufer den Sieg gibt. Mit diesem Zug gewinnt P1."
+        "Call Draw. Neither opponent has exposed a meld, so both will fold and P1 will win without a deadwood comparison.": "Sage „Draw“ an. Beide Gegner haben noch keine Kombination ausgelegt und müssen passen. P1 gewinnt ohne Vergleich der Restpunkte."
       },
       "client_strings": {
         "burned_note": "{name} war verbrannt (nie eröffnet)",
@@ -3695,7 +3695,7 @@
         "Expose the three, four and five of clubs as a run. These three cards are now out of the hand together.": "Expongan los tres, cuatro y cinco de tréboles como una carrera. Estas tres cartas ya no están de la mano.",
         "Discard the queen of diamonds. Shedding a high card reduces the points left exposed in hand.": "Desechar la reina de diamantes. Con una carta alta se reducen los puntos que quedan expuestos en la mano.",
         "The next player draws from the stock and can now look for a set, a run or a card to add to an exposed meld.": "El siguiente jugador saca del montón y ahora puede buscar un conjunto, una carrera o una carta para añadir a una fusión expuesta.",
-        "Call Draw. Neither opponent has opened a meld to challenge the call. Both will fold, giving the caller the win. This move will give P1 the win.": "Pedir Draw. Ninguno de los oponentes ha abierto una fusión para desafiar la llamada. Ambos se doblarán, dando al que llama la victoria. Esta jugada dará la victoria a P1."
+        "Call Draw. Neither opponent has exposed a meld, so both will fold and P1 will win without a deadwood comparison.": "Canta «Draw». Ningún rival ha bajado una combinación, así que ambos se retirarán y P1 ganará sin comparar las cartas sueltas."
       },
       "client_strings": {
         "burned_note": "{name} estaba quemado (nunca abrió)",
@@ -3809,7 +3809,7 @@
         "Expose the three, four and five of clubs as a run. These three cards are now out of the hand together.": "Exposer les trois, quatre et cinq clubs en course, ces trois cartes sont maintenant hors de portée ensemble.",
         "Discard the queen of diamonds. Shedding a high card reduces the points left exposed in hand.": "Jeter la reine des diamants. Le dépôt d'une carte haute réduit les points laissés exposés à la main.",
         "The next player draws from the stock and can now look for a set, a run or a card to add to an exposed meld.": "Le prochain joueur tire de la bourse et peut maintenant chercher un ensemble, une course ou une carte à ajouter à une meille exposée.",
-        "Call Draw. Neither opponent has opened a meld to challenge the call. Both will fold, giving the caller the win. This move will give P1 the win.": "Appeler Draw. Aucun des adversaires n'a ouvert de meld pour contester l'appel. Les deux se replieront, donnant à l'appelant la victoire. Ce coup donnera la victoire à P1."
+        "Call Draw. Neither opponent has exposed a meld, so both will fold and P1 will win without a deadwood comparison.": "Annoncez « Draw ». Aucun adversaire n’a étalé de combinaison : tous deux passeront et P1 gagnera sans comparer les cartes isolées."
       },
       "client_strings": {
         "burned_note": "{name} était brûlé (jamais ouvert)",
@@ -3923,7 +3923,7 @@
         "Expose the three, four and five of clubs as a run. These three cards are now out of the hand together.": "इन तीनों का पर्दाफाश करके चार और पांच क्लब का प्रचार किया गया है ।",
         "Discard the queen of diamonds. Shedding a high card reduces the points left exposed in hand.": "ईंट की बेगम को फेंक दीजिए ।",
         "The next player draws from the stock and can now look for a set, a run or a card to add to an exposed meld.": "अगले खिलाड़ी को काठ से खींचता है और अब एक सेट, एक या कार्ड को एक कार्ड के अंदर जोड़ने के लिए देख सकता है ।",
-        "Call Draw. Neither opponent has opened a meld to challenge the call. Both will fold, giving the caller the win. This move will give P1 the win.": "Draw कहें. और किसी विरोधी ने कॉल को चुनौती देने के लिए एक शर्त खोल दी है । इस चाल से P1 जीतेंगे।"
+        "Call Draw. Neither opponent has exposed a meld, so both will fold and P1 will win without a deadwood comparison.": "ड्रॉ घोषित करें। किसी प्रतिद्वंद्वी ने अब तक मेल नहीं खोला है, इसलिए दोनों पीछे हटेंगे और बचे पत्तों के अंक गिने बिना P1 जीतेंगे।"
       },
       "client_strings": {
         "burned_note": "{name} जला हुआ था (कभी नहीं खुला)",
@@ -4037,7 +4037,7 @@
         "Expose the three, four and five of clubs as a run. These three cards are now out of the hand together.": "Expõe os três, quatro e cinco de paus como uma corrida. Estas três cartas estão agora fora de mão juntos.",
         "Discard the queen of diamonds. Shedding a high card reduces the points left exposed in hand.": "Descarte a rainha de diamantes. Derrubando uma carta alta reduz os pontos deixados expostos na mão.",
         "The next player draws from the stock and can now look for a set, a run or a card to add to an exposed meld.": "O próximo jogador tira do estoque e agora pode procurar um conjunto, uma corrida ou uma carta para adicionar a uma mistura exposta.",
-        "Call Draw. Neither opponent has opened a meld to challenge the call. Both will fold, giving the caller the win. This move will give P1 the win.": "Chamar Draw. Nenhum oponente abriu uma mistura para desafiar a chamada. Ambos vão dobrar, dando ao que chama a vitória. Esta jogada dará a vitória a P1."
+        "Call Draw. Neither opponent has exposed a meld, so both will fold and P1 will win without a deadwood comparison.": "Anuncie «Draw». Nenhum adversário baixou uma combinação, por isso os dois desistirão e P1 vencerá sem comparar as cartas soltas."
       },
       "client_strings": {
         "burned_note": "{name} estava queimado (nunca abriu)",
@@ -4151,7 +4151,7 @@
         "Expose the three, four and five of clubs as a run. These three cards are now out of the hand together.": "将俱乐部的三、四和五 都作为跑步标出。这三张牌现在无法拼凑在一起了。",
         "Discard the queen of diamonds. Shedding a high card reduces the points left exposed in hand.": "丢弃钻石 Q 。 丢掉高卡会减少手头所剩的点数 。",
         "The next player draws from the stock and can now look for a set, a run or a card to add to an exposed meld.": "下一个玩家从股票中抽取, 现在可以寻找一组、 运行或牌, 添加到曝光的焊接 。",
-        "Call Draw. Neither opponent has opened a meld to challenge the call. Both will fold, giving the caller the win. This move will give P1 the win.": "喊 Draw. 对手都没有打开一个焊接来挑战这个电话。 双方都会折叠, 给打电话者赢。 这一步将让 P1 获胜。"
+        "Call Draw. Neither opponent has exposed a meld, so both will fold and P1 will win without a deadwood comparison.": "喊 Draw。两名对手都还没亮出牌组，只能弃权，P1 无须比较散牌点数即可获胜。"
       },
       "client_strings": {
         "burned_note": "{name} 被烧牌（从未开牌）",
@@ -4530,7 +4530,7 @@
         "move": {
           "type": "draw_call"
         },
-        "text": "Call Draw. Neither opponent has opened a meld to challenge the call. Both will fold, giving the caller the win. This move will give P1 the win."
+        "text": "Call Draw. Neither opponent has exposed a meld, so both will fold and P1 will win without a deadwood comparison."
       }
     ]
   }

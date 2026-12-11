@@ -13206,7 +13206,7 @@
         "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "Colocar un pingüino en el floe veinticuatro. Abrir caminos rectos importa porque un pingüino no puede saltar un hueco u otro pingüino.",
         "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "El siguiente jugador toma otro pez flota. Ocuparlo también bloquea viajar a través de ese espacio.",
         "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "El tercer jugador elige un flore de salida diferente. Mira el pez accesible de él, no sólo el único pez debajo.",
-        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "Pingüino de P1 en el témpano 31 · 2 peces → Desliza al témpano 23 · 1 peces. Esta diapositiva no dejará ninguna ruta legal, por lo que el pescado recogido por cada jugador decidirá el resultado. Esta jugada dará la victoria a P1. Marcador final: 23 – 18 – 15 – 20."
+        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "Pingüino de P1 en el témpano 31 · 2 peces → Desliza al témpano 23 · 1 peces. Tras este deslizamiento no quedarán rutas legales. Decidirá el número de peces recogidos. Esta jugada dará la victoria a P1. Marcador final: 23 – 18 – 15 – 20."
       },
       "client_strings": {
         "server_unknown_player": "Jugada no válida",
@@ -13252,7 +13252,7 @@
         "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "Placez un pingouin sur la banquise vingt-quatre. Ouvrez les sentiers droits comptent parce qu'un pingouin ne peut sauter un trou ou un autre pingouin.",
         "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "Le joueur suivant prend une autre floe à un poisson. Occupant lui aussi bloque les déplacements dans cet espace.",
         "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "Le troisième joueur choisit une floe de départ différente. Regardez le poisson accessible à partir de lui, pas seulement le seul poisson en dessous.",
-        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "Manchot de P1 sur la case 31 · 2 poissons → Glissez vers la case 23 · 1 poissons. Cette diapositive ne laissera pas de route légale, de sorte que le poisson recueilli par chaque joueur décidera du résultat. Ce coup donnera la victoire à P1. Score final : 23 – 18 – 15 – 20."
+        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "Manchot de P1 sur la case 31 · 2 poissons → Glissez vers la case 23 · 1 poissons. Après cette glissade, il ne restera aucun trajet légal. Le nombre de poissons récoltés départagera les joueurs. Ce coup donnera la victoire à P1. Score final : 23 – 18 – 15 – 20."
       },
       "client_strings": {
         "server_unknown_player": "Coup illégal",
@@ -13298,7 +13298,7 @@
         "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "Legen Sie einen Pinguin auf die Floh vierundzwanzig. Offene gerade Wege Materie, weil ein Pinguin kann nicht springen eine Lücke oder einen anderen Pinguin.",
         "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "Der nächste Spieler nimmt einen anderen Ein-Fisch-Floh. Besetzen es auch Blöcke Reise durch diesen Raum.",
         "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "Der dritte Spieler wählt eine andere Startscholle. Schauen Sie sich die Fische aus, die erreichbar sind, nicht nur die einzelnen Fische darunter.",
-        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "P1s Pinguin auf Scholle 31 · 2 Fische → Zu Scholle 23 ziehen · 1 Fische. Diese Folie wird keine legale Route hinterlassen, so dass die Fische von jedem Spieler gesammelt wird das Ergebnis zu entscheiden. Mit diesem Zug gewinnt P1. Endstand: 23 – 18 – 15 – 20."
+        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "P1s Pinguin auf Scholle 31 · 2 Fische → Zu Scholle 23 ziehen · 1 Fische. Nach diesem Rutschen bleibt kein legaler Weg. Die gesammelten Fische entscheiden. Mit diesem Zug gewinnt P1. Endstand: 23 – 18 – 15 – 20."
       },
       "client_strings": {
         "server_unknown_player": "Ungültiger Zug",
@@ -13344,7 +13344,7 @@
         "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "Coloque um pinguim no floe vinte e quatro. Abra caminhos retos importa porque um pinguim não pode saltar uma brecha ou outro pinguim.",
         "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "O próximo jogador leva outro floe de um peixe. Ocupando-o também bloqueia a viagem através daquele espaço.",
         "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "O terceiro jogador escolhe um floe de partida diferente. Olhe para o peixe alcançable a partir dele, não apenas o peixe único por baixo.",
-        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "Pinguim de P1 na placa 31 · 2 peixes → Deslize para a placa 23 · 1 peixes. Este slide não deixará nenhum percurso legal, assim o peixe coletado por cada jogador decidirá o resultado. Esta jogada dará a vitória a P1. Placar final: 23 – 18 – 15 – 20."
+        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "Pinguim de P1 na placa 31 · 2 peixes → Deslize para a placa 23 · 1 peixes. Após este deslizamento, não restarão rotas legais. A quantidade de peixes coletados decidirá o resultado. Esta jogada dará a vitória a P1. Placar final: 23 – 18 – 15 – 20."
       },
       "client_strings": {
         "server_unknown_player": "Jogada inválida",
@@ -13390,7 +13390,7 @@
         "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "将企鹅放在浮雕二十四上。 打开直径物质, 因为企鹅不能跳过一个空隙或另一只企鹅 。",
         "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "下一个玩家要再吃一条鱼, 占领它也阻止它穿越那个空间。",
         "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "第三玩家选择了不同的起始浮标。 看看从它可以捕到的鱼, 而不仅仅是下面的单一鱼。",
-        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "P1 的企鹅在浮冰 31 · 2 条鱼 → 滑到浮冰 23 · 1 条鱼. 此幻灯片将没有合法路径, 所以每个玩家收集的鱼将决定结果 。 这一步将让 P1 获胜。 最终比分为 23 – 18 – 15 – 20。"
+        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "P1 的企鹅在浮冰 31 · 2 条鱼 → 滑到浮冰 23 · 1 条鱼. 这次滑行后将再无可走路线，以捕到的鱼数决定胜负。 这一步将让 P1 获胜。 最终比分为 23 – 18 – 15 – 20。"
       },
       "client_strings": {
         "server_unknown_player": "非法着法",
@@ -13436,7 +13436,7 @@
         "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "Fooaaa-चार पर एक कलम रखें. सीधे पथ खोलें क्योंकि एक पेनिन एक छेद या एक अन्य कलम कूद नहीं सकता.",
         "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "अगले खिलाड़ी एक और मछली के पानी में लेता है. यह कि अंतरिक्ष से यात्रा भी.",
         "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "तीसरे खिलाड़ी एक अलग शुरुआत के लिए चुनता है ।",
-        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "P1 का पेंगुइन पट्टी 31 पर · 2 मछलियाँ → पट्टी 23 पर जाएँ · 1 मछलियाँ. यह स्लाइड कोई कानूनी रास्ता नहीं छोड़ता, इसलिए प्रत्येक खिलाड़ी द्वारा एकत्र मछलियों को परिणाम तय करेगा. इस चाल से P1 जीतेंगे। अंतिम स्कोर 23 – 18 – 15 – 20 होगा।"
+        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "P1 का पेंगुइन पट्टी 31 पर · 2 मछलियाँ → पट्टी 23 पर जाएँ · 1 मछलियाँ. इस फिसलन के बाद कोई वैध रास्ता नहीं बचेगा। इकट्ठी मछलियों से जीत तय होगी। इस चाल से P1 जीतेंगे। अंतिम स्कोर 23 – 18 – 15 – 20 होगा।"
       },
       "client_strings": {
         "server_unknown_player": "अमान्य चाल",
@@ -13482,7 +13482,7 @@
         "Place a penguin on floe twenty-four. Open straight paths matter because a penguin cannot jump a gap or another penguin.": "ضع بطريق على الطفو أربعة وعشرين. فتح مسارات مستقيمة المسألة لأن البطريق لا يمكن القفز فجوة أو بطريق آخر.",
         "The next player takes another one-fish floe. Occupying it also blocks travel through that space.": "اللاعب التالي يأخذ طوف سمكة واحدة أخرى. احتلالها يمنع أيضا السفر عبر هذا الفضاء.",
         "The third player chooses a different starting floe. Look at the fish reachable from it, not just the single fish underneath.": "يختار اللاعب الثالث طوفًا مختلفًا. انظر إلى الأسماك التي يمكن الوصول إليها منها ، وليس فقط الأسماك الفردية تحتها.",
-        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "بطريق P1 على القطعة 31 · 2 سمك → تحرك إلى القطعة 23 · 1 سمك. هذه الشريحة لن تترك أي طريق قانوني ، وبالتالي فإن الأسماك التي جمعها كل لاعب ستقرر النتيجة. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 23 – 18 – 15 – 20."
+        "P1’s penguin on floe 31 · 2 fish → Slide to floe 23 · 1 fish. This slide will leave no legal route, so the fish collected by each player will decide the result. This move will give P1 the win. Final score: 23 – 18 – 15 – 20.": "بطريق P1 على القطعة 31 · 2 سمك → تحرك إلى القطعة 23 · 1 سمك. بعد هذا الانزلاق لن يبقى مسار قانوني. يحسم عدد الأسماك المجموعة النتيجة. ستمنح هذه الحركة الفوز لـ P1. النتيجة النهائية: 23 – 18 – 15 – 20."
       },
       "client_strings": {
         "server_unknown_player": "نقلة غير صالحة",

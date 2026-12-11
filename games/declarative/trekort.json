@@ -2746,7 +2746,7 @@
         "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "Dos de las tres cartas son clubes y los clubes son el triunfo, así que esta mano tiene razón para competir.",
         "Play. Enter the deal to contest the tricks instead of conceding the hand before play.": "Jugar. Entra en la mano para disputar las bazas y evitar cederla antes de jugar.",
         "Play 10♣. Lead a club to put trump on the table immediately. A diamond cannot beat it.": "Jugar 10♣. Sal de trébol para poner un triunfo en juego. Un diamante no puede superarlo.",
-        "Play 7♦. This card will complete the final trick and settle the scores. This move will give P1 the win.": "Jugar 7♦. Esta carta cerrará la última baza y decidirá la puntuación. Esta jugada dará la victoria a P1."
+        "Play 7♦ to the final trick. P1 will take this trick as well, winning all three against P2.": "Juega 7♦ en la última baza. P1 también se llevará esta y ganará las tres contra P2."
       },
       "client_strings": {
         "declare_pass": "Pasar",
@@ -2807,7 +2807,7 @@
         "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "Deux des trois cartes sont des clubs et les clubs sont des truffes, donc cette main a des raisons de rivaliser.",
         "Play. Enter the deal to contest the tricks instead of conceding the hand before play.": "Jouer. Entrez dans la donne pour disputer les plis sans abandonner avant le jeu.",
         "Play 10♣. Lead a club to put trump on the table immediately. A diamond cannot beat it.": "Jouer 10♣. Entamez à trèfle pour imposer l’atout. Un carreau ne pourra pas le battre.",
-        "Play 7♦. This card will complete the final trick and settle the scores. This move will give P1 the win.": "Jouer 7♦. Cette carte terminera le dernier pli et fixera les scores. Ce coup donnera la victoire à P1."
+        "Play 7♦ to the final trick. P1 will take this trick as well, winning all three against P2.": "Jouez 7♦ au dernier pli. P1 remportera aussi ce pli et aura gagné les trois face à P2."
       },
       "client_strings": {
         "declare_pass": "Passer",
@@ -2868,7 +2868,7 @@
         "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "Zwei der drei Karten sind Vereine und Vereine sind Trumpf, also hat diese Hand Grund zum Wettbewerb.",
         "Play. Enter the deal to contest the tricks instead of conceding the hand before play.": "Spielen. Steige in die Runde ein, damit du um die Stiche mitspielst.",
         "Play 10♣. Lead a club to put trump on the table immediately. A diamond cannot beat it.": "10♣ spielen. Spiele Kreuz an, um gleich Trumpf zu spielen. Karo schlägt ihn nicht.",
-        "Play 7♦. This card will complete the final trick and settle the scores. This move will give P1 the win.": "7♦ spielen. Diese Karte beendet den letzten Stich und entscheidet die Wertung. Mit diesem Zug gewinnt P1."
+        "Play 7♦ to the final trick. P1 will take this trick as well, winning all three against P2.": "Spiele 7♦ zum letzten Stich. Auch dieser geht an P1, der damit alle drei Stiche gegen P2 gewinnt."
       },
       "client_strings": {
         "declare_pass": "Passen",
@@ -2929,7 +2929,7 @@
         "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "Declarem o jogo. Duas das três cartas são clubes e clubes são trunfo, por isso esta mão tem razão para competir.",
         "Play. Enter the deal to contest the tricks instead of conceding the hand before play.": "Jogar. Entre na mão para disputar as vazas e evitar ceder antes de jogar.",
         "Play 10♣. Lead a club to put trump on the table immediately. A diamond cannot beat it.": "Jogar 10♣. Saia de paus para pôr um trunfo na mesa. Ouros não pode vencê-lo.",
-        "Play 7♦. This card will complete the final trick and settle the scores. This move will give P1 the win.": "Jogar 7♦. Esta carta encerrará a última vaza e definirá o placar. Esta jogada dará a vitória a P1."
+        "Play 7♦ to the final trick. P1 will take this trick as well, winning all three against P2.": "Jogue 7♦ na última vaza. P1 levará também esta, vencendo as três contra P2."
       },
       "client_strings": {
         "declare_pass": "Passar",
@@ -2990,7 +2990,7 @@
         "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "宣布比赛。三张牌中有两张是俱乐部, 俱乐部是王牌,所以这只手有理由竞争。",
         "Play. Enter the deal to contest the tricks instead of conceding the hand before play.": "参加. 参与这局争夺牌墩，避免未出牌就让出胜利。",
         "Play 10♣. Lead a club to put trump on the table immediately. A diamond cannot beat it.": "打出 10♣. 先出梅花将牌，方块无法压过它。",
-        "Play 7♦. This card will complete the final trick and settle the scores. This move will give P1 the win.": "打出 7♦. 打出这张牌便结束最后一墩，结算分数。 这一步将让 P1 获胜。"
+        "Play 7♦ to the final trick. P1 will take this trick as well, winning all three against P2.": "最后一墩打出 7♦。P1 将再拿下这一墩，三墩全胜。"
       },
       "client_strings": {
         "declare_pass": "不参加",
@@ -3051,7 +3051,7 @@
         "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "खेल का वर्णन करो. तीन कार्डस् के दो कार्ड क्लब और क्लबों में से एक है, इसलिए इस हाथ में प्रतिस्पर्धा करने का कारण है.",
         "Play. Enter the deal to contest the tricks instead of conceding the hand before play.": "खेलें. हाथ शुरू होने से पहले हार मानने के बजाय बाज़ियों के लिए खेलें।",
         "Play 10♣. Lead a club to put trump on the table immediately. A diamond cannot beat it.": "10♣ खेलें. चिड़ी का तुरुप पहले चलें। ईंट का पत्ता उसे नहीं हरा सकता।",
-        "Play 7♦. This card will complete the final trick and settle the scores. This move will give P1 the win.": "7♦ खेलें. इस पत्ते से आखिरी बाज़ी पूरी होगी और अंक तय होंगे। इस चाल से P1 जीतेंगे।"
+        "Play 7♦ to the final trick. P1 will take this trick as well, winning all three against P2.": "आखिरी बाज़ी में 7♦ चलें। P1 यह बाज़ी भी जीतकर P2 के खिलाफ तीनों बाज़ियाँ ले लेंगे।"
       },
       "client_strings": {
         "declare_pass": "पास करें",
@@ -3112,7 +3112,7 @@
         "Declare play. Two of the three cards are clubs and clubs are trump, so this hand has reason to compete.": "أعلنوا اللعب. اثنان من البطاقات الثلاثة هي النوادي والنوادي رابحة ، لذلك هذه اليد لديها سبب للتنافس.",
         "Play. Enter the deal to contest the tricks instead of conceding the hand before play.": "العب. ادخل الجولة لتنافس على اللّمات عوضاً عن التنازل عنها قبل بدء اللعب.",
         "Play 10♣. Lead a club to put trump on the table immediately. A diamond cannot beat it.": "العب 10♣. ابدأ بورقة ♣ الحكم. لن تستطيع ورقة ♦ التغلب عليها.",
-        "Play 7♦. This card will complete the final trick and settle the scores. This move will give P1 the win.": "العب 7♦. ستكمل هذه الورقة اللّمّة الأخيرة وتحسم النقاط. ستمنح هذه الحركة الفوز لـ P1."
+        "Play 7♦ to the final trick. P1 will take this trick as well, winning all three against P2.": "العب 7♦ في اللّمّة الأخيرة. سيأخذها P1 أيضاً ويفوز باللّمّات الثلاث كلها أمام P2."
       },
       "client_strings": {
         "declare_pass": "مرّر",
@@ -3317,7 +3317,7 @@
         "move": {
           "card": "7D"
         },
-        "text": "Play 7♦. This card will complete the final trick and settle the scores. This move will give P1 the win."
+        "text": "Play 7♦ to the final trick. P1 will take this trick as well, winning all three against P2."
       }
     ]
   }

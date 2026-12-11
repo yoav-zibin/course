@@ -1557,7 +1557,7 @@
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "نقل وحدة قوية إلى الأمام. يمكن أن تتصل بالعدو عاجلاً ، لكن الوحدة المعارضة يمكنها تحديها في المقابل.",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "يتقدم الخصم على نفس الطريق. قارن نقاط القوة المعروضة قبل أن تقرر ما إذا كنت ستقاتل أو تنتقل إلى مكان آخر.",
         "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "أدخل المربع المحتل للهجوم. يتم حل الصدام على الفور ، وبالتالي فإن النتيجة أكثر أهمية من الوجهة المقصودة.",
-        "Move unit A2 at D1 → Attack B2 at D2. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "حرّك الوحدة A2 من D1 → هاجم الوحدة B2 في D2. ستتم إزالة كلتا الوحدتين القتاليتين. فقط الجانب المقابل سيظل لديه جيش على اللوحة. ستمنح هذه الحركة الفوز لـ P2."
+        "Attack D2 from D1. Both units will be removed. P1 will have no units left, while P2 will win with one unit still on the board.": "هاجم D2 انطلاقاً من D1. ستُزال الوحدتان. لن تبقى لـ P1 أي وحدة، فيفوز P2 بوحدته الباقية."
       }
     },
     "de": {
@@ -1603,7 +1603,7 @@
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Bewegen Sie eine starke Einheit nach vorne. Es kann den Feind früher kontaktieren, aber die gegnerische Einheit kann sie im Gegenzug herausfordern.",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "Der Gegner rückt auf der gleichen Route. Vergleichen Sie ihre angezeigten Stärken, bevor Sie entscheiden, ob Sie kämpfen oder sich woanders bewegen.",
         "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Betreten Sie das belegte Quadrat zum Angriff. Der Kampf löst sich sofort, so dass das Ergebnis mehr zählt als das beabsichtigte Ziel.",
-        "Move unit A2 at D1 → Attack B2 at D2. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "Einheit A2 auf D1 ziehen → B2 auf D2 angreifen. Beide Kampfeinheiten werden entfernt, nur die gegnerische Seite wird noch eine Armee auf dem Brett haben. Mit diesem Zug gewinnt P2."
+        "Attack D2 from D1. Both units will be removed. P1 will have no units left, while P2 will win with one unit still on the board.": "Greife D2 von D1 aus an. Beide Einheiten fallen. P1 hat dann keine Armee mehr, und P2 gewinnt mit einer verbleibenden Einheit."
       }
     },
     "es": {
@@ -1649,7 +1649,7 @@
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Mueve una unidad fuerte hacia adelante. Puede contactar con el enemigo antes, pero la unidad contraria puede desafiarlo a cambio.",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "El oponente avanza en la misma ruta. Compare sus puntos fuertes mostrados antes de decidir si luchar o moverse a otro lugar.",
         "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entra en la plaza ocupada para atacar. El choque se resuelve inmediatamente, por lo que el resultado importa más que el destino previsto.",
-        "Move unit A2 at D1 → Attack B2 at D2. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "Mover unidad A2 en D1 → Atacar a B2 en D2. Las dos unidades de combate serán removidas, sólo el lado opuesto tendrá un ejército en la junta. Esta jugada dará la victoria a P2."
+        "Attack D2 from D1. Both units will be removed. P1 will have no units left, while P2 will win with one unit still on the board.": "Ataca D2 desde D1. Ambas unidades serán retiradas. P1 se quedará sin ejército y P2 ganará con una unidad todavía en el tablero."
       }
     },
     "fr": {
@@ -1695,7 +1695,7 @@
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Déplacez une unité forte vers l'avant. Elle peut contacter l'ennemi plus tôt, mais l'unité adverse peut la contester en retour.",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "L'adversaire avance sur la même route. Comparez leurs forces affichées avant de décider s'il faut se battre ou déménager ailleurs.",
         "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entrez sur la place occupée pour attaquer. Le choc se résout immédiatement, donc le résultat compte plus que la destination prévue.",
-        "Move unit A2 at D1 → Attack B2 at D2. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "Déplacer l’unité A2 en D1 → Attaquer B2 en D2. Les deux unités de combat seront enlevées, seule la partie adverse aura encore une armée au conseil. Ce coup donnera la victoire à P2."
+        "Attack D2 from D1. Both units will be removed. P1 will have no units left, while P2 will win with one unit still on the board.": "Attaquez D2 depuis D1. Les deux unités seront éliminées. P1 n’aura plus d’armée et P2 gagnera avec une unité encore sur le plateau."
       }
     },
     "hi": {
@@ -1741,7 +1741,7 @@
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "एक मज़बूत इकाई आगे बढ़ते हैं ।",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "एक ही मार्ग पर विरोधी प्रगति करता है ।",
         "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "हमला करने के लिए व्यस्त वर्ग भरें. संघर्ष तुरंत खत्म हो जाता है, इसलिए परिणामी गंतव्य से ज़्यादा होता है.",
-        "Move unit A2 at D1 → Attack B2 at D2. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "D1 की इकाई A2 चलाएँ → D2 में B2 पर हमला करें. दोनों ही लड़ाई इकाइयों को हटा दिया जाएगा । इस चाल से P2 जीतेंगे।"
+        "Attack D2 from D1. Both units will be removed. P1 will have no units left, while P2 will win with one unit still on the board.": "D1 से D2 पर हमला करें। दोनों टुकड़ियाँ हटेंगी। P1 की सेना खत्म हो जाएगी और एक बची टुकड़ी के साथ P2 जीतेंगे।"
       }
     },
     "pt": {
@@ -1787,7 +1787,7 @@
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "Mova uma unidade forte para a frente, pode contactar o inimigo mais cedo, mas a unidade oposta pode desafia-lo em troca.",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "O adversário avança na mesma rota. Compare os seus pontos fortes exibidos antes de decidir se lutar ou se mover em outro lugar.",
         "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "Entre no quadrado ocupado para atacar. O choque resolve imediatamente, por isso o resultado importa mais do que o destino pretendido.",
-        "Move unit A2 at D1 → Attack B2 at D2. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "Mover a unidade A2 em D1 → Atacar B2 em D2. As duas unidades de combate serão removidas, só o lado oposto terá um exército no tabuleiro. Esta jogada dará a vitória a P2."
+        "Attack D2 from D1. Both units will be removed. P1 will have no units left, while P2 will win with one unit still on the board.": "Ataque D2 a partir de D1. As duas unidades serão removidas. P1 perderá seu exército e P2 vencerá com uma unidade restante."
       }
     },
     "zh": {
@@ -1833,7 +1833,7 @@
         "Move a strong unit forward. It can contact the enemy sooner, but the opposing unit can challenge it in return.": "能够更快地与敌人联系 但对方可以以挑战回报",
         "The opponent advances on the same route. Compare their displayed strengths before deciding whether to fight or move elsewhere.": "对手在同一条路线上前进。 在决定是否战斗或迁移之前, 比较他们显示的强项 。",
         "Enter the occupied square to attack. The clash resolves immediately, so the result matters more than the intended destination.": "输入要攻击的被占领广场。冲突立即解决,结果比预定目的地更重要。",
-        "Move unit A2 at D1 → Attack B2 at D2. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win.": "移动位于D1的单位A2 → 攻击位于D2的B2. 两支战斗部队将被撤除 只有对立方的机上还有军队 这一步将让 P2 获胜。"
+        "Attack D2 from D1. Both units will be removed. P1 will have no units left, while P2 will win with one unit still on the board.": "从 D1 进攻 D2，交战双方的部队都将被消灭。P1 将全军覆没，而 P2 还剩一支部队，因此获胜。"
       }
     }
   },
@@ -1923,7 +1923,7 @@
           "from": 15,
           "to": 11
         },
-        "text": "Move unit A2 at D1 → Attack B2 at D2. Both fighting units will be removed. Only the opposing side will still have an army on the board. This move will give P2 the win."
+        "text": "Attack D2 from D1. Both units will be removed. P1 will have no units left, while P2 will win with one unit still on the board."
       }
     ]
   }

@@ -899,7 +899,7 @@
         "Choose the safe play. It has the best chance of scoring but is worth only one point.": "اختيار اللعب الآمن. لديها أفضل فرصة للتسجيل ولكن يستحق نقطة واحدة فقط.",
         "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "يجيب الجانب الآخر مع اللعب الآمن أيضا. قارن المجاميع الجديدة قبل أن تقرر ما إذا كانت لعبة أكبر وأكثر خطورة تستحق أخذها.",
         "Try for two points this time. The chance of success drops to one in two.": "حاول إحراز نقطتين هذه المرة. ينخفض احتمال النجاح إلى النصف.",
-        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "لعبة آمنة · احتمال 75٪ لإضافة 1. آخر فرصة للتسجيل ستعادل المجاميع. لن يكون لأي لاعب منعطف آخر لكسر التعادل. ستنتهي المباراة بالتعادل. النتيجة النهائية: 8 – 8."
+        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "لعبة آمنة · احتمال 75٪ لإضافة 1. ستعادل الفرصة الأخيرة للتسجيل النتيجة، ولن يبقى دور لفك التعادل. ستنتهي المباراة بالتعادل. النتيجة النهائية: 8 – 8."
       },
       "client_strings": {
         "match_title": "المباراة",
@@ -951,7 +951,7 @@
         "Choose the safe play. It has the best chance of scoring but is worth only one point.": "Wählen Sie das sichere Spiel. Es hat die beste Chance, zu punkten, aber ist nur einen Punkt wert.",
         "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "Die andere Seite antwortet auch mit einem sicheren Spiel. Vergleichen Sie die neuen Gesamtwerte, bevor Sie entscheiden, ob ein größeres, riskanteres Spiel wert ist.",
         "Try for two points this time. The chance of success drops to one in two.": "Versuche diesmal zwei Punkte zu holen. Die Erfolgschance sinkt auf die Hälfte.",
-        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "Sicherer Spielzug · 75 % für +1. Die letzte Torchancen werden die Gesamtsummen binden. Keiner Spieler hat eine weitere Chance, die Krawatte zu brechen. Die Partie endet damit unentschieden. Endstand: 8 – 8."
+        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "Sicherer Spielzug · 75 % für +1. Die letzte Chance bringt den Ausgleich. Für eine Entscheidung bleibt kein weiterer Zug. Die Partie endet damit unentschieden. Endstand: 8 – 8."
       },
       "client_strings": {
         "match_title": "Spiel",
@@ -1003,7 +1003,7 @@
         "Choose the safe play. It has the best chance of scoring but is worth only one point.": "Elige el juego seguro. Tiene la mejor oportunidad de anotar, pero vale sólo un punto.",
         "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "La otra parte responde con un juego seguro también. Compare los nuevos totales antes de decidir si un juego más grande y arriesgado vale la pena.",
         "Try for two points this time. The chance of success drops to one in two.": "Intenta conseguir dos puntos esta vez. La probabilidad de acertar baja a la mitad.",
-        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "Jugada segura · 75% para +1. La última oportunidad de anotar empatará los totales. Ninguno de los jugadores tendrá otro turno para romper el empate. La partida terminará en empate. Marcador final: 8 – 8."
+        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "Jugada segura · 75% para +1. La última ocasión de puntuar igualará el marcador. Ya no quedan turnos para desempatar. La partida terminará en empate. Marcador final: 8 – 8."
       },
       "client_strings": {
         "match_title": "Partido",
@@ -1055,7 +1055,7 @@
         "Choose the safe play. It has the best chance of scoring but is worth only one point.": "Choisissez le jeu sûr. Il a la meilleure chance de marquer, mais ne vaut qu'un point.",
         "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "L'autre côté répond aussi avec un jeu sûr. Comparez les nouveaux totaux avant de décider si un jeu plus grand et plus risqué vaut la peine d'être pris.",
         "Try for two points this time. The chance of success drops to one in two.": "Visez deux points cette fois. Les chances de réussite tombent à une sur deux.",
-        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "Action prudente · 75 % pour +1. La dernière chance de marquer sera de lier les totaux. Aucun joueur n'aura un autre tour pour briser l'égalité. La partie se terminera par un match nul. Score final : 8 – 8."
+        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "Action prudente · 75 % pour +1. La dernière occasion de marquer égalisera le score. Il ne restera plus de tour pour départager les joueurs. La partie se terminera par un match nul. Score final : 8 – 8."
       },
       "client_strings": {
         "match_title": "Match",
@@ -1107,7 +1107,7 @@
         "Choose the safe play. It has the best chance of scoring but is worth only one point.": "सुरक्षित खेल चुनें. इसके पास कैंचिंग का सर्वोत्तम अवसर है लेकिन केवल एक ही बिंदु है.",
         "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "दूसरे पक्ष का जवाब एक सुरक्षित खेल के साथ भी है ।",
         "Try for two points this time. The chance of success drops to one in two.": "इस बार दो अंक लेने की कोशिश करें। सफलता की संभावना घटकर आधी रह जाती है।",
-        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "सुरक्षित चाल · +1 की 75% संभावना. अंतिम स्केलिंग का संयोग कुल टाई बांधेगा. न ही खिलाड़ी के पास टाई तोड़ने की कोई बारी होगी. खेल बराबरी पर खत्म होगा। अंतिम स्कोर 8 – 8 होगा।"
+        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "सुरक्षित चाल · +1 की 75% संभावना. अंतिम मौके पर स्कोर बराबर होगा। बराबरी तोड़ने के लिए कोई बारी नहीं बचेगी। खेल बराबरी पर खत्म होगा। अंतिम स्कोर 8 – 8 होगा।"
       },
       "client_strings": {
         "match_title": "मैच",
@@ -1159,7 +1159,7 @@
         "Choose the safe play. It has the best chance of scoring but is worth only one point.": "Escolha o jogo seguro. Tem a melhor chance de marcar, mas vale apenas um ponto.",
         "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "O outro lado responde com um jogo seguro também. Compare os novos totais antes de decidir se um jogo maior e mais arriscado vale a pena tomar.",
         "Try for two points this time. The chance of success drops to one in two.": "Tente ganhar dois pontos desta vez. A chance de sucesso cai para uma em duas.",
-        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "Jogada segura · 75% para +1. A última chance de marcação vai empatar os totais. Nenhum jogador terá outra volta para quebrar a empate. A partida terminará empatada. Placar final: 8 – 8."
+        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "Jogada segura · 75% para +1. A última oportunidade de pontuar empatará o placar. Não haverá outra vez para desempatar. A partida terminará empatada. Placar final: 8 – 8."
       },
       "client_strings": {
         "match_title": "Jogo",
@@ -1211,7 +1211,7 @@
         "Choose the safe play. It has the best chance of scoring but is worth only one point.": "选择安全游戏。 它有最好的得分机会, 但只值一分。",
         "The other side answers with a safe play too. Compare the new totals before deciding whether a larger, riskier play is worth taking.": "另一边的答案也是安全的。 比较新的总数后再决定一个更大的、 风险更大的游戏是否值得使用 。",
         "Try for two points this time. The chance of success drops to one in two.": "这次尝试拿两分，成功率降为二分之一。",
-        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "稳妥打法 · 75% 概率得 +1 分. 最后一个得分机会会打结总和。 任何玩家都不会有另一个回合打破领带。 对局将以平局结束。 最终比分为 8 – 8。"
+        "Safe play · 75% for +1. The last scoring chance will tie the totals. Neither player will have another turn to break the tie. The game will end in a draw. Final score: 8 – 8.": "稳妥打法 · 75% 概率得 +1 分. 最后一次得分机会将扳平比分。双方都已用完回合，无法再打破平局。 对局将以平局结束。 最终比分为 8 – 8。"
       },
       "client_strings": {
         "match_title": "比赛",

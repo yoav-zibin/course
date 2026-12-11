@@ -1008,7 +1008,7 @@
         "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "الخصم يفرغ كومة من سبعة. خطوة كبيرة يمكن أن تبدو قوية، لكنه يترك اثنين من أكوام التي يمكنك تحقيق التوازن.",
         "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "إزالة ثلاثة من خمسة. الآن هناك اثنين من الحجارة في كل كومة. مهما يأخذ الخصم من واحد، يمكنك أن تأخذ من الآخر.",
         "Pile 1: 2 stones → Take 2 from pile 1. Empty this pile. The only stones left will be the pair in the other pile.": "الكومة 1: 2 أحجار → خذ 2 من الكومة 1. أفرغ هذه الكومة. لن يبقى سوى حجرين في الكومة الأخرى.",
-        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "الكومة 2: 2 أحجار → خذ 2 من الكومة 2. إزالة هذا الزوج سيترك كل كومة فارغة أخذ آخر حجر يفوز ستمنح هذه الحركة الفوز لـ P1."
+        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "الكومة 2: 2 أحجار → خذ 2 من الكومة 2. بأخذ هذين الحجرين تفرغ جميع الأكوام. يفوز من يأخذ الحجر الأخير. ستمنح هذه الحركة الفوز لـ P1."
       },
       "client_strings": {
         "title": "Nim",
@@ -1038,7 +1038,7 @@
         "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "Der Gegner entleert den Stapel von sieben. Ein großer Zug kann stark aussehen, aber er hinterlässt zwei Stapel, die man ausgleichen kann.",
         "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "Entfernen Sie drei von den fünf. Nun sind zwei Steine in jedem Stapel. Was der Gegner von einem nimmt, können Sie von dem anderen nehmen.",
         "Pile 1: 2 stones → Take 2 from pile 1. Empty this pile. The only stones left will be the pair in the other pile.": "Haufen 1: 2 Steine → 2 aus Haufen 1 nehmen. Leere diesen Haufen. Es bleiben nur die beiden Steine auf dem anderen Haufen.",
-        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "Haufen 2: 2 Steine → 2 aus Haufen 2 nehmen. Das Entfernen dieses Paares lässt jeden Stapel leer. Mit diesem Zug gewinnt P1."
+        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "Haufen 2: 2 Steine → 2 aus Haufen 2 nehmen. Mit diesen zwei Steinen werden alle Haufen geleert. Wer den letzten nimmt, gewinnt. Mit diesem Zug gewinnt P1."
       },
       "client_strings": {
         "title": "Nim",
@@ -1068,7 +1068,7 @@
         "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "El oponente vacía la pila de siete. Un gran movimiento puede verse fuerte, pero deja dos montones que se pueden equilibrar.",
         "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "Quitar tres de los cinco. Ahora hay dos piedras en cada pila. Lo que el oponente toma de uno, se puede tomar de la otra.",
         "Pile 1: 2 stones → Take 2 from pile 1. Empty this pile. The only stones left will be the pair in the other pile.": "Pila 1: 2 piedras → Retirar 2 de la pila 1. Vacía este montón. Solo quedarán las dos piedras del otro montón.",
-        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "Pila 2: 2 piedras → Retirar 2 de la pila 2. Quitar este par dejará cada montón vacío. Tomando la última piedra gana. Esta jugada dará la victoria a P1."
+        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "Pila 2: 2 piedras → Retirar 2 de la pila 2. Quitar estas dos piedras vaciará todos los montones. Gana quien se lleva la última. Esta jugada dará la victoria a P1."
       },
       "client_strings": {
         "title": "Nim",
@@ -1098,7 +1098,7 @@
         "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "L'adversaire vide la pile de sept. Un grand mouvement peut sembler fort, mais il laisse deux piles que vous pouvez équilibrer.",
         "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "Enlevez trois des cinq. Maintenant, il y a deux pierres dans chaque pile. Quoi que l'adversaire prenne d'une, vous pouvez prendre de l'autre.",
         "Pile 1: 2 stones → Take 2 from pile 1. Empty this pile. The only stones left will be the pair in the other pile.": "Pile 1 : 2 pierres → Retirer 2 de la pile 1. Videz ce tas. Seules les deux pierres de l’autre tas resteront.",
-        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "Pile 2 : 2 pierres → Retirer 2 de la pile 2. Enlever cette paire laissera chaque pile vide. Prendre la dernière pierre gagne. Ce coup donnera la victoire à P1."
+        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "Pile 2 : 2 pierres → Retirer 2 de la pile 2. Retirer ces deux pierres videra tous les tas. Prendre la dernière fait gagner. Ce coup donnera la victoire à P1."
       },
       "client_strings": {
         "title": "Nim",
@@ -1128,7 +1128,7 @@
         "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "विरोधी सात का ढेर सुरक्षित देख सकता है ।",
         "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "पांचों को हटा ले अब एक ढेर में दो पत्थर हैं। जो भी विरोधी एक से लेता है, वह दूसरे से ले जा सकता है।",
         "Pile 1: 2 stones → Take 2 from pile 1. Empty this pile. The only stones left will be the pair in the other pile.": "ढेर 1: 2 पत्थर → ढेर 1 से 2 लें. यह ढेर खाली करें। दूसरे ढेर के केवल दो पत्थर बचेंगे।",
-        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "ढेर 2: 2 पत्थर → ढेर 2 से 2 लें. इस जोड़े को हटाना हर ढेर को खाली छोड़ देगा. अंतिम पत्थर जीत लेने पर. इस चाल से P1 जीतेंगे।"
+        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "ढेर 2: 2 पत्थर → ढेर 2 से 2 लें. ये दो पत्थर लेने से सभी ढेर खाली होंगे। आखिरी पत्थर लेने वाला जीतेगा। इस चाल से P1 जीतेंगे।"
       },
       "client_strings": {
         "title": "Nim",
@@ -1158,7 +1158,7 @@
         "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "O oponente esvazia a pilha de sete. Um grande movimento pode parecer forte, mas deixa duas pilhas que você pode equilibrar.",
         "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "Retire três dos cinco. Agora há duas pedras em cada pilha. O que quer que o oponente tire de uma, você pode tirar do outro.",
         "Pile 1: 2 stones → Take 2 from pile 1. Empty this pile. The only stones left will be the pair in the other pile.": "Pilha 1: 2 pedras → Retirar 2 da pilha 1. Esvazie esta pilha. Restarão apenas as duas pedras da outra pilha.",
-        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "Pilha 2: 2 pedras → Retirar 2 da pilha 2. Remover este par deixará cada pilha vazia. Tomando a última pedra ganha. Esta jogada dará a vitória a P1."
+        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "Pilha 2: 2 pedras → Retirar 2 da pilha 2. Retirar estas duas pedras esvaziará todas as pilhas. Vence quem leva a última. Esta jogada dará a vitória a P1."
       },
       "client_strings": {
         "title": "Nim",
@@ -1188,7 +1188,7 @@
         "The opponent empties the pile of seven. A big move can look strong, but it leaves two piles that you can balance.": "对手将七堆堆积物倒置。 大型动作看起来很有力, 但留下两堆可以平衡的。",
         "Remove three from the five. Now there are two stones in each pile. Whatever the opponent takes from one, you can take from the other.": "从五点中除掉三点。 现在每堆堆有两块石头。 无论对手从一个中取出什么, 你可以从另一个中取出。",
         "Pile 1: 2 stones → Take 2 from pile 1. Empty this pile. The only stones left will be the pair in the other pile.": "第 1 堆：2 颗 → 从第 1 堆取走 2 颗. 清空这堆后，只剩另一堆的两颗石子。",
-        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "第 2 堆：2 颗 → 从第 2 堆取走 2 颗. 移走这对夫妇会让每一堆堆都空空 取最后的石头赢 这一步将让 P1 获胜。"
+        "Pile 2: 2 stones → Take 2 from pile 2. Removing this pair will leave every pile empty. Taking the last stone wins. This move will give P1 the win.": "第 2 堆：2 颗 → 从第 2 堆取走 2 颗. 拿走这两颗，所有石堆就空了。拿到最后一颗的人胜。 这一步将让 P1 获胜。"
       },
       "client_strings": {
         "title": "Nim",

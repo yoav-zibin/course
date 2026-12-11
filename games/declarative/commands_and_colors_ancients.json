@@ -3246,7 +3246,7 @@
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "تشغيل الطلب ثلاثة يمين. هذا يختار قسما وحدود القطع التي يمكن أن تتلقى أوامر هذا بدوره.",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "ترتيب ديونيسيوس في القسم الصحيح. إعطاء أمر يعد قطعة لمرحلة العمل.",
         "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "اطلب المشاة الخفيفة في نفس القسم. يمكن أن تعمل الآن جنبا إلى جنب مع القطع الأخرى المطلوبة عندما تبدأ الحركة.",
-        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "اثبت وقاتل. وسيمنح القتال راية النصر الخامسة اللازمة لإنهاء المعركة. ستمنح هذه الحركة الفوز لـ P2."
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "اثبت وقاتل. سيمنح القتال راية النصر الخامسة اللازمة لحسم المعركة. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "advance": "تقدم الزخم · {piece} ← {path}",
@@ -3358,7 +3358,7 @@
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "Spielen Ordnung drei rechts. Dies wählt einen Abschnitt und Grenzen, die Stücke erhalten können Aufträge in diesem Turn.",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "Bestellen Sie Dionysius im rechten Abschnitt. Einen Auftrag zu geben bereitet ein Stück für die Aktionsphase vor.",
         "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "Bestellen Sie die leichte Infanterie in der gleichen Sektion. Sie kann jetzt neben den anderen bestellten Stücken handeln, wenn Bewegung beginnt.",
-        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "Stehen und kämpfen. Der Kampf wird das fünfte Siegesbanner vergeben, das benötigt wird, um die Schlacht zu beenden. Mit diesem Zug gewinnt P2."
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "Stehen und kämpfen. Der Kampf bringt das fünfte und entscheidende Siegesbanner. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "advance": "Schwungvorstoß · {piece} → {path}",
@@ -3470,7 +3470,7 @@
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "Juega a la Orden Tres Derecha. Esto elige una sección y limita qué piezas pueden recibir órdenes este turno.",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "Orden Dionisio en la sección derecha. Dar un pedido prepara una pieza para la fase de acción.",
         "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "Ordene la infantería ligera en la misma sección. Ahora puede actuar junto a las otras piezas ordenadas cuando el movimiento comienza.",
-        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "Resistir y combatir. El combate otorgará la quinta bandera de la victoria necesaria para terminar la batalla. Esta jugada dará la victoria a P2."
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "Resistir y combatir. El combate otorgará el quinto estandarte de victoria, el necesario para ganar. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "advance": "Avanzar · {piece} → {path}",
@@ -3582,7 +3582,7 @@
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "Jouer à l'ordre trois droit. Cela choisit une section et limite les pièces qui peuvent recevoir des commandes ce tour.",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "Commandez Dionysius dans la bonne section. Donner un ordre prépare un morceau pour la phase d'action.",
         "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "Commandez l'infanterie légère dans la même section. Elle peut maintenant agir à côté des autres pièces ordonnées lorsque le mouvement commence.",
-        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "Rester et combattre. Le combat décernera la cinquième bannière de la victoire nécessaire pour mettre fin à la bataille. Ce coup donnera la victoire à P2."
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "Rester et combattre. Le combat donnera la cinquième bannière de victoire nécessaire pour gagner. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "advance": "Avance d'élan · {piece} → {path}",
@@ -3694,7 +3694,7 @@
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "तीन उचित क्रम खेलें. यह एक खण्ड और सीमा चुनें जो टुकड़े इस मोड़ को प्राप्त कर सकते हैं.",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "एक आदेश देने से क्रिया चरण के लिए एक टुकड़ा तैयार होता है ।",
         "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "एक ही भाग में प्रकाश - सेना को आदेश दीजिए ।",
-        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "डटकर लड़ें. लड़ाई का पुरस्कार पाँचवें जीत ध्वज को लड़ाई खत्म करने के लिए आवश्यक होगा. इस चाल से P2 जीतेंगे।"
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "डटकर लड़ें. इस मुठभेड़ से जीत का पाँचवाँ और निर्णायक ध्वज मिलेगा। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "advance": "बढ़त चाल · {piece} → {path}",
@@ -3806,7 +3806,7 @@
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "Jogar Ordem Três Direita. Isto escolhe uma seção e limita quais peças podem receber ordens nesta volta.",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "Ordem Dionisio na seção direita. Dar uma ordem prepara uma peça para a fase de ação.",
         "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "Ordene a infantaria na mesma seção. Agora pode agir ao lado das outras peças ordenadas quando o movimento começar.",
-        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "Ficar e lutar. O combate vai premiar a quinta bandeira de vitória necessária para acabar com a batalha. Esta jogada dará a vitória a P2."
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "Ficar e lutar. O combate dará a quinta bandeira de vitória necessária para vencer. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "advance": "Avanço · {piece} → {path}",
@@ -3918,7 +3918,7 @@
         "Play Order Three Right. This chooses a section and limits which pieces can receive orders this turn.": "播放 3 顺序右。 此选项选择一个区域, 以及可以接收命令的区块限制 。",
         "Order Dionysius in the right section. Giving an order prepares a piece for the action phase.": "命令 Dionysius 在正确的部分。 命令给命令准备一个动作阶段的部件 。",
         "Order the light infantry in the same section. It can now act alongside the other ordered pieces when movement begins.": "轻步兵队在同一个区命令,现在可以与其他有秩序的步兵队一起行动。",
-        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "坚守迎战. 战斗将授予结束战斗所需的第五大胜利旗帜。 这一步将让 P2 获胜。"
+        "Stand and fight. The combat will award the fifth victory banner needed to end the battle. This move will give P2 the win.": "坚守迎战. 这次交战将取得决胜所需的第五面胜利旗。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "advance": "乘胜推进 · {piece} → {path}",

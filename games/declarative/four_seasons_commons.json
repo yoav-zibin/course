@@ -137,7 +137,7 @@
         "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "Jugador 1 · Construye Jardín en la parcela 1 por 3 puntos\nConstruir el jardín por tres puntos. Esto también avanza el ciclo del proyecto.",
         "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "Jugador 2 · Construye Estanque en la parcela 2 por 2 puntos\nEl estanque está disponible a continuación. Coloque mientras considera los espacios dejados para el taller.",
         "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "Jugador 1 · Construye Taller en la parcela 3 por 2 puntos\nConstruye el taller por dos puntos. El ciclo vuelve al jardín, ahora con menos parcelas abiertas.",
-        "Player 1 · Build Workshop on plot 9 for 2 points\nThis play will trigger final scoring. The final scores will be 12 / 9 in seat order. Player 1 will win.": "Jugador 1 · Construye Taller en la parcela 9 por 2 puntos\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 12 / 9, en orden de asiento. Ganará el jugador 1."
+        "Player 1 · Build Workshop on plot 9 for 2 points\nThe result will depend on the projects scored across the nine plots. The final scores will be 12 / 9 in seat order. Player 1 will win.": "Jugador 1 · Construye Taller en la parcela 9 por 2 puntos\nEl resultado dependerá de los proyectos puntuados en las nueve parcelas. Las puntuaciones finales serán 12 / 9, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "server_choose_an_available_action": "Elige una acción disponible.",
@@ -173,7 +173,7 @@
         "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "Joueur 1 · Construire Jardin en case 1 pour 3 points\nConstruire le jardin pour trois points. Cela fait également progresser le cycle du projet.",
         "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "Joueur 2 · Construire Étang en case 2 pour 2 points\nL'étang est disponible ensuite. Placez-le en considérant les espaces laissés pour l'atelier.",
         "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "Joueur 1 · Construire Atelier en case 3 pour 2 points\nConstruisez l'atelier pour deux points. Le cycle revient au jardin, maintenant avec moins de parcelles ouvertes.",
-        "Player 1 · Build Workshop on plot 9 for 2 points\nThis play will trigger final scoring. The final scores will be 12 / 9 in seat order. Player 1 will win.": "Joueur 1 · Construire Atelier en case 9 pour 2 points\nCe coup déclenchera le décompte final. Les scores finaux seront de 12 / 9, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
+        "Player 1 · Build Workshop on plot 9 for 2 points\nThe result will depend on the projects scored across the nine plots. The final scores will be 12 / 9 in seat order. Player 1 will win.": "Joueur 1 · Construire Atelier en case 9 pour 2 points\nLe résultat dépendra de la valeur des projets sur les neuf parcelles. Les scores finaux seront de 12 / 9, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "server_choose_an_available_action": "Choisissez une action disponible.",
@@ -209,7 +209,7 @@
         "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "Spieler 1 · Garten auf Feld 1 bauen für 3 Punkte\nBauen Sie den Garten für drei Punkte. Dies führt auch den Projektzyklus voran.",
         "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "Spieler 2 · Teich auf Feld 2 bauen für 2 Punkte\nDer Teich ist als nächstes verfügbar. Platzieren Sie ihn, wenn Sie die für die Werkstatt verbleibenden Räume betrachten.",
         "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "Spieler 1 · Werkstatt auf Feld 3 bauen für 2 Punkte\nBauen Sie die Werkstatt für zwei Punkte. Der Zyklus kehrt in den Garten zurück, jetzt mit weniger offenen Grundstücken.",
-        "Player 1 · Build Workshop on plot 9 for 2 points\nThis play will trigger final scoring. The final scores will be 12 / 9 in seat order. Player 1 will win.": "Spieler 1 · Werkstatt auf Feld 9 bauen für 2 Punkte\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 12 / 9 betragen. Spieler 1 wird gewinnen."
+        "Player 1 · Build Workshop on plot 9 for 2 points\nThe result will depend on the projects scored across the nine plots. The final scores will be 12 / 9 in seat order. Player 1 will win.": "Spieler 1 · Werkstatt auf Feld 9 bauen für 2 Punkte\nFür das Ergebnis zählt die Projektwertung auf den neun Feldern. Die Endstände werden in Sitzreihenfolge 12 / 9 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "server_choose_an_available_action": "Wähle eine verfügbare Aktion.",
@@ -245,7 +245,7 @@
         "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "Jogador 1 · Construir Jardim no lote 1 por 3 pontos\nConstruir o jardim por três pontos. Isso também avança o ciclo do projeto.",
         "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "Jogador 2 · Construir Lago no lote 2 por 2 pontos\nO lago está disponível a seguir. Coloque-o considerando os espaços deixados para a oficina.",
         "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "Jogador 1 · Construir Oficina no lote 3 por 2 pontos\nConstrua a oficina para dois pontos. O ciclo retorna ao jardim, agora com menos parcelas abertas.",
-        "Player 1 · Build Workshop on plot 9 for 2 points\nThis play will trigger final scoring. The final scores will be 12 / 9 in seat order. Player 1 will win.": "Jogador 1 · Construir Oficina no lote 9 por 2 pontos\nEsta jogada dará início à contagem final. Os placares finais serão 12 / 9, na ordem dos assentos. O jogador 1 vencerá."
+        "Player 1 · Build Workshop on plot 9 for 2 points\nThe result will depend on the projects scored across the nine plots. The final scores will be 12 / 9 in seat order. Player 1 will win.": "Jogador 1 · Construir Oficina no lote 9 por 2 pontos\nO resultado dependerá de os projetos pontuados nos nove lotes. Os placares finais serão 12 / 9, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "server_choose_an_available_action": "Escolha uma ação disponível.",
@@ -281,7 +281,7 @@
         "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "玩家 1 · 在地块 1 建造花园，得 3 分\n建立三个点的花园。这也推进了项目周期。",
         "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "玩家 2 · 在地块 2 建造池塘，得 2 分\n接下来是池塘。在考虑车间剩余空间时将其放置 。",
         "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "玩家 1 · 在地块 3 建造工坊，得 2 分\n建立工作坊, 有两个点。 周期返回花园, 现在开放的地块更少 。",
-        "Player 1 · Build Workshop on plot 9 for 2 points\nThis play will trigger final scoring. The final scores will be 12 / 9 in seat order. Player 1 will win.": "玩家 1 · 在地块 9 建造工坊，得 2 分\n这一步将触发最终计分。 按座位顺序，最终得分将为12 / 9。 玩家1将获胜。"
+        "Player 1 · Build Workshop on plot 9 for 2 points\nThe result will depend on the projects scored across the nine plots. The final scores will be 12 / 9 in seat order. Player 1 will win.": "玩家 1 · 在地块 9 建造工坊，得 2 分\n胜负将取决于九块用地上项目的得分。 按座位顺序，最终得分将为12 / 9。 玩家1将获胜。"
       },
       "client_strings": {
         "server_choose_an_available_action": "请选择可用行动。",
@@ -317,7 +317,7 @@
         "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "खिलाड़ी 1 · खाने 1 पर बगीचा बनाएँ और 3 अंक पाएँ\n3 बिंदुओं के लिए बगीचे का निर्माण करें। यह भी परियोजना चक्र को आगे बढ़ाता है।",
         "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "खिलाड़ी 2 · खाने 2 पर तालाब बनाएँ और 2 अंक पाएँ\nअगली बार के लिए उपलब्ध है। कार्यशाला के लिए छोड़ दिए गए स्थानों पर विचार करते समय इसे रखें।",
         "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "खिलाड़ी 1 · खाने 3 पर कार्यशाला बनाएँ और 2 अंक पाएँ\nदो बिंदुओं के लिए कार्यशाला का निर्माण करें। चक्र बगीचे में वापस आता है, अब कम खुले स्थानों के साथ।",
-        "Player 1 · Build Workshop on plot 9 for 2 points\nThis play will trigger final scoring. The final scores will be 12 / 9 in seat order. Player 1 will win.": "खिलाड़ी 1 · खाने 9 पर कार्यशाला बनाएँ और 2 अंक पाएँ\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 12 / 9 होंगे। खिलाड़ी 1 जीतेगा।"
+        "Player 1 · Build Workshop on plot 9 for 2 points\nThe result will depend on the projects scored across the nine plots. The final scores will be 12 / 9 in seat order. Player 1 will win.": "खिलाड़ी 1 · खाने 9 पर कार्यशाला बनाएँ और 2 अंक पाएँ\nनतीजा नौ भूखंडों पर पूरे किए गए प्रोजेक्ट के अंक से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 12 / 9 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "server_choose_an_available_action": "उपलब्ध चाल चुनें।",
@@ -353,7 +353,7 @@
         "Player 1 · Build Garden on plot 1 for 3 points\nBuild the garden for three points. This also advances the project cycle.": "اللاعب 1 · ابنِ حديقة في الخانة 1 مقابل 3 نقطة\nبناء الحديقة لمدة ثلاث نقاط. وهذا أيضا يعزز دورة المشروع.",
         "Player 2 · Build Pond on plot 2 for 2 points\nThe pond is available next. Place it while considering the spaces left for the workshop.": "اللاعب 2 · ابنِ بركة في الخانة 2 مقابل 2 نقطة\nالبركة متوفرة بعد ذلك. ضعها أثناء النظر في المساحات المتبقية لورشة العمل.",
         "Player 1 · Build Workshop on plot 3 for 2 points\nBuild the workshop for two points. The cycle returns to the garden, now with fewer open plots.": "اللاعب 1 · ابنِ ورشة في الخانة 3 مقابل 2 نقطة\nبناء ورشة عمل لنقطتين. دورة يعود إلى الحديقة، والآن مع عدد أقل من قطع الأراضي المفتوحة.",
-        "Player 1 · Build Workshop on plot 9 for 2 points\nThis play will trigger final scoring. The final scores will be 12 / 9 in seat order. Player 1 will win.": "اللاعب 1 · ابنِ ورشة في الخانة 9 مقابل 2 نقطة\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 12 / 9 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
+        "Player 1 · Build Workshop on plot 9 for 2 points\nThe result will depend on the projects scored across the nine plots. The final scores will be 12 / 9 in seat order. Player 1 will win.": "اللاعب 1 · ابنِ ورشة في الخانة 9 مقابل 2 نقطة\nستتحدد النتيجة بحسب نقاط المشاريع في القطع التسع. ستكون النقاط النهائية 12 / 9 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "server_choose_an_available_action": "اختر إجراءً متاحًا.",
@@ -2328,7 +2328,7 @@
         "move": {
           "index": 8
         },
-        "text": "Player 1 · Build Workshop on plot 9 for 2 points\nThis play will trigger final scoring. The final scores will be 12 / 9 in seat order. Player 1 will win."
+        "text": "Player 1 · Build Workshop on plot 9 for 2 points\nThe result will depend on the projects scored across the nine plots. The final scores will be 12 / 9 in seat order. Player 1 will win."
       }
     ]
   }

@@ -5764,7 +5764,7 @@
         "Player 1 · Put the tile here (1↑ from the start) → Turn tile counterclockwise → Put a follower on the city → Place tile\nRotate the tile to match its neighbors, then claim its city. The follower remains there until the city scores.": "Jugador 1 · Poner la loseta aquí (1↑ del inicio) → Girar loseta en sentido antihorario → Poner un seguidor en ciudad → Colocar loseta\nGirar la ficha para que coincida con sus vecinos, luego reclamar su ciudad. El seguidor permanece allí hasta que la ciudad anota.",
         "Player 2\nPlace the next tile against a compatible edge. A follower choice can claim a different feature on the same tile.": "Jugador 2\nColocar la siguiente ficha contra un borde compatible. Una opción seguidora puede reclamar una característica diferente en la misma ficha.",
         "Player 1 · Put the tile here (2↑ from the start) → Put a follower on the city → Place tile\nExtend the countryside and claim another city. Watch how many followers are still available for future features.": "Jugador 1 · Poner la loseta aquí (2↑ del inicio) → Poner un seguidor en ciudad → Colocar loseta\nExtienda el campo y reclamar otra ciudad. Observe cuántos seguidores todavía están disponibles para futuras características.",
-        "Player 1\nThis play will trigger final scoring. The final scores will be 99 / 92 in seat order. Player 1 will win.": "Jugador 1\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 99 / 92, en orden de asiento. Ganará el jugador 1."
+        "Player 1\nThe result will depend on the final value of features occupied by followers. The final scores will be 99 / 92 in seat order. Player 1 will win.": "Jugador 1\nEl resultado dependerá de el valor final de las regiones ocupadas por seguidores. Las puntuaciones finales serán 99 / 92, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Prados Amurallados",
@@ -5834,7 +5834,7 @@
         "Player 1 · Put the tile here (1↑ from the start) → Turn tile counterclockwise → Put a follower on the city → Place tile\nRotate the tile to match its neighbors, then claim its city. The follower remains there until the city scores.": "Joueur 1 · Poser la tuile ici (1↑ du départ) → Tourner la tuile dans le sens antihoraire → Poser un partisan sur ville → Poser la tuile\nRotation de la tuile pour correspondre à ses voisins, puis revendiquer sa ville. Le suiveur reste là jusqu'à ce que la ville compte.",
         "Player 2\nPlace the next tile against a compatible edge. A follower choice can claim a different feature on the same tile.": "Joueur 2\nPlacez la prochaine tuile contre un bord compatible. Un choix de suiveur peut revendiquer une autre fonctionnalité sur la même tuile.",
         "Player 1 · Put the tile here (2↑ from the start) → Put a follower on the city → Place tile\nExtend the countryside and claim another city. Watch how many followers are still available for future features.": "Joueur 1 · Poser la tuile ici (2↑ du départ) → Poser un partisan sur ville → Poser la tuile\nÉlargissez la campagne et revendiquez une autre ville. Regardez combien d'abonnés sont encore disponibles pour les fonctionnalités futures.",
-        "Player 1\nThis play will trigger final scoring. The final scores will be 99 / 92 in seat order. Player 1 will win.": "Joueur 1\nCe coup déclenchera le décompte final. Les scores finaux seront de 99 / 92, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
+        "Player 1\nThe result will depend on the final value of features occupied by followers. The final scores will be 99 / 92 in seat order. Player 1 will win.": "Joueur 1\nLe résultat dépendra de la valeur finale des zones occupées par les partisans. Les scores finaux seront de 99 / 92, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Prés Fortifiés",
@@ -5904,7 +5904,7 @@
         "Player 1 · Put the tile here (1↑ from the start) → Turn tile counterclockwise → Put a follower on the city → Place tile\nRotate the tile to match its neighbors, then claim its city. The follower remains there until the city scores.": "Spieler 1 · Plättchen hierhin (1↑ vom Start) → Plättchen gegen den Uhrzeigersinn drehen → Gefolgsmann auf Stadt setzen → Plättchen legen\nDrehen Sie die Kachel, um seine Nachbarn passen, dann behaupten, seine Stadt. Der Follower bleibt dort, bis die Stadt punktet.",
         "Player 2\nPlace the next tile against a compatible edge. A follower choice can claim a different feature on the same tile.": "Spieler 2\nLegen Sie die nächste Kachel gegen eine kompatible Kante. Eine Follower-Auswahl kann ein anderes Feature auf der gleichen Kachel behaupten.",
         "Player 1 · Put the tile here (2↑ from the start) → Put a follower on the city → Place tile\nExtend the countryside and claim another city. Watch how many followers are still available for future features.": "Spieler 1 · Plättchen hierhin (2↑ vom Start) → Gefolgsmann auf Stadt setzen → Plättchen legen\nErweitern Sie die Landschaft und behaupten Sie eine andere Stadt. Sehen Sie, wie viele Anhänger noch für zukünftige Funktionen zur Verfügung stehen.",
-        "Player 1\nThis play will trigger final scoring. The final scores will be 99 / 92 in seat order. Player 1 will win.": "Spieler 1\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 99 / 92 betragen. Spieler 1 wird gewinnen."
+        "Player 1\nThe result will depend on the final value of features occupied by followers. The final scores will be 99 / 92 in seat order. Player 1 will win.": "Spieler 1\nFür das Ergebnis zählt der Endwert der von Gefolgsleuten besetzten Gebiete. Die Endstände werden in Sitzreihenfolge 99 / 92 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Ummauerte Wiesen",
@@ -5974,7 +5974,7 @@
         "Player 1 · Put the tile here (1↑ from the start) → Turn tile counterclockwise → Put a follower on the city → Place tile\nRotate the tile to match its neighbors, then claim its city. The follower remains there until the city scores.": "Jogador 1 · Pôr a peça aqui (1↑ do início) → Girar peça no sentido anti-horário → Pôr um seguidor em cidade → Colocar peça\nRote a telha para combinar com os vizinhos, depois, reivindique a sua cidade. O seguidor permanece lá até que a cidade marque.",
         "Player 2\nPlace the next tile against a compatible edge. A follower choice can claim a different feature on the same tile.": "Jogador 2\nColoque a próxima telha contra uma borda compatível. Uma escolha de seguidor pode reivindicar uma característica diferente na mesma telha.",
         "Player 1 · Put the tile here (2↑ from the start) → Put a follower on the city → Place tile\nExtend the countryside and claim another city. Watch how many followers are still available for future features.": "Jogador 1 · Pôr a peça aqui (2↑ do início) → Pôr um seguidor em cidade → Colocar peça\nEstenda o campo e reclame outra cidade. Observe quantos seguidores ainda estão disponíveis para futuras características.",
-        "Player 1\nThis play will trigger final scoring. The final scores will be 99 / 92 in seat order. Player 1 will win.": "Jogador 1\nEsta jogada dará início à contagem final. Os placares finais serão 99 / 92, na ordem dos assentos. O jogador 1 vencerá."
+        "Player 1\nThe result will depend on the final value of features occupied by followers. The final scores will be 99 / 92 in seat order. Player 1 will win.": "Jogador 1\nO resultado dependerá de o valor final das áreas ocupadas por seguidores. Os placares finais serão 99 / 92, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Prados Murados",
@@ -6044,7 +6044,7 @@
         "Player 1 · Put the tile here (1↑ from the start) → Turn tile counterclockwise → Put a follower on the city → Place tile\nRotate the tile to match its neighbors, then claim its city. The follower remains there until the city scores.": "玩家 1 · 把板块放这里（距起点 1↑） → 逆时针旋转板块 → 在城市上放随从 → 放置板块\n旋转瓷砖,与邻居匹配,然后要求城市。追随者一直在那里,直到城市分数。",
         "Player 2\nPlace the next tile against a compatible edge. A follower choice can claim a different feature on the same tile.": "玩家 2\n将下一个牌放在相容边缘上。 跟随者选择可在同一个牌上要求不同的特性 。",
         "Player 1 · Put the tile here (2↑ from the start) → Put a follower on the city → Place tile\nExtend the countryside and claim another city. Watch how many followers are still available for future features.": "玩家 1 · 把板块放这里（距起点 2↑） → 在城市上放随从 → 放置板块\n乡村扩大,并拥有另一个城市。看看还有多少追随者可以在未来的地貌上出现。",
-        "Player 1\nThis play will trigger final scoring. The final scores will be 99 / 92 in seat order. Player 1 will win.": "玩家 1\n这一步将触发最终计分。 按座位顺序，最终得分将为99 / 92。 玩家1将获胜。"
+        "Player 1\nThe result will depend on the final value of features occupied by followers. The final scores will be 99 / 92 in seat order. Player 1 will win.": "玩家 1\n胜负将取决于随从所占地形的最终价值。 按座位顺序，最终得分将为99 / 92。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "城墙与草地",
@@ -6114,7 +6114,7 @@
         "Player 1 · Put the tile here (1↑ from the start) → Turn tile counterclockwise → Put a follower on the city → Place tile\nRotate the tile to match its neighbors, then claim its city. The follower remains there until the city scores.": "खिलाड़ी 1 · टाइल यहाँ रखें (शुरुआत से 1↑) → टाइल घड़ी की उल्टी दिशा में घुमाएँ → शहर पर अनुयायी रखें → टाइल रखें\nअपने पड़ोसियों के अनुरूप करने के लिए टाइल को घुमाएं, फिर अपने शहर का दावा करें। तब तक वहां रहता है जब तक कि शहर का स्कोर न हो जाए।",
         "Player 2\nPlace the next tile against a compatible edge. A follower choice can claim a different feature on the same tile.": "खिलाड़ी 2\nअगली पंक्ति को एक संगत किनारे के खिलाफ रखें। एक अनुयायियों का चयन एक ही टाइल पर एक अलग सुविधा का दावा कर सकता है।",
         "Player 1 · Put the tile here (2↑ from the start) → Put a follower on the city → Place tile\nExtend the countryside and claim another city. Watch how many followers are still available for future features.": "खिलाड़ी 1 · टाइल यहाँ रखें (शुरुआत से 2↑) → शहर पर अनुयायी रखें → टाइल रखें\nगांव का विस्तार करें और एक और शहर का दावा करें। देखें कि भविष्य की सुविधाओं के लिए अभी भी कितने अनुयायियों उपलब्ध हैं।",
-        "Player 1\nThis play will trigger final scoring. The final scores will be 99 / 92 in seat order. Player 1 will win.": "खिलाड़ी 1\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 99 / 92 होंगे। खिलाड़ी 1 जीतेगा।"
+        "Player 1\nThe result will depend on the final value of features occupied by followers. The final scores will be 99 / 92 in seat order. Player 1 will win.": "खिलाड़ी 1\nनतीजा अनुयायियों के कब्ज़े वाले भूभाग के अंतिम मूल्य से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 99 / 92 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "परकोटे और चरागाह",
@@ -6184,7 +6184,7 @@
         "Player 1 · Put the tile here (1↑ from the start) → Turn tile counterclockwise → Put a follower on the city → Place tile\nRotate the tile to match its neighbors, then claim its city. The follower remains there until the city scores.": "اللاعب 1 · ضع البلاطة هنا (1↑ من البداية) → أدر البلاطة عكس عقارب الساعة → ضع تابعًا على مدينة → ضع البلاطة\nقم بتدوير البلاط ليتناسب مع جيرانه ، ثم ادعي مدينته. يبقى التابع هناك حتى يسجل المدينة.",
         "Player 2\nPlace the next tile against a compatible edge. A follower choice can claim a different feature on the same tile.": "اللاعب 2\nضع البلاط التالي على حافة متوافقة. يمكن أن يدعي اختيار المتابع ميزة مختلفة على نفس البلاط.",
         "Player 1 · Put the tile here (2↑ from the start) → Put a follower on the city → Place tile\nExtend the countryside and claim another city. Watch how many followers are still available for future features.": "اللاعب 1 · ضع البلاطة هنا (2↑ من البداية) → ضع تابعًا على مدينة → ضع البلاطة\nتوسيع الريف والمطالبة مدينة أخرى. مشاهدة عدد أتباع لا تزال متاحة للميزات المستقبلية.",
-        "Player 1\nThis play will trigger final scoring. The final scores will be 99 / 92 in seat order. Player 1 will win.": "اللاعب 1\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 99 / 92 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
+        "Player 1\nThe result will depend on the final value of features occupied by followers. The final scores will be 99 / 92 in seat order. Player 1 will win.": "اللاعب 1\nستتحدد النتيجة بحسب القيمة النهائية للمناطق التي يشغلها الأتباع. ستكون النقاط النهائية 99 / 92 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "مروج مسوّرة",
@@ -6819,7 +6819,7 @@
           "r": 0,
           "f": null
         },
-        "text": "Player 1\nThis play will trigger final scoring. The final scores will be 99 / 92 in seat order. Player 1 will win."
+        "text": "Player 1\nThe result will depend on the final value of features occupied by followers. The final scores will be 99 / 92 in seat order. Player 1 will win."
       }
     ]
   }

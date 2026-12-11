@@ -1582,7 +1582,7 @@
         "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "اللاعب 1 · اطلب 2·1 → اطلب 2·1 من P3\nاطلب بطاقة محددة من عائلة تحملها. اختر الخصم الذي تعتقد أنه يمتلكه.",
         "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "اللاعب 1 · اطلب 2·2 → اطلب 2·2 من P2\nتقديم طلب آخر بناء على العائلة التي لا تزال قيد التحصيل. الطلب الناجح يحافظ على استمرار الدور.",
         "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "اللاعب 1 · اطلب 5·1 → اطلب 5·1 من P2\nاطلب بطاقة في عائلة أخرى. تذكر الطلبات السابقة لتضييق أي يد قد تحتوي عليها.",
-        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThis play will trigger final scoring. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "اللاعب 1 · اطلب 4·3 → اطلب 4·3 من P2\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 6 / 0 / 5 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
+        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThe result will depend on the number of complete sets in front of each player. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "اللاعب 1 · اطلب 4·3 → اطلب 4·3 من P2\nستتحدد النتيجة بحسب عدد المجموعات المكتملة لدى كل لاعب. ستكون النقاط النهائية 6 / 0 / 5 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "ask": "اطلب {card} من {name}",
@@ -1619,7 +1619,7 @@
         "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "Spieler 1 · 2·1 erfragen → Bitte P3 um 2·1\nFordern Sie eine bestimmte Karte von einer Familie, die Sie halten. Wählen Sie den Gegner, den Sie denken, dass es besitzt.",
         "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "Spieler 1 · 2·2 erfragen → Bitte P2 um 2·2\nMachen Sie eine weitere Anfrage basierend auf der Familie noch gesammelt. Eine erfolgreiche Anfrage hält die Wendung in Gang.",
         "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "Spieler 1 · 5·1 erfragen → Bitte P2 um 5·1\nBitte um eine Karte in einer anderen Familie. Denken Sie daran, frühere Anfragen zu verengen, welche Hand sie enthalten könnte.",
-        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThis play will trigger final scoring. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "Spieler 1 · 4·3 erfragen → Bitte P2 um 4·3\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 6 / 0 / 5 betragen. Spieler 1 wird gewinnen."
+        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThe result will depend on the number of complete sets in front of each player. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "Spieler 1 · 4·3 erfragen → Bitte P2 um 4·3\nFür das Ergebnis zählt die Anzahl der vollständigen Sätze je Spieler. Die Endstände werden in Sitzreihenfolge 6 / 0 / 5 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "ask": "Bitte {name} um {card}",
@@ -1656,7 +1656,7 @@
         "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "Jugador 1 · Pedir 2·1 → Pide 2·1 a P3\nSolicita una carta específica de una familia que tienes. Elige al oponente que crees que es el dueño.",
         "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "Jugador 1 · Pedir 2·2 → Pide 2·2 a P2\nHaga otra petición basada en la familia que aún se está recolectando. Una solicitud exitosa mantiene el turno en marcha.",
         "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "Jugador 1 · Pedir 5·1 → Pide 5·1 a P2\nPida una tarjeta en otra familia. Recuerde las solicitudes anteriores para reducir la mano que podría contener.",
-        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThis play will trigger final scoring. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "Jugador 1 · Pedir 4·3 → Pide 4·3 a P2\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 6 / 0 / 5, en orden de asiento. Ganará el jugador 1."
+        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThe result will depend on the number of complete sets in front of each player. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "Jugador 1 · Pedir 4·3 → Pide 4·3 a P2\nEl resultado dependerá de el número de grupos completos de cada jugador. Las puntuaciones finales serán 6 / 0 / 5, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "ask": "Pide {card} a {name}",
@@ -1693,7 +1693,7 @@
         "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "Joueur 1 · Demander 2·1 → Demander 2·1 à P3\nDemandez une carte spécifique à une famille que vous tenez. Choisissez l'adversaire que vous pensez posséder.",
         "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "Joueur 1 · Demander 2·2 → Demander 2·2 à P2\nFaites une autre demande en fonction de la famille qui est toujours recueillie. Une demande réussie maintient le virage.",
         "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "Joueur 1 · Demander 5·1 → Demander 5·1 à P2\nDemandez une carte dans une autre famille. Rappelez-vous les demandes antérieures de restreindre la main qui pourrait contenir.",
-        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThis play will trigger final scoring. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "Joueur 1 · Demander 4·3 → Demander 4·3 à P2\nCe coup déclenchera le décompte final. Les scores finaux seront de 6 / 0 / 5, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
+        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThe result will depend on the number of complete sets in front of each player. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "Joueur 1 · Demander 4·3 → Demander 4·3 à P2\nLe résultat dépendra de la quantité de familles complètes devant chaque joueur. Les scores finaux seront de 6 / 0 / 5, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "ask": "Demander {card} à {name}",
@@ -1730,7 +1730,7 @@
         "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "खिलाड़ी 1 · 2·1 माँगें → P3 से 2·1 माँगें\nएक परिवार से एक विशिष्ट कार्ड की मांग करें जिसे आप रखते हैं। उस विरोधी को चुनें जिसे आप सोचते हैं कि यह स्वामित्व में है।",
         "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "खिलाड़ी 1 · 2·2 माँगें → P2 से 2·2 माँगें\nपरिवार के आधार पर एक और अनुरोध करें जो अभी भी इकट्ठा किया जा रहा है। एक सफल अनुरोध चल रहा है।",
         "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "खिलाड़ी 1 · 5·1 माँगें → P2 से 5·1 माँगें\nएक और परिवार में कार्ड के लिए पूछें। याद रखें पहले अनुरोधों को संकीर्ण करने के लिए किस हाथ में इसे शामिल किया जा सकता है।",
-        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThis play will trigger final scoring. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "खिलाड़ी 1 · 4·3 माँगें → P2 से 4·3 माँगें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 6 / 0 / 5 होंगे। खिलाड़ी 1 जीतेगा।"
+        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThe result will depend on the number of complete sets in front of each player. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "खिलाड़ी 1 · 4·3 माँगें → P2 से 4·3 माँगें\nनतीजा हर खिलाड़ी के पूरे किए गए सेटों की संख्या से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 6 / 0 / 5 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "ask": "{name} से {card} माँगें",
@@ -1767,7 +1767,7 @@
         "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "Jogador 1 · Pedir 2·1 → Pede 2·1 a P3\nPeça um cartão específico de uma família que você tem. Escolha o adversário que você acha que é o dono.",
         "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "Jogador 1 · Pedir 2·2 → Pede 2·2 a P2\nFaça outro pedido com base na família ainda sendo coletado. Um pedido bem sucedido mantém o turno em marcha.",
         "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "Jogador 1 · Pedir 5·1 → Pede 5·1 a P2\nPeça um cartão em outra família. Lembre-se de pedidos anteriores para reduzir que mão pode contê-lo.",
-        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThis play will trigger final scoring. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "Jogador 1 · Pedir 4·3 → Pede 4·3 a P2\nEsta jogada dará início à contagem final. Os placares finais serão 6 / 0 / 5, na ordem dos assentos. O jogador 1 vencerá."
+        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThe result will depend on the number of complete sets in front of each player. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "Jogador 1 · Pedir 4·3 → Pede 4·3 a P2\nO resultado dependerá de a quantidade de grupos completos de cada jogador. Os placares finais serão 6 / 0 / 5, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "ask": "Pede {card} a {name}",
@@ -1804,7 +1804,7 @@
         "Player 1 · Request 2·1 → Ask P3 for 2·1\nRequest a specific card from a family you hold. Choose the opponent you think owns it.": "玩家 1 · 索取 2·1 → 向 P3 要 2·1\n向您所持有的家庭申请特定卡。 选择您认为拥有的对手 。",
         "Player 1 · Request 2·2 → Ask P2 for 2·2\nMake another request based on the family still being collected. A successful request keeps the turn going.": "玩家 1 · 索取 2·2 → 向 P2 要 2·2\n根据仍在收集的家庭再提出请求。成功的请求能维持转弯",
         "Player 1 · Request 5·1 → Ask P2 for 5·1\nAsk for a card in another family. Remember earlier requests to narrow down which hand might contain it.": "玩家 1 · 索取 5·1 → 向 P2 要 5·1\n问另一个家庭要一张卡片记得以前曾要求缩小哪个手可能装有它",
-        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThis play will trigger final scoring. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "玩家 1 · 索取 4·3 → 向 P2 要 4·3\n这一步将触发最终计分。 按座位顺序，最终得分将为6 / 0 / 5。 玩家1将获胜。"
+        "Player 1 · Request 4·3 → Ask P2 for 4·3\nThe result will depend on the number of complete sets in front of each player. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win.": "玩家 1 · 索取 4·3 → 向 P2 要 4·3\n胜负将取决于每位玩家集齐的牌组数量。 按座位顺序，最终得分将为6 / 0 / 5。 玩家1将获胜。"
       },
       "client_strings": {
         "ask": "向 {name} 要 {card}",
@@ -2278,7 +2278,7 @@
           "target": 1,
           "card": 14
         },
-        "text": "Player 1 · Request 4·3 → Ask P2 for 4·3\nThis play will trigger final scoring. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win."
+        "text": "Player 1 · Request 4·3 → Ask P2 for 4·3\nThe result will depend on the number of complete sets in front of each player. The final scores will be 6 / 0 / 5 in seat order. Player 1 will win."
       }
     ]
   }

@@ -6062,7 +6062,7 @@
         "Player 1 · Place F4\nPlace a lone hotel. There is no chain yet, but a neighboring tile can turn this hotel into one.": "اللاعب 1 · ضع F4\nمكان فندق وحيد. لا توجد سلسلة حتى الآن ، ولكن البلاط المجاور يمكن أن يحول هذا الفندق إلى واحد.",
         "Player 1 · End turn\nEnd the turn. There are no active chains to invest in yet.": "اللاعب 1 · إنهاء الدور\nأنهي الدور. لا توجد سلاسل نشطة للاستثمار فيها بعد.",
         "Player 2 · Place F3 → Found Tower\nThe neighboring hotel founds Tower. The founder receives a free share.": "اللاعب 2 · ضع F3 → أسّس Tower\nالفندق المجاور يؤسس البرج. المؤسس يحصل على حصة مجانية.",
-        "Player 2 · Place C2\nThis play will trigger final scoring. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "اللاعب 2 · ضع C2\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. بعد هذه الحركة ستكون المجاميع النهائية 10000 / 12800 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
+        "Player 2 · Place C2\nThe result will depend on cash and the final value of hotel shares. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "اللاعب 2 · ضع C2\nستتحدد النتيجة بحسب النقد والقيمة النهائية لأسهم الفنادق. بعد هذه الحركة ستكون المجاميع النهائية 10000 / 12800 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "bag_line": "البلاطات في الحقيبة: {count}",
@@ -6133,7 +6133,7 @@
         "Player 1 · Place F4\nPlace a lone hotel. There is no chain yet, but a neighboring tile can turn this hotel into one.": "Spieler 1 · F4 legen\nLegen Sie ein einsames Hotel. Es gibt noch keine Kette, aber eine Nachbarfliese kann dieses Hotel in eins verwandeln.",
         "Player 1 · End turn\nEnd the turn. There are no active chains to invest in yet.": "Spieler 1 · Zug beenden\nBeenden Sie die Kurve. Es gibt noch keine aktiven Ketten, in die man investieren kann.",
         "Player 2 · Place F3 → Found Tower\nThe neighboring hotel founds Tower. The founder receives a free share.": "Spieler 2 · F3 legen → Tower gründen\nDas benachbarte Hotel gründet Tower. Der Gründer erhält einen kostenlosen Anteil.",
-        "Player 2 · Place C2\nThis play will trigger final scoring. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "Spieler 2 · C2 legen\nMit diesem Zug beginnt die Schlusswertung. Nach diesem Zug lauten die Endstände in Sitzreihenfolge 10000 / 12800. Spieler 2 wird gewinnen."
+        "Player 2 · Place C2\nThe result will depend on cash and the final value of hotel shares. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "Spieler 2 · C2 legen\nFür das Ergebnis zählt das Bargeld samt Endwert der Hotelaktien. Nach diesem Zug lauten die Endstände in Sitzreihenfolge 10000 / 12800. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "bag_line": "Steine im Beutel: {count}",
@@ -6204,7 +6204,7 @@
         "Player 1 · Place F4\nPlace a lone hotel. There is no chain yet, but a neighboring tile can turn this hotel into one.": "Jugador 1 · Colocar F4\nSitue un hotel solitario. Todavía no hay cadena, pero una baldosa vecina puede convertir este hotel en uno.",
         "Player 1 · End turn\nEnd the turn. There are no active chains to invest in yet.": "Jugador 1 · Terminar turno\nFin de la vuelta. No hay cadenas activas en las que invertir todavía.",
         "Player 2 · Place F3 → Found Tower\nThe neighboring hotel founds Tower. The founder receives a free share.": "Jugador 2 · Colocar F3 → Fundar Tower\nEl vecino hotel funda Tower. El fundador recibe una parte gratuita.",
-        "Player 2 · Place C2\nThis play will trigger final scoring. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "Jugador 2 · Colocar C2\nEsta jugada dará paso al recuento final. Tras esta jugada, los totales finales serán 10000 / 12800, en orden de asiento. Ganará el jugador 2."
+        "Player 2 · Place C2\nThe result will depend on cash and the final value of hotel shares. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "Jugador 2 · Colocar C2\nEl resultado dependerá de el efectivo y el valor final de las acciones hoteleras. Tras esta jugada, los totales finales serán 10000 / 12800, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "bag_line": "Fichas en la bolsa: {count}",
@@ -6275,7 +6275,7 @@
         "Player 1 · Place F4\nPlace a lone hotel. There is no chain yet, but a neighboring tile can turn this hotel into one.": "Joueur 1 · Poser F4\nPlacez un hôtel solitaire. Il n'y a pas encore de chaîne, mais une tuile voisine peut transformer cet hôtel en un seul.",
         "Player 1 · End turn\nEnd the turn. There are no active chains to invest in yet.": "Joueur 1 · Terminer le tour\nFinissez le tour. Il n'y a pas encore de chaînes actives dans lesquelles investir.",
         "Player 2 · Place F3 → Found Tower\nThe neighboring hotel founds Tower. The founder receives a free share.": "Joueur 2 · Poser F3 → Fonder Tower\nL'hôtel voisin a fondé la tour. Le fondateur reçoit une part gratuite.",
-        "Player 2 · Place C2\nThis play will trigger final scoring. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "Joueur 2 · Poser C2\nCe coup déclenchera le décompte final. Après ce coup, les totaux finaux seront de 10000 / 12800, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
+        "Player 2 · Place C2\nThe result will depend on cash and the final value of hotel shares. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "Joueur 2 · Poser C2\nLe résultat dépendra de l’argent et la valeur finale des actions hôtelières. Après ce coup, les totaux finaux seront de 10000 / 12800, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "bag_line": "Tuiles dans le sac : {count}",
@@ -6346,7 +6346,7 @@
         "Player 1 · Place F4\nPlace a lone hotel. There is no chain yet, but a neighboring tile can turn this hotel into one.": "खिलाड़ी 1 · F4 रखें\nएक अकेला होटल है। अभी तक कोई श्रृंखला नहीं है, लेकिन एक पड़ोसी टेल इस होटल को एक में बदल सकता है।",
         "Player 1 · End turn\nEnd the turn. There are no active chains to invest in yet.": "खिलाड़ी 1 · बारी समाप्त करें\nटूर्नामेंट का अंत। अभी तक निवेश करने के लिए कोई सक्रिय श्रृंखला नहीं है।",
         "Player 2 · Place F3 → Found Tower\nThe neighboring hotel founds Tower. The founder receives a free share.": "खिलाड़ी 2 · F3 रखें → Tower शुरू करें\nपड़ोसी होटल टॉवर की स्थापना करता है। संस्थापक को मुफ्त शेयर मिलता है।",
-        "Player 2 · Place C2\nThis play will trigger final scoring. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "खिलाड़ी 2 · C2 रखें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। इस चाल के बाद खिलाड़ियों के क्रम में अंतिम कुल 10000 / 12800 होंगे। खिलाड़ी 2 जीतेगा।"
+        "Player 2 · Place C2\nThe result will depend on cash and the final value of hotel shares. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "खिलाड़ी 2 · C2 रखें\nनतीजा नकद और होटल शेयरों के अंतिम मूल्य से तय होगा। इस चाल के बाद खिलाड़ियों के क्रम में अंतिम कुल 10000 / 12800 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "bag_line": "थैले में टाइलें: {count}",
@@ -6417,7 +6417,7 @@
         "Player 1 · Place F4\nPlace a lone hotel. There is no chain yet, but a neighboring tile can turn this hotel into one.": "Jogador 1 · Colocar F4\nColoque um hotel solitário. Ainda não há corrente, mas uma telha vizinha pode transformar este hotel em um.",
         "Player 1 · End turn\nEnd the turn. There are no active chains to invest in yet.": "Jogador 1 · Encerrar turno\nAcaba com a virada. Ainda não há correntes activas para investir.",
         "Player 2 · Place F3 → Found Tower\nThe neighboring hotel founds Tower. The founder receives a free share.": "Jogador 2 · Colocar F3 → Fundar Tower\nO hotel vizinho funda Tower. O fundador recebe uma participação gratuita.",
-        "Player 2 · Place C2\nThis play will trigger final scoring. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "Jogador 2 · Colocar C2\nEsta jogada dará início à contagem final. Após esta jogada, os totais finais serão 10000 / 12800, na ordem dos assentos. O jogador 2 vencerá."
+        "Player 2 · Place C2\nThe result will depend on cash and the final value of hotel shares. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "Jogador 2 · Colocar C2\nO resultado dependerá de o dinheiro e o valor final das ações hoteleiras. Após esta jogada, os totais finais serão 10000 / 12800, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "bag_line": "Peças no saco: {count}",
@@ -6488,7 +6488,7 @@
         "Player 1 · Place F4\nPlace a lone hotel. There is no chain yet, but a neighboring tile can turn this hotel into one.": "玩家 1 · 放置F4\n单独住一家旅馆还没有连锁店 但隔壁的瓷砖 可以把酒店变成一家",
         "Player 1 · End turn\nEnd the turn. There are no active chains to invest in yet.": "玩家 1 · 结束回合\n转折结束。还没有活跃的连锁投资。",
         "Player 2 · Place F3 → Found Tower\nThe neighboring hotel founds Tower. The founder receives a free share.": "玩家 2 · 放置F3 → 创立Tower\n附近的酒店找到了塔楼创始人免费获得股份。",
-        "Player 2 · Place C2\nThis play will trigger final scoring. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "玩家 2 · 放置C2\n这一步将触发最终计分。 这一步之后，按座位顺序，最终总计将为10000 / 12800。 玩家2将获胜。"
+        "Player 2 · Place C2\nThe result will depend on cash and the final value of hotel shares. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win.": "玩家 2 · 放置C2\n胜负将取决于现金和酒店股份的最终价值。 这一步之后，按座位顺序，最终总计将为10000 / 12800。 玩家2将获胜。"
       },
       "client_strings": {
         "bag_line": "袋中牌数：{count}",
@@ -7000,7 +7000,7 @@
           "tile": 8,
           "chain": null
         },
-        "text": "Player 2 · Place C2\nThis play will trigger final scoring. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win."
+        "text": "Player 2 · Place C2\nThe result will depend on cash and the final value of hotel shares. After this play, the final totals will be 10000 / 12800 in seat order. Player 2 will win."
       }
     ]
   }

@@ -4372,7 +4372,7 @@
         "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "الأبيض يتقدم بيدق الملك إلى e4، مع أخذ مساحة في الوسط وفتح طريق للأسقف.",
         "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "يتحدى الأسود المركز بيدق على d5. يقف الآن قطريا بجانب البيدق الأبيض.",
         "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "الأبيض يلتقط على d5. تختفي كلا البيادق في الانفجار. قبل أي التقاط ، تحقق من القطع القريبة التي ستفقد أيضًا.",
-        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "حدد القطعة على d8 → خذ وفجّر على d2. الانفجار على D2 سيزيل أيضا الملك الأبيض على E1. ستمنح هذه الحركة الفوز لـ P2."
+        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "حدد القطعة على d8 → خذ وفجّر على d2. سيقضي الانفجار على d2 أيضاً على الملك الأبيض في e1. ستمنح هذه الحركة الفوز لـ P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ليس دورك",
@@ -4418,7 +4418,7 @@
         "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "White rückt die Bauerschaft des Königs auf e4, Raum in der Mitte und öffnet eine Route für den Bischof.",
         "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "Schwarz fordert das Zentrum mit einem Pfand auf d5 heraus. Es steht jetzt diagonal neben dem weißen Pfand.",
         "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "Weiße Einschlüsse auf d5. Beide Bauern verschwinden in der Explosion. Vor jeder Einschlag, überprüfen Sie, welche in der Nähe Stücke würden auch verloren gehen.",
-        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "Figur auf d8 auswählen → Auf d2 schlagen und sprengen. Die Explosion auf d2 wird auch den weißen König auf e1 entfernen. Mit diesem Zug gewinnt P2."
+        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "Figur auf d8 auswählen → Auf d2 schlagen und sprengen. Die Explosion auf d2 beseitigt auch den weißen König auf e1. Mit diesem Zug gewinnt P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "du bist nicht dran",
@@ -4464,7 +4464,7 @@
         "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "White avanza el peón del rey a e4, tomando espacio en el centro y abriendo una ruta para el obispo.",
         "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "El negro desafía el centro con un peón en d5. Ahora se encuentra diagonalmente junto al peón blanco.",
         "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "Capturas blancas en d5. Ambos peones desaparecen en la explosión. Antes de cualquier captura, compruebe qué piezas cercanas también se perderían.",
-        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "Seleccionar pieza en d8 → Capturar y explotar en d2. La explosión en d2 también eliminará el rey blanco en e1. Esta jugada dará la victoria a P2."
+        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "Seleccionar pieza en d8 → Capturar y explotar en d2. La explosión en d2 eliminará también al rey blanco de e1. Esta jugada dará la victoria a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "no es tu turno",
@@ -4510,7 +4510,7 @@
         "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "White avance le pion du roi à e4, prenant place au centre et ouvrant une route pour l'évêque.",
         "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "Le noir défie le centre avec un pion sur d5. Il se tient maintenant diagonalement à côté du pion blanc.",
         "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "Les deux pions disparaissent dans l'explosion. Avant toute capture, vérifiez quelles pièces voisines seraient également perdues.",
-        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "Choisir la pièce en d8 → Capturer et exploser en d2. L'explosion sur d2 va également enlever le roi blanc sur e1. Ce coup donnera la victoire à P2."
+        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "Choisir la pièce en d8 → Capturer et exploser en d2. L’explosion en d2 emportera aussi le roi blanc en e1. Ce coup donnera la victoire à P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "ce n'est pas votre tour",
@@ -4556,7 +4556,7 @@
         "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "सफेद प्रभाग को E4 में राजा के पैदल प्रगति, केंद्र में जगह ले और बिशप के लिए एक मार्ग खोलने.",
         "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "अब यह सफेद पैदल के पास ही एकदम सीधी तरह खड़ा है ।",
         "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "D5 पर सफेद कैप्चर. दोनों पैदल विस्फोट में गायब हो जाते हैं. किसी भी कैप्चर से पहले, जाँच कीजिए कि पास के टुकड़े भी गुम हो जाएँगे.",
-        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "d8 की गोटी चुनें → d2 पर मारें और विस्फोट करें. D2 पर विस्फोट भी u1 में सफेद राजा को हटा देगा. इस चाल से P2 जीतेंगे।"
+        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "d8 की गोटी चुनें → d2 पर मारें और विस्फोट करें. d2 के विस्फोट से e1 का सफ़ेद राजा भी हट जाएगा। इस चाल से P2 जीतेंगे।"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "यह आपकी बारी नहीं है",
@@ -4602,7 +4602,7 @@
         "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "White avança o peão do rei para e4, tomando espaço no centro e abrindo uma rota para o bispo.",
         "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "Preto desafia o centro com um peão em d5. Ele agora está diagonal ao lado do peão branco.",
         "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "Capturas brancas em d5. Ambos os peões desaparecem na explosão. Antes de qualquer captura, verifique quais peças próximas também seriam perdidas.",
-        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "Selecionar peça em d8 → Capturar e explodir em d2. A explosão em d2 também removerá o rei branco em e1. Esta jogada dará a vitória a P2."
+        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "Selecionar peça em d8 → Capturar e explodir em d2. A explosão em d2 também eliminará o rei branco em e1. Esta jogada dará a vitória a P2."
       },
       "client_strings": {
         "server_it_is_not_your_turn": "não é a sua vez",
@@ -4648,7 +4648,7 @@
         "White advances the king's pawn to e4, taking space in the center and opening a route for the bishop.": "白种人把国王的棋子推进到4 占据中间的空位 开辟主教的路线",
         "Black challenges the center with a pawn on d5. It now stands diagonally beside the white pawn.": "黑人用D5上的棋子挑战中心,现在它站在白棋旁。",
         "White captures on d5. Both pawns disappear in the explosion. Before any capture, check which nearby pieces would also be lost.": "白捕获在 d5. 爆炸中两个棋子消失。 在任何捕获之前, 检查附近哪些碎片也会丢失 。",
-        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "选择 d8 上的棋子 → 在 d2 吃子并引爆. D2上的爆炸也会将e1上的白色国王移走 这一步将让 P2 获胜。"
+        "Select piece on d8 → Capture and explode on d2. The explosion on d2 will also remove the white king on e1. This move will give P2 the win.": "选择 d8 上的棋子 → 在 d2 吃子并引爆. d2 的爆炸也会波及 e1，炸掉白王。 这一步将让 P2 获胜。"
       },
       "client_strings": {
         "server_it_is_not_your_turn": "还没轮到你",

@@ -313,9 +313,9 @@ test('browser Back from a local match restores its game detail screen and play c
 
 test('walkthrough remote autoplays silent moves and waits before the winning move',async({page,request})=>{
   const created=await game(request,uniqueName('Walkthrough playback'));
-  // Use a five-move Tic-tac-toe line with an intervening silent move.
-  const moves=[4,0,1,3,7];
-  const captions=['Take the center.','Claim a corner.','Threaten the middle column.',null,'Complete the middle column to win.'];
+  // Three silent replies separate the opening from the winning move.
+  const moves=[4,0,2,6,3,7,5];
+  const captions=['Take the center.','Claim a corner.','Threaten the diagonal.',null,null,null,'Complete the middle row to win.'];
   created.walkthrough={steps:[{text:'Make a line of three.'},...moves.map((cell,index)=>({move:{cell},text:captions[index]}))]};
   await page.route(url=>url.pathname===`/games/${created.id}`||url.pathname===`/games/${created.id}/versions/${created.version}`,route=>route.fulfill({json:created}));
   await page.goto(`/portal#game=${created.id}`);
@@ -325,13 +325,17 @@ test('walkthrough remote autoplays silent moves and waits before the winning mov
     await next.click();await expect(caption).toHaveText(text!);
   }
   await next.click();
-  await expect(page.getByTestId('history-play')).toBeVisible();
-  await expect(caption).toHaveText(captions[4]!,{timeout:20000});
+  const remotePlay=page.getByTestId('history-play');
+  await expect(remotePlay).toHaveAccessibleName('Pause history');
+  await remotePlay.click();await expect(remotePlay).toHaveAccessibleName('Play history');
+  await page.getByTestId('history-next').click();
+  await remotePlay.click();
+  await expect(caption).toHaveText(captions[6]!,{timeout:20000});
   await next.click();await expect(caption).toHaveText('Match finished');
-  await page.getByTestId('walkthrough-back').click();await expect(caption).toHaveText(captions[4]!);
+  await page.getByTestId('walkthrough-back').click();await expect(caption).toHaveText(captions[6]!);
   await page.getByTestId('walkthrough-back').click();
   await page.getByTestId('history-start').click();await expect(caption).toHaveText(captions[2]!);
-  await next.click();await page.getByTestId('history-end').click();await expect(caption).toHaveText(captions[4]!);
+  await next.click();await page.getByTestId('history-end').click();await expect(caption).toHaveText(captions[6]!);
 });
 
 test('full localized instructions remain available between public turns, at game end and read-only replay',async({page,request})=>{

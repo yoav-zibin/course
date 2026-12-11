@@ -1274,7 +1274,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "اللاعب 1 · اجمع الخشب (+2)\nجمع اثنين من الخشب. يحتاج البناء إلى كل من الخشب والحجر.",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "اللاعب 2 · اجمع الحجر (+2)\nالخصم يختار الحجر. أخذ مساحة يؤثر على ما يمكن للعامل الآخر استخدام هذه الجولة.",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "اللاعب 1 · اجمع الحجر (+2)\nجمع الحجر المفقود. سوف اثنين من الخشب واثنين من الحجر دفع لبناء خمس نقاط.",
-        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThis play will trigger final scoring. The final scores will be 5 / 9 in seat order. Player 2 will win.": "اللاعب 2 · تاجر (2 ذهب + 1 خشب = 4 نقاط)\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 5 / 9 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
+        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThe result will depend on the victory points earned from worker placements. The final scores will be 5 / 9 in seat order. Player 2 will win.": "اللاعب 2 · تاجر (2 ذهب + 1 خشب = 4 نقاط)\nستتحدد النتيجة بحسب نقاط النصر المكتسبة من وضع العمال. ستكون النقاط النهائية 5 / 9 بحسب ترتيب المقاعد. سيفوز اللاعب 2."
       },
       "client_strings": {
         "over_draw": "تعادل: {names}.",
@@ -1319,7 +1319,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "Spieler 1 · Holz sammeln (+2)\nSammeln Sie zwei Holz. Ein Bau braucht sowohl Holz und Stein.",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "Spieler 2 · Stein sammeln (+2)\nDer Gegner wählt Stein. Die Aufnahme eines Raumes beeinflusst, was der andere Arbeiter diese Runde verwenden kann.",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "Spieler 1 · Stein sammeln (+2)\nSammeln Sie den fehlenden Stein. Zwei Holz und zwei Stein wird für einen Fünf-Punkte-Bau bezahlen.",
-        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThis play will trigger final scoring. The final scores will be 5 / 9 in seat order. Player 2 will win.": "Spieler 2 · Handeln (2 Gold + 1 Holz = 4 Punkte)\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 5 / 9 betragen. Spieler 2 wird gewinnen."
+        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThe result will depend on the victory points earned from worker placements. The final scores will be 5 / 9 in seat order. Player 2 will win.": "Spieler 2 · Handeln (2 Gold + 1 Holz = 4 Punkte)\nFür das Ergebnis zählt der Ertrag der Arbeitereinsätze in Siegpunkten. Die Endstände werden in Sitzreihenfolge 5 / 9 betragen. Spieler 2 wird gewinnen."
       },
       "client_strings": {
         "over_draw": "Unentschieden: {names}.",
@@ -1364,7 +1364,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "Jugador 1 · Recoger madera (+2)\nRecoge dos maderas. Una construcción necesita tanto madera como piedra.",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "Jugador 2 · Recoger piedra (+2)\nEl oponente elige la piedra. Tomar un espacio afecta lo que el otro trabajador puede utilizar esta ronda.",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "Jugador 1 · Recoger piedra (+2)\nRecoge la piedra que falta. Dos de madera y dos de piedra pagarán por una construcción de cinco puntos.",
-        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThis play will trigger final scoring. The final scores will be 5 / 9 in seat order. Player 2 will win.": "Jugador 2 · Comerciar (2 oro + 1 madera = 4 puntos)\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 5 / 9, en orden de asiento. Ganará el jugador 2."
+        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThe result will depend on the victory points earned from worker placements. The final scores will be 5 / 9 in seat order. Player 2 will win.": "Jugador 2 · Comerciar (2 oro + 1 madera = 4 puntos)\nEl resultado dependerá de los puntos ganados al colocar trabajadores. Las puntuaciones finales serán 5 / 9, en orden de asiento. Ganará el jugador 2."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -1409,7 +1409,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "Joueur 1 · Récolter du bois (+2)\nRecueillir deux bois. Une construction a besoin à la fois de bois et de pierre.",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "Joueur 2 · Récolter de la pierre (+2)\nL'adversaire choisit la pierre. Prendre un espace affecte ce que l'autre travailleur peut utiliser ce tour.",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "Joueur 1 · Récolter de la pierre (+2)\nRassemblez la pierre manquante. Deux bois et deux pierres paieront pour une construction en cinq points.",
-        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThis play will trigger final scoring. The final scores will be 5 / 9 in seat order. Player 2 will win.": "Joueur 2 · Commercer (2 or + 1 bois = 4 points)\nCe coup déclenchera le décompte final. Les scores finaux seront de 5 / 9, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
+        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThe result will depend on the victory points earned from worker placements. The final scores will be 5 / 9 in seat order. Player 2 will win.": "Joueur 2 · Commercer (2 or + 1 bois = 4 points)\nLe résultat dépendra de la valeur des placements d’ouvriers en points de victoire. Les scores finaux seront de 5 / 9, dans l’ordre des joueurs. Le joueur 2 remportera la partie."
       },
       "client_strings": {
         "over_draw": "Égalité : {names}.",
@@ -1454,7 +1454,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "खिलाड़ी 1 · लकड़ी जुटाएँ (+2)\nदो पेड़ों को इकट्ठा करें एक इमारत को लकड़ी और पत्थर दोनों की आवश्यकता होती है।",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "खिलाड़ी 2 · पत्थर जुटाएँ (+2)\nविरोधी पत्थर चुनते हैं। एक स्थान लेने से प्रभावित होता है कि दूसरे श्रमिकों को इस दौर में क्या उपयोग किया जा सकता है।",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "खिलाड़ी 1 · पत्थर जुटाएँ (+2)\nखोए हुए पत्थर को इकट्ठा करें दो लकड़ी और दो पत्थर एक पांच-पॉइंट निर्माण के लिए भुगतान करेंगे।",
-        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThis play will trigger final scoring. The final scores will be 5 / 9 in seat order. Player 2 will win.": "खिलाड़ी 2 · व्यापार (2 सोना + 1 लकड़ी = 4 अंक)\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 5 / 9 होंगे। खिलाड़ी 2 जीतेगा।"
+        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThe result will depend on the victory points earned from worker placements. The final scores will be 5 / 9 in seat order. Player 2 will win.": "खिलाड़ी 2 · व्यापार (2 सोना + 1 लकड़ी = 4 अंक)\nनतीजा कामगारों को लगाने से मिले जीत के अंक से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 5 / 9 होंगे। खिलाड़ी 2 जीतेगा।"
       },
       "client_strings": {
         "over_draw": "बराबरी: {names}।",
@@ -1499,7 +1499,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "Jogador 1 · Recolher madeira (+2)\nRecolha duas madeiras. Uma construção precisa de madeira e pedra.",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "Jogador 2 · Recolher pedra (+2)\nO oponente escolhe a pedra. Tomar um espaço afeta o que o outro trabalhador pode usar esta rodada.",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "Jogador 1 · Recolher pedra (+2)\nRecolha a pedra que falta. Duas madeiras e duas pedras vão pagar por uma construção de cinco pontos.",
-        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThis play will trigger final scoring. The final scores will be 5 / 9 in seat order. Player 2 will win.": "Jogador 2 · Comerciar (2 ouro + 1 madeira = 4 pontos)\nEsta jogada dará início à contagem final. Os placares finais serão 5 / 9, na ordem dos assentos. O jogador 2 vencerá."
+        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThe result will depend on the victory points earned from worker placements. The final scores will be 5 / 9 in seat order. Player 2 will win.": "Jogador 2 · Comerciar (2 ouro + 1 madeira = 4 pontos)\nO resultado dependerá de os pontos de vitória obtidos ao colocar trabalhadores. Os placares finais serão 5 / 9, na ordem dos assentos. O jogador 2 vencerá."
       },
       "client_strings": {
         "over_draw": "Empate: {names}.",
@@ -1544,7 +1544,7 @@
         "Player 1 · Gather wood (+2)\nCollect two wood. A build needs both wood and stone.": "玩家 1 · 采集木材（+2）\n收集两根木头建筑需要木头和石头。",
         "Player 2 · Gather stone (+2)\nThe opponent chooses stone. Taking a space affects what the other worker can use this round.": "玩家 2 · 采集石头（+2）\n对手选择石头。 占据空间会影响其他工人使用这轮工作的能力。",
         "Player 1 · Gather stone (+2)\nCollect the missing stone. Two wood and two stone will pay for a five-point build.": "玩家 1 · 采集石头（+2）\n收集丢失的石头。两块木头和两块石头 将支付一个五点建筑的费用",
-        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThis play will trigger final scoring. The final scores will be 5 / 9 in seat order. Player 2 will win.": "玩家 2 · 交易（2黄金+1木材=4分）\n这一步将触发最终计分。 按座位顺序，最终得分将为5 / 9。 玩家2将获胜。"
+        "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThe result will depend on the victory points earned from worker placements. The final scores will be 5 / 9 in seat order. Player 2 will win.": "玩家 2 · 交易（2黄金+1木材=4分）\n胜负将取决于派遣工人所得的胜利点。 按座位顺序，最终得分将为5 / 9。 玩家2将获胜。"
       },
       "client_strings": {
         "over_draw": "平局：{names}。",
@@ -1636,7 +1636,7 @@
         "move": {
           "spot": 4
         },
-        "text": "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThis play will trigger final scoring. The final scores will be 5 / 9 in seat order. Player 2 will win."
+        "text": "Player 2 · Trade (2 gold + 1 wood = 4 points)\nThe result will depend on the victory points earned from worker placements. The final scores will be 5 / 9 in seat order. Player 2 will win."
       }
     ]
   }

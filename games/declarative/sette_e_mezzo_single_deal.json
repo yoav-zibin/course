@@ -2159,7 +2159,7 @@
         "Get as close to seven and a half as you can without exceeding it.": "الحصول على أقرب ما إلى سبعة ونصف كما يمكنك دون تجاوز ذلك.",
         "Stand with the first hand. This freezes its total and avoids busting on the next card.": "الوقوف مع اليد الأولى. هذا يتجمد مجموع وتجنب خرق على البطاقة التالية.",
         "Draw a card. Draw against the standing hand. The court card adds half a point, enough to move the banker ahead.": "اسحب ورقة. اسحب أمام اليد التي توقفت. تضيف ورقة الصورة نصف نقطة فيتقدم الموزع.",
-        "Stand. Stand to keep the higher total without risking a bust. This move will give P2 the win.": "توقّف. توقف لتحافظ على المجموع الأعلى دون المجازفة بتجاوز الحد. ستمنح هذه الحركة الفوز لـ P2."
+        "Stand at four and a half. The challenger stopped at four, so keeping this hand will win the deal for the banker.": "توقف عند أربع نقاط ونصف. توقف المتحدي عند أربع، لذا سيفوز الموزع إن احتفظ بيده."
       },
       "client_strings": {
         "server_illegal_move": "نقلة غير قانونية",
@@ -2200,7 +2200,7 @@
         "Get as close to seven and a half as you can without exceeding it.": "So nah wie siebeneinhalb wie möglich, ohne es zu überschreiten.",
         "Stand with the first hand. This freezes its total and avoids busting on the next card.": "Steh mit der ersten Hand. Dies friert seine Gesamtsumme und vermeidet Büsten auf der nächsten Karte.",
         "Draw a card. Draw against the standing hand. The court card adds half a point, enough to move the banker ahead.": "Karte ziehen. Ziehe gegen die stehende Hand. Die Bildkarte bringt einen halben Punkt und damit der Bank die Führung.",
-        "Stand. Stand to keep the higher total without risking a bust. This move will give P2 the win.": "Halten. Passe, um den höheren Wert zu behalten und kein Überkaufen zu riskieren. Mit diesem Zug gewinnt P2."
+        "Stand at four and a half. The challenger stopped at four, so keeping this hand will win the deal for the banker.": "Bleibe bei viereinhalb. Der Herausforderer steht bei vier, also gewinnt die Bank mit dieser Hand."
       },
       "client_strings": {
         "server_illegal_move": "ungültiger Zug",
@@ -2241,7 +2241,7 @@
         "Get as close to seven and a half as you can without exceeding it.": "Acércate lo más posible a siete y medio sin excederlo.",
         "Stand with the first hand. This freezes its total and avoids busting on the next card.": "Estar de pie con la primera mano. Esto congela su total y evita reventar en la siguiente tarjeta.",
         "Draw a card. Draw against the standing hand. The court card adds half a point, enough to move the banker ahead.": "Robar una carta. Roba frente a la mano plantada. La figura suma medio punto y pone al banquero en cabeza.",
-        "Stand. Stand to keep the higher total without risking a bust. This move will give P2 the win.": "Plantarse. Plántate para conservar el total más alto sin arriesgarte a pasarte. Esta jugada dará la victoria a P2."
+        "Stand at four and a half. The challenger stopped at four, so keeping this hand will win the deal for the banker.": "Plántate con cuatro y medio. El rival se plantó con cuatro, así que la banca ganará conservando esta mano."
       },
       "client_strings": {
         "server_illegal_move": "jugada ilegal",
@@ -2282,7 +2282,7 @@
         "Get as close to seven and a half as you can without exceeding it.": "Obtenez aussi près de sept et demi que vous pouvez sans l'excéder.",
         "Stand with the first hand. This freezes its total and avoids busting on the next card.": "Tenez-vous à la première main. Cela fige son total et évite de se faire sauter sur la carte suivante.",
         "Draw a card. Draw against the standing hand. The court card adds half a point, enough to move the banker ahead.": "Tirer une carte. Piochez contre la main arrêtée. La figure ajoute un demi-point et fait passer la banque devant.",
-        "Stand. Stand to keep the higher total without risking a bust. This move will give P2 the win.": "Rester. Restez pour garder le meilleur total sans risquer de dépasser la limite. Ce coup donnera la victoire à P2."
+        "Stand at four and a half. The challenger stopped at four, so keeping this hand will win the deal for the banker.": "Restez à quatre et demi. L’adversaire s’est arrêté à quatre, donc la banque gagnera en gardant cette main."
       },
       "client_strings": {
         "server_illegal_move": "coup illégal",
@@ -2323,7 +2323,7 @@
         "Get as close to seven and a half as you can without exceeding it.": "आप बहुत से बिना यह के के करीब सात और आधा के रूप में हो जाओ.",
         "Stand with the first hand. This freezes its total and avoids busting on the next card.": "पहले हाथ से खड़े रहिए ।",
         "Draw a card. Draw against the standing hand. The court card adds half a point, enough to move the banker ahead.": "एक पत्ता लें. दूसरा हाथ थम चुका है। तस्वीर वाले पत्ते का आधा अंक बैंकर को आगे कर देगा।",
-        "Stand. Stand to keep the higher total without risking a bust. This move will give P2 the win.": "रुकें. आगे पत्ता न लेकर बढ़त बचाएँ और सीमा पार होने का जोखिम टालें। इस चाल से P2 जीतेंगे।"
+        "Stand at four and a half. The challenger stopped at four, so keeping this hand will win the deal for the banker.": "साढ़े चार पर रुकें। चुनौती देने वाला चार पर रुक चुका है, इसलिए यह हाथ रखने से बैंकर जीतेंगे।"
       },
       "client_strings": {
         "server_illegal_move": "अमान्य चाल",
@@ -2364,7 +2364,7 @@
         "Get as close to seven and a half as you can without exceeding it.": "Chega o mais perto de sete e meio que puderes sem exceder.",
         "Stand with the first hand. This freezes its total and avoids busting on the next card.": "Fique de pé com a primeira mão. Isto congela o seu total e evita quebrar no próximo cartão.",
         "Draw a card. Draw against the standing hand. The court card adds half a point, enough to move the banker ahead.": "Comprar uma carta. Compre contra a mão que parou. A figura soma meio ponto, colocando o banco à frente.",
-        "Stand. Stand to keep the higher total without risking a bust. This move will give P2 the win.": "Parar. Pare para manter o total mais alto sem correr o risco de estourar. Esta jogada dará a vitória a P2."
+        "Stand at four and a half. The challenger stopped at four, so keeping this hand will win the deal for the banker.": "Pare com quatro e meio. O desafiante parou com quatro, então o banco vencerá mantendo esta mão."
       },
       "client_strings": {
         "server_illegal_move": "jogada ilegal",
@@ -2405,7 +2405,7 @@
         "Get as close to seven and a half as you can without exceeding it.": "尽量接近7个半 且不超出它",
         "Stand with the first hand. This freezes its total and avoids busting on the next card.": "站在第一手,它冻结了它的总数, 避免了下一张卡片被打碎。",
         "Draw a card. Draw against the standing hand. The court card adds half a point, enough to move the banker ahead.": "抽一张牌. 对方已停牌。庄家抽到一张人头牌，加半点后反超。",
-        "Stand. Stand to keep the higher total without risking a bust. This move will give P2 the win.": "停牌. 停牌守住较高的点数，避免爆牌。 这一步将让 P2 获胜。"
+        "Stand at four and a half. The challenger stopped at four, so keeping this hand will win the deal for the banker.": "在四点半停牌。对手只有四点，庄家保持当前手牌就会赢。"
       },
       "client_strings": {
         "server_illegal_move": "无效操作",
@@ -2548,7 +2548,7 @@
         "move": {
           "action": "stand"
         },
-        "text": "Stand. Stand to keep the higher total without risking a bust. This move will give P2 the win."
+        "text": "Stand at four and a half. The challenger stopped at four, so keeping this hand will win the deal for the banker."
       }
     ]
   }

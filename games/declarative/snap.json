@@ -887,7 +887,7 @@
         "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "Jugador 1 · Voltear\nVoltea la primera carta para establecer el rango a observar.",
         "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "Jugador 2 · Voltear\nLa siguiente carta coincide con su rango. Los palos no tienen que coincidir.",
         "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "Jugador 1\nLlamar a Snap para recoger la pila. Un rango diferente en el segundo giro habría hecho esta reclamación un error.",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "Jugador 2 · Voltear\nLa pila rival quedará vacía, sin cartas que voltear. Ganará el jugador 1."
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "Jugador 2 · Voltear\nSolo al jugador 1 le quedarán cartas por voltear. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Snap",
@@ -914,7 +914,7 @@
         "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "Joueur 1 · Retourner\nDépliez la première carte pour établir le rang à surveiller.",
         "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "Joueur 2 · Retourner\nLa carte suivante correspond à son rang. Les vêtements n'ont pas à correspondre.",
         "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "Joueur 1\nAppelez Snap pour récupérer la pile. Un rang différent sur le deuxième tour aurait fait cette revendication une erreur.",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "Joueur 2 · Retourner\nLe paquet de l’adversaire sera vide, sans autre carte à retourner. Le joueur 1 remportera la partie."
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "Joueur 2 · Retourner\nSeul le joueur 1 aura encore des cartes à retourner. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Snap",
@@ -941,7 +941,7 @@
         "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "Spieler 1 · Aufdecken\nDrehen Sie die erste Karte, um den zu beobachtenden Rang zu ermitteln.",
         "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "Spieler 2 · Aufdecken\nDie nächste Karte entspricht ihrem Rang. Anzüge müssen nicht übereinstimmen.",
         "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "Spieler 1\nRufen Sie Snap, um den Stapel zu sammeln. Ein anderer Rang auf dem zweiten Flip hätte diese Behauptung einen Fehler gemacht.",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "Spieler 2 · Aufdecken\nDer gegnerische Stapel wird leer sein. Es bleibt keine Karte mehr zum Aufdecken. Spieler 1 wird gewinnen."
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "Spieler 2 · Aufdecken\nNur Spieler 1 wird noch Karten zum Aufdecken haben. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Snap",
@@ -968,7 +968,7 @@
         "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "Jogador 1 · Virar\nVire a primeira carta para estabelecer a posição a observar.",
         "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "Jogador 2 · Virar\nA próxima carta corresponde à sua posição. Os fatos não têm de corresponder.",
         "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "Jogador 1\nChame Snap para recolher a pilha. Um ranking diferente no segundo flip teria feito esta reivindicação um erro.",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "Jogador 2 · Virar\nO monte adversário ficará vazio, sem carta para virar. O jogador 1 vencerá."
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "Jogador 2 · Virar\nApenas o jogador 1 ainda terá cartas para virar. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Snap",
@@ -995,7 +995,7 @@
         "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "玩家 1 · 翻牌\n翻转第一个牌以建立要观看的军衔 。",
         "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "玩家 2 · 翻牌\n下一张牌与其名牌相符西装不必匹配 。",
         "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "玩家 1 · 抢牌\n打电话去收集堆积物第二次翻转的级别不同,会使这项索赔成为错误。",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "玩家 2 · 翻牌\n对手的牌堆将空掉，无牌可翻。 玩家1将获胜。"
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "玩家 2 · 翻牌\n只有玩家1还有牌可翻。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "Snap",
@@ -1022,7 +1022,7 @@
         "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "खिलाड़ी 1 · पलटें\nप्रथम कार्ड को फ्लैट करें ताकि देखने के लिए रैंक निर्धारित किया जा सके।",
         "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "खिलाड़ी 2 · पलटें\nअगला कार्ड अपने रैंक के अनुरूप है। स्विट्जरलैंड को मैच नहीं करना चाहिए।",
         "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "खिलाड़ी 1 · स्नैप\nस्नैप कॉल करें ताकि बैटरी इकट्ठा हो सके। दूसरे फ्लिप पर एक अलग रैंकिंग ने इस दावे को एक गलती बना दिया होगा।",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "खिलाड़ी 2 · पलटें\nप्रतिद्वंद्वी की गड्डी खाली हो जाएगी और पलटने के लिए कोई पत्ता नहीं बचेगा। खिलाड़ी 1 जीतेगा।"
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "खिलाड़ी 2 · पलटें\nसिर्फ खिलाड़ी 1 के पास पलटने के लिए पत्ते बचेंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "Snap",
@@ -1049,7 +1049,7 @@
         "Player 1 · Flip\nFlip the first card to establish the rank to watch.": "اللاعب 1 · اقلب\nاقلب البطاقة الأولى لإنشاء رتبة لمشاهدة.",
         "Player 2 · Flip\nThe next card matches its rank. Suits do not have to match.": "اللاعب 2 · اقلب\nالبطاقة التالية تطابق رتبته. البدلات لا يجب أن تتطابق.",
         "Player 1\nCall Snap to collect the pile. A different rank on the second flip would have made this claim a mistake.": "اللاعب 1 · سناب\nاتصل بـ Snap لجمع الكومة. رتبة مختلفة على الوجه الثاني ستجعل هذا الادعاء خطأ.",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "اللاعب 2 · اقلب\nستفرغ كومة الخصم، فلا تبقى لديه ورقة ليقلبها. سيفوز اللاعب 1."
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "اللاعب 2 · اقلب\nستتبقى لدى اللاعب 1 وحده أوراق ليقلبها. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "Snap",
@@ -1758,7 +1758,7 @@
         "move": {
           "action": "flip"
         },
-        "text": "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win."
+        "text": "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win."
       }
     ],
     "seed": 14

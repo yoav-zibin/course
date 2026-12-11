@@ -869,7 +869,7 @@
         "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "Jugador 1 · Voltear\nVoltear una carta ordinaria en el montón compartido. Abofetear ahora ganaría una penalización.",
         "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "Jugador 2 · Voltear\nEl siguiente giro revela un jack. Un jugador puede ahora reclamar cada carta debajo de él.",
         "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "Jugador 1 · Golpear\nAbofetea el gato y recoge toda la pila. La pila se limpia y se voltea curriculum vitae.",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "Jugador 2 · Voltear\nLa pila rival quedará vacía, sin cartas que voltear. Ganará el jugador 1."
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "Jugador 2 · Voltear\nSolo al jugador 1 le quedarán cartas por voltear. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "Slapjack",
@@ -896,7 +896,7 @@
         "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "Joueur 1 · Retourner\nDéposez une carte ordinaire sur la pile partagée. Slapping gagnerait maintenant une pénalité.",
         "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "Joueur 2 · Retourner\nLe prochain tour révèle un jack. Un joueur peut maintenant réclamer chaque carte en dessous.",
         "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "Joueur 1 · Taper\nFrappez le jack et ramassez toute la pile. La pile s'efface et retourne les CV.",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "Joueur 2 · Retourner\nLe paquet de l’adversaire sera vide, sans autre carte à retourner. Le joueur 1 remportera la partie."
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "Joueur 2 · Retourner\nSeul le joueur 1 aura encore des cartes à retourner. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Slapjack",
@@ -923,7 +923,7 @@
         "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "Spieler 1 · Aufdecken\nDrehen Sie eine normale Karte auf den gemeinsamen Stapel. Slapping würde jetzt eine Strafe verdienen.",
         "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "Spieler 2 · Aufdecken\nDer nächste Flip zeigt einen Bube. Ein Spieler kann nun jede Karte darunter beanspruchen.",
         "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "Spieler 1 · Schlagen\nSchlagen Sie den Buben und sammeln Sie den ganzen Stapel. Der Stapel räumen und Flipping wieder.",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "Spieler 2 · Aufdecken\nDer gegnerische Stapel wird leer sein. Es bleibt keine Karte mehr zum Aufdecken. Spieler 1 wird gewinnen."
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "Spieler 2 · Aufdecken\nNur Spieler 1 wird noch Karten zum Aufdecken haben. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Slapjack",
@@ -950,7 +950,7 @@
         "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "Jogador 1 · Virar\nVire uma carta comum para a pilha compartilhada. Agora, o esfregar ganharia uma penalidade.",
         "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "Jogador 2 · Virar\nO próximo flip revela um valete. Um jogador agora pode reclamar cada carta por baixo dele.",
         "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "Jogador 1 · Bater\nBata o valete e recolher a pilha inteira. A pilha limpa e revirando retoma.",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "Jogador 2 · Virar\nO monte adversário ficará vazio, sem carta para virar. O jogador 1 vencerá."
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "Jogador 2 · Virar\nApenas o jogador 1 ainda terá cartas para virar. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Slapjack",
@@ -977,7 +977,7 @@
         "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "玩家 1 · 翻牌\n将普通卡片翻到共享的堆叠上。现在拍手会受到惩罚的",
         "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "玩家 2 · 翻牌\n下一个翻转显示一个插孔。现在一个玩家可以要求它下方的每张卡片。",
         "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "玩家 1 · 拍牌\n拍打杰克,收集整堆东西堆积物清理和翻转履历。",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "玩家 2 · 翻牌\n对手的牌堆将空掉，无牌可翻。 玩家1将获胜。"
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "玩家 2 · 翻牌\n只有玩家1还有牌可翻。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "Slapjack",
@@ -1004,7 +1004,7 @@
         "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "खिलाड़ी 1 · पलटें\nएक सामान्य कार्ड को साझा पैलेट पर फ्लैट करें। अब आराम करना एक जुर्माना कमाएगा।",
         "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "खिलाड़ी 2 · पलटें\nअगले फ्लिप एक जैक का खुलासा करता है। एक खिलाड़ी अब इसके नीचे प्रत्येक कार्ड का दावा कर सकता है।",
         "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "खिलाड़ी 1 · थपकी\nजॉक को स्लाइड करें और पूरे पैलेट को इकट्ठा करें। बैल साफ हो जाता है और फ्लिपिंग पुनरावृत्ति होती है।",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "खिलाड़ी 2 · पलटें\nप्रतिद्वंद्वी की गड्डी खाली हो जाएगी और पलटने के लिए कोई पत्ता नहीं बचेगा। खिलाड़ी 1 जीतेगा।"
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "खिलाड़ी 2 · पलटें\nसिर्फ खिलाड़ी 1 के पास पलटने के लिए पत्ते बचेंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "Slapjack",
@@ -1031,7 +1031,7 @@
         "Player 1 · Flip\nFlip an ordinary card onto the shared pile. Slapping now would earn a penalty.": "اللاعب 1 · اقلب\nاقلب بطاقة عادية على الكومة المشتركة. الصفع الآن سيكسب عقوبة.",
         "Player 2 · Flip\nThe next flip reveals a jack. A player can now claim every card underneath it.": "اللاعب 2 · اقلب\nالوجه التالي يكشف جاك. يمكن للاعب الآن المطالبة بكل بطاقة تحتها.",
         "Player 1 · Slap\nSlap the jack and collect the whole pile. The pile clears and flipping resumes.": "اللاعب 1 · اضرب\nصفعة جاك وجمع كومة كاملة. كومة مسح وتقليب يستأنف.",
-        "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win.": "اللاعب 2 · اقلب\nستفرغ كومة الخصم، فلا تبقى لديه ورقة ليقلبها. سيفوز اللاعب 1."
+        "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win.": "اللاعب 2 · اقلب\nستتبقى لدى اللاعب 1 وحده أوراق ليقلبها. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "Slapjack",
@@ -1700,7 +1700,7 @@
         "move": {
           "action": "flip"
         },
-        "text": "Player 2 · Flip\nThe opponent’s stack will be empty, with no card left to turn over. Player 1 will win."
+        "text": "Player 2 · Flip\nOnly Player 1 will still have cards to turn over. Player 1 will win."
       }
     ],
     "seed": 3

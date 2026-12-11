@@ -1363,7 +1363,7 @@
         "Player 1 · Ask P2 for 3\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "Jugador 1 · Pedir 3 a P2\nPídale al oponente un rango en su propia mano. Una solicitud exitosa le acerca a un conjunto completo.",
         "Player 2 · Ask P1 for 2\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "Jugador 2 · Pedir 2 a P1\nLa siguiente petición busca otro rango. Recuerde lo que un jugador pide, ya que eso revela algo sobre su mano.",
         "Player 1 · Ask P2 for 3\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "Jugador 1 · Pedir 3 a P2\nPregunta otra vez cuando las manos cambian. Cuatro de un tipo se puede reservar como un libro completado.",
-        "Player 1 · Ask P2 for J\nThis play will trigger final scoring. The final scores will be 9 / 4 in seat order. Player 1 will win.": "Jugador 1 · Pedir J a P2\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 9 / 4, en orden de asiento. Ganará el jugador 1."
+        "Player 1 · Ask P2 for J\nThe result will depend on the number of complete sets in front of each player. The final scores will be 9 / 4 in seat order. Player 1 will win.": "Jugador 1 · Pedir J a P2\nEl resultado dependerá de el número de grupos completos de cada jugador. Las puntuaciones finales serán 9 / 4, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -1469,7 +1469,7 @@
         "Player 1 · Ask P2 for 3\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "Joueur 1 · Demander des 3 à P2\nDemandez à l'adversaire un rang dans votre propre main. Une demande réussie vous rapproche d'un ensemble complet.",
         "Player 2 · Ask P1 for 2\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "Joueur 2 · Demander des 2 à P1\nLa demande suivante cherche un autre rang. Rappelez-vous ce qu'un joueur demande, car cela révèle quelque chose sur leur main.",
         "Player 1 · Ask P2 for 3\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "Joueur 1 · Demander des 3 à P2\nDemandez encore quand les mains changent. Quatre d'une sorte peut être mis de côté comme un livre terminé.",
-        "Player 1 · Ask P2 for J\nThis play will trigger final scoring. The final scores will be 9 / 4 in seat order. Player 1 will win.": "Joueur 1 · Demander des J à P2\nCe coup déclenchera le décompte final. Les scores finaux seront de 9 / 4, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
+        "Player 1 · Ask P2 for J\nThe result will depend on the number of complete sets in front of each player. The final scores will be 9 / 4 in seat order. Player 1 will win.": "Joueur 1 · Demander des J à P2\nLe résultat dépendra de la quantité de familles complètes devant chaque joueur. Les scores finaux seront de 9 / 4, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "text_0": "Déclaratif",
@@ -1575,7 +1575,7 @@
         "Player 1 · Ask P2 for 3\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "Spieler 1 · P2 nach 3 fragen\nFragen Sie den Gegner nach einem Rang in Ihrer eigenen Hand. Eine erfolgreiche Anfrage bringt Sie näher an ein komplettes Set.",
         "Player 2 · Ask P1 for 2\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "Spieler 2 · P1 nach 2 fragen\nDie nächste Anfrage sucht einen anderen Rang. Denken Sie daran, was ein Spieler verlangt, da das etwas über ihre Hand offenbart.",
         "Player 1 · Ask P2 for 3\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "Spieler 1 · P2 nach 3 fragen\nFragen Sie wieder, wie die Hände ändern. Vier von einer Art kann als abgeschlossenes Buch beiseite gestellt werden.",
-        "Player 1 · Ask P2 for J\nThis play will trigger final scoring. The final scores will be 9 / 4 in seat order. Player 1 will win.": "Spieler 1 · P2 nach J fragen\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 9 / 4 betragen. Spieler 1 wird gewinnen."
+        "Player 1 · Ask P2 for J\nThe result will depend on the number of complete sets in front of each player. The final scores will be 9 / 4 in seat order. Player 1 will win.": "Spieler 1 · P2 nach J fragen\nFür das Ergebnis zählt die Anzahl der vollständigen Sätze je Spieler. Die Endstände werden in Sitzreihenfolge 9 / 4 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "text_0": "Deklarativ",
@@ -1681,7 +1681,7 @@
         "Player 1 · Ask P2 for 3\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "Jogador 1 · Pedir 3 a P2\nPeça ao oponente uma classificação em sua própria mão. Um pedido bem sucedido traz-lhe mais perto de um conjunto completo.",
         "Player 2 · Ask P1 for 2\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "Jogador 2 · Pedir 2 a P1\nO próximo pedido procura outro ranking. Lembre-se do que um jogador pede, já que isso revela algo sobre a sua mão.",
         "Player 1 · Ask P2 for 3\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "Jogador 1 · Pedir 3 a P2\nPergunta novamente, à medida que as mãos mudam. Quatro de um tipo podem ser reservados como um livro completo.",
-        "Player 1 · Ask P2 for J\nThis play will trigger final scoring. The final scores will be 9 / 4 in seat order. Player 1 will win.": "Jogador 1 · Pedir J a P2\nEsta jogada dará início à contagem final. Os placares finais serão 9 / 4, na ordem dos assentos. O jogador 1 vencerá."
+        "Player 1 · Ask P2 for J\nThe result will depend on the number of complete sets in front of each player. The final scores will be 9 / 4 in seat order. Player 1 will win.": "Jogador 1 · Pedir J a P2\nO resultado dependerá de a quantidade de grupos completos de cada jogador. Os placares finais serão 9 / 4, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "text_0": "Declarativo",
@@ -1787,7 +1787,7 @@
         "Player 1 · Ask P2 for 3\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "玩家 1 · 向 P2 要 3\n请求中请求您在自己的手中要求一个级别。 成功的请求会让您更接近完整组合 。",
         "Player 2 · Ask P1 for 2\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "玩家 2 · 向 P1 要 2\n下一个请求要另找一个级别。 记住玩家要什么, 因为那暴露了他们手上的东西 。",
         "Player 1 · Ask P2 for 3\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "玩家 1 · 向 P2 要 3\n随手变化再问一次。 一种4种可以作为完成的书留作一本。",
-        "Player 1 · Ask P2 for J\nThis play will trigger final scoring. The final scores will be 9 / 4 in seat order. Player 1 will win.": "玩家 1 · 向 P2 要 J\n这一步将触发最终计分。 按座位顺序，最终得分将为9 / 4。 玩家1将获胜。"
+        "Player 1 · Ask P2 for J\nThe result will depend on the number of complete sets in front of each player. The final scores will be 9 / 4 in seat order. Player 1 will win.": "玩家 1 · 向 P2 要 J\n胜负将取决于每位玩家集齐的牌组数量。 按座位顺序，最终得分将为9 / 4。 玩家1将获胜。"
       },
       "client_strings": {
         "text_0": "声明式",
@@ -1893,7 +1893,7 @@
         "Player 1 · Ask P2 for 3\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "खिलाड़ी 1 · P2 से 3 माँगें\nअपने हाथ में एक रैंक के लिए प्रतिद्वंद्वी से पूछें। एक सफल अनुरोध आपको एक पूर्ण सेट के करीब लाता है।",
         "Player 2 · Ask P1 for 2\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "खिलाड़ी 2 · P1 से 2 माँगें\nअगली मांग एक और रैंक की तलाश में है। याद रखें कि एक खिलाड़ी क्या मांगता है, क्योंकि यह उनके हाथ के बारे में कुछ प्रकट करता है।",
         "Player 1 · Ask P2 for 3\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "खिलाड़ी 1 · P2 से 3 माँगें\nफिर से पूछें कि हाथ कैसे बदलते हैं। चार प्रकार की एक किताब को एक पूर्ण पुस्तक के रूप में अलग से रखा जा सकता है।",
-        "Player 1 · Ask P2 for J\nThis play will trigger final scoring. The final scores will be 9 / 4 in seat order. Player 1 will win.": "खिलाड़ी 1 · P2 से J माँगें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 9 / 4 होंगे। खिलाड़ी 1 जीतेगा।"
+        "Player 1 · Ask P2 for J\nThe result will depend on the number of complete sets in front of each player. The final scores will be 9 / 4 in seat order. Player 1 will win.": "खिलाड़ी 1 · P2 से J माँगें\nनतीजा हर खिलाड़ी के पूरे किए गए सेटों की संख्या से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 9 / 4 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "text_0": "घोषणात्मक",
@@ -1999,7 +1999,7 @@
         "Player 1 · Ask P2 for 3\nAsk the opponent for a rank in your own hand. A successful request brings you closer to a complete set.": "اللاعب 1 · اطلب 3 من P2\nاسأل الخصم عن رتبة في يدك. طلب ناجح يجعلك أقرب إلى مجموعة كاملة.",
         "Player 2 · Ask P1 for 2\nThe next request seeks another rank. Remember what a player asks for, since that reveals something about their hand.": "اللاعب 2 · اطلب 2 من P1\nالطلب التالي يسعى إلى رتبة أخرى. تذكر ما يطلبه اللاعب ، لأن ذلك يكشف شيئًا عن يده.",
         "Player 1 · Ask P2 for 3\nAsk again as the hands change. Four of a kind can be set aside as a completed book.": "اللاعب 1 · اطلب 3 من P2\nاسأل مرة أخرى كما تتغير اليدين. يمكن وضع أربعة من نوع جانبا ككتاب مكتمل.",
-        "Player 1 · Ask P2 for J\nThis play will trigger final scoring. The final scores will be 9 / 4 in seat order. Player 1 will win.": "اللاعب 1 · اطلب J من P2\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 9 / 4 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
+        "Player 1 · Ask P2 for J\nThe result will depend on the number of complete sets in front of each player. The final scores will be 9 / 4 in seat order. Player 1 will win.": "اللاعب 1 · اطلب J من P2\nستتحدد النتيجة بحسب عدد المجموعات المكتملة لدى كل لاعب. ستكون النقاط النهائية 9 / 4 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "text_0": "تصريحي",
@@ -2569,7 +2569,7 @@
           "target": 1,
           "rank": "J"
         },
-        "text": "Player 1 · Ask P2 for J\nThis play will trigger final scoring. The final scores will be 9 / 4 in seat order. Player 1 will win."
+        "text": "Player 1 · Ask P2 for J\nThe result will depend on the number of complete sets in front of each player. The final scores will be 9 / 4 in seat order. Player 1 will win."
       }
     ]
   }

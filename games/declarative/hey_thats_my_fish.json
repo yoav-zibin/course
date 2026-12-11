@@ -8578,7 +8578,7 @@
         "Player 1 · Place a penguin on floe 34\nPlace a penguin on a one-fish floe. Its starting position determines which lines it can use later.": "Jugador 1 · Colocar un pingüino en el témpano 34\nColocar un pingüino en un solo pez. Su posición de partida determina qué líneas puede utilizar más adelante.",
         "Player 2 · Place a penguin on floe 49\nThe opponent claims another starting point. A penguin can block a route even before it moves.": "Jugador 2 · Colocar un pingüino en el témpano 49\nEl oponente reclama otro punto de partida. Un pingüino puede bloquear una ruta incluso antes de que se mueva.",
         "Player 1 · Place a penguin on floe 32\nPlace another penguin in a different area so your pieces can reach more fish.": "Jugador 1 · Colocar un pingüino en el témpano 32\nColoca otro pingüino en una zona diferente para que tus piezas puedan llegar a más peces.",
-        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThis play will trigger final scoring. The final scores will be 46 / 39 in seat order. Player 1 will win.": "Jugador 1 · Tu pingüino en el témpano 35 con 2 peces → Deslizar el pingüino al témpano 28\nEsta jugada dará paso al recuento final. Las puntuaciones finales serán 46 / 39, en orden de asiento. Ganará el jugador 1."
+        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThe result will depend on the fish collected before the last penguin runs out of moves. The final scores will be 46 / 39 in seat order. Player 1 will win.": "Jugador 1 · Tu pingüino en el témpano 35 con 2 peces → Deslizar el pingüino al témpano 28\nEl resultado dependerá de los peces recogidos antes de que el último pingüino quede sin movimientos. Las puntuaciones finales serán 46 / 39, en orden de asiento. Ganará el jugador 1."
       },
       "client_strings": {
         "title": "¡Oye, ese es mi pez!",
@@ -8641,7 +8641,7 @@
         "Player 1 · Place a penguin on floe 34\nPlace a penguin on a one-fish floe. Its starting position determines which lines it can use later.": "Joueur 1 · Placer un manchot sur la plaque 34\nPlacer un pingouin sur une floe à un poisson. Sa position de départ détermine les lignes qu'il peut utiliser plus tard.",
         "Player 2 · Place a penguin on floe 49\nThe opponent claims another starting point. A penguin can block a route even before it moves.": "Joueur 2 · Placer un manchot sur la plaque 49\nL'adversaire revendique un autre point de départ. Un pingouin peut bloquer une route avant même qu'il ne bouge.",
         "Player 1 · Place a penguin on floe 32\nPlace another penguin in a different area so your pieces can reach more fish.": "Joueur 1 · Placer un manchot sur la plaque 32\nPlacez un autre pingouin dans une autre zone afin que vos pièces puissent atteindre plus de poissons.",
-        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThis play will trigger final scoring. The final scores will be 46 / 39 in seat order. Player 1 will win.": "Joueur 1 · Votre manchot sur la plaque 35 avec 2 poissons → Faire glisser le manchot vers la plaque 28\nCe coup déclenchera le décompte final. Les scores finaux seront de 46 / 39, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
+        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThe result will depend on the fish collected before the last penguin runs out of moves. The final scores will be 46 / 39 in seat order. Player 1 will win.": "Joueur 1 · Votre manchot sur la plaque 35 avec 2 poissons → Faire glisser le manchot vers la plaque 28\nLe résultat dépendra de la quantité de poissons ramassés avant le blocage du dernier pingouin. Les scores finaux seront de 46 / 39, dans l’ordre des joueurs. Le joueur 1 remportera la partie."
       },
       "client_strings": {
         "title": "Hé, c'est mon poisson !",
@@ -8704,7 +8704,7 @@
         "Player 1 · Place a penguin on floe 34\nPlace a penguin on a one-fish floe. Its starting position determines which lines it can use later.": "Spieler 1 · Einen Pinguin auf Scholle 34 stellen\nLegen Sie einen Pinguin auf eine Einfischscholle. Seine Ausgangsposition bestimmt, welche Linien er später verwenden kann.",
         "Player 2 · Place a penguin on floe 49\nThe opponent claims another starting point. A penguin can block a route even before it moves.": "Spieler 2 · Einen Pinguin auf Scholle 49 stellen\nDer Gegner beansprucht einen weiteren Startpunkt. Ein Pinguin kann eine Route blockieren, noch bevor sie sich bewegt.",
         "Player 1 · Place a penguin on floe 32\nPlace another penguin in a different area so your pieces can reach more fish.": "Spieler 1 · Einen Pinguin auf Scholle 32 stellen\nPlatzieren Sie einen anderen Pinguin in einem anderen Bereich, damit Ihre Stücke mehr Fische erreichen können.",
-        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThis play will trigger final scoring. The final scores will be 46 / 39 in seat order. Player 1 will win.": "Spieler 1 · Dein Pinguin auf Scholle 35 mit 2 Fischen → Den Pinguin zu Scholle 28 gleiten lassen\nMit diesem Zug beginnt die Schlusswertung. Die Endstände werden in Sitzreihenfolge 46 / 39 betragen. Spieler 1 wird gewinnen."
+        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThe result will depend on the fish collected before the last penguin runs out of moves. The final scores will be 46 / 39 in seat order. Player 1 will win.": "Spieler 1 · Dein Pinguin auf Scholle 35 mit 2 Fischen → Den Pinguin zu Scholle 28 gleiten lassen\nFür das Ergebnis zählt die Zahl der gesammelten Fische, wenn der letzte Pinguin feststeckt. Die Endstände werden in Sitzreihenfolge 46 / 39 betragen. Spieler 1 wird gewinnen."
       },
       "client_strings": {
         "title": "Hey, das ist mein Fisch!",
@@ -8767,7 +8767,7 @@
         "Player 1 · Place a penguin on floe 34\nPlace a penguin on a one-fish floe. Its starting position determines which lines it can use later.": "Jogador 1 · Colocar um pinguim no bloco 34\nColoque um pinguim em um floe de um peixe. Sua posição de partida determina quais linhas pode usar mais tarde.",
         "Player 2 · Place a penguin on floe 49\nThe opponent claims another starting point. A penguin can block a route even before it moves.": "Jogador 2 · Colocar um pinguim no bloco 49\nO oponente reivindica outro ponto de partida. Um pinguim pode bloquear uma rota mesmo antes de se mover.",
         "Player 1 · Place a penguin on floe 32\nPlace another penguin in a different area so your pieces can reach more fish.": "Jogador 1 · Colocar um pinguim no bloco 32\nColoque outro pinguim em uma área diferente para que suas peças possam alcançar mais peixes.",
-        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThis play will trigger final scoring. The final scores will be 46 / 39 in seat order. Player 1 will win.": "Jogador 1 · Seu pinguim no bloco 35 com 2 peixes → Deslizar o pinguim para o bloco 28\nEsta jogada dará início à contagem final. Os placares finais serão 46 / 39, na ordem dos assentos. O jogador 1 vencerá."
+        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThe result will depend on the fish collected before the last penguin runs out of moves. The final scores will be 46 / 39 in seat order. Player 1 will win.": "Jogador 1 · Seu pinguim no bloco 35 com 2 peixes → Deslizar o pinguim para o bloco 28\nO resultado dependerá de os peixes recolhidos antes de o último pinguim ficar sem movimentos. Os placares finais serão 46 / 39, na ordem dos assentos. O jogador 1 vencerá."
       },
       "client_strings": {
         "title": "Ei, esse peixe é meu!",
@@ -8830,7 +8830,7 @@
         "Player 1 · Place a penguin on floe 34\nPlace a penguin on a one-fish floe. Its starting position determines which lines it can use later.": "玩家 1 · 在浮冰 34 上放一只企鹅\n把企鹅放在一头鱼的船上其起始位置决定它以后可以使用的线条。",
         "Player 2 · Place a penguin on floe 49\nThe opponent claims another starting point. A penguin can block a route even before it moves.": "玩家 2 · 在浮冰 49 上放一只企鹅\n对手声称另一个起点企鹅甚至在移动之前就能够堵住一条路线。",
         "Player 1 · Place a penguin on floe 32\nPlace another penguin in a different area so your pieces can reach more fish.": "玩家 1 · 在浮冰 32 上放一只企鹅\n将另一只企鹅放在另一块区域 以便你的碎片能钓到更多的鱼",
-        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThis play will trigger final scoring. The final scores will be 46 / 39 in seat order. Player 1 will win.": "玩家 1 · 你的企鹅在浮冰 35 上，有 2 条鱼 → 把企鹅滑到浮冰 28\n这一步将触发最终计分。 按座位顺序，最终得分将为46 / 39。 玩家1将获胜。"
+        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThe result will depend on the fish collected before the last penguin runs out of moves. The final scores will be 46 / 39 in seat order. Player 1 will win.": "玩家 1 · 你的企鹅在浮冰 35 上，有 2 条鱼 → 把企鹅滑到浮冰 28\n胜负将取决于最后一只企鹅无法移动之前收集的鱼数。 按座位顺序，最终得分将为46 / 39。 玩家1将获胜。"
       },
       "client_strings": {
         "title": "嘿，那是我的鱼！",
@@ -8893,7 +8893,7 @@
         "Player 1 · Place a penguin on floe 34\nPlace a penguin on a one-fish floe. Its starting position determines which lines it can use later.": "खिलाड़ी 1 · शिला 34 पर पेंगुइन रखो\nएक पेंगुइन को एक मछली के फ्लो पर रखें। इसकी प्रारंभिक स्थिति यह निर्धारित करती है कि वह बाद में कौन सी लाइनों का उपयोग कर सकती है।",
         "Player 2 · Place a penguin on floe 49\nThe opponent claims another starting point. A penguin can block a route even before it moves.": "खिलाड़ी 2 · शिला 49 पर पेंगुइन रखो\nविरोधी एक और शुरुआती बिंदु का दावा करते हैं। एक पिंग्वेन आगे बढ़ने से पहले भी एक मार्ग को अवरुद्ध कर सकता है।",
         "Player 1 · Place a penguin on floe 32\nPlace another penguin in a different area so your pieces can reach more fish.": "खिलाड़ी 1 · शिला 32 पर पेंगुइन रखो\nएक और पिंगिन को एक अलग क्षेत्र में रखें ताकि आपके टुकड़े अधिक मछली तक पहुंच सकें।",
-        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThis play will trigger final scoring. The final scores will be 46 / 39 in seat order. Player 1 will win.": "खिलाड़ी 1 · शिला 35 पर आपका पेंगुइन, जिस पर 2 मछलियाँ हैं → पेंगुइन को शिला 28 तक खिसकाओ\nइस चाल के बाद अंतिम अंक गिने जाएँगे। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 46 / 39 होंगे। खिलाड़ी 1 जीतेगा।"
+        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThe result will depend on the fish collected before the last penguin runs out of moves. The final scores will be 46 / 39 in seat order. Player 1 will win.": "खिलाड़ी 1 · शिला 35 पर आपका पेंगुइन, जिस पर 2 मछलियाँ हैं → पेंगुइन को शिला 28 तक खिसकाओ\nनतीजा आखिरी पेंगुइन के फँसने तक जमा की गई मछलियों की संख्या से तय होगा। खिलाड़ियों के बैठने के क्रम में अंतिम अंक 46 / 39 होंगे। खिलाड़ी 1 जीतेगा।"
       },
       "client_strings": {
         "title": "अरे, वह मेरी मछली है!",
@@ -8956,7 +8956,7 @@
         "Player 1 · Place a penguin on floe 34\nPlace a penguin on a one-fish floe. Its starting position determines which lines it can use later.": "اللاعب 1 · ضع بطريقا على القطعة 34\nوضع بطريق على طوف سمكة واحدة. يحدد موضع انطلاقه الخطوط التي يمكن استخدامها لاحقًا.",
         "Player 2 · Place a penguin on floe 49\nThe opponent claims another starting point. A penguin can block a route even before it moves.": "اللاعب 2 · ضع بطريقا على القطعة 49\nالخصم يدعي نقطة انطلاق أخرى. يمكن للبطريق سد الطريق حتى قبل أن يتحرك.",
         "Player 1 · Place a penguin on floe 32\nPlace another penguin in a different area so your pieces can reach more fish.": "اللاعب 1 · ضع بطريقا على القطعة 32\nضع بطريقًا آخر في منطقة مختلفة حتى تصل قطعك إلى المزيد من الأسماك.",
-        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThis play will trigger final scoring. The final scores will be 46 / 39 in seat order. Player 1 will win.": "اللاعب 1 · بطريقك على القطعة 35 وعليها 2 أسماك → حرّك البطريق إلى القطعة 28\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. ستكون النقاط النهائية 46 / 39 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
+        "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThe result will depend on the fish collected before the last penguin runs out of moves. The final scores will be 46 / 39 in seat order. Player 1 will win.": "اللاعب 1 · بطريقك على القطعة 35 وعليها 2 أسماك → حرّك البطريق إلى القطعة 28\nستتحدد النتيجة بحسب عدد الأسماك المجموعة قبل تعذر حركة البطريق الأخير. ستكون النقاط النهائية 46 / 39 بحسب ترتيب المقاعد. سيفوز اللاعب 1."
       },
       "client_strings": {
         "title": "مهلا، هذه سمكتي!",
@@ -9832,7 +9832,7 @@
           "from": 34,
           "to": 27
         },
-        "text": "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThis play will trigger final scoring. The final scores will be 46 / 39 in seat order. Player 1 will win."
+        "text": "Player 1 · Your penguin on floe 35 with 2 fish → Slide the penguin to floe 28\nThe result will depend on the fish collected before the last penguin runs out of moves. The final scores will be 46 / 39 in seat order. Player 1 will win."
       }
     ]
   }

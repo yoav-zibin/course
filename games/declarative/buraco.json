@@ -2379,7 +2379,7 @@
         "Player 1 · Draw from the stock\nDraw from the stock to add a card without taking the entire discard pile.": "Jugador 1 · Robar del mazo\nSacar del montón para añadir una carta sin tomar toda la pila de descartes.",
         "Player 1 · 8 of diamonds → Discard 8♦\nDiscard the eight of diamonds to end the turn. Keep cards that can help build a longer meld.": "Jugador 1 · 8 de diamantes → Descartar 8♦\nDeseche el ocho de diamantes para terminar el turno. Mantenga cartas que pueden ayudar a construir una fusión más larga.",
         "Player 2 · Draw from the stock\nThe opponent draws from the stock, leaving the discarded eight on the table.": "Jugador 2 · Robar del mazo\nEl oponente saca de la acción, dejando los ocho descartados sobre la mesa.",
-        "Player 2 · 6 of spades → Discard 6♠\nThis play will trigger final scoring. The partnership totals will be 280 / -180. Players 1 and 3 will win together.": "Jugador 2 · 6 de picas → Descartar 6♠\nEsta jugada dará paso al recuento final. Los totales de las parejas serán 280 / -180. Ganarán juntos los jugadores 1 y 3."
+        "Player 3 · 5 of diamonds → Discard 5♦\nThe result will depend on meld values after subtracting cards left in hand. The partnership totals will be -410 / -825. Players 1 and 3 will win together.": "Jugador 3 · 5 de diamantes → Descartar 5♦\nEl resultado dependerá de el valor de los grupos menos las cartas que quedan en mano. Los totales de las parejas serán -410 / -825. Ganarán juntos los jugadores 1 y 3."
       },
       "client_strings": {
         "title": "Buraco",
@@ -2491,7 +2491,7 @@
         "Player 1 · Draw from the stock\nDraw from the stock to add a card without taking the entire discard pile.": "Joueur 1 · Piocher\nDessinez à partir du stock pour ajouter une carte sans prendre la pile de déchets entière.",
         "Player 1 · 8 of diamonds → Discard 8♦\nDiscard the eight of diamonds to end the turn. Keep cards that can help build a longer meld.": "Joueur 1 · 8 de carreau → Défausser 8♦\nJetez les huit diamants pour terminer le virage. Gardez des cartes qui peuvent aider à construire une plus longue soudure.",
         "Player 2 · Draw from the stock\nThe opponent draws from the stock, leaving the discarded eight on the table.": "Joueur 2 · Piocher\nL'adversaire tire de la bourse, laissant les huit jetés sur la table.",
-        "Player 2 · 6 of spades → Discard 6♠\nThis play will trigger final scoring. The partnership totals will be 280 / -180. Players 1 and 3 will win together.": "Joueur 2 · 6 de pique → Défausser 6♠\nCe coup déclenchera le décompte final. Les totaux des équipes seront de 280 / -180. Les joueurs 1 et 3 gagneront ensemble."
+        "Player 3 · 5 of diamonds → Discard 5♦\nThe result will depend on meld values after subtracting cards left in hand. The partnership totals will be -410 / -825. Players 1 and 3 will win together.": "Joueur 3 · 5 de carreau → Défausser 5♦\nLe résultat dépendra de la valeur des combinaisons après déduction des cartes en main. Les totaux des équipes seront de -410 / -825. Les joueurs 1 et 3 gagneront ensemble."
       },
       "client_strings": {
         "title": "Buraco",
@@ -2603,7 +2603,7 @@
         "Player 1 · Draw from the stock\nDraw from the stock to add a card without taking the entire discard pile.": "Spieler 1 · Vom Nachziehstapel ziehen\nZiehen Sie aus dem Talon, um eine Karte hinzuzufügen, ohne den gesamten Ablagestapel zu nehmen.",
         "Player 1 · 8 of diamonds → Discard 8♦\nDiscard the eight of diamonds to end the turn. Keep cards that can help build a longer meld.": "Spieler 1 · Karo 8 → 8♦ abwerfen\nVerwerfen Sie die acht Diamanten, um den Turn zu beenden. Halten Sie Karten, die helfen können, eine längere Meldung zu erstellen.",
         "Player 2 · Draw from the stock\nThe opponent draws from the stock, leaving the discarded eight on the table.": "Spieler 2 · Vom Nachziehstapel ziehen\nDer Gegner zieht aus dem Lager, wobei die verworfenen acht auf dem Tisch liegen.",
-        "Player 2 · 6 of spades → Discard 6♠\nThis play will trigger final scoring. The partnership totals will be 280 / -180. Players 1 and 3 will win together.": "Spieler 2 · Pik 6 → 6♠ abwerfen\nMit diesem Zug beginnt die Schlusswertung. Die Punktestände der Teams werden 280 / -180 betragen. Die Spieler 1 und 3 werden gemeinsam gewinnen."
+        "Player 3 · 5 of diamonds → Discard 5♦\nThe result will depend on meld values after subtracting cards left in hand. The partnership totals will be -410 / -825. Players 1 and 3 will win together.": "Spieler 3 · Karo 5 → 5♦ abwerfen\nFür das Ergebnis zählt der Wert der Meldungen abzüglich der Handkarten. Die Punktestände der Teams werden -410 / -825 betragen. Die Spieler 1 und 3 werden gemeinsam gewinnen."
       },
       "client_strings": {
         "title": "Buraco",
@@ -2715,7 +2715,7 @@
         "Player 1 · Draw from the stock\nDraw from the stock to add a card without taking the entire discard pile.": "Jogador 1 · Comprar do monte\nDesenhe a partir do estoque para adicionar um cartão sem tirar toda a pilha de descarte.",
         "Player 1 · 8 of diamonds → Discard 8♦\nDiscard the eight of diamonds to end the turn. Keep cards that can help build a longer meld.": "Jogador 1 · 8 de ouros → Descartar 8♦\nDescarte o oito de diamantes para terminar a curva. Guarde cartas que podem ajudar a construir uma mistura mais longa.",
         "Player 2 · Draw from the stock\nThe opponent draws from the stock, leaving the discarded eight on the table.": "Jogador 2 · Comprar do monte\nO oponente tira-se da estoque, deixando o oito descartado na mesa.",
-        "Player 2 · 6 of spades → Discard 6♠\nThis play will trigger final scoring. The partnership totals will be 280 / -180. Players 1 and 3 will win together.": "Jogador 2 · 6 de espadas → Descartar 6♠\nEsta jogada dará início à contagem final. Os totais das duplas serão 280 / -180. Os jogadores 1 e 3 vencerão juntos."
+        "Player 3 · 5 of diamonds → Discard 5♦\nThe result will depend on meld values after subtracting cards left in hand. The partnership totals will be -410 / -825. Players 1 and 3 will win together.": "Jogador 3 · 5 de ouros → Descartar 5♦\nO resultado dependerá de o valor das combinações menos as cartas que restam nas mãos. Os totais das duplas serão -410 / -825. Os jogadores 1 e 3 vencerão juntos."
       },
       "client_strings": {
         "title": "Buraco",
@@ -2827,7 +2827,7 @@
         "Player 1 · Draw from the stock\nDraw from the stock to add a card without taking the entire discard pile.": "玩家 1 · 从牌堆摸牌\n从堆放中提取来添加一张牌,而不取整堆丢弃物。",
         "Player 1 · 8 of diamonds → Discard 8♦\nDiscard the eight of diamonds to end the turn. Keep cards that can help build a longer meld.": "玩家 1 · 方块8 → 弃掉 8♦\n丢弃钻石 8 以结束转折。 保留能帮助构建更长焊接的牌 。",
         "Player 2 · Draw from the stock\nThe opponent draws from the stock, leaving the discarded eight on the table.": "玩家 2 · 从牌堆摸牌\n对手从股票中抽取 将被丢弃的八号留在桌上",
-        "Player 2 · 6 of spades → Discard 6♠\nThis play will trigger final scoring. The partnership totals will be 280 / -180. Players 1 and 3 will win together.": "玩家 2 · 黑桃6 → 弃掉 6♠\n这一步将触发最终计分。 两对搭档的总分将为280 / -180。 玩家1和3将共同获胜。"
+        "Player 3 · 5 of diamonds → Discard 5♦\nThe result will depend on meld values after subtracting cards left in hand. The partnership totals will be -410 / -825. Players 1 and 3 will win together.": "玩家 3 · 方块5 → 弃掉 5♦\n胜负将取决于牌组的分值扣除手中余牌后的结果。 两对搭档的总分将为-410 / -825。 玩家1和3将共同获胜。"
       },
       "client_strings": {
         "title": "布拉科",
@@ -2939,7 +2939,7 @@
         "Player 1 · Draw from the stock\nDraw from the stock to add a card without taking the entire discard pile.": "खिलाड़ी 1 · गड्डी से पत्ता लें\nएक कार्ड जोड़ने के लिए स्टॉक से ड्राइव करें, बिना पूरे डिस्कार्ड पैल को लेने के।",
         "Player 1 · 8 of diamonds → Discard 8♦\nDiscard the eight of diamonds to end the turn. Keep cards that can help build a longer meld.": "खिलाड़ी 1 · ईंट का 8 → 8♦ छोड़ें\nघूमने के लिए आठ हीरे को खत्म करें। कार्ड रखें जो एक लंबी मेडल बनाने में मदद कर सकते हैं।",
         "Player 2 · Draw from the stock\nThe opponent draws from the stock, leaving the discarded eight on the table.": "खिलाड़ी 2 · गड्डी से पत्ता लें\nविरोधी स्टॉक से बाहर निकलता है, टेबल पर आठ अस्वीकार कर दिया।",
-        "Player 2 · 6 of spades → Discard 6♠\nThis play will trigger final scoring. The partnership totals will be 280 / -180. Players 1 and 3 will win together.": "खिलाड़ी 2 · हुकुम का 6 → 6♠ छोड़ें\nइस चाल के बाद अंतिम अंक गिने जाएँगे। दोनों जोड़ियों के कुल अंक 280 / -180 होंगे। खिलाड़ी 1 और 3 मिलकर जीतेंगे।"
+        "Player 3 · 5 of diamonds → Discard 5♦\nThe result will depend on meld values after subtracting cards left in hand. The partnership totals will be -410 / -825. Players 1 and 3 will win together.": "खिलाड़ी 3 · ईंट का 5 → 5♦ छोड़ें\nनतीजा मेल के अंकों में बचे पत्तों के अंक घटाने से तय होगा। दोनों जोड़ियों के कुल अंक -410 / -825 होंगे। खिलाड़ी 1 और 3 मिलकर जीतेंगे।"
       },
       "client_strings": {
         "title": "बुराको",
@@ -3051,7 +3051,7 @@
         "Player 1 · Draw from the stock\nDraw from the stock to add a card without taking the entire discard pile.": "اللاعب 1 · اسحب من الكومة\nارسم من المخزون لإضافة بطاقة دون أخذ كومة التجاهل بأكملها.",
         "Player 1 · 8 of diamonds → Discard 8♦\nDiscard the eight of diamonds to end the turn. Keep cards that can help build a longer meld.": "اللاعب 1 · 8 ديناري → استبعد 8♦\nتخلص من ثمانية من الماس لإنهاء الدور. احتفظ بالبطاقات التي يمكن أن تساعد في بناء مزيج أطول.",
         "Player 2 · Draw from the stock\nThe opponent draws from the stock, leaving the discarded eight on the table.": "اللاعب 2 · اسحب من الكومة\nالخصم يرسم من الأسهم، وترك ثمانية المهملة على الطاولة.",
-        "Player 2 · 6 of spades → Discard 6♠\nThis play will trigger final scoring. The partnership totals will be 280 / -180. Players 1 and 3 will win together.": "اللاعب 2 · 6 بستوني → استبعد 6♠\nستبدأ بهذه الحركة عملية حساب النقاط النهائية. سيكون مجموعا نقاط الفريقين 280 / -180. سيفوز اللاعبون 1 و3 معًا."
+        "Player 3 · 5 of diamonds → Discard 5♦\nThe result will depend on meld values after subtracting cards left in hand. The partnership totals will be -410 / -825. Players 1 and 3 will win together.": "اللاعب 3 · 5 ديناري → استبعد 5♦\nستتحدد النتيجة بحسب قيمة المجموعات بعد طرح قيمة الأوراق المتبقية في اليد. سيكون مجموعا نقاط الفريقين -410 / -825. سيفوز اللاعبون 1 و3 معًا."
       },
       "client_strings": {
         "title": "بوراكو",
@@ -3359,435 +3359,7 @@
       },
       {
         "move": {
-          "discard": "JK"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Td"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "8h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "6c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "6h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2c"
-        }
-      },
-      {
-        "move": {
-          "draw": "discard"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "new": [
-              [
-                "Ah",
-                "As",
-                "As"
-              ],
-              [
-                "4h",
-                "5h",
-                "6h"
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "2h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Qd"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "JK"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Kd"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "7c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Qc"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "6d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "3h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "JK"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "7s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Td"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Kd"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "9d"
-        }
-      },
-      {
-        "move": {
-          "draw": "discard"
-        }
-      },
-      {
-        "move": {
-          "discard": "JK"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "7d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "4c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
           "discard": "3s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "new": [
-              [
-                "Kc",
-                "Kd",
-                "Kd",
-                "Kh"
-              ],
-              [
-                "Qc",
-                "Qc",
-                "Qd",
-                "Qh"
-              ],
-              [
-                "2h",
-                "3h",
-                "4h"
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "5d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "add": [
-              [
-                0,
-                [
-                  "Ks"
-                ]
-              ],
-              [
-                1,
-                [
-                  "Qh"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "3c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "add": [
-              [
-                0,
-                [
-                  "Ad",
-                  "Ah"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "Kh"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "7s"
-        }
-      },
-      {
-        "move": {
-          "draw": "discard"
-        }
-      },
-      {
-        "move": {
-          "discard": "3s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "3d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "8h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Js"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Kh"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Tc"
         }
       },
       {
@@ -3807,71 +3379,7 @@
       },
       {
         "move": {
-          "lay": {
-            "new": [
-              [
-                "5c",
-                "6c",
-                "7c",
-                "8c"
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "2d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "3d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "9h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "3s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "9s"
+          "discard": "4s"
         }
       },
       {
@@ -3891,56 +3399,6 @@
       },
       {
         "move": {
-          "discard": "Qd"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Td"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Jc"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Jh"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "6s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
           "discard": "6d"
         }
       },
@@ -3951,348 +3409,7 @@
       },
       {
         "move": {
-          "discard": "JK"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "4d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "add": [
-              [
-                0,
-                [
-                  "Ac"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "4s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "9d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "8s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Ts"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Qs"
-        }
-      },
-      {
-        "move": {
-          "draw": "discard"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "new": [
-              [
-                "Jc",
-                "Jh",
-                "Js"
-              ],
-              [
-                "2d",
-                "3d",
-                "4d"
-              ],
-              [
-                "8h",
-                "9h",
-                "Th"
-              ],
-              [
-                "2s",
-                "3s",
-                "4s",
-                "5s",
-                "6s"
-              ],
-              [
-                "8s",
-                "9s",
-                "Ts"
-              ]
-            ],
-            "add": [
-              [
-                0,
-                [
-                  "Kh"
-                ]
-              ],
-              [
-                1,
-                [
-                  "Qd",
-                  "Qs"
-                ]
-              ],
-              [
-                3,
-                [
-                  "4c"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "9d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "new": [
-              [
-                "2c",
-                "3c",
-                "4c"
-              ],
-              [
-                "Ts",
-                "Js",
-                "Qs"
-              ]
-            ],
-            "add": [
-              [
-                1,
-                [
-                  "3h"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "7s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "add": [
-              [
-                3,
-                [
-                  "3c",
-                  "9c"
-                ]
-              ],
-              [
-                4,
-                [
-                  "Jd",
-                  "Jh"
-                ]
-              ],
-              [
-                5,
-                [
-                  "6d"
-                ]
-              ],
-              [
-                6,
-                [
-                  "7h"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "4d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "7c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "7h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "new": [
-              [
-                "8c",
-                "9c",
-                "Tc"
-              ]
-            ],
-            "add": [
-              [
-                2,
-                [
-                  "6c"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "7s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Ad"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "add": [
-              [
-                3,
-                [
-                  "9s"
-                ]
-              ],
-              [
-                4,
-                [
-                  "Jc"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "JK"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "3s"
-        }
-      },
-      {
-        "move": {
-          "draw": "discard"
-        }
-      },
-      {
-        "move": {
-          "discard": "6h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "4c"
+          "discard": "Td"
         }
       },
       {
@@ -4322,106 +3439,6 @@
       },
       {
         "move": {
-          "discard": "8h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Td"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "5s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "8d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "4s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "4s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Qh"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "3s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "JK"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
           "discard": "8s"
         }
       },
@@ -4432,234 +3449,7 @@
       },
       {
         "move": {
-          "discard": "Kc"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "8d"
-        }
-      },
-      {
-        "move": {
-          "draw": "discard"
-        }
-      },
-      {
-        "move": {
-          "discard": "5s"
-        }
-      },
-      {
-        "move": {
-          "draw": "discard"
-        }
-      },
-      {
-        "move": {
-          "discard": "2h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "3c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "6s"
-        }
-      },
-      {
-        "move": {
-          "draw": "discard"
-        }
-      },
-      {
-        "move": {
-          "discard": "JK"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "5s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Jd"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "new": [
-              [
-                "Kc",
-                "Kd",
-                "Kd",
-                "Kh"
-              ],
-              [
-                "2c",
-                "3c",
-                "4c",
-                "5c"
-              ],
-              [
-                "2h",
-                "3h",
-                "4h"
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "Jc"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Qh"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "new": [
-              [
-                "Qc",
-                "Qd",
-                "Qs"
-              ]
-            ],
-            "add": [
-              [
-                1,
-                [
-                  "6c",
-                  "7c"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "3c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "7c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Js"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Ts"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Ad"
-        }
-      },
-      {
-        "move": {
-          "draw": "discard"
-        }
-      },
-      {
-        "move": {
-          "discard": "8s"
+          "discard": "5d"
         }
       },
       {
@@ -4674,73 +3464,12 @@
       },
       {
         "move": {
-          "draw": "discard"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "new": [
-              [
-                "7s",
-                "8s",
-                "9s"
-              ]
-            ],
-            "add": [
-              [
-                0,
-                [
-                  "Kh"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "4d"
-        }
-      },
-      {
-        "move": {
           "draw": "stock"
         }
       },
       {
         "move": {
-          "discard": "Td"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Qc"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "5h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Ad"
+          "discard": "Qh"
         }
       },
       {
@@ -4760,93 +3489,7 @@
       },
       {
         "move": {
-          "lay": {
-            "new": [
-              [
-                "Jc",
-                "Jd",
-                "Js"
-              ],
-              [
-                "5c",
-                "6c",
-                "7c"
-              ],
-              [
-                "2s",
-                "3s",
-                "4s",
-                "5s",
-                "6s"
-              ]
-            ],
-            "add": [
-              [
-                2,
-                [
-                  "6h"
-                ]
-              ],
-              [
-                3,
-                [
-                  "Qh",
-                  "Qh"
-                ]
-              ],
-              [
-                4,
-                [
-                  "Ts"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "8h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "7d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "6d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "7h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "8d"
+          "discard": "Js"
         }
       },
       {
@@ -4866,46 +3509,6 @@
       },
       {
         "move": {
-          "discard": "Jh"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "6s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "3s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "7s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
           "discard": "2d"
         }
       },
@@ -4916,7 +3519,7 @@
       },
       {
         "move": {
-          "discard": "Jd"
+          "discard": "8c"
         }
       },
       {
@@ -4926,7 +3529,7 @@
       },
       {
         "move": {
-          "discard": "8d"
+          "discard": "4h"
         }
       },
       {
@@ -4936,32 +3539,12 @@
       },
       {
         "move": {
-          "discard": "JK"
+          "discard": "8s"
         }
       },
       {
         "move": {
           "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "add": [
-              [
-                1,
-                [
-                  "9c"
-                ]
-              ],
-              [
-                7,
-                [
-                  "As"
-                ]
-              ]
-            ]
-          }
         }
       },
       {
@@ -4976,107 +3559,7 @@
       },
       {
         "move": {
-          "discard": "5h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Ac"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Jh"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "5d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Th"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "As"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Kc"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "4c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "4d"
+          "discard": "Ad"
         }
       },
       {
@@ -5096,7 +3579,7 @@
       },
       {
         "move": {
-          "discard": "7h"
+          "discard": "6s"
         }
       },
       {
@@ -5106,7 +3589,7 @@
       },
       {
         "move": {
-          "discard": "3s"
+          "discard": "3c"
         }
       },
       {
@@ -5116,7 +3599,7 @@
       },
       {
         "move": {
-          "discard": "8h"
+          "discard": "Kc"
         }
       },
       {
@@ -5126,7 +3609,7 @@
       },
       {
         "move": {
-          "discard": "8d"
+          "discard": "Kh"
         }
       },
       {
@@ -5136,7 +3619,7 @@
       },
       {
         "move": {
-          "discard": "7c"
+          "discard": "7d"
         }
       },
       {
@@ -5146,7 +3629,27 @@
       },
       {
         "move": {
-          "discard": "5d"
+          "discard": "Kd"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "2s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Qd"
         }
       },
       {
@@ -5166,7 +3669,47 @@
       },
       {
         "move": {
-          "discard": "3h"
+          "discard": "Ts"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "2c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Qs"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4d"
         }
       },
       {
@@ -5186,6 +3729,96 @@
       },
       {
         "move": {
+          "discard": "Jd"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Qc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Ad"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Qc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Kh"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Qd"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "JK"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
           "discard": "5c"
         }
       },
@@ -5196,7 +3829,1021 @@
       },
       {
         "move": {
+          "discard": "Td"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "JK"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Th"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
           "discard": "7d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Ks"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "2h"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "discard": "JK"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Jc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Ac"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Kh"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "As"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Qc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Ad"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "JK"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "JK"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Td"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "2h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "2d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "2c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Ks"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Kh"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Kc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Qc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Qd"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Qh"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Kc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Kd"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "lay": {
+            "new": [
+              [
+                "Ad",
+                "Ad",
+                "As"
+              ],
+              [
+                "Kc",
+                "Kc",
+                "Kd",
+                "Kd",
+                "Kh",
+                "Kh",
+                "Ks"
+              ],
+              [
+                "Qc",
+                "Qc",
+                "Qd",
+                "Qh",
+                "Qh"
+              ],
+              [
+                "2c",
+                "3c",
+                "4c",
+                "5c",
+                "6c",
+                "7c",
+                "8c"
+              ],
+              [
+                "5d",
+                "6d",
+                "7d",
+                "8d"
+              ],
+              [
+                "7h",
+                "8h",
+                "9h"
+              ],
+              [
+                "2s",
+                "3s",
+                "4s",
+                "5s",
+                "6s"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "discard": "2d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "2h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Qs"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Tc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "lay": {
+            "add": [
+              [
+                0,
+                [
+                  "Ac"
+                ]
+              ],
+              [
+                2,
+                [
+                  "Qd"
+                ]
+              ],
+              [
+                4,
+                [
+                  "4d"
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "discard": "5c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Ts"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "lay": {
+            "new": [
+              [
+                "Jc",
+                "Js",
+                "Js"
+              ]
+            ],
+            "add": [
+              [
+                3,
+                [
+                  "Tc"
+                ]
+              ],
+              [
+                4,
+                [
+                  "3d"
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "lay": {
+            "add": [
+              [
+                4,
+                [
+                  "2d",
+                  "Td"
+                ]
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "discard": "3s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Jd"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Ts"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Th"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "JK"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Ah"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "2c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Jh"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Qc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Kc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Js"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "2s"
         }
       },
       {
@@ -5226,52 +4873,12 @@
       },
       {
         "move": {
-          "discard": "JK"
+          "discard": "Qc"
         }
       },
       {
         "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "As"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "9s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Jd"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Kd"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
+          "draw": "discard"
         }
       },
       {
@@ -5286,7 +4893,7 @@
       },
       {
         "move": {
-          "discard": "Qd"
+          "discard": "3c"
         }
       },
       {
@@ -5296,12 +4903,136 @@
       },
       {
         "move": {
-          "discard": "8d"
+          "discard": "3s"
+        }
+      },
+      {
+        "move": {
+          "draw": "discard"
+        }
+      },
+      {
+        "move": {
+          "lay": {
+            "new": [
+              [
+                "Kd",
+                "Kd",
+                "Kh"
+              ],
+              [
+                "2c",
+                "3c",
+                "4c"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "discard": "3s"
         }
       },
       {
         "move": {
           "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "lay": {
+            "new": [
+              [
+                "Ah",
+                "As",
+                "As"
+              ],
+              [
+                "6d",
+                "7d",
+                "8d"
+              ],
+              [
+                "2s",
+                "3s",
+                "4s",
+                "5s"
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "move": {
+          "discard": "5h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "JK"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "lay": {
+            "new": [
+              [
+                "Qd",
+                "Qh",
+                "Qh"
+              ]
+            ],
+            "add": [
+              [
+                1,
+                [
+                  "6c",
+                  "7c"
+                ]
+              ]
+            ]
+          }
         }
       },
       {
@@ -5316,7 +5047,17 @@
       },
       {
         "move": {
-          "discard": "JK"
+          "discard": "7c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Td"
         }
       },
       {
@@ -5336,7 +5077,7 @@
       },
       {
         "move": {
-          "discard": "6d"
+          "discard": "3c"
         }
       },
       {
@@ -5346,7 +5087,7 @@
       },
       {
         "move": {
-          "discard": "4h"
+          "discard": "6s"
         }
       },
       {
@@ -5356,7 +5097,7 @@
       },
       {
         "move": {
-          "discard": "Jc"
+          "discard": "JK"
         }
       },
       {
@@ -5366,57 +5107,7 @@
       },
       {
         "move": {
-          "discard": "3d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Qs"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2c"
-        }
-      },
-      {
-        "move": {
-          "draw": "discard"
-        }
-      },
-      {
-        "move": {
-          "discard": "4h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Ks"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Qd"
+          "discard": "Kc"
         }
       },
       {
@@ -5436,7 +5127,7 @@
       },
       {
         "move": {
-          "discard": "9s"
+          "discard": "Jc"
         }
       },
       {
@@ -5446,17 +5137,28 @@
       },
       {
         "move": {
-          "discard": "3c"
+          "lay": {
+            "add": [
+              [
+                0,
+                [
+                  "Ks"
+                ]
+              ],
+              [
+                2,
+                [
+                  "Qd",
+                  "Qs"
+                ]
+              ]
+            ]
+          }
         }
       },
       {
         "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Ad"
+          "discard": "2d"
         }
       },
       {
@@ -5476,7 +5178,7 @@
       },
       {
         "move": {
-          "discard": "JK"
+          "discard": "2d"
         }
       },
       {
@@ -5486,7 +5188,7 @@
       },
       {
         "move": {
-          "discard": "3c"
+          "discard": "7h"
         }
       },
       {
@@ -5496,7 +5198,157 @@
       },
       {
         "move": {
-          "discard": "Jd"
+          "discard": "2h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "5c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Td"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8c"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Tc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Jc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Qc"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "7s"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8d"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "4h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "2h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "3h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "9h"
         }
       },
       {
@@ -5519,51 +5371,16 @@
           "lay": {
             "new": [
               [
-                "Ah",
-                "As",
-                "As"
-              ],
-              [
-                "Qc",
-                "Qd",
-                "Qh",
-                "Qs",
-                "Qs"
-              ],
-              [
-                "5d",
-                "6d",
-                "7d",
-                "8d",
-                "9d"
-              ],
-              [
-                "2h",
-                "3h",
-                "4h",
-                "5h"
-              ],
-              [
-                "2s",
-                "3s",
-                "4s",
-                "5s",
-                "6s",
-                "7s",
-                "8s"
+                "4c",
+                "5c",
+                "6c"
               ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "lay": {
+            ],
             "add": [
               [
-                4,
+                0,
                 [
-                  "Ts"
+                  "Ac"
                 ]
               ]
             ]
@@ -5572,7 +5389,47 @@
       },
       {
         "move": {
-          "discard": "7c"
+          "discard": "Th"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Ts"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "6h"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "Jd"
+        }
+      },
+      {
+        "move": {
+          "draw": "stock"
+        }
+      },
+      {
+        "move": {
+          "discard": "8h"
         }
       },
       {
@@ -5592,167 +5449,7 @@
       },
       {
         "move": {
-          "lay": {
-            "new": [
-              [
-                "5h",
-                "6h",
-                "7h",
-                "8h",
-                "9h"
-              ]
-            ],
-            "add": [
-              [
-                0,
-                [
-                  "Ah"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "4s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Qc"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "new": [
-              [
-                "Jc",
-                "Jd",
-                "Js"
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "6d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "9c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Jc"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Kc"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "2h"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "lay": {
-            "add": [
-              [
-                0,
-                [
-                  "Ac"
-                ]
-              ]
-            ]
-          }
-        }
-      },
-      {
-        "move": {
-          "discard": "3s"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Kd"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "8d"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "7s"
+          "discard": "3d"
         }
       },
       {
@@ -5772,7 +5469,7 @@
       },
       {
         "move": {
-          "discard": "Js"
+          "discard": "9c"
         }
       },
       {
@@ -5782,7 +5479,7 @@
       },
       {
         "move": {
-          "discard": "Tc"
+          "discard": "Ks"
         }
       },
       {
@@ -5792,27 +5489,7 @@
       },
       {
         "move": {
-          "discard": "Jh"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "Kh"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "6c"
+          "discard": "9c"
         }
       },
       {
@@ -5823,12 +5500,11 @@
       {
         "move": {
           "lay": {
-            "add": [
+            "new": [
               [
-                2,
-                [
-                  "4d"
-                ]
+                "5h",
+                "6h",
+                "7h"
               ]
             ]
           }
@@ -5836,29 +5512,9 @@
       },
       {
         "move": {
-          "discard": "2c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "6c"
-        }
-      },
-      {
-        "move": {
-          "draw": "stock"
-        }
-      },
-      {
-        "move": {
-          "discard": "6s"
+          "discard": "5d"
         },
-        "text": "Player 2 · 6 of spades → Discard 6♠\nThis play will trigger final scoring. The partnership totals will be 280 / -180. Players 1 and 3 will win together."
+        "text": "Player 3 · 5 of diamonds → Discard 5♦\nThe result will depend on meld values after subtracting cards left in hand. The partnership totals will be -410 / -825. Players 1 and 3 will win together."
       }
     ]
   }

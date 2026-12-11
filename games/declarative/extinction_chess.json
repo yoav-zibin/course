@@ -10003,7 +10003,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "تقدموا بالدببة لفتح مساحة للرخ خلفها",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "الأسود يدفع مربعين من البيدق للحصول على الأرض. كلا الجانبين لا يزال لديهم كل أنواع القطع الخاصة بهم.",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "الأبيض السلف بي-الثعبان لدعم queenside. التقاط قطري يغطي الآن a4.",
-        "Select rook on h1 → Capture on g1. Capture every enemy piece of one type to win. This move will give P1 the win.": "اختر رخ على h1 → أسر على g1. للفوز، اسر جميع قطع الخصم من نوع واحد. ستمنح هذه الحركة الفوز لـ P1."
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "خذ الوزير على g1 بالرخ من h1. إنه آخر وزير للأسود، لذا سيحسم الأخذ المباراة لصالح الأبيض."
       },
       "client_strings": {
         "board_draw": "تعادل",
@@ -10058,7 +10058,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "Vorrücken Sie die a-pawn Raum für den Hahn dahinter zu öffnen.",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "Schwarz schiebt seine a-pawn zwei Quadrate, um Boden zu gewinnen. Beide Seiten haben immer noch alle ihre Stücktypen.",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "Weiß rückt die B-Pawn zur Unterstützung der Queenside. Seine Diagonale Erfassung umfasst jetzt a4.",
-        "Select rook on h1 → Capture on g1. Capture every enemy piece of one type to win. This move will give P1 the win.": "Turm auf h1 wählen → Auf g1 schlagen. Schlage alle gegnerischen Figuren einer Art, um zu gewinnen. Mit diesem Zug gewinnt P1."
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "Schlage mit dem Turm von h1 die Dame auf g1. Sie ist die letzte schwarze Dame, deshalb gewinnt Weiß mit diesem Schlag."
       },
       "client_strings": {
         "board_draw": "Unentschieden",
@@ -10113,7 +10113,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "Avanzar el bostezo para abrir espacio para la torre detrás de él.",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "El negro empuja su bosteza dos cuadrados para ganar terreno. Ambos lados todavía tienen todos sus tipos de piezas.",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "Blanco avanza el b-pawn para apoyar a la reina. Su captura diagonal ahora cubre a4.",
-        "Select rook on h1 → Capture on g1. Capture every enemy piece of one type to win. This move will give P1 the win.": "Elegir torre en h1 → Capturar en g1. Captura todas las piezas enemigas de un tipo para ganar. Esta jugada dará la victoria a P1."
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "Captura la dama de g1 con la torre de h1. Es la última dama negra, así que la captura dará la victoria a las blancas."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -10168,7 +10168,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "Avancez le pion pour ouvrir l'espace pour le rook derrière.",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "Black pousse son a-pawn deux carrés pour gagner du terrain. Les deux côtés ont encore tous leurs types de pièces.",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "White avance le b-pion pour soutenir le côté queen. Sa capture diagonale couvre maintenant a4.",
-        "Select rook on h1 → Capture on g1. Capture every enemy piece of one type to win. This move will give P1 the win.": "Choisir tour sur h1 → Prendre sur g1. Capturez toutes les pièces adverses d'un même type pour gagner. Ce coup donnera la victoire à P1."
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "Prenez la dame en g1 avec la tour de h1. C’est la dernière dame noire : sa capture donnera la victoire aux blancs."
       },
       "client_strings": {
         "board_draw": "Match nul",
@@ -10223,7 +10223,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "उसके पीछे की जगह खोलने के लिए एक फिरौन को आगे बढ़ा.",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "काला अपने दो वर्ग को उड़ाता है ताकि भूमि को प्राप्त करे. दोनों पक्षों में अब भी एक प्रकार की टुकड़ा है.",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "व्हाइट प्रेस ने रानी के बगल में काम किया। इसका कवर अब एक 4 कवरिंग।",
-        "Select rook on h1 → Capture on g1. Capture every enemy piece of one type to win. This move will give P1 the win.": "h1 पर हाथी चुनें → g1 पर गोटी लें. जीतने के लिए विरोधी के किसी एक प्रकार के सभी मोहरे पकड़ें। इस चाल से P1 जीतेंगे।"
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "h1 के हाथी से g1 की रानी लें। यह काली ओर की आखिरी रानी है, इसलिए सफ़ेद की जीत होगी।"
       },
       "client_strings": {
         "board_draw": "बराबरी",
@@ -10278,7 +10278,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "Avance o peão a abrir espaço para a torre atrás dele.",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "Preto empurra seus dois quadrados a-pawn para ganhar terreno. Ambos os lados ainda têm todos os seus tipos de peça.",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "Branco avança o b-pawn para apoiar o Queenside. Sua captura diagonal agora cobre a4.",
-        "Select rook on h1 → Capture on g1. Capture every enemy piece of one type to win. This move will give P1 the win.": "Selecionar torre em h1 → Capturar em g1. Capture todas as peças adversárias de um tipo para vencer. Esta jogada dará a vitória a P1."
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "Capture a dama em g1 com a torre de h1. É a última dama preta, então a captura dará a vitória às brancas."
       },
       "client_strings": {
         "board_draw": "Empate",
@@ -10333,7 +10333,7 @@
         "Advance the a-pawn to open space for the rook behind it.": "将一只手当前 开开它后面的公鸡的空间",
         "Black pushes its a-pawn two squares to gain ground. Both sides still have all their piece types.": "黑方推着它的两个角角来打地。 双方仍然拥有所有类型的碎片。",
         "White advances the b-pawn to support the queenside. Its diagonal capture now covers a4.": "白白的推进了支持皇后侧的b-bawn。 其对角捕捉现在覆盖 A4 。",
-        "Select rook on h1 → Capture on g1. Capture every enemy piece of one type to win. This move will give P1 the win.": "选择h1的车 → 吃到g1. 吃掉对方某一种类的全部棋子即可获胜。 这一步将让 P1 获胜。"
+        "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White.": "用 h1 的车吃掉 g1 的后。黑方的后将全部消失，白方因此获胜。"
       },
       "client_strings": {
         "board_draw": "平局",
@@ -10588,7 +10588,7 @@
           "to": 6,
           "promo": ""
         },
-        "text": "Select rook on h1 → Capture on g1. Capture every enemy piece of one type to win. This move will give P1 the win."
+        "text": "Capture the queen on g1 with the rook from h1. This is Black’s last queen, so the capture will win the game for White."
       }
     ]
   }
